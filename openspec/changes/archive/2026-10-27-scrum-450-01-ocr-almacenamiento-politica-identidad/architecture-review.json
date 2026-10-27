@@ -2,8 +2,8 @@
     "skill":  "backend-architecture-review",
     "standard":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
     "reviewedBy":  "Codex",
-    "reviewedAtUtc":  "2026-10-27T12:25:35.2447823Z",
-    "commitSha":  "27c9416fbccd659a89a6856802c1ee3679dc4fe8",
+    "reviewedAtUtc":  "2026-10-27T13:50:04.5445044Z",
+    "commitSha":  "9eb29c0a51b6f89def5a064b7b6e4f70d5a82e6e",
     "status":  "passed",
     "verdict":  "approved",
     "requiredE2E":  false,
@@ -25,17 +25,17 @@
                  ],
     "checks":  {
                    "retention":  "passed: database restricts deletion of referenced jobs/artifacts; audit references survive release",
-                   "persistence":  "passed: InnoDB migration and guarded rollback tested on local MySQL 5.1.37, parameterized existing engine, atomic policy audit, unique admission/content and conditional revision",
+                   "persistence":  "passed: seven CREATE TABLE definitions match original schema; guarded rollback uses session statements without stored routines; tests verify data retention, foreign keys, collisions and nontransactional partial creation",
                    "e2e":  "not_required_for_phase: inventory found no ticket-specific scenario; complete OCR/storage flow belongs to later phases",
                    "scopeBoundaries":  "passed: no new HTTP endpoints, DTOs, storage trigger, extraction worker or production activation",
                    "layering":  "passed: pure domain invariants in Models, Dapper persistence in Repository, contextual policy resolution in Services, modular DI only in Api",
                    "identity":  "passed: cabinet processing independent of user, explicit stable base mapping, canonical metadata and cross-scope DB filters",
-                   "tests":  "passed: 123 focal/regression tests, including five real DB tests; test command compiled all referenced projects",
+                   "tests":  "passed: original 123 focal/regression tests retained as historical evidence; SQL correction rerun passed 85 StorageProcessing tests including 7 isolated MySQL 5.1.37 tests",
                    "dependencyInjection":  "passed: internal scoped dependencies resolve without extra hosted service"
                },
     "evidence":  {
-                     "sha256":  "35892b6b4ce059a8bc18a62095ba553bcf50b18641398468a4beb4cc62c71bc5",
-                     "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Evidencias/implementation-validation.json"
+                     "sha256":  "9842286eb4b98ec49cb69b9b4c0df2678fab40eb3fde7d79b964f0af4ba1867d",
+                     "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Evidencias/sql-v3-validation.json"
                  },
     "reviewedRepositories":  {
                                  "value":  [
@@ -113,19 +113,19 @@
                           },
                           {
                               "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
-                              "sha256":  "5aaf728c5b0818e8b803a4fb5f8c76ea119f9c748c4074e8b652fad255891be5"
+                              "sha256":  "12fc6082498f3910ca55df4a8932573ff952fdc57554601e82be94284412ecd0"
                           },
                           {
                               "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
-                              "sha256":  "cb1e2d9ede0dab2e0a0cd50a1aa5aa78073e5dd522b5a2c55d701fc02d9e43e3"
+                              "sha256":  "79efb1a2c57029faea966b85f2b996c600d42ca487faef0fc1b979d5cd87690d"
                           },
                           {
                               "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/01-up-mysql51.sql",
-                              "sha256":  "304db432ebd0dd64f4f01d3e222b28836814223d7b7f8c7bf6718ffc2fdbda28"
+                              "sha256":  "6f11420b4b67d0fbc9c9d687cce7ea53ac2b86886d13a0a6c7fd918c183e616b"
                           },
                           {
                               "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/02-down-empty-mysql51.sql",
-                              "sha256":  "073209b7d44d2d16346704a0fa66b08390aa7ed9c15cb97ab0a705a85501fd94"
+                              "sha256":  "17d2763af0a286f4953ebf8c87bb369305695bc7a524e561ff37ddd4c8b37c76"
                           }
                       ],
     "apiErrorReview":  {
@@ -136,5 +136,13 @@
                           "No production database deployment or OCR activation; migration tests use an isolated minimal compatible predecessor schema.",
                           "Retry/backfill and query APIs are contracts for later phases.",
                           "Preexisting compiler warnings remain outside this change."
-                      ]
+                      ],
+    "sqlCorrectionReview":  {
+                                "priorReview":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Evidencias/architecture-review-v1.json",
+                                "schemaDefinitionsMatchOriginal":  true,
+                                "testOutcome":  "85 passed, 0 failed, 0 skipped; 7 real MySQL tests",
+                                "projectSchemaInspection":  "project-schema-inspection.json: 7 matching tables, 80 columns, 9 foreign keys; metadata read only",
+                                "limits":  "Direct DDL requires client stop-on-error and manual prerequisite inventory; partial DDL is preserved, never silently adopted or deleted",
+                                "publicHttpChanged":  false
+                            }
 }

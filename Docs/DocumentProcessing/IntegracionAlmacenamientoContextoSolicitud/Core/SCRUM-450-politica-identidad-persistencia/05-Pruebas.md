@@ -28,3 +28,21 @@ Inventario E2E ejecutado: no hay escenario específico SCRUM-450. Se registra el
 
 
 Evidencia vigente: Evidencias/implementation-validation.json. refinement-validation.json corresponde a planificación anterior. El primer intento DB falló por agrupar CREATE con FK en un comando en MySQL 5.1; el fixture separa cada DDL. Los fallos iniciales fueron corregidos antes del resultado final aprobado.
+
+## Corrección SQL v2 sin procedimientos almacenados
+
+Tras el fallo comunicado durante ejecución manual se reemplazaron los procedimientos de alta/rollback por sentencias de sesión SET/PREPARE/EXECUTE/DEALLOCATE, sin DELIMITER ni CALL. El error exacto del cliente original no se recibió, por lo que no se declara reproducido ese incidente.
+
+Se ejecutó el filtro `FullyQualifiedName~StorageProcessing`: 85 pruebas aprobadas, 0 fallidas y 0 omitidas, incluidas 7 de MySQL 5.1.37-community sobre bases temporales aisladas. Cubren alta, rollback vacío, conservación de datos ante rollback bloqueado, referencias externas, colisiones y esquema parcial, ausencia de rutinas creadas y rechazo de tipos incompatibles en tablas previas. El ejecutor habilita AllowUserVariables para las variables de sesión SQL. Los casos bloqueados se prueban también continuando con todo el archivo para verificar que no ejecutan DDL.
+
+La evidencia de esa versión es [sql-v2-validation.json](Evidencias/sql-v2-validation.json). El resultado de 123 pruebas y sus hashes en implementation-validation.json se conserva como historia de v1; no acredita los bytes corregidos. No se aplicó esta migración a la base documental de la aplicación. Instrucciones de ejecución en [Sql/README.md](Sql/README.md).
+
+## Simplificación posterior del archivo de alta
+
+A petición del usuario, `01-up-mysql51.sql` contiene únicamente los siete CREATE TABLE y un encabezado breve. Se retiraron SET/PREPARE/EXECUTE y el resultado SCRUM450_UP_BLOCKED. Las columnas, índices y relaciones se conservan. El rollback conserva sus comprobaciones para evitar borrado de datos.
+
+La creación directa produce errores SQL de tabla existente o clave foránea incompatible; el ejecutor debe detenerse ante el primer error. No promete impedir creación parcial ni bloquear todos los CREATE si el cliente continúa tras un error. Las pruebas comprueban el error 1050 para colisiones, conservación de datos y creación parcial observable ante un predecesor incompatible. La evidencia correspondiente se registra separadamente en [sql-v3-validation.json](Evidencias/sql-v3-validation.json); la evidencia v2 permanece histórica.
+
+## Inspección de la base configurada tras ejecución manual
+
+El 27 de octubre de 2026, a petición del usuario después de su ejecución manual, se consultaron únicamente metadatos de la base `docuarchi` configurada en `../DocuArchi.Api/appsettings.json:MySqlConnection_DA`, MySQL 5.1.37-community. Existen las siete tablas, con 80 columnas y nueve claves foráneas. Sus motores, collations, marcas de propiedad, columnas/tipos/nulabilidad/defaults, índices declarados y relaciones/acciones coinciden con el SQL simplificado. Jobs y artefactos previos son InnoDB con id BIGINT UNSIGNED. No se encontraron las rutinas scrum450_storage_up/down. No se ejecutó DDL ni se consultó contenido de filas de aplicación. Esta observación no identifica qué intento previo creó las tablas ni acredita procesamiento OCR en funcionamiento. Evidencia: [project-schema-inspection.json](Evidencias/project-schema-inspection.json).
