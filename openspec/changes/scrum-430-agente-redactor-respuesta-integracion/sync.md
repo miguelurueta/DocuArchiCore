@@ -16,10 +16,10 @@ Use this template at the start of each Jira ticket (`SCRUM-430`) to decide exact
 | DocuArchiCore | yes | implementation_required | coordinación y pruebas del contrato transversal | done | https://github.com/miguelurueta/DocuArchiCore/pull/746 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/202 | pending | in_review |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | in_review |
 | MiApp.Services | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
-| MiApp.Repository | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/136 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/215 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | in_review |
 
 ## Operating Rule
 
