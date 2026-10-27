@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-26 19:34:24 -05:00
+- Generated: 2026-10-27 09:36:30 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-472-formalizar-respuesta-inicio-formulario
-- Last commit: 87e11ca | 2026-10-25
+- Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
+- Last commit: 9b27158 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
-- Last commit: 06248b06 | 2026-10-26
+- Branch: scrum-430-agente-redactor-respuesta-integracion
+- Last commit: b47f1650 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -324,8 +324,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-472-formalizar-respuesta-inicio-formulario
-- Last commit: cf11e12 | 2026-10-24
+- Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
+- Last commit: dfb0952 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -337,8 +337,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-472-formalizar-respuesta-inicio-formulario
-- Last commit: b7244e6 | 2026-10-24
+- Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
+- Last commit: 1812cd3 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -351,8 +351,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-472-formalizar-respuesta-inicio-formulario
-- Last commit: fbbc3f5 | 2026-10-24
+- Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
+- Last commit: 293a0f1 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

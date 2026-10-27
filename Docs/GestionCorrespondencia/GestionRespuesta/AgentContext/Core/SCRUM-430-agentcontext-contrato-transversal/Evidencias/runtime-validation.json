@@ -1,0 +1,139 @@
+{
+  "issueKey": "SCRUM-430",
+  "status": "passed",
+  "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
+  "testOutcome": "passed",
+  "sourceTrx": ".tmp/scrum430-results/scrum430-final.trx",
+  "sourceTrxSha256": "c025edc66bc1066773b50818d4ade2d4819a4a8569da5bb7954ab2e3d7a1d55a",
+  "counts": {
+    "total": 20,
+    "executed": 20,
+    "passed": 20,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "mysqlVersion": "5.1.37-community",
+  "httpEnvironment": "Kestrel Production; real controller, JSON serializer, scoped service/repository/engine and JWT middleware",
+  "authentication": "signed synthetic fixture identities validated by JwtBearer; actual project login additionally verified by existing-scrum294-live.json",
+  "testResults": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalErrorHttpTests.FaultInjection_UnknownAndSecondaryCauses_AreSanitizedBeforeAnyLengthLimit",
+      "outcome": "Passed",
+      "duration": "00:00:01.1430636"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalCompatibilityTests.Baseline_RealJwtHttpServiceRepositoryDatabase_PreservesLegacyContract",
+      "outcome": "Passed",
+      "duration": "00:00:01.2016906"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Identity_UsesScopeCabinetDocument_AndIsIndependentOfProviderOrActor",
+      "outcome": "Passed",
+      "duration": "00:00:00.0090750"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealPreparedStates_ReadyPartialStale_AndMalformedFragments_RemainConservative",
+      "outcome": "Passed",
+      "duration": "00:00:00.5838550"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.Production_RealHttp_ImmutableCalls_ExactSource_StableAliases_AndNodeConsumer",
+      "outcome": "Passed",
+      "duration": "00:00:01.9597248"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoNoTieneFiltros_RetornaErrorValidacion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0033334"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealDatabase_Revocation_Reindex_Delete_Expiry_AndTampering_DenyOldReferences",
+      "outcome": "Passed",
+      "duration": "00:00:00.8382520"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.LegacyMissingProvenance_OmittedFragments_AndEmpty_AreConservative",
+      "outcome": "Passed",
+      "duration": "00:00:00.4469037"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoReadModelVieneFailed_PublicaPartial",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013542"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Envelope_HasSameExplicitNames_ForLegacyAndWebSerializers(naming: null)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0354651"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextContractTests.Envelope_HasSameExplicitNames_ForLegacyAndWebSerializers(naming: CamelCase)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018318"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextReadRepositoryTests.SearchDocumentsAsync_UsaMultiValueFiltersParaIdsRespuesta",
+      "outcome": "Passed",
+      "duration": "00:00:00.0892040"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoUsuarioEsInvalido_RetornaErrorValidacion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0020526"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalErrorHttpTests.RealDatabaseFailedResult_AndEvidenceWriteFailure_ExposeControlledCauseInProduction",
+      "outcome": "Passed",
+      "duration": "00:00:00.4992431"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoIncluyeFlagsFalse_OmiteResumenYFragmentos",
+      "outcome": "Passed",
+      "duration": "00:00:00.0957847"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoReadModelNoTieneResultados_RetornaEmptySuccess",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015522"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.AgentContextHistoricalHttpTests.RealMigration_PreservesOtherData_AndRollbackBlocksPopulatedEvidence",
+      "outcome": "Passed",
+      "duration": "00:00:29.3827820"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoRequestEsNulo_RetornaErrorValidacion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007200"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextServiceTests.GetContextAsync_CuandoSoloTramiteDocumento_AplicaLimitesYAdvertencia",
+      "outcome": "Passed",
+      "duration": "00:00:00.0043149"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RespuestaHistoricalContextDependencyInjectionTests.AddRespuestaHistoricalContext_RegistraServiceYRepository",
+      "outcome": "Passed",
+      "duration": "00:00:00.0153882"
+    }
+  ],
+  "satelliteCommits": {
+    "DocuArchi.Api": "09a85c36e17d092633fca30c45d27803629e5adc",
+    "MiApp.DTOs": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+    "MiApp.Models": "970d3a2edeb5946c0136e9443199af6928461723",
+    "MiApp.Repository": "474760db66dad750a098ba4b4a33506c8f70f7d1",
+    "MiApp.Services": "16beeeac8e07177d7a13926d6591c05bd8aaeb98",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  },
+  "boundaries": {
+    "realE2E": "Node process -> Kestrel HTTP -> real service -> real Dapper engine -> owned MySQL databases",
+    "internalResolver": "validated JWT principal -> scoped internal resolver -> real MySQL, separate from HTTP endpoint",
+    "faultInjection": "only unknown/secondary-failure test replaces context read repository; not claimed as full E2E",
+    "legacyRegressions": "existing mock-based tests reported as regression, not E2E"
+  },
+  "limitations": [
+    "No production activation or DDL against project database",
+    "Current producer does not guarantee sourceVersion/extractionRef; incomplete provenance becomes partial/no common citations",
+    "No agent binding, OCR production, future providers or login certificate from isolated fixture"
+  ]
+}

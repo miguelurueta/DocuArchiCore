@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-430`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
+| DocuArchiCore | yes | implementation_required | coordinación y pruebas del contrato transversal | done | https://github.com/miguelurueta/DocuArchiCore/pull/746 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
+| MiApp.Services | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
+| MiApp.Repository | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
+| MiApp.Models | yes | implementation_required | contrato transversal con diff funcional | done | n/a | pending | implemented |
 
 ## Operating Rule
 
@@ -45,3 +45,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Refinamiento SCRUM-430
+
+Impacto de implementación previsto: Models, DTOs, Repository, Services y Api. Se promueven a implementation_required tras verificar los diffs funcionales; la secuencia está en design.md. Abstractions reutiliza sesiones sin código nuevo previsto. Documentación y traspasos propios en Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/. La continuación del flujo solicita implementación y pruebas E2E reales; los commits y resultados se registran en Traspaso-Repos.md.

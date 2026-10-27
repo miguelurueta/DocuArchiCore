@@ -1,0 +1,68 @@
+{
+  "issueKey": "SCRUM-430",
+  "recordedAtUtc": "2026-10-27T14:48:30.478343+00:00",
+  "kind": "planning_refinement_only",
+  "validation": {
+    "command": "openspec.cmd validate scrum-430-agente-redactor-respuesta-integracion --strict",
+    "exitCode": 0,
+    "result": "passed"
+  },
+  "diffCheck": "passed",
+  "localDocumentLinks": "passed",
+  "requirements": 8,
+  "scenarios": 24,
+  "atomicTasks": 35,
+  "complexity": {
+    "S": 13,
+    "M": 22,
+    "L": 0
+  },
+  "decisionsAndRequirementsCovered": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "promptReview": {
+    "result": "pass",
+    "blockers": 0,
+    "major": 0,
+    "scope": "Instructions in Prompt-Traspaso-Implementacion.md only; no runtime API certification",
+    "initialDesignCheck": "Design was first submitted to the enterprise prompt checker, which expects an executable prompt format. Final handoff prompt was created and corrected; design semantics reviewed separately."
+  },
+  "artifacts": [
+    {
+      "path": "openspec/changes/scrum-430-agente-redactor-respuesta-integracion/proposal.md",
+      "sha256": "64b395cbf0b0c3c990583d5265278d3bbb1ecd228f5a43e7f5ef9a15915fb34b"
+    },
+    {
+      "path": "openspec/changes/scrum-430-agente-redactor-respuesta-integracion/design.md",
+      "sha256": "c75626b0f6905ef4278eabd04807b729fc1532a0df9e8fad6e81c2e954f846a2"
+    },
+    {
+      "path": "openspec/changes/scrum-430-agente-redactor-respuesta-integracion/specs/jira-scrum-430/spec.md",
+      "sha256": "2e4ef42007aaa4736729179092b7751d252a4e7c0113e45013993389fe223509"
+    },
+    {
+      "path": "openspec/changes/scrum-430-agente-redactor-respuesta-integracion/tasks.md",
+      "sha256": "220ef859f2d2b6c5d4c0c281c408c9c9aab7adbbbc3183cd6147339a41fa5893"
+    },
+    {
+      "path": "openspec/changes/scrum-430-agente-redactor-respuesta-integracion/refinement.md",
+      "sha256": "4e093fa22b0e429c2cc90ef1063dd568292fdad6bd270f53e68af2209a4f120d"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Prompt-Traspaso-Implementacion.md",
+      "sha256": "1db5caa2c67a7b70133877f369914c1ffd18421159c40b8e3374e5e1d9a61137"
+    }
+  ],
+  "runtimeTestsExecuted": false,
+  "productCodeChanged": false,
+  "databaseMigrationExecuted": false,
+  "publicationReviewApproved": false,
+  "retentionAssumption": "Only references and hashes; old versions unavailable -> source_not_found. User can choose text snapshots before implementation and D-05 must then be revised."
+}

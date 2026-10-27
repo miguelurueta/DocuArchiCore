@@ -1,0 +1,61 @@
+{
+  "issueKey": "SCRUM-430",
+  "kind": "static_refinement_inventory",
+  "sourceDocument": "Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/Integracion-AgentContext-Respuestas-IA.md",
+  "sourceSha256": "1e0bb5fab8459dd635f9fb31a83668d326ec2d69d4b2932aa13c36749171a04d",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "commit": "b47f1650b7bea9cbe1ad2b56b160e5b1f1d9cfc4",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commit": "9b27158319669876fe46aeb87b6fc3fafb28afe6",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "commit": "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "MiApp.Models",
+      "commit": "dfb09529313bcdee0d96e3389afc00f5204932eb",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commit": "1812cd3603c809bab51845f48b0c74f40652b2c0",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "MiApp.Services",
+      "commit": "293a0f19fdb20b1be29d8ff88408fe6a4c63c4cb",
+      "access": "read_only_inspection"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "commit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "access": "read_only_inspection"
+    }
+  ],
+  "e2eInventory": {
+    "command": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-430 --format json",
+    "exitCode": 0,
+    "specificCoverageFound": false,
+    "reuse": [
+      "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+      "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js"
+    ],
+    "liveTestsExecuted": false
+  },
+  "taskCount": 35,
+  "complexity": {
+    "S": 13,
+    "M": 22,
+    "L": 0
+  },
+  "runtimeComplianceCertified": false,
+  "assumption": "reference-and-hash retention without text copies; revisit D-05 if user selects text snapshots"
+}
