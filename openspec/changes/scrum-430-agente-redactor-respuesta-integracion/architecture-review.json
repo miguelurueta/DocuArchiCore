@@ -122,15 +122,15 @@
         "status": "passed",
         "explanation": "Baseline HTTP preserves OK, CTX_HIST_FILTER_REQUIRED, PascalCase legacy data and 200/400/401; error tests verify stable public Code/UserMessage and correlated meta.RequestId.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
           "sha256": "6d75fa7dca51d980dab77c7923342f3a015bf8ea879eef623848dd5389448e00"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalCompatibilityTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalCompatibilityTests.cs",
           "sha256": "00575e25da5e95804ae34da5c3d8a3385cf4011a9dbfcb0bead6d202637528f5"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -141,15 +141,15 @@
         "status": "passed",
         "explanation": "Production HTTP observes Stage/Operation/TechnicalDetail; MYSQL_1054 read failure and MYSQL_1146 evidence-write failure retain verified provider code. Unknown primary does not invent TechnicalCode.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
           "sha256": "6d75fa7dca51d980dab77c7923342f3a015bf8ea879eef623848dd5389448e00"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -160,15 +160,15 @@
         "status": "passed",
         "explanation": "Real Dapper query failure returns Success=false with captured MySQL cause, propagated through repository AppError diagnostic to serialized HTTP. Fault injection verifies unknown primary remains authoritative over secondary timeout/rollback; evidence transaction captures rollback separately.",
         "code": {
-          "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/IRespuestaHistoricalContextReadRepository.cs",
           "sha256": "1860b4db8890a738a3af8b7f7d0d4fd9aca4548f1a8132857a1dc19a5845f6fa"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -179,15 +179,15 @@
         "status": "passed",
         "explanation": "Long canary primary contains password, SQL, absolute path and tail marker; neither HTTP nor captured application logs contains canaries. Controlled descriptions are selected before any output length limit; no raw provider message projection.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
           "sha256": "6d75fa7dca51d980dab77c7923342f3a015bf8ea879eef623848dd5389448e00"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -198,15 +198,15 @@
         "status": "passed",
         "explanation": "Assertions correlate scrum430-shared-request in meta.RequestId and Context failure logs, with stage, operation, errorCode, metaStatus, measured durationMs and usuarioId=1. Controller raw radicado logging removed; filters log only presence.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs",
           "sha256": "9240bd7b87060179da5752873d10f91e012ffdb17c9a7e8ab6745a1762e4f88b"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -217,15 +217,15 @@
         "status": "passed",
         "explanation": "Kestrel explicitly runs Production. Tests read serialized HTTP diagnostic metadata with known and unknown causes; output does not depend on development exception pages or console.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextErrorResponseFactory.cs",
           "sha256": "6d75fa7dca51d980dab77c7923342f3a015bf8ea879eef623848dd5389448e00"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -236,15 +236,15 @@
         "status": "passed",
         "explanation": "Inspected actual controller, PropertyNamingPolicy=null and existing Node consumer. Baseline preserves route, legacy properties, message and 200/400/401. No role-based 403 added. Existing full Program.cs E2E with actual login additionally passed, feature disabled, recorded separately.",
         "code": {
-          "path": "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextController.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/AgentContext/RespuestaHistoricalContextController.cs",
           "sha256": "4e43fafd8687799d5b7ebe2b719e2d41daabeb9078c964ccfc61deb28b4c52e1"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalCompatibilityTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalCompatibilityTests.cs",
           "sha256": "00575e25da5e95804ae34da5c3d8a3385cf4011a9dbfcb0bead6d202637528f5"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
@@ -255,20 +255,21 @@
         "status": "passed",
         "explanation": "Executed 20/20 tests with no skips, including real HTTP/MySQL known cause, failed result, controlled evidence-write failure, isolated source resolver and a separate deterministic unknown/secondary-failure injection. Node real HTTP consumer passed; existing actual-login E2E passed separately. No mock-based regression is labeled E2E.",
         "code": {
-          "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/Consulta/RespuestaHistoricalContextService.cs",
           "sha256": "9240bd7b87060179da5752873d10f91e012ffdb17c9a7e8ab6745a1762e4f88b"
         },
         "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalErrorHttpTests.cs",
           "sha256": "5b5059850fcede4c818fbd93afb4872e566b08265b90cf5f36af3db3b6a6a257"
         },
         "result": {
-          "path": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
+          "path": "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/runtime-validation.json",
           "sha256": "4a7a35775d1ded7e1c62e6f7fc1f5e6e1a39b1a2760d84310e0f77fa3eee3cdb"
         },
         "testCommand": "powershell -NoProfile -File .tmp/scrum430-run-tests.ps1 -Filter 'FullyQualifiedName~AgentContextHistorical|FullyQualifiedName~AgentContextContractTests|FullyQualifiedName~RespuestaHistoricalContextServiceTests|FullyQualifiedName~RespuestaHistoricalContextReadRepositoryTests|FullyQualifiedName~RespuestaHistoricalContextDependencyInjectionTests' -Label scrum430-final",
         "testOutcome": "passed"
       }
     ]
-  }
+  },
+  "evidenceWorkspaceNote": "apiErrorReview binds the actual reviewed checkout via absolute paths (per ERR norm); reviewedFiles retains repository-relative navigation. Source bytes and tested behavior are unchanged."
 }

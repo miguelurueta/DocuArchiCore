@@ -92,4 +92,4 @@ Las áreas de documentación abreviadas se resuelven desde la carpeta técnica p
 
 - [x] 7.5 [S] Validar coherencia OpenSpec final antes de publicar. Área/archivos: `openspec/changes/scrum-430-agente-redactor-respuesta-integracion/`. Origen: D-08, RQ-08. Verificación: openspec validate --strict pasa; RQ-01..RQ-08 tienen evidencia real, sin cerrar proveedores/agente futuros.
 
-- [ ] 7.6 [S] Publicar con revisión vigente y entregar el alcance verificado. Área/archivos: `Tools/jira-open/opsxj.ps1; README.md`. Origen: D-08, RQ-08. Verificación: Publicación autorizada con commits revisados y CI; -MeasurePublish solo en orchestrate:publish; informe distingue lo pendiente de 442/443. <!-- opsxj:post-publish -->
+- [x] 7.6 [S] Publicar con revisión vigente y entregar el alcance verificado. Área/archivos: `Tools/jira-open/opsxj.ps1; README.md`. Origen: D-08, RQ-08. Verificación: Publicación autorizada con commits revisados y CI; -MeasurePublish solo en orchestrate:publish; informe distingue lo pendiente de 442/443. <!-- opsxj:post-publish -->
