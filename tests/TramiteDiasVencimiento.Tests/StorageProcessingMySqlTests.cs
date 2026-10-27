@@ -35,6 +35,7 @@ public sealed class StorageProcessingMySqlFixture : IAsyncLifetime
         if (builder.Server is not ("localhost" or "127.0.0.1" or "::1" or "."))
             throw new InvalidOperationException("SCRUM450 tests require a local isolated server.");
         builder.Database = ""; builder.ConnectionTimeout = 5; builder.SslMode = MySqlSslMode.Disabled;
+        builder.AllowUserVariables = true;
         admin = builder.ConnectionString;
         using var connection = new MySqlConnection(admin);
         try { await connection.OpenAsync(); Version = await connection.ExecuteScalarAsync<string>("SELECT VERSION()") ?? ""; }
@@ -71,20 +72,20 @@ public sealed class StorageProcessingMySqlFixture : IAsyncLifetime
         await RunMigration(schema, "01-up-mysql51.sql");
         return result;
     }
-    public static async Task RunMigration(MySqlConnection connection, string file)
+    public static async Task RunMigration(MySqlConnection connection, string file, bool stopOnBlocked = true)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Docs", "DocumentProcessing", "IntegracionAlmacenamientoContextoSolicitud", "Core", "SCRUM-450-politica-identidad-persistencia", "Sql", file);
-        var delimiter = ";";
         var sql = new StringBuilder();
         foreach (var line in await File.ReadAllLinesAsync(path))
         {
             var trimmed = line.Trim();
             if (trimmed.StartsWith("--", StringComparison.Ordinal) || trimmed.Length == 0) continue;
-            if (trimmed.StartsWith("DELIMITER ", StringComparison.Ordinal)) { delimiter = trimmed[10..].Trim(); continue; }
             sql.AppendLine(line);
-            if (!trimmed.EndsWith(delimiter, StringComparison.Ordinal)) continue;
+            if (!trimmed.EndsWith(';')) continue;
             var statement = sql.ToString().TrimEnd();
-            await connection.ExecuteAsync(statement[..^delimiter.Length]);
+            var result = await connection.ExecuteScalarAsync<object>(statement[..^1]);
+            if (stopOnBlocked && result is string message && message.StartsWith("SCRUM450_", StringComparison.Ordinal))
+                throw new InvalidOperationException(message);
             sql.Clear();
         }
         if (sql.ToString().Trim().Length > 0) throw new InvalidOperationException("Incomplete migration statement.");
@@ -227,9 +228,51 @@ public sealed class StorageProcessingMySqlTests(StorageProcessingMySqlFixture fi
         await StorageProcessingMySqlFixture.RunMigration(connection, "01-up-mysql51.sql");
         var store = StorageProcessingMySqlFixture.Store(isolated);
         await Register(new StorageProcessingIntentRepository(store), Identity(NextId()), "rollback-guard");
-        var refusal = await Assert.ThrowsAsync<MySqlException>(() => StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql"));
-        Assert.Equal(1305, refusal.Number);
+        var refusal = await Assert.ThrowsAsync<InvalidOperationException>(() => StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql"));
+        Assert.Contains("SCRUM450_DOWN_BLOCKED", refusal.Message);
+        // A GUI that continues after the status result must still execute no DROP.
+        await StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql", stopOnBlocked: false);
+        Assert.Equal(7, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage_%'"));
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_docproc_storage_intent"));
         Assert.Equal(17, await connection.ExecuteScalarAsync<int>("SELECT id FROM unrelated_sentinel"));
+    }
+
+    [StorageProcessingMySqlFact]
+    public async Task Migration_RequiresCompatiblePredecessorsAndRollbackRefusesExternalReferences()
+    {
+        var isolated = await fixture.CreateDatabaseAsync();
+        using var connection = new MySqlConnection(isolated);
+        await connection.OpenAsync();
+        await connection.ExecuteAsync("CREATE TABLE unrelated_reference(id BIGINT UNSIGNED, FOREIGN KEY(id) REFERENCES ra_docproc_storage_policy(id)) ENGINE=InnoDB");
+        await StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql", stopOnBlocked: false);
+        Assert.Equal(7, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage_%'"));
+        await connection.ExecuteAsync("DROP TABLE unrelated_reference");
+        await StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql");
+        await connection.ExecuteAsync("DROP TABLE ra_docproc_artifact");
+        await connection.ExecuteAsync("CREATE TABLE ra_docproc_artifact(id BIGINT NOT NULL PRIMARY KEY) ENGINE=InnoDB");
+        var incompatible = await Assert.ThrowsAsync<MySqlException>(() => StorageProcessingMySqlFixture.RunMigration(connection, "01-up-mysql51.sql"));
+        Assert.Contains(incompatible.Number, new[] { 1005, 1215 });
+        // Plain DDL commits preceding CREATEs; preserve that partial schema for inspection.
+        Assert.Equal(5, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage_%'"));
+    }
+
+    [StorageProcessingMySqlFact]
+    public async Task Migration_RefusesExistingNamesAndIncompleteRollbackWithoutCreatingRoutines()
+    {
+        var isolated = await fixture.CreateDatabaseAsync();
+        using var connection = new MySqlConnection(isolated);
+        await connection.OpenAsync();
+        var refusal = await Assert.ThrowsAsync<MySqlException>(() => StorageProcessingMySqlFixture.RunMigration(connection, "01-up-mysql51.sql"));
+        Assert.Equal(1050, refusal.Number);
+        Assert.Equal(7, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage_%'"));
+        await StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql");
+        await connection.ExecuteAsync("CREATE TABLE ra_docproc_storage_policy(id INT PRIMARY KEY) ENGINE=InnoDB");
+        await connection.ExecuteAsync("INSERT INTO ra_docproc_storage_policy VALUES(17)");
+        var collision = await Assert.ThrowsAsync<MySqlException>(() => StorageProcessingMySqlFixture.RunMigration(connection, "01-up-mysql51.sql"));
+        Assert.Equal(1050, collision.Number);
+        await StorageProcessingMySqlFixture.RunMigration(connection, "02-down-empty-mysql51.sql", stopOnBlocked: false);
+        Assert.Equal(17, await connection.ExecuteScalarAsync<int>("SELECT id FROM ra_docproc_storage_policy"));
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME LIKE 'ra_docproc_storage_%'"));
+        Assert.Equal(0, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA=DATABASE()"));
     }
 }

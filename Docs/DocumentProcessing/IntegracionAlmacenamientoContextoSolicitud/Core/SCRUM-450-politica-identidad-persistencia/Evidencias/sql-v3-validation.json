@@ -1,0 +1,68 @@
+﻿{
+    "issueKey":  "SCRUM-450",
+    "kind":  "sql_v3_plain_create_table",
+    "recordedAtUtc":  "2026-10-27T13:37:41.3934374Z",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~StorageProcessing\u0027 --logger \u0027trx;LogFileName=scrum450-sql-v2.trx\u0027 --results-directory .tmp/scrum450-sql-v2-results --nologo -v quiet",
+    "environment":  "MySQL 5.1.37-community, isolated owned scrum450_test_\u003cGUID\u003e databases; no application database migration",
+    "outcome":  "passed",
+    "total":  85,
+    "passed":  85,
+    "failed":  0,
+    "skipped":  0,
+    "databaseTests":  [
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.GuardedRollback_PreservesUnrelatedDataAndRefusesPopulatedIntegration",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ConcurrentAdmission_IsUniqueAndScopeQueriesDoNotCrossBasesOrCabinets",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RefusesExistingNamesAndIncompleteRollbackWithoutCreatingRoutines",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.RetainedLinks_ProtectExistingJobsAndArtifactsFromCascadeDeletion",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Materialization_DeduplicatesCompleteContentAndPreservesAdmissionEvidence",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ManifestVersions_AndPolicyAuditRemainDurable",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RequiresCompatiblePredecessorsAndRollbackRefusesExternalReferences",
+                              "outcome":  "Passed"
+                          }
+                      ],
+    "files":  [
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/01-up-mysql51.sql",
+                      "sha256":  "6f11420b4b67d0fbc9c9d687cce7ea53ac2b86886d13a0a6c7fd918c183e616b"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/02-down-empty-mysql51.sql",
+                      "sha256":  "17d2763af0a286f4953ebf8c87bb369305695bc7a524e561ff37ddd4c8b37c76"
+                  },
+                  {
+                      "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                      "sha256":  "79efb1a2c57029faea966b85f2b996c600d42ca487faef0fc1b979d5cd87690d"
+                  }
+              ],
+    "supersedes":  "Simplifies up script to seven plain CREATE TABLE statements; v1 and v2 evidence remain historical.",
+    "apiErrorReview":  {
+                           "scope":  "not_applicable",
+                           "reason":  "SQL deployment scripts and test executor only; no HTTP contract or error producer changes"
+                       },
+    "limitations":  [
+                        "Select database and inspect existing tables and predecessor types before execution.",
+                        "Client must stop on SQL errors; nontransactional DDL can leave a partial schema.",
+                        "Rollback retains session-variable guards and requires one connection.",
+                        "Original user SQL client error was not supplied."
+                    ],
+    "definitionsMatchOriginal":  true
+}

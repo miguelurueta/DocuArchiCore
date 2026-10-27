@@ -1,0 +1,68 @@
+﻿{
+    "issueKey":  "SCRUM-450",
+    "kind":  "sql_v2_without_stored_routines",
+    "recordedAtUtc":  "2026-10-27T13:18:03.7568370Z",
+    "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~StorageProcessing\u0027 --logger \u0027trx;LogFileName=scrum450-sql-v2.trx\u0027 --results-directory .tmp/scrum450-sql-v2-results --nologo -v quiet",
+    "environment":  "MySQL 5.1.37-community, isolated owned scrum450_test_\u003cGUID\u003e databases; no application database migration",
+    "outcome":  "passed",
+    "total":  85,
+    "passed":  85,
+    "failed":  0,
+    "skipped":  0,
+    "databaseTests":  [
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RefusesExistingNamesAndIncompleteRollbackWithoutCreatingRoutines",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ManifestVersions_AndPolicyAuditRemainDurable",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Materialization_DeduplicatesCompleteContentAndPreservesAdmissionEvidence",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ConcurrentAdmission_IsUniqueAndScopeQueriesDoNotCrossBasesOrCabinets",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.GuardedRollback_PreservesUnrelatedDataAndRefusesPopulatedIntegration",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.RetainedLinks_ProtectExistingJobsAndArtifactsFromCascadeDeletion",
+                              "outcome":  "Passed"
+                          },
+                          {
+                              "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Migration_RequiresCompatiblePredecessorsAndRollbackRefusesExternalReferences",
+                              "outcome":  "Passed"
+                          }
+                      ],
+    "files":  [
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/01-up-mysql51.sql",
+                      "sha256":  "ea3cdfdadf4cfbba71082787adbf7ed7ab0fb1320956f35e7291806cbc217d4f"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/02-down-empty-mysql51.sql",
+                      "sha256":  "17d2763af0a286f4953ebf8c87bb369305695bc7a524e561ff37ddd4c8b37c76"
+                  },
+                  {
+                      "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                      "sha256":  "9150e772d4faaca2bd2d4391d614e66ff17a29ebcbad1dc22778e5d2d0500087"
+                  }
+              ],
+    "supersedes":  "Only SQL execution mechanism and its tests in v1; historical implementation-validation.json retained unchanged",
+    "apiErrorReview":  {
+                           "scope":  "not_applicable",
+                           "reason":  "SQL deployment scripts and test executor only; no HTTP contract or error producer changes"
+                       },
+    "limitations":  [
+                        "Exact user SQL client error was not supplied; the original incident is not reproduced.",
+                        "Execute complete scripts in a single session and inspect BLOCKED results.",
+                        "DDL is nontransactional; stop on SQL errors and use a maintenance window without concurrent writers.",
+                        "Prior architecture-review hashes describe v1; refresh review before publishing these changes."
+                    ],
+    "initialAttempt":  "Test driver rejected user variables; corrected with AllowUserVariables=true before successful rerun"
+}
