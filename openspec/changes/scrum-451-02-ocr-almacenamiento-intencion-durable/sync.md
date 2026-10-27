@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-451`) to decide exact
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | admision, confirmacion, reconciliacion y guardia OCR; hooks PDF/borrado y matriz de editor verificados | branch_created | pending | pending | implementing |
 | MiApp.Repository | yes | implementation_required | transaccion externa, cursor, cancelacion atomica y vinculo de version; commit propio | branch_created | pending | pending | implementing |
-| MiApp.Models | yes | implementation_required | contrato interno del conjunto esperado y opciones; sin migracion nueva | branch_created | pending | pending | implementing |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/137 | pending | in_review |
 
 ## Operating Rule
 
