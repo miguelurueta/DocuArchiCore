@@ -8,5 +8,5 @@
 
 ## Riesgos Residuales
 
-- Los fragmentos siguen siendo `List<string>` por compatibilidad; se agrega `FragmentId` a nivel documental cuando hay fragmentos, pero una migracion futura a fragmentos estructurados daria trazabilidad por fragmento individual.
-- La prueba E2E agregada es estatica y de contrato/codigo; un E2E live requiere dataset preparado en read model.
+- El DTO histórico conserva `List<string>`. Con SCRUM-430 habilitado, el lector admite además el formato estructurado persistido y conserva los IDs originales para citas comunes; sin versión/extracción verificable devuelve contexto parcial sin esas citas. El productor actual todavía no garantiza esa procedencia completa. Véanse [riesgos y activación de SCRUM-430](../../../Core/SCRUM-430-agentcontext-contrato-transversal/09-Riesgos-Y-Compatibilidad.md).
+- Las pruebas originales de contrato/código son estáticas. La E2E live con login real se ejecutó posteriormente y pasó durante SCRUM-430, con el flag apagado; el bloque nuevo se verificó por separado con datos sintéticos aislados. Véase [verificación posterior](07-Pruebas.md#verificación-posterior-de-compatibilidad--scrum-430).

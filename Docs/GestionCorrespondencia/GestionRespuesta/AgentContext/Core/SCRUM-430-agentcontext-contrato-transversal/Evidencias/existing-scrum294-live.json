@@ -1,0 +1,38 @@
+{
+  "issueKey": "SCRUM-430",
+  "scenarioReusedFrom": "SCRUM-294",
+  "testPath": "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+  "testSha256": "559f676263cbe6e5706d648d2a57e0529810052b43856734e3cde8b4c51eefe6",
+  "runtime": "full DocuArchi.Api Program.cs; Production; actual project-configured database",
+  "authentication": "actual login via existing auth.js and configured credentials; no fabricated JWT",
+  "featureEnabled": false,
+  "counts": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "durationMs": 2602.7349,
+  "command": "node --test --test-reporter=tap Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+  "environmentVariables": {
+    "RUN_SCRUM294_LIVE_E2E": "1",
+    "E2E_BASE_URL": "local loopback API; ephemeral process"
+  },
+  "prerequisites": "Existing .env and config.local.json resolved privately; worker processes disabled; no indexing/extraction/DDL performed",
+  "outcome": {
+    "endpoint": "/api/GestionCorrespondencia/respuestas/contexto-historico",
+    "statusCode": 200,
+    "contextStatus": "partial",
+    "respuestas": 1,
+    "documentos": 6,
+    "fuentes": 7,
+    "sourceCoverage": {
+      "truncated": false,
+      "fragmentosOmitidos": false,
+      "resumenOmitido": false,
+      "afirmacionesSinSoporte": true
+    }
+  },
+  "sourceEvidence": "Tools/e2e-agent/reports/scrum-294-context-history-tool-calling-live/evidence-2026-10-27T16-05-21-595Z.json",
+  "scopeLimitation": "Validates historical compatibility with feature disabled. Enabled extension and exact source resolver validated separately in isolated real MySQL/HTTP tests."
+}

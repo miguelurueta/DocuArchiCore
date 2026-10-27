@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-430",
+  "satellites": [
+    {
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/136",
+      "number": 136,
+      "mergeSha": "e12c39c8dd39d27a8372573cc05cd4938ae80e2f",
+      "mergedAt": "2026-10-27T18:57:10Z",
+      "repo": "MiApp.Models",
+      "reviewedHead": "970d3a2edeb5946c0136e9443199af6928461723"
+    },
+    {
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/202",
+      "number": 202,
+      "mergeSha": "53bc203679225026e41a078ccf72617923d12952",
+      "mergedAt": "2026-10-27T18:58:35Z",
+      "repo": "MiApp.DTOs",
+      "reviewedHead": "373868c8d92629c67238296a0bacb7cfc364f2a6"
+    },
+    {
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/215",
+      "number": 215,
+      "mergeSha": "270427c0029427872e0d70e9daafdd818b2e21e5",
+      "mergedAt": "2026-10-27T19:20:28Z",
+      "repo": "MiApp.Repository",
+      "reviewedHead": "474760db66dad750a098ba4b4a33506c8f70f7d1"
+    },
+    {
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/326",
+      "number": 326,
+      "mergeSha": "926bdd517ebaa142b606039a0f3e50b898b9ba2f",
+      "mergedAt": "2026-10-27T19:58:38Z",
+      "repo": "MiApp.Services",
+      "reviewedHead": "16beeeac8e07177d7a13926d6591c05bd8aaeb98"
+    },
+    {
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/253",
+      "number": 253,
+      "mergeSha": "790423269cd8bb0fe41b3803c489d09520017018",
+      "mergedAt": "2026-10-27T19:58:50Z",
+      "repo": "DocuArchi.Api",
+      "reviewedHead": "09a85c36e17d092633fca30c45d27803629e5adc"
+    }
+  ],
+  "integrationValidation": {
+    "runId": 40542955035,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40542955035",
+    "headSha": "b0a05d3dfb691ff95b8edf19f18fb3e5ad6d488c",
+    "conclusion": "success",
+    "scope": "Immutable final integration unit compiled/tested seven manifest SHAs; exact satellite source heads checked before normal merges; required PR checks and server merge protections honored."
+  },
+  "localAcceptance": "20/20 passed, no skips; actual-login existing E2E additionally 1/1 passed",
+  "productionActivated": false,
+  "databaseDdlOnProject": false
+}

@@ -1,0 +1,1 @@
+Fixtures de contrato vacío. Solicitud y solicitante solo fijan la forma común; no acreditan implementaciones de esos proveedores. Los datos con citas se preparan explícitamente en AgentContext430Fixture con procedencia sintética y se verifican por HTTP/DB reales.

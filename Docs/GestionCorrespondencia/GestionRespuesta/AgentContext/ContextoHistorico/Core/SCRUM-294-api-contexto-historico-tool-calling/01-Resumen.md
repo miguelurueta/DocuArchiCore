@@ -27,6 +27,10 @@ Endurecer la API existente `POST api/GestionCorrespondencia/respuestas/contexto-
 
 `Docs/Architecture/GestionRespuesta/Respuestas/AgentContext/ContextoHistorico/API-Contexto-Historico-ToolCalling.md`
 
+## Evolución compatible SCRUM-430
+
+La API existente incorpora una extensión opcional y diagnóstico seguro. El [contrato vigente](05-Contratos-Api.md) enlaza la [implementación SCRUM-430](../../../Core/SCRUM-430-agentcontext-contrato-transversal/README.md), donde se conservan sus cambios, migración, commits y evidencias. El contexto y los resultados originales de SCRUM-294 permanecen como antecedentes.
+
 ## Contexto Del Ticket
 
 El contexto del ticket quedo separado por tema en:

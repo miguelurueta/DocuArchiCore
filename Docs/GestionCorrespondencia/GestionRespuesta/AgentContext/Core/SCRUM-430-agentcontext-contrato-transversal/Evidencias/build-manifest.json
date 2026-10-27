@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "30718ff2765b7a9b27ac2898e78f9d5af943a10f",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-430-agente-redactor-respuesta-integracion"
+    },
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "09a85c36e17d092633fca30c45d27803629e5adc",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-430-agente-redactor-respuesta-integracion"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-430-agente-redactor-respuesta-integracion"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "970d3a2edeb5946c0136e9443199af6928461723",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-430-agente-redactor-respuesta-integracion"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "474760db66dad750a098ba4b4a33506c8f70f7d1",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-430-agente-redactor-respuesta-integracion"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "16beeeac8e07177d7a13926d6591c05bd8aaeb98",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-430-agente-redactor-respuesta-integracion"
+      }
+    }
+  ]
+}
