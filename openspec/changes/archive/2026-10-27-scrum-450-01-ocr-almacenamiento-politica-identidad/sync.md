@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-450`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/252 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/DocuArchi.Api/pull/252 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | Contrato público futuro documentado sin DTO ejecutable | n/a | n/a | n/a | n_a |
-| MiApp.Services | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Services/pull/325 | pending | merged |
-| MiApp.Repository | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Repository/pull/214 | pending | merged |
-| MiApp.Models | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Models/pull/135 | pending | merged |
+| MiApp.Services | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Services/pull/325 | done | archived |
+| MiApp.Repository | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Repository/pull/214 | done | archived |
+| MiApp.Models | yes | implementation_required | implementación verificada y CI remoto aprobado | done | https://github.com/miguelurueta/MiApp.Models/pull/135 | done | archived |
 
 ## Operating Rule
 
