@@ -1,6 +1,6 @@
 # SCRUM-451 — Intención durable y confirmación física
 
-Estado: implementación funcional verificada en commits propios de Models, Repository, Services, API y coordinador. Publicación secuencial pendiente de sus gates/dependencias; sin activación productiva. Reconstrucción: build/API PASS, resultado global WARN por advertencias advisory del workspace.
+Estado: implementación funcional verificada en commits propios de Models, Repository, Services, API y coordinador. Publicación secuencial iniciada con Models PR 137; CI remoto bloqueado por facturación/límite de Actions y consumidores pendientes; sin activación productiva. Reconstrucción: build/API PASS, resultado global WARN por advertencias advisory del workspace.
 
 Antecedente independiente: [SCRUM-450](../SCRUM-450-politica-identidad-persistencia/README.md). No se modifican sus evidencias históricas.
 
@@ -22,3 +22,5 @@ Documentación ampliada (reemplaza la numeración interna 01..06):
 - Diagramas: [casos](Diagramas/01-Casos-De-Uso.md), [secuencia](Diagramas/02-Secuencia.md), [estados](Diagramas/03-Estados.md), [clases](Diagramas/04-Clases.md).
 
 La reconstrucción previa del baseline terminó WARN con build y API PASS; no demuestra intención atómica, recuperación, mutaciones ni cumplimiento HTTP Production. No reutilizar evidencia en caché vinculada a otros tickets.
+
+[Estado de publicación y CI](Estado-Publicacion-CI.md): 29/30 tareas, PR Models 137 y coordinador 748; sin merge ni activación productiva.
