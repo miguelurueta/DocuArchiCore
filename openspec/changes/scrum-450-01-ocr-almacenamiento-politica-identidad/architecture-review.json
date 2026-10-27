@@ -2,8 +2,8 @@
     "skill":  "backend-architecture-review",
     "standard":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
     "reviewedBy":  "Codex",
-    "reviewedAtUtc":  "2026-10-27T11:33:56.7921729Z",
-    "commitSha":  "662a5c8472e69d84554cb515893342e1cfca93ca",
+    "reviewedAtUtc":  "2026-10-27T12:25:35.2447823Z",
+    "commitSha":  "27c9416fbccd659a89a6856802c1ee3679dc4fe8",
     "status":  "passed",
     "verdict":  "approved",
     "requiredE2E":  false,
@@ -133,10 +133,8 @@
                            "scope":  "not_applicable"
                        },
     "residualRisks":  [
-                          "No production schema or deployment certification; DB tests use isolated databases and minimal compatible preexisting job/artifact schema.",
-                          "DocumentProcessing:StorageIntegration:BaseScopes must be configured consistently before the resolver is used; absent mapping fails closed.",
-                          "No retry/backfill/admin API or complete extraction E2E in this phase.",
-                          "Preexisting build warnings remain outside this change.",
-                          "Remote publication and CI/merge remain pending; local validation does not certify them."
+                          "No production database deployment or OCR activation; migration tests use an isolated minimal compatible predecessor schema.",
+                          "Retry/backfill and query APIs are contracts for later phases.",
+                          "Preexisting compiler warnings remain outside this change."
                       ]
 }
