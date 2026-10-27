@@ -23,3 +23,5 @@ El escenario Node `Tools/e2e-agent/test/scrum430AgentContext.live.e2e.test.js` s
 La prueba marcada FaultInjection reemplaza solo el repositorio de lectura para reproducir una causa desconocida y un fallo secundario de rollback de manera determinista; conserva HTTP real. Se reporta como prueba de contrato con inyección de fallos, separada del E2E real. Las regresiones previas usan mocks; tampoco se presentan como E2E.
 
 Resultados sanitizados, comandos, hashes y clasificación de fronteras: Evidencias/runtime-validation.json. La reconstrucción inicial validateOnly y el inventario del refinamiento no se usan como evidencia E2E.
+
+Reconstrucción final de los siete commits inmutables: manifiesto, restore y build PASS, cero errores. [Reporte](Evidencias/reconstruction-final.json); [snapshot](Evidencias/build-manifest.json). La validación HTTP no se atribuye al build. Las dos pruebas estáticas Node originales de SCRUM-294 también pasaron; permanecen separadas del E2E live.

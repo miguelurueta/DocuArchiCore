@@ -77,7 +77,7 @@ Las áreas de documentación abreviadas se resuelven desde la carpeta técnica p
 
 - [x] 6.5 [S] Ejecutar regresiones históricas y composición. Área/archivos: `tests/TramiteDiasVencimiento.Tests/RespuestaHistoricalContextServiceTests.cs; RespuestaHistoricalContextReadRepositoryTests.cs; RespuestaHistoricalContextDependencyInjectionTests.cs`. Origen: D-08, RQ-08. Verificación: Pruebas previas pasan junto a las nuevas; registrar comandos y resultados sanitizados, distinguir mocks de DB/HTTP.
 
-- [ ] 6.6 [S] Ejecutar reconstrucción final de manifiesto y compilación integrada. Área/archivos: `Tools/jira-open/workspace-reconstruct.ps1; build-manifest.json`. Origen: D-08, RQ-08. Verificación: Snapshot inmutable de commits finales compila; validateOnly no se presenta como E2E HTTP.
+- [x] 6.6 [S] Ejecutar reconstrucción final de manifiesto y compilación integrada. Área/archivos: `Tools/jira-open/workspace-reconstruct.ps1; build-manifest.json`. Origen: D-08, RQ-08. Verificación: Snapshot inmutable de commits finales compila; validateOnly no se presenta como E2E HTTP.
 
 
 ## 7. Documentación, revisión y entrega
@@ -86,10 +86,10 @@ Las áreas de documentación abreviadas se resuelven desde la carpeta técnica p
 
 - [x] 7.2 [S] Registrar traspasos y commits reales de los repos impactados. Área/archivos: `Traspaso-Repos.md; sync.md; orchestration-state.json`. Origen: D-08, RQ-08. Verificación: Cada traspaso incluye ERR-01..08, rutas de evidencia y commits; promover traceability_only solo al existir diff funcional.
 
-- [ ] 7.3 [M] Revisar arquitectura y evidencia ejecutada por cada requisito ERR. Área/archivos: `architecture-review.json; Evidencias/`. Origen: D-07, RQ-07. Verificación: Ocho entradas passed solo tras inspección de código y ejecución, con hashes/comando/resultado vigentes; no vale prompt-review o build.
+- [x] 7.3 [M] Revisar arquitectura y evidencia ejecutada por cada requisito ERR. Área/archivos: `architecture-review.json; Evidencias/`. Origen: D-07, RQ-07. Verificación: Ocho entradas passed solo tras inspección de código y ejecución, con hashes/comando/resultado vigentes; no vale prompt-review o build.
 
 - [x] 7.4 [S] Verificar activación y rollback compatible en pruebas. Área/archivos: `09-Riesgos-Y-Compatibilidad.md; tests/TramiteDiasVencimiento.Tests/AgentContextHistoricalHttpTests.cs`. Origen: D-08, RQ-08. Verificación: Flag false omite extensión, true con configuración válida funciona y reversión no borra evidencia.
 
-- [ ] 7.5 [S] Validar coherencia OpenSpec final antes de publicar. Área/archivos: `openspec/changes/scrum-430-agente-redactor-respuesta-integracion/`. Origen: D-08, RQ-08. Verificación: openspec validate --strict pasa; RQ-01..RQ-08 tienen evidencia real, sin cerrar proveedores/agente futuros.
+- [x] 7.5 [S] Validar coherencia OpenSpec final antes de publicar. Área/archivos: `openspec/changes/scrum-430-agente-redactor-respuesta-integracion/`. Origen: D-08, RQ-08. Verificación: openspec validate --strict pasa; RQ-01..RQ-08 tienen evidencia real, sin cerrar proveedores/agente futuros.
 
 - [ ] 7.6 [S] Publicar con revisión vigente y entregar el alcance verificado. Área/archivos: `Tools/jira-open/opsxj.ps1; README.md`. Origen: D-08, RQ-08. Verificación: Publicación autorizada con commits revisados y CI; -MeasurePublish solo en orchestrate:publish; informe distingue lo pendiente de 442/443. <!-- opsxj:post-publish -->

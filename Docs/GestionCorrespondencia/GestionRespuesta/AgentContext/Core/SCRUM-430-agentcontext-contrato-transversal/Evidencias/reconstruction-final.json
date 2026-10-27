@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "reconstructionRunId": "7f2a77302d81481499b5f9eea4768216",
+  "manifestDigest": "sha256:76d9fff439a6cec50101f3a2aa3376a8d8718a111d8c134ad61c07745d96a2f4",
+  "materializedHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "30718ff2765b7a9b27ac2898e78f9d5af943a10f"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "09a85c36e17d092633fca30c45d27803629e5adc"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "373868c8d92629c67238296a0bacb7cfc364f2a6"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "970d3a2edeb5946c0136e9443199af6928461723"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "474760db66dad750a098ba4b4a33506c8f70f7d1"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "16beeeac8e07177d7a13926d6591c05bd8aaeb98"
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "command": "powershell -NoProfile -File Tools/jira-open/workspace-reconstruct.ps1 -ManifestPath Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/build-manifest.json -WorkspaceRoot D:/imagenesda/scrum430-integration-30718ff2 -NonInteractive",
+  "restore": "PASS",
+  "build": "PASS",
+  "buildDurationMs": 31603,
+  "manifest": "PASS",
+  "apiValidation": "SKIPPED",
+  "note": "Build/manifest is not HTTP E2E. Independent executed HTTP/DB and full-login E2E results are in runtime-validation.json and existing-scrum294-live.json."
+}

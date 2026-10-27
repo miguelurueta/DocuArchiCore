@@ -13,7 +13,10 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Contrato transversal SCRUM-430 con diff funcional y aceptación HTTP/MySQL real",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Services",
+        "MiApp.DTOs"
+      ],
       "branch": "scrum-430-agente-redactor-respuesta-integracion",
       "pr": {
         "url": "n/a",
@@ -21,7 +24,7 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -43,7 +46,13 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "orquestador openspec central",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
       "branch": "scrum-430-agente-redactor-respuesta-integracion",
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/746",
@@ -51,7 +60,7 @@
         "state": "pr_created"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -138,7 +147,7 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -160,7 +169,11 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Contrato transversal SCRUM-430 con diff funcional y aceptación HTTP/MySQL real",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
       "branch": "scrum-430-agente-redactor-respuesta-integracion",
       "pr": {
         "url": "n/a",
@@ -168,7 +181,7 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -190,7 +203,9 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Contrato transversal SCRUM-430 con diff funcional y aceptación HTTP/MySQL real",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models"
+      ],
       "branch": "scrum-430-agente-redactor-respuesta-integracion",
       "pr": {
         "url": "n/a",
@@ -198,7 +213,7 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -228,7 +243,7 @@
         "state": "not_required"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",

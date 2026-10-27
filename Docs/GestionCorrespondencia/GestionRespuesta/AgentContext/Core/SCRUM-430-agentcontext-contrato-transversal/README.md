@@ -1,6 +1,6 @@
 # SCRUM-430 — Contrato transversal AgentContext
 
-Estado: implementación terminada y aceptación local real de 20 pruebas sin omisiones; revisión/publicación en curso. Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-430. Coordinador: PR 746.
+Estado: implementación terminada y aceptación local real de 20 pruebas sin omisiones; reconstrucción integrada y revisión final registradas; publicación en curso. Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-430. Coordinador: PR 746.
 
 Índice: [resumen](01-Resumen.md), [requisitos](02-Modelo-De-Requerimientos.md), [cambios técnicos](03-Cambios-Tecnicos.md), [funciones](04-Funciones.md), [contratos API](05-Contratos-Api.md), [frontend](06-Documento-Tecnico-Frontend.md), [pruebas](07-Pruebas.md), [observabilidad](08-Observabilidad.md), [riesgos](09-Riesgos-Y-Compatibilidad.md), [traspasos](Traspaso-Repos.md).
 
