@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-10-27T23:36:35Z",
+    "updatedAtUtc":  "2026-10-27T23:36:35Z",
+    "issueKey":  "SCRUM-451",
+    "changeName":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+    "commitSha":  "00bcc4ff1c376d9cd591ab0b9d0cdb1f21b7d6de",
+    "source":  "executed reconstruct/API run 17a6ecf01c8b4676a9d248d12bfae935; reviewed source unchanged; Swagger PASS",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "workspace_guard",
+                       "scope":  "changed_only",
+                       "status":  "PASS",
+                       "source":  "executed workspace-guard strict ChangedOnly; evidence in SCRUM-451 Docs",
+                       "generatedAtUtc":  "2026-10-27T23:36:32Z",
+                       "commitSha":  "00bcc4ff1c376d9cd591ab0b9d0cdb1f21b7d6de"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "executed reconstruct run 17a6ecf01c8b4676a9d248d12bfae935; all reviewed source unchanged; see workspace-reconstruct-final.json",
+                       "generatedAtUtc":  "2026-10-27T23:36:33Z",
+                       "commitSha":  "00bcc4ff1c376d9cd591ab0b9d0cdb1f21b7d6de"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "executed reconstruct/API run 17a6ecf01c8b4676a9d248d12bfae935; reviewed source unchanged; Swagger PASS",
+                       "generatedAtUtc":  "2026-10-27T23:36:35Z",
+                       "commitSha":  "00bcc4ff1c376d9cd591ab0b9d0cdb1f21b7d6de"
+                   }
+               ]
+}
