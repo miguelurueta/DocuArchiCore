@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-451`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | DI modular y reconciliacion en hosted existente; implementacion fijada en commit propio | branch_created | pending | pending | implementing |
-| DocuArchiCore | yes | implementation_required | orquestacion, pruebas y documentacion SCRUM-451; 27 de 30 tareas verificadas | created | https://github.com/miguelurueta/DocuArchiCore/pull/748 | pending | implementing |
+| DocuArchiCore | yes | implementation_required | orquestacion, pruebas y documentacion SCRUM-451; 29 de 30 tareas verificadas | created | https://github.com/miguelurueta/DocuArchiCore/pull/748 | pending | implementing |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |

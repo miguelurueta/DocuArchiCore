@@ -11,6 +11,6 @@ La especificación normativa y escenarios se mantienen en `openspec/changes/scru
 | RQ-05 independencia OCR | Enabled=false omite trabajo nuevo; confirmación posterior no altera éxito | E2E real con integración deshabilitada, worker detenido y ejecutables OCR inexistentes; guardado HTTP 200 |
 | RQ-06 inconsistencia derivada | confirmación por archivos y XML propio, independiente del resultado del índice de expediente | fallo del índice cubierto en fase física; DB/archivos reales bloquean falta de XML propio y confirman sin exigir índice derivado |
 | RQ-07 vigencia | hooks de reemplazo/borrado y guardia OCR por job/vínculo/manifiesto | ejecutor PDF real invalida contenido; borrado invalida registro ausente; matriz de editor y límites en Mutaciones-Y-Recuperacion.md |
-| RQ-08 errores | factory existente extendida y causa controlada | HTTP Production y consumidor React; revisión final por norma pendiente |
+| RQ-08 errores | factory existente extendida y causa controlada | HTTP Production y consumidor React; revisión final por norma y cinco pruebas HTTP finales aprobadas |
 | RQ-09 capas/DI | componentes existentes y servicio scoped | DI resuelve dentro del scope y rechaza raíz; hosted recorre dos ticks con scopes nuevos y cursor |
-| RQ-10 trazabilidad | carpeta propia, tareas y evidencia por SHA | publicación y commits finales pendientes |
+| RQ-10 trazabilidad | carpeta propia, tareas y evidencia por SHA | commits identificados, reconstrucción build/API PASS; publicación secuencial pendiente |

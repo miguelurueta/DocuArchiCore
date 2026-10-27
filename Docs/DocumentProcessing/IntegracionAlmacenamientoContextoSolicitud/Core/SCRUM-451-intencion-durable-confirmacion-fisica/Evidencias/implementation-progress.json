@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-451",
   "generatedAtUtc": "2026-10-27T23:10:42.983737+00:00",
-  "status": "functional_validation_passed_pending_final_flow",
+  "status": "implementation_verified_pending_ordered_publication",
   "productionActivated": false,
   "satelliteCommits": {
     "MiApp.Models": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
@@ -122,49 +122,57 @@
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
       "sha256": "b7bec70737c1562c5e070c4408417a803e7ce3e32ad0e18080627a090953eb4c",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingRecoveryMySqlTests.cs",
       "sha256": "7f2087964a0c30ad2efadf76405c456fc817a466619030999611df377638dbf5",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageDeleteTransactionCoordinatorTests.cs",
       "sha256": "6403b6f1c21eb9a8609cf09ba25ff75117a42db4671ebe50c6f4fba0d0e86b3b",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
       "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHostedTests.cs",
       "sha256": "522c765199d8c9d6386d3431a152bfec2f2a8f1ed1bad23b57bbf145b7190f2c",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
       "sha256": "30795f101ba7617f700bb82b1517db95eeb2fd73555a8d56a4d9b626716fe8a9",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
       "sha256": "c33319eab443e13d22aad4e18b83fb4ff4fbbcc43f07a81880ac08720eca8b50",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     },
     {
       "repo": "DocuArchiCore",
       "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorTests.cs",
       "sha256": "a544aeb0d3325b0dfeb80d076e08abc38f9993f1d433870e64649c0c5261be70",
-      "commitState": "pending_coordinator_commit"
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
     }
   ],
   "runs": [
@@ -318,10 +326,16 @@
     "sha256": "98ecc84582aecb995c731e34f9d3d966441a9e3e491233d22c3c4e291444869d"
   },
   "reactConsumer": {
+    "issueKey": "SCRUM-451",
+    "command": "npm.cmd test -- src/modules/almacenamientoDocumental/services/almacenamientoDocumentalUpload.service.test.ts",
+    "workingDirectory": "D:/imagenesda/React/DocuArchiCore.react",
+    "observedAt": "2026-10-27T18:26:49-05:00",
+    "framework": "Vitest 4.0.18",
     "passed": 21,
     "failed": 0,
-    "command": "npm.cmd test -- src/modules/almacenamientoDocumental/services/almacenamientoDocumentalUpload.service.test.ts",
-    "codeChanged": false
+    "duration": "1.93s",
+    "consumerSha256": "9042a329f890e1d4c2efbb3998f7cdbbeb5ea5a8fb04c91d08fc789d519d691f",
+    "note": "Observed actual CLI result; no React source changed by SCRUM-451."
   },
   "manualOcr": {
     "documentId": 10050,
@@ -336,5 +350,19 @@
     "No universal Office mutation invalidation or automatic replacement processing",
     "No throughput benchmark; rollout remains disabled by default"
   ],
-  "priorFailures": "See historical notes in 07-Pruebas.md and ocr-manual-failed-attempts.json; final TRX outcomes are passing."
+  "priorFailures": "See historical notes in 07-Pruebas.md and ocr-manual-failed-attempts.json; final TRX outcomes are passing.",
+  "tasks": {
+    "complete": 29,
+    "pending": 1,
+    "total": 30
+  },
+  "finalReconstruction": {
+    "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/workspace-reconstruct-final.json",
+    "sha256": "4065ce4e38903be2ddb4356e3404e737fdd399f99c7249d0f0358502781340c9",
+    "globalStatus": "WARN",
+    "build": "PASS",
+    "api": "PASS",
+    "errors": 0
+  },
+  "strictChangedOnlyGuard": "PASS"
 }
