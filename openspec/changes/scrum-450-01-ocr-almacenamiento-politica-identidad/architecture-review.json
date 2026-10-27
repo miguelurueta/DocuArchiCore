@@ -1,0 +1,142 @@
+﻿{
+    "skill":  "backend-architecture-review",
+    "standard":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedBy":  "Codex",
+    "reviewedAtUtc":  "2026-10-27T11:33:56.7921729Z",
+    "commitSha":  "662a5c8472e69d84554cb515893342e1cfca93ca",
+    "status":  "passed",
+    "verdict":  "approved",
+    "requiredE2E":  false,
+    "scope":  {
+                  "repositories":  [
+                                       "DocuArchiCore",
+                                       "MiApp.Models",
+                                       "MiApp.Repository",
+                                       "MiApp.Services",
+                                       "DocuArchi.Api"
+                                   ],
+                  "publicContractChanged":  false,
+                  "issueKey":  "SCRUM-450",
+                  "productionActivated":  false,
+                  "databaseSchemaChanged":  true
+              },
+    "findings":  [
+
+                 ],
+    "checks":  {
+                   "retention":  "passed: database restricts deletion of referenced jobs/artifacts; audit references survive release",
+                   "persistence":  "passed: InnoDB migration and guarded rollback tested on local MySQL 5.1.37, parameterized existing engine, atomic policy audit, unique admission/content and conditional revision",
+                   "e2e":  "not_required_for_phase: inventory found no ticket-specific scenario; complete OCR/storage flow belongs to later phases",
+                   "scopeBoundaries":  "passed: no new HTTP endpoints, DTOs, storage trigger, extraction worker or production activation",
+                   "layering":  "passed: pure domain invariants in Models, Dapper persistence in Repository, contextual policy resolution in Services, modular DI only in Api",
+                   "identity":  "passed: cabinet processing independent of user, explicit stable base mapping, canonical metadata and cross-scope DB filters",
+                   "tests":  "passed: 123 focal/regression tests, including five real DB tests; test command compiled all referenced projects",
+                   "dependencyInjection":  "passed: internal scoped dependencies resolve without extra hosted service"
+               },
+    "evidence":  {
+                     "sha256":  "35892b6b4ce059a8bc18a62095ba553bcf50b18641398468a4beb4cc62c71bc5",
+                     "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Evidencias/implementation-validation.json"
+                 },
+    "reviewedRepositories":  {
+                                 "value":  [
+                                               {
+                                                   "repo":  "MiApp.Models",
+                                                   "commit":  "dfb09529313bcdee0d96e3389afc00f5204932eb",
+                                                   "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                               },
+                                               {
+                                                   "repo":  "MiApp.Repository",
+                                                   "commit":  "1812cd3603c809bab51845f48b0c74f40652b2c0",
+                                                   "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                               },
+                                               {
+                                                   "repo":  "MiApp.Services",
+                                                   "commit":  "293a0f19fdb20b1be29d8ff88408fe6a4c63c4cb",
+                                                   "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                               },
+                                               {
+                                                   "repo":  "DocuArchi.Api",
+                                                   "commit":  "9b27158319669876fe46aeb87b6fc3fafb28afe6",
+                                                   "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                               }
+                                           ],
+                                 "Count":  4
+                             },
+    "reviewedFiles":  [
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs",
+                              "sha256":  "312a2f721c0d9b3dd1392d0165ee8587f73ba26e91b86793e532c78a14e877de"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentStateMachine.cs",
+                              "sha256":  "4450b65785f2bcc77b792c744ad401a982378ee852ff7405b92faa02bd48e87f"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingManifestVersion.cs",
+                              "sha256":  "9e4c5d0b61b2fe39358abbaffe9988b2f0931468a4fd30f56a1f0087585751ed"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+                              "sha256":  "a11c8ceeabf282dae00a07d1fc17cd04de6c25298681110535c0084b7313c885"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingExtractionLinkRepository.cs",
+                              "sha256":  "7303f30acc1cf4e939588dd378c4a85b0aa0f34f88325b432bbb47bf8b45f5a1"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+                              "sha256":  "645444eef20dda9c2a9ef3a48ba1a053bc4a927ca9a394b502fccdf78a1d59d8"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingManifestRepository.cs",
+                              "sha256":  "9788db9b9203f4553b6eed562c6f4831fe0c5aed47b43a0fc752c9d12c7b863c"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyRepository.cs",
+                              "sha256":  "13435686dc7a918c079281eafef9acdfb1a8f46f5038a9e1b70aceba3983f8fe"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+                              "sha256":  "2081afb63d42542a1a94c2e5189d971dbbcbd04de0fe4c232b1b6ffd706e55f2"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIdentity.cs",
+                              "sha256":  "671be3e701a5e5f884ad09f2501ccc45032af5006cde8561420851ca7d96a056"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs",
+                              "sha256":  "07fddf415af1f0de6b137e2809419ae87f0f16034855758abb0adba202963f57"
+                          },
+                          {
+                              "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+                              "sha256":  "6053e3170f6d9c540355c7ede4c92d922029a2d9f4bf9aa890ef2edd1c1692be"
+                          },
+                          {
+                              "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+                              "sha256":  "5aaf728c5b0818e8b803a4fb5f8c76ea119f9c748c4074e8b652fad255891be5"
+                          },
+                          {
+                              "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                              "sha256":  "cb1e2d9ede0dab2e0a0cd50a1aa5aa78073e5dd522b5a2c55d701fc02d9e43e3"
+                          },
+                          {
+                              "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/01-up-mysql51.sql",
+                              "sha256":  "304db432ebd0dd64f4f01d3e222b28836814223d7b7f8c7bf6718ffc2fdbda28"
+                          },
+                          {
+                              "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/02-down-empty-mysql51.sql",
+                              "sha256":  "073209b7d44d2d16346704a0fa66b08390aa7ed9c15cb97ab0a705a85501fd94"
+                          }
+                      ],
+    "apiErrorReview":  {
+                           "reason":  "New internal storage processing components are not invoked by existing HTTP controllers. Api diff is modular DI registration only; no existing HTTP contract or error producer changes. No ERR-01..08 runtime compliance is claimed for future operational APIs; those phases must verify serialized Production responses, cause propagation, sanitization, correlation and compatibility.",
+                           "scope":  "not_applicable"
+                       },
+    "residualRisks":  [
+                          "No production schema or deployment certification; DB tests use isolated databases and minimal compatible preexisting job/artifact schema.",
+                          "DocumentProcessing:StorageIntegration:BaseScopes must be configured consistently before the resolver is used; absent mapping fails closed.",
+                          "No retry/backfill/admin API or complete extraction E2E in this phase.",
+                          "Preexisting build warnings remain outside this change.",
+                          "Remote publication and CI/merge remain pending; local validation does not certify them."
+                      ]
+}
