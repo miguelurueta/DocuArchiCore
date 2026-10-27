@@ -1,0 +1,741 @@
+﻿{
+    "issue":  "SCRUM-450",
+    "kind":  "implementation_local_verification",
+    "recordedAtUtc":  "2026-10-27T11:30:06.1477438Z",
+    "testCommand":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~StorageProcessing|FullyQualifiedName~DocumentProcessingOcrIntegrationTests|FullyQualifiedName~OcrDependencyInjectionTests|FullyQualifiedName~OcrConfigurationResolverTests|FullyQualifiedName~DocumentProcessingOcrTextReadServiceTests\u0027 --logger \u0027trx;LogFileName=scrum450-focal.trx\u0027 --results-directory .tmp/scrum450-test-results --nologo -v quiet",
+    "prerequisite":  "Explicit local SCRUM450_TEST_ADMIN_CONNECTION; never include credentials in evidence",
+    "outcome":  "passed",
+    "total":  123,
+    "passed":  123,
+    "failed":  0,
+    "skipped":  0,
+    "database":  {
+                     "version":  "5.1.37-community",
+                     "provider":  "MySQL",
+                     "isolation":  "new local databases scrum450_test_\u003cGUID\u003e, removed by owned-name guard",
+                     "minimalPredecessorSchema":  true,
+                     "existingApplicationDataModified":  false,
+                     "integrationTestCount":  5,
+                     "dockerUsed":  false
+                 },
+    "e2eInventory":  {
+                         "exitCode":  0,
+                         "command":  "npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope SCRUM-450 --format json",
+                         "finding":  "No ticket-specific scenario; phase verified through domain, DI and real DB; full extraction E2E belongs to later phases"
+                     },
+    "boundaries":  {
+                       "ocrActivated":  false,
+                       "storageDispatchAdded":  false,
+                       "perUserProcessingRestriction":  false,
+                       "newPublicEndpoints":  false,
+                       "existingHttpContractsChanged":  false
+                   },
+    "repositories":  {
+                         "value":  [
+                                       {
+                                           "repo":  "MiApp.Models",
+                                           "commit":  "dfb09529313bcdee0d96e3389afc00f5204932eb",
+                                           "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                       },
+                                       {
+                                           "repo":  "MiApp.Repository",
+                                           "commit":  "1812cd3603c809bab51845f48b0c74f40652b2c0",
+                                           "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                       },
+                                       {
+                                           "repo":  "MiApp.Services",
+                                           "commit":  "293a0f19fdb20b1be29d8ff88408fe6a4c63c4cb",
+                                           "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                       },
+                                       {
+                                           "repo":  "DocuArchi.Api",
+                                           "commit":  "9b27158319669876fe46aeb87b6fc3fafb28afe6",
+                                           "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                       }
+                                   ],
+                         "Count":  4
+                     },
+    "files":  [
+                  {
+                      "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingCanonicalIdentity.cs",
+                      "sha256":  "312a2f721c0d9b3dd1392d0165ee8587f73ba26e91b86793e532c78a14e877de"
+                  },
+                  {
+                      "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentStateMachine.cs",
+                      "sha256":  "4450b65785f2bcc77b792c744ad401a982378ee852ff7405b92faa02bd48e87f"
+                  },
+                  {
+                      "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingManifestVersion.cs",
+                      "sha256":  "9e4c5d0b61b2fe39358abbaffe9988b2f0931468a4fd30f56a1f0087585751ed"
+                  },
+                  {
+                      "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+                      "sha256":  "a11c8ceeabf282dae00a07d1fc17cd04de6c25298681110535c0084b7313c885"
+                  },
+                  {
+                      "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingExtractionLinkRepository.cs",
+                      "sha256":  "7303f30acc1cf4e939588dd378c4a85b0aa0f34f88325b432bbb47bf8b45f5a1"
+                  },
+                  {
+                      "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+                      "sha256":  "645444eef20dda9c2a9ef3a48ba1a053bc4a927ca9a394b502fccdf78a1d59d8"
+                  },
+                  {
+                      "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingManifestRepository.cs",
+                      "sha256":  "9788db9b9203f4553b6eed562c6f4831fe0c5aed47b43a0fc752c9d12c7b863c"
+                  },
+                  {
+                      "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyRepository.cs",
+                      "sha256":  "13435686dc7a918c079281eafef9acdfb1a8f46f5038a9e1b70aceba3983f8fe"
+                  },
+                  {
+                      "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+                      "sha256":  "2081afb63d42542a1a94c2e5189d971dbbcbd04de0fe4c232b1b6ffd706e55f2"
+                  },
+                  {
+                      "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIdentity.cs",
+                      "sha256":  "671be3e701a5e5f884ad09f2501ccc45032af5006cde8561420851ca7d96a056"
+                  },
+                  {
+                      "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPolicyResolver.cs",
+                      "sha256":  "07fddf415af1f0de6b137e2809419ae87f0f16034855758abb0adba202963f57"
+                  },
+                  {
+                      "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+                      "sha256":  "6053e3170f6d9c540355c7ede4c92d922029a2d9f4bf9aa890ef2edd1c1692be"
+                  },
+                  {
+                      "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+                      "sha256":  "5aaf728c5b0818e8b803a4fb5f8c76ea119f9c748c4074e8b652fad255891be5"
+                  },
+                  {
+                      "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                      "sha256":  "cb1e2d9ede0dab2e0a0cd50a1aa5aa78073e5dd522b5a2c55d701fc02d9e43e3"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/01-up-mysql51.sql",
+                      "sha256":  "304db432ebd0dd64f4f01d3e222b28836814223d7b7f8c7bf6718ffc2fdbda28"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Sql/02-down-empty-mysql51.sql",
+                      "sha256":  "073209b7d44d2d16346704a0fa66b08390aa7ed9c15cb97ab0a705a85501fd94"
+                  }
+              ],
+    "tests":  [
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMachine_RequiresPhysicalConfirmationAndRealCompletion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0004079"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrConfigurationResolverTests.ResolveAsync_UsaFallbackCuandoNoHayPerfilDb",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.4813772"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0006211"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000068"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000106"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"processing\", expected: \"processing\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000041"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: \"enabled\", cabinetMode: \"inherit\", expected: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000498"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000047"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000049"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000072"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.ReconstructTextFromChunksAsync_ReconstruyeSinDuplicarOverlap",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0016037"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000133"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000072"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ManifestVersions_AndPolicyAuditRemainDurable",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1085464"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.StoredDocument_ConResolverConfigurado_ResuelveRutaFisicaSegura",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0074579"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000760"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"cancelled\", expected: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000031"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_PhysicalImage_RouteaAOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0015960"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetFullTextAsync_LeePlainTextDesdeRutaPortable",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0110211"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"queued\", expected: \"queued\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000027"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"failed\", expected: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0004499"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_PauseDoesNotCancelRunningWorkAndLimitsCannotExceedProfile",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0006593"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000041"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.IdentityResolver_UsesConfiguredBaseAndCanonicalMetadataWithoutUser",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.2824011"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: null, cabinetMode: null, expected: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000088"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: null, cabinetMode: \"enabled\", expected: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000619"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_Office_PropagaRequestedOutput",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0088838"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.GuardedRollback_PreservesUnrelatedDataAndRefusesPopulatedIntegration",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:20.1561193"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"dotx\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0010278"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000037"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000092"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0001566"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetChunksAsync_ValidaPaginaYTamano(page: 0, pageSize: 10, expectedCode: \"DOCPROC_OCR_CHUNK_PAGE_INVALID\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0040167"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"docm\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0009145"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000050"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000066"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: \"enabled\", cabinetMode: \"enabled\", expected: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0111607"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"csv\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0009956"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrDependencyInjectionTests.AddDocumentProcessing_RegistraIntegracionOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1931064"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0001362"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrConfigurationResolverTests.CreatePreparedJobAsync_PersisteSnapshotSinEjecutarOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0398355"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000049"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000140"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000106"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000102"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000034"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrDependencyInjectionTests.AddDocumentProcessing_RegistraHostedWorkerProductivo",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0005404"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"xlsm\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0014606"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"tsv\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0009622"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000078"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000281"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000088"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000124"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.Materialization_DeduplicatesCompleteContentAndPreservesAdmissionEvidence",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0795854"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000126"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000064"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000074"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0008187"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrConfigurationResolverTests.ResolveAsync_ConservaPoliticaPdfaEnSnapshot",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0009202"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000139"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000056"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000301"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Composition_RegistersScopedInternalModuleWithoutAdditionalWorker",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0256896"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"unexpected\", expected: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000041"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.ReconstructTextFromChunksAsync_DetectaHuecoDeIndice",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0056402"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrConfigurationResolverTests.ResolveAsync_UsaPerfilDbActivo",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0011921"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000065"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000151"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000148"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.CanonicalIdentity_UsesIndependentReferenceVectorAndSeparatesScopes",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0046959"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.ExtractionIdentity_ChangesWithProfileAndExtractorButNotRequestOrUser",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0117613"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_SyncPequeno_EjecutaWorker",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0043461"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000155"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000128"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000072"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_PhysicalPdf_CreaDocprocJobYEncolaOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0024757"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"failed\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000131"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000097"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"low_quality\", expected: \"low_quality\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000154"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.StoredDocument_SinResolverConfigurado_FallaControlado",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0016149"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetChunksAsync_PaginaOrdenadaPorChunkIndex",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0061421"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrConfigurationResolverTests.ResolveAsync_PerfilSolicitadoInactivoNoSeUsaYActivaFallback",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0008542"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"ready\", expected: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000025"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"dispatched\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000073"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Manifest_IsCompleteOrderedAndRejectsDuplicateOrInvalidInput",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0043290"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetChunksAsync_ValidaPaginaYTamano(page: 1, pageSize: 201, expectedCode: \"DOCPROC_OCR_CHUNK_PAGE_SIZE_INVALID\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0014844"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000036"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"rtf\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0011408"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000097"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.ConcurrentAdmission_IsUniqueAndScopeQueriesDoNotCrossBasesOrCabinets",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1695705"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeDocx_EncolaOfficeSinInvocarOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1615663"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_OfficeScrum314Extensions_EncolaOfficeSinInvocarOcr(extension: \"dotm\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0007900"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000381"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.CreateJob_SyncGrande_QuedaEnColaYNoBloquea",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0025917"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000136"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrWorkerCoordinator_Ready_ActualizaDocprocYReflejaArtefactos",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0038673"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"ready\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000060"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000067"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1771912"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000119"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000049"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000251"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000131"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000147"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: \"disabled\", cabinetMode: \"inherit\", expected: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000077"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: \"disabled\", cabinetMode: \"enabled\", expected: True)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0005149"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"completed\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000123"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"ready\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000050"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000094"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetFullTextAsync_SinPlainText_RetornaErrorControlado",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0016419"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingMySqlTests.RetainedLinks_ProtectExistingJobsAndArtifactsFromCascadeDeletion",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1660121"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000048"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.Policy_DefaultInheritanceAndOverride(baseMode: \"enabled\", cabinetMode: \"disabled\", expected: False)",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000085"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"waiting_physical_confirmation\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000181"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"failed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000070"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"cancelled\", to: \"completed\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000373"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrIntegrationTests.OcrProcessorStatusMapper_MapeaEstadosEsperados(ocrStatus: \"retry_pending\", expected: \"retry_pending\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1786474"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"waiting_physical_confirmation\", to: \"cancelled\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000067"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.OcrDependencyInjectionTests.AddRespuestaHistoricalContext_RegistraServiciosOcr",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0917550"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"paused\", to: \"obsolete\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000067"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.DocumentProcessingOcrTextReadServiceTests.GetFullTextAsync_RelativePathEscape_RetornaErrorControlado",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.1931896"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"dispatched\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000131"
+                  },
+                  {
+                      "name":  "TramiteDiasVencimiento.Tests.StorageProcessingDomainTests.StateMatrix_IsExhaustive(from: \"obsolete\", to: \"paused\")",
+                      "outcome":  "Passed",
+                      "duration":  "00:00:00.0000127"
+                  }
+              ]
+}

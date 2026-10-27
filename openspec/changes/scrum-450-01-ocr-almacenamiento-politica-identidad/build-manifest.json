@@ -1,0 +1,75 @@
+﻿{
+    "schemaVersion":  1,
+    "catalogVersion":  "2026.06.07",
+    "solution":  "DocuArchiCore.sln",
+    "validationProfiles":  [
+                               "backend",
+                               "docs"
+                           ],
+    "coordinator":  {
+                        "repo":  "DocuArchiCore",
+                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                        "sha":  "8869b672b00ce69256a4dee2bcbfd6d533b4d8af",
+                        "snapshotKind":  "functional_commit",
+                        "source":  {
+                                       "selection":  "approved_integration_branch",
+                                       "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                   }
+                    },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                             "sha":  "9b27158319669876fe46aeb87b6fc3fafb28afe6",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                        }
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                             "sha":  "54db5c79a96b2b9956a82db42f16eb7dd3993ff4",
+                             "source":  {
+                                            "selection":  "merged_base",
+                                            "branch":  "main"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                             "sha":  "dfb09529313bcdee0d96e3389afc00f5204932eb",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                             "sha":  "1812cd3603c809bab51845f48b0c74f40652b2c0",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                        }
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                             "sha":  "293a0f19fdb20b1be29d8ff88408fe6a4c63c4cb",
+                             "source":  {
+                                            "selection":  "approved_integration_branch",
+                                            "branch":  "scrum-450-01-ocr-almacenamiento-politica-identidad"
+                                        }
+                         }
+                     ]
+}

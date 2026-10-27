@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-10-21 17:25:38 -05:00
+- Updated: 2026-10-26 19:35:08 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -19,7 +19,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 - DocuArchi.Api
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: scrum-422-implementacion-cerrar-radicado
+  - Branch: scrum-472-formalizar-respuesta-inicio-formulario
   - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
 - DocuArchi.Api.scrum205-local
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
@@ -27,7 +27,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: scrum-426-expediente-corregir-control-error
+  - Branch: scrum-450-01-ocr-almacenamiento-politica-identidad
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
@@ -39,19 +39,19 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: scrum-422-implementacion-cerrar-radicado
+  - Branch: scrum-472-formalizar-respuesta-inicio-formulario
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: scrum-422-implementacion-cerrar-radicado
+  - Branch: scrum-472-formalizar-respuesta-inicio-formulario
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: scrum-422-implementacion-cerrar-radicado
+  - Branch: scrum-472-formalizar-respuesta-inicio-formulario
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: scrum-422-implementacion-cerrar-radicado
+  - Branch: scrum-472-formalizar-respuesta-inicio-formulario
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias
