@@ -1,0 +1,67 @@
+{
+  "issueKey": "SCRUM-450",
+  "checkedAtUtc": "2026-10-27T13:40:55.8120558Z",
+  "configuredSource": "../DocuArchi.Api/appsettings.json:MySqlConnection_DA",
+  "database": [
+    {
+      "database_name": "docuarchi",
+      "server_version": "5.1.37-community"
+    }
+  ],
+  "access": "read_only_metadata_queries",
+  "matches": true,
+  "tables": [
+    {
+      "table": "ra_docproc_storage_policy",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_policy_audit",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_manifest",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_manifest_file",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_intent",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_extraction_link",
+      "matches": true,
+      "differences": []
+    },
+    {
+      "table": "ra_docproc_storage_retention_reference",
+      "matches": true,
+      "differences": []
+    }
+  ],
+  "predecessorColumns": [
+    {
+      "TABLE_NAME": "ra_docproc_artifact",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "ENGINE": "InnoDB"
+    },
+    {
+      "TABLE_NAME": "ra_docproc_job",
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "ENGINE": "InnoDB"
+    }
+  ],
+  "leftoverRoutines": [],
+  "scope": "Table engine, collation and ownership comments; column order/types/nullability/defaults/collations/auto increment; declared index columns/uniqueness/prefix/type and foreign key targets/actions. No document or application row content read.",
+  "differences": []
+}

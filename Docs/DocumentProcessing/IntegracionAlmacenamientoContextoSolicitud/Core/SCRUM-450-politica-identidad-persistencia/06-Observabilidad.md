@@ -33,12 +33,14 @@ Esta configuración no habilita OCR. Sin política, el resultado es deshabilitad
 ## Despliegue y rollback
 
 1. Inventariar esquema real, tipos InnoDB/unsigned BIGINT de jobs/artefactos y colisiones de nombres.
-2. Aplicar 01-up-mysql51.sql a la base seleccionada mediante herramienta que respete DELIMITER.
+2. Aplicar 01-up-mysql51.sql a la base seleccionada. Contiene siete CREATE TABLE directos; no utiliza rutinas, variables, PREPARE ni delimitador especial. Comprobar previamente los requisitos del paso 1 y configurar el cliente para detenerse ante errores.
 3. Desplegar componentes aditivos Models -> Repository -> Services -> Api. No hay endpoints o disparadores nuevos.
 4. Ante incidente, conservar documentos/jobs/evidencias. La reversión de binarios no requiere borrar tablas.
 5. 02-down-empty-mysql51.sql solo acepta las siete tablas propias, completas y vacías, sin dependencias externas. Ante datos se niega; exige plan explícito de preservación.
 
-MySQL 5.1 no tiene SIGNAL ni DDL transaccional. Las guardas abortan mediante CALL a procedimiento inexistente con nombre descriptivo (error 1305). Una aplicación parcial debe inspeccionarse y reanudarse manualmente; no reejecutar con IF NOT EXISTS para adoptar objetos desconocidos. No deshabilitar FOREIGN_KEY_CHECKS.
+MySQL 5.1 no tiene SIGNAL ni DDL transaccional. El alta simplificada ejecuta DDL directo y una falla puede dejar tablas creadas parcialmente; detenerse e inventariar antes de reanudar. No reejecutar con IF NOT EXISTS para adoptar objetos desconocidos. El rollback conserva SET/PREPARE/EXECUTE y devuelve SCRUM450_DOWN_BLOCKED sin ejecutar DROP cuando fallan las comprobaciones iniciales. Ejecutar el rollback entero en la misma sesión y revisar esos resultados. No deshabilitar FOREIGN_KEY_CHECKS. Ejecutar durante una ventana sin escrituras ni cambios concurrentes de esquema: las comprobaciones y el DDL no son atómicos.
+
+La corrección de ejecución manual y sus verificaciones se registran en [Sql/README.md](Sql/README.md). Las evidencias v1 conservadas describen el script anterior con procedimientos; no acreditan los bytes de v2.
 
 Las pruebas usan exclusivamente bases nuevas scrum450_test_<GUID> del servidor local; su fixture valida nombres creados por la ejecución antes de eliminarlas. No modifica tablas de la base configurada de la aplicación.
 

@@ -1,0 +1,57 @@
+﻿{
+    "issueKey":  "SCRUM-450",
+    "checkedOn":  "2026-10-27",
+    "coordinatorHead":  "515d7b5cbdca01f294129af28769c317b0bf2bf4",
+    "implementationPrs":  {
+                              "DocuArchiCore":  "https://github.com/miguelurueta/DocuArchiCore/pull/743",
+                              "DocuArchi.Api":  "https://github.com/miguelurueta/DocuArchi.Api/pull/252",
+                              "MiApp.Services":  "https://github.com/miguelurueta/MiApp.Services/pull/325",
+                              "MiApp.Repository":  "https://github.com/miguelurueta/MiApp.Repository/pull/214",
+                              "MiApp.Models":  "https://github.com/miguelurueta/MiApp.Models/pull/135"
+                          },
+    "implementationPrsObservedState":  "merged",
+    "remoteIntegration":  {
+                              "url":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40503663337",
+                              "headSha":  "515d7b5cbdca01f294129af28769c317b0bf2bf4",
+                              "conclusion":  "success",
+                              "observedPassedSteps":  [
+                                                          "Reconstruct manifest workspace",
+                                                          "Run canonical local preflight",
+                                                          "Build backend profile",
+                                                          "Publish immutable remote attestation",
+                                                          "Evaluate immutable validation gate"
+                                                      ],
+                              "command":  "gh run view 40503663337 --repo miguelurueta/DocuArchiCore --json conclusion,headSha,jobs",
+                              "doesNotCertifyLocalSwaggerExecution":  true
+                          },
+    "reviewEvidenceIntegrity":  {
+                                    "reviewedFiles":  16,
+                                    "hashMismatches":  0,
+                                    "implementationEvidenceHashMatches":  true,
+                                    "note":  "Compared checkout bytes to architecture-review.json; integrity check does not replace runtime tests. Historical 123-test results remain in implementation-validation.json."
+                                },
+    "openSpec":  {
+                     "command":  "openspec.cmd validate scrum-450-01-ocr-almacenamiento-politica-identidad --strict",
+                     "outcome":  "passed",
+                     "artifacts":  "all_done",
+                     "pendingTasks":  0,
+                     "reviewConfirmedForStatusInvocation":  true
+                 },
+    "apiErrorReview":  {
+                           "scope":  "not_applicable",
+                           "reason":  "Phase adds internal components and modular DI only; existing review declares no HTTP contract or error producer changes. Future APIs retain ERR-01..ERR-08 obligations."
+                       },
+    "statusAfterSyncCorrection":  "WARN",
+    "remainingWarning":  "Shared local validation evidence belongs to SCRUM-472 and an earlier commit; it is not accepted as SCRUM-450 execution evidence. Remote integration results above are recorded separately without relabeling local checks.",
+    "nextAction":  "Review and merge archive PR 744 after CI; then resume orchestrated archive for remote verification and Jira closure.",
+    "archivePrepared":  true,
+    "jiraTransitionPerformed":  false,
+    "archivePr":  "https://github.com/miguelurueta/DocuArchiCore/pull/744",
+    "syncedRequirements":  11,
+    "workspaceGuard":  {
+                           "mode":  "strict",
+                           "errors":  0,
+                           "warnings":  391,
+                           "exitCode":  0
+                       }
+}
