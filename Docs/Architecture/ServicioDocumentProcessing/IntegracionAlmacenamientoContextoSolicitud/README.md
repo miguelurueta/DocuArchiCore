@@ -8,6 +8,8 @@ Almacenamiento confirmado -> intención durable -> DocumentProcessing en segundo
 
 ## Orden obligatorio
 
+Implementación de fase 1: [SCRUM-450 — política, identidad y persistencia](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/README.md). Allí se registra la decisión posterior del usuario de gobernar el procesamiento automático por gabinete sin restricción individual, los commits revisados y las pruebas locales. Este enlace no declara desplegadas las fases posteriores.
+
 | Orden | Prompt | Capa | Entrega |
 |---|---|---|---|
 | 1 | [01-politica-identidad-persistencia.md](01-politica-identidad-persistencia.md) | Backend / SQL | Política por base y gabinete, identidad versionada y modelo durable. |

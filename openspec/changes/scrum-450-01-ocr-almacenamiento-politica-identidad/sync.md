@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-450`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | no | no_code_change | contrato futuro documentado sin DTO ejecutable | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
+| MiApp.Repository | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
+| MiApp.Models | yes | implementation_required | código SCRUM-450 verificado; commit local | pending | pending | pending | local_ready |
 
 ## Operating Rule
 
@@ -45,3 +45,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Evidencia local
+
+Commits/hashes: carpeta técnica SCRUM-450/Evidencias/implementation-validation.json. Norma y obligaciones ERR-01..08 en Traspaso-Repos.md. Ramas creadas localmente sin ejecutar opsxj:new satélite; ese campo permanece pending. No hay PR satélite remoto todavía.

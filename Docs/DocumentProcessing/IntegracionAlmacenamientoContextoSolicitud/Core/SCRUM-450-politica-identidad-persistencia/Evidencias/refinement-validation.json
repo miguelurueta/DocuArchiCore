@@ -1,0 +1,57 @@
+﻿{
+    "change":  "scrum-450-01-ocr-almacenamiento-politica-identidad",
+    "kind":  "planning_validation_only",
+    "recordedAtUtc":  "2026-10-26T22:41:58.8264411Z",
+    "taskCount":  39,
+    "completedTaskCount":  7,
+    "decisionCount":  9,
+    "functionalRequirementCount":  9,
+    "scenarioCount":  28,
+    "readmeLocalLinksVerified":  12,
+    "validation":  {
+                       "output":  "Change \u0027scrum-450-01-ocr-almacenamiento-politica-identidad\u0027 is valid",
+                       "exitCode":  0,
+                       "command":  "openspec.cmd validate scrum-450-01-ocr-almacenamiento-politica-identidad --strict"
+                   },
+    "diffCheck":  {
+                      "command":  "git diff --check",
+                      "exitCode":  0
+                  },
+    "productCodeImplemented":  false,
+    "databaseTestsExecuted":  false,
+    "openDependencies":  [
+                             "D-02: regla de autorización documental y fuente estable organización/base",
+                             "D-08: autorización de contratos futuros depende de D-02",
+                             "Entorno DB aislado compatible para aceptación real"
+                         ],
+    "files":  [
+                  {
+                      "path":  "openspec/changes/scrum-450-01-ocr-almacenamiento-politica-identidad/design.md",
+                      "sha256":  "5cda4713722cb27bc0a25f7d99800c5e68d526e40c7304ec8e05dade204044e9"
+                  },
+                  {
+                      "path":  "openspec/changes/scrum-450-01-ocr-almacenamiento-politica-identidad/proposal.md",
+                      "sha256":  "bffa8f71e2eb8fe18f40c213fe7f80b727be46d6e43d5fc2b2fcd92067ff38c5"
+                  },
+                  {
+                      "path":  "openspec/changes/scrum-450-01-ocr-almacenamiento-politica-identidad/specs/jira-scrum-450/spec.md",
+                      "sha256":  "53cc1cd680535f7314678658a4dbdd5f9aa2e0404186ccfbcac2c8022c10cf4d"
+                  },
+                  {
+                      "path":  "openspec/changes/scrum-450-01-ocr-almacenamiento-politica-identidad/tasks.md",
+                      "sha256":  "b68ee8d52c4a2f905f7144d627fc9a70c5930d68c0a845c566aa690cd8f8b01b"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/02-Cambios-Tecnicos.md",
+                      "sha256":  "ec007588023d751f510ca70edd834b8a05fbdb50755aade0b655651d2a9e960d"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/04-Contratos.md",
+                      "sha256":  "7d20364199e14593198270080784db29098b05cb43dd5d549f486a3328be7761"
+                  },
+                  {
+                      "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/Diagramas/03-Estados.md",
+                      "sha256":  "9b0edc0ddf07f6bf9c629feb8ca033cd3c31894b03c07a1c314e63e0973c7ce1"
+                  }
+              ]
+}
