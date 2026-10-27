@@ -7,6 +7,7 @@ using MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Physical;
 using MiApp.Services.Service.GestorDocumental.EliminarDocumento.Transaction;
 using Microsoft.Extensions.Logging;
 using Moq;
+using MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests
@@ -52,17 +53,22 @@ namespace TramiteDiasVencimiento.Tests
                     tx.Object))
                 .ReturnsAsync(1);
 
+            var processing = new Mock<IStorageProcessingAdmissionService>();
+            processing.Setup(x=>x.RevalidateAfterMutationAsync("DA","GAB1",99,It.IsAny<string>(),default))
+                .Callback(()=>tx.Verify(x=>x.Commit(),Times.Once()))
+                .Returns(Task.CompletedTask);
             var sut = new StorageDeleteTransactionCoordinator(
                 dbFactory.Object,
                 writeRepo.Object,
                 Mock.Of<IWorkflowDeleteRelationRepository>(),
                 Mock.Of<IStorageRouteRepository>(),
                 Mock.Of<IStorageFolderLegacyPolicy>(),
-                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>());
+                Mock.Of<ILogger<StorageDeleteTransactionCoordinator>>(), processing.Object);
 
             var result = await sut.ExecuteAsync(BuildContext());
 
             Assert.True(result.Success);
+            processing.Verify(x=>x.RevalidateAfterMutationAsync("DA","GAB1",99,It.IsAny<string>(),default),Times.Once());
             Assert.Equal("DELETE_DB_OK", result.Code);
             Assert.NotNull(result.MutationReport);
             Assert.True(result.MutationReport!.DbCommitSuccess);

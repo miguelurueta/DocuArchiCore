@@ -1,0 +1,16 @@
+{
+  "issueKey": "SCRUM-451",
+  "phaseBeforeAndAfter": "planning",
+  "reason": "Reconcile the generic traceability-only defaults with the explicitly applied implementation design before publication. No validation status, merge result or CI outcome is promoted.",
+  "authorization": "User applied the proposed SCRUM-451 implementation tasks and requested continuation of the flow. Functional impact in these four satellites is explicit in design.md/refinement.md/tasks-proposed.md.",
+  "originalState": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/orchestration-plan-initial.json",
+  "originalSha256": "a5f7ec496456a7b95c86d49fb3135c10c24f3575220027497330e1aad5f7194a",
+  "currentStateSha256": "4f7b0db41c9a0625b162a14a213749f107c5618de903d8090b5969ac179ce8e3",
+  "implementationRepos": [
+    "MiApp.Models",
+    "MiApp.Repository",
+    "MiApp.Services",
+    "DocuArchi.Api",
+    "DocuArchiCore"
+  ]
+}

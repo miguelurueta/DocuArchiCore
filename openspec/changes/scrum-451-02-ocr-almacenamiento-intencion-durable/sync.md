@@ -12,16 +12,18 @@ Use this template at the start of each Jira ticket (`SCRUM-451`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | DI modular y reconciliacion en hosted existente; implementacion fijada en commit propio | branch_created | pending | pending | implementing |
+| DocuArchiCore | yes | implementation_required | orquestacion, pruebas y documentacion SCRUM-451; 27 de 30 tareas verificadas | created | https://github.com/miguelurueta/DocuArchiCore/pull/748 | pending | implementing |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | admision, confirmacion, reconciliacion y guardia OCR; hooks PDF/borrado y matriz de editor verificados | branch_created | pending | pending | implementing |
+| MiApp.Repository | yes | implementation_required | transaccion externa, cursor, cancelacion atomica y vinculo de version; commit propio | branch_created | pending | pending | implementing |
+| MiApp.Models | yes | implementation_required | contrato interno del conjunto esperado y opciones; sin migracion nueva | branch_created | pending | pending | implementing |
 
 ## Operating Rule
+
+Clasificacion refinada en design.md/refinement.md. Los cuatro satelites tienen commits funcionales propios, identificados en Evidencias/reviewed-satellite-commits.json de la documentacion SCRUM-451. La publicacion respeta el orden Models -> Repository -> Services -> Api -> Core y sus gates. MiApp.DTOs permanece solo trazabilidad al conservar contrato externo. La estrategia no constituye aprobacion arquitectonica ni autorizacion de activar OCR productivo. Evidencias y limitaciones en la carpeta independiente SCRUM-451; no reutilizar la cache de validacion vinculada a SCRUM-472.
 
 Run `opsxj:new SCRUM-451` only in rows with `Impacta? = yes`.
 Only repos marked `implementation_required` should open branch/commit/PR.

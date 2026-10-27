@@ -16,6 +16,8 @@ Integrar almacenamiento con intencion durable y confirmacion fisica recuperable.
 
 ## Approach
 
+Diseño ejecutable y hallazgos: [refinement.md](refinement.md), decisiones D-01..D-08. El Problem Statement anterior conserva el contexto recibido de Jira. Requisitos: specs/jira-scrum-451/spec.md. Estado: tareas aplicadas e implementación en curso; la aceptación final se acredita solo con la evidencia vigente de SCRUM-451.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -25,7 +27,7 @@ Integrar almacenamiento con intencion durable y confirmacion fisica recuperable.
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -40,12 +42,18 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | domain and serialization tests |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | real MySQL atomicity, pagination and concurrency |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | fault injection, complete file set and ERR-01..08 |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Services | scoped lifetimes and Production HTTP contract |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | final reviewed commits, real E2E evidence and current architecture review |
+
+Secuencia propuesta. Registrar PR/SHA reales tras implementar; no declarar compatibilidad comprobada antes de pruebas. MiApp.DTOs permanece traceability_only mientras se conserve el contrato externo. No publicar automáticamente al completar refinamiento.

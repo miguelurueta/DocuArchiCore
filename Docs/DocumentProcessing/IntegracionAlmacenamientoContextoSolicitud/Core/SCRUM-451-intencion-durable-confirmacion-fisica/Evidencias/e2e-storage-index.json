@@ -1,0 +1,140 @@
+{
+  "issueKey": "SCRUM-451",
+  "generatedAtUtc": "2026-10-27T22:28:53.520055+00:00",
+  "status": "passed",
+  "scrumAcceptanceComplete": false,
+  "sourceFixture": "Tools/e2e-agent/fixtures/scrum-267-storage-without-cabinet-index-seed.inputs.json",
+  "sourceFixtureSha256": "9e574cc95a846f679ae51830dcd670ea9fb9518595a8bc887478eada2d684830",
+  "runner": "Tools/e2e-agent/run-scrum451-real.cjs",
+  "runnerSha256": "da1a77233812ff3af7f916e2af282669e630688b22c9e3e985d2788e989f1b7a",
+  "cases": [
+    {
+      "case": "disabled",
+      "command": "node Tools/e2e-agent/run-scrum451-real.cjs --live",
+      "status": "passed",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-disabled.json",
+      "sha256": "cd07702c0f0efcc2153b9601f38b2e1eb9e6015a969649a2f4a2a0da766e7ea6",
+      "sourceEvidenceSha256": "31ad20466439a26f19ec39f85fdbc78c86ccf060b683a56b2da03324f55e8030",
+      "originalReport": "Tools/e2e-agent/reports/api-e2e-auto-20261027T222629Z-almacenamiento/api-e2e-auto-20261027T222629Z.summary.json",
+      "originalReportSha256": "b5f6b1066c74212ef267c6a4742cf7d9a743344bf614855e2692c60b74a62ac0",
+      "storageHttpStatus": 200,
+      "storageDurationMs": 427,
+      "summary": {
+        "plannedSteps": 6,
+        "executedSteps": 6,
+        "missingInputs": 0,
+        "failures": 0,
+        "warnings": 0
+      },
+      "documentIds": []
+    },
+    {
+      "case": "enabled-worker-stopped",
+      "command": "node .tmp/scrum451/storage-live.cjs --enabled",
+      "status": "passed",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-enabled-worker-stopped.json",
+      "sha256": "714b8eed56539760ec7898cb835c791bdec7de82198dc05b67d45be2734229e8",
+      "sourceEvidenceSha256": "5b9f61815c8ebdf4b4ad5ca51deb78e73a4ceffc08a8c47a4327b45cb59f0eb5",
+      "originalReport": "Tools/e2e-agent/reports/api-e2e-auto-20261027T221700Z-almacenamiento/api-e2e-auto-20261027T221700Z.summary.json",
+      "originalReportSha256": "89b0ca01c508d203f564776b21183a96b6273e62940515de6c2deba1e7ca2d8b",
+      "storageHttpStatus": 200,
+      "storageDurationMs": 530,
+      "summary": {
+        "plannedSteps": 6,
+        "executedSteps": 6,
+        "missingInputs": 0,
+        "failures": 0,
+        "warnings": 0
+      },
+      "documentIds": [
+        10043
+      ]
+    },
+    {
+      "case": "engine-unavailable",
+      "command": "node Tools/e2e-agent/run-scrum451-real.cjs --live --enabled --engine-unavailable",
+      "status": "passed",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-engine-unavailable.json",
+      "sha256": "04324ad372e74f484497623e3767bbcefb4852b459f7081932e376f0b79a8fbb",
+      "sourceEvidenceSha256": "294e9848c1caaab71f1c60c9352d5510842fdddd32f471162485bae88b0240b5",
+      "originalReport": "Tools/e2e-agent/reports/api-e2e-auto-20261027T222727Z-almacenamiento/api-e2e-auto-20261027T222727Z.summary.json",
+      "originalReportSha256": "674e8f51be6aa146c69320b289d36b52e706d3ea1001b391b48f1c4f10e30a83",
+      "storageHttpStatus": 200,
+      "storageDurationMs": 595,
+      "summary": {
+        "plannedSteps": 6,
+        "executedSteps": 6,
+        "missingInputs": 0,
+        "failures": 0,
+        "warnings": 0
+      },
+      "documentIds": [
+        10047
+      ]
+    },
+    {
+      "case": "post-mutation-hooks",
+      "status": "passed",
+      "command": "node Tools/e2e-agent/run-scrum451-real.cjs --live --enabled",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-post-mutation-hooks.json",
+      "sha256": "abac4ede2dcb07bf1fce9b744ca048dc76be884f235ea71041cbe0ca346980a8",
+      "documentIds": [
+        10051
+      ],
+      "runtimeAssemblies": {
+        "DocuArchi.Api": "8b987c1e3d474922a54a0785c486455c880c81f305e176d3d2eab646bef1ebd0",
+        "MiApp.Services": "84c54295946a5c06574b59882f0c3bcd2e1772fcfc05056d03e8d44e8f942559",
+        "MiApp.Repository": "3e0f5bd17ad12a79543ae80dee82c9b390d85fc1d1e9f09ccf9f6fd942570579",
+        "MiApp.Models": "d6a6be274096d8e2f10131681284bb423d7b5f66b30246e34162a0290747cea9",
+        "MiApp.DTOs": "f0bb381ce6e4043d340bd1c264c3cf22b77697bcde2ebd9ec5e38b8a5374e927"
+      }
+    },
+    {
+      "case": "standard-profile-final",
+      "status": "passed",
+      "command": "node Tools/e2e-agent/run-scrum451-real.cjs --live --enabled --engine-unavailable",
+      "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-standard-profile-final.json",
+      "sha256": "40747995d4d0cc0673083c50f62ec29cb3b7c7c0b13a50b5457ed000255663c3",
+      "documentIds": [
+        10052
+      ],
+      "runtimeAssemblies": {
+        "DocuArchi.Api": "690885469230150eb87992f53c8cb24830000470b96730e684defcec959a0e48",
+        "MiApp.Services": "ed7989c851525b309808083d9b7f1789a3fb7ca7f2184de6d67e1d9b5e6e3117",
+        "MiApp.Repository": "f7629cd283411fe6253297c4c94ecf6ae9aa5a0e91b88cc005fc32616ce1053e",
+        "MiApp.Models": "494396e0d74932dc21fde1851c5c02485927cef6fb8b524411c3e56071020835",
+        "MiApp.DTOs": "f0bb381ce6e4043d340bd1c264c3cf22b77697bcde2ebd9ec5e38b8a5374e927"
+      }
+    }
+  ],
+  "cleanupNote": "POST storage already consumes/deletes the upload session. The extra DELETE returns HTTP 400; final runs assert that the owned upload directory is absent. Temporary policies/profiles are removed; stored test documents and durable intent/manifest history remain.",
+  "limitations": [
+    "Single 231-byte PDF; no representative throughput/concurrency benchmark",
+    "Worker is intentionally stopped; no OCR execution claimed",
+    "Missing OCR executable paths prove storage independence; this does not exercise OCR failure/retry handling",
+    "Crash during multi-file copy and restart recovery remain pending",
+    "Production HTTP error behavior is verified separately in the existing TRX suite"
+  ],
+  "temporaryConfigurationCleanup": {
+    "status": "passed",
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-cleanup.json",
+    "sha256": "883651c7f21b74234b499b88df18317e621453eb84edbef93cfa5f8cfa6ab35a"
+  },
+  "additionalManualOcrVerification": {
+    "evidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/ocr-manual-proof.json",
+    "sha256": "b3f62069bd7d554914455fd2b74f605b4f73f9410351b786d760c5cd9fb6d434",
+    "documentId": 10050,
+    "docprocJobId": 229,
+    "ocrJobId": 129,
+    "ocrStatus": "low_quality",
+    "textAndChunkPersisted": true,
+    "automaticStorageDispatchVerified": false,
+    "command": "node Tools/e2e-agent/run-scrum451-ocr-proof.cjs --live"
+  },
+  "reviewedSatelliteCommits": {
+    "MiApp.Models": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+    "MiApp.Repository": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+    "MiApp.Services": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+    "DocuArchi.Api": "906450307f101d3be7b3a1b86306679bec914230"
+  }
+}

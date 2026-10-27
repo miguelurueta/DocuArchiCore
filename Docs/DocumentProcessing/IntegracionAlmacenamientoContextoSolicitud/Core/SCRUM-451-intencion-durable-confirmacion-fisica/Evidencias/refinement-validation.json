@@ -1,0 +1,106 @@
+﻿{
+    "issueKey":  "SCRUM-451",
+    "generatedAtUtc":  "2026-10-27T21:23:31.3003863Z",
+    "phase":  "refinement_proposed",
+    "implementationStarted":  false,
+    "baseline":  [
+                     {
+                         "repo":  "DocuArchiCore",
+                         "commit":  "42533594715b5e453857facd4d8ab0d7e9933917",
+                         "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable"
+                     },
+                     {
+                         "repo":  "DocuArchi.Api",
+                         "commit":  "09a85c36e17d092633fca30c45d27803629e5adc",
+                         "branch":  "scrum-430-agente-redactor-respuesta-integracion"
+                     },
+                     {
+                         "repo":  "MiApp.DTOs",
+                         "commit":  "373868c8d92629c67238296a0bacb7cfc364f2a6",
+                         "branch":  "scrum-430-agente-redactor-respuesta-integracion"
+                     },
+                     {
+                         "repo":  "MiApp.Models",
+                         "commit":  "970d3a2edeb5946c0136e9443199af6928461723",
+                         "branch":  "scrum-430-agente-redactor-respuesta-integracion"
+                     },
+                     {
+                         "repo":  "MiApp.Repository",
+                         "commit":  "474760db66dad750a098ba4b4a33506c8f70f7d1",
+                         "branch":  "scrum-430-agente-redactor-respuesta-integracion"
+                     },
+                     {
+                         "repo":  "MiApp.Services",
+                         "commit":  "16beeeac8e07177d7a13926d6591c05bd8aaeb98",
+                         "branch":  "scrum-430-agente-redactor-respuesta-integracion"
+                     }
+                 ],
+    "decisions":  8,
+    "requirements":  10,
+    "proposedTasks":  30,
+    "complexity":  {
+                       "L":  0,
+                       "S":  3,
+                       "M":  27
+                   },
+    "checks":  [
+                   {
+                       "command":  "openspec.cmd validate scrum-451-02-ocr-almacenamiento-intencion-durable --strict",
+                       "outcome":  "passed"
+                   },
+                   {
+                       "command":  "git diff --check",
+                       "outcome":  "passed"
+                   },
+                   {
+                       "command":  "opsxj:orchestrate:status SCRUM-451 -Output json",
+                       "outcome":  "PR composition PASS; workflow blocked on pending tasks/review/dependencies; cached evidence for SCRUM-472 rejected"
+                   },
+                   {
+                       "command":  "atomic task shape audit",
+                       "outcome":  "30 tasks with area, D/RQ origin, complexity and verification"
+                   }
+               ],
+    "originalTasksUnchanged":  true,
+    "functionalAcceptance":  "not_executed",
+    "apiErrorReviewScope":  "existing_api_errors",
+    "apiErrorReviewOutcome":  "pending_implementation_and_executed_evidence",
+    "files":  [
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\proposal.md",
+                      "sha256":  "FCE56BBFA363DC66CBBEC60D2B794311F6F09B55788570295E636D19F2FA8B6B"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\design.md",
+                      "sha256":  "5AA8618C43E912E4CE1C1ABBAC9D66EC633DBC77928B22517BFE4744EBAAEACE"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\refinement.md",
+                      "sha256":  "EC49AAB2DBB46497AFA546E27BE60BCEFD99D8D078E31EABD5D921700974C88C"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\specs\\jira-scrum-451\\spec.md",
+                      "sha256":  "046F8E6D2F6E869B84FB851936F00E708BD8861569D0D3ED33199CC493C92761"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\tasks-proposed.md",
+                      "sha256":  "ADD2F958CDF958D3008B8388644ABD753A213218C4CBB4BAF5B8D42656DF2154"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\tasks.md",
+                      "sha256":  "BD538970AA03A517AE4389C9C656FCA64E4BA88F7AB4FAC0085D4BFE9D796E7D"
+                  },
+                  {
+                      "path":  "openspec\\changes\\scrum-451-02-ocr-almacenamiento-intencion-durable\\sync.md",
+                      "sha256":  "ABDE4E2DF9CE6413F091AEBCBC9DB99779B7E6F957A44505BE097886C6A82DBC"
+                  },
+                  {
+                      "path":  "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-451-intencion-durable-confirmacion-fisica\\README.md",
+                      "sha256":  "6927CF18207DC35C0EBC412462B7C74EAE317531DB78DA8A4A703EC268AC94AB"
+                  },
+                  {
+                      "path":  "Docs\\DocumentProcessing\\IntegracionAlmacenamientoContextoSolicitud\\Core\\SCRUM-451-intencion-durable-confirmacion-fisica\\Traspaso-MultiRepo.md",
+                      "sha256":  "885EDC840C65C84249CF74886EE10FE6E9199A41E594B7B6DDAC5C09CBD51A81"
+                  }
+              ]
+}

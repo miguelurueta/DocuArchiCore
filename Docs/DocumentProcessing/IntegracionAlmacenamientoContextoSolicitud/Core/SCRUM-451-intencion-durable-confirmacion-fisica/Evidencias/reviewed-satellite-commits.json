@@ -1,0 +1,167 @@
+{
+  "issueKey": "SCRUM-451",
+  "commits": {
+    "MiApp.Models": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+    "MiApp.Repository": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+    "MiApp.Services": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+    "DocuArchi.Api": "906450307f101d3be7b3a1b86306679bec914230"
+  },
+  "files": [
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmission.cs",
+      "sha256": "594288421d2981b0b1a9079392858de18ffe9da0e31d4be75e4f00b2f4fab4b5",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+      "sha256": "04be66573af6f9e8e99aff937f7f4ce03c1dc2377b47f06bbf595c47f07a85ef",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs",
+      "sha256": "b58859fef9bbde504265afbfeac513675ffd28f0bf1d802dc053195d28442ab5",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+      "sha256": "c4abb6bdb38217f451c5fe7fb85c1652b687b3245054a1eeb0d9cc063c45d1ef",
+      "commitSha": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+      "sha256": "9bf9dcf8ec0b9703960015d1874f069e9e3706fbbd18f40bbee1bc7716725812",
+      "commitSha": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "sha256": "a6feab9b04bfe9518a1f1d19c35b10b3ce9399d561effe3ea4bd315a0cdff1cc",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+      "sha256": "09cd08d69790cf0ea8ea4d90a0c9c4514aa271b170abe25382fafd149e27c3e7",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs",
+      "sha256": "1613277999fe31462eb0514d1dce606e60be24ebb2feb2ff34217042c084d255",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+      "sha256": "c568fd2027c793b4c7fd400eb2ff1d743e6b975687b48858b471673f3737416d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+      "sha256": "11990a161228e11da1ace4881804753d5c375d166101c6d9a8f09a5d2ead77cb",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+      "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Observability/StorageStageTimer.cs",
+      "sha256": "99a4abd5ca775662305094d5e5e480e89a7bd72372d65f41f1f90eda11568f97",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StoragePhysicalPhaseExecutor.cs",
+      "sha256": "a9cce2f17b55913463dcd7ae91f3e22a1cb4dc5a594ee846ae46ec4dd84d3b2d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+      "sha256": "888380fc8bc3fd96922ac8b678b81587f14132ee3fe4560bc2cdd32566ea6c45",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IReemplazoPdfStorageReplacementExecutor.cs",
+      "sha256": "fd034a2b2fc78289d9a9705d28f8387d20889332017e0373071b704adcce6848",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs",
+      "sha256": "d0af37d48c0e82191d9f845e2bd6f933f92100281609a30d22c5310e5cbff32d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "sha256": "79ebd62b0962ccda266e5d7a30749a99b28f68dc90034a58bc55c56628bd56e1",
+      "commitSha": "906450307f101d3be7b3a1b86306679bec914230"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+      "sha256": "08b73bac85b9db791af7826da673e2514d0de60167a7131bcceb9f8896bab91b",
+      "commitSha": "906450307f101d3be7b3a1b86306679bec914230"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
+      "sha256": "b7bec70737c1562c5e070c4408417a803e7ce3e32ad0e18080627a090953eb4c",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingRecoveryMySqlTests.cs",
+      "sha256": "7f2087964a0c30ad2efadf76405c456fc817a466619030999611df377638dbf5",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageDeleteTransactionCoordinatorTests.cs",
+      "sha256": "6403b6f1c21eb9a8609cf09ba25ff75117a42db4671ebe50c6f4fba0d0e86b3b",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+      "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHostedTests.cs",
+      "sha256": "522c765199d8c9d6386d3431a152bfec2f2a8f1ed1bad23b57bbf145b7190f2c",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+      "sha256": "30795f101ba7617f700bb82b1517db95eeb2fd73555a8d56a4d9b626716fe8a9",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+      "sha256": "c33319eab443e13d22aad4e18b83fb4ff4fbbcc43f07a81880ac08720eca8b50",
+      "commitState": "pending_coordinator_commit"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorTests.cs",
+      "sha256": "a544aeb0d3325b0dfeb80d076e08abc38f9993f1d433870e64649c0c5261be70",
+      "commitState": "pending_coordinator_commit"
+    }
+  ]
+}

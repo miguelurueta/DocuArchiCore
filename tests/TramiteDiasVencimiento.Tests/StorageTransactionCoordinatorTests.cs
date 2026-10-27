@@ -43,6 +43,25 @@ namespace TramiteDiasVencimiento.Tests
     public class StorageTransactionCoordinatorTests
     {
         [Fact]
+        public async Task AdmissionFailure_BeforeCommitRollsBackAndPreservesItsPrimaryCause()
+        {
+            var factory = new Mock<IDbConnectionFactory>();
+            var connection = new Mock<IDbConnection>();
+            var transaction = new Mock<IDbTransaction>();
+            connection.SetupGet(x=>x.State).Returns(ConnectionState.Open);
+            connection.Setup(x=>x.BeginTransaction(IsolationLevel.Serializable)).Returns(transaction.Object);
+            factory.Setup(x=>x.GetOpenConnectionAsync("db")).ReturnsAsync(connection.Object);
+            var admission = new Mock<MiApp.Services.Service.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.IStorageProcessingAdmissionService>();
+            var primary = new MiApp.Models.Models.DocumentProcessing.IntegracionAlmacenamientoContextoSolicitud.StorageProcessingException("STORAGE_PROCESSING_REVISION_CONFLICT");
+            admission.Setup(x=>x.EnlistAsync(It.IsAny<StorageContext>(),connection.Object,transaction.Object,default)).ThrowsAsync(primary);
+            var coordinator = new StorageTransactionCoordinator(factory.Object,Mock.Of<IStorageIdentityAllocator>(),Mock.Of<IStorageDiskQuotaRepository>(),
+                Mock.Of<ILogger<StorageTransactionCoordinator>>(),gabineteStorageRepository:BuildGabineteRepository().Object,processingAdmission:admission.Object);
+            var error=await Assert.ThrowsAsync<StorageTransactionException>(()=>coordinator.ExecuteAsync(BuildContext(4,null),BuildReservation()));
+            Assert.Same(primary,error.InnerException);
+            transaction.Verify(x=>x.Rollback(),Times.Once());transaction.Verify(x=>x.Commit(),Times.Never());
+        }
+
+        [Fact]
         public async Task ExecuteAsync_ShouldCommitWithPreReservedIdentity_WhenFlowIsValid()
         {
             var dbFactory = new Mock<IDbConnectionFactory>();
