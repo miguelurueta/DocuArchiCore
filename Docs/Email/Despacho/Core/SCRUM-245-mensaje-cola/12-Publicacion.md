@@ -33,3 +33,10 @@ Solucion completa: 0 errores; API: 0 errores; probe: 0 errores. Filtro posterior
 - DocuArchi.Api: https://github.com/miguelurueta/DocuArchi.Api/pull/255 — commit `fb817bed74e51fdb2d5ff2123fb177beb620e891`; borrador, sin merge.
 
 Evidencia: [suite MySQL](Evidencias/scrum245-publication-mysql-2026-10-28.trx), [compatibilidad/documentacion](Evidencias/scrum245-publication-compatibility-2026-10-28.trx), [Node](Evidencias/scrum245-publication-node-2026-10-28.log). No equivale a CI remota verde ni revision ERR aprobada.
+
+
+## Snapshot de revision y manifiesto final
+
+Commit funcional coordinador: `3951b7d4ea938a836770556f4da3876696e29548`. El conjunto revisable de siete repositorios queda fijado en `publication-manifest.draft.json`. Es un manifiesto de borrador, no build-manifest.json final: las dependencias aun son PR abiertos y el contrato prohibe tratarlas como dependencias finales aprobadas. El manifiesto final/reconstruccion remota se preparara tras cumplir el orden de merge y sus gates o una rama de integracion formalmente aprobada. No se elude ese control.
+
+Los enlaces de trazabilidad a repositorios hermanos se fijan a sus commits reales en GitHub. El registro publicado distingue el commit funcional de los commits posteriores de metadatos. Jira no se cerro.

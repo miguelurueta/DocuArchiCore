@@ -62,11 +62,11 @@ sequenceDiagram
 
 | Repositorio | Ruta relativa | Simbolo |
 |---|---|---|
-| MiApp.Services | [Service/Email/Queue/AzureServiceBusEmailConsumer.cs](../../../../../../../MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer` |
-| MiApp.Services | [Service/Email/Queue/ProcesadorMensajeCorreo.cs](../../../../../../../MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs) | `MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo` |
-| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](../../../../../../../MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
-| MiApp.Services | [Service/Email/IEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/IEmailProvider.cs) | `MiApp.Services.Service.Email.IEmailProviderResolver` |
-| MiApp.Services | [Service/Email/IEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/IEmailProvider.cs) | `MiApp.Services.Service.Email.IEmailProvider` |
+| MiApp.Services | [Service/Email/Queue/AzureServiceBusEmailConsumer.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/AzureServiceBusEmailConsumer.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer` |
+| MiApp.Services | [Service/Email/Queue/ProcesadorMensajeCorreo.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/ProcesadorMensajeCorreo.cs) | `MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo` |
+| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](https://github.com/miguelurueta/MiApp.Repository/blob/fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
+| MiApp.Services | [Service/Email/IEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/IEmailProvider.cs) | `MiApp.Services.Service.Email.IEmailProviderResolver` |
+| MiApp.Services | [Service/Email/IEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/IEmailProvider.cs) | `MiApp.Services.Service.Email.IEmailProvider` |
 
 ## Firmas participantes
 

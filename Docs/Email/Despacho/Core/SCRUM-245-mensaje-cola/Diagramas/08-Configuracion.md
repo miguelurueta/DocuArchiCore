@@ -45,17 +45,17 @@ flowchart TD
 
 | Repositorio | Ruta relativa | Simbolo |
 |---|---|---|
-| DocuArchi.Api | [Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs](../../../../../../../DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs) | `DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions` |
-| MiApp.Services | [Service/Email/EmailDispatchOptions.cs](../../../../../../../MiApp.Services/Service/Email/EmailDispatchOptions.cs) | `MiApp.Services.Service.Email.EmailDispatchOptions` |
-| MiApp.Services | [Service/Email/Queue/EmailQueueOptions.cs](../../../../../../../MiApp.Services/Service/Email/Queue/EmailQueueOptions.cs) | `MiApp.Services.Service.Email.Queue.EmailQueueOptions` |
-| MiApp.Services | [Service/Email/Queue/MessageBus.cs](../../../../../../../MiApp.Services/Service/Email/Queue/MessageBus.cs) | `MiApp.Services.Service.Email.Queue.MessageBus` |
-| MiApp.Services | [Service/Email/Queue/AzureServiceBusMessageBus.cs](../../../../../../../MiApp.Services/Service/Email/Queue/AzureServiceBusMessageBus.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus` |
-| MiApp.Services | [Service/Email/Queue/NoOpConsumidorMensajes.cs](../../../../../../../MiApp.Services/Service/Email/Queue/NoOpConsumidorMensajes.cs) | `MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes` |
-| MiApp.Services | [Service/Email/Queue/AzureServiceBusEmailConsumer.cs](../../../../../../../MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer` |
-| MiApp.Services | [Service/Email/Queue/EmailDispatchWorkerHostedService.cs](../../../../../../../MiApp.Services/Service/Email/Queue/EmailDispatchWorkerHostedService.cs) | `MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService` |
-| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryWorker.cs](../../../../../../../MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryWorker.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker` |
-| MiApp.Services | [Service/Email/Queue/QueueHealthCheck.cs](../../../../../../../MiApp.Services/Service/Email/Queue/QueueHealthCheck.cs) | `MiApp.Services.Service.Email.Queue.QueueHealthCheck` |
-| MiApp.Repository | [Repositorio/Email/RepositorioCorreoHealthCheck.cs](../../../../../../../MiApp.Repository/Repositorio/Email/RepositorioCorreoHealthCheck.cs) | `MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck` |
+| DocuArchi.Api | [Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs](https://github.com/miguelurueta/DocuArchi.Api/blob/fb817bed74e51fdb2d5ff2123fb177beb620e891/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs) | `DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions` |
+| MiApp.Services | [Service/Email/EmailDispatchOptions.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/EmailDispatchOptions.cs) | `MiApp.Services.Service.Email.EmailDispatchOptions` |
+| MiApp.Services | [Service/Email/Queue/EmailQueueOptions.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/EmailQueueOptions.cs) | `MiApp.Services.Service.Email.Queue.EmailQueueOptions` |
+| MiApp.Services | [Service/Email/Queue/MessageBus.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/MessageBus.cs) | `MiApp.Services.Service.Email.Queue.MessageBus` |
+| MiApp.Services | [Service/Email/Queue/AzureServiceBusMessageBus.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/AzureServiceBusMessageBus.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus` |
+| MiApp.Services | [Service/Email/Queue/NoOpConsumidorMensajes.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/NoOpConsumidorMensajes.cs) | `MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes` |
+| MiApp.Services | [Service/Email/Queue/AzureServiceBusEmailConsumer.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/AzureServiceBusEmailConsumer.cs) | `MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer` |
+| MiApp.Services | [Service/Email/Queue/EmailDispatchWorkerHostedService.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/EmailDispatchWorkerHostedService.cs) | `MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService` |
+| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryWorker.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/EmailOutboxRecoveryWorker.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker` |
+| MiApp.Services | [Service/Email/Queue/QueueHealthCheck.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/QueueHealthCheck.cs) | `MiApp.Services.Service.Email.Queue.QueueHealthCheck` |
+| MiApp.Repository | [Repositorio/Email/RepositorioCorreoHealthCheck.cs](https://github.com/miguelurueta/MiApp.Repository/blob/fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9/Repositorio/Email/RepositorioCorreoHealthCheck.cs) | `MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck` |
 
 ## Firmas participantes
 

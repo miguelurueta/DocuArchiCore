@@ -43,10 +43,10 @@ sequenceDiagram
 
 | Repositorio | Ruta relativa | Simbolo |
 |---|---|---|
-| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryWorker.cs](../../../../../../../MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryWorker.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker` |
-| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryService.cs](../../../../../../../MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService` |
-| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](../../../../../../../MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
-| MiApp.Services | [Service/Email/Queue/IServicioColaCorreo.cs](../../../../../../../MiApp.Services/Service/Email/Queue/IServicioColaCorreo.cs) | `MiApp.Services.Service.Email.Queue.IServicioColaCorreo` |
+| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryWorker.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/EmailOutboxRecoveryWorker.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker` |
+| MiApp.Services | [Service/Email/Queue/EmailOutboxRecoveryService.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/EmailOutboxRecoveryService.cs) | `MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService` |
+| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](https://github.com/miguelurueta/MiApp.Repository/blob/fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
+| MiApp.Services | [Service/Email/Queue/IServicioColaCorreo.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/IServicioColaCorreo.cs) | `MiApp.Services.Service.Email.Queue.IServicioColaCorreo` |
 
 ## Firmas participantes
 

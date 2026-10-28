@@ -230,7 +230,7 @@
     }
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-10-28T19:48:22.448193+00:00",
+  "reviewedAtUtc": "2026-10-28T21:10:08.139848+00:00",
   "status": "blocked",
   "publicationApproved": false,
   "requiredE2E": true,
@@ -300,6 +300,18 @@
     "originalPrConflicting": true,
     "approvedOrchestrationExecuted": false,
     "remoteCiBillingConfirmed": true,
-    "jiraStateObserved": "En revisión"
-  }
+    "jiraStateObserved": "En revisiÃ³n",
+    "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548",
+    "satelliteCommits": {
+      "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
+      "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+      "MiApp.Repository": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
+      "MiApp.Services": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
+      "DocuArchi.Api": "fb817bed74e51fdb2d5ff2123fb177beb620e891"
+    },
+    "draftManifest": "publication-manifest.draft.json",
+    "finalManifestGenerated": false,
+    "reason": "Open draft dependencies are not eligible for final-manifest approval."
+  },
+  "commitSha": "3951b7d4ea938a836770556f4da3876696e29548"
 }
