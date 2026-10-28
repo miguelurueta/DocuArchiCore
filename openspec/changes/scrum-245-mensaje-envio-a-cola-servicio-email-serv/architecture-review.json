@@ -403,13 +403,13 @@
   },
   "publicationPreparation": {
     "branch": "scrum-245-publicacion-validada",
-    "status": "six_draft_prs_open_review_and_remote_ci_blocked",
+    "status": "satellites_merged_coordinator_ci_pending",
     "originalPr": "https://github.com/miguelurueta/DocuArchiCore/pull/621",
     "originalPrConflicting": true,
     "approvedOrchestrationExecuted": false,
     "remoteCiBillingConfirmed": true,
     "jiraStateObserved": "En revisiÃƒÂ³n",
-    "functionalCommit": "c1416c46ff98955a8eae832fa60298d6dec09e77",
+    "functionalCommit": "5631c606c41364feb68285a34ad213494d56073e",
     "satelliteCommits": {
       "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
       "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
@@ -418,8 +418,8 @@
       "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d"
     },
     "draftManifest": "publication-manifest.draft.json",
-    "finalManifestGenerated": false,
-    "reason": "Open draft dependencies are not eligible for final-manifest approval.",
+    "finalManifestGenerated": true,
+    "reason": "All five satellite PRs merged after successful CI; final coordinator validation pending.",
     "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
     "currentCiEvidence": {
       "observedAtUtc": "2026-10-28T21:14:53.093226+00:00",
@@ -435,7 +435,7 @@
     },
     "visibilityAuthorization": "explicit_user_authorization"
   },
-  "commitSha": "c1416c46ff98955a8eae832fa60298d6dec09e77",
+  "commitSha": "5631c606c41364feb68285a34ad213494d56073e",
   "localFinalValidation": {
     "mysql": {
       "passed": 137,

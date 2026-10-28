@@ -32,3 +32,14 @@ All PRs remain draft while remote CI and ERR-01..ERR-08 review are blocked. Shar
 
 - DocuArchiCore: https://github.com/miguelurueta/DocuArchiCore/pull/752; source mergeable, checks failed before jobs start due billing.
 - No merge, no final manifest approval and no Jira Done transition.
+
+
+## Verified satellite merges
+
+- MiApp.Models: https://github.com/miguelurueta/MiApp.Models/pull/138, MERGED `b357236513cc4d8e2553fc1ebd681681582e3572`; CI success https://github.com/miguelurueta/MiApp.Models/actions/runs/40758366977 (attempt 2).
+- MiApp.DTOs: https://github.com/miguelurueta/MiApp.DTOs/pull/203, MERGED `6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a`; CI success https://github.com/miguelurueta/MiApp.DTOs/actions/runs/40758380627 (attempt 2).
+- MiApp.Repository: https://github.com/miguelurueta/MiApp.Repository/pull/217, MERGED `4601184852f87a909e9200c278bc9207d9c4577b`; CI success https://github.com/miguelurueta/MiApp.Repository/actions/runs/40778350468 (attempt 2).
+- MiApp.Services: https://github.com/miguelurueta/MiApp.Services/pull/328, MERGED `b61d37717c16ec3c4e2d98b639de7f7e12183dbf`; CI success https://github.com/miguelurueta/MiApp.Services/actions/runs/40778355366 (attempt 3).
+- DocuArchi.Api: https://github.com/miguelurueta/DocuArchi.Api/pull/255, MERGED `0286349a148ab8ea45d2e607e42311fdac18ccfc`; CI success https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40778357963 (attempt 3).
+
+Core #752 remains pending final immutable validation. build-manifest.json pins the coordinator functional snapshot and the five verified satellite merge commits; Abstractions remains unchanged. This supersedes the earlier draft dependency status.
