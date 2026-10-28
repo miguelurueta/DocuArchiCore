@@ -5,9 +5,9 @@
   "reviewer": "Codex",
   "stage": "implementation",
   "status": "passed",
-  "reviewedAtUtc": "2026-10-28T15:55:19.558854+00:00",
+  "reviewedAtUtc": "2026-10-28T21:16:55.062766+00:00",
   "coordinatorCommitRecordedIn": "openspec/changes/scrum-452-03-ocr-almacenamiento-worker-y-extraccio/architecture-review.json",
-  "reason": "Revision de implementacion y resultados reales; no certificacion por prompt-review/build. El commit coordinador revisado queda en el archivo canonico OpenSpec creado tras el commit de implementacion.",
+  "reason": "Revision actualizada con E2E real solicitado por el usuario: API externa Production, 15 peticiones HTTP y hosts automaticos, 3/3 escenarios. Las 248 pruebas previas se clasifican como unitarias/integracion y contrato HTTP aislado, sin atribuirles por si solas el recorrido real completo.",
   "reviewedRepositories": {
     "MiApp.Models": {
       "commitSha": "16d4ce40c4e8f0d40b282301525175057f2239a6",
@@ -137,7 +137,7 @@
     }
   ],
   "requiredE2E": true,
-  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/runtime-validation.json",
+  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
   "findings": [],
   "apiErrorReview": {
     "scope": "existing_api_errors",
@@ -303,5 +303,29 @@
     "No se publicaron commits nuevos ni PR satelite; sin merge ni despliegue.",
     "Los completados se revalidan al leer. No hay purga ni reextraccion automatica de artefactos perdidos.",
     "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4."
-  ]
+  ],
+  "e2eCommand": "node Tools/e2e-agent/run-scrum452-live.cjs --live",
+  "e2eOutcome": "passed",
+  "liveE2EReview": {
+    "code": {
+      "path": "Tools/e2e-agent/run-scrum452-live.cjs",
+      "sha256": "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be"
+    },
+    "helper": {
+      "path": "Tools/e2e-agent/src/scrum452MysqlBatch.ps1",
+      "sha256": "dbd5c08506d63113150ac0145eb1d05d9b9fb3bff8885a3298337c9ce7eb1fbd"
+    },
+    "result": {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
+      "sha256": "5fd331f8021994bb461f72c2cc5fd4efc1a46c9cd9cbcc76f0a38df84df803bd"
+    },
+    "hostEvents": {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/host-iterations.txt",
+      "sha256": "0fe1c7ed7c29245aa598ca4ac311ee61f6c3993bd4ae00dac4c61fc447e7d79d"
+    },
+    "outcome": "passed",
+    "scenarios": 3,
+    "httpRequests": 15,
+    "assertions": "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
+  }
 }

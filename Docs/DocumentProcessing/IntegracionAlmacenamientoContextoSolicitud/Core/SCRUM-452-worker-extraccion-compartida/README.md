@@ -23,3 +23,5 @@ Se utiliza la estructura ampliada por la frontera HTTP existente de jobs. Los do
 | [09-Riesgos-Y-Compatibilidad](09-Riesgos-Y-Compatibilidad.md) | Dependencias, rollout y rollback |
 
 La carpeta `Evidencias` contiene baseline de commits/ramas/cambios preexistentes, copia original del contexto Jira y tareas del generador. Es evidencia de exploración, no de ejecución OCR. No hay aprobación arquitectónica ni activación productiva de esta fase.
+
+E2E real adicional: [3 escenarios HTTP con API externa y hosts autom?ticos, resultados y texto extra?do](Evidencias/E2E/README.md). Las 248 pruebas previas son integraci?n/contrato; el reporte adicional acredita el recorrido completo.

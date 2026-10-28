@@ -21,3 +21,9 @@ Reconstrucci?n inicial del workspace: build/API PASS, cero errores y tres advert
 Inventario E2E previo registrado en Evidencias/e2e-inventory-summary.json. Se reutiliza el PDF escaneado de Tools/e2e-agent/fixtures/files y los servicios productivos en una prueba aislada; no se ejecutan los runners hist?ricos contra la base de aplicaci?n.
 
 Build: la reconstrucci?n baseline ejecut? dotnet build de la soluci?n (PASS), seg?n workspace-reconstruct.json. La compilaci?n final de los proyectos afectados se ejecuta dentro de dotnet test; no se atribuye un segundo dotnet build independiente no ejecutado.
+
+## E2E HTTP y hosts reales
+
+Despu?s de la observaci?n del usuario se a?adi? y ejecut? `node Tools/e2e-agent/run-scrum452-live.cjs --live`: **3/3 casos correctos**, 15 respuestas HTTP exitosas. PDF escaneado, PDF textual y DOCX pasan upload/guardado HTTP, procesamiento autom?tico por los hosts y GET del job listo, con MySQL 5.1.37 real. No hay mocks ni llamadas manuales a workers. [Reporte, texto extra?do y JSON](Evidencias/E2E/README.md).
+
+La evidencia anterior de 248 pruebas se clasifica como unitaria/integraci?n y HTTP aislado. No demuestra por s? sola el recorrido API externa + host autom?tico. El nuevo reporte es evidencia adicional separada; no se reescribe el resultado hist?rico. El caso multifichero y los fallos inyectados contin?an cubiertos por la integraci?n, no por estos tres guardados individuales.

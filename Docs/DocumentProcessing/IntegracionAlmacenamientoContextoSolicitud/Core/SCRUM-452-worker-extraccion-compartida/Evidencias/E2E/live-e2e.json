@@ -1,0 +1,270 @@
+{
+  "runId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068",
+  "startedAt": "2026-10-28T21:12:48.981Z",
+  "outcome": "passed",
+  "mysqlVersion": "5.1.37-community",
+  "boundary": "external API process + authenticated HTTP storage + automatic hosted OCR/Office + HTTP job lookup",
+  "mocks": false,
+  "manuallyInvokedWorkers": false,
+  "sourceDatabaseMutated": false,
+  "documents": [
+    {
+      "scenario": "scanned-pdf",
+      "documentId": 700002,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-scanned-pdf",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-10-28T21:12:55.797Z",
+          "status": "ready"
+        },
+        {
+          "at": "2026-10-28T21:12:57.310Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-10-28T21:13:00.281Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "2617ab2e41ec995723a072059b4b01c1f7d8a0ae45ba3270d9131dca4d8084c9"
+      ],
+      "intentId": 1,
+      "jobs": [
+        {
+          "jobId": 1,
+          "processor": "ocr",
+          "status": "ready",
+          "artifactId": 1,
+          "textBytes": 58,
+          "textSha256": "4b2829721d6eab2c00e9d1ff2e8d64530b905d2815fe7550f9daa63ccd9993c2",
+          "chunks": 1,
+          "logicalFile": "DIG00700002.pdf",
+          "artifactFile": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/scanned-pdf.txt",
+          "runtimeArtifactFile": ".tmp/scrum452/scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068/ocr/OCR/2026/10/28/DOCUMENT_PROCESSING/0000000001/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true
+    },
+    {
+      "scenario": "textual-pdf",
+      "documentId": 700003,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-textual-pdf",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-10-28T21:13:05.671Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-10-28T21:13:08.651Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "32fde2263fc90c41e14cc0eb682a8559a20187d66c96d8caca1174cb43912191"
+      ],
+      "intentId": 2,
+      "jobs": [
+        {
+          "jobId": 2,
+          "processor": "ocr",
+          "status": "ready",
+          "artifactId": 3,
+          "textBytes": 83,
+          "textSha256": "8901fc0d3dfe7ce48e27ae7ed624a65afdba93d4833a87d0356c07efa8d75bab",
+          "chunks": 1,
+          "logicalFile": "DIG00700003.pdf",
+          "artifactFile": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/textual-pdf.txt",
+          "runtimeArtifactFile": ".tmp/scrum452/scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068/ocr/OCR/2026/10/28/DOCUMENT_PROCESSING/0000000002/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true
+    },
+    {
+      "scenario": "office-docx",
+      "documentId": 700004,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-office-docx",
+      "storageHttpStatus": 200,
+      "observations": [
+        {
+          "at": "2026-10-28T21:13:13.991Z",
+          "status": "ready"
+        },
+        {
+          "at": "2026-10-28T21:13:15.464Z",
+          "status": "dispatched"
+        },
+        {
+          "at": "2026-10-28T21:13:16.945Z",
+          "status": "completed"
+        }
+      ],
+      "sourceHashes": [
+        "d3034fbeaf7d1b28992fe75920241307c01ad8444a1508a805d1707ae0731a6f"
+      ],
+      "intentId": 3,
+      "jobs": [
+        {
+          "jobId": 3,
+          "processor": "office",
+          "status": "ready",
+          "artifactId": 1,
+          "textBytes": 74,
+          "textSha256": "259a5a72d394c1e3d0ef1e103d7d58b9afc686b07d1f53498640a9a0b9f54d54",
+          "chunks": 1,
+          "logicalFile": "DIG00700004.docx",
+          "artifactFile": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/office-docx.txt",
+          "runtimeArtifactFile": ".tmp/scrum452/scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068/office/OFFICE/2026/10/28/DOCUMENT_PROCESSING/0000000001/plain_text.txt"
+        }
+      ],
+      "originalBytesPreserved": true,
+      "noDuplicatesAfterHostTicks": true
+    }
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 151
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_3046705e5e2f44ec88fecdb021efc564/af_125856e1a1094d6e842d8c354766538f.pdf/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 52
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_3046705e5e2f44ec88fecdb021efc564/af_125856e1a1094d6e842d8c354766538f.pdf/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 82
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-scanned-pdf",
+      "durationMs": 311
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/1",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNPL70TPLBSO:00000001",
+      "durationMs": 25
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 8
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_3d77071f558e4824a9bf92e9240bf0fb/af_34c1adb383bf47a3afcfa8c36b7a2cd8.pdf/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_3d77071f558e4824a9bf92e9240bf0fb/af_34c1adb383bf47a3afcfa8c36b7a2cd8.pdf/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 23
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-textual-pdf",
+      "durationMs": 66
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/2",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNPL70TPLBSP:00000003",
+      "durationMs": 5
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "success": true,
+      "durationMs": 6
+    },
+    {
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_4434f078bd3b490b81f9a78768868360/af_ef85055625f847e9add62f72be80ff15.docx/chunk/0",
+      "status": 200,
+      "success": true,
+      "durationMs": 12
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/usr_7_4434f078bd3b490b81f9a78768868360/af_ef85055625f847e9add62f72be80ff15.docx/complete",
+      "status": 200,
+      "success": true,
+      "durationMs": 23
+    },
+    {
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "success": true,
+      "requestId": "scrum452-live-cd0d4635-a29f-4c32-83e1-0068122da068-office-docx",
+      "durationMs": 50
+    },
+    {
+      "method": "GET",
+      "path": "/api/document-processing/jobs/3",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNPL70TPLBSP:00000006",
+      "durationMs": 5
+    }
+  ],
+  "apiBinarySha256": "20582aa4684a517199e6cfc63b8eee0342dd74d56f81e9caf50254ee2e07e0d8",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "20582aa4684a517199e6cfc63b8eee0342dd74d56f81e9caf50254ee2e07e0d8",
+    "MiApp.Services": "b435757fbf86af2f1d3262402f00145dd591d49c7d68c64958d9562445a26bd9",
+    "MiApp.Repository": "67ac73aeb2fdad3c87a2a3722d282b036d7482804674b6e8b192b10fed19292c",
+    "MiApp.Models": "3147bd50f854ac99d64a1b1515560d17205ed89b1a9f1c466e6cbfa3cdbda566",
+    "MiApp.DTOs": "f0bb381ce6e4043d340bd1c264c3cf22b77697bcde2ebd9ec5e38b8a5374e927"
+  },
+  "ownedDatabaseRemoved": true,
+  "finishedAt": "2026-10-28T21:13:22.351Z",
+  "runnerSha256": "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be",
+  "command": "node Tools/e2e-agent/run-scrum452-live.cjs --live",
+  "classification": "live_http_e2e",
+  "fixtureConfiguration": {
+    "jwt": "Firma HS256 de prueba; validacion JWT real, con issuer/audience/clave exclusivos del proceso. Sin copiar usuarios ni credenciales a evidencia.",
+    "database": "GUID local propia; estructura legacy copiada sin documentos; metadatos de gabinete y cuota sinteticos; nuevas tablas de storage creadas con SQL 450/452 sin rutinas.",
+    "uploads": "PDF y DOCX permitidos expresamente solo en el proceso aislado.",
+    "logging": "EventLog de Windows deshabilitado solo en el proceso aislado; consola/hosts capturados.",
+    "normalApplicationSettingsChanged": false
+  },
+  "helperSha256": "dbd5c08506d63113150ac0145eb1d05d9b9fb3bff8885a3298337c9ce7eb1fbd",
+  "reviewedRepositories": {
+    "DocuArchi.Api": "35ed05e715c78478eb98550f5bd0593321dae525",
+    "MiApp.Models": "16d4ce40c4e8f0d40b282301525175057f2239a6",
+    "MiApp.Repository": "acc3dc6af6bbc21db6eb528dba8a8a5602a70225",
+    "MiApp.Services": "0762a28525552fe10eed9ce41dbd7b943af315a7"
+  },
+  "hostEventsFile": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/host-iterations.txt",
+  "hostEventsSha256": "0fe1c7ed7c29245aa598ca4ac311ee61f6c3993bd4ae00dac4c61fc447e7d79d"
+}
