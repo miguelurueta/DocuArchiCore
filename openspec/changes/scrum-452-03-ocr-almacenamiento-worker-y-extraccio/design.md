@@ -62,6 +62,6 @@ PR Plan:
 | 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Atomicidad, fencing y MySQL 5.1 aprobados |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Proveedores reales, resultados y regresi?n aprobados |
 | 4 | DocuArchi.Api | implementation | repo_build | MiApp.Models, MiApp.Repository, MiApp.Services | HTTP Production ERR-01..08 y DI aprobados |
-| 5 | DocuArchiCore | implementation | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Evidencia final, reconstrucci?n completa y revisi?n antes de publicaci?n |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Evidencia final, reconstruccion completa y revision antes de publicacion |
 
 La composici?n describe dependencias de compilaci?n. No autoriza merge, publicaci?n ni activaci?n productiva. DTOs, Abstractions y Web no contienen cambios.
