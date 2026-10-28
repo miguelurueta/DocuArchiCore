@@ -31,7 +31,7 @@ Las pruebas negativas Node trabajan sobre copias temporales: archivo ausente, si
 | Parser e inventario | 7 archivos requeridos; 6 Mermaid válidos |
 | Pruebas Node | 7 aprobadas, 0 fallidas: 6 negativas y 1 de sintaxis YAML de CI |
 | xUnit de documentación SCRUM-242 y SCRUM-244 | 7 aprobadas, 0 fallidas, 0 omitidas |
-| Inventario contrastado | 32 tipos, 410 entradas, incluidas 2 funciones locales |
+| Inventario contrastado | 36 tipos, 433 entradas, incluidas 2 funciones locales |
 | git diff --check | Sin errores de whitespace |
 
 El comando xUnit compila los proyectos implicados; no sustituye a un build completo de la API. La restauración mostró advertencias preexistentes NU1510 y NU1902/NU1903 en SSH.NET/System.Security.Cryptography.Pkcs; no se cambian paquetes productivos. Evidencia TRX local: `.tmp/scrum244-documentation-results/scrum244-documentation.trx`.
@@ -40,13 +40,7 @@ El comando xUnit compila los proyectos implicados; no sustituye a un build compl
 
 Se actualizan `multirepo-backend-build.yml` y `reusable-multirepo-backend-build.yml`. La ruta pesada ejecuta los contratos para perfiles backend o docs. Si un cambio documental reutiliza validación previa y no necesita esa ruta, documentation-contracts reconstruye las dependencias del manifiesto y ejecuta las mismas pruebas. Su fallo impide pasar validation-gate.
 
-`Tools/documentation-tests/test-reconstructed-workspace.ps1` ejecuta documentos y tests directamente desde el head presentado y resuelve fuentes/bibliotecas reconstruidas mediante SatelliteRoot y SCRUM244_SATELLITE_ROOT. No copia documentos viejos sobre el head; un archivo eliminado permanece ausente.
-
-Comprobación publicable contra snapshots limpios de main: 12 xUnit aprobadas (7 documentales y 5 del controlador), 7 Node aprobadas, OpenSpec estricto válido y manifiesto válido para siete repositorios. Las primeras cifras de este documento corresponden al filtro documental; no incluyen el filtro adicional ControladorCorreoTests.
-
-GitHub Actions tiene un bloqueo de cuenta observado el 2026-10-21: los jobs no arrancan por pagos fallidos o límite de gasto. No es un fallo ejecutado de estas pruebas. CI remoto permanece pendiente; no se atribuye un resultado verde ni se cambian repositorios a públicos para evitarlo.
-
-Esta entrega no altera API, seguridad, contratos ni persistencia: según el alcance documental, no requiere repetir E2E funcional. Se conserva el registro histórico ligado a su snapshot. La composición productiva de cola y las respuestas automáticas del host quedan fuera de la evidencia local de esta entrega; no se presentan como verificadas nuevamente.
+`Tools/documentation-tests/test-reconstructed-workspace.ps1` coloca documentos y pruebas del head sobre bibliotecas reconstruidas; reemplaza las carpetas documentales acotadas para que una eliminación no quede oculta por archivos anteriores. Requiere MULTIREPO_READ_TOKEN. No se han publicado estos cambios ni ejecutado GitHub Actions remotamente: ejecución remota y compatibilidad con la reconstrucción quedan pendientes.
 
 ## Actualización deliberada del contrato
 

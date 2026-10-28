@@ -13,6 +13,7 @@ public sealed class EmailContractsTests
 {
     public static TheoryData<Type, string> EmailModelTables => new()
     {
+        { typeof(RaEmailConfiguracionEmpresa), "ra_email_configuracion_empresa" },
         { typeof(RaEmailProveedor), "ra_email_proveedor" },
         { typeof(RaEmailTipoEnvio), "ra_email_tipo_envio" },
         { typeof(RaEmailEstadoCatalogo), "ra_email_estado_catalogo" },
@@ -21,8 +22,7 @@ public sealed class EmailContractsTests
         { typeof(RaEmailIdempotencia), "ra_email_idempotencia" },
         { typeof(RaEmailEstado), "ra_email_estado" },
         { typeof(RaEmailDlq), "ra_email_dlq" },
-        { typeof(RaEmailEvidenciaCertificada), "ra_email_evidencia_certificada" },
-        { typeof(RaEmailConfiguracionEmpresa), "ra_email_configuracion_empresa" }
+        { typeof(RaEmailEvidenciaCertificada), "ra_email_evidencia_certificada" }
     };
 
     [Fact]
@@ -73,6 +73,18 @@ public sealed class EmailContractsTests
         Assert.Contains("\"CodigoProceso\":\"LOGIN_OTP\"", json);
         Assert.Contains("\"To\":[", json);
         Assert.Equal("MiApp.DTOs.DTOs.Email.Core", typeof(SolicitudEnvioCorreoDto).Namespace);
+    }
+
+    [Fact]
+    public void RequestCanOmitSenderAndCannotSelectCompanyInBody()
+    {
+        const string json = """
+            {"CodigoProceso":"TEST","EntidadNegocio":"test","IdEntidadNegocio":"1","CorrelationId":"c",
+             "IdempotencyKey":"k","To":[{"Email":"to@example.com"}],"Subject":"Test","TextBody":"Body","IdEmpresa":99}
+            """;
+        var request = JsonSerializer.Deserialize<SolicitudEnvioCorreoDto>(json)!;
+        Assert.Null(request.FromEmail);
+        Assert.Null(typeof(SolicitudEnvioCorreoDto).GetProperty("IdEmpresa"));
     }
 
     [Theory]

@@ -43,6 +43,18 @@
   },
   {
     "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailRecipientExistenceValidator.cs",
+    "type": "MiApp.Services.Service.Email.IEmailRecipientExistenceValidator",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailRecipientExistenceValidator.cs",
+    "type": "MiApp.Services.Service.Email.DisabledEmailRecipientExistenceValidator",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
     "file": "Service/Email/Queue/IServicioColaCorreo.cs",
     "type": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
     "review": "Comportamiento revisado dentro del despacho"
@@ -63,6 +75,12 @@
     "repo": "MiApp.Services",
     "file": "Service/Email/Queue/MessageBus.cs",
     "type": "MiApp.Services.Service.Email.Queue.MessageBus",
+    "review": "Comportamiento revisado dentro del despacho"
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+    "type": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
     "review": "Comportamiento revisado dentro del despacho"
   },
   {
@@ -190,5 +208,23 @@
     "file": "Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs",
     "type": "MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService",
     "review": "Contrato compartido; revisi?n funcional limitada a su uso por ControladorCorreo."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailRecipientExistenceValidator.cs",
+    "type": "MiApp.Services.Service.Email.EmailRecipientExistenceResult",
+    "review": "Resultado de validaci?n opcional de buzones; DTO de integraci?n no expuesto por HTTP."
+  },
+  {
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+    "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+    "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/EmailFailureDiagnostics.cs",
+    "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+    "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
   }
 ]

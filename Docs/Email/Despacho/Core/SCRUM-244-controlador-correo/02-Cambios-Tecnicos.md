@@ -1,7 +1,7 @@
-# Cambios técnicos
+# Cambios técnicos documentados
 
-Entrega exclusivamente documental y de pruebas. Se contrasta el endpoint integrado en main, se corrigen casos de uso, contrato, diagramas y trazabilidad. Se incorporan inventario explícito, prueba con metadatos/Roslyn/Mermaid y CI sobre los documentos del head con bibliotecas fijadas por manifiesto.
+Revisión documental de la implementación existente; no agrega endpoints ni cambia lógica. Fuentes y límites en [01-Resumen](01-Resumen.md), firmas y dependencias en [07-Inventario-Tecnico](07-Inventario-Tecnico.md).
 
-El borrador basado en cambios locales de SCRUM-245 se sustituye: código de empresa EMAIL_COMPANY_REQUIRED; remitente FromName; MapStatus con reglas de main; parcial según opciones; clave sin prefijo de empresa; EN_COLA tras publicar; sin transporte Azure ni registro de cola en la extensión inspeccionada.
+Se corrigen claims emp/defaulalias, remitente por empresa, precedencia exacta de MapStatus, diferencias entre validación HTTP y de servicio, persistencia previa a publicación, actualización ENVIANDO, metadata de recuperación, propagación de cancelación y observabilidad realmente presente. Se sustituye un diagrama ajeno de instrumentos archivísticos y se establece un contrato explícito para siete archivos de diagramas.
 
-No se alteran lógica de aplicación, contratos productivos, SQL ni DI.
+La nueva prueba usa metadatos compilados, AST Roslyn y parser Mermaid. CI instala dependencias bloqueadas por package-lock y valida la documentación del head contra las dependencias reconstruidas. No se alteran registros DI, DTOs, SQL ni reglas del despacho.

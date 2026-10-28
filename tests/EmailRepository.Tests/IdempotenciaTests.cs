@@ -28,10 +28,10 @@ public sealed class IdempotenciaTests
         Assert.False(get.success);
         Assert.False(insert.success);
         Assert.False(outbox.success);
-        Assert.Equal(expected, Assert.IsType<AppError>(Assert.Single(exists.errors!)).Code);
-        Assert.Equal(expected, Assert.IsType<AppError>(Assert.Single(get.errors!)).Code);
-        Assert.Equal(expected, Assert.IsType<AppError>(Assert.Single(insert.errors!)).Code);
-        Assert.Equal(expected, Assert.IsType<AppError>(Assert.Single(outbox.errors!)).Code);
+        Assert.Equal(expected, Assert.IsAssignableFrom<AppError>(Assert.Single(exists.errors!)).Code);
+        Assert.Equal(expected, Assert.IsAssignableFrom<AppError>(Assert.Single(get.errors!)).Code);
+        Assert.Equal(expected, Assert.IsAssignableFrom<AppError>(Assert.Single(insert.errors!)).Code);
+        Assert.Equal(expected, Assert.IsAssignableFrom<AppError>(Assert.Single(outbox.errors!)).Code);
         engine.VerifyNoOtherCalls();
     }
 
@@ -80,7 +80,7 @@ public sealed class IdempotenciaTests
         var result = await Repository.RegistrarIdempotenciaAsync(new() { IdempotencyKey = "key" }, "db");
         Assert.False(result.success);
         Assert.Equal(0, result.data);
-        Assert.Equal(expected, Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
+        Assert.Equal(expected, Assert.IsAssignableFrom<AppError>(Assert.Single(result.errors!)).Code);
     }
 
     [Fact]

@@ -1,0 +1,31 @@
+{
+  "issue": "SCRUM-245",
+  "test": "real_mysql_recovery_local_bus",
+  "startedAt": "2026-10-27T22:12:57.5066669Z",
+  "finishedAt": "2026-10-27T22:13:00.7055543Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "failureReason": null,
+  "messageId": "scrum245-recovery-caf75ea020c44292b5d5e53bddd70400",
+  "correlationId": "scrum245-recovery-caf75ea020c44292b5d5e53bddd70400",
+  "outboxId": 1,
+  "checks": [
+    "real_disposable_mysql_fixture",
+    "three_entities_committed_without_initial_publication",
+    "fresh_committed_outbox_waits_for_expiry",
+    "real_recovery_reserves_publishes_and_persists_published",
+    "local_envelope_matches_persisted_identifiers",
+    "second_recovery_does_not_republish"
+  ],
+  "realMySql": true,
+  "realRepository": true,
+  "realRecoveryService": true,
+  "realBroker": false,
+  "fixtureAgeAdjusted": true,
+  "workerStarted": false,
+  "emailSentByProbe": false,
+  "messageRemoved": false,
+  "potentialResidualIds": [],
+  "limitation": "Simulates a commit-to-publication interruption and elapsed time in a disposable fixture; does not kill a live process, authenticate HTTP, invoke a provider or verify provider idempotency/heartbeat."
+}

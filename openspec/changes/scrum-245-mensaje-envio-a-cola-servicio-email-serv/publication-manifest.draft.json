@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "phase": "draft_review_only",
+  "notFinalReason": "Satellite PRs are open drafts. The final build-manifest.json must wait for merged dependencies or an approved integration branch; no final-manifest guard is bypassed.",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "3951b7d4ea938a836770556f4da3876696e29548",
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "0e9d597283226063b0a78cc607a953beaac04341"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "0812bc5c22c6f07643b09cdaf531062e46862cd8"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "fb817bed74e51fdb2d5ff2123fb177beb620e891"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ]
+}

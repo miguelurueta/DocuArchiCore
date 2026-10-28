@@ -1,38 +1,46 @@
-# Contrato API verificado contra main
+# Contrato API contrastado con código
 
-| Verbo | Ruta | Autorización | Entrada | Salida |
+| Verbo | Ruta completa | Autorización | Entrada | Salida declarada |
 |---|---|---|---|---|
-| POST | /api/correo/enviar | [Authorize], claims defaulalias y emp | [FromBody] SolicitudEnvioCorreoDto? request; CancellationToken ct | Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>> |
+| POST | /api/correo/enviar | [Authorize]; claims defaulalias y emp | [FromBody] SolicitudEnvioCorreoDto? request; CancellationToken ct | Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>> |
 
-Fuente: DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs. Único endpoint del controlador; no incluye consulta de estados ni adjuntos. Límite RequestSizeLimit: 512000 bytes.
+Fuente: DocuArchi.Api, `Controllers/Email/Despacho/ControladorCorreo.cs`. No existen otros endpoints en este controlador. `ConsultarEstadosAsync` es método del servicio, no endpoint de SCRUM-244.
 
-Orden: request null -> CRLF -> defaulalias no blanco -> emp entero positivo -> cancelación -> servicio. Errores tempranos: EMAIL_REQUEST_INVALID/400, EMAIL_CRLF_INVALID/400, EMAIL_ALIAS_REQUIRED/401 y EMAIL_COMPANY_REQUIRED/401.
+Límite `[RequestSizeLimit(512000)]` en bytes. No es límite de caracteres del body. Los límites de contenido del servicio son independientes. Header opcional x-request-id se recorta, y si no existe usa requestId; si está presente vacío permanece vacío. No se añade como header HTTP de respuesta: se guarda en meta.Metadata.xRequestId en respuestas retornadas por el servicio. No se propaga como argumento del servicio. requestId procede de Activity.Current.TraceId o Guid; meta.RequestId existente del servicio se conserva.
 
-ContainsHeaderInjection revisa CodigoProceso, EntidadNegocio, IdEntidadNegocio, CorrelationId, IdempotencyKey, FromEmail, Subject, NumeroRadicado y ReferenciaFuncional. El servicio valida contenido y destinatarios; no hay validador de existencia remota de buzón en esta versión.
+## Orden de validación del controlador
 
-## MapStatus: primer AppError con Code no blanco
+Null -> CRLF -> defaulalias -> emp -> cancelación -> servicio. ContainsHeaderInjection revisa CodigoProceso, EntidadNegocio, IdEntidadNegocio, CorrelationId, IdempotencyKey, FromEmail, Subject, NumeroRadicado y ReferenciaFuncional. No inspecciona HtmlBody/TextBody ni destinatarios; estos últimos son validados por el servicio. `emp` debe parsear a int positivo. Alias y empresa no son campos del DTO.
 
-| Regla, en orden | HTTP |
-|---|---|
-| Contiene IDEMPOTENCY_CONFLICT, sin distinguir mayúsculas | 409 |
-| Contiene QUEUE o REPOSITORY | 503 |
-| Contiene INVALID o REQUIRED | 400 |
-| Restante o sin código | 500 |
+## Estados HTTP reales
 
-EMAIL_SENDER_INVALID resulta 400. EMAIL_SENDER_NOT_FOUND, EMAIL_SENDER_AMBIGUOUS y EMAIL_PROCESS_NOT_FOUND resultan 500. No se usan los códigos de remitente ni reglas adicionales del borrador local de SCRUM-245.
+| Condición / primer AppError.Code | HTTP | Capa |
+|---|---|---|
+| result.success=true (nuevo o replay) | 200 | Controlador |
+| request null; CRLF | 400 | Controlador |
+| defaulalias inválido; emp ausente/no entero/no positivo | 401 | Controlador |
+| EMAIL_SENDER_NOT_CONFIGURED; EMAIL_SENDER_CONFIGURATION_INVALID | 409 | MapStatus |
+| código contiene IDEMPOTENCY_CONFLICT (sin distinguir mayúsculas) | 409 | MapStatus |
+| código contiene QUEUE o REPOSITORY | 503 | MapStatus |
+| EMAIL_RECIPIENT_VALIDATION_UNAVAILABLE | 503 | MapStatus |
+| código contiene INVALID o REQUIRED; EMAIL_RECIPIENT_NOT_FOUND | 400 | MapStatus |
+| Cualquier otro código o sin código | 500 | MapStatus |
+| Excepción inesperada en controlador | 500 EMAIL_CONTROLLER_ERROR | catch |
+| OperationCanceledException | No aplica: se propaga | Controlador y dependencias |
+| RequestSizeLimit excedido | 413 posible del host; no generado por EnviarAsync | Framework |
 
-## Correlación y respuesta
+La precedencia de la tabla reproduce MapStatus. Por ejemplo EMAIL_PROCESS_NOT_FOUND y EMAIL_SENDER_SELECTION_REQUIRED devuelven 500 en la implementación actual. EMAIL_OPTIONS_INVALID devuelve 400. No se corrige la lógica en esta tarea.
 
-requestId usa Activity.Current.TraceId o Guid. x-request-id se recorta; solo si el header está ausente usa requestId. Un header presente vacío queda vacío. En resultados del servicio, meta.RequestId existente se conserva y meta.Metadata.xRequestId se asigna. No es argumento del servicio ni header de respuesta garantizado. Los rechazos tempranos no añaden xRequestId a metadata.
+## DTOs y validaciones
 
-AppResponses contiene success, message, data, meta y errors. Errores propios usan el helper privado Error y mensajes seguros constantes; no devuelven ex.Message. No usan ErrorCatalog/ErrorDescriptor/ErrorResponseFactory/Sanitizacion. LogError recibe el objeto Exception; no se certifica sanitización de sinks.
+Propiedades, tipos, required, nulabilidad y DataAnnotations completas en [07-Inventario-Tecnico.md](07-Inventario-Tecnico.md). SolicitudEnvioCorreoDto no contiene adjuntos. FromEmail selecciona configuración activa de emp; FromName es entrada legacy y no se usa como remitente persistido. To/Cc/Bcc se normalizan y deduplican; cualquier dirección inválida rechaza la solicitud completa (EnablePartialSuccess no habilita éxito parcial efectivo en esta implementación).
 
-Los errores automáticos del host por autenticación, binding/validación o tamaño no tienen garantizado el envelope por este método. HTTP 413 es posible en el host. OperationCanceledException se propaga sin un HTTP fijo.
+Hay diferencias de capa: IdempotencyKey tiene Required/MaxLength y CorrelationId es C# required, mientras el servicio dispone de generación si llega un valor vacío admisible en su ruta directa. No se promete que un campo ausente por HTTP alcance el servicio; depende del binding y validación del host.
 
-## DTOs y negocio
+AppResponses expone success, message, data, meta y errors. AppError contiene Type, Code, Message, UserMessage y Field. El controlador crea sus errores mediante su helper privado Error; no invoca ErrorCatalog, ErrorDescriptor, ErrorResponseFactory ni una clase Sanitizacion. Los mensajes que construye son constantes; no devuelve ex.Message. Los errores del servicio se devuelven sin una sanitización adicional del controlador.
 
-Propiedades, tipos, required y DataAnnotations en [07-Inventario-Tecnico](07-Inventario-Tecnico.md). IdempotencyKey Required/MaxLength y CorrelationId required del DTO se distinguen de generación en el servicio. No se garantiza que una omisión HTTP llegue al servicio.
+No se garantiza AppResponses para rechazos de autenticación/model binding/tamaño producidos antes de EnviarAsync. Los nombres y casing JSON dependen de las opciones del host; las tablas documentan los nombres C#.
 
-FromEmail selecciona remitente activo de emp; FromName de entrada no define el nombre persistido (proviene del FromName configurado). To/Cc/Bcc se normalizan y deduplican globalmente. EnablePartialSuccess controla si se descartan direcciones inválidas; controles se rechazan y siempre debe quedar To válido.
+## Persistencia y resultado de publicación
 
-Se persisten outbox, reserva y estado EN_COLA antes de publicar. Esta implementación no actualiza ENVIANDO después de publicar. Un 200 indica aceptación/publicación o replay, no entrega. Error de publicación conserva commit e identificadores y metadata de recuperación. EmailQueueMessageV1 no transporta cuerpos, listas de destinatarios ni alias; referencia IdEmailOutbox.
+El registro atómico crea outbox, reserva idempotente y estado EN_COLA. Tras publicar se intenta actualizar outbox a ENVIANDO. Un 200 no demuestra entrega. Un error de publicación incluye data y metadata persisted/recoveryRequired/publicationOutcome. No se envían HtmlBody, TextBody, listas de destinatarios ni defaultDbAlias en EmailQueueMessageV1; el envelope referencia IdEmailOutbox para el consumidor.

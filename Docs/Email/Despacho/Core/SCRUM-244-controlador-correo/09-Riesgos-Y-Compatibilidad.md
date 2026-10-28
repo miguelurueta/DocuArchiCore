@@ -1,16 +1,18 @@
-# Riesgos y límites de la entrega
+# Riesgos, límites y pendientes
 
-Esta revisión se publica contra main fijado en build-manifest.json; el borrador anterior describía checkouts locales de SCRUM-245 y queda sustituido. No se modifican controladores, servicios, DTOs ni persistencia.
-
-| Hallazgo | Límite o seguimiento |
+| Hallazgo verificado | Implicación |
 |---|---|
-| La extensión DI no registra cola/bus y registra despacho solo bajo flag | No se acredita host de despacho completo; composición e infraestructura pertenecen a SCRUM-242/245 |
-| Existe MessageBus en memoria; no AzureServiceBusMessageBus en estos SHA | No se documenta durabilidad ni entrega Azure como implementadas |
-| MapStatus devuelve 500 para SENDER_NOT_FOUND, SENDER_AMBIGUOUS y PROCESS_NOT_FOUND | Se refleja fielmente; cualquier cambio funcional requiere otro alcance |
-| Error helper privado y LogError(Exception) | La revisión documental no cambia ni certifica catálogo/factory ni sinks productivos |
-| Clave de entrada no se prefija por empresa en main | No se atribuye el aislamiento del borrador local a la implementación integrada |
-| No se actualiza ENVIANDO tras publicar | EN_COLA no demuestra ausencia de publicación ni entrega final |
-| Parcial permitido según EnablePartialSuccess | No se documenta rechazo incondicional de toda dirección inválida |
-| Validación del host fuera de EnviarAsync | Formato de 400/401/413 no garantizado por esta acción |
+| Documento anterior omitía claim emp | El flujo exige empresa entera positiva; ahora se documenta |
+| Reglas genéricas de HTTP 400 no coincidían con MapStatus | PROCESS_NOT_FOUND y SENDER_SELECTION_REQUIRED terminan en 500 |
+| xRequestId no es argumento de servicio ni header de salida | Solo metadata en resultado del servicio |
+| Success tras publicar no demuestra entrega | UI y diagramas distinguen despacho y entrega |
+| Error dentro del tramo de publicación puede ocurrir después de SendMessageAsync | Persistencia y publicación pueden quedar en resultado incierto |
+| Constructor y DTO required no equivalen a todas las validaciones de negocio | Se documentan las diferencias de capa |
+| Controlador registra Exception con LogError | Sanitización de sinks no verificada |
+| MessageBus local conserva objetos en memoria y consumidor NoOp | No equivale a broker durable ni entrega real |
+| DI usa TryAddScoped<IEmailProvider,...> dos veces | La presencia de ambos registros en el archivo no demuestra dos proveedores efectivos; revisión de resolución pendiente en sus tickets |
+| Código productivo y documentación provienen de checkouts con cambios locales anteriores | La prueba valida ese conjunto local, no certifica main ni PRs |
 
-Pendientes fuera del alcance: composición y ejecución productiva de cola, Worker, proveedores, recuperación, Webhooks, DLQ y adjuntos. La revisión funcional de las restantes consultas del repositorio no es completa. Una prueba estructural no demuestra fidelidad conductual completa ni cobertura de todos los casos de uso. El E2E histórico corresponde a su snapshot; no se presenta como E2E nuevo de esta entrega documental.
+Pendientes de validación: host HTTP y sus formatos de errores automáticos; pruebas reales MySQL y Azure; coherencia de main y PR #239; reconstrucción multi-repo remota; Worker, recuperación de outbox, proveedores, Webhooks y DLQ; configuración de DI en ejecución y sinks; integración de adjuntos. Las firmas del repositorio ajenas al despacho se inventarían sin atribuirles revisión completa de comportamiento.
+
+La prueba automática comprueba existencia, sintaxis y correspondencia estructural; no demuestra por sí sola fidelidad completa del comportamiento ni cobertura de todos los casos de uso. El flujo de almacenamiento de adjuntos continúa fuera del contrato actual.

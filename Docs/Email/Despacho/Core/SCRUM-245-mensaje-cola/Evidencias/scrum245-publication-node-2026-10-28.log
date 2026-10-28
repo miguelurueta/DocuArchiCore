@@ -1,0 +1,35 @@
+
+> test
+> node --test validate-diagrams.test.mjs validate-scrum472-diagrams.test.mjs
+
+✔ sintaxis YAML de los workflows modificados (32.756ms)
+✔ diagrama ausente (1533.4249ms)
+✔ sintaxis inválida (1712.4688ms)
+✔ clase inexistente (1565.7269ms)
+✔ firma inconsistente (1493.1683ms)
+✔ método en propietario incorrecto (1721.7406ms)
+✔ nodo implícito no inventariado (1111.4199ms)
+✔ SCRUM-245 rechaza: esquema de texto ausente (1145.6587ms)
+✔ SCRUM-245 rechaza: firma del esquema textual alterada (1215.0597ms)
+✔ SCRUM-245 rechaza: archivo requerido ausente (1162.2389ms)
+✔ SCRUM-245 rechaza: archivo y entrada del inventario ausentes (1155.1964ms)
+✔ SCRUM-245 rechaza: sintaxis Mermaid invalida (1187.2698ms)
+✔ SCRUM-245 rechaza: clase inventada (1237.1082ms)
+✔ SCRUM-245 rechaza: parametro inconsistente (1211.9997ms)
+✔ SCRUM-245 rechaza: retorno inconsistente (1155.7104ms)
+✔ SCRUM-245 rechaza: propietario incorrecto (1447.295ms)
+✔ SCRUM-245 rechaza: relacion de clases inventada (1216.939ms)
+✔ SCRUM-245 rechaza: actor de codigo no declarado (1218.0752ms)
+✔ SCRUM-472 rechaza diagrama requerido ausente (1653.3673ms)
+✔ SCRUM-472 rechaza sintaxis Mermaid inválida (1736.1803ms)
+✔ SCRUM-472 rechaza parámetro inconsistente (1586.0243ms)
+✔ SCRUM-472 rechaza propietario de llamada incorrecto (1491.0108ms)
+✔ SCRUM-472 rechaza símbolo sin clasificación (1734.1946ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22732.7965
