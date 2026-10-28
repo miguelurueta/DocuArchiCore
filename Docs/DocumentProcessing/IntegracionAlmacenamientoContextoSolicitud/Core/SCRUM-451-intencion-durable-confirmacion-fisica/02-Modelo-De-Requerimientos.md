@@ -1,6 +1,6 @@
 # Requisitos
 
-La especificación normativa y escenarios se mantienen en `openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md`.
+La especificación normativa y escenarios se mantienen en `openspec/changes/archive/2026-10-27-scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md`.
 
 | Requisito | Pieza implementada | Verificación/límite |
 |---|---|---|

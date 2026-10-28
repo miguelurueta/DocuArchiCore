@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-451",
-  "observedAtUtc": "2026-10-28T00:35:04.650731+00:00",
-  "status": "sequential_integration_in_progress",
+  "observedAtUtc": "2026-10-28T00:42:13.232089+00:00",
+  "status": "implementation_merged",
   "repos": [
     {
       "repo": "MiApp.Models",
@@ -133,58 +133,60 @@
     },
     {
       "repo": "DocuArchiCore",
-      "headRefOid": "7ab1589ee5b6e18f1cd212f2821bb81362784d23",
-      "mergeCommit": null,
-      "mergedAt": null,
-      "state": "OPEN",
+      "headRefOid": "8fa25b329625d1c0a79c3fb59efd38cc392e334d",
+      "mergeCommit": {
+        "oid": "e2add45e8a10fc4e5fca8b1f57aea81c408f3855"
+      },
+      "mergedAt": "2026-10-28T00:36:14Z",
+      "state": "MERGED",
       "statusCheckRollup": [
         {
           "__typename": "CheckRun",
-          "completedAt": "2026-10-28T00:28:54Z",
+          "completedAt": "2026-10-28T00:35:24Z",
           "conclusion": "SUCCESS",
-          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608903940/job/122555584699",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40609697010/job/122557947819",
           "name": "Detect immutable validation plan",
-          "startedAt": "2026-10-28T00:28:39Z",
+          "startedAt": "2026-10-28T00:35:15Z",
           "status": "COMPLETED",
           "workflowName": "Multi Repo Backend Build"
         },
         {
           "__typename": "CheckRun",
-          "completedAt": "2026-10-28T00:34:21Z",
-          "conclusion": "SUCCESS",
-          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608903940/job/122555684340",
-          "name": "Validate immutable unit / Validate immutable multi-repo unit",
-          "startedAt": "2026-10-28T00:28:56Z",
-          "status": "COMPLETED",
-          "workflowName": "Multi Repo Backend Build"
-        },
-        {
-          "__typename": "CheckRun",
-          "completedAt": "2026-10-28T00:28:54Z",
+          "completedAt": "2026-10-28T00:35:24Z",
           "conclusion": "SKIPPED",
-          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608903940/job/122555686483",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40609697010/job/122558019666",
+          "name": "Validate immutable unit",
+          "startedAt": "2026-10-28T00:35:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:35:24Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40609697010/job/122558019163",
           "name": "Validate submitted documentation without heavy build",
-          "startedAt": "2026-10-28T00:28:54Z",
+          "startedAt": "2026-10-28T00:35:25Z",
           "status": "COMPLETED",
           "workflowName": "Multi Repo Backend Build"
         },
         {
           "__typename": "CheckRun",
-          "completedAt": "2026-10-28T00:34:42Z",
+          "completedAt": "2026-10-28T00:35:44Z",
           "conclusion": "SUCCESS",
-          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608903940/job/122557646559",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40609697010/job/122558017975",
           "name": "Immutable validation gate",
-          "startedAt": "2026-10-28T00:34:24Z",
+          "startedAt": "2026-10-28T00:35:27Z",
           "status": "COMPLETED",
           "workflowName": "Multi Repo Backend Build"
         },
         {
           "__typename": "CheckRun",
-          "completedAt": "2026-10-28T00:34:48Z",
+          "completedAt": "2026-10-28T00:35:50Z",
           "conclusion": "SUCCESS",
-          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608903940/job/122557763244",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40609697010/job/122558131571",
           "name": "CI flow summary",
-          "startedAt": "2026-10-28T00:34:44Z",
+          "startedAt": "2026-10-28T00:35:46Z",
           "status": "COMPLETED",
           "workflowName": "Multi Repo Backend Build"
         }
