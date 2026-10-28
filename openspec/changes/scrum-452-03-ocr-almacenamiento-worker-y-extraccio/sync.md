@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-452`) to decide exact
 | MiApp.DTOs | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | despacho, resultados y backfill | pending | n/a | pending | ready_for_review |
 | MiApp.Repository | yes | implementation_required | claim, reserva atomica y checkpoint | pending | n/a | pending | ready_for_review |
-| MiApp.Models | yes | implementation_required | contratos internos y persistencia SCRUM-452 | pending | n/a | pending | ready_for_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/139 | pending | in_review |
 
 ## Operating Rule
 
