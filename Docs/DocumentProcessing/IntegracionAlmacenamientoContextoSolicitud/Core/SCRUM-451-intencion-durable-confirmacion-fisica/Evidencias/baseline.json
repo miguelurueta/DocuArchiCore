@@ -1,0 +1,84 @@
+﻿{
+    "issueKey":  "SCRUM-451",
+    "generatedAtUtc":  "2026-10-27T22:01:41.1201276Z",
+    "implementationCommitted":  false,
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchiCore",
+                             "baselineHead":  "42533594715b5e453857facd4d8ab0d7e9933917",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "workingTreeChanges":  [
+                                                        " M Docs/OpenSpec_Contexto_Operativo.md",
+                                                        " M openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/design.md",
+                                                        " M openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/proposal.md",
+                                                        " M openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md",
+                                                        " M openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/sync.md",
+                                                        " M openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/tasks.md",
+                                                        " M openspec/context/multi-repo-context.md",
+                                                        " M tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+                                                        " M tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                                                        " M tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorTests.cs",
+                                                        "?? Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/",
+                                                        "?? openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/refinement.md",
+                                                        "?? openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/tasks-proposed.md",
+                                                        "?? tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
+                                                        "?? tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs"
+                                                    ]
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "baselineHead":  "970d3a2edeb5946c0136e9443199af6928461723",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "workingTreeChanges":  [
+                                                        " M Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+                                                        " M Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs",
+                                                        "?? Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmission.cs"
+                                                    ]
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "baselineHead":  "474760db66dad750a098ba4b4a33506c8f70f7d1",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "workingTreeChanges":  [
+                                                        " M Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+                                                        " M Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs"
+                                                    ]
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "baselineHead":  "16beeeac8e07177d7a13926d6591c05bd8aaeb98",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "workingTreeChanges":  [
+                                                        " M Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/Observability/StorageStageTimer.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/Physical/StoragePhysicalPhaseExecutor.cs",
+                                                        " M Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+                                                        "?? Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs"
+                                                    ]
+                         },
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "baselineHead":  "09a85c36e17d092633fca30c45d27803629e5adc",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "workingTreeChanges":  [
+                                                        " M DocuArchi.Api.csproj.user",
+                                                        " M Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+                                                        " M Infrastructure/HostedServices/OcrWorkerHostedService.cs"
+                                                    ]
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "baselineHead":  "373868c8d92629c67238296a0bacb7cfc364f2a6",
+                             "branch":  "scrum-430-agente-redactor-respuesta-integracion",
+                             "workingTreeChanges":  [
+
+                                                    ]
+                         }
+                     ],
+    "preservedPreexistingChange":  "../DocuArchi.Api/DocuArchi.Api.csproj.user",
+    "schemaChange":  "none; version-2 envelope in existing policy_snapshot LONGTEXT",
+    "productActivation":  "unchanged; disabled by default"
+}

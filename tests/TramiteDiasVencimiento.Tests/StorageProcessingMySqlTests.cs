@@ -115,6 +115,7 @@ public sealed class StorageProcessingMySqlFixture : IAsyncLifetime
     }
 }
 
+[Collection("StorageProcessingMySqlSerial")]
 public sealed class StorageProcessingMySqlTests(StorageProcessingMySqlFixture fixture) : IClassFixture<StorageProcessingMySqlFixture>
 {
     private const string HashA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";

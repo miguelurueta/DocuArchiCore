@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "validationProfiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ],
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "c7178ada89a669e83f43c5b67b46ddfdbc83c95e",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable"
+    },
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "353fd1948d7622303f739b13791a81b355e9a969",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "53bc203679225026e41a078ccf72617923d12952",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "0245186e5f1c187efc4e2749d1d825bdbca74792",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "c980493242baab322db22973f65ecc5855562ee8",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "96361905d1117dfaaef526cc07bc290e257c7cc7",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    }
+  ]
+}

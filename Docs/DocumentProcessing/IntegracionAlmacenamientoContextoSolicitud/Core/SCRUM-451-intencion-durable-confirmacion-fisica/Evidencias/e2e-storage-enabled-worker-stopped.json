@@ -1,0 +1,146 @@
+{
+  "scope": "scrum451-e2e-1793139385888",
+  "enabled": true,
+  "workerEnabled": false,
+  "sourceFixture": "Tools/e2e-agent/fixtures/scrum-267-storage-without-cabinet-index-seed.inputs.json",
+  "reportPath": "Tools/e2e-agent/reports/api-e2e-auto-20261027T221700Z-almacenamiento/api-e2e-auto-20261027T221700Z.summary.json",
+  "status": "passed",
+  "summary": {
+    "plannedSteps": 6,
+    "executedSteps": 6,
+    "missingInputs": 0,
+    "failures": 0,
+    "warnings": 0
+  },
+  "steps": [
+    {
+      "name": "POST /api/gestor-documental/almacenamiento/upload-temporal/init",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 69,
+      "classification": "passed",
+      "reason": null,
+      "saved": {
+        "rutaTemporalId": "usr_141_f0619098db374a5d92bfc0760da25c26",
+        "archivoTemporalId": "af_e766b32714534d75b36ff4a0aea89288.pdf"
+      },
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "PUT /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}",
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}",
+      "statusCode": 200,
+      "durationMs": 40,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_f0619098db374a5d92bfc0760da25c26/af_e766b32714534d75b36ff4a0aea89288.pdf/chunk/0",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      },
+      "fixture": {
+        "ok": true,
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\fixtures\\files\\small.pdf",
+        "fileName": "small.pdf",
+        "extension": ".pdf",
+        "sizeBytes": 231,
+        "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+        "contentType": "application/pdf"
+      }
+    },
+    {
+      "name": "GET /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status",
+      "method": "GET",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status",
+      "statusCode": 200,
+      "durationMs": 230,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_f0619098db374a5d92bfc0760da25c26/af_e766b32714534d75b36ff4a0aea89288.pdf/status",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "POST /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete",
+      "statusCode": 200,
+      "durationMs": 169,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_f0619098db374a5d92bfc0760da25c26/af_e766b32714534d75b36ff4a0aea89288.pdf/complete",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "POST /api/gestor-documental/almacenamiento",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "statusCode": 200,
+      "durationMs": 530,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "DELETE /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}",
+      "method": "DELETE",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}",
+      "statusCode": 400,
+      "durationMs": 25,
+      "classification": "business_or_validation",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_f0619098db374a5d92bfc0760da25c26/af_e766b32714534d75b36ff4a0aea89288.pdf",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    }
+  ],
+  "intents": [
+    {
+      "id": 1,
+      "cabinet": "CORRESPO",
+      "document_id": 10043,
+      "status": "ready",
+      "manifest_id": 1,
+      "content_version": "6f9897a61cedd268ac00f966f5b7c0651e9d0926280bdeb5ddfb66b18a70b968",
+      "xmlExists": true,
+      "files": [
+        {
+          "name": "DIG00010043.pdf",
+          "expectedHash": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "actualHash": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "expectedBytes": 231,
+          "actualBytes": 231
+        }
+      ],
+      "databaseDocumentExists": true
+    }
+  ]
+}

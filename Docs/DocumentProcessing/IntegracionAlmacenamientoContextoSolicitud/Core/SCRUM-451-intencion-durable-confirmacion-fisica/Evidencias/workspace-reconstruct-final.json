@@ -1,0 +1,115 @@
+{
+  "status": "WARN",
+  "command": "workspace:reconstruct",
+  "reconstructionRunId": "17a6ecf01c8b4676a9d248d12bfae935",
+  "workspaceMode": "FULL",
+  "catalogVersion": "2026.06.07",
+  "syncMode": "none",
+  "durationMs": 407761,
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "hygiene_warning",
+      "message": "workspace:hygiene reported advisory findings.",
+      "path": ""
+    },
+    {
+      "severity": "warning",
+      "code": "guard_advisory",
+      "message": "workspace:guard advisory reported findings.",
+      "path": ""
+    },
+    {
+      "severity": "warning",
+      "code": "doctor_warning",
+      "message": "workspace:doctor reported warnings.",
+      "path": ""
+    }
+  ],
+  "errors": [],
+  "materializedHeads": {},
+  "issueKey": "SCRUM-451",
+  "commandExecuted": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+  "observedAtUtc": "2026-10-27T23:26:52.831339+00:00",
+  "originalReport": "Tools/jira-open/.opsxj/reports/workspace-reconstruction-report.json",
+  "originalReportSha256": "140fa2994684aa939edbc088fa1dd33525ba92ab8c99b26dafcb34f646e06325",
+  "coordinatorCommitAtCollection": "c105c1fa0527e0076aa466c25788bfd3545f13c0",
+  "satelliteCommits": {
+    "MiApp.Models": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+    "MiApp.Repository": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+    "MiApp.Services": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+    "DocuArchi.Api": "906450307f101d3be7b3a1b86306679bec914230"
+  },
+  "dotnetSdk": "10.0.302",
+  "steps": {
+    "hygiene": {
+      "status": "WARN",
+      "exitCode": 0,
+      "durationMs": 51726
+    },
+    "bootstrap": {
+      "status": "WARN",
+      "exitCode": 0,
+      "durationMs": 4703
+    },
+    "guard": {
+      "status": "WARN",
+      "exitCode": 0,
+      "durationMs": 83141
+    },
+    "doctor": {
+      "status": "WARN",
+      "exitCode": 0,
+      "durationMs": 140095
+    },
+    "restore": {
+      "status": "SKIPPED",
+      "exitCode": null,
+      "durationMs": 0
+    },
+    "build": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7863
+    },
+    "apiValidation": {
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 119645
+    },
+    "manifest": {
+      "status": "SKIPPED",
+      "exitCode": null,
+      "durationMs": 0
+    }
+  },
+  "api": {
+    "status": "PASS",
+    "swaggerValidated": true,
+    "swaggerUrl": "http://localhost:5022/swagger/v1/swagger.json",
+    "durationMs": 119218,
+    "sourceReportSha256": "a8b21ea9263c92fb5d5b58a98cf152231cd8589d06c44812e5738fc002571116"
+  },
+  "disposition": "Global WARN is retained. Build and API checks are PASS. Historical/ambiguous clones and baseline secret markers are advisory; no unrelated clone, user settings or product configuration was removed/changed.",
+  "workspace-doctor-report.json": {
+    "status": "WARN",
+    "categories": {
+      "repo_not_git": 1,
+      "sdk_net10_not_found": 1,
+      "ambiguous_clone": 7,
+      "secret_marker": 140,
+      "config_required_not_resolved": 3,
+      "guard_advisory": 1
+    }
+  },
+  "workspace-hygiene-report.json": {
+    "status": "WARN",
+    "categories": {
+      "ambiguous-clone": 141,
+      "unknown-repository": 14,
+      "duplicate-origin": 164,
+      "unmanaged-worktree": 80,
+      "orphan-worktree": 2
+    }
+  }
+}

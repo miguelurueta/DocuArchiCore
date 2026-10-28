@@ -1,0 +1,14 @@
+{
+  "issueKey": "SCRUM-451",
+  "observedAtUtc": "2026-10-27T22:29:44.919246+00:00",
+  "query": "SELECT (SELECT COUNT(*) FROM ra_docproc_storage_policy WHERE scope_key LIKE 'scrum451-e2e-%') AS remaining_test_policies,(SELECT COUNT(*) FROM ra_ocr_profile_config WHERE profile_key LIKE 'scrum451-e2e-%') AS remaining_test_profiles",
+  "executor": "node .tmp/scrum451/storage-live.cjs --query .tmp/scrum451/inspect.sql",
+  "result": [
+    {
+      "remaining_test_policies": 0,
+      "remaining_test_profiles": 0
+    }
+  ],
+  "exitCode": 0,
+  "note": "Observed from the actual MySQL read-only query after all live runs. Stored test documents and intent/manifest history are retained."
+}

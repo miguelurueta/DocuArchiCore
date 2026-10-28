@@ -1,0 +1,168 @@
+{
+  "scope": "scrum451-e2e-1793141881026-81ed7b",
+  "enabled": true,
+  "ocrEnabled": true,
+  "workerEnabled": false,
+  "engineUnavailable": false,
+  "configuredEngineExecutablesMissing": false,
+  "sourceFixture": "Tools/e2e-agent/fixtures/scrum-267-storage-without-cabinet-index-seed.inputs.json",
+  "reportPath": "Tools/e2e-agent/reports/api-e2e-auto-20261027T225836Z-almacenamiento/api-e2e-auto-20261027T225836Z.summary.json",
+  "startedAt": "2026-10-27T22:58:34.605Z",
+  "finishedAt": "2026-10-27T22:58:36.950Z",
+  "status": "passed",
+  "summary": {
+    "plannedSteps": 6,
+    "executedSteps": 6,
+    "missingInputs": 0,
+    "failures": 0,
+    "warnings": 0
+  },
+  "steps": [
+    {
+      "name": "POST /api/gestor-documental/almacenamiento/upload-temporal/init",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "statusCode": 200,
+      "durationMs": 102,
+      "classification": "passed",
+      "reason": null,
+      "saved": {
+        "rutaTemporalId": "usr_141_74c7fa68049143b49ae7492e659f34e5",
+        "archivoTemporalId": "af_dd09234d2f3d4d38abb59677de53cc79.pdf"
+      },
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "PUT /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}",
+      "method": "PUT",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/chunk/{chunkIndex}",
+      "statusCode": 200,
+      "durationMs": 57,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_74c7fa68049143b49ae7492e659f34e5/af_dd09234d2f3d4d38abb59677de53cc79.pdf/chunk/0",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      },
+      "fixture": {
+        "ok": true,
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\e2e-agent\\fixtures\\files\\small.pdf",
+        "fileName": "small.pdf",
+        "extension": ".pdf",
+        "sizeBytes": 231,
+        "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+        "contentType": "application/pdf"
+      }
+    },
+    {
+      "name": "GET /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status",
+      "method": "GET",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/status",
+      "statusCode": 200,
+      "durationMs": 223,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_74c7fa68049143b49ae7492e659f34e5/af_dd09234d2f3d4d38abb59677de53cc79.pdf/status",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "POST /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}/complete",
+      "statusCode": 200,
+      "durationMs": 152,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_74c7fa68049143b49ae7492e659f34e5/af_dd09234d2f3d4d38abb59677de53cc79.pdf/complete",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "POST /api/gestor-documental/almacenamiento",
+      "method": "POST",
+      "path": "/api/gestor-documental/almacenamiento",
+      "statusCode": 200,
+      "durationMs": 651,
+      "classification": "passed",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    },
+    {
+      "name": "DELETE /api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}",
+      "method": "DELETE",
+      "path": "/api/gestor-documental/almacenamiento/upload-temporal/{rutaTemporalId}/{archivoTemporalId}",
+      "statusCode": 400,
+      "durationMs": 41,
+      "classification": "business_or_validation",
+      "reason": null,
+      "saved": {},
+      "resolvedPath": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_74c7fa68049143b49ae7492e659f34e5/af_dd09234d2f3d4d38abb59677de53cc79.pdf",
+      "contractValidation": {
+        "valid": true,
+        "classification": null,
+        "issues": []
+      }
+    }
+  ],
+  "runnerSha256": "1234d4304b3d51904374b2315d5721e30f9b7b8da6de23209a45612a3e882d83",
+  "apiBinarySha256": "8b987c1e3d474922a54a0785c486455c880c81f305e176d3d2eab646bef1ebd0",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "8b987c1e3d474922a54a0785c486455c880c81f305e176d3d2eab646bef1ebd0",
+    "MiApp.Services": "84c54295946a5c06574b59882f0c3bcd2e1772fcfc05056d03e8d44e8f942559",
+    "MiApp.Repository": "3e0f5bd17ad12a79543ae80dee82c9b390d85fc1d1e9f09ccf9f6fd942570579",
+    "MiApp.Models": "d6a6be274096d8e2f10131681284bb423d7b5f66b30246e34162a0290747cea9",
+    "MiApp.DTOs": "f0bb381ce6e4043d340bd1c264c3cf22b77697bcde2ebd9ec5e38b8a5374e927"
+  },
+  "temporaryUploadRemoved": true,
+  "cleanupHttpStatus": 400,
+  "intents": [
+    {
+      "id": 4,
+      "cabinet": "CORRESPO",
+      "document_id": 10051,
+      "status": "ready",
+      "manifest_id": 4,
+      "content_version": "8a9299a959d32185b2ccaee169fdccef350f516d0b656a74f92a8d3e1d745f58",
+      "manifest_content_version": "8a9299a959d32185b2ccaee169fdccef350f516d0b656a74f92a8d3e1d745f58",
+      "manifest_file_hash": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+      "manifest_file_bytes": 231,
+      "xmlExists": true,
+      "files": [
+        {
+          "name": "DIG00010051.pdf",
+          "expectedHash": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "actualHash": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "expectedBytes": 231,
+          "actualBytes": 231
+        }
+      ],
+      "databaseDocumentExists": true,
+      "processingJobs": 0
+    }
+  ],
+  "assertionsPassed": true,
+  "temporaryPolicyAndProfileRemoved": true
+}

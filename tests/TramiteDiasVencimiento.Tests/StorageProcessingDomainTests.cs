@@ -163,8 +163,12 @@ public sealed class StorageProcessingDomainTests
         services.AddSingleton(connection.Object);
         services.AddScoped<IDapperCrudEngine, DapperCrudEngine>();
         services.AddDocumentProcessing(config);
+        services.AddScoped<MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Builders.IStoragePlanBuilder>(
+            _ => Mock.Of<MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Builders.IStoragePlanBuilder>());
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         using var scope = provider.CreateScope();
+        Assert.Throws<InvalidOperationException>(() => provider.GetRequiredService<IStorageProcessingAdmissionService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IStorageProcessingAdmissionService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IStorageProcessingIdentityResolver>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IStorageProcessingPolicyResolver>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IStorageProcessingPolicyRepository>());

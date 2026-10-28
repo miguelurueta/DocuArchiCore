@@ -1,0 +1,36 @@
+{
+  "issueKey": "SCRUM-451",
+  "attempts": [
+    {
+      "source": ".tmp/scrum451/ocr-proof-1793140522442/proof.json",
+      "sha256": "a7897f2d7ad4cdceb8cbb4b4499bfb8215ca305c3bd4ddabdda2a7ff89a13bc2",
+      "startedAt": "2026-10-27T22:35:22.443Z",
+      "finishedAt": "2026-10-27T22:35:35.445Z",
+      "storageHttpStatus": 500,
+      "storageErrorCodes": [
+        "STO-DB-TRANSACTION-FAILED"
+      ],
+      "diagnostics": null,
+      "failure": "SCRUM451_STORAGE_FAILED"
+    },
+    {
+      "source": ".tmp/scrum451/ocr-proof-1793140595369/proof.json",
+      "sha256": "ca8564de7b6335b8fba3bef613d1104b7f4d9db3f77eacefd9811febd4200954",
+      "startedAt": "2026-10-27T22:36:35.370Z",
+      "finishedAt": "2026-10-27T22:36:48.084Z",
+      "storageHttpStatus": 500,
+      "storageErrorCodes": [
+        "STO-DB-TRANSACTION-FAILED"
+      ],
+      "diagnostics": {
+        "Stage": "transaction",
+        "Operation": "StoreDocument",
+        "TechnicalCode": null,
+        "TechnicalDetail": null,
+        "CompensationFailed": false
+      },
+      "failure": "SCRUM451_STORAGE_FAILED"
+    }
+  ],
+  "note": "Two PNG storage attempts failed transactionally before OCR. Technical cause was unavailable; the file extension is not established as the cause. The successful run used a valid scanned PDF and a shorter document label."
+}

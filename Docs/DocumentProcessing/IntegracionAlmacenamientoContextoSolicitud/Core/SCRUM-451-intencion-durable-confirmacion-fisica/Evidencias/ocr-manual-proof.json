@@ -1,0 +1,182 @@
+{
+  "startedAt": "2026-10-27T22:37:44.925Z",
+  "automaticStorageOcrVerified": false,
+  "manualOcrVerified": true,
+  "existingStorage": [
+    {
+      "database_name": "docuarchi",
+      "intent_id": 1,
+      "scope_key": "scrum451-e2e-1793139385888",
+      "cabinet": "CORRESPO",
+      "document_id": 10043,
+      "status": "ready",
+      "manifest_id": 1,
+      "content_version": "6f9897a61cedd268ac00f966f5b7c0651e9d0926280bdeb5ddfb66b18a70b968",
+      "request_id": "scrum-451-live-1793139418816-usr_141_f0619098db374a5d92bfc0760da25c26",
+      "processing_jobs": 0,
+      "extraction_links": 0,
+      "alias": "DA",
+      "xmlPath": "D:\\imagenes\\discos\\Correspo2\\00117\\FXL00010043.xml",
+      "xmlExists": true,
+      "files": [
+        {
+          "path": "D:\\imagenes\\discos\\Correspo2\\00117\\DIG00010043.pdf",
+          "bytes": 231,
+          "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "matchesAdmission": true
+        }
+      ]
+    },
+    {
+      "database_name": "docuarchi",
+      "intent_id": 3,
+      "scope_key": "scrum451-e2e-1793140012698-ca5801",
+      "cabinet": "CORRESPO",
+      "document_id": 10047,
+      "status": "ready",
+      "manifest_id": 3,
+      "content_version": "fbd64601469545e834272ecef4743d5f7383274adc0b6678aad140b67abcd4e1",
+      "request_id": "scrum-451-live-1793140045574-usr_141_d4b00da9702e450187a9d2230940e5ff",
+      "processing_jobs": 0,
+      "extraction_links": 0,
+      "alias": "DA",
+      "xmlPath": "D:\\imagenes\\discos\\Correspo2\\00117\\FXL00010047.xml",
+      "xmlExists": true,
+      "files": [
+        {
+          "path": "D:\\imagenes\\discos\\Correspo2\\00117\\DIG00010047.pdf",
+          "bytes": 231,
+          "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467",
+          "matchesAdmission": true
+        }
+      ]
+    }
+  ],
+  "storageHttpStatus": 200,
+  "storageSuccess": true,
+  "storageErrorCodes": [],
+  "manualStorage": {
+    "alias": "DA",
+    "cabinet": "CORRESPO",
+    "documentId": 10050,
+    "requestId": "scrum451-ocr-proof-1793140677829",
+    "fixture": "Tools/e2e-agent/fixtures/files/scrum451-ocr-scanned.pdf",
+    "fixtureBytes": 45032,
+    "fixtureSha256": "2617ab2e41ec995723a072059b4b01c1f7d8a0ae45ba3270d9131dca4d8084c9",
+    "physicalPdfPath": "D:\\imagenes\\discos\\CORRESPO2\\00117\\DIG00010050.pdf",
+    "physicalXmlPath": "D:\\imagenes\\discos\\CORRESPO2\\00117\\FXL00010050.xml",
+    "physicalPdfBytes": 45032,
+    "physicalPdfSha256": "2617ab2e41ec995723a072059b4b01c1f7d8a0ae45ba3270d9131dca4d8084c9",
+    "xmlExists": true
+  },
+  "manualOcrRequest": {
+    "source": "stored-document",
+    "storedDocument": {
+      "gabinete": "CORRESPO",
+      "idDocumento": 10050,
+      "alias": "DA",
+      "stableSourceId": "scrum451-manual-ocr:10050"
+    },
+    "requestedOutput": [
+      "plain_text",
+      "quality_report"
+    ],
+    "priority": "normal",
+    "metadata": {
+      "operationId": "scrum451-manual-ocr-10050",
+      "executionMode": "sync"
+    }
+  },
+  "ocrHttpStatus": 202,
+  "ocrSubmission": {
+    "success": true,
+    "message": "Accepted",
+    "data": {
+      "JobId": 229,
+      "Status": "low_quality",
+      "ProcessorType": "OCR",
+      "Accepted": false,
+      "StatusUrl": "/api/document-processing/jobs/229"
+    },
+    "meta": null,
+    "errors": []
+  },
+  "jobStatus": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "JobId": 229,
+      "Status": "low_quality",
+      "ProcessorType": "OCR",
+      "ProcessorJobId": 129,
+      "StableSourceId": "scrum451-manual-ocr:10050",
+      "DeliveryTypes": [
+        "plain_text",
+        "artifact_manifest"
+      ],
+      "Quality": null,
+      "Artifacts": [
+        {
+          "ArtifactId": 542687,
+          "Type": "plain_text",
+          "AccessPolicy": "owner"
+        },
+        {
+          "ArtifactId": 542688,
+          "Type": "artifact_manifest",
+          "AccessPolicy": "owner"
+        }
+      ],
+      "Errors": []
+    },
+    "meta": null,
+    "errors": []
+  },
+  "jobs": [
+    {
+      "docproc_job_id": 229,
+      "stored_gabinete": "CORRESPO",
+      "stored_id_documento": 10050,
+      "docproc_status": "low_quality",
+      "ocr_job_id": 129,
+      "error_code": null,
+      "ocr_status": "low_quality",
+      "ocr_error_code": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 237,
+      "artifact_type": "plain_text",
+      "artifact_path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\App_Data\\AgentContext\\ContextoHistorico\\OcrArtifacts\\OCR\\2026\\10\\27\\DOCUMENT_PROCESSING\\0000000129\\plain_text.txt",
+      "size_bytes": 59,
+      "artifact_hash": "f88d5dd4c53be7e462e3300cbca924e168dc703a4732e571ea1dde5eef59fa96",
+      "exists": true
+    },
+    {
+      "id": 238,
+      "artifact_type": "artifact_manifest",
+      "artifact_path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api\\App_Data\\AgentContext\\ContextoHistorico\\OcrArtifacts\\OCR\\2026\\10\\27\\DOCUMENT_PROCESSING\\0000000129\\manifest.json",
+      "size_bytes": 1103,
+      "artifact_hash": "a201cc563f37900d429fb3849ee5a0feab6dd02cb2a32b0b0ca780f99dc04638",
+      "exists": true
+    }
+  ],
+  "chunkStats": [
+    {
+      "chunk_count": 1,
+      "characters": 55
+    }
+  ],
+  "extractedText": "﻿DOCUARCHI OCR TEST 307\nRADICACIÓN WORKFLOW PRODUCCION\r\n",
+  "extractedTextSha256": "f88d5dd4c53be7e462e3300cbca924e168dc703a4732e571ea1dde5eef59fa96",
+  "finishedAt": "2026-10-27T22:38:34.040Z",
+  "evidenceProvenance": {
+    "command": "node Tools/e2e-agent/run-scrum451-ocr-proof.cjs --live",
+    "originalEvidence": ".tmp/scrum451/ocr-proof-1793140664924/proof.json",
+    "originalEvidenceSha256": "05c470f02406b6aaf969eca85a7f296ec996cc781d12d78126e57fa1c5124f85",
+    "runnerSha256": "b3d87ba15f3df9d27d704c5d51f1e27da31a3bec40600805f16f84188b7ad202",
+    "collectedAtUtc": "2026-10-27T22:40:23.614899+00:00",
+    "verification": "PDF/XML exist; PDF equals fixture; both OCR artifact hashes and sizes equal database records; extracted text matches the known synthetic fixture."
+  }
+}

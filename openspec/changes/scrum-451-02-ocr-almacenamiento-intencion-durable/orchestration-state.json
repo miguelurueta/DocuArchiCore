@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-451",
+  "changeName": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+  "phase": "publishing",
+  "flowRunId": "e68f981c70844ae58f7c4ca31d6de6fc",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-10-27T20:57:59.6451569Z",
+  "updatedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md.",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/254",
+        "number": 254,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "40607997412",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Services=96361905d1117dfaaef526cc07bc290e257c7cc7",
+        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "353fd1948d7622303f739b13791a81b355e9a969",
+        "mergedAtUtc": "2026-10-28T00:24:20Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md.",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/748",
+        "number": 748,
+        "state": "ready_to_merge"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "40608903940",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=353fd1948d7622303f739b13791a81b355e9a969;MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792;MiApp.Repository=c980493242baab322db22973f65ecc5855562ee8;MiApp.Services=96361905d1117dfaaef526cc07bc290e257c7cc7",
+        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "errorCode": "",
+        "nextAction": "Immutable remote validation passed; final evidence-only head must pass its gate before merge."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "created",
+      "opsArchive": "pending",
+      "status": "ready_to_merge"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md.",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/327",
+        "number": 327,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "40607217017",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792;MiApp.Repository=c980493242baab322db22973f65ecc5855562ee8",
+        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "96361905d1117dfaaef526cc07bc290e257c7cc7",
+        "mergedAtUtc": "2026-10-28T00:16:03Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md.",
+      "dependsOn": [
+        "MiApp.Models"
+      ],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/216",
+        "number": 216,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "40606367086",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792",
+        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "c980493242baab322db22973f65ecc5855562ee8",
+        "mergedAtUtc": "2026-10-28T00:11:12Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md.",
+      "dependsOn": [],
+      "branch": "scrum-451-02-ocr-almacenamiento-intencion-durable",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/137",
+        "number": 137,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "40603925096",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "0245186e5f1c187efc4e2749d1d825bdbca74792",
+        "mergedAtUtc": "2026-10-28T00:04:15Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-10-27T20:57:59.5969852Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
+}

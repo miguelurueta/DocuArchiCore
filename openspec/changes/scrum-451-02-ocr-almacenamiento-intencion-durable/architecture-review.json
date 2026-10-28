@@ -1,0 +1,375 @@
+{
+  "skill": "backend-architecture-review",
+  "issueKey": "SCRUM-451",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-10-28T00:35:05.018439+00:00",
+  "commitSha": "dce430bf0db3ff7ac67738344abcd648477d6624",
+  "status": "passed",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-index.json",
+  "reviewReport": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Revision-Arquitectonica.md",
+  "reviewedSatelliteCommits": {
+    "MiApp.Models": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+    "MiApp.Repository": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+    "MiApp.Services": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+    "DocuArchi.Api": "906450307f101d3be7b3a1b86306679bec914230"
+  },
+  "reviewedFiles": [
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmission.cs",
+      "sha256": "594288421d2981b0b1a9079392858de18ffe9da0e31d4be75e4f00b2f4fab4b5",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingPersistenceModels.cs",
+      "sha256": "04be66573af6f9e8e99aff937f7f4ce03c1dc2377b47f06bbf595c47f07a85ef",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageContext.cs",
+      "sha256": "b58859fef9bbde504265afbfeac513675ffd28f0bf1d802dc053195d28442ab5",
+      "commitSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+      "sha256": "c4abb6bdb38217f451c5fe7fb85c1652b687b3245054a1eeb0d9cc063c45d1ef",
+      "commitSha": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+      "sha256": "9bf9dcf8ec0b9703960015d1874f069e9e3706fbbd18f40bbee1bc7716725812",
+      "commitSha": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+      "sha256": "a6feab9b04bfe9518a1f1d19c35b10b3ce9399d561effe3ea4bd315a0cdff1cc",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+      "sha256": "09cd08d69790cf0ea8ea4d90a0c9c4514aa271b170abe25382fafd149e27c3e7",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/DocumentProcessing/Ocr/Artifacts/DocumentProcessingOcrTextReadService.cs",
+      "sha256": "1613277999fe31462eb0514d1dce606e60be24ebb2feb2ff34217042c084d255",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+      "sha256": "c568fd2027c793b4c7fd400eb2ff1d743e6b975687b48858b471673f3737416d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+      "sha256": "11990a161228e11da1ace4881804753d5c375d166101c6d9a8f09a5d2ead77cb",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+      "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Observability/StorageStageTimer.cs",
+      "sha256": "99a4abd5ca775662305094d5e5e480e89a7bd72372d65f41f1f90eda11568f97",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Physical/StoragePhysicalPhaseExecutor.cs",
+      "sha256": "a9cce2f17b55913463dcd7ae91f3e22a1cb4dc5a594ee846ae46ec4dd84d3b2d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+      "sha256": "888380fc8bc3fd96922ac8b678b81587f14132ee3fe4560bc2cdd32566ea6c45",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ReemplazoPdf/IReemplazoPdfStorageReplacementExecutor.cs",
+      "sha256": "fd034a2b2fc78289d9a9705d28f8387d20889332017e0373071b704adcce6848",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Transaction/StorageDeleteTransactionCoordinator.cs",
+      "sha256": "d0af37d48c0e82191d9f845e2bd6f933f92100281609a30d22c5310e5cbff32d",
+      "commitSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+      "sha256": "79ebd62b0962ccda266e5d7a30749a99b28f68dc90034a58bc55c56628bd56e1",
+      "commitSha": "906450307f101d3be7b3a1b86306679bec914230"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+      "sha256": "08b73bac85b9db791af7826da673e2514d0de60167a7131bcceb9f8896bab91b",
+      "commitSha": "906450307f101d3be7b3a1b86306679bec914230"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
+      "sha256": "b7bec70737c1562c5e070c4408417a803e7ce3e32ad0e18080627a090953eb4c",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingRecoveryMySqlTests.cs",
+      "sha256": "7f2087964a0c30ad2efadf76405c456fc817a466619030999611df377638dbf5",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageDeleteTransactionCoordinatorTests.cs",
+      "sha256": "6403b6f1c21eb9a8609cf09ba25ff75117a42db4671ebe50c6f4fba0d0e86b3b",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+      "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHostedTests.cs",
+      "sha256": "522c765199d8c9d6386d3431a152bfec2f2a8f1ed1bad23b57bbf145b7190f2c",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+      "sha256": "30795f101ba7617f700bb82b1517db95eeb2fd73555a8d56a4d9b626716fe8a9",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+      "sha256": "c33319eab443e13d22aad4e18b83fb4ff4fbbcc43f07a81880ac08720eca8b50",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorTests.cs",
+      "sha256": "a544aeb0d3325b0dfeb80d076e08abc38f9993f1d433870e64649c0c5261be70",
+      "commitState": "committed_in_functional_coordinator",
+      "commitSha": "c105c1fa0527e0076aa466c25788bfd3545f13c0"
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "This is storage-intent/physical-confirmation phase 2; automatic dispatch is phase 3.",
+    "No production activation. Real manual OCR 10050 remains low_quality, not upgraded.",
+    "Recovery reconstructed service/connection instances after real writer failure, not OS kill or power-loss.",
+    "Global reconstruct WARN is retained; build/API PASS, zero errors; strict changed-only guard PASS.",
+    "Sequential publication/merge and required CI remain mandatory."
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Storage API error handling and its transaction/physical producers changed; modular DI/recovery/mutation hooks preserve existing public contracts. No general API migration. Reviewed satellite commits are enumerated above; reviewed docs retain source/test/result integrity and actual commands.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Production serialized HTTP asserts public catalog Code/UserMessage, message code meaning, requestId and catalog-derived existing HTTP status. Success DTO is unchanged; real storage returned HTTP 200.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Production HTTP asserts additive Stage=transaction and Operation=StoreDocument; the known revision cause has a controlled nonempty TechnicalDetail, unknown/failed-result cases have null TechnicalCode and TechnicalDetail. No generic failure is presented as a precise cause.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Production cases preserve primary revision conflict and report secondary compensation separately. Additional Store.Enlist unsuccessful QueryResult with null Cause and real MySQL rollback/cancellation tests passed in focal/profile-final TRX; no provider exception or cause is invented.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/DocumentStorageOrchestrator.cs",
+          "sha256": "11990a161228e11da1ace4881804753d5c375d166101c6d9a8f09a5d2ead77cb"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "The controlled projection avoids provider text. HTTP and captured logs exclude password, SQL, Bearer, absolute path and sentinel; sanitization-before-truncation crosses a sensitive boundary and stays within the length limit.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "The same HTTP requestId is asserted in captured use-case logs with resolved usuarioId=1, stage, operation=StoreDocument, public errorCode, metaStatus and numeric durationMs.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "c568fd2027c793b4c7fd400eb2ff1d743e6b975687b48858b471673f3737416d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Actual API/controller/use case/JSON serialization run under WebApplicationFactory with environment Production. Safe metadata is in the HTTP body, independent of Development exception pages or stdout.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Existing status resolution, public code/UserMessage and message meaning are asserted; storage DTOs unchanged. Actual React storage consumer regression rerun passed 21/21, recorded in react-storage-regression-final.json. Replacement/delete regressions and real storage E2E passed.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Executed Production HTTP known/unknown/failed-result/secondary and sanitizer cases passed 5/5. Focal 210/210 and post-profile-fix 169/169 overlap and are not summed. They include real MySQL transactions/races, writer/files/recovery and scoped DI/host; E2E reused real fixture/config and confirmed durable intent/manifests and physical hashes.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "b0fdf764d7742067ea820edb3b167cad154f41b6aa2bc54e86bed779f5de2d69"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+          "sha256": "57876f52383eb20ca62b0ae69221adc56b67f9495a30eed2c9b979a7ee04d3b8"
+        },
+        "result": {
+          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+          "sha256": "92056a9e08c0be09f0c9bdb3f48646eb7d61f8b9e86b61f50e1909ceb6758426"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageProcessingHttpTests --logger \"trx;LogFileName=scrum451-http-final.trx\" --results-directory Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias -v:q",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "validationEvidence": [
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/workspace-reconstruct-final.json",
+      "sha256": "4065ce4e38903be2ddb4356e3404e737fdd399f99c7249d0f0358502781340c9"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/workspace-guard-final.json",
+      "sha256": "98ec87bfe1e5cd35bda07f3a724c485cdfece9e2c722c56635012ecf132b320e"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/implementation-progress.json",
+      "sha256": "18992a5888fb24722745167b40f73ff0a4298169f193714f5da0e0bf67ad6fff"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-standard-profile-final.json",
+      "sha256": "40747995d4d0cc0673083c50f62ec29cb3b7c7c0b13a50b5457ed000255663c3"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/react-storage-regression-final.json",
+      "sha256": "41e649f6c6c1211ebc12ddbb0594f39ec80afed5e740f02aaf51ee90ba0f870b"
+    },
+    {
+      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-profile-final.trx",
+      "sha256": "450d438171c589bc0956240b2f5b515aafeea5c443d89bfd3c9e988084e7a517"
+    }
+  ]
+}
