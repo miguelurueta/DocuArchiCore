@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-451`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/DocuArchi.Api/pull/254 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | created | https://github.com/miguelurueta/DocuArchiCore/pull/748 | pending | ready_to_merge |
+| DocuArchi.Api | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/DocuArchi.Api/pull/254 | done | archived |
+| DocuArchiCore | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | created | https://github.com/miguelurueta/DocuArchiCore/pull/748 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Services/pull/327 | pending | merged |
-| MiApp.Repository | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Repository/pull/216 | pending | merged |
-| MiApp.Models | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Models/pull/137 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Services/pull/327 | done | archived |
+| MiApp.Repository | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Repository/pull/216 | done | archived |
+| MiApp.Models | yes | implementation_required | Implementacion funcional del diseno SCRUM-451 aplicado por el usuario; ver design.md, refinement.md y tasks-proposed.md. | done | https://github.com/miguelurueta/MiApp.Models/pull/137 | done | archived |
 
 ## Operating Rule
 
