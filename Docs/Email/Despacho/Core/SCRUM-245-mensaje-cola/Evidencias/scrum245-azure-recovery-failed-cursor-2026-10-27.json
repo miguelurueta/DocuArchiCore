@@ -1,0 +1,33 @@
+{
+  "issue": "SCRUM-245",
+  "test": "real_mysql_to_azure_outbox_recovery",
+  "startedAt": "2026-10-27T22:15:39.2161771Z",
+  "finishedAt": "2026-10-27T22:15:43.3113816Z",
+  "stage": "second_recovery_does_not_duplicate",
+  "success": false,
+  "errorCode": "RECOVERED_ENVELOPE_NOT_VERIFIED",
+  "failureReason": null,
+  "messageId": "scrum245-recovery-fbf96e320d914114b9b1336708af7130",
+  "correlationId": "scrum245-recovery-fbf96e320d914114b9b1336708af7130",
+  "outboxId": 1,
+  "checks": [
+    "empty_isolated_azure_queue_and_dlq",
+    "real_disposable_mysql_fixture",
+    "three_entities_committed_without_initial_publication",
+    "fresh_committed_outbox_waits_for_expiry",
+    "real_recovery_reserves_publishes_and_persists_published",
+    "azure_envelope_matches_real_mysql_outbox"
+  ],
+  "realMySql": true,
+  "realRepository": true,
+  "realRecoveryService": true,
+  "realBroker": true,
+  "fixtureAgeAdjusted": true,
+  "workerStarted": false,
+  "emailSentByProbe": false,
+  "messageRemoved": false,
+  "potentialResidualIds": [
+    "scrum245-recovery-fbf96e320d914114b9b1336708af7130"
+  ],
+  "limitation": "Simulates a commit-to-publication interruption and elapsed time in a disposable fixture; does not kill a live process, authenticate HTTP, invoke a provider or verify provider idempotency/heartbeat."
+}

@@ -1,0 +1,66 @@
+{
+  "issue": "SCRUM-245",
+  "validatedAtUtc": "2026-10-28T17:54:51.383747+00:00",
+  "status": "passed_local",
+  "flow": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.txt",
+  "encoding": "UTF-8 with BOM",
+  "requiredFiles": 9,
+  "mermaidDiagrams": 8,
+  "textFlows": 1,
+  "referencedCompiledSignatures": 45,
+  "dotnet": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "node": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "unchangedBaselineApplicationFiles": 62,
+  "applicationSourceChanged": false,
+  "remoteCiExecuted": false,
+  "publicationApproved": false,
+  "emailSent": false,
+  "additionalManualInspection": [
+    "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+    "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs"
+  ],
+  "limits": [
+    "Host-specific pre-action response contracts not verified.",
+    "No role branch or explicit 403/404 in this action.",
+    "Structural validation does not prove complete behavioral fidelity.",
+    "Shared SQL engine not exhaustively reviewed."
+  ],
+  "files": [
+    {
+      "file": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.txt",
+      "sha256": "7b10fcb92eb15447eb5e28454db6c32dbadc6118f1c9300b0fc9f2cb373e78db"
+    },
+    {
+      "file": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+      "sha256": "2d14d5b879b27894c47e599dcbfdc86fafe1d3984f58bb6fcc37b60530b7e6a2"
+    },
+    {
+      "file": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+      "sha256": "62c95e6db1a00689ac0e5da454741706f9096e901d4f49e6b0f2c946d6bbe7ce"
+    },
+    {
+      "file": "Tools/documentation-tests/validate-diagrams.mjs",
+      "sha256": "92fe2920333cc41baa0a0add90a89c2aa520920098115874c04d905f1ff23970"
+    },
+    {
+      "file": "Tools/documentation-tests/validate-diagrams.test.mjs",
+      "sha256": "76ebb968c0341b69d8989c76c8a671a650f5d55584c8788dc7e0b076c7f244b1"
+    },
+    {
+      "file": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-2026-10-28.trx",
+      "sha256": "3570542d76c0efd9aff96f6eb5eb29f87d0b9fe2003614c336cf350c154341f4"
+    },
+    {
+      "file": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-node-2026-10-28.log",
+      "sha256": "fdead47c64d16b00b43bd7e3bda5f9ae1269eb67a04576aaf8bd2cb366de7db4"
+    }
+  ]
+}

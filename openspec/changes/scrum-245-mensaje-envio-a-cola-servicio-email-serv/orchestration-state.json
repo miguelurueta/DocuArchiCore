@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-245",
+  "changeName": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+  "phase": "planning",
+  "flowRunId": "26f76cf2f45046b1b41d2a5dc0c354d2",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-09-16T21:52:09.8260293Z",
+  "updatedAtUtc": "2026-10-28T19:48:22.432092+00:00",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Modular DI and compatible company/error contract",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255",
+        "number": 255,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "draft"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Tests, documentation, evidence and final immutable integration",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "planned"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Recipient validation and V1 snapshot contract",
+      "dependsOn": [],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203",
+        "number": 203,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "draft"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Durable publication, production consumer, providers, recovery and fencing",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/328",
+        "number": 328,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "draft"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Company sender lookup and conditional Outbox recovery reservation",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs"
+      ],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217",
+        "number": 217,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "draft"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Spanish company sender column mapping",
+      "dependsOn": [],
+      "branch": "scrum-245-publicacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/138",
+        "number": 138,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "0e9d597283226063b0a78cc607a953beaac04341",
+        "lastCheckedAtUtc": "",
+        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
+        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "draft"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-09-16T21:52:09.7135407Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "localFromEmailRevision": {
+    "date": "2026-09-17",
+    "repos": [
+      "DocuArchiCore",
+      "MiApp.Models",
+      "MiApp.DTOs",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api"
+    ],
+    "implementation": "completed locally",
+    "validation": "79 passed, 1 HTTP E2E skipped; API build passed",
+    "publication": "not requested",
+    "review": "architecture-review.json"
+  }
+}

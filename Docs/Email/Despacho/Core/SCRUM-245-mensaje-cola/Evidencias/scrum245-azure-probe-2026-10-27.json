@@ -1,0 +1,21 @@
+{
+  "issue": "SCRUM-245",
+  "startedAt": "2026-10-27T21:21:11.9448408Z",
+  "finishedAt": "2026-10-27T21:21:14.8179389Z",
+  "test": "transport_smoke_only",
+  "messageId": "scrum245-probe-eece65d7e9f74e4f835fd78c66cc29dd",
+  "correlationId": "scrum245-probe-eece65d7e9f74e4f835fd78c66cc29dd",
+  "published": true,
+  "peekRequested": true,
+  "observed": true,
+  "stage": "completed",
+  "errorCode": null,
+  "failureReason": null,
+  "success": true,
+  "workerStarted": false,
+  "databaseUsed": false,
+  "emailSentByProbe": false,
+  "messageRemoved": false,
+  "residualMessageMayExist": true,
+  "limitation": "Does not validate authenticated HTTP, valid persisted outbox, ACK/NACK, retries, recovery or provider delivery. Peek inspects at most 100 messages; use an isolated queue with consumers stopped."
+}

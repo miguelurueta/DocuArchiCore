@@ -1,0 +1,28 @@
+
+> test
+> node --test validate-diagrams.test.mjs
+
+✔ sintaxis YAML de los workflows modificados (20.6838ms)
+✔ diagrama ausente (2300.5429ms)
+✔ sintaxis inválida (1328.2027ms)
+✔ clase inexistente (1502.8757ms)
+✔ firma inconsistente (1208.4392ms)
+✔ método en propietario incorrecto (1465.8047ms)
+✔ nodo implícito no inventariado (1520.3099ms)
+✔ SCRUM-245 rechaza: archivo requerido ausente (1231.0226ms)
+✔ SCRUM-245 rechaza: archivo y entrada del inventario ausentes (1408.3312ms)
+✔ SCRUM-245 rechaza: sintaxis Mermaid invalida (1359.0464ms)
+✔ SCRUM-245 rechaza: clase inventada (1262.7225ms)
+✔ SCRUM-245 rechaza: parametro inconsistente (1255.821ms)
+✔ SCRUM-245 rechaza: retorno inconsistente (1407.2598ms)
+✔ SCRUM-245 rechaza: propietario incorrecto (1415.6644ms)
+✔ SCRUM-245 rechaza: relacion de clases inventada (1468.029ms)
+✔ SCRUM-245 rechaza: actor de codigo no declarado (1309.3324ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21832.8865

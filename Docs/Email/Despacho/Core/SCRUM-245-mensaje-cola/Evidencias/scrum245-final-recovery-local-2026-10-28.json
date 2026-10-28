@@ -1,0 +1,37 @@
+{
+  "issue": "SCRUM-245",
+  "test": "real_mysql_recovery_local_bus",
+  "startedAt": "2026-10-28T14:56:07.7860243Z",
+  "finishedAt": "2026-10-28T14:56:10.7504877Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "failureReason": null,
+  "messageId": "scrum245-recovery-67ee5d85646e499cbc3c15c0844805dd",
+  "correlationId": "scrum245-recovery-67ee5d85646e499cbc3c15c0844805dd",
+  "outboxId": 1,
+  "checks": [
+    "real_disposable_mysql_fixture",
+    "three_entities_committed_without_initial_publication",
+    "fresh_committed_outbox_waits_for_expiry",
+    "real_recovery_reserves_publishes_and_persists_published",
+    "local_envelope_matches_persisted_identifiers",
+    "second_recovery_does_not_republish"
+  ],
+  "realMySql": true,
+  "realRepository": true,
+  "realRecoveryService": true,
+  "realBroker": false,
+  "fixtureAgeAdjusted": true,
+  "workerStarted": false,
+  "emailSentByProbe": false,
+  "messageRemoved": false,
+  "previousResidualRemoved": null,
+  "peekFromSequenceNumber": 0,
+  "inspectionCounts": [
+    1,
+    1
+  ],
+  "potentialResidualIds": [],
+  "limitation": "Simulates a commit-to-publication interruption and elapsed time in a disposable fixture; does not kill a live process, authenticate HTTP, invoke a provider or verify provider idempotency/heartbeat."
+}

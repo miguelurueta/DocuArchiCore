@@ -1,36 +1,53 @@
-param(
-    [string]$BaseUrl = "http://localhost:5022"
-)
-
+param([string]$BaseUrl = "http://localhost:5022", [string]$UserName)
 $ErrorActionPreference = 'Stop'
-$user = Read-Host 'Usuario E2E'
-$securePassword = Read-Host 'Contraseña E2E' -AsSecureString
-$ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
-$codigo = Read-Host 'CodigoProceso [LOGIN_OTP]'
-$entidad = Read-Host 'EntidadNegocio [usuarios]'
-$idEntidad = Read-Host 'IdEntidadNegocio (id_Remit_Dest_Int de remit_dest_interno)'
-$radicado = Read-Host 'NumeroRadicado [opcional]'
-$from = Read-Host 'FromEmail'
-$to = Read-Host 'Destinatario(s), separados por coma'
-$subject = Read-Host 'Asunto'
-$textBody = Read-Host 'Contenido'
+$secretNames = @('E2E_USER','E2E_PASSWORD','E2E_OTHER_USER','E2E_OTHER_PASSWORD','E2E_OTHER_COMPANY','RUN_SCRUM244_LIVE_E2E','E2E_BASE_URL','E2E_ID_EMPRESA','E2E_ID_MODULO','E2E_ID_ENTIDAD_NEGOCIO')
+$original = @{}
+foreach ($name in $secretNames) { $original[$name] = [Environment]::GetEnvironmentVariable($name) }
+function Read-PasswordValue([string]$label) {
+    $secureValue = Read-Host $label -AsSecureString
+    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureValue)
+    try { return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer); $secureValue.Dispose() }
+}
 try {
-    $password = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
+    Write-Host 'Prueba FROM_EMAIL: crea un correo sintetico en la base de pruebas, verifica replay y rechazos.'
+    $env:E2E_ID_EMPRESA = '2'
+    $moduleValue = Read-Host 'Modulo [12]'
+    $env:E2E_ID_MODULO = if ($moduleValue) { $moduleValue } else { '12' }
+    if ([string]::IsNullOrWhiteSpace($UserName)) {
+        $env:E2E_USER = Read-Host 'Usuario de la empresa 2'
+    } else {
+        $env:E2E_USER = $UserName
+        Write-Host "Usuario de la prueba: $UserName"
+    }
+    $env:E2E_PASSWORD = Read-PasswordValue 'Contrasena (oculta)'
+    $Host.UI.RawUI.WindowTitle = "SCRUM-245 HTTP | $env:E2E_USER | empresa 2 | modulo $env:E2E_ID_MODULO"
+    $env:E2E_ID_ENTIDAD_NEGOCIO = Read-Host 'Identificador del usuario de prueba [automatico]'
+    $otherCompany = Read-Host 'ID de otra empresa para aislamiento [Enter si no tienes otra cuenta]'
+    if ($otherCompany) {
+        $env:E2E_OTHER_COMPANY = $otherCompany
+        $env:E2E_OTHER_USER = Read-Host 'Usuario de la otra empresa'
+        $env:E2E_OTHER_PASSWORD = Read-PasswordValue 'Contrasena de la otra empresa (oculta)'
+    } else {
+        $env:E2E_OTHER_COMPANY = $null; $env:E2E_OTHER_USER = $null; $env:E2E_OTHER_PASSWORD = $null
+    }
     $env:RUN_SCRUM244_LIVE_E2E = '1'
     $env:E2E_BASE_URL = $BaseUrl
-    $env:E2E_USER = $user
-    $env:E2E_PASSWORD = $password
-    $env:E2E_CODIGO_PROCESO = if($codigo){$codigo}else{'LOGIN_OTP'}
-    $env:E2E_ENTIDAD_NEGOCIO = if($entidad){$entidad}else{'usuarios'}
-    $env:E2E_ID_ENTIDAD_NEGOCIO = $idEntidad
-    $env:E2E_NUMERO_RADICADO = $radicado
-    $env:E2E_FROM_EMAIL = $from
-    $env:E2E_TO_EMAILS = $to
-    $env:E2E_SUBJECT = $subject
-    $env:E2E_TEXT_BODY = $textBody
-    npm.cmd test -- test/scrum244CorreoDispatch.live.e2e.test.js
-}
-finally {
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
-    Remove-Item Env:RUN_SCRUM244_LIVE_E2E, Env:E2E_BASE_URL, Env:E2E_USER, Env:E2E_PASSWORD -ErrorAction SilentlyContinue
+    do {
+        Write-Host "Ejecutando HTTP: usuario=$env:E2E_USER; empresa=2; modulo=$env:E2E_ID_MODULO."
+        Push-Location $PSScriptRoot
+        try { node --test test/scrum244CorreoDispatch.live.e2e.test.js; $runExit = $LASTEXITCODE }
+        finally { Pop-Location }
+        Write-Host "Resultado: $runExit. Reporte sanitizado en Tools/e2e-agent/reports/scrum245-live-latest.json"
+        if ($runExit -eq 0) { break }
+        $retry = Read-Host 'R=repetir con los mismos datos, C=corregir modulo/usuario/clave, Enter=terminar y borrar credenciales'
+        if ($retry -eq 'C') {
+            $moduleValue = Read-Host "Modulo [$env:E2E_ID_MODULO]"
+            if ($moduleValue) { $env:E2E_ID_MODULO = $moduleValue }
+            $env:E2E_USER = Read-Host 'Usuario de la empresa 2 (respetar mayusculas/minusculas)'
+            $env:E2E_PASSWORD = Read-PasswordValue 'Contrasena (oculta)'
+        }
+    } while ($retry -in @('R','C'))
+} finally {
+    foreach ($name in $secretNames) { [Environment]::SetEnvironmentVariable($name, $original[$name]) }
 }

@@ -346,3 +346,42 @@ CREATE TABLE ra_email_webhook_evento (
   ON DELETE RESTRICT
 )
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Configuracion de remitentes por empresa (MySQL).
+-- Ejecutar en la base que contiene empresa_gestion_documental.
+-- Requiere tabla padre InnoDB con ID_EMPRESA INT UNSIGNED e indexado.
+-- Este DDL no modifica ni renombra columnas de una tabla existente.
+CREATE TABLE IF NOT EXISTS ra_email_configuracion_empresa (
+    id_email_configuracion_empresa INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    id_empresa INT UNSIGNED NOT NULL,
+    from_email VARCHAR(255) NOT NULL,
+    nombre_remitente VARCHAR(150) DEFAULT NULL,
+    estado INT NOT NULL DEFAULT 1,
+    fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion DATETIME DEFAULT NULL,
+    creado_por VARCHAR(50) DEFAULT NULL,
+
+    PRIMARY KEY (id_email_configuracion_empresa),
+    UNIQUE KEY uq_email_config_empresa_email (id_empresa, from_email),
+    CONSTRAINT fk_email_config_empresa
+        FOREIGN KEY (id_empresa)
+        REFERENCES empresa_gestion_documental (ID_EMPRESA)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Registro aplicado en la base de pruebas. Requiere ID_EMPRESA = 2 existente.
+-- Ejecutar este INSERT solamente si el remitente aun no esta registrado.
+INSERT INTO ra_email_configuracion_empresa (
+    id_empresa,
+    from_email,
+    nombre_remitente,
+    estado,
+    creado_por
+) VALUES (
+    2,
+    'notificaciones@empresa.com',
+    'Notificaciones de la empresa',
+    1,
+    'admin'
+);

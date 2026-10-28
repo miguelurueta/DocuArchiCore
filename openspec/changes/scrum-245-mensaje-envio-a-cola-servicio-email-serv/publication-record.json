@@ -1,0 +1,134 @@
+{
+  "issue": "SCRUM-245",
+  "branch": "scrum-245-publicacion-validada",
+  "status": "committed_for_draft_review",
+  "repositories": {
+    "MiApp.Models": {
+      "base": "0245186e5f1c187efc4e2749d1d825bdbca74792",
+      "head": "0e9d597283226063b0a78cc607a953beaac04341",
+      "files": [
+        "Models/Email/RaEmailConfiguracionEmpresa.cs"
+      ],
+      "pr": {
+        "headRefOid": "0e9d597283226063b0a78cc607a953beaac04341",
+        "isDraft": true,
+        "number": 138,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/138"
+      }
+    },
+    "MiApp.DTOs": {
+      "base": "53bc203679225026e41a078ccf72617923d12952",
+      "head": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+      "files": [
+        "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+        "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+        "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+        "packages.lock.json"
+      ],
+      "pr": {
+        "headRefOid": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+        "isDraft": true,
+        "number": 203,
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203"
+      }
+    },
+    "MiApp.Repository": {
+      "base": "c980493242baab322db22973f65ecc5855562ee8",
+      "head": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
+      "files": [
+        "Repositorio/Email/IRepositorioCorreo.cs",
+        "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+        "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
+        "Repositorio/Email/RepositorioCorreo.Remitentes.cs"
+      ],
+      "pr": {
+        "headRefOid": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
+        "isDraft": true,
+        "number": 217,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217"
+      }
+    },
+    "MiApp.Services": {
+      "base": "96361905d1117dfaaef526cc07bc290e257c7cc7",
+      "head": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
+      "files": [
+        "MiApp.Services.csproj",
+        "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+        "Service/Email/CertimailEmailProvider.cs",
+        "Service/Email/EmailDispatchOptions.cs",
+        "Service/Email/IEmailProvider.cs",
+        "Service/Email/IEmailRecipientExistenceValidator.cs",
+        "Service/Email/IServiceDespachoCorreo.cs",
+        "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+        "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+        "Service/Email/Queue/ConsumidorMensajesBase.cs",
+        "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+        "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+        "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+        "Service/Email/Queue/EmailQueueOptions.cs",
+        "Service/Email/Queue/IConsumidorMensajes.cs",
+        "Service/Email/Queue/NoOpConsumidorMensajes.cs",
+        "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+        "Service/Email/Queue/QueueHealthCheck.cs",
+        "Service/Email/Queue/ServicioColaCorreo.cs",
+        "Service/Email/ServicioDespachoCorreo.cs",
+        "packages.lock.json"
+      ],
+      "pr": {
+        "headRefOid": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
+        "isDraft": true,
+        "number": 328,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/328"
+      }
+    },
+    "DocuArchi.Api": {
+      "base": "353fd1948d7622303f739b13791a81b355e9a969",
+      "head": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
+      "files": [
+        "Controllers/Email/Despacho/ControladorCorreo.cs",
+        "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+        "packages.lock.json"
+      ],
+      "pr": {
+        "headRefOid": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
+        "isDraft": true,
+        "number": 255,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255"
+      }
+    }
+  },
+  "mergePerformed": false,
+  "jiraClosed": false,
+  "blocking": [
+    "REMOTE_CI_BILLING_BLOCKED",
+    "API_ERR_PRODUCTION_EVIDENCE_MISSING"
+  ],
+  "preparedAtUtc": "2026-10-28T20:07:06.843858+00:00",
+  "localValidation": {
+    "apiBuildErrors": 0,
+    "solutionBuildErrors": 0,
+    "probeBuildErrors": 0,
+    "mysql": {
+      "passed": 128,
+      "failed": 0,
+      "skipped": 2,
+      "total": 130
+    },
+    "compatibilityAndDocumentation": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nodeDocumentation": {
+      "passed": 23,
+      "failed": 0
+    },
+    "offlineLoginDiagnostics": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "remoteCiStatus": "billing_blocked_confirmed_on_existing_run; current draft PR checks require verification",
+  "jiraStatus": "En revisión",
+  "publicationApproved": false
+}

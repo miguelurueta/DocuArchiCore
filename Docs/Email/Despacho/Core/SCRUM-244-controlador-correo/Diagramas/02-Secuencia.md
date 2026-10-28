@@ -1,6 +1,6 @@
 # Secuencia de despacho y alternativas
 
-Las etiquetas son firmas declaradas completas, incluyendo retorno Task. Los argumentos efectivos se describen en las notas. La llamada genérica ValidateClaim<T> se instancia con string para ambos claims. Se selecciona la sobrecarga con idEmpresa; la obsoleta se conserva en el inventario.
+Las etiquetas son firmas declaradas completas, incluyendo retorno Task. Los argumentos efectivos se describen en las notas. La llamada genérica ValidateClaim<T> se instancia con string para ambos claims. Las validaciones de existencia de buzón son opcionales y se detallan en el flujo completo.
 
 Convención y alcance: [01-Resumen](../01-Resumen.md). Firmas y propiedades: [inventario](../07-Inventario-Tecnico.md).
 
@@ -24,24 +24,24 @@ else sin CRLF
 code_Controller->>code_Claim: ValidateClaim<T>(claimName: string): ClaimValidationResult<T>
 Note over code_Controller,code_Claim: T=string, claimName=defaulalias, después claimName=emp
 alt alias inválido o empresa no entera positiva
-code_Controller-->>external_Client: [concept] 401 EMAIL_ALIAS_REQUIRED o EMAIL_COMPANY_REQUIRED
+code_Controller-->>external_Client: [concept] 401 EMAIL_ALIAS_REQUIRED o EMAIL_EMPRESA_REQUIRED
 else claims válidos
-code_Controller->>code_Service: SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, cancellationToken: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>>
+code_Controller->>code_Service: SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>>
 code_Service->>code_Service: Validate(request: SolicitudEnvioCorreoDto, out to: List<CorreoDestinatarioDto>, out cc: List<CorreoDestinatarioDto>, out bcc: List<CorreoDestinatarioDto>, out partial: bool): string?
 alt solicitud inválida u opciones inválidas
 code_Service-->>code_Controller: [concept] AppResponses error
 else solicitud válida
 code_Service->>code_Repository: ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProceso?>>
-code_Service->>code_Repository: ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>
 code_Service->>code_Repository: ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProveedor?>>
 code_Service->>code_Repository: ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailTipoEnvio?>>
+code_Service->>code_Repository: ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>
 code_Service->>code_Repository: ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>>
 Note over code_Service,code_Repository: Validar cada resultado y detener ante fallo, remitente único activo de emp
 alt idempotencia existente
 code_Service->>code_Factory: EsEquivalente(original: RaEmailOutbox, candidato: RaEmailOutbox, strict: bool): bool
 code_Service-->>code_Controller: [concept] replay equivalente o EMAIL_IDEMPOTENCY_CONFLICT
 else solicitud nueva
-code_Service->>code_Repository: RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, idempotency: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>
+code_Service->>code_Repository: RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>
 alt duplicado concurrente
 Note over code_Service,code_Repository: ObtenerEnvioPorIdempotenciaAsync y Replay del ganador
 else persistencia confirmada
@@ -49,7 +49,8 @@ code_Service->>code_Queue: PublicarAsync(mensaje: EmailQueueMessageV1, ct: Cance
 alt excepción de publicación
 code_Service-->>code_Controller: [concept] EMAIL_QUEUE_PUBLISH_ERROR con persisted y recoveryRequired
 else publicación aceptada
-Note over code_Service,code_Repository: Outbox conserva EN_COLA, este servicio no actualiza ENVIANDO
+code_Service->>code_Repository: ActualizarEstadoOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>
+Note over code_Service,code_Repository: ENVIANDO, si success=false registra warning y conserva éxito
 code_Service-->>code_Controller: [concept] éxito de publicación
 end
 end

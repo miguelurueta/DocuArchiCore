@@ -1,0 +1,31 @@
+{
+  "issue": "SCRUM-245",
+  "startedAt": "2026-10-27T23:15:51.8179235Z",
+  "finishedAt": "2026-10-27T23:15:52.2950897Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "readOnly": true,
+  "findings": [
+    {
+      "alias": "da",
+      "defaultExpirySeconds": 900,
+      "activeOutboxByState": [
+        {
+          "State": "EN_COLA",
+          "Total": 3,
+          "Expired": 3
+        },
+        {
+          "State": "PUBLICADO",
+          "Total": 1,
+          "Expired": 0
+        }
+      ],
+      "historicalUnscopedKeys": 3,
+      "historicalRecordsChanged": false,
+      "policy": "Expired ENVIANDO is quarantined for reconciliation; it is never automatically republished. Review older EN_COLA/REINTENTO/PUBLICANDO before enabling recovery in an existing database."
+    }
+  ],
+  "limitation": "Read-only inventory; no historical record changed or approved for delivery."
+}

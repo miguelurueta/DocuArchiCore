@@ -1,0 +1,72 @@
+{
+  "issue": "SCRUM-245",
+  "startedAt": "2026-10-27T22:47:15.8766172Z",
+  "finishedAt": "2026-10-27T22:47:16.5413614Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "readOnly": true,
+  "findings": [
+    {
+      "module": 12,
+      "company": 2,
+      "active": true,
+      "moduleType": "GESTOR DOCUMENTAL",
+      "databaseAlias": "da"
+    },
+    {
+      "alias": "da",
+      "connected": true,
+      "relevantTables": [
+        "remit_dest_interno",
+        "usuarios"
+      ],
+      "selectedForModule12": true
+    },
+    {
+      "caseInsensitiveMatches": 1,
+      "repositorySuccess": true,
+      "accountFound": true,
+      "exactLoginCaseMatch": true,
+      "accountActive": true,
+      "cipherPresentInRepositoryModel": true,
+      "cipherPresentInDirectSql": true,
+      "repositoryCipherMatchesDirectSql": true,
+      "automaticDecryptSuccess": true,
+      "exactLegacyDecryptSuccess": true,
+      "accessDateExpired": true,
+      "passwordSubmitted": false,
+      "valuesReported": false,
+      "accountLabel": "account_1",
+      "httpNegativeTest": {
+        "status": 400,
+        "reason": "PASSWORD_REJECTED",
+        "syntheticInvalidPassword": true,
+        "successfulAuthentication": false
+      }
+    },
+    {
+      "caseInsensitiveMatches": 1,
+      "repositorySuccess": true,
+      "accountFound": true,
+      "exactLoginCaseMatch": true,
+      "accountActive": true,
+      "cipherPresentInRepositoryModel": true,
+      "cipherPresentInDirectSql": true,
+      "repositoryCipherMatchesDirectSql": true,
+      "automaticDecryptSuccess": true,
+      "exactLegacyDecryptSuccess": true,
+      "accessDateExpired": false,
+      "passwordSubmitted": false,
+      "valuesReported": false,
+      "accountLabel": "account_2",
+      "httpNegativeTest": {
+        "status": 400,
+        "reason": "PASSWORD_REJECTED",
+        "syntheticInvalidPassword": true,
+        "successfulAuthentication": false
+      }
+    }
+  ],
+  "limitation": "Targeted read-only account labels are anonymized. Decryption and a negative HTTP password comparison succeeded diagnostically; a valid password was not submitted and no successful login is claimed."
+}

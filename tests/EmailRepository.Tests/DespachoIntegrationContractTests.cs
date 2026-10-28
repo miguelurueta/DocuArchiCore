@@ -14,24 +14,21 @@ using Xunit;
 public sealed class DespachoIntegrationContractTests
 {
     [Fact]
-    public void DispatchMustBeExplicitlyEnabledAndHaveAPublisher()
+    public void EngineRegistersDispatchPublisherAndCompanyRepositoryOnce()
     {
         var services = new ServiceCollection();
         services.AddLogging(); services.AddSingleton(Mock.Of<IDapperCrudEngine>());
-        var disabled = new ConfigurationBuilder().Build();
-        services.AddEmailDispatchEngine(disabled);
-        Assert.DoesNotContain(services, d => d.ServiceType == typeof(IServiceDespachoCorreo));
-        var enabled = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-        { ["EmailDispatch:EnableDispatchService"] = "true" }).Build();
-        services.AddEmailDispatchEngine(enabled);
-        Assert.Throws<AggregateException>(() => services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true }));
-        services.AddScoped(_ => Mock.Of<IServicioColaCorreo>());
-        services.AddEmailDispatchEngine(enabled);
+        var config = new ConfigurationBuilder().Build();
+        services.AddEmailDispatchEngine(config);
+        services.AddEmailDispatchEngine(config);
         using var root = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
         using var scope = root.CreateScope();
         Assert.IsType<ServicioDespachoCorreo>(scope.ServiceProvider.GetRequiredService<IServiceDespachoCorreo>());
+        Assert.IsType<ServicioColaCorreo>(scope.ServiceProvider.GetRequiredService<IServicioColaCorreo>());
+        Assert.IsType<MessageBus>(scope.ServiceProvider.GetRequiredService<IMessageBus>());
         Assert.Single(services, d => d.ServiceType == typeof(IServiceDespachoCorreo));
         Assert.Single(services, d => d.ServiceType == typeof(IRepositorioCorreo));
+        Assert.Single(services, d => d.ServiceType == typeof(IMessageBus));
     }
 
     [Fact]

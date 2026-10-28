@@ -1,0 +1,552 @@
+{
+  "issue": "SCRUM-245",
+  "reviewedAtUtc": "2026-10-28T13:47:53.403461+00:00",
+  "status": "blocked",
+  "reviewType": "final architecture review of current working trees",
+  "publicationApproved": false,
+  "basis": "Recorded HEADs plus hashed working-tree source manifest; this is not final-commit approval. Manifest inventories the delivery footprint, not a claim that every listed file received equal depth of manual review.",
+  "repositoryHeads": {
+    "DocuArchiCore": {
+      "head": "06b329b66b90508682cbb760443b1f75446759a7",
+      "branch": "scrum-245-mensaje-envio-a-cola-servicio-email-serv"
+    },
+    "MiApp.Models": {
+      "head": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
+      "branch": "main"
+    },
+    "MiApp.DTOs": {
+      "head": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
+      "branch": "main"
+    },
+    "MiApp.Repository": {
+      "head": "496ea91962cbe629c120d041d9d2a4d7dce17266",
+      "branch": "scrum-242-despacho-correo"
+    },
+    "MiApp.Services": {
+      "head": "bc98950867998efef44a154c6de5595f5ce24bc6",
+      "branch": "scrum-242-despacho-correo"
+    },
+    "DocuArchi.Api": {
+      "head": "42441993d8b61d10247dcd931e74092076520647",
+      "branch": "scrum-242-despacho-correo"
+    }
+  },
+  "sourceManifestSha256": "decca9a46d3489ae8f3185dd4f569fe4f5ef481bff28c52d8c886eab1db4dd92",
+  "sourceManifest": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+      "sha256": "1891b091f0008a5e5d7d26cea823a32929764c3a1e68c0836d1c4c88ea51432b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+      "sha256": "16aa911254708252b97522e0d54916df497cb61dfdc2e6542b08ef7e4fa65a6c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "DocuArchiCore.csproj",
+      "sha256": "f0144cb20c1a79128944571b5eb9d1c11eeb8bb2de7ad33d768561053f788b18"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/AuthenticationAudit.cs",
+      "sha256": "21463fd471a242bf8437c4bc74c65b13894c80869c9d6737f2e6a8b3bb3822b5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj",
+      "sha256": "c39c7e65658456c394ce98e57b8938b0e75a8ade67a7d58b9244f63932db8113"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/BrokerLifecycleProbe.cs",
+      "sha256": "fa642f2be717c790ba536db0032804061c6801f77b30c0ac16809aed2ee662f9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/MySqlAzureRecoveryProbe.cs",
+      "sha256": "ea9358dd8ca1f7360ff4543a8cd2ad74c2d3af3568e13a6c7dc95729641069ba"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/ProductionConsumerProbe.cs",
+      "sha256": "5bd9ce3fa19893853ede32d870b2db77375db2c78586ef300f02b5720e32c9fd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/azure-servicebus-probe/Program.cs",
+      "sha256": "01a4016827f1fec25de7dffd02ae978d6725d0767ba170e3997c2f03926fd7b7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/run-scrum244-e2e.ps1",
+      "sha256": "e8e3be5273f3543bfa5f4e0e02baf04d826d61eb7f193d3c4f65933b83a74f2c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/run-scrum245-azure-probe.ps1",
+      "sha256": "3e4d1c7a850353e9ae662dcccf40e4500b491810605ae3c519dc19a490783a12"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/run-scrum245-recovery-e2e.ps1",
+      "sha256": "1d393dde2a4b2551207bf43c571afa3d6968976fcb045ad70e369fb759f15450"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/src/loginDiagnostic.js",
+      "sha256": "03a0d7315aaacc80b893866385a22636118aa8df4376593c835cbb41596e3745"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/test/loginDiagnostic.test.js",
+      "sha256": "ab9b6eb2ed484608cfa709d574c57befb3fd46c27ca4bfe6db2a996a80a5abab"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "Tools/e2e-agent/test/scrum244CorreoDispatch.live.e2e.test.js",
+      "sha256": "a7b4e198272b1244d739b593fae189287247b1406bb1f7b7db743a95e92a11aa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/ControladorCorreoTests.cs",
+      "sha256": "68873e2dfa23b5b6f8dd904d77208c84f3b0b94687862f0445ee912df1b2baf4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Database/empresa-fixture.sql",
+      "sha256": "a0ff0a9c4d495395eb09fd21c6ff21f32dfdb190eabfc654b6536b0495c60230"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Database/schema.sql",
+      "sha256": "24c543a26c687c3d6c4f1500fc24b8ff2721fa3c0beb344865c40ccdfc7af70a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Database/seed.sql",
+      "sha256": "2a8953ffe7c60f5fc215eb343ddb9a77e2aecaecfd5b12c74be1dd7439356ad9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/DespachoIntegrationContractTests.cs",
+      "sha256": "bdbad45bc4d9bf0a96d8e85486ed0e0872582a8818f43e672a5962ec0649e6ff"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/DocumentationDiagramsContractTests.cs",
+      "sha256": "f6ae644552b32054f35269c5049e50a974b01ee5b3c4b9794903aeb97e4f6c0f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/EmailConsumerSafetyTests.cs",
+      "sha256": "804bef3af17668395ab0ce8bc50a0c7d694ea5470736283ee9905d0c2facfbf8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/EmailQueueSenderContractTests.cs",
+      "sha256": "f95bbb0e3100299e857e7e4d2093f222461c619b6573700071f23ff203a8f68c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+      "sha256": "e937a07ca2571d3e79d308845a85be038818cfbdeb95c54507c7dac93ee36f06"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/EmailUncertainOutcomeTests.cs",
+      "sha256": "e0387919b357f4447ae3c8a2804ad8373be1e1699f63352b1d04601b786388ef"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+      "sha256": "2f430e131356e46743d06cd44d3d67e6c6a75ee72d723b3ec29dbe36839a317a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/IdempotenciaTests.cs",
+      "sha256": "381e6dd89a2ca6bc11a96fcc19acebfaf9cd60089c083024f1feb3d1c2b47dc4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/OutboxRecoverySafetyTests.cs",
+      "sha256": "c4f5339e1e3c3aa53ba1e52d9a2883886774f4c37ca04fa722e741945715b536"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/RemitentesRepositoryTests.cs",
+      "sha256": "d5496783c4a86a807c3e898a563d46b51d2dd3d607e30456e894b264a494ed41"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Scrum244ApiE2eTests.cs",
+      "sha256": "d95509957fe4e159c6785b3cf2a079dbb0ba633b30c8235300234c0f2676beb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+      "sha256": "eae4324217a2c1d0a665f54e3a1870ebce723af6b3e8f1563c6d609ae96b83eb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/Scrum245LiveDatabaseTests.cs",
+      "sha256": "94b824ad2b23b423f7b5dc7a9c39cb29b5544590c893fab5772b7eeafad6bfb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/ServicioCorreoTests.cs",
+      "sha256": "92768779ee7ea9a4f5dccb8c576d1ae46cf766b4a90ce6ed9bc689b7fd62975e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "file": "tests/EmailRepository.Tests/ServicioDespachoCorreoTests.cs",
+      "sha256": "97dc86562c1d1540705bb1ec1dc9fe31f0b64ab24bfe356a3dc45d6d90d1ecbc"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+      "sha256": "67134b8954f7267606af873c7b3e1be509a02b8af19e6fc5ae3efa487dccbc3d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
+      "sha256": "3dcad50f130d69c4aaba14d251094534a36ca240402064903789409ba48c983d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "sha256": "43003b36ed4e122bb03a904544f08d162c3e6efa2f06f8f49c998dd9a7d669a9"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/TrazabilidadCorreoReferenciaDto.cs",
+      "sha256": "91e066b48e7553f83ef62d233484981401f9a1b238f6f7b51ceec94509a09256"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Dlq/ConsultaDlqCorreoDto.cs",
+      "sha256": "38ca479a06063785133f60a94bf865095feb8522fc2779f87be6cd10c01ed8a5"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Dlq/RespuestaReprocesoDlqCorreoDto.cs",
+      "sha256": "41c0d11192d170abdda9149f8e07bd6089d24cb2392a95e61f64ac6a15e98b90"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Dlq/ResultadoConsultaDlqCorreoDto.cs",
+      "sha256": "6883a242c8301151e86cb0b63ca7d2bae7ad8361602fdf60f73cd62ae7e316d3"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Dlq/SolicitudReprocesoDlqCorreoDto.cs",
+      "sha256": "f11e17bc47c3c79f65cac44e0718f8d114d16509e3fac9a64beac2671a17d839"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Evidencia/CertimailEvidenceDto.cs",
+      "sha256": "16b67856ab7ec4a4d38eee41623adfa566296166580bc2818e54092ffd0ba53f"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Evidencia/EstadoEvidenciaCorreoDto.cs",
+      "sha256": "97cf52dd0b701429e16af2f4ee9795b4315326b6c19903d4d48f70c1caf1d024"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Evidencia/ResultadoEvidenciaCorreoDto.cs",
+      "sha256": "159418f545cfd1fa70a70dc547a6ce250227f6446b1a959c6fab8f58e937d33b"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+      "sha256": "149f7887c5d0b8dc3d28b5f100c384a0dd9e49e0c0585721010477fa3a9bf14b"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Webhook/AzureEventGridEmailDataDto.cs",
+      "sha256": "72a208dae77b4bad1676ada7555335d4afb1d2e5427abe72749a661be2cbcefa"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Webhook/AzureEventGridEmailEventDto.cs",
+      "sha256": "a9e38b383fb1a54e891d2e4bf6444f87544938b3cad46072944fd0b4d0f9bb61"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Webhook/CertimailEvidenceDto.cs",
+      "sha256": "6b6fda7a03c27243608084c385583d39b91244e1aab17e8998248c74575801d6"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Webhook/CertimailWebhookEventDto.cs",
+      "sha256": "b37497b01d1ef6e06b4156755ecc6f322a6b4466f1c52f9e77a771c32d41d015"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Webhook/ResultadoWebhookCorreoDto.cs",
+      "sha256": "c16bce369a241e511cc49d664b2f93fbc4e0c08cec15ad8ad488dca7ef2a7800"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailConfiguracionEmpresa.cs",
+      "sha256": "ef84e41be05678d0d649b9373424f871a1172c7f2717e94f7d219bfda16b0bde"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailDlq.cs",
+      "sha256": "c2690478ad4380aa9d0ce4ef46beb9f9163cf3a41b931d8333196e9131cd0d89"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailEstado.cs",
+      "sha256": "c0c3c19ff3db99d853923e13308d84d19c74d2c6199c0bc907f88dfac5b574fa"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailEstadoCatalogo.cs",
+      "sha256": "a41726757165bd0480d2e8b91bbdfa5a4519184db73e74fdad77efa5ce2d7d63"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailEvidenciaCertificada.cs",
+      "sha256": "e4095c85e7d19ff4683530ba8d8d3d487606ff05ca04fc04b4a4bc855716d168"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailIdempotencia.cs",
+      "sha256": "03e77d31bb361cfbe5bb5199046d19a200145f2eefadfd69203375991b1d3736"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailOutbox.cs",
+      "sha256": "02e83498f76c811dc7069ec6a47cbd91c9f9ca591353d398816c234bc5fc4dcc"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailProceso.cs",
+      "sha256": "fcfaf28f073652b4c0a49848de98d6dbde5f4dbe56c51d2c01d2ecda26e5502d"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailProveedor.cs",
+      "sha256": "0ec8e65904184a48c15fbc1b7df9b2ab57fef23dd14dea398db9adfcfae93110"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailTipoEnvio.cs",
+      "sha256": "8fb12816ee89072d31fa286bea3f6ab21914ea3724f60856f09c36bf5f751d96"
+    },
+    {
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailWebhookEvento.cs",
+      "sha256": "dd3154f6edabcbb39cd4b2d615657af2d40135d171a45eb4a04bba6d1aba0810"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/IRepositorioCorreo.cs",
+      "sha256": "cf885de8f8f5d9d8ff17200eb0c81e3399e642ed645a622e94e7045afb757b72"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "sha256": "6e8cacc7b257b42af1d78c6e6872021a5e44e77b9a80c64d2ed78fe6f332e0f2"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
+      "sha256": "c543d565f62a3553103b47357ccf0f44e3ec61fb2fbc6ace8e2b0620b54f13fe"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Remitentes.cs",
+      "sha256": "d9471ea059d9af72273f0062ecd75bff0b6654038fcbd2c9014e500f2a97399d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Transactions.cs",
+      "sha256": "bbc6620153763e3de4da43e5b923f0cf8aa6a641c179ed7b343d1400f977a353"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.cs",
+      "sha256": "2510bf37cb7269287b2257337e36ce414df90e6061c07f5933d97652c11b177b"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreoHealthCheck.cs",
+      "sha256": "4adaaef1db1d59847f6dca8c6fb9e33c2b9d1e48757e92c659bb74056a763405"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "sha256": "a14705ed27c5f07940be60c6802dcd943fdb60e72235a8beb94743059d2ec1cc"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/CertimailEmailProvider.cs",
+      "sha256": "a5d2ae97ebb6e2c962cdbdadb95f18320d147eb90606cb5d1e510da6e030dcb8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailDispatchOptions.cs",
+      "sha256": "b41f97d0433e564134b2ac2f78664e59025eca448e93e39e6f1fa55e76710292"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IEmailProvider.cs",
+      "sha256": "6ac4649bf2f1d43c3bba8875feb17c9797496b4cfba16ec25a9d3f2d8b2db8b9"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IEmailRecipientExistenceValidator.cs",
+      "sha256": "37692dc1a8617826cb7a5e81669646ffe3ed43cfe12881b589e5865d80c5a816"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IIdempotencyKeyFactory.cs",
+      "sha256": "7ebafe5debb6011ee42bbeba9ae6ca9edb3b37a14e3305d6a0dd2bf74ca035b7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IServiceDespachoCorreo.cs",
+      "sha256": "ffde66267926087b5c7130187454a4fe6625da6af91fbeec276f71987a05a2e6"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IdempotencyKeyFactory.cs",
+      "sha256": "b70d81ed48e5e5e82bfd4a7dbb208c52e1df7ffc673ccd759112934b01625e7b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+      "sha256": "99b6d82c4f0bd125537259d0fd906b4df1963ba120207bfb86e6ba41d8e9c872"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+      "sha256": "c6556a98a81266d8ab147005f758867cb7eb15cb9d8de130b1b1229818d02b94"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ConsumidorMensajesBase.cs",
+      "sha256": "c728c6b2caffc5d1be6132ddd1eed57db130375bcec5b55ff6a716b0f39c207a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+      "sha256": "8665a20762bac82a2cb39ffb12218c1d00a000d9209e061895f6120d79f9c349"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+      "sha256": "a5ca5dd2a26bd24ba01c94b56ba59237dd37d25d86bdeb4263c463373f9f7b15"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+      "sha256": "c565965ccce47ac9b67b4d947726446a8f59b0b28361a786ed3b93d39d1a9384"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "sha256": "2452d19dfb4c8e055bc803426be1258f7a291cbda23826098391a7040033104f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/IConsumidorMensajes.cs",
+      "sha256": "3d28ce3b586cacbeb9d2e3c39b19e7833b70cbc0c63640e6b70bb8f28c93dea2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/IMessageBus.cs",
+      "sha256": "9afc5553bb5ffded9c1dddda4939cb70028a31cbb5615ee8e2cf9d64b74f92d8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+      "sha256": "160de69f51fcad2acff58e95d1e982e5cc30795f232e27330d06c47f57f4d342"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/MessageBus.cs",
+      "sha256": "f5a09d6d50acd625b3c9f3f0d0d6a228f7c729befca9b04e3af7496671e25035"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/NoOpConsumidorMensajes.cs",
+      "sha256": "064f856915783c776dfacb764d44646b0d369dee03620ba91bb0987b9509dfc2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "sha256": "7ac8ea4275312928239bab488dc4cf270869b18a16326fbeea0a9d5de740ab7e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/QueueHealthCheck.cs",
+      "sha256": "f77580085530935f0773a8209cd1b42249fed2f6b4774ab145ab3ca5bb7b7b5d"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ServicioColaCorreo.cs",
+      "sha256": "235a41d27aabecd7780966130506fa9da3831339d40ed4c63e22689c773284a8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/ServicioCorreo.cs",
+      "sha256": "1dbed82a7cb3e6ec6d698afea04e70b3db4823df528c8d64ee484d0ef11e653e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/ServicioDespachoCorreo.cs",
+      "sha256": "c2893e0f9ec267bbd5142e6df06f0878840de288b856e00b4c8033850e610a76"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "HIGH",
+      "code": "ACS_IGNORES_PERSISTED_COMPANY_SENDER",
+      "blocking": true,
+      "file": "MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "line": 28,
+      "problem": "EmailMessage uses EmailAcsOptions.SenderAddress rather than the authorized sender persisted in RaEmailOutbox.FromEmail. A selected sender can therefore differ from the actual ACS sender, including within one company.",
+      "requiredAction": "Use the authorized persisted sender with explicit provider validation, or keep this adapter/Worker disabled and formally separate its scope. Add an adapter-level test capturing the ACS message without real delivery."
+    },
+    {
+      "id": "F-02",
+      "severity": "HIGH_CONDITIONAL",
+      "code": "QUEUE_DROPS_DATABASE_ROUTING_CONTEXT",
+      "blocking": true,
+      "file": "MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+      "line": 25,
+      "condition": "An authenticated request persists to an alias different from the configured worker DefaultDbAlias.",
+      "problem": "API/service persist using the authenticated database alias, but V1/envelope properties carry no alias and consumer/recovery use one configured alias. Such messages cannot reliably locate their Outbox; envelope identity checks avoid sending an unrelated row but do not recover the intended message.",
+      "requiredAction": "Carry validated routing context or use enforced queue/worker isolation per database; alternatively reject unsupported aliases before persistence and explicitly restrict the supported scope. Test distinct aliases independently of the excluded second-company HTTP E2E."
+    },
+    {
+      "id": "G-01",
+      "severity": "PUBLICATION_GATE",
+      "code": "FINAL_COMMIT_AND_PR_PLAN_MISSING",
+      "blocking": true,
+      "file": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/design.md",
+      "problem": "PR Composition Strategy, final integration and reconstruct policy remain pending; sync.md still labels implementation satellites traceability_only. Current changes are uncommitted over mixed main/SCRUM-242/SCRUM-245 branches.",
+      "requiredAction": "Reconcile actual scope and dependency sequence, isolate commits without including unrelated work, establish the final SHA set, then renew architecture review and CI evidence before publication."
+    }
+  ],
+  "verifiedEvidence": {
+    "mysqlSuite": "108 passed, 0 failed, 2 opt-in skipped; separate authenticated HTTP/DB evidence passed",
+    "azure": "Producer/Peek, broker lifecycle, production consumer with simulated dependencies and real MySQL-to-Azure recovery passed in recorded evidence",
+    "uncertainOutcomes": "Expired ENVIANDO quarantine and late-version fencing passed",
+    "openspec": "Strict validation previously passed; checked again with review records"
+  },
+  "scopeDecision": {
+    "secondCompanyHttp": "Not executed; excluded from closure by explicit user instruction on 2026-10-28; not reopened by this review"
+  },
+  "deploymentConditions": [
+    "Do not enable recovery/Workers on the existing database until three historical EN_COLA records have explicit disposition. No historical record modified."
+  ],
+  "behaviorChangedDuringReview": false
+}

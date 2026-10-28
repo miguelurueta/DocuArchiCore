@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string] $MySqlBin
+    [string] $MySqlBin,
+    [switch] $AzureRecoveryProbe,
+    [switch] $RecoveryLocalOnly
 )
 $ErrorActionPreference = 'Stop'
 $MySqlBin = (Resolve-Path -LiteralPath $MySqlBin).Path
@@ -27,6 +29,8 @@ mysqlx=OFF
 innodb_buffer_pool_size=64M
 "@ | Set-Content -LiteralPath $configPath -Encoding ASCII
 $oldConnection = $env:EMAIL_TEST_MYSQL_CONNECTION
+$oldIsolation = $env:SCRUM245_MYSQL_ISOLATED
+$oldReport = $env:SCRUM245_AZURE_REPORT
 $serverProcess = $null
 $testExitCode = 1
 try {
@@ -46,11 +50,24 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create disposable test database.' }
     & $clientExe @clientArguments --execute='SELECT VERSION();'
     $env:EMAIL_TEST_MYSQL_CONNECTION = "Server=127.0.0.1;Port=$port;User ID=root;Database=email_idempotency_test;SslMode=Disabled;AllowPublicKeyRetrieval=True"
-    & dotnet test (Join-Path $PSScriptRoot 'EmailRepository.Tests.csproj') --no-restore --verbosity minimal --logger 'trx;LogFileName=email-mysql.trx' --results-directory (Join-Path $runDirectory 'results')
+    if ($AzureRecoveryProbe) {
+        $env:SCRUM245_MYSQL_ISOLATED = '1'
+        $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+        if ($RecoveryLocalOnly) {
+            $env:SCRUM245_AZURE_REPORT = Join-Path $taskRoot 'Tools/e2e-agent/reports/scrum245-recovery-local-latest.json'
+            & dotnet (Join-Path $taskRoot 'Tools/e2e-agent/azure-servicebus-probe/bin/Debug/net10.0/AzureServiceBusProbe.dll') --recovery-local
+        } else {
+            & (Join-Path $taskRoot 'Tools/e2e-agent/run-scrum245-azure-probe.ps1') -Mode recovery
+        }
+    } else {
+        & dotnet test (Join-Path $PSScriptRoot 'EmailRepository.Tests.csproj') --no-restore --verbosity minimal --logger 'trx;LogFileName=email-mysql.trx' --results-directory (Join-Path $runDirectory 'results')
+    }
     $testExitCode = $LASTEXITCODE
 }
 finally {
     $env:EMAIL_TEST_MYSQL_CONNECTION = $oldConnection
+    $env:SCRUM245_MYSQL_ISOLATED = $oldIsolation
+    $env:SCRUM245_AZURE_REPORT = $oldReport
     if ($null -ne $serverProcess -and !$serverProcess.HasExited) {
         & $adminExe --no-defaults --protocol=tcp --host=127.0.0.1 "--port=$port" --user=root shutdown 2>$null | Out-Null
         if (!$serverProcess.WaitForExit(10000)) { $serverProcess.Kill(); $serverProcess.WaitForExit() }
