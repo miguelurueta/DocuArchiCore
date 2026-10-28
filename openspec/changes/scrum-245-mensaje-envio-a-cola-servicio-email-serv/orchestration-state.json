@@ -6,7 +6,7 @@
   "flowRunId": "26f76cf2f45046b1b41d2a5dc0c354d2",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-09-16T21:52:09.8260293Z",
-  "updatedAtUtc": "2026-10-28T19:48:22.432092+00:00",
+  "updatedAtUtc": "2026-10-28T21:14:53.095269+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -25,11 +25,11 @@
       "validation": {
         "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",
@@ -53,18 +53,18 @@
       ],
       "branch": "scrum-245-publicacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
+        "number": 752,
+        "state": "draft"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",
@@ -72,7 +72,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "planned"
+      "status": "draft"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -147,11 +147,11 @@
       "validation": {
         "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",
@@ -180,11 +180,11 @@
       "validation": {
         "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",
@@ -212,11 +212,11 @@
       "validation": {
         "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",
@@ -241,11 +241,11 @@
       "validation": {
         "mode": "repo_build",
         "runId": "",
-        "conclusion": "pending",
+        "conclusion": "failure",
         "dependencySha": "0e9d597283226063b0a78cc607a953beaac04341",
         "lastCheckedAtUtc": "",
-        "errorCode": "REVIEW_AND_REMOTE_CI_PENDING",
-        "nextAction": "Review draft PR after CI billing and ERR evidence are resolved."
+        "errorCode": "REMOTE_CI_BILLING_BLOCKED",
+        "nextAction": "Resolve GitHub billing/spending limit and complete ERR review; rerun CI before merge/closure."
       },
       "merge": {
         "sha": "",

@@ -1,7 +1,7 @@
 {
   "issue": "SCRUM-245",
   "branch": "scrum-245-publicacion-validada",
-  "status": "committed_for_draft_review",
+  "status": "six_draft_prs_open_merge_and_jira_closure_blocked",
   "repositories": {
     "MiApp.Models": {
       "base": "0245186e5f1c187efc4e2749d1d825bdbca74792",
@@ -99,7 +99,11 @@
     "DocuArchiCore": {
       "base": "95cfdf85b0ee8048ed0c4110b87ba0621b653e98",
       "head": "3951b7d4ea938a836770556f4da3876696e29548",
-      "pr": null,
+      "pr": {
+        "number": 752,
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
+        "isDraft": true
+      },
       "files": [
         ".github/workflows/multirepo-backend-build.yml",
         ".github/workflows/reusable-multirepo-backend-build.yml",
@@ -228,7 +232,8 @@
         "tests/EmailRepository.Tests/RemitentesRepositoryTests.cs",
         "tests/EmailRepository.Tests/Scrum245LiveDatabaseTests.cs"
       ],
-      "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548"
+      "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548",
+      "publicationHead": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8"
     }
   },
   "mergePerformed": false,
@@ -262,8 +267,21 @@
       "failed": 0
     }
   },
-  "remoteCiStatus": "billing_blocked_confirmed_on_existing_run; current draft PR checks require verification",
-  "jiraStatus": "En revisión",
+  "remoteCiStatus": "failure: jobs not started because of account payments/spending limit",
+  "jiraStatus": "En revisiÃ³n",
   "publicationApproved": false,
-  "finalManifestGenerated": false
+  "finalManifestGenerated": false,
+  "lastRemoteVerification": {
+    "observedAtUtc": "2026-10-28T21:14:53.093226+00:00",
+    "coordinatorPr": 752,
+    "coordinatorRun": 40769906404,
+    "coordinatorHeadAtObservation": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8",
+    "servicesRun": 40758410925,
+    "apiRun": 40758430183,
+    "diagnosis": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+    "jiraStatus": "En revisión",
+    "mergePerformed": false,
+    "jiraClosed": false
+  },
+  "headSemantics": "Coordinator head is the functional snapshot; metadata/publication commits and observed remote head are recorded separately. No self-referential final metadata SHA is claimed."
 }

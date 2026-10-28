@@ -40,3 +40,10 @@ Evidencia: [suite MySQL](Evidencias/scrum245-publication-mysql-2026-10-28.trx), 
 Commit funcional coordinador: `3951b7d4ea938a836770556f4da3876696e29548`. El conjunto revisable de siete repositorios queda fijado en `publication-manifest.draft.json`. Es un manifiesto de borrador, no build-manifest.json final: las dependencias aun son PR abiertos y el contrato prohibe tratarlas como dependencias finales aprobadas. El manifiesto final/reconstruccion remota se preparara tras cumplir el orden de merge y sus gates o una rama de integracion formalmente aprobada. No se elude ese control.
 
 Los enlaces de trazabilidad a repositorios hermanos se fijan a sus commits reales en GitHub. El registro publicado distingue el commit funcional de los commits posteriores de metadatos. Jira no se cerro.
+
+
+## Estado remoto final observado
+
+PR coordinador: [Core #752](https://github.com/miguelurueta/DocuArchiCore/pull/752), borrador sin conflictos. Su [run 40769906404](https://github.com/miguelurueta/DocuArchiCore/actions/runs/40769906404) fallo antes de ejecutar jobs por pagos recientes fallidos o limite de gasto. La misma anotacion se confirmo en Services #328. No se declara CI verde ni se confunde MERGEABLE con aprobacion. Los seis PR permanecen borradores y Jira En revision; no hubo merge ni cierre.
+
+La revision pendiente no es solo completar un JSON: debe adecuarse y probarse el manejo de errores/cadena de causa conforme a ERR-01..08, con respuesta Production y correlacion observable. No se declaran PASS inexistentes.

@@ -41,7 +41,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: DocuArchiCore
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/752
 
 Full reconstruct policy: final_pr_only
 
@@ -56,19 +56,19 @@ PR Plan:
 | 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | remote CI, review ERR-01..08; no partial deployment |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | remote CI, review ERR-01..08; no partial deployment |
 
-## Decisión de implementación FROM_EMAIL (2026-09-17)
+## DecisiÃ³n de implementaciÃ³n FROM_EMAIL (2026-09-17)
 
-Esta actualización usa las rutas existentes: Models/Email, DTOs/Email/Core y Queue, Repositorio/Email, Service/Email y Controllers/Email/Despacho en sus repositorios respectivos. La tabla y el INSERT fueron proporcionados y confirmados por el usuario.
+Esta actualizaciÃ³n usa las rutas existentes: Models/Email, DTOs/Email/Core y Queue, Repositorio/Email, Service/Email y Controllers/Email/Despacho en sus repositorios respectivos. La tabla y el INSERT fueron proporcionados y confirmados por el usuario.
 
-La empresa se obtiene del claim `emp`, no del cuerpo JSON. FromEmail es un selector opcional; con varios remitentes activos se exige selección explícita. No se elige el primer registro arbitrariamente. NombreRemitente proviene de nombre_remitente. No hay fallback a EmailDispatchOptions.FromEmail.
+La empresa se obtiene del claim `emp`, no del cuerpo JSON. FromEmail es un selector opcional; con varios remitentes activos se exige selecciÃ³n explÃ­cita. No se elige el primer registro arbitrariamente. NombreRemitente proviene de nombre_remitente. No hay fallback a EmailDispatchOptions.FromEmail.
 
-El nuevo método de IRepositorioCorreo utiliza QueryOptions y DapperCrudEngine con filtro empresarial obligatorio. Se preserva la transacción de outbox/reserva/estado y la publicación posterior. Las claves se aíslan por empresa; las claves históricas sin ámbito no se reinterpretan y requieren atención al desplegar.
+El nuevo mÃ©todo de IRepositorioCorreo utiliza QueryOptions y DapperCrudEngine con filtro empresarial obligatorio. Se preserva la transacciÃ³n de outbox/reserva/estado y la publicaciÃ³n posterior. Las claves se aÃ­slan por empresa; las claves histÃ³ricas sin Ã¡mbito no se reinterpretan y requieren atenciÃ³n al desplegar.
 
-EmailQueueMessageV1 no cambia su estructura. IdEmailOutbox debe ser positivo y referencia el contenido resuelto. La cola no consulta configuración, no accede Repository y no envía correos. Worker/proveedor y broker durable siguen fuera de esta corrección; sus limitaciones se documentan sin atribuirles garantías inexistentes.
+EmailQueueMessageV1 no cambia su estructura. IdEmailOutbox debe ser positivo y referencia el contenido resuelto. La cola no consulta configuraciÃ³n, no accede Repository y no envÃ­a correos. Worker/proveedor y broker durable siguen fuera de esta correcciÃ³n; sus limitaciones se documentan sin atribuirles garantÃ­as inexistentes.
 
-Las pruebas de base vacía cargan empresa-fixture.sql antes del DDL, solo en una base desechable. Documentación de contratos y diagramas: Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/.
+Las pruebas de base vacÃ­a cargan empresa-fixture.sql antes del DDL, solo en una base desechable. DocumentaciÃ³n de contratos y diagramas: Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/.
 
-Composición de despliegue: Models y DTOs, luego Repository, Services y API; recompilar consumidores por la firma con int idEmpresa. La entrega actual es local, sin PR ni publicación.
+ComposiciÃ³n de despliegue: Models y DTOs, luego Repository, Services y API; recompilar consumidores por la firma con int idEmpresa. La entrega actual es local, sin PR ni publicaciÃ³n.
 
 
 ## Restriccion de base por cola - validada 2026-10-28

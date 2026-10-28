@@ -295,12 +295,12 @@
   },
   "publicationPreparation": {
     "branch": "scrum-245-publicacion-validada",
-    "status": "draft_review_only",
+    "status": "six_draft_prs_open_review_and_remote_ci_blocked",
     "originalPr": "https://github.com/miguelurueta/DocuArchiCore/pull/621",
     "originalPrConflicting": true,
     "approvedOrchestrationExecuted": false,
     "remoteCiBillingConfirmed": true,
-    "jiraStateObserved": "En revisiÃ³n",
+    "jiraStateObserved": "En revisiÃƒÂ³n",
     "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548",
     "satelliteCommits": {
       "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
@@ -311,7 +311,20 @@
     },
     "draftManifest": "publication-manifest.draft.json",
     "finalManifestGenerated": false,
-    "reason": "Open draft dependencies are not eligible for final-manifest approval."
+    "reason": "Open draft dependencies are not eligible for final-manifest approval.",
+    "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
+    "currentCiEvidence": {
+      "observedAtUtc": "2026-10-28T21:14:53.093226+00:00",
+      "coordinatorPr": 752,
+      "coordinatorRun": 40769906404,
+      "coordinatorHeadAtObservation": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8",
+      "servicesRun": 40758410925,
+      "apiRun": 40758430183,
+      "diagnosis": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+      "jiraStatus": "En revisión",
+      "mergePerformed": false,
+      "jiraClosed": false
+    }
   },
   "commitSha": "3951b7d4ea938a836770556f4da3876696e29548"
 }

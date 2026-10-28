@@ -60,14 +60,14 @@ Evidencia Azure 2026-10-27: publicacion real y verificacion Peek aprobadas; ver 
 
 ## 9. Ajuste FROM_EMAIL
 
-- [x] 9.1 Mapear RaEmailConfiguracionEmpresa con campos en español y consulta por empresa activa.
+- [x] 9.1 Mapear RaEmailConfiguracionEmpresa con campos en espaÃ±ol y consulta por empresa activa.
 - [x] 9.2 Propagar empresa autenticada; selector opcional y nombre institucional.
 - [x] 9.3 Aislar idempotencia y mantener snapshot en outbox y contrato de cola V1.
-- [x] 9.4 Preparar fixture empresarial desechable y pruebas de FK, selección, serialización y flujo completo.
+- [x] 9.4 Preparar fixture empresarial desechable y pruebas de FK, selecciÃ³n, serializaciÃ³n y flujo completo.
 - [x] 9.5 Actualizar contratos y diagramas de SCRUM-245 y dependencias SCRUM-242/244.
 
 Restriccion historica de la entrega local: no se publicaba. El 2026-10-27 el usuario autorizo continuar el proceso de publicacion; la tarea 8.1 sigue pendiente por los hallazgos de prepublication-review-2026-10-27.md. No se ejecutaron operaciones en Jira/GitHub ni despliegue durante esta revision.
-- [x] 9.6 Aplicar validación obligatoria de formato para todos los destinatarios y dejar extensión opcional de existencia real desactivada por defecto.
+- [x] 9.6 Aplicar validaciÃ³n obligatoria de formato para todos los destinatarios y dejar extensiÃ³n opcional de existencia real desactivada por defecto.
 
 
 ## 10. Correcciones y evidencia de cierre (2026-10-27)
@@ -87,8 +87,20 @@ Las tareas 7.3 y 8.1 permanecen abiertas. Las correcciones locales no equivalen 
 
 - [x] 11.1 F-01: respetar remitente persistido en adapter ACS o aislar formalmente Worker/adapter fuera de la entrega; probar el mensaje construido.
 - [x] 11.2 F-02: resolver contexto de alias API/cola/Worker, o restringir alias soportado antes de persistir; verificar el contrato de enrutamiento.
-- [ ] 11.3 G-01: reconciliar plan de PR/sync, aislar commits finales y renovar revision/CI sobre sus SHA.
+- [ ] 11.3 G-01: plan/sync reconciliados y commits/PR aislados creados; falta completar revision ERR-01..08 y CI remota sobre SHA finales. Ver 12-Publicacion.md y publication-record.json.
 
 E2E opcional de segunda empresa excluido del cierre por el usuario; no se reabre. Revision realizada sin modificar comportamiento productivo. Las tareas anteriores de pruebas completadas conservan su evidencia.
 
 Validacion 11.1/11.2: 126 aprobadas, 0 fallidas, 2 opt-in omitidas; API y herramienta compiladas sin errores. Ver final-validation-2026-10-28.json. G-01 y publicacion permanecen pendientes.
+
+
+## 12. Preparacion de publicacion solicitada por el usuario
+
+- [x] 12.1 Preparar seis ramas limpias sobre main, preservar los arboles originales y la compatibilidad publicada.
+- [x] 12.2 Crear y subir commits; abrir Core #752, Models #138, DTOs #203, Repository #217, Services #328 y API #255 como borradores revisables.
+- [x] 12.3 Compilar solucion/API/probe y ejecutar suite MySQL, compatibilidad, documentacion Node y diagnostico login offline; registrar resultados reales.
+- [ ] 12.4 Completar adecuacion/evidencia ERR-01..ERR-08 requerida por la norma vigente antes de aprobar errores API.
+- [ ] 12.5 Resolver bloqueo de facturacion de GitHub, confirmar CI verde y preparar manifiesto final elegible.
+- [ ] 12.6 Hacer merge en el orden declarado y cerrar Jira solo tras superar los controles.
+
+Estado remoto confirmado: CI de Core #752 run 40769906404 no inicia jobs por pagos/limite de gasto. Todos los PR permanecen borradores; Jira sigue En revision. No se usaron overrides ni cambios de visibilidad.
