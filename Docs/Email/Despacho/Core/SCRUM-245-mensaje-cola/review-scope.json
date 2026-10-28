@@ -364,5 +364,17 @@
     "file": "Models/Email/RaEmailEvidenciaCertificada.cs",
     "type": "MiApp.Models.Models.Email.RaEmailEvidenciaCertificada",
     "review": "Contrato de frontera en firmas de IRepositorioCorreo; solo inventario estructural, comportamiento DLQ/evidencias fuera de revision funcional."
+  },
+  {
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+    "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+    "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/EmailFailureDiagnostics.cs",
+    "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+    "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
   }
 ]

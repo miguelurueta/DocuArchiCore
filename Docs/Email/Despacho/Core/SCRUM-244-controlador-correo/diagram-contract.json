@@ -216,6 +216,18 @@
       "file": "Service/Email/IEmailRecipientExistenceValidator.cs",
       "type": "MiApp.Services.Service.Email.EmailRecipientExistenceResult",
       "review": "Resultado de validaci?n opcional de buzones; DTO de integraci?n no expuesto por HTTP."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailFailureDiagnostics.cs",
+      "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
     }
   ],
   "symbols": [
@@ -270,13 +282,13 @@
       "structuralIdentity": null
     },
     {
-      "id": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo|Error(code: string, userMessage: string, requestId: string, field: string? = default): AppResponses<RespuestaEnvioCorreoDto>",
+      "id": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo|Error(code: string, userMessage: string, requestId: string, field: string? = default, cause: Exception? = default): AppResponses<RespuestaEnvioCorreoDto>",
       "repo": "DocuArchi.Api",
       "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
       "type": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
       "kind": "method",
       "name": "Error",
-      "signature": "Error(code: string, userMessage: string, requestId: string, field: string? = default): AppResponses<RespuestaEnvioCorreoDto>",
+      "signature": "Error(code: string, userMessage: string, requestId: string, field: string? = default, cause: Exception? = default): AppResponses<RespuestaEnvioCorreoDto>",
       "structuralIdentity": null
     },
     {
@@ -287,6 +299,16 @@
       "kind": "constructor",
       "name": ".ctor",
       "signature": ".ctor(service: IServiceDespachoCorreo, claimValidation: IClaimValidationService, logger: ILogger<ControladorCorreo>): No aplica",
+      "structuralIdentity": null
+    },
+    {
+      "id": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo|EnviarAsync.Reject(code: string, message: string, field: string?): AppResponses<RespuestaEnvioCorreoDto>",
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+      "type": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+      "kind": "function",
+      "name": "Reject",
+      "signature": "EnviarAsync.Reject(code: string, message: string, field: string?): AppResponses<RespuestaEnvioCorreoDto>",
       "structuralIdentity": null
     },
     {
@@ -510,13 +532,13 @@
       "structuralIdentity": null
     },
     {
-      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|Failure<T>(code: string, requestId: string): AppResponses<T>",
+      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|Failure<T>(code: string, requestId: string, stage: string = default, operation: string = default, cause: Exception? = default, upstreamErrors: Object[] = default): AppResponses<T>",
       "repo": "MiApp.Services",
       "file": "Service/Email/ServicioDespachoCorreo.cs",
       "type": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
       "kind": "method",
       "name": "Failure",
-      "signature": "Failure<T>(code: string, requestId: string): AppResponses<T>",
+      "signature": "Failure<T>(code: string, requestId: string, stage: string = default, operation: string = default, cause: Exception? = default, upstreamErrors: Object[] = default): AppResponses<T>",
       "structuralIdentity": null
     },
     {
@@ -530,13 +552,13 @@
       "structuralIdentity": null
     },
     {
-      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|SolicitarEnvioAsync.Fail(error: string): AppResponses<RespuestaEnvioCorreoDto>",
+      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|SolicitarEnvioAsync.Fail(error: string, upstreamErrors: object[]?, cause: Exception?): AppResponses<RespuestaEnvioCorreoDto>",
       "repo": "MiApp.Services",
       "file": "Service/Email/ServicioDespachoCorreo.cs",
       "type": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
       "kind": "function",
       "name": "Fail",
-      "signature": "SolicitarEnvioAsync.Fail(error: string): AppResponses<RespuestaEnvioCorreoDto>",
+      "signature": "SolicitarEnvioAsync.Fail(error: string, upstreamErrors: object[]?, cause: Exception?): AppResponses<RespuestaEnvioCorreoDto>",
       "structuralIdentity": null
     },
     {
@@ -1920,13 +1942,13 @@
       "structuralIdentity": null
     },
     {
-      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|EngineFailure<T>(method: string, message: string, meta: AppMeta, data: T = default): AppResponses<T>",
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|EngineFailure<T>(method: string, message: string, meta: AppMeta, data: T = default, cause: Exception? = default, engineCode: Nullable<int> = default): AppResponses<T>",
       "repo": "MiApp.Repository",
       "file": "Repositorio/Email/RepositorioCorreo.cs",
       "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
       "kind": "method",
       "name": "EngineFailure",
-      "signature": "EngineFailure<T>(method: string, message: string, meta: AppMeta, data: T = default): AppResponses<T>",
+      "signature": "EngineFailure<T>(method: string, message: string, meta: AppMeta, data: T = default, cause: Exception? = default, engineCode: Nullable<int> = default): AppResponses<T>",
       "structuralIdentity": null
     },
     {
@@ -4597,6 +4619,86 @@
       "kind": "property",
       "name": "Unsupported",
       "signature": "Unsupported: EmailRecipientExistenceResult; ",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "kind": "type",
+      "name": "EmailRepositoryDiagnostic",
+      "signature": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic|.ctor(): No aplica",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(): No aplica",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic|Cause",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "kind": "property",
+      "name": "Cause",
+      "signature": "Cause: Exception?; ",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic|Operation",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "kind": "property",
+      "name": "Operation",
+      "signature": "Operation: string; ",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic|EngineCode",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "type": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "kind": "property",
+      "name": "EngineCode",
+      "signature": "EngineCode: Nullable<int>; ",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailFailureDiagnostics.cs",
+      "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "kind": "type",
+      "name": "EmailFailureDiagnostics",
+      "signature": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailFailureDiagnostics|CreateMetadata(stage: string, operation: string, cause: Exception? = default, upstreamErrors: Object[] = default): Dictionary<string, Object?>",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailFailureDiagnostics.cs",
+      "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "kind": "method",
+      "name": "CreateMetadata",
+      "signature": "CreateMetadata(stage: string, operation: string, cause: Exception? = default, upstreamErrors: Object[] = default): Dictionary<string, Object?>",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailFailureDiagnostics|Classify(cause: Exception?): ValueTuple<string?, string>",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailFailureDiagnostics.cs",
+      "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
+      "kind": "method",
+      "name": "Classify",
+      "signature": "Classify(cause: Exception?): ValueTuple<string?, string>",
       "structuralIdentity": null
     }
   ],

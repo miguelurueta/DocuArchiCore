@@ -299,7 +299,8 @@ Las ramas se recorren en el orden del código. Las firmas completas y fuentes fi
 │ Success devuelve ID y TotalRecords=3. Excepcion en transaccion: RollbackAsync(CancellationToken.None) y      │
 │ propaga.                                                                                                     │
 │ OperationCanceledException se propaga. MySqlException1062 y stage==2 devuelve interno 409;                   │
-│ otra excepcion devuelve interno 500. Un error de rollback puede sustituir la causa inicial.                  │
+│ otra excepcion devuelve interno 500. La causa primaria se conserva; un fallo de rollback queda como          │
+│ diagnostico secundario interno.                                                                              │
 │ Repositorio devuelve EMAIL_IDEMPOTENCY_DUPLICATE para 409 y EMAIL_TRANSACTION_FAILED para los demas          │
 │ resultados fallidos; excepcion no cancelacion dentro de su try devuelve el mismo fallo. Success usa          │
 │ Data.Single().                                                                                               │
@@ -676,7 +677,7 @@ ContainsCrLf(value: string?): bool
 MapStatus(result: AppResponses<RespuestaEnvioCorreoDto>): int
 
 [code] DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo — DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
-Error(code: string, userMessage: string, requestId: string, field: string? = default): AppResponses<RespuestaEnvioCorreoDto>
+Error(code: string, userMessage: string, requestId: string, field: string? = default, cause: Exception? = default): AppResponses<RespuestaEnvioCorreoDto>
 
 [code] MiApp.Services.Service.Email.ServicioDespachoCorreo — MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
 SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>>
@@ -715,7 +716,7 @@ Response(entity: RaEmailOutbox, replay: bool): RespuestaEnvioCorreoDto
 Success(entity: RaEmailOutbox, replay: bool, partial: bool, requestId: string): AppResponses<RespuestaEnvioCorreoDto>
 
 [code] MiApp.Services.Service.Email.ServicioDespachoCorreo — MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
-Failure<T>(code: string, requestId: string): AppResponses<T>
+Failure<T>(code: string, requestId: string, stage: string = default, operation: string = default, cause: Exception? = default, upstreamErrors: Object[] = default): AppResponses<T>
 
 [code] MiApp.Services.Service.Email.EmailDispatchOptions — MiApp.Services/Service/Email/EmailDispatchOptions.cs
 IsValid(): bool
@@ -783,6 +784,9 @@ ValidateIdempotencyKey(key: string?): Nullable<ValueTuple<string, string>>
 [code] MiApp.Repository.Repositorio.Email.RepositorioCorreo — MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
 SanitizeValues(values: Dictionary<string, Object?>): Dictionary<string, Object?>
 
+[code] MiApp.Services.Service.Email.EmailFailureDiagnostics — MiApp.Services/Service/Email/EmailFailureDiagnostics.cs
+CreateMetadata(stage: string, operation: string, cause: Exception? = default, upstreamErrors: Object[] = default): Dictionary<string, Object?>
+
 [code] MiApp.Services.Service.Email.Queue.ServicioColaCorreo — MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs
 PublicarAsync(mensaje: EmailQueueMessageV1, ct: CancellationToken): Task
 
@@ -799,7 +803,7 @@ ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: Can
 RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>
 
 Frontera G14: se inspecciono DapperCrudEngine.Dispatch.cs de main para este esquema.
-Su inventario genérico completo y otros caminos del motor siguen fuera del alcance de los 61 tipos.
+Su inventario genérico completo y otros caminos del motor siguen fuera del alcance del inventario acotado de tipos.
 El validador automático comprueba las firmas anteriores y presencia del esquema; no demuestra por sí solo
 fidelidad completa de decisiones, corrección de SQL, cobertura de todos los casos ni comportamiento externo.
-No se modifica lógica, no se ejecutan operaciones contra cuentas/colas y no se afirma CI remota aprobada.
+La revision incluye ajustes de diagnostico; no se afirma CI remota aprobada sin su evidencia.

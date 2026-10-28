@@ -47,3 +47,14 @@ Los enlaces de trazabilidad a repositorios hermanos se fijan a sus commits reale
 PR coordinador: [Core #752](https://github.com/miguelurueta/DocuArchiCore/pull/752), borrador sin conflictos. Su [run 40769906404](https://github.com/miguelurueta/DocuArchiCore/actions/runs/40769906404) fallo antes de ejecutar jobs por pagos recientes fallidos o limite de gasto. La misma anotacion se confirmo en Services #328. No se declara CI verde ni se confunde MERGEABLE con aprobacion. Los seis PR permanecen borradores y Jira En revision; no hubo merge ni cierre.
 
 La revision pendiente no es solo completar un JSON: debe adecuarse y probarse el manejo de errores/cadena de causa conforme a ERR-01..08, con respuesta Production y correlacion observable. No se declaran PASS inexistentes.
+
+
+## Revision de errores previa a publicacion
+
+El usuario autorizo la ventana temporal PUBLIC de los seis repositorios para ejecutar CI y mergear, con restauracion PRIVATE al finalizar. La ventana aun no se ha abierto.
+
+Se conserva la causa primaria interna en EmailRepositoryDiagnostic, excluida de JSON por System.Text.Json y Newtonsoft.Json. EmailFailureDiagnostics proyecta Stage, Operation y causas tecnicas conocidas mediante valores controlados; una causa desconocida no adquiere el codigo de un fallo secundario. El rollback fallido se conserva separado. Las consultas y escrituras de correo desactivan la auditoria generica de SQL. Controller y Service mantienen el mismo requestId aun sin listener de Activity. Los codigos HTTP y de negocio existentes se conservan; los metadatos son aditivos.
+
+Las pruebas Production usan Kestrel, autenticacion sintetica y Controller/Service/Repository reales. Incluyen error MySQL 1146 contra base desechable, timeout, causa desconocida extensa, respuesta fallida sin excepcion y rollback secundario simulado. No demuestran por si solas la configuracion completa de autenticacion del despliegue ni un fallo fisico real de rollback. El validador estructural tampoco demuestra cobertura funcional completa.
+
+Resultado actualizado: suite MySQL desechable 137 correctas, 0 fallos, 2 optativas omitidas (139 total). Suite Node de documentacion: 23 correctas, 0 fallos. Evidencias: `Evidencias/scrum245-publication-err-mysql.trx` y `Evidencias/scrum245-publication-err-node.log`. La primera ejecucion Node tuvo dos timeouts al compartir recursos con MySQL; repetida sin concurrencia paso sin cambios en sus aserciones. CI remota y merges siguen pendientes.

@@ -70,7 +70,7 @@ public sealed class IdempotenciaMySqlTests
             IdempotencyKey = "inactive-key", MessageId = "another", CorrelationId = "test"
         }, "email");
         Assert.False(duplicate.success);
-        Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsType<AppError>(Assert.Single(duplicate.errors!)).Code);
+        Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsAssignableFrom<AppError>(Assert.Single(duplicate.errors!)).Code);
 
         var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var writes = Enumerable.Range(0, 8).Select(async i =>
@@ -85,7 +85,7 @@ public sealed class IdempotenciaMySqlTests
         var results = await Task.WhenAll(writes);
         Assert.Single(results, r => r.success);
         Assert.All(results.Where(r => !r.success), r =>
-            Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsType<AppError>(Assert.Single(r.errors!)).Code));
+            Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsAssignableFrom<AppError>(Assert.Single(r.errors!)).Code));
         using var count = new MySqlCommand("SELECT COUNT(*) FROM ra_email_idempotencia WHERE idempotency_key = 'concurrent-key'", connection);
         Assert.Equal(1L, Convert.ToInt64(await count.ExecuteScalarAsync()));
         await VerifyAtomicServiceAsync(connection, config);
@@ -180,7 +180,7 @@ public sealed class IdempotenciaMySqlTests
         var attempts = Enumerable.Range(0, 8).Select(n => Register("dispatch-concurrent", "dispatch-concurrent-" + n));
         var results = await Task.WhenAll(attempts);
         Assert.Single(results, r => r.success);
-        Assert.All(results.Where(r => !r.success), r => Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsType<AppError>(Assert.Single(r.errors!)).Code));
+        Assert.All(results.Where(r => !r.success), r => Assert.Equal("EMAIL_IDEMPOTENCY_DUPLICATE", Assert.IsAssignableFrom<AppError>(Assert.Single(r.errors!)).Code));
     }
 
     private static async Task VerifyCatalogIntegrityAsync(MySqlConnection connection)
@@ -279,13 +279,13 @@ public sealed class IdempotenciaMySqlTests
 
         var orphan = await Service().RegistrarEnvioAsync(Request("inactive-key"), "email");
         Assert.False(orphan.success);
-        Assert.Equal("EMAIL_IDEMPOTENCY_ORPHAN", Assert.IsType<AppError>(Assert.Single(orphan.errors!)).Code);
+        Assert.Equal("EMAIL_IDEMPOTENCY_ORPHAN", Assert.IsAssignableFrom<AppError>(Assert.Single(orphan.errors!)).Code);
         Assert.Equal(0, await Rows("ra_email_outbox", "inactive-key"));
 
         await Execute("CREATE TRIGGER reject_idempotency BEFORE INSERT ON ra_email_idempotencia FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Test rollback'");
         var failure = await Service().RegistrarEnvioAsync(Request("rollback-key"), "email");
         Assert.False(failure.success);
-        Assert.Equal("EMAIL_TRANSACTION_FAILED", Assert.IsType<AppError>(Assert.Single(failure.errors!)).Code);
+        Assert.Equal("EMAIL_TRANSACTION_FAILED", Assert.IsAssignableFrom<AppError>(Assert.Single(failure.errors!)).Code);
         Assert.Equal(0, await Rows("ra_email_outbox", "rollback-key"));
         Assert.Equal(0, await Rows("ra_email_idempotencia", "rollback-key"));
         await Execute("DROP TRIGGER reject_idempotency");
@@ -300,7 +300,7 @@ public sealed class IdempotenciaMySqlTests
         await Execute("ALTER TABLE ra_email_idempotencia DROP INDEX uq_email_idempotencia_key");
         var invalidSchema = await Service().RegistrarEnvioAsync(Request("missing-index"), "email");
         Assert.False(invalidSchema.success);
-        Assert.Equal("EMAIL_SCHEMA_INVALID", Assert.IsType<AppError>(Assert.Single(invalidSchema.errors!)).Code);
+        Assert.Equal("EMAIL_SCHEMA_INVALID", Assert.IsAssignableFrom<AppError>(Assert.Single(invalidSchema.errors!)).Code);
         Assert.Equal(0, await Rows("ra_email_outbox", "missing-index"));
         Assert.Equal(0, await Rows("ra_email_idempotencia", "missing-index"));
         await Execute("ALTER TABLE ra_email_idempotencia ADD UNIQUE KEY uq_email_idempotencia_key (idempotency_key)");

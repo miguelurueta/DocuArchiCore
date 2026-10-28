@@ -239,57 +239,164 @@
     {
       "severity": "BLOCKER",
       "code": "REMOTE_CI_BILLING_BLOCKED",
-      "message": "Current GitHub Actions annotations state recent account payments failed or spending limit needs increasing; no admin merge or visibility workaround."
-    },
-    {
-      "severity": "BLOCKER",
-      "code": "API_ERR_PRODUCTION_EVIDENCE_MISSING",
-      "message": "Current main AGENTS/ERR rule applies to changed sender/validation error handling. Existing tests do not establish all cause propagation, controlled technical metadata, Production HTTP and observable correlation requirements."
+      "message": "Remote CI was blocked by billing. User explicitly authorized temporary PUBLIC validation/merge and restoration PRIVATE; no remote passing result is claimed yet."
     }
   ],
   "apiErrorReview": {
     "scope": "existing_api_errors",
-    "reason": "Sender/recipient errors and dispatch failure handling change an existing HTTP API. Main public EMAIL_COMPANY_REQUIRED and obsolete overload are retained, but full ERR evidence is missing. Draft preparation does not certify approval.",
+    "reason": "Existing dispatch error paths reviewed with actual Production Kestrel serialization, real repository/service, MySQL1146 and controlled fault injection; public status/code/message preserved.",
     "requirements": [
       {
         "id": "ERR-01",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Serialized Production HTTP preserves public Code, UserMessage, message and requestId.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Controlled Stage/Operation and known timeout/MySQL1146 codes; unknown primary cause has no invented technical code.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "8CC5C4B34E08DC3FA1874D6933EF2CC7406D9465FC99A7987C8D2B12F65CC4D8"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Repository cause is retained internally; secondary rollback failure is distinct and cannot replace primary. Secondary rollback is fault-injected, not a physical server failure.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+          "sha256": "5289287B84033E774E32539282E3120D380FFE40BE0EEB619B9710AB91032B3F"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Long exception canaries containing SQL, credentials and local paths are absent from HTTP and application logs; controlled descriptions are used before any truncation.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "8CC5C4B34E08DC3FA1874D6933EF2CC7406D9465FC99A7987C8D2B12F65CC4D8"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Service and Controller logs share response requestId and expose controlled stage/operation/errorCode/metaStatus/durationMs/usuarioId=42 with synthetic authentication.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Kestrel is configured as Production; safe HTTP metadata is asserted without dependence on console output. Full deployed Program authentication remains outside this fixture.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Existing HTTP status, business code and message remain compatible; focused Controller, service and idempotency regressions pass.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/ServicioDespachoCorreo.cs",
+          "sha256": "6481EF21F07853067A21C82F199E3B82A008AC5A50B051686363783DC2E4A390"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
-        "status": "pending",
-        "explanation": "Not approved: requires serialized Production HTTP/error propagation/sanitization/correlation evidence for this rebased commit set under Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md."
+        "status": "passed",
+        "explanation": "Executable HTTP/JSON/log/real MySQL tests and full disposable suite pass; two independent opt-in live tests remain explicitly skipped, retaining prior live evidence.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Email/EmailRepositoryDiagnostic.cs",
+          "sha256": "0C594F7D2E1AD6B5229F7AB610AFEDBB75CA3937671B1C37A0E65BD6C4775BBE"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
+          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
       }
     ]
   },
@@ -326,5 +433,22 @@
       "jiraClosed": false
     }
   },
-  "commitSha": "3951b7d4ea938a836770556f4da3876696e29548"
+  "commitSha": "3951b7d4ea938a836770556f4da3876696e29548",
+  "localFinalValidation": {
+    "mysql": {
+      "passed": 137,
+      "failed": 0,
+      "skipped": 2,
+      "total": 139
+    },
+    "nodeDocumentation": {
+      "passed": 23,
+      "failed": 0
+    },
+    "limitations": [
+      "Synthetic authentication Production HTTP fixture is not the entire deployed authentication pipeline.",
+      "Physical failed rollback is not exercised; secondary failure is fault-injected.",
+      "Remote CI and merges pending."
+    ]
+  }
 }

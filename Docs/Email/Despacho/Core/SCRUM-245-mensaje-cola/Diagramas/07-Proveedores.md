@@ -44,11 +44,11 @@ sequenceDiagram
 
 | Repositorio | Ruta relativa | Simbolo |
 |---|---|---|
-| MiApp.Services | [Service/Email/Queue/ProcesadorMensajeCorreo.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/ProcesadorMensajeCorreo.cs) | `MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo` |
-| MiApp.Services | [Service/Email/CertimailEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/CertimailEmailProvider.cs) | `MiApp.Services.Service.Email.EmailProviderResolver` |
-| MiApp.Services | [Service/Email/AzureCommunicationServicesEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/AzureCommunicationServicesEmailProvider.cs) | `MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider` |
-| MiApp.Services | [Service/Email/AzureCommunicationServicesEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/AzureCommunicationServicesEmailProvider.cs) | `MiApp.Services.Service.Email.EmailAcsOptions` |
-| MiApp.Services | [Service/Email/CertimailEmailProvider.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/CertimailEmailProvider.cs) | `MiApp.Services.Service.Email.CertimailEmailProvider` |
+| MiApp.Services | [Service/Email/Queue/ProcesadorMensajeCorreo.cs](../../../../../../../MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs) | `MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo` |
+| MiApp.Services | [Service/Email/CertimailEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/CertimailEmailProvider.cs) | `MiApp.Services.Service.Email.EmailProviderResolver` |
+| MiApp.Services | [Service/Email/AzureCommunicationServicesEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs) | `MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider` |
+| MiApp.Services | [Service/Email/AzureCommunicationServicesEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs) | `MiApp.Services.Service.Email.EmailAcsOptions` |
+| MiApp.Services | [Service/Email/CertimailEmailProvider.cs](../../../../../../../MiApp.Services/Service/Email/CertimailEmailProvider.cs) | `MiApp.Services.Service.Email.CertimailEmailProvider` |
 
 ## Firmas participantes
 

@@ -64,14 +64,14 @@ sequenceDiagram
 
 | Repositorio | Ruta relativa | Simbolo |
 |---|---|---|
-| DocuArchi.Api | [Controllers/Email/Despacho/ControladorCorreo.cs](https://github.com/miguelurueta/DocuArchi.Api/blob/fb817bed74e51fdb2d5ff2123fb177beb620e891/Controllers/Email/Despacho/ControladorCorreo.cs) | `DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo` |
-| MiApp.Services | [Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs) | `MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService` |
-| MiApp.Services | [Service/Email/ServicioDespachoCorreo.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/ServicioDespachoCorreo.cs) | `MiApp.Services.Service.Email.ServicioDespachoCorreo` |
-| MiApp.Services | [Service/Email/IEmailRecipientExistenceValidator.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/IEmailRecipientExistenceValidator.cs) | `MiApp.Services.Service.Email.IEmailRecipientExistenceValidator` |
-| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](https://github.com/miguelurueta/MiApp.Repository/blob/fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
-| MiApp.Services | [Service/Email/IIdempotencyKeyFactory.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/IIdempotencyKeyFactory.cs) | `MiApp.Services.Service.Email.IIdempotencyKeyFactory` |
-| MiApp.Services | [Service/Email/Queue/ServicioColaCorreo.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/ServicioColaCorreo.cs) | `MiApp.Services.Service.Email.Queue.ServicioColaCorreo` |
-| MiApp.Services | [Service/Email/Queue/IMessageBus.cs](https://github.com/miguelurueta/MiApp.Services/blob/9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a/Service/Email/Queue/IMessageBus.cs) | `MiApp.Services.Service.Email.Queue.IMessageBus` |
+| DocuArchi.Api | [Controllers/Email/Despacho/ControladorCorreo.cs](../../../../../../../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs) | `DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo` |
+| MiApp.Services | [Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs](../../../../../../../MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs) | `MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService` |
+| MiApp.Services | [Service/Email/ServicioDespachoCorreo.cs](../../../../../../../MiApp.Services/Service/Email/ServicioDespachoCorreo.cs) | `MiApp.Services.Service.Email.ServicioDespachoCorreo` |
+| MiApp.Services | [Service/Email/IEmailRecipientExistenceValidator.cs](../../../../../../../MiApp.Services/Service/Email/IEmailRecipientExistenceValidator.cs) | `MiApp.Services.Service.Email.IEmailRecipientExistenceValidator` |
+| MiApp.Repository | [Repositorio/Email/IRepositorioCorreo.cs](../../../../../../../MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs) | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` |
+| MiApp.Services | [Service/Email/IIdempotencyKeyFactory.cs](../../../../../../../MiApp.Services/Service/Email/IIdempotencyKeyFactory.cs) | `MiApp.Services.Service.Email.IIdempotencyKeyFactory` |
+| MiApp.Services | [Service/Email/Queue/ServicioColaCorreo.cs](../../../../../../../MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs) | `MiApp.Services.Service.Email.Queue.ServicioColaCorreo` |
+| MiApp.Services | [Service/Email/Queue/IMessageBus.cs](../../../../../../../MiApp.Services/Service/Email/Queue/IMessageBus.cs) | `MiApp.Services.Service.Email.Queue.IMessageBus` |
 
 ## Firmas participantes
 
