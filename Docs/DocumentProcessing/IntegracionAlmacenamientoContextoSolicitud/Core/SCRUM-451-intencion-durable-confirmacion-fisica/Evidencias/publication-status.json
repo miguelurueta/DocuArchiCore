@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-451",
-  "observedAtUtc": "2026-10-28T00:20:25.429106+00:00",
+  "observedAtUtc": "2026-10-28T00:25:29.171209+00:00",
   "status": "sequential_integration_in_progress",
   "repos": [
     {
@@ -102,9 +102,11 @@
     {
       "repo": "DocuArchi.Api",
       "headRefOid": "906450307f101d3be7b3a1b86306679bec914230",
-      "mergeCommit": null,
-      "mergedAt": null,
-      "state": "OPEN",
+      "mergeCommit": {
+        "oid": "353fd1948d7622303f739b13791a81b355e9a969"
+      },
+      "mergedAt": "2026-10-28T00:24:20Z",
+      "state": "MERGED",
       "statusCheckRollup": [
         {
           "__typename": "CheckRun",
@@ -118,12 +120,12 @@
         },
         {
           "__typename": "CheckRun",
-          "completedAt": "0001-01-01T00:00:00Z",
-          "conclusion": "",
+          "completedAt": "2026-10-28T00:24:02Z",
+          "conclusion": "SUCCESS",
           "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40607997412/job/122552260161",
           "name": "Multi Repo Backend Build",
           "startedAt": "2026-10-28T00:19:21Z",
-          "status": "IN_PROGRESS",
+          "status": "COMPLETED",
           "workflowName": "Multi Repo Backend Build"
         }
       ],

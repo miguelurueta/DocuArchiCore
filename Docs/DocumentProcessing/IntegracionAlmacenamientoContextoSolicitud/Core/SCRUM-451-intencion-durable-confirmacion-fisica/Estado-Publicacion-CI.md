@@ -1,13 +1,13 @@
 # Publicación e integración de SCRUM-451
 
-Estado consultado directamente en GitHub: 2026-10-28T00:20:25.429106+00:00.
+Estado consultado directamente en GitHub: 2026-10-28T00:25:29.171209+00:00.
 
 | Repositorio | PR | Estado | Commit de merge |
 | --- | --- | --- | --- |
 | MiApp.Models | [PR](https://github.com/miguelurueta/MiApp.Models/pull/137) | MERGED | 0245186e5f1c187efc4e2749d1d825bdbca74792 |
 | MiApp.Repository | [PR](https://github.com/miguelurueta/MiApp.Repository/pull/216) | MERGED | c980493242baab322db22973f65ecc5855562ee8 |
 | MiApp.Services | [PR](https://github.com/miguelurueta/MiApp.Services/pull/327) | MERGED | 96361905d1117dfaaef526cc07bc290e257c7cc7 |
-| DocuArchi.Api | [PR](https://github.com/miguelurueta/DocuArchi.Api/pull/254) | OPEN | pendiente |
+| DocuArchi.Api | [PR](https://github.com/miguelurueta/DocuArchi.Api/pull/254) | MERGED | 353fd1948d7622303f739b13791a81b355e9a969 |
 | DocuArchiCore | [PR](https://github.com/miguelurueta/DocuArchiCore/pull/748) | OPEN | pendiente |
 
 El bloqueo inicial por pagos/límite de Actions se superó mediante la ventana pública temporal autorizada por el usuario. Se utilizaron `repo-visibility.ps1`, `opsxj:orchestrate:publish -AutoMerge` y merges explícitos con `gh pr merge --match-head-commit`, conservando los gates obligatorios y comprobando CI directamente. Los runs y checks reales se registran en [publication-status.json](Evidencias/publication-status.json), junto con el diagnóstico inicial histórico.

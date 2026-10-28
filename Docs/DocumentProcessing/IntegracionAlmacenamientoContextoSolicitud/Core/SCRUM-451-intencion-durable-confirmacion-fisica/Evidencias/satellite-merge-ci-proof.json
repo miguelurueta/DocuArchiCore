@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "MiApp.Services",
+    "headSha": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+    "pr": "https://github.com/miguelurueta/MiApp.Services/pull/327",
+    "runId": "40607217017",
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T00:12:09Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40607217017/job/122549604782",
+        "name": "Detect Build-Relevant Changes",
+        "startedAt": "2026-10-28T00:12:04Z",
+        "status": "COMPLETED",
+        "workflowName": "Multi Repo Backend Build"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T00:15:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40607217017/job/122549646593",
+        "name": "Multi Repo Backend Build",
+        "startedAt": "2026-10-28T00:12:11Z",
+        "status": "COMPLETED",
+        "workflowName": "Multi Repo Backend Build"
+      }
+    ],
+    "dependencies": [
+      {
+        "repo": "MiApp.Models",
+        "sha": "0245186e5f1c187efc4e2749d1d825bdbca74792",
+        "pr": "https://github.com/miguelurueta/MiApp.Models/pull/137"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "c980493242baab322db22973f65ecc5855562ee8",
+        "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/216"
+      }
+    ],
+    "observedAtUtc": "2026-10-28T00:16:03.126757+00:00"
+  },
+  {
+    "repo": "DocuArchi.Api",
+    "headSha": "906450307f101d3be7b3a1b86306679bec914230",
+    "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/254",
+    "runId": "40607997412",
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T00:19:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40607997412/job/122552221394",
+        "name": "Detect Build-Relevant Changes",
+        "startedAt": "2026-10-28T00:19:15Z",
+        "status": "COMPLETED",
+        "workflowName": "Multi Repo Backend Build"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T00:24:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40607997412/job/122552260161",
+        "name": "Multi Repo Backend Build",
+        "startedAt": "2026-10-28T00:19:21Z",
+        "status": "COMPLETED",
+        "workflowName": "Multi Repo Backend Build"
+      }
+    ],
+    "dependencies": [
+      {
+        "repo": "MiApp.Services",
+        "sha": "96361905d1117dfaaef526cc07bc290e257c7cc7",
+        "pr": "https://github.com/miguelurueta/MiApp.Services/pull/327"
+      }
+    ],
+    "observedAtUtc": "2026-10-28T00:24:17.882549+00:00"
+  }
+]

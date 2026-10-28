@@ -6,7 +6,7 @@
   "flowRunId": "e68f981c70844ae58f7c4ca31d6de6fc",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-10-27T20:57:59.6451569Z",
-  "updatedAtUtc": "2026-10-28T00:16:34.7275889Z",
+  "updatedAtUtc": "2026-10-28T00:25:22.110380+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -20,24 +20,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/254",
         "number": 254,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "40607997412",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Services=96361905d1117dfaaef526cc07bc290e257c7cc7",
+        "lastCheckedAtUtc": "2026-10-28T00:25:22.110380+00:00",
         "errorCode": "",
-        "nextAction": "Wait for: MiApp.Services: pr_created"
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "353fd1948d7622303f739b13791a81b355e9a969",
+        "mergedAtUtc": "2026-10-28T00:24:20Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore",
@@ -177,10 +177,10 @@
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
+        "runId": "40607217017",
         "conclusion": "success",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792;MiApp.Repository=c980493242baab322db22973f65ecc5855562ee8",
+        "lastCheckedAtUtc": "2026-10-28T00:25:22.110380+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -208,10 +208,10 @@
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
+        "runId": "40606367086",
         "conclusion": "success",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792",
+        "lastCheckedAtUtc": "2026-10-28T00:25:22.110380+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -240,7 +240,7 @@
         "runId": "40603925096",
         "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-10-28T00:04:15.2464196Z",
+        "lastCheckedAtUtc": "2026-10-28T00:25:22.110380+00:00",
         "errorCode": "",
         "nextAction": ""
       },
