@@ -1,0 +1,146 @@
+﻿{
+    "schemaVersion":  1,
+    "status":  "ready",
+    "decision":  "validate_new_unit",
+    "reason":  "functional_snapshot_requires_remote_attestation",
+    "failureCode":  "",
+    "classifierVersion":  "2.1",
+    "eventName":  "pull_request",
+    "baseSha":  "651b697dec9f23564fcc78e2356647a7006fe665",
+    "headSha":  "7ab1589ee5b6e18f1cd212f2821bb81362784d23",
+    "functionalSha":  "c7178ada89a669e83f43c5b67b46ddfdbc83c95e",
+    "manifestDigest":  "sha256:f0d0ed64e6be8659e141c59fb788cfae9f4c156b9ae70e50311258aa63938525",
+    "validationUnitId":  "sha256:9c158d983da20c0431e91da10c13e005f9b80199a900b2aa2118df1cb9a23ec0",
+    "profiles":  [
+                     "backend",
+                     "docs",
+                     "e2e-node"
+                 ],
+    "requiredChecks":  [
+                           "backend-build",
+                           "docs-structure",
+                           "node-e2e"
+                       ],
+    "materializedHeads":  [
+                              {
+                                  "repo":  "DocuArchi.Api",
+                                  "sha":  "353fd1948d7622303f739b13791a81b355e9a969"
+                              },
+                              {
+                                  "repo":  "DocuArchiCore",
+                                  "sha":  "c7178ada89a669e83f43c5b67b46ddfdbc83c95e"
+                              },
+                              {
+                                  "repo":  "DocuArchiCore.Abstractions",
+                                  "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                              },
+                              {
+                                  "repo":  "MiApp.DTOs",
+                                  "sha":  "53bc203679225026e41a078ccf72617923d12952"
+                              },
+                              {
+                                  "repo":  "MiApp.Models",
+                                  "sha":  "0245186e5f1c187efc4e2749d1d825bdbca74792"
+                              },
+                              {
+                                  "repo":  "MiApp.Repository",
+                                  "sha":  "c980493242baab322db22973f65ecc5855562ee8"
+                              },
+                              {
+                                  "repo":  "MiApp.Services",
+                                  "sha":  "96361905d1117dfaaef526cc07bc290e257c7cc7"
+                              }
+                          ],
+    "postSnapshotAllowlist":  [
+                                  "Docs/**",
+                                  "docs/**",
+                                  "openspec/**/validation-evidence.json",
+                                  "openspec/**/architecture-review.json",
+                                  "openspec/**/operationalSnapshot.json",
+                                  "openspec/**/flow-metrics.json",
+                                  "openspec/**/orchestration-state.json",
+                                  "openspec/**/sync.md",
+                                  "openspec/changes/archive/**",
+                                  "openspec/specs/*/spec.md (archive sync only)"
+                              ],
+    "changedPaths":  [
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/01-Resumen.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/02-Modelo-De-Requerimientos.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/03-Cambios-Tecnicos.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/04-Funciones.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/05-Contratos-Api.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/06-Documento-Tecnico-Frontend.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/07-Pruebas.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/08-Observabilidad.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/09-Riesgos-Y-Compatibilidad.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Diagramas/01-Casos-De-Uso.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Diagramas/02-Secuencia.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Diagramas/03-Estados.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Diagramas/04-Clases.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/E2E-Almacenamiento-Real.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Estado-Publicacion-CI.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/baseline.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-cleanup.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-disabled.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-enabled-worker-stopped.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-engine-unavailable.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-index.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-post-mutation-hooks.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/e2e-storage-standard-profile-final.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/implementation-progress.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/ocr-manual-failed-attempts.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/ocr-manual-proof.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/orchestration-plan-initial.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/orchestration-plan-reconciliation.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/publication-status.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/react-storage-regression-final.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/refinement-validation.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/reviewed-satellite-commits.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/satellite-merge-ci-proof.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-di.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-focal.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-http-final.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-integration-unit.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-profile-final.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/scrum451-recovery.trx",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/verificacion-manual-ocr.sql",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/workspace-guard-final.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Evidencias/workspace-reconstruct-final.json",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Mutaciones-Y-Recuperacion.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/README.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Revision-Arquitectonica.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Revision-Manual-Almacenamiento-OCR.md",
+                         "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/Traspaso-MultiRepo.md",
+                         "Docs/OpenSpec_Contexto_Operativo.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/.openspec.yaml",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/architecture-review.json",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/build-manifest.json",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/design.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/orchestration-state.json",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/proposal.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/refinement.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/sync.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/tasks.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/tasks-proposed.md",
+                         "openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/validation-evidence.json",
+                         "openspec/context/multi-repo-context.md",
+                         "tests/TramiteDiasVencimiento.Tests/StorageDeleteTransactionCoordinatorTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingAdmissionTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingDomainTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingHostedTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingHttpTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingMySqlTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageProcessingRecoveryMySqlTests.cs",
+                         "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorTests.cs",
+                         "Tools/e2e-agent/fixtures/files/scrum451-ocr-scanned.pdf",
+                         "Tools/e2e-agent/run-scrum451-ocr-proof.cjs",
+                         "Tools/e2e-agent/run-scrum451-real.cjs"
+                     ],
+    "postSnapshotChangedPaths":  [
+
+                                 ],
+    "archiveEvidence":  false,
+    "requiresHeavyValidation":  true,
+    "reusedRemoteAttestation":  false
+}
