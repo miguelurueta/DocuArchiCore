@@ -6,7 +6,7 @@
   "flowRunId": "e68f981c70844ae58f7c4ca31d6de6fc",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-10-27T20:57:59.6451569Z",
-  "updatedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+  "updatedAtUtc": "2026-10-28T00:42:06.376683+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -27,7 +27,7 @@
         "runId": "40607997412",
         "conclusion": "success",
         "dependencySha": "MiApp.Services=96361905d1117dfaaef526cc07bc290e257c7cc7",
-        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "lastCheckedAtUtc": "2026-10-28T00:42:06.376683+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -54,24 +54,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/748",
         "number": 748,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "40608903940",
         "conclusion": "success",
         "dependencySha": "DocuArchi.Api=353fd1948d7622303f739b13791a81b355e9a969;MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792;MiApp.Repository=c980493242baab322db22973f65ecc5855562ee8;MiApp.Services=96361905d1117dfaaef526cc07bc290e257c7cc7",
-        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "lastCheckedAtUtc": "2026-10-28T00:42:06.376683+00:00",
         "errorCode": "",
-        "nextAction": "Immutable remote validation passed; final evidence-only head must pass its gate before merge."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "e2add45e8a10fc4e5fca8b1f57aea81c408f3855",
+        "mergedAtUtc": "2026-10-28T00:36:14Z"
       },
       "opsNew": "created",
       "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -180,7 +180,7 @@
         "runId": "40607217017",
         "conclusion": "success",
         "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792;MiApp.Repository=c980493242baab322db22973f65ecc5855562ee8",
-        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "lastCheckedAtUtc": "2026-10-28T00:42:06.376683+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -211,7 +211,7 @@
         "runId": "40606367086",
         "conclusion": "success",
         "dependencySha": "MiApp.Models=0245186e5f1c187efc4e2749d1d825bdbca74792",
-        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "lastCheckedAtUtc": "2026-10-28T00:42:06.376683+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -240,7 +240,7 @@
         "runId": "40603925096",
         "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-10-28T00:34:56.944515+00:00",
+        "lastCheckedAtUtc": "2026-10-28T00:42:06.376683+00:00",
         "errorCode": "",
         "nextAction": ""
       },
@@ -260,14 +260,14 @@
     "entries": []
   },
   "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
+    "branch": "archive/scrum-451-02-ocr-almacenamiento-intencion-durable",
     "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
+    "commitSha": "",
+    "state": "prepared",
+    "prNumber": 749,
+    "remoteVerifiedAtUtc": "",
+    "prUrl": "https://github.com/miguelurueta/DocuArchiCore/pull/749",
+    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-451",
+    "preparedAtUtc": "2026-10-28T00:40:06.4558331Z"
   }
 }

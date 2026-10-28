@@ -4,9 +4,9 @@ Estado: implementación funcional verificada en commits propios de Models, Repos
 
 Antecedente independiente: [SCRUM-450](../SCRUM-450-politica-identidad-persistencia/README.md). No se modifican sus evidencias históricas.
 
-- [Diseño y decisiones D-01..D-08](../../../../../openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/refinement.md).
-- [Especificación RQ-01..RQ-10](../../../../../openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md).
-- [Propuesta de tareas atómicas](../../../../../openspec/changes/scrum-451-02-ocr-almacenamiento-intencion-durable/tasks-proposed.md).
+- [Diseño y decisiones D-01..D-08](../../../../../openspec/changes/archive/2026-10-27-scrum-451-02-ocr-almacenamiento-intencion-durable/refinement.md).
+- [Especificación RQ-01..RQ-10](../../../../../openspec/changes/archive/2026-10-27-scrum-451-02-ocr-almacenamiento-intencion-durable/specs/jira-scrum-451/spec.md).
+- [Propuesta de tareas atómicas](../../../../../openspec/changes/archive/2026-10-27-scrum-451-02-ocr-almacenamiento-intencion-durable/tasks-proposed.md).
 - [Traspaso multi-repo](Traspaso-MultiRepo.md).
 - [Avance y hashes del código/pruebas](Evidencias/implementation-progress.json). La revisión y evidencia por ERR-01..08 están en architecture-review.json del change y Revision-Arquitectonica.md.
 - [E2E real reutilizado de almacenamiento](E2E-Almacenamiento-Real.md): login, carga por chunks, almacenamiento HTTP, intención/manifiesto y archivos físicos.
@@ -24,3 +24,9 @@ Documentación ampliada (reemplaza la numeración interna 01..06):
 La reconstrucción previa del baseline terminó WARN con build y API PASS; no demuestra intención atómica, recuperación, mutaciones ni cumplimiento HTTP Production. No reutilizar evidencia en caché vinculada a otros tickets.
 
 [Estado de publicación y CI](Estado-Publicacion-CI.md): 29/30 tareas, PR Models 137 y coordinador 748; sin merge ni activación productiva.
+
+## Cierre e integración
+
+Los cinco PRs de implementación están integrados; sus commits y checks reales se conservan en [Estado-Publicacion-CI.md](Estado-Publicacion-CI.md) y [publication-status.json](Evidencias/publication-status.json). El snapshot implementation-progress.json conserva su fecha y hashes de revisión anteriores al merge final.
+
+La especificación normativa queda en [jira-scrum-451](../../../../../openspec/specs/jira-scrum-451/spec.md). El [PR de archivo #749](https://github.com/miguelurueta/DocuArchiCore/pull/749) conserva el cambio completo y sincroniza los diez requisitos.
