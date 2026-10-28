@@ -2,50 +2,21 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-452",
     "changeName":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
-    "phase":  "planning",
+    "phase":  "implementation_ready",
     "flowRunId":  "0b0987c8f35c4cc79901424dfd834227",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-28T10:46:17.4358877Z",
-    "updatedAtUtc":  "2026-10-28T10:46:17.4358877Z",
+    "updatedAtUtc":  "2026-10-28T14:56:17.8713128Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
                       "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
+                      "reason":  "DI, hosts existentes y diagnostico compatible GET",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
                                     ],
                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
                       "pr":  {
@@ -54,7 +25,7 @@
                                  "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -68,13 +39,47 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "ready_for_review"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "coordinador, SQL, pruebas y evidencia",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/751",
+                                 "number":  751,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "ready_for_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
                       "impact":  "no",
                       "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
+                      "reason":  "sin cambios funcionales",
                       "dependsOn":  [
 
                                     ],
@@ -105,7 +110,7 @@
                       "name":  "DocuArchiCore.Web",
                       "impact":  "no",
                       "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
+                      "reason":  "sin cambios funcionales",
                       "dependsOn":  [
 
                                     ],
@@ -134,9 +139,9 @@
                   },
                   {
                       "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "sin cambios funcionales",
                       "dependsOn":  [
 
                                     ],
@@ -159,26 +164,27 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
                   },
                   {
                       "name":  "MiApp.Services",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "despacho, resultados y backfill",
                       "dependsOn":  [
-
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
                                     ],
                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -192,24 +198,24 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "ready_for_review"
                   },
                   {
                       "name":  "MiApp.Repository",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "claim, reserva atomica y checkpoint",
                       "dependsOn":  [
-
+                                        "MiApp.Models"
                                     ],
                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -223,13 +229,13 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "ready_for_review"
                   },
                   {
                       "name":  "MiApp.Models",
                       "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "impactType":  "implementation_required",
+                      "reason":  "contratos internos y persistencia SCRUM-452",
                       "dependsOn":  [
 
                                     ],
@@ -237,10 +243,10 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "not_required"
+                                 "state":  "planned"
                              },
                       "validation":  {
-                                         "mode":  "not_required",
+                                         "mode":  "repo_build",
                                          "runId":  "",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
@@ -254,7 +260,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "tracked"
+                      "status":  "ready_for_review"
                   }
               ],
     "dependencyResolution":  {

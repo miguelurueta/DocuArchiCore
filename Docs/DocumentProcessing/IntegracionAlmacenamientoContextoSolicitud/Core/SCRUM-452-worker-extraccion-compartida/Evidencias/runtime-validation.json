@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-452",
+  "checkedAtUtc": "2026-10-28T15:53:08.174191+00:00",
+  "mysqlVersion": "5.1.37-community",
+  "applicationDatabaseTouched": false,
+  "runs": [
+    {
+      "name": "dispatch",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessingDispatch\" --logger \"trx;LogFileName=scrum452-dispatch.trx\" --results-directory .tmp/scrum452-test-results --nologo -v quiet",
+      "outcome": "passed",
+      "counters": {
+        "total": "28",
+        "executed": "28",
+        "passed": "28",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "resultPath": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-dispatch.trx",
+      "sha256": "63afdc17f4c7846b000f774bee137a1c5e9ec28ab17fca49644ecea0a3e67b3d",
+      "meaning": "Ejecucion focal previa al ajuste final de reintento; la regresion final verifica el codigo entregado."
+    },
+    {
+      "name": "regression",
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageProcessing|FullyQualifiedName~DocumentProcessing|FullyQualifiedName~Ocr|FullyQualifiedName~Office\" --logger \"trx;LogFileName=scrum452-regression.trx\" --results-directory .tmp/scrum452-test-results --nologo -v quiet",
+      "outcome": "passed",
+      "counters": {
+        "total": "248",
+        "executed": "248",
+        "passed": "248",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "resultPath": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+      "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b",
+      "runnerCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression"
+    }
+  ],
+  "finalRun": "regression",
+  "additionalCoverage": [
+    "Timeout de hijo: espera durable, mismo job y presupuesto acotado",
+    "Fencing y fecha de reintento del servidor DB",
+    "Proveedores reales y respuesta HTTP Production incluidos en la regresion final"
+  ]
+}

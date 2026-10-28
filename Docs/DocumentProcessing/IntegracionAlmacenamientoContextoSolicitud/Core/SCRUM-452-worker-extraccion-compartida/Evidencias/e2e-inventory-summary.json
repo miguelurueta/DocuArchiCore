@@ -1,0 +1,13 @@
+﻿{
+    "issue":  "SCRUM-452",
+    "command":  "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-452 --format json",
+    "exitCode":  0,
+    "observedSummary":  {
+                            "specificCoverageFound":  false,
+                            "findings":  19,
+                            "byType":  {
+                                           "documentation":  19
+                                       }
+                        },
+    "decision":  "El inventario por ticket solo encontro documentacion. Revisar y extender runner de almacenamiento/OCR/Office existentes; no inferir cobertura funcional por referencias documentales."
+}

@@ -10,6 +10,8 @@ Almacenamiento confirmado -> intención durable -> DocumentProcessing en segundo
 
 Implementación de fase 1: [SCRUM-450 — política, identidad y persistencia](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-450-politica-identidad-persistencia/README.md). Allí se registra la decisión posterior del usuario de gobernar el procesamiento automático por gabinete sin restricción individual, los commits revisados y las pruebas locales. Este enlace no declara desplegadas las fases posteriores.
 
+Trazabilidad posterior: [SCRUM-451 — intención durable y confirmación física](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/README.md) y [SCRUM-452 — worker y extracción compartida](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/README.md). SCRUM-452 se encuentra en refinamiento; sus referencias y validaciones documentales no certifican implementación ni activación productiva.
+
 | Orden | Prompt | Capa | Entrega |
 |---|---|---|---|
 | 1 | [01-politica-identidad-persistencia.md](01-politica-identidad-persistencia.md) | Backend / SQL | Política por base y gabinete, identidad versionada y modelo durable. |

@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-452`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | DI, hosts existentes y diagnostico compatible GET | pending | n/a | pending | ready_for_review |
+| DocuArchiCore | yes | implementation_required | coordinador, SQL, pruebas y evidencia | done | https://github.com/miguelurueta/DocuArchiCore/pull/751 | pending | ready_for_review |
+| DocuArchiCore.Abstractions | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
+| MiApp.Services | yes | implementation_required | despacho, resultados y backfill | pending | n/a | pending | ready_for_review |
+| MiApp.Repository | yes | implementation_required | claim, reserva atomica y checkpoint | pending | n/a | pending | ready_for_review |
+| MiApp.Models | yes | implementation_required | contratos internos y persistencia SCRUM-452 | pending | n/a | pending | ready_for_review |
 
 ## Operating Rule
 

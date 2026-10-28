@@ -1,3 +1,13 @@
+## Diseño refinado
+
+Las decisiones ejecutables D-01..D-11 y los hallazgos de código están en [refinement.md](refinement.md); los requisitos RQ-01..RQ-12 están en [specs/jira-scrum-452/spec.md](specs/jira-scrum-452/spec.md). Esta sección y el refinamiento sustituyen los placeholders del generador. El Problem Statement inferior conserva la fuente Jira; su copia inicial íntegra está en `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/design-inicial-jira.md`.
+
+Contexto vigente: `openspec/context/multi-repo-context.md`, regenerado antes del refinamiento. Normas: `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md`. Tipo: API existente; GET de jobs como frontera observable. No hay aprobación arquitectónica final ni evidencia runtime de SCRUM-452 todavía.
+
+Dependencias: SCRUM-450 (política/identidad/tablas) y SCRUM-451 (admisión/confirmación). Documento propio: `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/README.md`. Rutas destino: componente `DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud` existente en cada capa; `DocumentProcessing/Core` para ampliar creación/fuentes/estado de jobs; DI modular y host existentes en API. No se crean controllers de administración en esta fase.
+
+Estructura SQL de idempotencia/checkpoint definida en D-11: tres tablas nuevas con prefijo ra_, alta directa sin procedimientos, compatible y probada en MySQL 5.1.37 aislado. Archivo: `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Sql/01-up-mysql51.sql`. Modelos y ejecución del worker siguen pendientes; no se improvisa una cola en memoria.
+
 ## Context
 
 - Jira issue key: SCRUM-452
@@ -25,7 +35,7 @@ Reutilizar workers OCR/Office y despachar trabajo idempotente, versionado y recu
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -40,12 +50,18 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/751
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Models | implementation | repo_build | none | Contratos internos compatibles y SQL aplicado |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Atomicidad, fencing y MySQL 5.1 aprobados |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.Repository | Proveedores reales, resultados y regresi?n aprobados |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Models, MiApp.Repository, MiApp.Services | HTTP Production ERR-01..08 y DI aprobados |
+| 5 | DocuArchiCore | implementation | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Evidencia final, reconstrucci?n completa y revisi?n antes de publicaci?n |
+
+La composici?n describe dependencias de compilaci?n. No autoriza merge, publicaci?n ni activaci?n productiva. DTOs, Abstractions y Web no contienen cambios.
