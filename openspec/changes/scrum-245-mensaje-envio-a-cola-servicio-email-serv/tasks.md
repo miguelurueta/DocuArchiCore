@@ -55,7 +55,7 @@ Ciclo Azure 2026-10-27 aprobado: ACK, Abandon/reentrega y DLQ explicita via SDK.
 
 Evidencia Azure 2026-10-27: publicacion real y verificacion Peek aprobadas; ver 05-Pruebas.md y architecture-review.json. Esta prueba de transporte no resuelve los hallazgos 7.3 ni sustituye el E2E del despacho.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 8.1 Publicacion controlada mediante repo-visibility, CI y merges con revision arquitectonica vigente; conciliacion real `opsxj:orchestrate:publish -Resume` en estado ready, seis acciones merged. Flujo solicitado expresamente por el usuario ante el limite de GitHub. <!-- opsxj:post-publish -->
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
 
 ## 9. Ajuste FROM_EMAIL

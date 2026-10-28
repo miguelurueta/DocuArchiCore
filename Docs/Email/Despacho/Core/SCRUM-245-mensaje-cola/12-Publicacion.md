@@ -1,5 +1,7 @@
 # Cierre de publicacion SCRUM-245 — 2026-10-28
 
+Conciliacion canonica ejecutada: `opsxj:orchestrate:publish SCRUM-245 -Resume -NonInteractive -Output json` devolvio `ready` y seis acciones `merged`. `Assert-OrchestrationState` valido el JSON real antes de conciliar. Evidencia: `publication-resume-evidence.json` del cambio.
+
 Estado verificado: seis PR mergeados, seis repositorios PRIVATE y Jira **Finalizado** (categoria Done). Core #752 se mergeo como `48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8`. CI funcional completo: [40782826483](https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483). CI del commit final de aprobacion: [40783574422](https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422), intento 2 correcto; el primer intento de los jobs finales fue detenido por facturacion al vencer la ventana publica.
 
 Se corrigio exclusivamente el lockfile de TramiteDiasVencimiento.Tests tras NU1004. Su restore bloqueado y nueve pruebas documentales pasaron localmente y en CI. En Windows local se acortaron las rutas de entrada y salida para superar MAX_PATH; no se cambiaron las aserciones ni la configuracion del sistema.

@@ -29,7 +29,7 @@
     "Documentation validation is structural, not proof of complete behavioral fidelity or use-case coverage."
   ],
   "blockingFindingsForFromEmailChange": [],
-  "published": false,
+  "published": true,
   "azureTransportEvidence": {
     "date": "2026-10-27",
     "status": "passed",
@@ -234,7 +234,7 @@
     }
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-10-28T22:55:07.518615+00:00",
+  "reviewedAtUtc": "2026-10-28T23:13:59.017578+00:00",
   "status": "passed",
   "publicationApproved": true,
   "requiredE2E": true,
@@ -400,7 +400,7 @@
   },
   "publicationPreparation": {
     "branch": "scrum-245-publicacion-validada",
-    "status": "all_satellites_merged_core_approved_for_merge",
+    "status": "six_primary_prs_merged_jira_done_all_private",
     "originalPr": "https://github.com/miguelurueta/DocuArchiCore/pull/621",
     "originalPrConflicting": true,
     "approvedOrchestrationExecuted": false,
@@ -459,5 +459,13 @@
     "headSha": "8363b791cf253bfd491f1658f657ebbc282026af",
     "status": "completed",
     "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483"
+  },
+  "documentationCloseout": {
+    "scope": "documentation_and_orchestration_metadata_only",
+    "canonicalStateValidation": "passed",
+    "readOnlyResume": "ready",
+    "mergedRepositories": 6,
+    "behaviorChanges": false,
+    "remoteCloseoutCi": "required_before_supplemental_pr_merge"
   }
 }
