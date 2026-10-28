@@ -23,7 +23,7 @@ Documentación ampliada (reemplaza la numeración interna 01..06):
 
 La reconstrucción previa del baseline terminó WARN con build y API PASS; no demuestra intención atómica, recuperación, mutaciones ni cumplimiento HTTP Production. No reutilizar evidencia en caché vinculada a otros tickets.
 
-[Estado de publicación y CI](Estado-Publicacion-CI.md): 29/30 tareas, PR Models 137 y coordinador 748; sin merge ni activación productiva.
+[Estado de publicación y CI](Estado-Publicacion-CI.md): 30/30 tareas, cinco PRs integrados con CI aprobado y archivo [#749](https://github.com/miguelurueta/DocuArchiCore/pull/749) integrado; sin activación productiva.
 
 ## Cierre e integración
 
