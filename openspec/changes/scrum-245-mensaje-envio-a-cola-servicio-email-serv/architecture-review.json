@@ -4,12 +4,13 @@
   "reviewedAt": "2026-09-17",
   "basis": "working-tree changes over the recorded repository HEADs; not publication approval",
   "heads": {
-    "DocuArchiCore": "06b329b66b90508682cbb760443b1f75446759a7",
-    "MiApp.Models": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
-    "MiApp.DTOs": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
-    "MiApp.Repository": "496ea91962cbe629c120d041d9d2a4d7dce17266",
-    "MiApp.Services": "bc98950867998efef44a154c6de5595f5ce24bc6",
-    "DocuArchi.Api": "42441993d8b61d10247dcd931e74092076520647"
+    "DocuArchiCore": "c1416c46ff98955a8eae832fa60298d6dec09e77",
+    "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
+    "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+    "MiApp.Repository": "d89aa585d812b36c2e0733bbd993ab26050edd64",
+    "MiApp.Services": "3a339bc878e71a3ea173279bfc861d3ba6672694",
+    "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
   },
   "checks": {
     "layering": "Controller -> service -> repository using DapperCrudEngine/QueryOptions; queue has no persistence dependency",
@@ -256,11 +257,11 @@
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -271,15 +272,15 @@
         "explanation": "Controlled Stage/Operation and known timeout/MySQL1146 codes; unknown primary cause has no invented technical code.",
         "code": {
           "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
-          "sha256": "8CC5C4B34E08DC3FA1874D6933EF2CC7406D9465FC99A7987C8D2B12F65CC4D8"
+          "sha256": "D4FB6BCB4CE7A0E606C35AF10885AE701962DCF32346F0C97E02B2792B41B7CF"
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -294,11 +295,11 @@
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -309,15 +310,15 @@
         "explanation": "Long exception canaries containing SQL, credentials and local paths are absent from HTTP and application logs; controlled descriptions are used before any truncation.",
         "code": {
           "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
-          "sha256": "8CC5C4B34E08DC3FA1874D6933EF2CC7406D9465FC99A7987C8D2B12F65CC4D8"
+          "sha256": "D4FB6BCB4CE7A0E606C35AF10885AE701962DCF32346F0C97E02B2792B41B7CF"
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -332,11 +333,11 @@
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -351,11 +352,11 @@
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -370,11 +371,11 @@
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -385,15 +386,15 @@
         "explanation": "Executable HTTP/JSON/log/real MySQL tests and full disposable suite pass; two independent opt-in live tests remain explicitly skipped, retaining prior live evidence.",
         "code": {
           "path": "../MiApp.Repository/Repositorio/Email/EmailRepositoryDiagnostic.cs",
-          "sha256": "0C594F7D2E1AD6B5229F7AB610AFEDBB75CA3937671B1C37A0E65BD6C4775BBE"
+          "sha256": "1FCC33BC24AB3EEE60907BC35BB1D869B3F1CBFDC2C83BED772CBA6A968B63EE"
         },
         "test": {
           "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
-          "sha256": "4BC5022DADBED5175886E9A9485DEB977E1FA3758782748E49B1FBB90FE16D83"
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
         },
         "result": {
           "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-publication-err-mysql.trx",
-          "sha256": "30C999C5864A828BF91A737F7F374ED80E7917F528A1C9751443E2F93607D2C6"
+          "sha256": "BD959F962623FBC4E372F56AE647AF1D932835465C6A0C852A5020BC85DE2D16"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
         "testOutcome": "passed"
@@ -408,13 +409,13 @@
     "approvedOrchestrationExecuted": false,
     "remoteCiBillingConfirmed": true,
     "jiraStateObserved": "En revisiÃƒÂ³n",
-    "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548",
+    "functionalCommit": "c1416c46ff98955a8eae832fa60298d6dec09e77",
     "satelliteCommits": {
       "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
       "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
-      "MiApp.Repository": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
-      "MiApp.Services": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
-      "DocuArchi.Api": "fb817bed74e51fdb2d5ff2123fb177beb620e891"
+      "MiApp.Repository": "d89aa585d812b36c2e0733bbd993ab26050edd64",
+      "MiApp.Services": "3a339bc878e71a3ea173279bfc861d3ba6672694",
+      "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d"
     },
     "draftManifest": "publication-manifest.draft.json",
     "finalManifestGenerated": false,
@@ -431,9 +432,10 @@
       "jiraStatus": "En revisión",
       "mergePerformed": false,
       "jiraClosed": false
-    }
+    },
+    "visibilityAuthorization": "explicit_user_authorization"
   },
-  "commitSha": "3951b7d4ea938a836770556f4da3876696e29548",
+  "commitSha": "c1416c46ff98955a8eae832fa60298d6dec09e77",
   "localFinalValidation": {
     "mysql": {
       "passed": 137,
@@ -450,5 +452,6 @@
       "Physical failed rollback is not exercised; secondary failure is fault-injected.",
       "Remote CI and merges pending."
     ]
-  }
+  },
+  "localArchitectureStatus": "passed"
 }

@@ -82,6 +82,7 @@ classDiagram
     code_CertimailEmailProvider ..|> code_IEmailProvider
     code_EmailProviderResolver ..|> code_IEmailProviderResolver
     code_ServicioCorreo ..|> code_IServicioCorreo
+    code_EmailRepositoryDiagnostic --|> code_AppError
     code_AzureServiceBusEmailConsumer --|> code_ConsumidorMensajesBase
     code_NoOpConsumidorMensajes --|> code_ConsumidorMensajesBase
     code_ControladorCorreo --> code_IServiceDespachoCorreo

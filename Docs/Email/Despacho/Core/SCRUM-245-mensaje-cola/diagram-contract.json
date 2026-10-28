@@ -7265,6 +7265,11 @@
           "kind": "implements"
         },
         {
+          "from": "code_EmailRepositoryDiagnostic",
+          "to": "code_AppError",
+          "kind": "base"
+        },
+        {
           "from": "code_AzureServiceBusEmailConsumer",
           "to": "code_ConsumidorMensajesBase",
           "kind": "base"
@@ -7849,6 +7854,11 @@
       "from": "MiApp.Services.Service.Email.ServicioCorreo",
       "to": "MiApp.Services.Service.Email.IServicioCorreo",
       "kind": "implements"
+    },
+    {
+      "from": "MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic",
+      "to": "MiApp.DTOs.DTOs.Errors.AppError",
+      "kind": "base"
     },
     {
       "from": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",

@@ -283,5 +283,15 @@
     "mergePerformed": false,
     "jiraClosed": false
   },
-  "headSemantics": "Coordinator head is the functional snapshot; metadata/publication commits and observed remote head are recorded separately. No self-referential final metadata SHA is claimed."
+  "headSemantics": "Coordinator head is the functional snapshot; metadata/publication commits and observed remote head are recorded separately. No self-referential final metadata SHA is claimed.",
+  "currentHeads": {
+    "DocuArchiCore": "c1416c46ff98955a8eae832fa60298d6dec09e77",
+    "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
+    "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+    "MiApp.Repository": "d89aa585d812b36c2e0733bbd993ab26050edd64",
+    "MiApp.Services": "3a339bc878e71a3ea173279bfc861d3ba6672694",
+    "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+  },
+  "visibilityAuthorization": "User explicitly authorized temporary PUBLIC CI/merge and restoration PRIVATE."
 }

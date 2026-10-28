@@ -81,3 +81,8 @@ No cambiar el alias con mensajes pendientes: vaciar la cola de forma controlada 
 ## Publication preparation 2026-10-28
 
 The user explicitly authorized commits, PRs, merge and Jira closure. A clean branch scrum-245-publicacion-validada is prepared from current main in each repository. Original working trees and old PR #621 are preserved. Draft review is distinct from approved opsxj publication: approval, merge and closure remain blocked by current GitHub Actions billing and missing ERR-01..ERR-08 Production HTTP/error-cause evidence. No override, visibility change or force push is authorized or performed. Preserve main legacy overload and EMAIL_COMPANY_REQUIRED. Retain main shared transaction engine. This is a coordinated breaking deployment for the sender model/schema mapping; no database migration or Worker activation is performed.
+
+
+### Current authorization and evidence
+
+The user explicitly authorized temporary PUBLIC visibility for all six changed repositories, CI and ordered merges, followed by restoring PRIVATE. ERR-01..08 now have executable evidence (137 passing, two independent opt-in skips; Node documentation 23 passing). This supersedes the earlier missing-evidence/visibility-authorization note. Remote CI and merges must still succeed; no gate override is authorized.

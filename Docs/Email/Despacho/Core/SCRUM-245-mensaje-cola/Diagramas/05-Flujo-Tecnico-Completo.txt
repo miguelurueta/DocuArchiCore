@@ -560,8 +560,8 @@ SALIDAS DE ERROR (las referencias Exx terminan el recorrido HTTP)
 │ E27 · CONTENIDO ADICIONAL DE LA SALIDA TRAS COMMIT                                                           │
 │                                                                                                              │
 │ success=false; errors contiene EMAIL_QUEUE_PUBLISH_ERROR; data=Response(entity,false).                       │
-│ meta.Metadata={persisted:true,recoveryRequired:true,publicationOutcome:"unknown"}; Controller agrega         │
-│ xRequestId.                                                                                                  │
+│ meta.Metadata agrega persisted:true, recoveryRequired:true y publicationOutcome:"unknown" al diagnostico     │
+│ seguro; Controller agrega xRequestId.                                                                        │
 │ No equivale a "el mensaje no llegó al broker". No crear una clave nueva automáticamente: conservar           │
 │ identificadores y usar recuperación/revisión operativa.                                                      │
 │ El estado de data es el de entity al ocurrir la excepción; no se garantiza un estado nuevo fijo para esta    │
@@ -802,6 +802,23 @@ ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: Can
 [code] MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService — MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs
 RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>
 
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ DIAGNOSTICO DE ERRORES IMPLEMENTADO [code]                                                                   │
+│                                                                                                              │
+│ Controller y Service usan EmailFailureDiagnostics.CreateMetadata para Stage y Operation controlados.         │
+│ Timeout conocido -> EMAIL_DEPENDENCY_TIMEOUT; MySQL conocido -> MYSQL_<numero>; causa desconocida no inventa │
+│ codigo.                                                                                                      │
+│ EmailRepositoryDiagnostic conserva Cause y EngineCode solo internamente: JsonIgnore en ambos serializadores. │
+│ Un fallo secundario de rollback no reemplaza la causa primaria; su clasificacion segura se publica por       │
+│ separado.                                                                                                    │
+│ Activity W3C de respaldo conserva requestId entre capas aun sin listener. Logs de aplicacion incluyen        │
+│ stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando se resuelve; sin                      │
+│ excepcion/SQL/contenido.                                                                                     │
+│ La auditoria SQL generica de consultas y escrituras de correo esta desactivada. Los status y codigos         │
+│ publicos                                                                                                     │
+│ existentes se conservan. Production expone solo metadatos controlados. Ver prueba                            │
+│ EmailErrorProductionHttpTests.                                                                               │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 Frontera G14: se inspecciono DapperCrudEngine.Dispatch.cs de main para este esquema.
 Su inventario genérico completo y otros caminos del motor siguen fuera del alcance del inventario acotado de tipos.
 El validador automático comprueba las firmas anteriores y presencia del esquema; no demuestra por sí solo
