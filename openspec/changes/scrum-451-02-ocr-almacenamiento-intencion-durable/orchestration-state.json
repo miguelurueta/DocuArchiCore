@@ -6,7 +6,7 @@
     "flowRunId":  "e68f981c70844ae58f7c4ca31d6de6fc",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-27T20:57:59.6451569Z",
-    "updatedAtUtc":  "2026-10-28T00:01:06.2174830Z",
+    "updatedAtUtc":  "2026-10-28T00:04:25.2454322Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -63,7 +63,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -188,7 +188,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -208,9 +208,9 @@
                                     ],
                       "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/216",
+                                 "number":  216,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -225,9 +225,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "branch_created",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -241,24 +241,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/137",
                                  "number":  137,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "40603925096",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-10-28T00:04:15.2464196Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "0245186e5f1c187efc4e2749d1d825bdbca74792",
+                                    "mergedAtUtc":  "2026-10-28T00:04:18.7040811Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {
