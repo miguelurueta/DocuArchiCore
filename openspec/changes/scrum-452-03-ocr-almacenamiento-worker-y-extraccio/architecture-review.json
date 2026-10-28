@@ -302,9 +302,9 @@
     "limitations":  [
                         "Dispatch y la integracion siguen desactivados por defecto; sin appsettings ni activacion productiva.",
                         "SQL aplicado segun confirmacion del usuario; pruebas propias sobre bases locales aisladas.",
-                        "No se publicaron commits nuevos ni PR satelite; sin merge ni despliegue.",
                         "Los completados se revalidan al leer. No hay purga ni reextraccion automatica de artefactos perdidos.",
-                        "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4."
+                        "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4.",
+                        "Publicacion parcial: Models PR #139. CI remoto no iniciado por facturacion; Repository/Services/API esperan dependencias. Sin merge ni cambio de visibilidad."
                     ],
     "e2eCommand":  "node Tools/e2e-agent/run-scrum452-live.cjs --live",
     "e2eOutcome":  "passed",
@@ -330,7 +330,8 @@
                           "httpRequests":  15,
                           "assertions":  "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
                       },
-    "commitSha":  "db3ee234c3a8669f1eda9f93ab4fd3464d5ccdd4",
+    "publicationStatus":  "Evidencias/publication-status.json",
+    "commitSha":  "ea436efe8b266c2ae720644e0dc729468d7453f9",
     "documentationReview":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/architecture-review.json",
     "coordinatorReview":  "Implementation commit reviewed with final test bytes; the next commit only records this review."
 }
