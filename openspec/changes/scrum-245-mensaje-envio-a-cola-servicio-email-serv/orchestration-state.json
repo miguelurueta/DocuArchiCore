@@ -258,66 +258,66 @@
   ],
   "dependencyResolution": {
     "schemaVersion": "1.0",
-    "source": "SCRUM-245 draft publication; final integration not approved",
+    "source": "Verified merged satellite PRs with successful CI; coordinator integration pending.",
     "entries": [
       {
         "repo": "MiApp.Models",
         "remote": "https://github.com/miguelurueta/MiApp.Models.git",
-        "sha": "0e9d597283226063b0a78cc607a953beaac04341",
-        "selection": "declared_pr",
-        "reasonCode": "DECLARED_TICKET_DEPENDENCY",
+        "sha": "b357236513cc4d8e2553fc1ebd681681582e3572",
+        "selection": "merged_base",
+        "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 138,
-          "state": "open",
+          "state": "MERGED",
           "headSha": "0e9d597283226063b0a78cc607a953beaac04341"
         }
       },
       {
         "repo": "MiApp.DTOs",
         "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
-        "sha": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
-        "selection": "declared_pr",
-        "reasonCode": "DECLARED_TICKET_DEPENDENCY",
+        "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+        "selection": "merged_base",
+        "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 203,
-          "state": "open",
+          "state": "MERGED",
           "headSha": "0812bc5c22c6f07643b09cdaf531062e46862cd8"
         }
       },
       {
         "repo": "MiApp.Repository",
         "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
-        "sha": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
-        "selection": "declared_pr",
-        "reasonCode": "DECLARED_TICKET_DEPENDENCY",
+        "sha": "4601184852f87a909e9200c278bc9207d9c4577b",
+        "selection": "merged_base",
+        "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 217,
-          "state": "open",
-          "headSha": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9"
+          "state": "MERGED",
+          "headSha": "d89aa585d812b36c2e0733bbd993ab26050edd64"
         }
       },
       {
         "repo": "MiApp.Services",
         "remote": "https://github.com/miguelurueta/MiApp.Services.git",
-        "sha": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
-        "selection": "declared_pr",
-        "reasonCode": "DECLARED_TICKET_DEPENDENCY",
+        "sha": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+        "selection": "merged_base",
+        "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 328,
-          "state": "open",
-          "headSha": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a"
+          "state": "MERGED",
+          "headSha": "3a339bc878e71a3ea173279bfc861d3ba6672694"
         }
       },
       {
         "repo": "DocuArchi.Api",
         "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
-        "sha": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
-        "selection": "declared_pr",
-        "reasonCode": "DECLARED_TICKET_DEPENDENCY",
+        "sha": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
+        "selection": "merged_base",
+        "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 255,
-          "state": "open",
-          "headSha": "fb817bed74e51fdb2d5ff2123fb177beb620e891"
+          "state": "MERGED",
+          "headSha": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d"
         }
       }
     ]
