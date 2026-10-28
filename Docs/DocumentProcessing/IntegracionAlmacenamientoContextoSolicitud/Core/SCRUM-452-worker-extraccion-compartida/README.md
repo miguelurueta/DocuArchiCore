@@ -25,3 +25,5 @@ Se utiliza la estructura ampliada por la frontera HTTP existente de jobs. Los do
 La carpeta `Evidencias` contiene baseline de commits/ramas/cambios preexistentes, copia original del contexto Jira y tareas del generador. Es evidencia de exploración, no de ejecución OCR. No hay aprobación arquitectónica ni activación productiva de esta fase.
 
 E2E real adicional: [3 escenarios HTTP con API externa y hosts autom?ticos, resultados y texto extra?do](Evidencias/E2E/README.md). Las 248 pruebas previas son integraci?n/contrato; el reporte adicional acredita el recorrido completo.
+
+Publicacion parcial: [Models PR #139](https://github.com/miguelurueta/MiApp.Models/pull/139), coordinador #751 actualizado. CI remoto bloqueado; detalle en [Evidencias/publication-status.json](Evidencias/publication-status.json). Reconstruccion final local: build y Swagger PASS, dos avisos advisory y cero errores. Sin merge ni cambio de visibilidad.

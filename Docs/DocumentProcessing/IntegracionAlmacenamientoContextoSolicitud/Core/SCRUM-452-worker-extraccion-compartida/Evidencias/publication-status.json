@@ -1,0 +1,39 @@
+{
+  "issueKey": "SCRUM-452",
+  "recordedAtUtc": "2026-10-28T23:28:08.4340015Z",
+  "status": "blocked_by_remote_ci",
+  "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/751",
+  "publishedSatellitePr": "https://github.com/miguelurueta/MiApp.Models/pull/139",
+  "modelsHeadSha": "16d4ce40c4e8f0d40b282301525175057f2239a6",
+  "modelsCi": {
+    "jobId": "123159995003",
+    "conclusion": "failure",
+    "jobStarted": false,
+    "runId": "40786232413",
+    "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing and plans section in your settings.",
+    "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40786232413"
+  },
+  "coordinatorCi": {
+    "heavyValidation": "skipped",
+    "conclusion": "failure",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40786242192",
+    "runId": "40786242192",
+    "failedJob": "Immutable validation gate",
+    "headSha": "b706cae1286b2536d1edddb066d54e7a88f62e7b"
+  },
+  "pendingRepositories": [
+    "MiApp.Repository",
+    "MiApp.Services",
+    "DocuArchi.Api"
+  ],
+  "mergePerformed": false,
+  "repositoryVisibilityChanged": false,
+  "localValidation": {
+    "liveHttpRequests": 15,
+    "regressionTestsPassed": 248,
+    "finalWorkspaceBuild": "PASS",
+    "apiSwaggerValidation": "PASS",
+    "liveE2ePassed": 3
+  },
+  "nextAction": "Resolve the account billing/spending restriction, rerun Models CI, then resume the declared integration sequence. Do not treat local validation as a passed remote check."
+}

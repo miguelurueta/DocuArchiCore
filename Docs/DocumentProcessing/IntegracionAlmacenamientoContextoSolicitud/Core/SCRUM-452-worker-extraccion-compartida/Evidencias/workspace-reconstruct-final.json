@@ -1,0 +1,39 @@
+{
+  "checkedAtUtc": "2026-10-28T23:28:08.4203334Z",
+  "reconstructionRunId": "4b8d4ebc9a984ccdb36a4c9196bb2ab6",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum452-publish-workspace\\DocuArchiCore/Tools/jira-open/workspace-reconstruct.ps1\" -RepoRoot \"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum452-publish-workspace\\DocuArchiCore\" -WorkspaceRoot \"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum452-publish-workspace\" -SyncMode none -NonInteractive -Output json",
+  "scope": "clean isolated workspace with the seven reviewed local repositories",
+  "status": "WARN",
+  "exitCode": 0,
+  "bootstrap": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "build": {
+    "status": "PASS",
+    "exitCode": 0
+  },
+  "apiValidation": {
+    "swaggerValidated": true,
+    "status": "PASS",
+    "health": "SKIPPED",
+    "exitCode": 0
+  },
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "guard_advisory",
+      "message": "workspace:guard advisory reported findings.",
+      "path": ""
+    },
+    {
+      "severity": "warning",
+      "code": "doctor_warning",
+      "message": "workspace:doctor reported warnings.",
+      "path": ""
+    }
+  ],
+  "errors": [],
+  "materializedHeads": {},
+  "productionWorkersActivated": false
+}

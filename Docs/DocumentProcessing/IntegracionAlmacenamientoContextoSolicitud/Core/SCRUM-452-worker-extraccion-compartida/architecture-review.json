@@ -1,331 +1,334 @@
 {
-  "issueKey": "SCRUM-452",
-  "skill": "backend-architecture-review",
-  "standardSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewer": "Codex",
-  "stage": "implementation",
-  "status": "passed",
-  "reviewedAtUtc": "2026-10-28T21:16:55.062766+00:00",
-  "coordinatorCommitRecordedIn": "openspec/changes/scrum-452-03-ocr-almacenamiento-worker-y-extraccio/architecture-review.json",
-  "reason": "Revision actualizada con E2E real solicitado por el usuario: API externa Production, 15 peticiones HTTP y hosts automaticos, 3/3 escenarios. Las 248 pruebas previas se clasifican como unitarias/integracion y contrato HTTP aislado, sin atribuirles por si solas el recorrido real completo.",
-  "reviewedRepositories": {
-    "MiApp.Models": {
-      "commitSha": "16d4ce40c4e8f0d40b282301525175057f2239a6",
-      "branch": "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
-    },
-    "MiApp.Repository": {
-      "commitSha": "acc3dc6af6bbc21db6eb528dba8a8a5602a70225",
-      "branch": "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
-    },
-    "MiApp.Services": {
-      "commitSha": "0762a28525552fe10eed9ce41dbd7b943af315a7",
-      "branch": "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
-    },
-    "DocuArchi.Api": {
-      "commitSha": "35ed05e715c78478eb98550f5bd0593321dae525",
-      "branch": "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
-    }
-  },
-  "reviewedFiles": [
-    {
-      "path": "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
-      "sha256": "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
-    },
-    {
-      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
-      "sha256": "1dd2ab5d947c0fa3168a00a78112ad60a0de2908e71261814f09eff7f85a9425"
-    },
-    {
-      "path": "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
-      "sha256": "a089073314f9ed8c87314532409dee0a5abd131aae4412294659b5cc7aefec14"
-    },
-    {
-      "path": "../DocuArchi.Api/Infrastructure/HostedServices/OfficeWorkerHostedService.cs",
-      "sha256": "5121955bc951db4b37000c9dbf57fc62a800c53a79dccf258f33c7ffa7852966"
-    },
-    {
-      "path": "../DocuArchi.Api/Infrastructure/HostedServices/StorageProcessingWorkerAliases.cs",
-      "sha256": "9bbc20f2bbb9b9faed17d39d8f304eec9668e37c9a1c6eb0d21ffc2dffc3d415"
-    },
-    {
-      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchModels.cs",
-      "sha256": "3dfa535d8908a050bde12e0fdfd58bb3631039bf0698433430937506331d6bec"
-    },
-    {
-      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentStateMachine.cs",
-      "sha256": "740169ebd1944a3b808e64e328401a885418d14c7adee072f2d111b90f349fd6"
-    },
-    {
-      "path": "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs",
-      "sha256": "44f5f4140e18a9337fc9d1c11a1f30d4b3535fa59738ab096f77b70fc8488904"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/Core/DocumentProcessingRepository.cs",
-      "sha256": "f0453890b6c44bcffe6c4145fc54dc0ea2ce17b00766b69cbe4ca736d51fe517"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
-      "sha256": "736e26997bfa37385b3d5b65a68aca1dd60da805797f441601400a5357d69636"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
-      "sha256": "dc2d5fe664fcf67d0f82f9a6f6f681dfff7d8e37cd84a0c4da16bba17c28b2e3"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingExtractionLinkRepository.cs",
-      "sha256": "df28239fee5b3bb773764e217274bcb6afbc99b1505cb757c0834fc85ea2b739"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
-      "sha256": "ad79cb252b4814dd0b499adab580d3c3d37a58a7951eb293ea3a9c1a5e32f960"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultRepository.cs",
-      "sha256": "8e3a44c577281c0d625c922f7e8513872615684e530e5e88c0db151179ae14d8"
-    },
-    {
-      "path": "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
-      "sha256": "cb0bb42c096d9e5868a782f4f549ca79cc0832ec49628441346d97201ba44ba5"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
-      "sha256": "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs",
-      "sha256": "8e0f9c2d3ab217b821091d4357f05d8ee630ef07026263966988a3b17cdfb7d2"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
-      "sha256": "fa1305414e1471705f8c72b7821b526f862eaa988153aedc826f81bfc541ec71"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
-      "sha256": "e2704001f371f88a706dc926fd91d39bd57c00c016ddb934f64ecd763456a0f2"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs",
-      "sha256": "85f6bdf84c4c3ed494c3cb4e5f7f04f3a4f248ddfb1069914fed8bacc863a45f"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
-      "sha256": "7063a887956a02545721e98bf680270ba1a57141b8de499c9c25602d26cebb52"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs",
-      "sha256": "7cd591daa3fcf2e684c87ef44ef8c68b5078dd40baf11374a370f074f88840cd"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
-      "sha256": "ddd4cdc18b39bef5351a42b332dafe35d62b58f31c272470e90a68e656546953"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingJobFactory.cs",
-      "sha256": "52cecd2d77cbd263a6e1043e369a26a11c7482c40c6ef4c4f8c5a5e1a28424c8"
-    },
-    {
-      "path": "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
-      "sha256": "6fa20dd0c4b2d102c3e7bc58de85bc9665b814bfd310ffaa0a4a701c2964d468"
-    },
-    {
-      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/IConfiguredRespuestaHistoricalOcrEngine.cs",
-      "sha256": "34e776d9c3d5f35b856713fcea0a9104e39e296852e123e33fe1de99968ac171"
-    },
-    {
-      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs",
-      "sha256": "d4b95ae639a6866153bbd1064fb857d77578460088156d31d01bf26de018b1f8"
-    }
-  ],
-  "requiredE2E": true,
-  "e2eEvidence": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
-  "findings": [],
-  "apiErrorReview": {
-    "scope": "existing_api_errors",
-    "reason": "GET de jobs existente y sus productores internos; POST, DTO publico y consumidores sync preservados. Sin migracion general de APIs. Evidencia por ERR-01..08 sobre el checkout y commits satelite registrados.",
-    "requirements": [
-      {
-        "id": "ERR-01",
-        "status": "passed",
-        "explanation": "ProductionGet preserva los cuatro HTTP status y los Code/UserMessage/messages anteriores. Job fallido encontrado conserva success=true y message=OK; el diagnostico es aditivo.",
-        "code": {
-          "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
-          "sha256": "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-02",
-        "status": "passed",
-        "explanation": "HTTP serializado contiene Stage=lookup, Operation=GetJob y TechnicalCode/Detail controlados. Causa desconocida mantiene ambos null; no se inventa diagnostico.",
-        "code": {
-          "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
-          "sha256": "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-03",
-        "status": "passed",
-        "explanation": "GetJobAsync y ListArtifactsAsync conservan QueryResult.Cause. Se inyecta causa conocida, desconocida, resultado fallido sin excepcion (DuplicateKey) y diagnostico primario con rollback secundario. TechnicalCode conserva la causa principal; SecondaryFailure se observa separado.",
-        "code": {
-          "path": "../MiApp.Repository/Repositorio/DocumentProcessing/Core/DocumentProcessingRepository.cs",
-          "sha256": "f0453890b6c44bcffe6c4145fc54dc0ea2ce17b00766b69cbe4ca736d51fe517"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-04",
-        "status": "passed",
-        "explanation": "Se reutiliza KnownCause/Sanitize de almacenamiento; ninguna excepcion cruda va a respuesta o logger del GET. La prueba usa password de 400 caracteres seguido de SAFE_SUFFIX y exige que se conserve el sufijo, demostrando limpieza antes del truncado. HTTP/logs excluyen secreto, SQL, rutas, token y email de prueba.",
-        "code": {
-          "path": "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
-          "sha256": "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-05",
-        "status": "passed",
-        "explanation": "La respuesta y el logger capturado comparten TraceIdentifier de servidor. Se verifican stage, operation, errorCode, metaStatus, durationMs y usuarioId=7; se busca ausencia de datos sensibles en ambos.",
-        "code": {
-          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
-          "sha256": "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-06",
-        "status": "passed",
-        "explanation": "WebApplicationFactory ejecuta el pipeline HTTP real con UseEnvironment(Production). El diagnostico se verifica en JSON de Network, sin stdout ni pagina Development.",
-        "code": {
-          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
-          "sha256": "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-07",
-        "status": "passed",
-        "explanation": "Se revisaron serializador AppResponses, DTO, consumidores backend y runners historicos; busqueda explicita en React/Web no encontro consumidor directo. HTTP comprueba messages/Code/status y data de exito. La regresion DocumentProcessingOcrIntegrationTests conserva sync previo y creacion Office/OCR.",
-        "code": {
-          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
-          "sha256": "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      },
-      {
-        "id": "ERR-08",
-        "status": "passed",
-        "explanation": "Regresion final ejecutada: 248 correctas, 0 fallos y 0 omitidas. Incluye casos HTTP serializados Production, correlacion y sanitizacion; DB real MySQL 5.1.37 y pipeline con OCRmyPDF/Tesseract/Ghostscript y OpenXML reales.",
-        "code": {
-          "path": "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
-          "sha256": "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
-        },
-        "test": {
-          "path": "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
-          "sha256": "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
-        },
-        "result": {
-          "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
-          "sha256": "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
-        },
-        "testCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
-        "testOutcome": "passed"
-      }
-    ]
-  },
-  "limitations": [
-    "Dispatch y la integracion siguen desactivados por defecto; sin appsettings ni activacion productiva.",
-    "SQL aplicado segun confirmacion del usuario; pruebas propias sobre bases locales aisladas.",
-    "No se publicaron commits nuevos ni PR satelite; sin merge ni despliegue.",
-    "Los completados se revalidan al leer. No hay purga ni reextraccion automatica de artefactos perdidos.",
-    "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4."
-  ],
-  "e2eCommand": "node Tools/e2e-agent/run-scrum452-live.cjs --live",
-  "e2eOutcome": "passed",
-  "liveE2EReview": {
-    "code": {
-      "path": "Tools/e2e-agent/run-scrum452-live.cjs",
-      "sha256": "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be"
-    },
-    "helper": {
-      "path": "Tools/e2e-agent/src/scrum452MysqlBatch.ps1",
-      "sha256": "dbd5c08506d63113150ac0145eb1d05d9b9fb3bff8885a3298337c9ce7eb1fbd"
-    },
-    "result": {
-      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
-      "sha256": "5fd331f8021994bb461f72c2cc5fd4efc1a46c9cd9cbcc76f0a38df84df803bd"
-    },
-    "hostEvents": {
-      "path": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/host-iterations.txt",
-      "sha256": "0fe1c7ed7c29245aa598ca4ac311ee61f6c3993bd4ae00dac4c61fc447e7d79d"
-    },
-    "outcome": "passed",
-    "scenarios": 3,
-    "httpRequests": 15,
-    "assertions": "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
-  }
+    "issueKey":  "SCRUM-452",
+    "skill":  "backend-architecture-review",
+    "standardSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewer":  "Codex",
+    "stage":  "implementation",
+    "status":  "passed",
+    "reviewedAtUtc":  "2026-10-28T21:16:55.062766+00:00",
+    "coordinatorCommitRecordedIn":  "openspec/changes/scrum-452-03-ocr-almacenamiento-worker-y-extraccio/architecture-review.json",
+    "reason":  "Revision actualizada con E2E real solicitado por el usuario: API externa Production, 15 peticiones HTTP y hosts automaticos, 3/3 escenarios. Las 248 pruebas previas se clasifican como unitarias/integracion y contrato HTTP aislado, sin atribuirles por si solas el recorrido real completo.",
+    "reviewedRepositories":  {
+                                 "MiApp.Models":  {
+                                                      "commitSha":  "16d4ce40c4e8f0d40b282301525175057f2239a6",
+                                                      "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                  },
+                                 "MiApp.Repository":  {
+                                                          "commitSha":  "acc3dc6af6bbc21db6eb528dba8a8a5602a70225",
+                                                          "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                      },
+                                 "MiApp.Services":  {
+                                                        "commitSha":  "0762a28525552fe10eed9ce41dbd7b943af315a7",
+                                                        "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                    },
+                                 "DocuArchi.Api":  {
+                                                       "commitSha":  "35ed05e715c78478eb98550f5bd0593321dae525",
+                                                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                   }
+                             },
+    "reviewedFiles":  [
+                          {
+                              "path":  "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+                              "sha256":  "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
+                          },
+                          {
+                              "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/DocumentProcessingServiceCollectionExtensions.cs",
+                              "sha256":  "1dd2ab5d947c0fa3168a00a78112ad60a0de2908e71261814f09eff7f85a9425"
+                          },
+                          {
+                              "path":  "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+                              "sha256":  "a089073314f9ed8c87314532409dee0a5abd131aae4412294659b5cc7aefec14"
+                          },
+                          {
+                              "path":  "../DocuArchi.Api/Infrastructure/HostedServices/OfficeWorkerHostedService.cs",
+                              "sha256":  "5121955bc951db4b37000c9dbf57fc62a800c53a79dccf258f33c7ffa7852966"
+                          },
+                          {
+                              "path":  "../DocuArchi.Api/Infrastructure/HostedServices/StorageProcessingWorkerAliases.cs",
+                              "sha256":  "9bbc20f2bbb9b9faed17d39d8f304eec9668e37c9a1c6eb0d21ffc2dffc3d415"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchModels.cs",
+                              "sha256":  "3dfa535d8908a050bde12e0fdfd58bb3631039bf0698433430937506331d6bec"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentStateMachine.cs",
+                              "sha256":  "740169ebd1944a3b808e64e328401a885418d14c7adee072f2d111b90f349fd6"
+                          },
+                          {
+                              "path":  "../MiApp.Models/Models/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultModels.cs",
+                              "sha256":  "44f5f4140e18a9337fc9d1c11a1f30d4b3535fa59738ab096f77b70fc8488904"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/Core/DocumentProcessingRepository.cs",
+                              "sha256":  "f0453890b6c44bcffe6c4145fc54dc0ea2ce17b00766b69cbe4ca736d51fe517"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillRepository.cs",
+                              "sha256":  "736e26997bfa37385b3d5b65a68aca1dd60da805797f441601400a5357d69636"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatchRepository.cs",
+                              "sha256":  "dc2d5fe664fcf67d0f82f9a6f6f681dfff7d8e37cd84a0c4da16bba17c28b2e3"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingExtractionLinkRepository.cs",
+                              "sha256":  "df28239fee5b3bb773764e217274bcb6afbc99b1505cb757c0834fc85ea2b739"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingIntentRepository.cs",
+                              "sha256":  "ad79cb252b4814dd0b499adab580d3c3d37a58a7951eb293ea3a9c1a5e32f960"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultRepository.cs",
+                              "sha256":  "8e3a44c577281c0d625c922f7e8513872615684e530e5e88c0db151179ae14d8"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingStore.cs",
+                              "sha256":  "cb0bb42c096d9e5868a782f4f549ca79cc0832ec49628441346d97201ba44ba5"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+                              "sha256":  "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingOcrJobProcessor.cs",
+                              "sha256":  "8e0f9c2d3ab217b821091d4357f05d8ee630ef07026263966988a3b17cdfb7d2"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingServices.cs",
+                              "sha256":  "fa1305414e1471705f8c72b7821b526f862eaa988153aedc826f81bfc541ec71"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingAdmissionService.cs",
+                              "sha256":  "e2704001f371f88a706dc926fd91d39bd57c00c016ddb934f64ecd763456a0f2"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillPreparation.cs",
+                              "sha256":  "85f6bdf84c4c3ed494c3cb4e5f7f04f3a4f248ddfb1069914fed8bacc863a45f"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingBackfillService.cs",
+                              "sha256":  "7063a887956a02545721e98bf680270ba1a57141b8de499c9c25602d26cebb52"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingDispatcher.cs",
+                              "sha256":  "7cd591daa3fcf2e684c87ef44ef8c68b5078dd40baf11374a370f074f88840cd"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingFileSourceResolver.cs",
+                              "sha256":  "ddd4cdc18b39bef5351a42b332dafe35d62b58f31c272470e90a68e656546953"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingJobFactory.cs",
+                              "sha256":  "52cecd2d77cbd263a6e1043e369a26a11c7482c40c6ef4c4f8c5a5e1a28424c8"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/StorageProcessingResultService.cs",
+                              "sha256":  "6fa20dd0c4b2d102c3e7bc58de85bc9665b814bfd310ffaa0a4a701c2964d468"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/IConfiguredRespuestaHistoricalOcrEngine.cs",
+                              "sha256":  "34e776d9c3d5f35b856713fcea0a9104e39e296852e123e33fe1de99968ac171"
+                          },
+                          {
+                              "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs",
+                              "sha256":  "d4b95ae639a6866153bbd1064fb857d77578460088156d31d01bf26de018b1f8"
+                          }
+                      ],
+    "requiredE2E":  true,
+    "e2eEvidence":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
+    "findings":  [
+
+                 ],
+    "apiErrorReview":  {
+                           "scope":  "existing_api_errors",
+                           "reason":  "GET de jobs existente y sus productores internos; POST, DTO publico y consumidores sync preservados. Sin migracion general de APIs. Evidencia por ERR-01..08 sobre el checkout y commits satelite registrados.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "status":  "passed",
+                                                    "explanation":  "ProductionGet preserva los cuatro HTTP status y los Code/UserMessage/messages anteriores. Job fallido encontrado conserva success=true y message=OK; el diagnostico es aditivo.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+                                                                 "sha256":  "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "status":  "passed",
+                                                    "explanation":  "HTTP serializado contiene Stage=lookup, Operation=GetJob y TechnicalCode/Detail controlados. Causa desconocida mantiene ambos null; no se inventa diagnostico.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+                                                                 "sha256":  "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "status":  "passed",
+                                                    "explanation":  "GetJobAsync y ListArtifactsAsync conservan QueryResult.Cause. Se inyecta causa conocida, desconocida, resultado fallido sin excepcion (DuplicateKey) y diagnostico primario con rollback secundario. TechnicalCode conserva la causa principal; SecondaryFailure se observa separado.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Repository/Repositorio/DocumentProcessing/Core/DocumentProcessingRepository.cs",
+                                                                 "sha256":  "f0453890b6c44bcffe6c4145fc54dc0ea2ce17b00766b69cbe4ca736d51fe517"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se reutiliza KnownCause/Sanitize de almacenamiento; ninguna excepcion cruda va a respuesta o logger del GET. La prueba usa password de 400 caracteres seguido de SAFE_SUFFIX y exige que se conserve el sufijo, demostrando limpieza antes del truncado. HTTP/logs excluyen secreto, SQL, rutas, token y email de prueba.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/DocumentProcessing/Core/DocumentProcessingErrorResponseFactory.cs",
+                                                                 "sha256":  "85c7f0d28ac0e230cda4dc1e116feb147f29e47c292cea2ce4cfddd5a049cc81"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "status":  "passed",
+                                                    "explanation":  "La respuesta y el logger capturado comparten TraceIdentifier de servidor. Se verifican stage, operation, errorCode, metaStatus, durationMs y usuarioId=7; se busca ausencia de datos sensibles en ambos.",
+                                                    "code":  {
+                                                                 "path":  "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+                                                                 "sha256":  "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "status":  "passed",
+                                                    "explanation":  "WebApplicationFactory ejecuta el pipeline HTTP real con UseEnvironment(Production). El diagnostico se verifica en JSON de Network, sin stdout ni pagina Development.",
+                                                    "code":  {
+                                                                 "path":  "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+                                                                 "sha256":  "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se revisaron serializador AppResponses, DTO, consumidores backend y runners historicos; busqueda explicita en React/Web no encontro consumidor directo. HTTP comprueba messages/Code/status y data de exito. La regresion DocumentProcessingOcrIntegrationTests conserva sync previo y creacion Office/OCR.",
+                                                    "code":  {
+                                                                 "path":  "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+                                                                 "sha256":  "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "status":  "passed",
+                                                    "explanation":  "Regresion final ejecutada: 248 correctas, 0 fallos y 0 omitidas. Incluye casos HTTP serializados Production, correlacion y sanitizacion; DB real MySQL 5.1.37 y pipeline con OCRmyPDF/Tesseract/Ghostscript y OpenXML reales.",
+                                                    "code":  {
+                                                                 "path":  "../DocuArchi.Api/Controllers/DocumentProcessing/Core/DocumentProcessingController.cs",
+                                                                 "sha256":  "01688219137d7ad5d18ea41cc93a6e76736bdd723a4c02ba956d43470e05dcb4"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/StorageProcessingDispatchHttpTests.cs",
+                                                                 "sha256":  "0c6efc4b5b1cdb44e58a033798bdc3d87bd13a0eb257d6ef28310df5a023fc7e"
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/scrum452-regression.trx",
+                                                                   "sha256":  "21cf6ea7cfe9878944e923e0cffbd0691d71854b3c10a2c2a6b4ac2f5f8f802b"
+                                                               },
+                                                    "testCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/DocumentProcessing/Invoke-Scrum452Tests.ps1 -Regression",
+                                                    "testOutcome":  "passed"
+                                                }
+                                            ]
+                       },
+    "limitations":  [
+                        "Dispatch y la integracion siguen desactivados por defecto; sin appsettings ni activacion productiva.",
+                        "SQL aplicado segun confirmacion del usuario; pruebas propias sobre bases locales aisladas.",
+                        "Los completados se revalidan al leer. No hay purga ni reextraccion automatica de artefactos perdidos.",
+                        "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4.",
+                        "Publicacion parcial: Models PR #139. CI remoto no iniciado por facturacion; Repository/Services/API esperan dependencias. Sin merge ni cambio de visibilidad."
+                    ],
+    "e2eCommand":  "node Tools/e2e-agent/run-scrum452-live.cjs --live",
+    "e2eOutcome":  "passed",
+    "liveE2EReview":  {
+                          "code":  {
+                                       "path":  "Tools/e2e-agent/run-scrum452-live.cjs",
+                                       "sha256":  "1dd985f38b8e9ad604ae9ef7654bfaa1ba625def64d13a745ee5d262e4f9a0be"
+                                   },
+                          "helper":  {
+                                         "path":  "Tools/e2e-agent/src/scrum452MysqlBatch.ps1",
+                                         "sha256":  "dbd5c08506d63113150ac0145eb1d05d9b9fb3bff8885a3298337c9ce7eb1fbd"
+                                     },
+                          "result":  {
+                                         "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/live-e2e.json",
+                                         "sha256":  "5fd331f8021994bb461f72c2cc5fd4efc1a46c9cd9cbcc76f0a38df84df803bd"
+                                     },
+                          "hostEvents":  {
+                                             "path":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/Evidencias/E2E/host-iterations.txt",
+                                             "sha256":  "0fe1c7ed7c29245aa598ca4ac311ee61f6c3993bd4ae00dac4c61fc447e7d79d"
+                                         },
+                          "outcome":  "passed",
+                          "scenarios":  3,
+                          "httpRequests":  15,
+                          "assertions":  "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
+                      },
+    "publicationStatus":  "Evidencias/publication-status.json"
 }
