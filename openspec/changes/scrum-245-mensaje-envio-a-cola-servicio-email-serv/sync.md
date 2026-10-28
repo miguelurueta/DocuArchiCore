@@ -43,3 +43,8 @@ All PRs remain draft while remote CI and ERR-01..ERR-08 review are blocked. Shar
 - DocuArchi.Api: https://github.com/miguelurueta/DocuArchi.Api/pull/255, MERGED `0286349a148ab8ea45d2e607e42311fdac18ccfc`; CI success https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40778357963 (attempt 3).
 
 Core #752 remains pending final immutable validation. build-manifest.json pins the coordinator functional snapshot and the five verified satellite merge commits; Abstractions remains unchanged. This supersedes the earlier draft dependency status.
+
+
+## Final coordinator approval
+
+Core CI passed on `8363b791cf253bfd491f1658f657ebbc282026af`: https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483. The dependency lock correction was validated locally with nine SCRUM-472 documentation tests and locked restore. ERR-01..08 evidence integrity passed the canonical implementation validator. Core is approved for merge; its merge and Jira Done are not yet claimed. Five merged satellites have already been restored PRIVATE.

@@ -2,14 +2,14 @@
   "issue": "SCRUM-245",
   "scope": "FROM_EMAIL integration",
   "reviewedAt": "2026-09-17",
-  "basis": "working-tree changes over the recorded repository HEADs; not publication approval",
+  "basis": "Reviewed immutable functional sources and coordinated dependency commits; verified Production error evidence, canonical integrity check, disposable MySQL and successful final remote CI.",
   "heads": {
-    "DocuArchiCore": "c1416c46ff98955a8eae832fa60298d6dec09e77",
-    "MiApp.Models": "0e9d597283226063b0a78cc607a953beaac04341",
-    "MiApp.DTOs": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
-    "MiApp.Repository": "d89aa585d812b36c2e0733bbd993ab26050edd64",
-    "MiApp.Services": "3a339bc878e71a3ea173279bfc861d3ba6672694",
-    "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
+    "DocuArchiCore": "536ede170b26f366bbd30b6c7beb5405e90b68e3",
+    "MiApp.Models": "b357236513cc4d8e2553fc1ebd681681582e3572",
+    "MiApp.DTOs": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+    "MiApp.Repository": "4601184852f87a909e9200c278bc9207d9c4577b",
+    "MiApp.Services": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+    "DocuArchi.Api": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
     "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
   },
   "checks": {
@@ -17,13 +17,16 @@
     "table": "User supplied Spanish field names, company FK and company 2 insert",
     "build": "API: 0 errors",
     "tests": "79 passed, 1 explicit HTTP E2E skip; real disposable MySQL 8.0.45",
-    "openspec": "strict validation passed"
+    "openspec": "strict validation passed",
+    "mysql": "137 passed, 0 failed, 2 explicit opt-in skipped; disposable MySQL",
+    "documentation": "23 Node tests and 9 email documentation tests; SCRUM-472 local regression 9 passed with shortened Windows paths; remote CI verifies canonical layout."
   },
   "limitations": [
-    "Live authenticated HTTP E2E not run",
-    "Existing in-memory broker and NoOp consumer do not implement durable delivery/retry/DLQ",
-    "Company-scoped key format does not replay historical unscoped keys; coordinate rollout",
-    "Service interface requires rebuilding dependent repositories"
+    "Optional second-company HTTP scenario excluded by explicit user decision.",
+    "Real ACS message delivery is not exercised; provider SDK is isolated in tests.",
+    "Three historical EN_COLA records require disposition before Worker activation.",
+    "Physical failed rollback is not exercised; secondary failure is fault-injected.",
+    "Documentation validation is structural, not proof of complete behavioral fidelity or use-case coverage."
   ],
   "blockingFindingsForFromEmailChange": [],
   "published": false,
@@ -231,18 +234,12 @@
     }
   },
   "skill": "backend-architecture-review",
-  "reviewedAtUtc": "2026-10-28T21:10:08.139848+00:00",
-  "status": "blocked",
-  "publicationApproved": false,
+  "reviewedAtUtc": "2026-10-28T22:55:07.518615+00:00",
+  "status": "passed",
+  "publicationApproved": true,
   "requiredE2E": true,
   "e2eEvidence": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Pruebas.md",
-  "findings": [
-    {
-      "severity": "BLOCKER",
-      "code": "REMOTE_CI_BILLING_BLOCKED",
-      "message": "Remote CI was blocked by billing. User explicitly authorized temporary PUBLIC validation/merge and restoration PRIVATE; no remote passing result is claimed yet."
-    }
-  ],
+  "findings": [],
   "apiErrorReview": {
     "scope": "existing_api_errors",
     "reason": "Existing dispatch error paths reviewed with actual Production Kestrel serialization, real repository/service, MySQL1146 and controlled fault injection; public status/code/message preserved.",
@@ -403,7 +400,7 @@
   },
   "publicationPreparation": {
     "branch": "scrum-245-publicacion-validada",
-    "status": "satellites_merged_coordinator_ci_pending",
+    "status": "all_satellites_merged_core_approved_for_merge",
     "originalPr": "https://github.com/miguelurueta/DocuArchiCore/pull/621",
     "originalPrConflicting": true,
     "approvedOrchestrationExecuted": false,
@@ -419,24 +416,19 @@
     },
     "draftManifest": "publication-manifest.draft.json",
     "finalManifestGenerated": true,
-    "reason": "All five satellite PRs merged after successful CI; final coordinator validation pending.",
+    "reason": "Final coordinator CI passed with corrected test lockfile; no checks or branch protections bypassed.",
     "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
     "currentCiEvidence": {
-      "observedAtUtc": "2026-10-28T21:14:53.093226+00:00",
-      "coordinatorPr": 752,
-      "coordinatorRun": 40769906404,
-      "coordinatorHeadAtObservation": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8",
-      "servicesRun": 40758410925,
-      "apiRun": 40758430183,
-      "diagnosis": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
-      "jiraStatus": "En revisión",
-      "mergePerformed": false,
-      "jiraClosed": false
+      "attempt": 1,
+      "conclusion": "success",
+      "headSha": "8363b791cf253bfd491f1658f657ebbc282026af",
+      "status": "completed",
+      "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483"
     },
     "visibilityAuthorization": "explicit_user_authorization",
     "coordinatorLockCorrection": "TramiteDiasVencimiento.Tests/packages.lock.json refreshed after remote NU1004; final remote CI rerun required."
   },
-  "commitSha": "536ede170b26f366bbd30b6c7beb5405e90b68e3",
+  "commitSha": "8363b791cf253bfd491f1658f657ebbc282026af",
   "localFinalValidation": {
     "mysql": {
       "passed": 137,
@@ -454,5 +446,18 @@
       "Remote CI and merges pending."
     ]
   },
-  "localArchitectureStatus": "passed"
+  "localArchitectureStatus": "passed",
+  "initialFromEmailLimitations": [
+    "Live authenticated HTTP E2E not run",
+    "Existing in-memory broker and NoOp consumer do not implement durable delivery/retry/DLQ",
+    "Company-scoped key format does not replay historical unscoped keys; coordinate rollout",
+    "Service interface requires rebuilding dependent repositories"
+  ],
+  "remoteFinalValidation": {
+    "attempt": 1,
+    "conclusion": "success",
+    "headSha": "8363b791cf253bfd491f1658f657ebbc282026af",
+    "status": "completed",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483"
+  }
 }
