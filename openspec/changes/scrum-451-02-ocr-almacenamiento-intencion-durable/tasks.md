@@ -50,7 +50,7 @@ Fuentes: design.md, refinement.md D-01..D-08, specs/jira-scrum-451/spec.md RQ-01
 
 - [x] 6.1 [M] Completar documentación ampliada, contratos, diagramas y operación/rollback propios. Área/archivos: `Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-451-intencion-durable-confirmacion-fisica/`. Origen: D-01..D-08, RQ-01..RQ-10. Verificación: índice enlaza 01..09, cuatro diagramas, antecedente SCRUM-450 y evidencias sanitizadas con límites explícitos.
 - [x] 6.2 [M] Registrar revisión arquitectónica vigente y evidencia por ERR-01..08. Área/archivos: `architecture-review.json`, `Evidencias/`. Origen: D-08, RQ-08, RQ-10. Verificación: exactamente ocho entradas con explicación/código/prueba/resultado/comando ejecutado/SHA256 y commits finales inspeccionados; bloqueados no se declaran passed.
-- [ ] 6.3 [S] Publicar PRs con gates aprobados y entregar resultados por repo. Área/archivos: `sync.md`, PR coordinador #748 y PRs satélite reales. Origen: D-08, RQ-10. Verificación: publish sin bypass y entrega separa implementado/verificado/bloqueado, sin activar OCR productivo. <!-- opsxj:post-publish -->
+- [x] 6.3 [S] Publicar PRs con gates aprobados y entregar resultados por repo. Área/archivos: `sync.md`, PR coordinador #748 y PRs satélite reales. Origen: D-08, RQ-10. Verificación: publish sin bypass y entrega separa implementado/verificado/bloqueado, sin activar OCR productivo. <!-- opsxj:post-publish -->
 
 ## Cobertura
 

@@ -1,32 +1,232 @@
 {
   "issueKey": "SCRUM-451",
-  "observedAtUtc": "2026-10-27T23:48:20.128138+00:00",
-  "status": "waiting_remote_ci_billing",
-  "modelsPr": {
-    "url": "https://github.com/miguelurueta/MiApp.Models/pull/137",
-    "headSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
-    "state": "OPEN",
-    "runId": 40603925096,
-    "checkRunId": 122538607499,
-    "checkName": "Detect Build-Relevant Changes",
-    "conclusion": "failure",
-    "steps": [],
-    "build": "skipped"
-  },
-  "coordinatorPr": {
-    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/748",
-    "observedHeadSha": "9b4c182dcd3c16d7639683e5ef4d3507a14e44d7",
-    "runId": 40603938137,
-    "checkRunId": 122538651996,
-    "conclusion": "failure",
-    "steps": []
-  },
-  "githubFailureAnnotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing & plans section in your settings.",
-  "diagnosis": "Remote jobs never started; no remote compile/test result is claimed. Billing/payment versus spending-limit alternatives are not distinguished by the annotation.",
-  "mandatoryPublicationGates": "Passed under standard opsxj:orchestrate:publish; Models published as dependency root. No AutoMerge or gate override used.",
-  "optionalValidationFlag": "RequireValidationEvidence metadata binding conflicts were recorded; actual executed results are retained.",
-  "nextAction": "Resolve Actions billing/limit, rerun CI and continue ordered publication/merge.",
-  "remainingTask": "6.3",
+  "observedAtUtc": "2026-10-28T00:20:25.429106+00:00",
+  "status": "sequential_integration_in_progress",
+  "repos": [
+    {
+      "repo": "MiApp.Models",
+      "headRefOid": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+      "mergeCommit": {
+        "oid": "0245186e5f1c187efc4e2749d1d825bdbca74792"
+      },
+      "mergedAt": "2026-10-28T00:04:15Z",
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-27T23:56:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40603925096/job/122543636232",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-10-27T23:55:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:00:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40603925096/job/122543702926",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-10-27T23:56:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/137"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "headRefOid": "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+      "mergeCommit": {
+        "oid": "c980493242baab322db22973f65ecc5855562ee8"
+      },
+      "mergedAt": "2026-10-28T00:11:12Z",
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:04:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40606367086/job/122546759356",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-10-28T00:04:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:08:57Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40606367086/job/122546807175",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-10-28T00:04:34Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/216"
+    },
+    {
+      "repo": "MiApp.Services",
+      "headRefOid": "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+      "mergeCommit": {
+        "oid": "96361905d1117dfaaef526cc07bc290e257c7cc7"
+      },
+      "mergedAt": "2026-10-28T00:16:03Z",
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:12:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40607217017/job/122549604782",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-10-28T00:12:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:15:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40607217017/job/122549646593",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-10-28T00:12:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/327"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "headRefOid": "906450307f101d3be7b3a1b86306679bec914230",
+      "mergeCommit": null,
+      "mergedAt": null,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40607997412/job/122552221394",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-10-28T00:19:15Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40607997412/job/122552260161",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-10-28T00:19:21Z",
+          "status": "IN_PROGRESS",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/254"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "headRefOid": "516435a204842890a49c767c08f3c9891bd7ee18",
+      "mergeCommit": null,
+      "mergedAt": null,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:21Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608007471/job/122552257042",
+          "name": "Detect immutable validation plan",
+          "startedAt": "2026-10-28T00:19:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:21Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608007471/job/122552268997",
+          "name": "Validate immutable unit",
+          "startedAt": "2026-10-28T00:19:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:21Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608007471/job/122552269635",
+          "name": "Validate submitted documentation without heavy build",
+          "startedAt": "2026-10-28T00:19:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:21Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608007471/job/122552269477",
+          "name": "Immutable validation gate",
+          "startedAt": "2026-10-28T00:19:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-10-28T00:19:23Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40608007471/job/122552267843",
+          "name": "CI flow summary",
+          "startedAt": "2026-10-28T00:19:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/748"
+    }
+  ],
+  "history": [
+    {
+      "issueKey": "SCRUM-451",
+      "observedAtUtc": "2026-10-27T23:48:20.128138+00:00",
+      "status": "waiting_remote_ci_billing",
+      "modelsPr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/137",
+        "headSha": "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+        "state": "OPEN",
+        "runId": 40603925096,
+        "checkRunId": 122538607499,
+        "checkName": "Detect Build-Relevant Changes",
+        "conclusion": "failure",
+        "steps": [],
+        "build": "skipped"
+      },
+      "coordinatorPr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/748",
+        "observedHeadSha": "9b4c182dcd3c16d7639683e5ef4d3507a14e44d7",
+        "runId": 40603938137,
+        "checkRunId": 122538651996,
+        "conclusion": "failure",
+        "steps": []
+      },
+      "githubFailureAnnotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing & plans section in your settings.",
+      "diagnosis": "Remote jobs never started; no remote compile/test result is claimed. Billing/payment versus spending-limit alternatives are not distinguished by the annotation.",
+      "mandatoryPublicationGates": "Passed under standard opsxj:orchestrate:publish; Models published as dependency root. No AutoMerge or gate override used.",
+      "optionalValidationFlag": "RequireValidationEvidence metadata binding conflicts were recorded; actual executed results are retained.",
+      "nextAction": "Resolve Actions billing/limit, rerun CI and continue ordered publication/merge.",
+      "remainingTask": "6.3",
+      "localBuild": "PASS",
+      "localApiSwagger": "PASS",
+      "localReconstructGlobal": "WARN",
+      "productionActivated": false
+    }
+  ],
+  "temporaryPublicWindow": "Explicitly authorized by the user; repository visibility is restored in finally on success/failure.",
   "localBuild": "PASS",
   "localApiSwagger": "PASS",
   "localReconstructGlobal": "WARN",
