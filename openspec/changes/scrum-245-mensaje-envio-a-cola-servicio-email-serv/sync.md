@@ -48,3 +48,8 @@ Core #752 remains pending final immutable validation. build-manifest.json pins t
 ## Final coordinator approval
 
 Core CI passed on `8363b791cf253bfd491f1658f657ebbc282026af`: https://github.com/miguelurueta/DocuArchiCore/actions/runs/40782826483. The dependency lock correction was validated locally with nine SCRUM-472 documentation tests and locked restore. ERR-01..08 evidence integrity passed the canonical implementation validator. Core is approved for merge; its merge and Jira Done are not yet claimed. Five merged satellites have already been restored PRIVATE.
+
+
+## Verified closure
+
+All six primary PRs are MERGED, all six repositories are PRIVATE, and Jira SCRUM-245 is Finalizado (Done). See closure-evidence.json. Earlier draft/blocked rows are historical publication checkpoints.

@@ -47,7 +47,7 @@
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review.
 - [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish. Revision final 2026-10-28 bloqueada; ver final-review-2026-10-28.json y Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/10-Revision-Final-2026-10-28.md.
+- [x] 7.3 Corregidos los hallazgos bloqueantes; architecture-review.json acredita ERR-01..08 y CI final correcto. Los informes anteriores conservan su corte historico.
 
 ## 8. Publicacion
 
@@ -87,7 +87,7 @@ Las tareas 7.3 y 8.1 permanecen abiertas. Las correcciones locales no equivalen 
 
 - [x] 11.1 F-01: respetar remitente persistido en adapter ACS o aislar formalmente Worker/adapter fuera de la entrega; probar el mensaje construido.
 - [x] 11.2 F-02: resolver contexto de alias API/cola/Worker, o restringir alias soportado antes de persistir; verificar el contrato de enrutamiento.
-- [ ] 11.3 G-01: plan/sync reconciliados y commits/PR aislados creados; falta completar revision ERR-01..08 y CI remota sobre SHA finales. Ver 12-Publicacion.md y publication-record.json.
+- [x] 11.3 G-01 completada: plan/sync, commits y seis PR aislados mergeados con CI correcto; manifiesto final versionado. Ver closure-evidence.json.
 
 E2E opcional de segunda empresa excluido del cierre por el usuario; no se reabre. Revision realizada sin modificar comportamiento productivo. Las tareas anteriores de pruebas completadas conservan su evidencia.
 
@@ -99,8 +99,8 @@ Validacion 11.1/11.2: 126 aprobadas, 0 fallidas, 2 opt-in omitidas; API y herram
 - [x] 12.1 Preparar seis ramas limpias sobre main, preservar los arboles originales y la compatibilidad publicada.
 - [x] 12.2 Crear y subir commits; abrir Core #752, Models #138, DTOs #203, Repository #217, Services #328 y API #255 como borradores revisables.
 - [x] 12.3 Compilar solucion/API/probe y ejecutar suite MySQL, compatibilidad, documentacion Node y diagnostico login offline; registrar resultados reales.
-- [ ] 12.4 Completar adecuacion/evidencia ERR-01..ERR-08 requerida por la norma vigente antes de aprobar errores API.
-- [ ] 12.5 Resolver bloqueo de facturacion de GitHub, confirmar CI verde y preparar manifiesto final elegible.
-- [ ] 12.6 Hacer merge en el orden declarado y cerrar Jira solo tras superar los controles.
+- [x] 12.4 Completada adecuacion y evidencia ERR-01..ERR-08, con integridad SHA256 y pruebas Production.
+- [x] 12.5 Resuelto el bloqueo operativo mediante ventana PUBLIC autorizada; CI verde y manifiesto final verificable. Los seis repositorios volvieron PRIVATE.
+- [x] 12.6 Seis PR mergeados en orden; Jira SCRUM-245 verificado Finalizado (categoria Done), con los seis repositorios PRIVATE.
 
 Estado remoto confirmado: CI de Core #752 run 40769906404 no inicia jobs por pagos/limite de gasto. Todos los PR permanecen borradores; Jira sigue En revision. No se usaron overrides ni cambios de visibilidad.
