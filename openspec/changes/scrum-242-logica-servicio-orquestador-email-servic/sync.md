@@ -1,51 +1,25 @@
-# Repo Impact Plan Template
+# SCRUM-242 - current impact and publication plan
 
-Use this template at the start of each Jira ticket (`SCRUM-242`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
-
-## Ticket
-
-- Jira key: `SCRUM-242`
-- Summary: `LOGICA-SERVICIO-ORQUESTADOR-EMAIL-SERVICE`
-- Coordinator change: `openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/`
+Coordinator branch: scrum-242-cierre-validado, based on main f7ff5055905981ec36dfd8f01cd7771378c73752. Satellite implementations are already merged through SCRUM-245; no empty functional PRs are created.
 
 ## Impact Matrix
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | DI optativa de despacho | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | servicio de despacho y contrato de cola | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | transaccion atomica Outbox Idempotencia Estado | pending | n/a | pending | todo |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-
-## Operating Rule
-
-Run `opsxj:new SCRUM-242` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
-
-## Typical API Change Pattern
-
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
+| DocuArchiCore | yes | implementation_required | documentation, tests and closure record | existing change reconciled | https://github.com/miguelurueta/DocuArchiCore/pull/755 | pending | planned |
+| MiApp.Services | yes | traceability_only | implementation already merged via #328 | n/a | https://github.com/miguelurueta/MiApp.Services/pull/328 | n/a | reused_merged |
+| MiApp.Repository | yes | traceability_only | atomic persistence already merged via #217 | n/a | https://github.com/miguelurueta/MiApp.Repository/pull/217 | n/a | reused_merged |
+| DocuArchi.Api | yes | traceability_only | composed module already merged via #255 | n/a | https://github.com/miguelurueta/DocuArchi.Api/pull/255 | n/a | reused_merged |
+| MiApp.Models | yes | traceability_only | company sender model already merged via #138 | n/a | https://github.com/miguelurueta/MiApp.Models/pull/138 | n/a | reused_merged |
+| MiApp.DTOs | yes | traceability_only | shared DTOs already merged via #203 | n/a | https://github.com/miguelurueta/MiApp.DTOs/pull/203 | n/a | reused_merged |
+| DocuArchiCore.Abstractions | no | no_code_change | unchanged pinned dependency | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | no UI change | n/a | n/a | n/a | n_a |
 
 ## Dependency Resolution
 
-Schema version: 1.0
-Source: opsxj:orchestrate:new
+All six backend dependencies use verified merged_base SHAs from SCRUM-245. Exact values are recorded in orchestration-state.json and the final build-manifest.json. No declared open satellite PR remains. Source reports are reused with limitations in shared-evidence-review.json.
 
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+The historical planning PR #583 contains only seven OpenSpec files. Its branch/history are preserved and it will only be closed as superseded after this reviewed publication merges.
 
-## Replanificacion local 2026-09-10
 
-Impacto funcional reconciliado en planning para Services, Repository y API. Las dependencias Repository -> Services -> API -> Core estan planificadas en design.md; no hay SHAs remotos resueltos ni nuevos PR satelite. No se alteraron flowRunId, snapshots, resultados CI o hashes de merge.
+Current compile pins were refreshed to already-merged SCRUM-452 dependencies required by Core main; email source is unchanged. See dependency-refresh-evidence.json. No new satellite diff or PR was introduced.

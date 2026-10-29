@@ -13,6 +13,8 @@ flowchart LR
     Solicitar --> Replay[Recuperar solicitud idempotente]
     Solicitar --> Persistir[Persistir tres entidades]
     Persistir --> Contrato[IServicioColaCorreo]
-    Contrato -. pendiente EMAIL-05 .-> Broker[Broker real]
+    Contrato --> Broker[Azure Service Bus configurado - externo]
     Consultar --> Repo[IRepositorioCorreo]
 ```
+
+El consumidor es externo al servicio. Empresa y alias son contexto recibido del backend; los destinos/contenido se validan antes de efectos. La infraestructura externa y sus modos se detallan en SCRUM-245.

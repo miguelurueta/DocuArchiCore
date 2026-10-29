@@ -1,9 +1,9 @@
 # Observabilidad
 
-ActivitySource: MiApp.Email.Service. Operacion: EmailService.RequestDispatch. Cada solicitud usa Activity.TraceId existente o un GUID como requestId. Etapas: validation, catalogs, idempotency, persistence y publish. Se registran stage, durationMs, errorCode y metaStatus; el MessageId generado se agrega a la actividad tras persistir.
+ActivitySource: MiApp.Email.Service; operacion EmailService.RequestDispatch. SolicitarEnvioAsync conserva Activity.TraceId existente y crea Activity W3C de respaldo si no existe contexto. Las etapas implementadas incluyen validation, catalogs, sender, idempotency, persistence y publish; operation identifica la llamada en curso. Logs del servicio registran requestId, stage, operation, durationMs, errorCode y metaStatus, sin adjuntar excepciones crudas.
 
-No se registran cuerpos, listas de destinatarios, claves de idempotencia, passwords, tokens, connection strings, contenido documental ni SQL sensible. Las excepciones no se adjuntan al log del servicio. Los IDs de negocio no se agregan indiscriminadamente a la telemetria.
+El Controller HTTP existente resuelve usuarioId confiable y registra su contexto correlacionado; no se inventa usuarioId desde IdEntidadNegocio dentro del servicio. ConsultarEstadosAsync conserva su propio requestId o el TraceId ambiental y no recibe un parametro de empresa.
 
-Limitacion: usuarioId no esta en el contrato del servicio ni se inyecta un contexto autenticado; no se inventa a partir de IdEntidadNegocio. El consumidor futuro debe aportar contexto confiable mediante un scope de logging. Propagacion de CorrelationId a broker/trazas y metricas de recuperacion requieren EMAIL-05.
+EmailFailureDiagnostics publica metadatos seguros y distingue causa primaria de secundaria. No registrar cuerpos, listas de destinatarios, claves de idempotencia, tokens, passwords, cadenas de conexion, SQL ni rutas internas. La auditoria SQL generica de consultas/escrituras de correo esta desactivada.
 
-CancellationToken se propaga. La cancelacion anterior al commit revierte la transaccion; posterior al commit conserva el Outbox, aunque el consumidor reciba OperationCanceledException. La ausencia de confirmacion no acredita que el broker no recibio el mensaje.
+El broker y la recuperacion reales se describen en [observabilidad y alcance de SCRUM-245](../SCRUM-245-mensaje-cola/09-Alcance-y-Casos-De-Uso.md). No se promete exactly-once ni que una cancelacion post-commit revierta las escrituras.

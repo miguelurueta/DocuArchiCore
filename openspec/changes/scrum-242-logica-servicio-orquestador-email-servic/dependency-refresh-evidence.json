@@ -1,0 +1,55 @@
+{
+  "reviewedAtUtc": "2026-10-29T16:06:56.564043+00:00",
+  "reason": "Core main f7ff5055 includes SCRUM-452 tests from 07a6f2f7; stale SCRUM-245 pins omitted their already-merged StorageProcessing contracts.",
+  "reviewedDiff": "Email folders and DapperCrudEngine.Dispatch.cs have no source changes between prior pins and current merged main.",
+  "repositories": [
+    {
+      "emailSourceChanged": false,
+      "sha": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "repo": "MiApp.Models",
+      "previous": "b357236513cc4d8e2553fc1ebd681681582e3572",
+      "selection": "merged_base",
+      "branch": "main"
+    },
+    {
+      "emailSourceChanged": false,
+      "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "repo": "MiApp.DTOs",
+      "previous": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "selection": "merged_base",
+      "branch": "main"
+    },
+    {
+      "emailSourceChanged": false,
+      "sha": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "repo": "MiApp.Repository",
+      "previous": "4601184852f87a909e9200c278bc9207d9c4577b",
+      "selection": "merged_base",
+      "branch": "main"
+    },
+    {
+      "emailSourceChanged": false,
+      "sha": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "repo": "MiApp.Services",
+      "previous": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+      "selection": "merged_base",
+      "branch": "main"
+    },
+    {
+      "emailSourceChanged": false,
+      "sha": "e4966c48ac128829115641b125c008ce0600d237",
+      "repo": "DocuArchi.Api",
+      "previous": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
+      "selection": "merged_base",
+      "branch": "main"
+    },
+    {
+      "emailSourceChanged": false,
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "repo": "DocuArchiCore.Abstractions",
+      "previous": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "selection": "merged_base",
+      "branch": "main"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ stateDiagram-v2
     Transaccion --> Persistida: commit / Estado EN_COLA
     Persistida --> Publicada: publicacion confirmada
     Persistida --> RecuperacionPendiente: error o cancelacion post-commit
-    RecuperacionPendiente --> Publicada: mecanismo EMAIL-05/06 pendiente
+    RecuperacionPendiente --> Publicada: EmailOutboxRecoveryService de SCRUM-245
     Replay --> [*]
     Rechazada --> [*]
     Publicada --> [*]

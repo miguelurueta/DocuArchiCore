@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using MiApp.DTOs.DTOs.Email.Core;
@@ -31,6 +32,16 @@ public sealed class DocumentationDiagramsContractTests
             "Task<AppResponses<IReadOnlyList<RaEmailEstado>>>(string,string,CancellationToken)",
         ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|RegistrarDespachoAtomicoAsync"] =
             "Task<AppResponses<int>>(RaEmailOutbox,RaEmailIdempotencia,RaEmailEstado,string,CancellationToken)",
+        ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerProcesoAsync"] =
+            "Task<AppResponses<RaEmailProceso>>(string,string,CancellationToken)",
+        ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerProveedorAsync"] =
+            "Task<AppResponses<RaEmailProveedor>>(string,string,CancellationToken)",
+        ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerTipoEnvioAsync"] =
+            "Task<AppResponses<RaEmailTipoEnvio>>(string,string,CancellationToken)",
+        ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerEnvioPorIdempotenciaAsync"] =
+            "Task<AppResponses<RaEmailOutbox>>(string,string,CancellationToken)",
+        ["MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerRemitentesEmpresaAsync"] =
+            "Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>(int,string,string,CancellationToken)",
         ["MiApp.Services.Service.Email.Queue.IServicioColaCorreo|PublicarAsync"] =
             "Task(EmailQueueMessageV1,CancellationToken)"
     };
@@ -83,7 +94,118 @@ public sealed class DocumentationDiagramsContractTests
             }
         }
 
+        errors.AddRange(ValidateRenderedCalls(File.ReadAllText(Path.Combine(docs, "Diagramas", "02-Secuencia.md"))));
+        var syntax = RunMermaid(root, docs);
+        if (syntax.ExitCode != 0) errors.Add(syntax.Output);
         Assert.True(errors.Count == 0, string.Join(Environment.NewLine, errors));
+    }
+
+    [Theory]
+    [InlineData("missing")]
+    [InlineData("syntax")]
+    public void Mermaid_parser_rejects_missing_or_invalid_required_diagrams(string mutation)
+    {
+        var root = FindRepositoryRoot();
+        var original = Path.Combine(root, "Docs", "Email", "Despacho", "Core", "SCRUM-242-servicio-despacho-correo");
+        var fixture = Directory.CreateTempSubdirectory("scrum242-doc-contract-").FullName;
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(fixture, "Diagramas"));
+            foreach (var relative in RequiredDiagrams)
+                File.Copy(Path.Combine(original, relative), Path.Combine(fixture, relative));
+            var target = Path.Combine(fixture, "Diagramas", "02-Secuencia.md");
+            if (mutation == "missing") File.Delete(target);
+            else File.WriteAllText(target, File.ReadAllText(target).Replace("sequenceDiagram", "sequenceDiagram\nthis is invalid syntax"));
+            var result = RunMermaid(root, fixture);
+            Assert.NotEqual(0, result.ExitCode);
+            Assert.Contains("02-Secuencia.md", result.Output);
+            Assert.Contains(mutation == "missing" ? "required diagram missing" : "invalid Mermaid syntax", result.Output);
+        }
+        finally { Directory.Delete(fixture, true); }
+    }
+
+    [Theory]
+    [InlineData("parameter")]
+    [InlineData("return")]
+    [InlineData("owner")]
+    public void Compiled_signatures_reject_changed_diagram_calls(string mutation)
+    {
+        var text = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "Docs", "Email", "Despacho", "Core", "SCRUM-242-servicio-despacho-correo", "Diagramas", "02-Secuencia.md"));
+        text = mutation switch
+        {
+            "parameter" => text.Replace("idEmpresa: int", "idEmpresa: string"),
+            "return" => text.Replace("Task<AppResponses<RespuestaEnvioCorreoDto>>", "Task<string>"),
+            _ => text.Replace("participant R as IRepositorioCorreo", "participant R as IServiceDespachoCorreo")
+        };
+        Assert.NotEmpty(ValidateRenderedCalls(text));
+    }
+
+    private static IEnumerable<string> ValidateRenderedCalls(string text)
+    {
+        // Structural compiler metadata determines ownership, overload, parameter names/types,
+        // nullability, optional parameters and return. Text is read only from the diagram.
+        var nullability = new NullabilityInfoContext();
+        var bindings = new (string Actor, Type Owner, string[] Methods)[]
+        {
+            ("S", typeof(ServicioDespachoCorreo), ["SolicitarEnvioAsync"]),
+            ("R", typeof(IRepositorioCorreo), ["ObtenerProcesoAsync", "ObtenerProveedorAsync", "ObtenerTipoEnvioAsync", "ObtenerRemitentesEmpresaAsync", "ObtenerEnvioPorIdempotenciaAsync", "RegistrarDespachoAtomicoAsync"]),
+            ("F", typeof(IIdempotencyKeyFactory), ["Crear", "EsEquivalente"]),
+            ("Q", typeof(IServicioColaCorreo), ["PublicarAsync"])
+        };
+        foreach (var binding in bindings)
+        {
+            if (!Regex.IsMatch(text, @"(?m)^\s*participant " + binding.Actor + " as " + binding.Owner.Name + @"\s*$"))
+                yield return $"02-Secuencia.md: {binding.Actor}: propietario inconsistente; esperado {binding.Owner.FullName}";
+            foreach (var name in binding.Methods)
+            {
+                var candidates = binding.Owner.GetMethods().Where(m => m.Name == name);
+                var key = binding.Owner.FullName + "|" + name;
+                if (Signatures.TryGetValue(key, out var canonical)) candidates = candidates.Where(m => CanonicalSignature(m) == canonical);
+                var selected = candidates.ToArray();
+                if (selected.Length != 1)
+                {
+                    yield return $"02-Secuencia.md: {binding.Owner.FullName}.{name}: no se identifica una sobrecarga unica";
+                    continue;
+                }
+                var method = selected[0];
+                var parameters = string.Join(", ", method.GetParameters().Select(p => p.Name + ": " + AnnotatedType(nullability.Create(p)) + (p.IsOptional ? " = default" : "")));
+                var signature = method.Name + "(" + parameters + "): " + AnnotatedType(nullability.Create(method.ReturnParameter));
+                if (!Regex.IsMatch(text, @"(?m)^\s*\w+->>" + binding.Actor + @":\s*" + Regex.Escape(signature) + @"\s*$"))
+                    yield return $"02-Secuencia.md: {binding.Owner.FullName}.{name}: llamada/firma inconsistente; esperada {signature}";
+            }
+        }
+    }
+
+    private static string AnnotatedType(NullabilityInfo info)
+    {
+        var type = info.Type;
+        string name;
+        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>))
+            return AnnotatedType(info.GenericTypeArguments[0]) + "?";
+        if (type.IsGenericType)
+            name = type.Name.Split('`')[0] + "<" + string.Join(", ", info.GenericTypeArguments.Select(AnnotatedType)) + ">";
+        else name = TypeName(type);
+        return name + (!type.IsValueType && info.ReadState == NullabilityState.Nullable ? "?" : "");
+    }
+
+    private static (int ExitCode, string Output) RunMermaid(string root, string docs)
+    {
+        var info = new ProcessStartInfo("node")
+        {
+            WorkingDirectory = root, UseShellExecute = false,
+            RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true
+        };
+        info.ArgumentList.Add(Path.Combine(root, "Tools", "documentation-tests", "validate-scrum242-diagrams.mjs"));
+        info.ArgumentList.Add(docs);
+        using var process = Process.Start(info) ?? throw new InvalidOperationException("Cannot start Mermaid parser; run npm ci in Tools/documentation-tests.");
+        var stdout = process.StandardOutput.ReadToEndAsync();
+        var stderr = process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(60000))
+        {
+            process.Kill(entireProcessTree: true);
+            throw new TimeoutException("SCRUM-242 Mermaid parser exceeded 60 seconds.");
+        }
+        return (process.ExitCode, stdout.GetAwaiter().GetResult() + stderr.GetAwaiter().GetResult());
     }
 
     private static string FindRepositoryRoot()
