@@ -7,7 +7,7 @@ sources=json.loads((docs/'review-scope.json').read_text(encoding='utf-8'))
 def write(file,text): (docs/file).write_text(text.strip()+'\n',encoding='utf-8')
 def sym(type,name=None):
     found=[s for s in symbols if s['type'].endswith('.'+type) and (s['kind']=='type' if name is None else s['name']==name)]
-    if name == 'SolicitarEnvioAsync': found=[x for x in found if 'idEmpresa: int' in x['signature']]
+    if name == "SolicitarEnvioAsync": found=[x for x in found if "idEmpresa: int" in x["signature"]]
     assert len(found)==1,(type,name,len(found))
     return found[0]
 def node(id,type=None,label=None,category='code'):
@@ -16,7 +16,7 @@ def node(id,type=None,label=None,category='code'):
 def concept(id,label): return node(id,label=label+' [concept]',category='concept')
 def external(id,label): return node(id,label=label+' [external]',category='external')
 manifest=dict(schemaVersion=1,sources=sources,symbols=symbols,relations=[],diagrams=[])
-for impl,interface in [('ServicioDespachoCorreo','IServiceDespachoCorreo'),('RepositorioCorreo','IRepositorioCorreo'),('ServicioColaCorreo','IServicioColaCorreo'),('MessageBus','IMessageBus'),('IdempotencyKeyFactory','IIdempotencyKeyFactory'),('ClaimValidationService','IClaimValidationService'),('CurrentUserService','ICurrentUserService')]:
+for impl,interface in [('ServicioDespachoCorreo','IServiceDespachoCorreo'),('RepositorioCorreo','IRepositorioCorreo'),('ServicioColaCorreo','IServicioColaCorreo'),('MessageBus','IMessageBus'),('AzureServiceBusMessageBus','IMessageBus'),('IdempotencyKeyFactory','IIdempotencyKeyFactory'),('ClaimValidationService','IClaimValidationService'),('CurrentUserService','ICurrentUserService'),('DisabledEmailRecipientExistenceValidator','IEmailRecipientExistenceValidator')]:
     manifest['relations'].append(dict(kind='implements',**{'from':sym(impl)['type'],'to':sym(interface)['type']}))
 for impl,dep in [('ControladorCorreo','IServiceDespachoCorreo'),('ControladorCorreo','IClaimValidationService'),('ServicioDespachoCorreo','IRepositorioCorreo'),('ServicioDespachoCorreo','IServicioColaCorreo'),('ServicioDespachoCorreo','IIdempotencyKeyFactory'),('ServicioColaCorreo','IMessageBus'),('ClaimValidationService','ICurrentUserService')]:
     manifest['relations'].append(dict(kind='constructor',**{'from':sym(impl)['type'],'to':sym(dep)['type']}))
@@ -59,11 +59,11 @@ lines += ['alt request nulo','code_Controller-->>external_Client: [concept] 400 
 c('code_Controller','code_Controller','ControladorCorreo','ContainsHeaderInjection')
 lines += ['alt CRLF en encabezados','code_Controller-->>external_Client: [concept] 400 EMAIL_CRLF_INVALID','else sin CRLF']
 c('code_Controller','code_Claim','IClaimValidationService','ValidateClaim')
-lines += ['Note over code_Controller,code_Claim: T=string; claimName=defaulalias; después claimName=emp','alt alias inválido o empresa no entera positiva','code_Controller-->>external_Client: [concept] 401 EMAIL_ALIAS_REQUIRED o EMAIL_COMPANY_REQUIRED','else claims válidos']
+lines += ['Note over code_Controller,code_Claim: T=string; claimName=defaulalias; después claimName=emp','alt alias inválido o empresa no entera positiva','code_Controller-->>external_Client: [concept] 401 EMAIL_ALIAS_REQUIRED o EMAIL_EMPRESA_REQUIRED','else claims válidos']
 c('code_Controller','code_Service','ServicioDespachoCorreo','SolicitarEnvioAsync')
 c('code_Service','code_Service','ServicioDespachoCorreo','Validate')
 lines += ['alt solicitud inválida u opciones inválidas','code_Service-->>code_Controller: [concept] AppResponses error','else solicitud válida']
-for method in ['ObtenerProcesoAsync','ObtenerRemitentesEmpresaAsync','ObtenerProveedorAsync','ObtenerTipoEnvioAsync','ObtenerEnvioPorIdempotenciaAsync']: c('code_Service','code_Repository','IRepositorioCorreo',method)
+for method in ['ObtenerProcesoAsync','ObtenerProveedorAsync','ObtenerTipoEnvioAsync','ObtenerRemitentesEmpresaAsync','ObtenerEnvioPorIdempotenciaAsync']: c('code_Service','code_Repository','IRepositorioCorreo',method)
 lines += ['Note over code_Service,code_Repository: Validar cada resultado y detener ante fallo; remitente único activo de emp','alt idempotencia existente']
 c('code_Service','code_Factory','IIdempotencyKeyFactory','EsEquivalente')
 lines += ['code_Service-->>code_Controller: [concept] replay equivalente o EMAIL_IDEMPOTENCY_CONFLICT','else solicitud nueva']
@@ -71,13 +71,13 @@ c('code_Service','code_Repository','IRepositorioCorreo','RegistrarDespachoAtomic
 lines += ['alt duplicado concurrente','Note over code_Service,code_Repository: ObtenerEnvioPorIdempotenciaAsync y Replay del ganador','else persistencia confirmada']
 c('code_Service','code_Queue','IServicioColaCorreo','PublicarAsync')
 lines += ['alt excepción de publicación','code_Service-->>code_Controller: [concept] EMAIL_QUEUE_PUBLISH_ERROR con persisted y recoveryRequired','else publicación aceptada']
-
-lines += ['Note over code_Service,code_Repository: Outbox conserva EN_COLA; este servicio no actualiza ENVIANDO','code_Service-->>code_Controller: [concept] éxito de publicación','end','end','end','end']
+c('code_Service','code_Repository','IRepositorioCorreo','ActualizarEstadoOutboxAsync')
+lines += ['Note over code_Service,code_Repository: ENVIANDO; si success=false registra warning y conserva éxito','code_Service-->>code_Controller: [concept] éxito de publicación','end','end','end','end']
 c('code_Controller','code_Controller','ControladorCorreo','MapStatus')
 lines += ['Note over code_Controller: MapStatus solo si result.success=false; añade meta.RequestId y xRequestId','code_Controller-->>external_Client: [concept] 200 o 400/409/503/500 según primer AppError','end','end','end','Note over code_Controller,code_Service: OperationCanceledException se propaga; no tiene HTTP fijo definido aquí','Note over code_Controller: Excepción inesperada captura ILogger.LogError(ex,...) y retorna 500 seguro']
-diagram('02-Secuencia.md','Secuencia de despacho y alternativas','sequence',nodes,'\n'.join(lines).replace(';', ','),'Las etiquetas son firmas declaradas completas, incluyendo retorno Task. Los argumentos efectivos se describen en las notas. La llamada genérica ValidateClaim<T> se instancia con string para ambos claims. Se selecciona la sobrecarga con idEmpresa; la obsoleta se conserva en el inventario.',calls)
+diagram('02-Secuencia.md','Secuencia de despacho y alternativas','sequence',nodes,'\n'.join(lines).replace(';', ','),'Las etiquetas son firmas declaradas completas, incluyendo retorno Task. Los argumentos efectivos se describen en las notas. La llamada genérica ValidateClaim<T> se instancia con string para ambos claims. Las validaciones de existencia de buzón son opcionales y se detallan en el flujo completo.',calls)
 
-nodes=[node('Controller','ControladorCorreo'),node('Service','ServicioDespachoCorreo'),concept('Request','Solicitud recibida'),concept('Invalid','Rechazo 400 o 401'),concept('Delegating','Servicio invocado'),concept('Persisted','Outbox EN_COLA persistido'),concept('Sending','Publicación aceptada; outbox EN_COLA'),concept('Recovery','503; persistido; requiere recuperación'),concept('Replay','Replay; conserva estado previo'),concept('Error','Error mapeado 400/409/500/503'),concept('Cancelled','Cancelación propagada')]
+nodes=[node('Controller','ControladorCorreo'),node('Service','ServicioDespachoCorreo'),concept('Request','Solicitud recibida'),concept('Invalid','Rechazo 400 o 401'),concept('Delegating','Servicio invocado'),concept('Persisted','Outbox EN_COLA persistido'),concept('Sending','Publicación aceptada; intento ENVIANDO'),concept('Recovery','503; persistido; requiere recuperación'),concept('Replay','Replay; conserva estado previo'),concept('Error','Error mapeado 400/409/500/503'),concept('Cancelled','Cancelación propagada')]
 diagram('03-Estados.md','Estados observables del despacho','flow',nodes,'''
 code_Controller --> concept_Request
 code_Controller --> code_Service
@@ -91,9 +91,9 @@ concept_Persisted -->|PublicarAsync sin excepción| concept_Sending
 concept_Persisted -->|publicación falla| concept_Recovery
 concept_Delegating -->|OperationCanceledException| concept_Cancelled
 concept_Persisted -->|OperationCanceledException| concept_Cancelled
-''','Estados conceptuales del flujo, no un enum de C#. Fuente: ServicioDespachoCorreo.SolicitarEnvioAsync y ControladorCorreo.EnviarAsync (ver secuencia e inventario). El servicio conserva EN_COLA incluso después de publicar. Un replay puede devolver un estado distinto del inicial. Cancelar después del commit no revierte por sí mismo la persistencia.')
+''','Estados conceptuales del flujo, no un enum de C#. Fuente: ServicioDespachoCorreo.SolicitarEnvioAsync y ControladorCorreo.EnviarAsync (ver secuencia e inventario). ENVIANDO no significa entregado. Un replay puede devolver un estado distinto del inicial. Cancelar después del commit no revierte por sí mismo la persistencia.')
 
-types=['ControladorCorreo','IClaimValidationService','ClaimValidationService','ICurrentUserService','IServiceDespachoCorreo','ServicioDespachoCorreo','IRepositorioCorreo','RepositorioCorreo','IServicioColaCorreo','ServicioColaCorreo','IMessageBus','MessageBus','IIdempotencyKeyFactory','IdempotencyKeyFactory','SolicitudEnvioCorreoDto','RespuestaEnvioCorreoDto','CorreoDestinatarioDto','EmailQueueMessageV1']
+types=['ControladorCorreo','IClaimValidationService','ClaimValidationService','ICurrentUserService','IServiceDespachoCorreo','ServicioDespachoCorreo','IRepositorioCorreo','RepositorioCorreo','IServicioColaCorreo','ServicioColaCorreo','IMessageBus','MessageBus','AzureServiceBusMessageBus','IIdempotencyKeyFactory','IdempotencyKeyFactory','SolicitudEnvioCorreoDto','RespuestaEnvioCorreoDto','CorreoDestinatarioDto','EmailQueueMessageV1']
 nodes=[node(t,t) for t in types]
 body=[]
 for r in manifest['relations']:
@@ -102,7 +102,7 @@ for r in manifest['relations']:
 body+=['code_ControladorCorreo --> code_SolicitudEnvioCorreoDto','code_ControladorCorreo --> code_RespuestaEnvioCorreoDto','code_SolicitudEnvioCorreoDto --> code_CorreoDestinatarioDto','code_ServicioColaCorreo --> code_EmailQueueMessageV1']
 diagram('04-Clases.md','Clases, interfaces e implementaciones','class',nodes,'\n'.join(body),'Las relaciones implements y dependencias de constructor se comprueban con metadatos compilados. Se muestran las dependencias de negocio; ILogger, IOptions, ASP.NET y SDK de Azure se mantienen como infraestructura externa. Firmas completas, constructores y funciones privadas en el inventario.')
 
-nodes=[external('Http','ASP.NET autenticación y límite 512000 bytes'),node('Controller','ControladorCorreo'),node('Service','ServicioDespachoCorreo'),node('Repository','RepositorioCorreo'),node('Queue','ServicioColaCorreo'),node('Bus','IMessageBus'),concept('Claims','Validar defaulalias y emp'),concept('Input','Límites; contenido; destinatarios normalizados y deduplicados'),concept('Existence','Validación de formato y deduplicación; parcial según opciones'),concept('Catalogs','Proceso activo; radicado y entidad; proveedor y tipo activos'),concept('Sender','Remitente único activo de emp; FromEmail selector; FromName desde configuración'),concept('Idempotency','Clave suministrada o generada; replay o conflicto'),concept('Persist','Transacción outbox + reserva + estado EN_COLA'),concept('Publish','Publicar sin cambiar EN_COLA; no entrega final'),concept('Result','HTTP según MapStatus; RequestId; xRequestId'),concept('Errors','Errores tempranos; dependencia; cancelación; excepción')]
+nodes=[external('Http','ASP.NET autenticación y límite 512000 bytes'),node('Controller','ControladorCorreo'),node('Service','ServicioDespachoCorreo'),node('Repository','RepositorioCorreo'),node('Queue','ServicioColaCorreo'),node('Bus','IMessageBus'),concept('Claims','Validar defaulalias y emp'),concept('Input','Límites; contenido; destinatarios normalizados y deduplicados'),concept('Existence','Validación de buzón opcional; implementación por defecto Unsupported'),concept('Catalogs','Proceso activo; radicado y entidad; proveedor y tipo activos'),concept('Sender','Remitente único activo de emp; FromEmail selector; FromName desde configuración'),concept('Idempotency','Clave SHA256 aislada por empresa; replay o conflicto'),concept('Persist','Transacción outbox + reserva + estado EN_COLA'),concept('Publish','Publicar; actualizar ENVIANDO; no entrega final'),concept('Result','HTTP según MapStatus; RequestId; xRequestId'),concept('Errors','Errores tempranos; dependencia; cancelación; excepción')]
 diagram('05-Flujo-Tecnico-Completo.md','Flujo técnico completo dentro del alcance','flow',nodes,'''
 external_Http --> code_Controller
 code_Controller -->|request presente y sin CRLF| concept_Claims
@@ -124,17 +124,19 @@ concept_Publish --> concept_Result
 code_Controller -->|rechazo o excepción| concept_Errors
 code_Service -->|rechazo o excepción| concept_Errors
 concept_Errors --> concept_Result
-''','El controlador no usa SQL ni publica mensajes. El servicio coordina validación, catálogos, remitente institucional, idempotencia y persistencia antes de publicar. El detalle de firmas y alternativas está en 02-Secuencia; no hay validación remota de existencia de buzón en main. No incluye almacenamiento de adjuntos, entrega al proveedor, webhooks ni DLQ.')
+''','El controlador no usa SQL ni publica mensajes. El servicio coordina validación, catálogos, remitente institucional, idempotencia y persistencia antes de publicar. El detalle de firmas y alternativas está en 02-Secuencia. No incluye almacenamiento de adjuntos, entrega al proveedor, webhooks ni DLQ.')
 
-nodes=[node('DI','EmailServiceCollectionExtensions'),node('Service','ServicioDespachoCorreo'),node('Queue','IServicioColaCorreo'),node('Local','MessageBus'),concept('Options','EmailDispatch:EnableDispatchService'),concept('Missing','La extensión no registra IServicioColaCorreo ni IMessageBus'),concept('Boundary','Composición externa necesaria para ejecutar el despacho')]
-diagram('06-Flujo-Series-Instrumento.md','Composición y frontera de cola','flow',nodes,"""
+nodes=[node('DI','EmailServiceCollectionExtensions'),node('Local','MessageBus'),node('Azure','AzureServiceBusMessageBus'),node('Queue','ServicioColaCorreo'),concept('Options','EmailDispatch:Broker:UseAzureServiceBus'),external('AzureBroker','Azure Service Bus'),concept('Memory','ConcurrentDictionary local; no consumidor real en esta rama'),concept('Outside','Worker y proveedores registrados; revisión funcional fuera de SCRUM-244')]
+diagram('06-Flujo-Series-Instrumento.md','Componentes y selección del transporte de correo','flow',nodes,'''
 code_DI --> concept_Options
-concept_Options -->|true| code_Service
-code_Service --> code_Queue
-code_DI --> concept_Missing
-concept_Missing --> concept_Boundary
-code_Local --> concept_Boundary
-""",'Nombre histórico conservado. En main existe MessageBus local, pero esta extensión no lo registra ni configura Azure Service Bus. La presencia de clases no demuestra una composición ejecutable ni entrega real.')
+concept_Options -->|false| code_Local
+concept_Options -->|true| code_Azure
+code_Queue -->|transporte local| code_Local
+code_Queue -->|transporte Azure| code_Azure
+code_Local --> concept_Memory
+code_Azure --> external_AzureBroker
+code_DI --> concept_Outside
+''','Se conserva el nombre histórico del archivo para no romper enlaces. Su contenido anterior de series de instrumento archivístico no pertenecía a SCRUM-244 y era explícitamente conceptual: se sustituye por componentes verificados del despacho. La inspección del registro DI no demuestra entrega real de correo ni funcionamiento del Worker.')
 write('Diagramas/07-Flujo-Tecnico-ASCII.txt','''SCRUM-244: vista textual complementaria, no Mermaid.
 [external] Cliente -> ASP.NET [Authorize], RequestSizeLimit(512000)
 -> [code] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
@@ -147,7 +149,7 @@ write('Diagramas/07-Flujo-Tecnico-ASCII.txt','''SCRUM-244: vista textual complem
 -> [code] MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs
    PublicarAsync -> IMessageBus.PublishAsync<T>
    [concept] fallo -> EMAIL_QUEUE_PUBLISH_ERROR + persisted + recoveryRequired
-   [concept] aceptado -> conserva EN_COLA; no demuestra entrega
+   [concept] aceptado -> actualizar ENVIANDO; no demuestra entrega
 -> [code] ControladorCorreo.MapStatus / meta.RequestId / meta.Metadata.xRequestId
 
 La vista Mermaid 02-Secuencia.md contiene las firmas completas verificadas.
@@ -222,9 +224,9 @@ rules={
 'CodigoProceso':'No blanco, máximo 80, sin controles; catálogo activo.', 'EntidadNegocio':'No blanco, máximo 100, sin controles; reglas workflow/usuarios según proceso.',
 'IdEntidadNegocio':'No blanco, máximo 100, sin controles.', 'NumeroRadicado':'Opcional salvo proceso documental o RequiereRadicado; máximo 80, sin controles.',
 'ReferenciaFuncional':'Opcional, máximo 150, sin controles; se genera si falta.', 'CorrelationId':'Opcional en Service si GenerateCorrelationIdIfMissing; máximo 120; ASCII alfanumérico o -_.:. DTO required.',
-'IdempotencyKey':'[Required], [MaxLength(180)] en DTO; Service usa la clave suministrada o genera huella con alias; no añade un prefijo de empresa.',
+'IdempotencyKey':'[Required], [MaxLength(180)] en DTO; Service acepta vacío y genera clave; prefijo por empresa y SHA256.',
 'FromEmail':'Opcional; formato MailAddress; selector de remitente activo de emp.', 'FromName':'Entrada legacy, máximo 255, sin controles; no define el remitente persistido.',
-'To':'No null ni vacío; destinatarios válidos; límites de EmailDispatchOptions; deduplicación global.', 'Cc':'No null; vacío por defecto; límite MaxCcRecipients; parcial según EnablePartialSuccess.', 'Bcc':'No null; vacío por defecto; límite MaxBccRecipients.',
+'To':'No null ni vacío; destinatarios válidos; límites de EmailDispatchOptions; deduplicación global.', 'Cc':'No null; vacío por defecto; límite MaxCcRecipients.', 'Bcc':'No null; vacío por defecto; límite MaxBccRecipients.',
 'Subject':'No blanco ni controles; límite MaxSubjectLength (máximo configurable 500).', 'HtmlBody':'HtmlBody o TextBody no blanco; límite MaxHtmlBodyLength.', 'TextBody':'HtmlBody o TextBody no blanco; límite MaxTextBodyLength.',
 'ProveedorEnvio':'Opcional, máximo 50, sin controles; default de proceso; AZURE_ACS o CERTIMAIL activo.', 'TipoEnvio':'Opcional, máximo 50, sin controles; NORMAL o CERTIFICADO activo.',
 'RequiereCertificado':'Se combina con proceso y tipo; proveedor debe permitir certificado.', 'Email':'[Required], [EmailAddress], máximo 255; MailAddress, dominio con punto, sin controles; normalización minúscula.', 'Name':'Opcional, máximo 255, sin controles.'}

@@ -27,7 +27,6 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         }
     }
     private static string SatelliteRoot => Environment.GetEnvironmentVariable("SCRUM244_SATELLITE_ROOT") ?? Path.GetFullPath(Path.Combine(Root, ".."));
-    private static string Docs => Path.Combine(Root, "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo");
     private static Type Resolve(string name) => new[] { typeof(ControladorCorreo).Assembly, typeof(IServiceDespachoCorreo).Assembly, typeof(IRepositorioCorreo).Assembly, typeof(SolicitudEnvioCorreoDto).Assembly, typeof(MiApp.Models.Models.Email.RaEmailOutbox).Assembly }
         .Select(a => a.GetType(name)).FirstOrDefault(t => t is not null) ?? throw new InvalidOperationException($"Tipo inexistente: {name}");
 
@@ -53,13 +52,49 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         string.Join(", ", p.GetCustomAttributesData().Where(a => a.AttributeType.Namespace == "System.ComponentModel.DataAnnotations").Select(a => a.AttributeType.Name.Replace("Attribute", "") + "(" + string.Join(",", a.ConstructorArguments.Select(x => x.Value)) + ")"));
 
     public sealed record Source(string Repo, string File, string Type, string Review);
-    public sealed record Symbol(string Id, string Repo, string File, string Type, string Kind, string Name, string Signature);
+    public sealed record Symbol(string Id, string Repo, string File, string Type, string Kind, string Name, string Signature, string? StructuralIdentity = null);
     public sealed record Diagram(string File);
     public sealed record Relation(string From, string To, string Kind);
     public sealed record Contract(Source[] Sources, Symbol[] Symbols, Diagram[] Diagrams, Relation[] Relations);
 
     private static bool HasMethod(Type owner, string name, string signature) => owner.GetMethods(Declared)
         .Any(m => m.Name == name && MethodSignature(m) == signature);
+
+    private static string ClrType(Type type)
+    {
+        if (type.IsByRef) return ClrType(type.GetElementType()!) + "&";
+        if (type.IsArray) return ClrType(type.GetElementType()!) + "[" + new string(',', type.GetArrayRank() - 1) + "]";
+        if (type.IsGenericParameter) return (type.DeclaringMethod is null ? "!" : "!!") + type.GenericParameterPosition;
+        return type.IsGenericType
+            ? type.GetGenericTypeDefinition().FullName + "<" + string.Join(",", type.GetGenericArguments().Select(ClrType)) + ">"
+            : type.FullName ?? type.Name;
+    }
+
+    private static string ClrIdentity(MethodBase method) => method.DeclaringType!.FullName + "::" + method.Name
+        + "`" + (method.IsGenericMethod ? method.GetGenericArguments().Length : 0)
+        + "(" + string.Join(",", method.GetParameters().Select(p => ClrType(p.ParameterType))) + "):"
+        + (method is MethodInfo m ? ClrType(m.ReturnType) : "constructor");
+
+    private static bool Declares(TypeDeclarationSyntax declaration, Type type) =>
+        declaration.Identifier.ValueText == type.Name.Split('`')[0]
+        && string.Join(".", declaration.Ancestors().OfType<BaseNamespaceDeclarationSyntax>().Reverse().Select(n => n.Name.ToString())) == type.Namespace;
+
+    private sealed class DomainA { public sealed class Address { } }
+    private sealed class DomainB { public sealed class Address { } }
+    private sealed class NamespaceOverloads
+    {
+        public int Find(DomainA.Address value) => 1;
+        public int Find(DomainB.Address value) => 2;
+    }
+
+    [Fact]
+    public void Structural_identity_distinguishes_parameter_types_with_same_short_name()
+    {
+        var methods = typeof(NamespaceOverloads).GetMethods(Declared).Where(m => m.Name == "Find").ToArray();
+        Assert.Equal(2, methods.Length);
+        Assert.Equal(MethodSignature(methods[0]), MethodSignature(methods[1]));
+        Assert.NotEqual(ClrIdentity(methods[0]), ClrIdentity(methods[1]));
+    }
 
     [Theory]
     [InlineData("owner")]
@@ -93,9 +128,12 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         Assert.False(HasMethod(typeof(OverloadFixture), "Send", "Send(value: int): string"));
     }
 
-    [Fact]
-    public async Task Required_diagrams_match_compiled_symbols_and_mermaid_grammar()
+    [Theory]
+    [InlineData("SCRUM-244-controlador-correo")]
+    [InlineData("SCRUM-245-mensaje-cola")]
+    public async Task Required_diagrams_match_compiled_symbols_and_mermaid_grammar(string scope)
     {
+        var Docs = Path.Combine(Root, "Docs/Email/Despacho/Core", scope);
         var path = Path.Combine(Docs, "diagram-contract.json");
         var sources = JsonSerializer.Deserialize<Source[]>(File.ReadAllText(Path.Combine(Docs, "review-scope.json")), Json)!;
         var actual = new List<Symbol>();
@@ -104,15 +142,15 @@ public sealed class Scrum244DocumentationDiagramsContractTests
             var type = Resolve(source.Type);
             var sourcePath = Path.GetFullPath(Path.Combine(SatelliteRoot, source.Repo, source.File));
             var trees = Directory.GetFiles(Path.GetDirectoryName(sourcePath)!, "*.cs").Select(f => (File: f, Root: CSharpSyntaxTree.ParseText(File.ReadAllText(f)).GetRoot())).ToArray();
-            Assert.True(trees.Where(t => t.File == sourcePath).Any(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Any(d => d.Identifier.ValueText == type.Name.Split('`')[0])), $"{source.File}: {source.Type}: tipo ausente del archivo declarado");
+            Assert.True(trees.Where(t => t.File == sourcePath).Any(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Any(d => Declares(d, type))), $"{source.File}: {source.Type}: tipo/namespace ausente del archivo declarado");
             string SourceOf(MethodBase method)
             {
-                var declaration = trees.SelectMany(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Where(d => d.Identifier.ValueText == type.Name.Split('`')[0])
+                var declaration = trees.SelectMany(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Where(d => Declares(d, type))
                     .SelectMany(d => d.Members.OfType<BaseMethodDeclarationSyntax>()).Where(d => d.ParameterList.Parameters.Select(p => p.Identifier.ValueText).SequenceEqual(method.GetParameters().Select(p => p.Name)))
                     .Where(d => method is ConstructorInfo ? d is ConstructorDeclarationSyntax : d is MethodDeclarationSyntax m && m.Identifier.ValueText == method.Name && (m.TypeParameterList?.Parameters.Count ?? 0) == method.GetGenericArguments().Length)
                     .Select(d => t.File)).Distinct().ToArray();
                 if (declaration.Length == 0 && method is ConstructorInfo && method.GetParameters().Length == 0) return source.File; // implicit default constructor
-                if (declaration.Length == 0 && method is ConstructorInfo && trees.Any(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Any(d => d.Identifier.ValueText == type.Name.Split('`')[0] && d.ParameterList?.Parameters.Select(p => p.Identifier.ValueText).SequenceEqual(method.GetParameters().Select(p => p.Name)) == true))) return source.File;
+                if (declaration.Length == 0 && method is ConstructorInfo && trees.Any(t => t.Root.DescendantNodes().OfType<TypeDeclarationSyntax>().Any(d => Declares(d, type) && d.ParameterList?.Parameters.Select(p => p.Identifier.ValueText).SequenceEqual(method.GetParameters().Select(p => p.Name)) == true))) return source.File;
                 Assert.True(declaration.Length == 1, $"{source.File}: {type.FullName}.{method.Name}: declaración fuente ambigua/ausente");
                 return Path.GetRelativePath(Path.Combine(SatelliteRoot, source.Repo), declaration.Single()).Replace('\\', '/');
             }
@@ -120,11 +158,11 @@ public sealed class Scrum244DocumentationDiagramsContractTests
             Assert.True(File.Exists(Path.GetFullPath(Path.Combine(SatelliteRoot, source.Repo, source.File))), $"{source.Repo}/{source.File}: {source.Type}: archivo fuente ausente");
             actual.Add(new(source.Type, source.Repo, source.File, source.Type, "type", type.Name, source.Type));
             foreach (var method in type.GetMethods(Declared).Where(m => !m.IsSpecialName && !m.IsDefined(typeof(CompilerGeneratedAttribute))))
-                actual.Add(new(source.Type + "|" + MethodSignature(method), source.Repo, SourceOf(method), source.Type, "method", method.Name, MethodSignature(method)));
+                actual.Add(new(source.Type + "|" + MethodSignature(method), source.Repo, SourceOf(method), source.Type, "method", method.Name, MethodSignature(method), scope.StartsWith("SCRUM-245") ? ClrIdentity(method) : null));
             foreach (var ctor in type.GetConstructors(Declared).Where(c => !c.IsStatic && !c.IsDefined(typeof(CompilerGeneratedAttribute))))
-                actual.Add(new(source.Type + "|" + MethodSignature(ctor), source.Repo, SourceOf(ctor), source.Type, "constructor", ".ctor", MethodSignature(ctor)));
+                actual.Add(new(source.Type + "|" + MethodSignature(ctor), source.Repo, SourceOf(ctor), source.Type, "constructor", ".ctor", MethodSignature(ctor), scope.StartsWith("SCRUM-245") ? ClrIdentity(ctor) : null));
             foreach (var property in type.GetProperties(Declared).Where(p => !p.IsDefined(typeof(CompilerGeneratedAttribute))))
-                actual.Add(new(source.Type + "|" + property.Name, source.Repo, source.File, source.Type, "property", property.Name, PropertySignature(property)));
+                actual.Add(new(source.Type + "|" + property.Name, source.Repo, source.File, source.Type, "property", property.Name, PropertySignature(property), scope.StartsWith("SCRUM-245") ? source.Type + "::" + property.Name + ":" + ClrType(property.PropertyType) : null));
             foreach (var tree in trees)
                 foreach (var local in tree.Root.DescendantNodes().OfType<LocalFunctionStatementSyntax>().Where(l => l.Ancestors().OfType<TypeDeclarationSyntax>().First().Identifier.ValueText == type.Name.Split('`')[0]))
                 {
@@ -133,10 +171,15 @@ public sealed class Scrum244DocumentationDiagramsContractTests
                     actual.Add(new(source.Type + "|" + signature, source.Repo, Path.GetRelativePath(Path.Combine(SatelliteRoot, source.Repo), tree.File).Replace('\\', '/'), source.Type, "function", local.Identifier.ValueText, signature));
                 }
         }
-        if (Environment.GetEnvironmentVariable("SCRUM244_EXPORT_SYMBOLS") == "1")
+        if (Environment.GetEnvironmentVariable("SCRUM244_EXPORT_SYMBOLS") == "1" && scope.StartsWith("SCRUM-244"))
         {
             File.WriteAllText(Path.Combine(Root, ".tmp/scrum244-compiled-symbols.json"), JsonSerializer.Serialize(actual, Json));
             return; // Explicit inventory generation only; this is not a validation pass. See 05-Pruebas.md.
+        }
+        if (Environment.GetEnvironmentVariable("SCRUM245_EXPORT_SYMBOLS") == "1" && scope.StartsWith("SCRUM-245"))
+        {
+            File.WriteAllText(Path.Combine(Root, ".tmp/scrum245-compiled-symbols.json"), JsonSerializer.Serialize(actual, Json));
+            return; // Generation only; subsequently run without this environment variable to validate.
         }
         var contract = JsonSerializer.Deserialize<Contract>(File.ReadAllText(path), Json)!;
         var errors = new List<string>();
@@ -144,7 +187,9 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         {
             var from = Resolve(relation.From);
             var to = Resolve(relation.To);
-            var valid = relation.Kind == "implements" ? to.IsAssignableFrom(from) : relation.Kind == "constructor" && from.GetConstructors().Any(c => c.GetParameters().Any(p => p.ParameterType == to));
+            var valid = relation.Kind == "implements" ? to.IsInterface && to.IsAssignableFrom(from)
+                : relation.Kind == "base" ? from.BaseType == to
+                : relation.Kind == "constructor" && from.GetConstructors(Declared).Any(c => c.GetParameters().Any(p => p.ParameterType == to));
             if (!valid) errors.Add($"diagram-contract.json: {relation.From} -> {relation.To}: relación {relation.Kind} inexistente");
         }
         var endpoint = typeof(ControladorCorreo).GetMethod("EnviarAsync")!;
@@ -168,7 +213,9 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         }
         foreach (var symbol in actual)
             if (!contract.Symbols.Contains(symbol)) errors.Add($"{symbol.File}: {symbol.Type}.{symbol.Name}: miembro implementado sin inventariar: {symbol.Signature}");
-        var required = new[] { "01-Casos-De-Uso.md", "02-Secuencia.md", "03-Estados.md", "04-Clases.md", "05-Flujo-Tecnico-Completo.md", "06-Flujo-Series-Instrumento.md", "07-Flujo-Tecnico-ASCII.txt" };
+        var required = scope.StartsWith("SCRUM-245")
+            ? new[] { "01-Casos-De-Uso.md", "02-Secuencia.md", "03-Estados.md", "04-Clases.md", "05-Flujo-Tecnico-Completo.md", "06-Recuperacion.md", "07-Proveedores.md", "08-Configuracion.md", "05-Flujo-Tecnico-Completo.txt" }
+            : new[] { "01-Casos-De-Uso.md", "02-Secuencia.md", "03-Estados.md", "04-Clases.md", "05-Flujo-Tecnico-Completo.md", "06-Flujo-Series-Instrumento.md", "07-Flujo-Tecnico-ASCII.txt" };
         foreach (var file in required)
             if (!contract.Diagrams.Any(d => d.File == "Diagramas/" + file) || !File.Exists(Path.Combine(Docs, "Diagramas", file))) errors.Add($"Diagramas/{file}: diagrama requerido ausente del disco o inventario");
         // Check the actual owner/overload, not a textual method-name match. Signature includes parameter names,
@@ -176,9 +223,16 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         var inventory = File.ReadAllText(Path.Combine(Docs, "07-Inventario-Tecnico.md"));
         foreach (var symbol in contract.Symbols)
             if (!inventory.Contains(symbol.Signature.Replace("|", "&#124;"), StringComparison.Ordinal)) errors.Add($"07-Inventario-Tecnico.md: {symbol.Id}: firma omitida del inventario");
+        if (scope.StartsWith("SCRUM-245"))
+            foreach (var symbol in contract.Symbols)
+                if (!inventory.Split('\n').Any(line => line.StartsWith('|') && line.Contains(symbol.Repo, StringComparison.Ordinal)
+                    && line.Contains(symbol.File, StringComparison.Ordinal) && line.Contains(symbol.Type, StringComparison.Ordinal)
+                    && line.Contains(symbol.Signature.Replace("|", "&#124;"), StringComparison.Ordinal)))
+                    errors.Add($"07-Inventario-Tecnico.md: {symbol.Id}: fila de inventario sin repositorio/archivo/propietario/firma correspondientes");
         Assert.True(errors.Count == 0, string.Join(Environment.NewLine, errors));
         var start = new ProcessStartInfo("node") { WorkingDirectory = Root, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
         start.ArgumentList.Add("Tools/documentation-tests/validate-diagrams.mjs");
+        start.ArgumentList.Add(Docs);
         using var process = Process.Start(start)!;
         var output = process.StandardOutput.ReadToEndAsync();
         var error = process.StandardError.ReadToEndAsync();

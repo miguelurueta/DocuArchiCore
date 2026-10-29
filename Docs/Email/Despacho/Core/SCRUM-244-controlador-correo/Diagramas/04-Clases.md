@@ -18,6 +18,7 @@ classDiagram
   class code_ServicioColaCorreo["ServicioColaCorreo [code]"]
   class code_IMessageBus["IMessageBus [code]"]
   class code_MessageBus["MessageBus [code]"]
+  class code_AzureServiceBusMessageBus["AzureServiceBusMessageBus [code]"]
   class code_IIdempotencyKeyFactory["IIdempotencyKeyFactory [code]"]
   class code_IdempotencyKeyFactory["IdempotencyKeyFactory [code]"]
   class code_SolicitudEnvioCorreoDto["SolicitudEnvioCorreoDto [code]"]
@@ -28,6 +29,7 @@ code_ServicioDespachoCorreo ..|> code_IServiceDespachoCorreo
 code_RepositorioCorreo ..|> code_IRepositorioCorreo
 code_ServicioColaCorreo ..|> code_IServicioColaCorreo
 code_MessageBus ..|> code_IMessageBus
+code_AzureServiceBusMessageBus ..|> code_IMessageBus
 code_IdempotencyKeyFactory ..|> code_IIdempotencyKeyFactory
 code_ClaimValidationService ..|> code_IClaimValidationService
 code_ControladorCorreo --> code_IServiceDespachoCorreo
@@ -59,6 +61,7 @@ code_ServicioColaCorreo --> code_EmailQueueMessageV1
 | code_ServicioColaCorreo | MiApp.Services | `Service/Email/Queue/ServicioColaCorreo.cs` | `MiApp.Services.Service.Email.Queue.ServicioColaCorreo` |
 | code_IMessageBus | MiApp.Services | `Service/Email/Queue/IMessageBus.cs` | `MiApp.Services.Service.Email.Queue.IMessageBus` |
 | code_MessageBus | MiApp.Services | `Service/Email/Queue/MessageBus.cs` | `MiApp.Services.Service.Email.Queue.MessageBus` |
+| code_AzureServiceBusMessageBus | MiApp.Services | `Service/Email/Queue/AzureServiceBusMessageBus.cs` | `MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus` |
 | code_IIdempotencyKeyFactory | MiApp.Services | `Service/Email/IIdempotencyKeyFactory.cs` | `MiApp.Services.Service.Email.IIdempotencyKeyFactory` |
 | code_IdempotencyKeyFactory | MiApp.Services | `Service/Email/IdempotencyKeyFactory.cs` | `MiApp.Services.Service.Email.IdempotencyKeyFactory` |
 | code_SolicitudEnvioCorreoDto | MiApp.DTOs | `DTOs/Email/Core/SolicitudEnvioCorreoDto.cs` | `MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto` |

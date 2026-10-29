@@ -1,27 +1,30 @@
 {
-  "basis": "Clean main snapshots pinned by build-manifest.json",
+  "date": "2026-10-21",
+  "basis": "Checkouts locales; hashes incluyen cambios sin commit. No certifica main ni producci?n.",
   "repositories": [
     {
       "repo": "DocuArchi.Api",
-      "head": "5562b04e55d19645d8d3e8415682023a2201c6ca",
+      "branch": "scrum-242-despacho-correo",
+      "head": "42441993d8b61d10247dcd931e74092076520647",
       "files": [
         {
           "path": "Controllers/Email/Despacho/ControladorCorreo.cs",
-          "sha256": "0c56c146901ee1606c2196e8141dc7cf0e748e10679390cd35fab8c7fd95a9a0"
+          "sha256": "1891b091f0008a5e5d7d26cea823a32929764c3a1e68c0836d1c4c88ea51432b"
         },
         {
           "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
-          "sha256": "12982554245ffedcf1fce6354730f23220eaa250362d1f6e2d0fb1c3de44a75e"
+          "sha256": "fb11064aed21eac3c24452aae7cf90459340bd4be2a120b87f6c2cc2ea5b3e25"
         }
       ]
     },
     {
       "repo": "MiApp.DTOs",
-      "head": "441c0741f57bc83124a964c37c664148fa1baf24",
+      "branch": "main",
+      "head": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
       "files": [
         {
           "path": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
-          "sha256": "54095b612a5837a05f11e0b9c9dfedc780ebd265794342c15abea2eced6ef92b"
+          "sha256": "67134b8954f7267606af873c7b3e1be509a02b8af19e6fc5ae3efa487dccbc3d"
         },
         {
           "path": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
@@ -29,11 +32,11 @@
         },
         {
           "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
-          "sha256": "638d43e62ee9ce750507cb1f01d8c75be69b865952d2fe71d4389b1f41cdb4c3"
+          "sha256": "43003b36ed4e122bb03a904544f08d162c3e6efa2f06f8f49c998dd9a7d669a9"
         },
         {
           "path": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
-          "sha256": "0dcff1716c41359e4041cd8876d3b37706806d1159f02b30da2324ec8571a7e5"
+          "sha256": "149f7887c5d0b8dc3d28b5f100c384a0dd9e49e0c0585721010477fa3a9bf14b"
         },
         {
           "path": "DTOs/Errors/AppError.cs",
@@ -47,11 +50,12 @@
     },
     {
       "repo": "MiApp.Models",
-      "head": "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+      "branch": "main",
+      "head": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
       "files": [
         {
           "path": "Models/Email/RaEmailConfiguracionEmpresa.cs",
-          "sha256": "e5aa2e151bc09141d03fdfdcad539ece82053bc8bef10cc249f2e65e6bc81408"
+          "sha256": "ef84e41be05678d0d649b9373424f871a1172c7f2717e94f7d219bfda16b0bde"
         },
         {
           "path": "Models/Email/RaEmailEstado.cs",
@@ -81,19 +85,24 @@
     },
     {
       "repo": "MiApp.Repository",
-      "head": "04286b33f26f200c4bc24457483e17a1a141e834",
+      "branch": "scrum-242-despacho-correo",
+      "head": "496ea91962cbe629c120d041d9d2a4d7dce17266",
       "files": [
         {
           "path": "Repositorio/Email/IRepositorioCorreo.cs",
-          "sha256": "bfce4e307fb9d5e40113c2f410d66d855c9690f482016ded2f4a26ec6dc485ad"
+          "sha256": "dc34f49826b5e0fc50503307bb1bdb59cf1ad93c23fa249663e7d02fd6c2d056"
         },
         {
           "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
-          "sha256": "22acd98b00c019ca662cc391637882027232f8b05fa190a4132f820e9e29b5e1"
+          "sha256": "6e8cacc7b257b42af1d78c6e6872021a5e44e77b9a80c64d2ed78fe6f332e0f2"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
+          "sha256": "c8cee84d34e76b9bc78fec749b73ccdcbdeb7fc2df6545241d026c9b27dbf233"
         },
         {
           "path": "Repositorio/Email/RepositorioCorreo.Remitentes.cs",
-          "sha256": "330ae9d20d4f8b5c023080ede2e703da614024bc86b62b2c8973b1ed6294edba"
+          "sha256": "d9471ea059d9af72273f0062ecd75bff0b6654038fcbd2c9014e500f2a97399d"
         },
         {
           "path": "Repositorio/Email/RepositorioCorreo.Transactions.cs",
@@ -107,43 +116,52 @@
     },
     {
       "repo": "MiApp.Services",
-      "head": "25097a8fdcb182d774304420d61d977d3178c1e5",
+      "branch": "scrum-242-despacho-correo",
+      "head": "bc98950867998efef44a154c6de5595f5ce24bc6",
       "files": [
         {
           "path": "Service/Email/EmailDispatchOptions.cs",
-          "sha256": "9395e1bf11673ae8fba4fd65dad902ebe301dcea2f286333dea81cd4399f3a35"
+          "sha256": "b41f97d0433e564134b2ac2f78664e59025eca448e93e39e6f1fa55e76710292"
+        },
+        {
+          "path": "Service/Email/IEmailRecipientExistenceValidator.cs",
+          "sha256": "37692dc1a8617826cb7a5e81669646ffe3ed43cfe12881b589e5865d80c5a816"
         },
         {
           "path": "Service/Email/IIdempotencyKeyFactory.cs",
-          "sha256": "0a8919534257a4d3503d08a4231a8a322e6ab0d8d657f9d56b9d1e53e35e34ac"
+          "sha256": "7ebafe5debb6011ee42bbeba9ae6ca9edb3b37a14e3305d6a0dd2bf74ca035b7"
         },
         {
           "path": "Service/Email/IServiceDespachoCorreo.cs",
-          "sha256": "e01653725566e9358b52d7327b3d6c20ad9b8f1078921e52cbdb232c09ef0201"
+          "sha256": "ffde66267926087b5c7130187454a4fe6625da6af91fbeec276f71987a05a2e6"
         },
         {
           "path": "Service/Email/IdempotencyKeyFactory.cs",
-          "sha256": "0d50a113c8b9defa31fc60ba3ff39d59b54dacdb10c42646b67d39d171324898"
+          "sha256": "b70d81ed48e5e5e82bfd4a7dbb208c52e1df7ffc673ccd759112934b01625e7b"
+        },
+        {
+          "path": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+          "sha256": "c6556a98a81266d8ab147005f758867cb7eb15cb9d8de130b1b1229818d02b94"
         },
         {
           "path": "Service/Email/Queue/IMessageBus.cs",
-          "sha256": "c4aa492af2f1f00d463e3384f9fc81f5116a2627cc870ae317fb514cb496bca5"
+          "sha256": "9afc5553bb5ffded9c1dddda4939cb70028a31cbb5615ee8e2cf9d64b74f92d8"
         },
         {
           "path": "Service/Email/Queue/IServicioColaCorreo.cs",
-          "sha256": "b5d855b2ed5ca05fb4f7f52a7bf54466f5131c1b445024df45cf26b1f362b113"
+          "sha256": "160de69f51fcad2acff58e95d1e982e5cc30795f232e27330d06c47f57f4d342"
         },
         {
           "path": "Service/Email/Queue/MessageBus.cs",
-          "sha256": "edf92730c6bebec8e0766d576890eeed8309077fd314d058e48cac076d8eede7"
+          "sha256": "f5a09d6d50acd625b3c9f3f0d0d6a228f7c729befca9b04e3af7496671e25035"
         },
         {
           "path": "Service/Email/Queue/ServicioColaCorreo.cs",
-          "sha256": "b13b017bd107cec6e96e36370698170b086437cde0cfe788d4d008140242f4da"
+          "sha256": "235a41d27aabecd7780966130506fa9da3831339d40ed4c63e22689c773284a8"
         },
         {
           "path": "Service/Email/ServicioDespachoCorreo.cs",
-          "sha256": "be557a165597a93030f3f8b1b0d5648abcfa2b85989c917e6881079a0cdc2c61"
+          "sha256": "138e686647dbe791173e2c9c8e1625956bccf31d80b2522b58755886df19a7b0"
         },
         {
           "path": "Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs",

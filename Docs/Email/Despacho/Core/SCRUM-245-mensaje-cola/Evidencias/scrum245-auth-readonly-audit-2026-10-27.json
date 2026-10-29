@@ -1,0 +1,73 @@
+{
+  "issue": "SCRUM-245",
+  "startedAt": "2026-10-27T22:41:10.9999234Z",
+  "finishedAt": "2026-10-27T22:41:19.5799319Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "readOnly": true,
+  "findings": [
+    {
+      "module": 12,
+      "company": 2,
+      "active": true,
+      "moduleType": "GESTOR DOCUMENTAL",
+      "databaseAlias": "da"
+    },
+    {
+      "alias": "da",
+      "connected": true,
+      "relevantTables": [
+        "remit_dest_interno",
+        "usuarios"
+      ],
+      "selectedForModule12": true
+    },
+    {
+      "alias": "wf",
+      "connected": true,
+      "relevantTables": [
+        "usuario_workflow"
+      ],
+      "selectedForModule12": false
+    },
+    {
+      "alias": "wfr",
+      "connected": false,
+      "diagnostic": "CONNECTION_OR_READ_FAILED"
+    },
+    {
+      "alias": "da",
+      "totalAccounts": 78,
+      "sampleLimit": 200,
+      "sampledAccounts": 78,
+      "completeTableCoverage": true,
+      "cohorts": [
+        {
+          "stateCode": 1,
+          "sampledAccounts": 75,
+          "emptyCipher": 1,
+          "invalidBase64": 0,
+          "automaticDecryptSuccess": 74,
+          "exactLegacyDecryptSuccess": 74,
+          "alternateLegacyVariantOnly": 0,
+          "unsupportedCipher": 0
+        },
+        {
+          "stateCode": 0,
+          "sampledAccounts": 3,
+          "emptyCipher": 0,
+          "invalidBase64": 0,
+          "automaticDecryptSuccess": 3,
+          "exactLegacyDecryptSuccess": 3,
+          "alternateLegacyVariantOnly": 0,
+          "unsupportedCipher": 0
+        }
+      ],
+      "userNamesReported": false,
+      "encryptedValuesReported": false,
+      "plaintextReported": false
+    }
+  ],
+  "limitation": "Bounded aggregate audit (maximum 200 accounts); does not identify the account from prior interactive login and does not authenticate or change any account."
+}

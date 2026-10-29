@@ -1,7 +1,9 @@
-# Observabilidad
+# Observabilidad verificada
 
-Controlador: ActivitySource MiApp.Email.Controller, operación EmailController.RequestDispatch; tags request_id, x_request_id, correlation_id y metaStatus al retornar el servicio. Cancelación marca EMAIL_CANCELLED y se propaga. No hay durationMs ni tags codigo_proceso/numero_radicado en este controlador.
+ControladorCorreo utiliza ActivitySource `MiApp.Email.Controller`, operación `EmailController.RequestDispatch`, tags request_id, x_request_id, correlation_id y metaStatus cuando retorna el servicio. Los rechazos tempranos no asignan todos esos tags; la cancelación marca EMAIL_CANCELLED y se propaga. No hay medición explícita durationMs ni tags codigo_proceso/numero_radicado en este controlador.
 
-ServicioDespachoCorreo registra requestId, stage, errorCode, metaStatus y duración en finally; añade email.message_id tras persistencia. ServicioColaCorreo registra identificadores de cola. Ver firmas y fuentes en inventario.
+ServicioDespachoCorreo utiliza ActivitySource `MiApp.Email.Service`, operación `EmailService.RequestDispatch`; registra requestId, stage, errorCode, metaStatus y duración mediante Stopwatch en finally. Tras persistir añade email.message_id. ServicioColaCorreo utiliza `MiApp.Email.Queue`/`EmailQueue.Publish` y tags de identificadores, cola, proceso y radicado.
 
-LogError(ex, ...) entrega el objeto Exception al logger. La respuesta no devuelve ex.Message, pero no se certifica sanitización de sinks, exportadores o retención. x-request-id procede del cliente y no tiene validación específica de controles/longitud en la acción. Estos riesgos no se corrigen modificando lógica en esta entrega.
+El controlador llama `logger.LogError(ex, ...)`: entrega el objeto Exception al logger junto con requestId, xRequestId y errorCode. La respuesta no expone ex.Message, pero no corresponde afirmar que las excepciones nunca se registran o que el sink las sanitiza. x-request-id procede del cliente y no tiene validación específica de longitud/controles en este método. No se modifica este comportamiento.
+
+No se inspeccionaron configuración de exportadores, sinks ni retención de logs de producción. Las pruebas de documentación validan símbolos y firmas, no captura real de trazas ni ausencia de datos sensibles en cada dependencia.

@@ -9,12 +9,9 @@ namespace EmailRepository.Tests;
 /// <summary>Prueba HTTP opt-in contra una instancia real de DocuArchi.Api.</summary>
 public sealed class Scrum244ApiE2eTests
 {
-    [Fact]
+    [LiveEmailApiFact]
     public async Task EnviarCorreo_EndpointReal_PropagaTrazabilidad()
     {
-        if (!string.Equals(Environment.GetEnvironmentVariable("SCRUM_244_E2E_RUN"), "1", StringComparison.Ordinal))
-            return;
-
         var baseUrl = Environment.GetEnvironmentVariable("SCRUM_244_E2E_BASE_URL");
         var token = Environment.GetEnvironmentVariable("SCRUM_244_E2E_BEARER_TOKEN");
         Assert.False(string.IsNullOrWhiteSpace(baseUrl), "Defina SCRUM_244_E2E_BASE_URL.");
@@ -33,7 +30,7 @@ public sealed class Scrum244ApiE2eTests
             IdEntidadNegocio = "E2E-001",
             CorrelationId = correlationId,
             IdempotencyKey = "e2e-scrum-244-idempotency",
-            FromEmail = "e2e@test.local",
+            FromEmail = null, // Select the single active sender of the authenticated company.
             To = [new CorreoDestinatarioDto { Email = "e2e@test.local", Name = "E2E" }],
             Subject = "SCRUM-244 E2E",
             TextBody = "Prueba automatizada"
@@ -46,5 +43,14 @@ public sealed class Scrum244ApiE2eTests
         Assert.NotNull(result?.data);
         Assert.Equal(correlationId, result!.data!.CorrelationId);
         Assert.False(string.IsNullOrWhiteSpace(result.data.MessageId));
+    }
+}
+
+public sealed class LiveEmailApiFactAttribute : FactAttribute
+{
+    public LiveEmailApiFactAttribute()
+    {
+        if (!string.Equals(Environment.GetEnvironmentVariable("SCRUM_244_E2E_RUN"), "1", StringComparison.Ordinal))
+            Skip = "HTTP E2E requiere API activa y credenciales mediante SCRUM_244_E2E_RUN.";
     }
 }

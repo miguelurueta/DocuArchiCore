@@ -1,0 +1,35 @@
+{
+  "issue": "SCRUM-245",
+  "test": "production_consumer_with_simulated_repository_and_provider",
+  "runId": "scrum245-consumer-5455552e28cf4452bac2c17425255c6a",
+  "startedAt": "2026-10-27T22:05:12.050769Z",
+  "finishedAt": "2026-10-27T22:05:16.4112135Z",
+  "stage": "completed",
+  "success": true,
+  "errorCode": null,
+  "failureReason": null,
+  "checks": [
+    "empty_isolated_queue_and_dlq",
+    "production_consumer_persists_sent_before_ack",
+    "production_consumer_retries_then_succeeds",
+    "production_consumer_exhausts_two_attempts_and_deadletters"
+  ],
+  "attemptedMessageIds": [
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-success",
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-retry",
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-exhaust"
+  ],
+  "removedMessageIds": [
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-success",
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-retry",
+    "scrum245-consumer-5455552e28cf4452bac2c17425255c6a-exhaust"
+  ],
+  "potentialResidualIds": [],
+  "realBroker": true,
+  "productionConsumer": true,
+  "repositorySimulated": true,
+  "providerSimulated": true,
+  "databaseUsed": false,
+  "emailSentByProbe": false,
+  "limitation": "No authenticated HTTP, real MySQL-to-Azure recovery, provider delivery or provider idempotency under uncertain persistence outcomes."
+}

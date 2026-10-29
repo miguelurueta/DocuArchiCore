@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5d746673-1292-4017-84cc-c22d4ab476c9" name="Melissa Urueta@MELISSAURUETA 2026-10-28 09:03:10" runUser="MelissaUrueta\Melissa Urueta" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-28T09:03:10.4137084-05:00" queuing="2026-10-28T09:03:10.4137089-05:00" start="2026-10-28T09:03:04.9303042-05:00" finish="2026-10-28T09:03:10.4306664-05:00" />
+  <TestSettings name="default" id="98bf5bb9-408f-4dff-b33e-48cd99671675">
+    <Deployment runDeploymentRoot="Melissa_Urueta_MELISSAURUETA_2026-10-28_09_03_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3186c7ef-c7bf-4e0e-838f-080f47b9de09" testId="f14fce32-9e3b-961f-4612-1aed87630454" testName="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0022504" startTime="2026-10-28T09:03:10.0047564-05:00" endTime="2026-10-28T09:03:10.0047569-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3186c7ef-c7bf-4e0e-838f-080f47b9de09">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender) in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 50&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0d685dae-b62e-419a-8ab8-d84e95849932" testId="98213ff5-3f2f-6b3d-cae6-1d882dfbad47" testName="EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication" computerName="MELISSAURUETA" duration="00:00:00.2483670" startTime="2026-10-28T09:03:10.2561965-05:00" endTime="2026-10-28T09:03:10.2561972-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d685dae-b62e-419a-8ab8-d84e95849932">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Filter not matched in collection&#xD;
+Collection: [AppError { Code = "EMAIL_SERVICE_ERROR", Field = null, Message = "Solicitud de correo no completada.", Type = "EmailDispatch", UserMessage = "Revise la solicitud o contacte soporte con el iden"··· }]</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication() in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 75&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1ef5a9a3-eff4-49ce-81bb-e60471eb5b20" testId="4123dc8c-bd51-81be-300a-b22c802188c5" testName="EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration" computerName="MELISSAURUETA" duration="00:00:00.0721511" startTime="2026-10-28T09:03:09.9974531-05:00" endTime="2026-10-28T09:03:09.9974538-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ef5a9a3-eff4-49ce-81bb-e60471eb5b20">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "company-selected@example.invalid"&#xD;
+Actual:   "global@example.invalid"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration() in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 41&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c1fd61c2-71ab-4152-acad-25a069093626" testId="2b313908-a50a-9b30-7533-9df4332094b5" testName="EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender" computerName="MELISSAURUETA" duration="00:00:00.9270638" startTime="2026-10-28T09:03:09.9370317-05:00" endTime="2026-10-28T09:03:09.9370732-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1fd61c2-71ab-4152-acad-25a069093626">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender() in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 59&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2707069d-8f24-48e1-91c4-f3a0c7387485" testId="6d4d0d21-d22c-7f86-3afa-3f6ded45776d" testName="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;sender@example.invalid\r\nInjected: yes&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0040330" startTime="2026-10-28T09:03:10.0021858-05:00" endTime="2026-10-28T09:03:10.0021864-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2707069d-8f24-48e1-91c4-f3a0c7387485">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender) in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 50&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c7347feb-cdcc-4968-85d6-33b00271717c" testId="cb6c24df-4128-8b93-c0e5-fd0e0acbed8a" testName="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;invalid-address&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0021553" startTime="2026-10-28T09:03:10.0077690-05:00" endTime="2026-10-28T09:03:10.0077696-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7347feb-cdcc-4968-85d6-33b00271717c">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender) in C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs:line 50&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="2b313908-a50a-9b30-7533-9df4332094b5">
+      <Execution id="c1fd61c2-71ab-4152-acad-25a069093626" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender" />
+    </UnitTest>
+    <UnitTest name="EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="98213ff5-3f2f-6b3d-cae6-1d882dfbad47">
+      <Execution id="0d685dae-b62e-419a-8ab8-d84e95849932" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication" />
+    </UnitTest>
+    <UnitTest name="EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="4123dc8c-bd51-81be-300a-b22c802188c5">
+      <Execution id="1ef5a9a3-eff4-49ce-81bb-e60471eb5b20" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="AcsUsesPersistedSenderInsteadOfGlobalConfiguration" />
+    </UnitTest>
+    <UnitTest name="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;invalid-address&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="cb6c24df-4128-8b93-c0e5-fd0e0acbed8a">
+      <Execution id="c7347feb-cdcc-4968-85d6-33b00271717c" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="InvalidPersistedSenderNeverFallsBackToGlobalSender" />
+    </UnitTest>
+    <UnitTest name="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="f14fce32-9e3b-961f-4612-1aed87630454">
+      <Execution id="3186c7ef-c7bf-4e0e-838f-080f47b9de09" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="InvalidPersistedSenderNeverFallsBackToGlobalSender" />
+    </UnitTest>
+    <UnitTest name="EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: &quot;sender@example.invalid\r\nInjected: yes&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="6d4d0d21-d22c-7f86-3afa-3f6ded45776d">
+      <Execution id="2707069d-8f24-48e1-91c4-f3a0c7387485" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailFinalReviewRegressionTests" name="InvalidPersistedSenderNeverFallsBackToGlobalSender" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f14fce32-9e3b-961f-4612-1aed87630454" executionId="3186c7ef-c7bf-4e0e-838f-080f47b9de09" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="98213ff5-3f2f-6b3d-cae6-1d882dfbad47" executionId="0d685dae-b62e-419a-8ab8-d84e95849932" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4123dc8c-bd51-81be-300a-b22c802188c5" executionId="1ef5a9a3-eff4-49ce-81bb-e60471eb5b20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b313908-a50a-9b30-7533-9df4332094b5" executionId="c1fd61c2-71ab-4152-acad-25a069093626" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d4d0d21-d22c-7f86-3afa-3f6ded45776d" executionId="2707069d-8f24-48e1-91c4-f3a0c7387485" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb6c24df-4128-8b93-c0e5-fd0e0acbed8a" executionId="c7347feb-cdcc-4968-85d6-33b00271717c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="6" executed="6" passed="0" failed="6" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.92]   Discovering: EmailRepository.Tests&#xD;
+[xUnit.net 00:00:02.07]   Discovered:  EmailRepository.Tests&#xD;
+[xUnit.net 00:00:02.08]   Starting:    EmailRepository.Tests&#xD;
+[xUnit.net 00:00:03.13]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:03.13]       Expected: True&#xD;
+[xUnit.net 00:00:03.13]       Actual:   False&#xD;
+[xUnit.net 00:00:03.13]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.14]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(59,0): at EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender()&#xD;
+[xUnit.net 00:00:03.14]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.20]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:03.20]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:03.20]       Expected: "company-selected@example.invalid"&#xD;
+[xUnit.net 00:00:03.20]       Actual:   "global@example.invalid"&#xD;
+[xUnit.net 00:00:03.20]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:03.20]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.20]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(41,0): at EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration()&#xD;
+[xUnit.net 00:00:03.20]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.20]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:03.20]       Expected: False&#xD;
+[xUnit.net 00:00:03.20]       Actual:   True&#xD;
+[xUnit.net 00:00:03.20]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.20]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(50,0): at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender)&#xD;
+[xUnit.net 00:00:03.20]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.21]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:03.21]       Expected: False&#xD;
+[xUnit.net 00:00:03.21]       Actual:   True&#xD;
+[xUnit.net 00:00:03.21]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.21]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(50,0): at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender)&#xD;
+[xUnit.net 00:00:03.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.21]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:03.21]       Expected: False&#xD;
+[xUnit.net 00:00:03.21]       Actual:   True&#xD;
+[xUnit.net 00:00:03.21]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.21]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(50,0): at EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(String sender)&#xD;
+[xUnit.net 00:00:03.21]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.46]       Assert.Contains() Failure: Filter not matched in collection&#xD;
+[xUnit.net 00:00:03.46]       Collection: [AppError { Code = "EMAIL_SERVICE_ERROR", Field = null, Message = "Solicitud de correo no completada.", Type = "EmailDispatch", UserMessage = "Revise la solicitud o contacte soporte con el iden"··· }]&#xD;
+[xUnit.net 00:00:03.46]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.46]         C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\EmailFinalReviewRegressionTests.cs(75,0): at EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication()&#xD;
+[xUnit.net 00:00:03.46]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.47]   Finished:    EmailRepository.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:09.9302576-05:00">
+        <Text>[xUnit.net 00:00:03.13]     EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:09.9976053-05:00">
+        <Text>[xUnit.net 00:00:03.20]     EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:10.0024427-05:00">
+        <Text>[xUnit.net 00:00:03.20]     EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: "sender@example.invalid\r\nInjected: yes") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:10.0048778-05:00">
+        <Text>[xUnit.net 00:00:03.21]     EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: "") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:10.0080082-05:00">
+        <Text>[xUnit.net 00:00:03.21]     EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: "invalid-address") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MELISSAURUETA" outcome="Error" timestamp="2026-10-28T09:03:10.2563414-05:00">
+        <Text>[xUnit.net 00:00:03.46]     EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

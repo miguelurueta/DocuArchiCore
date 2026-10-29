@@ -12,6 +12,14 @@ globalThis.document = window.document;
 const { default: mermaid } = await import('mermaid');
 mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
 const errors = [];
+// Independent required list: deleting both file and manifest entry must still fail.
+if (manifest.documentationScope === 'SCRUM-245') {
+  for (const file of ['01-Casos-De-Uso.md', '02-Secuencia.md', '03-Estados.md', '04-Clases.md',
+    '05-Flujo-Tecnico-Completo.md', '06-Recuperacion.md', '07-Proveedores.md', '08-Configuracion.md', '05-Flujo-Tecnico-Completo.txt']) {
+    if (!manifest.diagrams.some(d => d.file === 'Diagramas/' + file))
+      errors.push(`Diagramas/${file}: diagrama requerido ausente del inventario`);
+  }
+}
 for (const item of manifest.diagrams) {
   const file = path.join(docs, item.file);
   if (!fs.existsSync(file)) { errors.push(`${item.file}: archivo requerido ausente`); continue; }
@@ -19,6 +27,10 @@ for (const item of manifest.diagrams) {
   for (const symbolId of item.textSymbols ?? []) {
     const symbol = manifest.symbols.find(s => s.id === symbolId);
     if (!symbol || !text.includes(symbol.signature)) errors.push(`${item.file}: ${symbolId}: referencia textual ausente o inconsistente`);
+  }
+  if (item.kind === 'text') {
+    for (const marker of item.textMarkers ?? [])
+      if (!text.includes(marker)) errors.push(`${item.file}: ${marker}: elemento requerido del esquema textual ausente`);
   }
   const blocks = [...text.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)];
   if (item.file.endsWith('.md') && blocks.length !== 1) errors.push(`${item.file}: se requiere exactamente un bloque Mermaid cerrado`);
@@ -45,6 +57,24 @@ for (const item of manifest.diagrams) {
       if (!symbol || !text.includes(call.line) || !call.line.endsWith(': ' + symbol.signature)) errors.push(`${item.file}: ${call.symbol}: llamada ausente o firma inconsistente`);
       const owner = item.nodes.find(n => n.id === call.owner);
       if (!owner || manifest.symbols.find(s => s.id === owner.symbol)?.type !== symbol?.type || !call.line.includes('>' + call.owner + ':')) errors.push(`${item.file}: ${call.symbol}: propietario de llamada incorrecto`);
+    }
+    // Class edges must be backed by a relationship checked against compiled metadata.
+    if (item.edges) {
+      for (const edge of item.edges) {
+        const from = item.nodes.find(n => n.id === edge.from);
+        const to = item.nodes.find(n => n.id === edge.to);
+        const fromType = manifest.symbols.find(s => s.id === from?.symbol)?.type;
+        const toType = manifest.symbols.find(s => s.id === to?.symbol)?.type;
+        const arrow = { implements: '..|>', base: '--|>', constructor: '-->' }[edge.kind];
+        const line = `${edge.from} ${arrow} ${edge.to}`;
+        if (!arrow || !block.split('\n').some(l => l.trim() === line)
+            || !manifest.relations.some(r => r.from === fromType && r.to === toType && r.kind === edge.kind))
+          errors.push(`${item.file}: ${line}: relacion sin respaldo estructural`);
+      }
+      for (const line of block.split('\n').map(l => l.trim()).filter(l => /\s(?:-->|\.\.\|>|--\|>)\s/.test(l))) {
+        if (!item.edges.some(e => line === `${e.from} ${{ implements: '..|>', base: '--|>', constructor: '-->' }[e.kind]} ${e.to}`))
+          errors.push(`${item.file}: ${line}: relacion no inventariada`);
+      }
     }
     const declared = new Set(actual.keys());
     for (const match of block.matchAll(/\b(?:code|external|concept)_\w+\b/g)) if (!declared.has(match[0])) errors.push(`${item.file}: ${match[0]}: nodo sin declaración`);
