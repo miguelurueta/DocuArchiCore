@@ -30,3 +30,21 @@ Las evidencias Azure anteriores se reutilizan, no se presentan como nueva ejecuc
 Revision final, revalidacion local y PR documental propios pendientes de registrar antes de cerrar Jira. El PR #583 conserva la planificacion historica; solo se sustituira al quedar publicado su contenido conciliado, preservando su rama y trazabilidad.
 
 La sintaxis invalida detectada durante la conciliacion fue corregida antes de publicar. Los resultados finales estan en 05-Pruebas.md; no se afirma CI remota propia antes de verificar su ejecucion.
+
+## UC-242-01 - Solicitar despacho
+
+Actor: consumidor interno; el Controller existente de SCRUM-244/245 es uno de sus consumidores. Entrada: IServiceDespachoCorreo.SolicitarEnvioAsync, firma principal de cuatro parametros; endpoint nuevo: No aplica.
+
+Precondiciones: solicitud y opciones validas, empresa positiva de contexto confiable, alias autorizado que corresponda a la base configurada y catalogos/remitente activos. Flujo: validar entrada -> consultar proceso/proveedor/tipo -> resolver remitente empresarial -> construir snapshot y clave -> consultar reserva -> transaccion de tres entidades -> publicar sobre persistido -> retornar AppResponses<RespuestaEnvioCorreoDto>.
+
+Alternativas: una reserva equivalente devuelve IDs/estado originales sin nuevas escrituras ni publicacion; contenido incompatible devuelve EMAIL_IDEMPOTENCY_CONFLICT; perdedor de UNIQUE recupera al ganador confirmado. Empresa ausente, alias no soportado, contenido o cualquier destinatario invalido rechazan antes de efectos. Catalogos/trazabilidad/remitente invalidos terminan antes de escribir. Error de repositorio/ID no confirmado impide publicar. Error de publicacion tras commit devuelve EMAIL_QUEUE_PUBLISH_ERROR con identidad y recuperacion requerida; cancelacion propaga OperationCanceledException sin afirmar rollback de un commit ya confirmado.
+
+Resultado: operacion aceptada/publicada o replay con identidad estable; no implica correo entregado. Los codigos HTTP pertenecen al Controller, no a este servicio interno. Fuentes y pruebas: ServicioDespachoCorreo, IRepositorioCorreo, IIdempotencyKeyFactory, IServicioColaCorreo y filas correspondientes de la matriz anterior.
+
+## UC-242-02 - Consultar estados
+
+Actor: consumidor interno. Entrada: IServiceDespachoCorreo.ConsultarEstadosAsync(messageId: string, defaultDbAlias: string, ct: CancellationToken), retorno Task<AppResponses<IReadOnlyList<RaEmailEstado>>>; endpoint HTTP: No aplica.
+
+Precondiciones: el consumidor entrega alias autorizado y MessageId; se validan presencia, longitud y controles. Este metodo no recibe empresa ni compara el alias con DefaultDbAlias; no atribuirle controles adicionales de alcance.
+
+Flujo: validar -> IRepositorioCorreo.ObtenerEstadosPorMessageIdAsync -> devolver datos o lista vacia cuando data es null. Alternativas: entrada invalida devuelve EMAIL_REQUEST_INVALID; fallo de consulta/excepcion no cancelacion devuelve EMAIL_REPOSITORY_ERROR sanitizado; cancelacion se propaga. Resultado: solo lectura, sin escrituras, publicacion ni cambio de estado. Prueba: StateQueryIsReadOnly.
