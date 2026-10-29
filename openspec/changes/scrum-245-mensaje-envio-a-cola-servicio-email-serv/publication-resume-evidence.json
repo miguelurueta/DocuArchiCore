@@ -1,0 +1,215 @@
+{
+  "issueKey": "SCRUM-245",
+  "changeName": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+  "resume": true,
+  "readOnly": true,
+  "flowRunId": "26f76cf2f45046b1b41d2a5dc0c354d2",
+  "operationalSnapshot": {
+    "capturedAtUtc": "2026-10-28T23:11:30.5350581Z",
+    "repos": [
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "action": "not_required",
+        "pr": "n/a",
+        "prNumber": null,
+        "remoteState": "not_required",
+        "headSha": "",
+        "mergeSha": "",
+        "mergedAtUtc": "",
+        "validationMode": "not_required",
+        "checks": [],
+        "nextAction": "No functional PR is required for this repository."
+      },
+      {
+        "repo": "DocuArchiCore.Web",
+        "action": "not_required",
+        "pr": "n/a",
+        "prNumber": null,
+        "remoteState": "not_required",
+        "headSha": "",
+        "mergeSha": "",
+        "mergedAtUtc": "",
+        "validationMode": "not_required",
+        "checks": [],
+        "nextAction": "No functional PR is required for this repository."
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/203",
+        "prNumber": 203,
+        "remoteState": "closed",
+        "headSha": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
+        "mergeSha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+        "mergedAtUtc": "2026-10-28T22:21:58Z",
+        "validationMode": "repo_build",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/40758380627/job/123133901980"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/40758380627/job/123133851656"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      },
+      {
+        "repo": "MiApp.Models",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/MiApp.Models/pull/138",
+        "prNumber": 138,
+        "remoteState": "closed",
+        "headSha": "0e9d597283226063b0a78cc607a953beaac04341",
+        "mergeSha": "b357236513cc4d8e2553fc1ebd681681582e3572",
+        "mergedAtUtc": "2026-10-28T22:19:13Z",
+        "validationMode": "repo_build",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40758366977/job/123133862921"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40758366977/job/123133811956"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      },
+      {
+        "repo": "MiApp.Repository",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/217",
+        "prNumber": 217,
+        "remoteState": "closed",
+        "headSha": "d89aa585d812b36c2e0733bbd993ab26050edd64",
+        "mergeSha": "4601184852f87a909e9200c278bc9207d9c4577b",
+        "mergedAtUtc": "2026-10-28T22:22:03Z",
+        "validationMode": "repo_build",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40778350468/job/123133916120"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40778350468/job/123133818429"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      },
+      {
+        "repo": "MiApp.Services",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/MiApp.Services/pull/328",
+        "prNumber": 328,
+        "remoteState": "closed",
+        "headSha": "3a339bc878e71a3ea173279bfc861d3ba6672694",
+        "mergeSha": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+        "mergedAtUtc": "2026-10-28T22:27:57Z",
+        "validationMode": "repo_build",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40778355366/job/123137211696"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/40778355366/job/123137153507"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/255",
+        "prNumber": 255,
+        "remoteState": "closed",
+        "headSha": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
+        "mergeSha": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
+        "mergedAtUtc": "2026-10-28T22:34:25Z",
+        "validationMode": "repo_build",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40778357963/job/123139637528"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40778357963/job/123139573230"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      },
+      {
+        "repo": "DocuArchiCore",
+        "action": "merged",
+        "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
+        "prNumber": 752,
+        "remoteState": "closed",
+        "headSha": "7798c51f9fc41529c65066b91284de8d2c068e7b",
+        "mergeSha": "48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8",
+        "mergedAtUtc": "2026-10-28T23:03:10Z",
+        "validationMode": "full_reconstruct",
+        "checks": [
+          {
+            "name": "CI flow summary",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422/job/123153637400"
+          },
+          {
+            "name": "Validate submitted documentation without heavy build",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422/job/123153541904"
+          },
+          {
+            "name": "Validate immutable unit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422/job/123153541342"
+          },
+          {
+            "name": "Detect immutable validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422/job/123153540482"
+          },
+          {
+            "name": "Immutable validation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422/job/123153540178"
+          }
+        ],
+        "nextAction": "Dependency state is terminal on GitHub."
+      }
+    ]
+  },
+  "status": "ready",
+  "nextAction": "This snapshot is read-only. Use an explicit publish or merge command only after reviewing the reported remote state.",
+  "durationMs": 5793
+}

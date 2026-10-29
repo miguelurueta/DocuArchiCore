@@ -1,6 +1,6 @@
 # Validación documental SCRUM-245 — 2026-10-28
 
-Se revisó la implementación existente antes de documentarla. Alcance: seis repositorios, 61 tipos y 596 símbolos explícitos; ocho diagramas Mermaid y diez casos de uso. La ampliación textual descrita al final agrega un noveno archivo requerido. La cobertura funcional está delimitada en [09-Alcance-y-Casos-De-Uso.md](09-Alcance-y-Casos-De-Uso.md); los modelos de frontera y métodos ajenos al flujo no se declaran funcionalmente cubiertos.
+Se revisó la implementación existente antes de documentarla. Alcance: seis repositorios, 63 tipos y 607 símbolos explícitos; ocho diagramas Mermaid y diez casos de uso. La ampliación textual descrita al final agrega un noveno archivo requerido. La cobertura funcional está delimitada en [09-Alcance-y-Casos-De-Uso.md](09-Alcance-y-Casos-De-Uso.md); los modelos de frontera y métodos ajenos al flujo no se declaran funcionalmente cubiertos.
 
 ## Archivos de documentación y discrepancias corregidas
 
