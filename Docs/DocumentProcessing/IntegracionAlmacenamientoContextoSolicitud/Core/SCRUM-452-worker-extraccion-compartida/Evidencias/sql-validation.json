@@ -1,0 +1,40 @@
+﻿{
+    "issueKey":  "SCRUM-452",
+    "kind":  "isolated_sql_schema_validation",
+    "recordedAtUtc":  "2026-10-28T11:31:12.5791130Z",
+    "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File tests/Sql/StorageProcessingScrum452Sql.Tests.ps1",
+    "serverVersion":  "5.1.37-community",
+    "outcome":  "passed",
+    "failure":  null,
+    "checks":  [
+                   "three_owned_innodb_tables",
+                   "six_restrictive_foreign_keys",
+                   "no_routines_created",
+                   "existing_table_name_is_not_silently_adopted",
+                   "dispatch_key_is_unique",
+                   "one_dispatch_per_intent_file",
+                   "ocr_job_cannot_be_shared_by_reservations",
+                   "orphan_intent_is_rejected",
+                   "referenced_docproc_job_is_retained",
+                   "referenced_ocr_job_is_retained",
+                   "parent_rollback",
+                   "processor_rollback",
+                   "reservation_rollback",
+                   "attempt_number_is_unique",
+                   "effective_policy_history_is_separate",
+                   "admission_snapshot_is_unchanged",
+                   "backfill_operation_key_is_unique",
+                   "checkpoint_compare_and_swap_accepts_current_revision",
+                   "checkpoint_compare_and_swap_rejects_stale_revision",
+                   "checkpoint_survives_new_connection",
+                   "scope_filter_does_not_return_other_base",
+                   "committed_job_references_survive_new_connection",
+                   "verification_script_executes"
+               ],
+    "cleanup":  "owned_database_removed",
+    "limitations":  [
+                        "Minimal preexisting job PK contracts in an owned local test database; no application database migration.",
+                        "Verifies DDL and database constraints only; does not prove worker idempotency, fencing, authorization, HTTP or real OCR/Office execution."
+                    ],
+    "launchCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum452-validate-sql.ps1"
+}

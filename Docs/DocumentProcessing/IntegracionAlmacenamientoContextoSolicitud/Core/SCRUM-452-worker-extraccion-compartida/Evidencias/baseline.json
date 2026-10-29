@@ -1,0 +1,72 @@
+﻿{
+    "issue":  "SCRUM-452",
+    "capturedAtUtc":  "2026-10-28T10:54:23.4076224Z",
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchiCore",
+                             "commit":  "cb1e5af9ab725cd0635ffe4f46fc918bc89db728",
+                             "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
+                             "status":  [
+                                            " M Docs/OpenSpec_Contexto_Operativo.md",
+                                            " M openspec/context/multi-repo-context.md",
+                                            "?? Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/"
+                                        ],
+                             "agentsPresent":  true
+                         },
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "commit":  "906450307f101d3be7b3a1b86306679bec914230",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "status":  [
+                                            " M DocuArchi.Api.csproj.user"
+                                        ],
+                             "agentsPresent":  false
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "commit":  "373868c8d92629c67238296a0bacb7cfc364f2a6",
+                             "branch":  "scrum-430-agente-redactor-respuesta-integracion",
+                             "status":  [
+
+                                        ],
+                             "agentsPresent":  false
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "commit":  "4ad97d6fb33268c066fe70c773e78f7fe5f8af0a",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "status":  [
+
+                                        ],
+                             "agentsPresent":  false
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "commit":  "2b3a68bee01bea8b3adee04fe69aaf1a60245dae",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "status":  [
+
+                                        ],
+                             "agentsPresent":  false
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "commit":  "2af14358512a8d60b2642ccc1d29e3e9164bae11",
+                             "branch":  "scrum-451-02-ocr-almacenamiento-intencion-durable",
+                             "status":  [
+
+                                        ],
+                             "agentsPresent":  false
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "commit":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "branch":  "main",
+                             "status":  [
+
+                                        ],
+                             "agentsPresent":  false
+                         }
+                     ],
+    "purpose":  "Baseline local de refinamiento; no acredita ejecucion funcional ni despliegue."
+}

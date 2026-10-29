@@ -1,0 +1,5 @@
+office_worker_hosted_started defaultDbAlias=DA pollIntervalSeconds=1 maxBatchSize=1
+docproc_ocr_worker_hosted_started defaultDbAlias=DA pollIntervalSeconds=1 maxBatchSize=1
+docproc_ocr_worker_hosted_iteration docprocJobId=1 ocrJobId=1 finalStatus=ready success=True errorCode=(null)
+docproc_ocr_worker_hosted_iteration docprocJobId=2 ocrJobId=2 finalStatus=ready success=True errorCode=(null)
+office_worker_hosted_iteration docprocJobId=3 officeJobId=1 finalStatus=ready success=True errorCode=(null)

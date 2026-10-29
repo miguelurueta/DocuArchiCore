@@ -1,0 +1,30 @@
+﻿{
+    "issue":  "SCRUM-452",
+    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+    "exitCode":  0,
+    "reconstructionRunId":  "54959c49c1a542d19eecb1f03250b72f",
+    "status":  "WARN",
+    "bootstrapStatus":  "WARN",
+    "bootstrapRestoreExitCode":  0,
+    "restore":  "SKIPPED",
+    "build":  "PASS",
+    "apiValidation":  "PASS",
+    "warnings":  [
+                     {
+                         "code":  "hygiene_warning",
+                         "message":  "workspace:hygiene reported advisory findings."
+                     },
+                     {
+                         "code":  "guard_advisory",
+                         "message":  "workspace:guard advisory reported findings."
+                     },
+                     {
+                         "code":  "doctor_warning",
+                         "message":  "workspace:doctor reported warnings."
+                     }
+                 ],
+    "errors":  [
+
+               ],
+    "meaning":  "Reconstruccion baseline; no acredita pruebas funcionales SCRUM-452 ni cumplimiento ERR."
+}

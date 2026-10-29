@@ -1,0 +1,26 @@
+{
+    "issueKey":  "SCRUM-452",
+    "recordedAtUtc":  "2026-10-29T00:53:35.5282028Z",
+    "failedRun":  "https://github.com/miguelurueta/MiApp.Services/actions/runs/40796273474",
+    "failure":  "CS1061: old Services head referenced RaEmailConfiguracionEmpresa.FromName after merged Models main removed that member.",
+    "resolution":  "Merge current origin/main into Services and API feature branches. No ad-hoc email contract changes.",
+    "reviewedRepositories":  {
+                                 "MiApp.Models":  {
+                                                      "commitSha":  "98f94787d35852603d4969ae2ebfb8ca57bdc007",
+                                                      "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                  },
+                                 "MiApp.Repository":  {
+                                                          "commitSha":  "13566efc16661f5628c32f7d05f18bde20d56f9c",
+                                                          "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                      },
+                                 "MiApp.Services":  {
+                                                        "commitSha":  "4a0de9df729e7644a41aedab1d546d3fa9361b01",
+                                                        "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                    },
+                                 "DocuArchi.Api":  {
+                                                       "commitSha":  "1a971fabc9ba5119c2db4b2cd668b1d6c2224fac",
+                                                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                   }
+                             },
+    "remoteValidation":  "Pending for refreshed heads."
+}

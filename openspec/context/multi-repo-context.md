@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-27 17:49:43 -05:00
+- Generated: 2026-10-28 09:56:53 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-451-02-ocr-almacenamiento-intencion-durable
-- Last commit: 09a85c3 | 2026-10-27
+- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
+- Last commit: 9064503 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-451-02-ocr-almacenamiento-intencion-durable
-- Last commit: 42533594 | 2026-10-27
+- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
+- Last commit: cb1e5af9 | 2026-10-28
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -324,8 +324,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-451-02-ocr-almacenamiento-intencion-durable
-- Last commit: 970d3a2 | 2026-10-27
+- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
+- Last commit: 4ad97d6 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -337,8 +337,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-451-02-ocr-almacenamiento-intencion-durable
-- Last commit: 474760d | 2026-10-27
+- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
+- Last commit: 2b3a68b | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -351,8 +351,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-451-02-ocr-almacenamiento-intencion-durable
-- Last commit: 16beeea | 2026-10-27
+- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
+- Last commit: 2af1435 | 2026-10-27
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

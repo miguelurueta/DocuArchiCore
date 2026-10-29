@@ -1,0 +1,18 @@
+{
+  "scope": "existing_api_errors",
+  "operation": "GET /api/document-processing/jobs/{jobId}",
+  "frontendRoot": "D:/imagenesda/React/DocuArchiCore.react/src",
+  "search": "rg -n -i document-processing|docproc|DocumentProcessing src -g *.ts -g *.tsx",
+  "directFrontendConsumerFound": false,
+  "additionalSearch": "DocuArchiCore.Web sin consumo directo del endpoint",
+  "backendConsumers": [
+    "DocumentProcessingOcrWorkerCoordinator",
+    "DocumentProcessingOfficeWorkerCoordinator",
+    "DocumentProcessingOcrTextReadService"
+  ],
+  "e2eConsumers": [
+    "Tools/e2e-agent/test/scrum307DocumentProcessingOcr.e2e.test.js",
+    "Tools/e2e-agent/test/scrum314OfficeDocumentProcessing.live.e2e.test.js"
+  ],
+  "compatibility": "GET conserva message, errors.Code/UserMessage, HTTP status y shape de data. Fallo del job encontrado sigue siendo lookup exitoso. POST/consumidores sync cubiertos por regresion."
+}

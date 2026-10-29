@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dfa285f7-e8b9-4fb1-b544-0585bf82ad36" name="maum_@WORKFLOW 2026-10-28 07:09:01" runUser="WORKFLOW\maum_" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-28T07:09:01.0075915-05:00" queuing="2026-10-28T07:09:01.0075918-05:00" start="2026-10-28T07:08:59.1432506-05:00" finish="2026-10-28T07:09:03.0276177-05:00" />
+  <TestSettings name="default" id="d123b92d-3727-4d44-94ba-af262af8d993">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-10-28_07_09_01" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="695efbe6-cecb-4363-87c2-e6551e7d36b7" testId="45bc0934-6444-add7-d3c3-a47ed36d3e4e" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.PagedSelector_UsesCursorAndDoesNotCrossLogicalBase" computerName="WORKFLOW" duration="00:00:00.4892568" startTime="2026-10-28T07:09:01.4276208-05:00" endTime="2026-10-28T07:09:01.4276213-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="695efbe6-cecb-4363-87c2-e6551e7d36b7" />
+    <UnitTestResult executionId="f7114416-01d5-4241-9e4c-bda50acf3dff" testId="47301b9c-ec5c-91a2-3a83-5e8f308baefb" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.IndependentConnections_ClaimOneOwnerAndOneProfileSlot" computerName="WORKFLOW" duration="00:00:00.4814915" startTime="2026-10-28T07:09:02.4215890-05:00" endTime="2026-10-28T07:09:02.4215894-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7114416-01d5-4241-9e4c-bda50acf3dff" />
+    <UnitTestResult executionId="156c6738-2a52-4712-a50e-48ee79955222" testId="70f578b5-3e2e-753a-0d19-23ff9d8815dc" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchIdentityTests.FileKey_UsesCanonicalExtractionAndWholeFileDescriptor_NotDatabaseIds" computerName="WORKFLOW" duration="00:00:00.0096191" startTime="2026-10-28T07:09:00.1324339-05:00" endTime="2026-10-28T07:09:00.1324595-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="156c6738-2a52-4712-a50e-48ee79955222" />
+    <UnitTestResult executionId="d3cf3c21-86d6-467c-a3a9-3a5f86699321" testId="a6df4af2-00d9-6b8f-001a-76a23d035eb3" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.DisabledPolicy_PausesPending_ButCanReconcileAlreadyDispatchedWithoutCreatingNextFile" computerName="WORKFLOW" duration="00:00:00.5500114" startTime="2026-10-28T07:09:02.9719754-05:00" endTime="2026-10-28T07:09:02.9719758-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3cf3c21-86d6-467c-a3a9-3a5f86699321" />
+    <UnitTestResult executionId="0a8ce384-2301-419c-bbea-06cc5cff3d47" testId="e0a05ceb-331b-6346-8daf-72d9e85cba21" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ExpiredOwner_CannotRenewReleaseOrCreateAfterTakeover" computerName="WORKFLOW" duration="00:00:00.5116343" startTime="2026-10-28T07:09:01.9396643-05:00" endTime="2026-10-28T07:09:01.9396650-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a8ce384-2301-419c-bbea-06cc5cff3d47" />
+    <UnitTestResult executionId="1b2dbc8d-8bb6-4eab-83a3-4172e1560688" testId="2a07082a-36ad-f7c6-4059-682b69be0e0a" testName="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ParentInsertFailure_RollsBackChildAndReservation_ThenReplayReusesCommittedPair" computerName="WORKFLOW" duration="00:00:00.8129918" startTime="2026-10-28T07:09:00.9363712-05:00" endTime="2026-10-28T07:09:00.9363717-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b2dbc8d-8bb6-4eab-83a3-4172e1560688" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.PagedSelector_UsesCursorAndDoesNotCrossLogicalBase" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="45bc0934-6444-add7-d3c3-a47ed36d3e4e">
+      <Execution id="695efbe6-cecb-4363-87c2-e6551e7d36b7" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests" name="PagedSelector_UsesCursorAndDoesNotCrossLogicalBase" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.IndependentConnections_ClaimOneOwnerAndOneProfileSlot" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="47301b9c-ec5c-91a2-3a83-5e8f308baefb">
+      <Execution id="f7114416-01d5-4241-9e4c-bda50acf3dff" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests" name="IndependentConnections_ClaimOneOwnerAndOneProfileSlot" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.DisabledPolicy_PausesPending_ButCanReconcileAlreadyDispatchedWithoutCreatingNextFile" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="a6df4af2-00d9-6b8f-001a-76a23d035eb3">
+      <Execution id="d3cf3c21-86d6-467c-a3a9-3a5f86699321" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests" name="DisabledPolicy_PausesPending_ButCanReconcileAlreadyDispatchedWithoutCreatingNextFile" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchIdentityTests.FileKey_UsesCanonicalExtractionAndWholeFileDescriptor_NotDatabaseIds" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="70f578b5-3e2e-753a-0d19-23ff9d8815dc">
+      <Execution id="156c6738-2a52-4712-a50e-48ee79955222" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchIdentityTests" name="FileKey_UsesCanonicalExtractionAndWholeFileDescriptor_NotDatabaseIds" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ExpiredOwner_CannotRenewReleaseOrCreateAfterTakeover" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="e0a05ceb-331b-6346-8daf-72d9e85cba21">
+      <Execution id="0a8ce384-2301-419c-bbea-06cc5cff3d47" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests" name="ExpiredOwner_CannotRenewReleaseOrCreateAfterTakeover" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests.ParentInsertFailure_RollsBackChildAndReservation_ThenReplayReusesCommittedPair" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="2a07082a-36ad-f7c6-4059-682b69be0e0a">
+      <Execution id="1b2dbc8d-8bb6-4eab-83a3-4172e1560688" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.StorageProcessingDispatchRepositoryTests" name="ParentInsertFailure_RollsBackChildAndReservation_ThenReplayReusesCommittedPair" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="45bc0934-6444-add7-d3c3-a47ed36d3e4e" executionId="695efbe6-cecb-4363-87c2-e6551e7d36b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47301b9c-ec5c-91a2-3a83-5e8f308baefb" executionId="f7114416-01d5-4241-9e4c-bda50acf3dff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="70f578b5-3e2e-753a-0d19-23ff9d8815dc" executionId="156c6738-2a52-4712-a50e-48ee79955222" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6df4af2-00d9-6b8f-001a-76a23d035eb3" executionId="d3cf3c21-86d6-467c-a3a9-3a5f86699321" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0a05ceb-331b-6346-8daf-72d9e85cba21" executionId="0a8ce384-2301-419c-bbea-06cc5cff3d47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a07082a-36ad-f7c6-4059-682b69be0e0a" executionId="1b2dbc8d-8bb6-4eab-83a3-4172e1560688" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.56]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.56]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:03.45]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

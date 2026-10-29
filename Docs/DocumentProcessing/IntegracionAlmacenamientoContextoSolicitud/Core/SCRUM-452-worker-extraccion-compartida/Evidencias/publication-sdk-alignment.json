@@ -1,0 +1,32 @@
+{
+    "issueKey":  "SCRUM-452",
+    "recordedAtUtc":  "2026-10-29T00:00:55.1916133Z",
+    "userAuthorizedTemporaryPublicWindow":  true,
+    "validationRun":  "https://github.com/miguelurueta/MiApp.Models/actions/runs/40786232413",
+    "runAttempt":  2,
+    "billingRestrictionAvoided":  true,
+    "failureStage":  "Reconstruct multi-repo workspace",
+    "mergePerformed":  false,
+    "cause":  "Coordinator main global.json requires SDK 10.0.401 with rollForward disabled; satellite workflows installed 10.0.302. Bootstrap restore and doctor could not resolve the requested SDK.",
+    "fix":  "Models, Repository and Services use actions/setup-dotnet global-json-file: DocuArchiCore/global.json. API already uses that setting.",
+    "verification":  "Inspected the failed bootstrap/doctor reports and all four workflows; diff --check passed. New remote CI remains required before merge.",
+    "restoredVisibility":  "All five impacted repositories verified PRIVATE after attempt 2.",
+    "reviewedRepositories":  {
+                                 "MiApp.Models":  {
+                                                      "commitSha":  "98f94787d35852603d4969ae2ebfb8ca57bdc007",
+                                                      "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                  },
+                                 "MiApp.Repository":  {
+                                                          "commitSha":  "13566efc16661f5628c32f7d05f18bde20d56f9c",
+                                                          "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                      },
+                                 "MiApp.Services":  {
+                                                        "commitSha":  "cffa4e7fee35e7b0b84b5ff80a72be850dbfc548",
+                                                        "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                    },
+                                 "DocuArchi.Api":  {
+                                                       "commitSha":  "35ed05e715c78478eb98550f5bd0593321dae525",
+                                                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
+                                                   }
+                             }
+}
