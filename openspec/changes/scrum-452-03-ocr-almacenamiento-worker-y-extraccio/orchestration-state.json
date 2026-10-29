@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-452",
     "changeName":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
-    "phase":  "publishing_blocked",
+    "phase":  "publishing",
     "flowRunId":  "0b0987c8f35c4cc79901424dfd834227",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-28T10:46:17.4358877Z",
-    "updatedAtUtc":  "2026-10-28T23:28:08.1473659Z",
+    "updatedAtUtc":  "2026-10-29T00:13:09.1601286Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -31,7 +31,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Waiting for required upstream PR integration; Models CI did not start because of account billing."
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -64,8 +64,8 @@
                                          "conclusion":  "failure",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "IMMUTABLE_VALIDATION_GATE_FAILED",
-                                         "nextAction":  "Waiting for required upstream PR integration; Models CI did not start because of account billing."
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -190,7 +190,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Waiting for required upstream PR integration; Models CI did not start because of account billing."
+                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -210,9 +210,9 @@
                                     ],
                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/218",
+                                 "number":  218,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -227,9 +227,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -243,24 +243,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/139",
                                  "number":  139,
-                                 "state":  "ci_failed"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "40786232413",
-                                         "conclusion":  "failure",
+                                         "runId":  "40792026475",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-10-28T23:28:08.1413515Z",
-                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
-                                         "nextAction":  "Resolve failed account payments or spending limit in GitHub Billing and plans, then rerun CI before integration."
+                                         "lastCheckedAtUtc":  "2026-10-29T00:13:00.2167035Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+                                    "mergedAtUtc":  "2026-10-29T00:13:03.3763005Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   }
               ],
     "dependencyResolution":  {

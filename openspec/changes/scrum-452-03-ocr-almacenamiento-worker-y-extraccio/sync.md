@@ -18,8 +18,8 @@ Use this template at the start of each Jira ticket (`SCRUM-452`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
 | MiApp.Services | yes | implementation_required | despacho, resultados y backfill | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | claim, reserva atomica y checkpoint | pending | n/a | pending | waiting_dependencies |
-| MiApp.Models | yes | implementation_required | contratos internos y persistencia SCRUM-452 | done | https://github.com/miguelurueta/MiApp.Models/pull/139 | pending | blocked |
+| MiApp.Repository | yes | implementation_required | claim, reserva atomica y checkpoint | done | https://github.com/miguelurueta/MiApp.Repository/pull/218 | pending | in_review |
+| MiApp.Models | yes | implementation_required | contratos internos y persistencia SCRUM-452 | done | https://github.com/miguelurueta/MiApp.Models/pull/139 | pending | merged |
 
 ## Operating Rule
 
