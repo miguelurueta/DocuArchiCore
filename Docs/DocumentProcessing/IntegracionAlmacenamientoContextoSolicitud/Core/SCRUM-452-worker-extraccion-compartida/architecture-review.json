@@ -315,8 +315,7 @@
                         "Dispatch y la integracion siguen desactivados por defecto; sin appsettings ni activacion productiva.",
                         "SQL aplicado segun confirmacion del usuario; pruebas propias sobre bases locales aisladas.",
                         "Los completados se revalidan al leer. No hay purga ni reextraccion automatica de artefactos perdidos.",
-                        "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4.",
-                        "Publicacion parcial: Models PR #139. CI remoto no iniciado por facturacion; Repository/Services/API esperan dependencias. Sin merge ni cambio de visibilidad."
+                        "Endpoints administrativos y operacion explicita de retry de una extraccion definitiva pertenecen a fase 4."
                     ],
     "e2eCommand":  "node Tools/e2e-agent/run-scrum452-live.cjs --live",
     "e2eOutcome":  "passed",
@@ -342,5 +341,12 @@
                           "httpRequests":  15,
                           "assertions":  "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
                       },
-    "publicationStatus":  "Evidencias/publication-status.json"
+    "publicationStatus":  "Evidencias/publication-status.json",
+    "publicationReview":  {
+                              "recordedAtUtc":  "2026-10-29T01:19:34.1962875Z",
+                              "implementationPrsMerged":  5,
+                              "allRemoteCiPassed":  true,
+                              "coreValidationRunId":  "40798564633",
+                              "evidence":  "Evidencias/publication-status.json"
+                          }
 }
