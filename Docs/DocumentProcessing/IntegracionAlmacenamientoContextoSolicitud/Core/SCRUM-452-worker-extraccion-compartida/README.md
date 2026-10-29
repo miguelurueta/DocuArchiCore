@@ -27,3 +27,5 @@ La carpeta `Evidencias` contiene baseline de commits/ramas/cambios preexistentes
 E2E real adicional: [3 escenarios HTTP con API externa y hosts autom?ticos, resultados y texto extra?do](Evidencias/E2E/README.md). Las 248 pruebas previas son integraci?n/contrato; el reporte adicional acredita el recorrido completo.
 
 Publicacion parcial: [Models PR #139](https://github.com/miguelurueta/MiApp.Models/pull/139), coordinador #751 actualizado. CI remoto bloqueado; detalle en [Evidencias/publication-status.json](Evidencias/publication-status.json). Reconstruccion final local: build y Swagger PASS, dos avisos advisory y cero errores. Sin merge ni cambio de visibilidad.
+
+Publicacion: cuatro satelites integrados con CI remoto aprobado; Core #751 espera la validacion final del manifiesto inmutable. La autorizacion incluye ventanas publicas temporales y restauracion a privado. Ver Evidencias/publication-status.json y publication-sdk-alignment.json.

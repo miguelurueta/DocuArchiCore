@@ -1,39 +1,104 @@
 {
-  "issueKey": "SCRUM-452",
-  "recordedAtUtc": "2026-10-28T23:28:08.4340015Z",
-  "status": "blocked_by_remote_ci",
-  "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/751",
-  "publishedSatellitePr": "https://github.com/miguelurueta/MiApp.Models/pull/139",
-  "modelsHeadSha": "16d4ce40c4e8f0d40b282301525175057f2239a6",
-  "modelsCi": {
-    "jobId": "123159995003",
-    "conclusion": "failure",
-    "jobStarted": false,
-    "runId": "40786232413",
-    "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing and plans section in your settings.",
-    "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/40786232413"
-  },
-  "coordinatorCi": {
-    "heavyValidation": "skipped",
-    "conclusion": "failure",
-    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40786242192",
-    "runId": "40786242192",
-    "failedJob": "Immutable validation gate",
-    "headSha": "b706cae1286b2536d1edddb066d54e7a88f62e7b"
-  },
-  "pendingRepositories": [
-    "MiApp.Repository",
-    "MiApp.Services",
-    "DocuArchi.Api"
-  ],
-  "mergePerformed": false,
-  "repositoryVisibilityChanged": false,
-  "localValidation": {
-    "liveHttpRequests": 15,
-    "regressionTestsPassed": 248,
-    "finalWorkspaceBuild": "PASS",
-    "apiSwaggerValidation": "PASS",
-    "liveE2ePassed": 3
-  },
-  "nextAction": "Resolve the account billing/spending restriction, rerun Models CI, then resume the declared integration sequence. Do not treat local validation as a passed remote check."
+    "issueKey":  "SCRUM-452",
+    "recordedAtUtc":  "2026-10-29T01:08:15.9674738Z",
+    "status":  "satellites_merged_core_validation_pending",
+    "coordinatorPr":  "https://github.com/miguelurueta/DocuArchiCore/pull/751",
+    "satellites":  [
+                       {
+                           "name":  "DocuArchi.Api",
+                           "pr":  {
+                                      "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/256",
+                                      "number":  256,
+                                      "state":  "merged"
+                                  },
+                           "validation":  {
+                                              "mode":  "repo_build",
+                                              "runId":  "",
+                                              "conclusion":  "success",
+                                              "dependencySha":  "",
+                                              "lastCheckedAtUtc":  "",
+                                              "errorCode":  "",
+                                              "nextAction":  ""
+                                          },
+                           "merge":  {
+                                         "sha":  "e4966c48ac128829115641b125c008ce0600d237",
+                                         "mergedAtUtc":  "2026-10-29T01:06:05Z"
+                                     }
+                       },
+                       {
+                           "name":  "MiApp.Services",
+                           "pr":  {
+                                      "url":  "https://github.com/miguelurueta/MiApp.Services/pull/329",
+                                      "number":  329,
+                                      "state":  "merged"
+                                  },
+                           "validation":  {
+                                              "mode":  "repo_build",
+                                              "runId":  "",
+                                              "conclusion":  "success",
+                                              "dependencySha":  "",
+                                              "lastCheckedAtUtc":  "",
+                                              "errorCode":  "",
+                                              "nextAction":  ""
+                                          },
+                           "merge":  {
+                                         "sha":  "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+                                         "mergedAtUtc":  "2026-10-29T00:59:39Z"
+                                     }
+                       },
+                       {
+                           "name":  "MiApp.Repository",
+                           "pr":  {
+                                      "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/218",
+                                      "number":  218,
+                                      "state":  "merged"
+                                  },
+                           "validation":  {
+                                              "mode":  "repo_build",
+                                              "runId":  "",
+                                              "conclusion":  "success",
+                                              "dependencySha":  "",
+                                              "lastCheckedAtUtc":  "",
+                                              "errorCode":  "",
+                                              "nextAction":  ""
+                                          },
+                           "merge":  {
+                                         "sha":  "1133fe1b1959005ef0b91effaad7826e95618c14",
+                                         "mergedAtUtc":  "2026-10-29T00:44:55Z"
+                                     }
+                       },
+                       {
+                           "name":  "MiApp.Models",
+                           "pr":  {
+                                      "url":  "https://github.com/miguelurueta/MiApp.Models/pull/139",
+                                      "number":  139,
+                                      "state":  "merged"
+                                  },
+                           "validation":  {
+                                              "mode":  "repo_build",
+                                              "runId":  "40792026475",
+                                              "conclusion":  "success",
+                                              "dependencySha":  "",
+                                              "lastCheckedAtUtc":  "2026-10-29T00:13:00.2167035Z",
+                                              "errorCode":  "",
+                                              "nextAction":  ""
+                                          },
+                           "merge":  {
+                                         "sha":  "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+                                         "mergedAtUtc":  "2026-10-29T00:13:02Z"
+                                     }
+                       }
+                   ],
+    "visibilityPolicy":  "User explicitly authorized temporary public validation windows; restore all five impacted repositories to private after each window.",
+    "modelsSuccessfulCi":  "https://github.com/miguelurueta/MiApp.Models/actions/runs/40792026475",
+    "repositorySuccessfulCi":  "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40792597326",
+    "historicalBlockerEvidence":  "publication-sdk-alignment.json",
+    "localValidation":  {
+                            "liveHttpRequests":  15,
+                            "regressionTestsPassed":  248,
+                            "finalWorkspaceBuild":  "PASS",
+                            "apiSwaggerValidation":  "PASS",
+                            "liveE2ePassed":  3
+                        },
+    "nextAction":  "Run exact immutable Core manifest CI, merge only after success, then archive through the orchestrator."
 }
