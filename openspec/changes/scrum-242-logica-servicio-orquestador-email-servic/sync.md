@@ -20,3 +20,6 @@ Coordinator branch: scrum-242-cierre-validado, based on main f7ff5055905981ec36d
 All six backend dependencies use verified merged_base SHAs from SCRUM-245. Exact values are recorded in orchestration-state.json and the final build-manifest.json. No declared open satellite PR remains. Source reports are reused with limitations in shared-evidence-review.json.
 
 The historical planning PR #583 contains only seven OpenSpec files. Its branch/history are preserved and it will only be closed as superseded after this reviewed publication merges.
+
+
+Current compile pins were refreshed to already-merged SCRUM-452 dependencies required by Core main; email source is unchanged. See dependency-refresh-evidence.json. No new satellite diff or PR was introduced.

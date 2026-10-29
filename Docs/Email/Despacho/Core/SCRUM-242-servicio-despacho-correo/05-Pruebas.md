@@ -58,3 +58,10 @@ Comandos: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRe
 OpenSpec estricto aprobado. Las cuatro evidencias Azure verificadas se reutilizan sin presentarlas como nueva ejecucion, con hashes en shared-evidence-review.json. Ver 11-Cierre-Y-Trazabilidad.md. La compilacion y CI propias se registraran al finalizar.
 
 Compilacion completa vigente: `dotnet build DocuArchiCore.sln --no-restore --verbosity quiet`, 0 errores y 224 advertencias existentes. Tras agregar los casos de firmas se repitio la suite completa: 142 aprobadas, 0 fallidas, 2 optativas omitidas, 144 total. El TRX vigente corresponde a esa ultima ejecucion y contiene tambien los 14 contratos documentales; no sumar subconjuntos ni ejecuciones anteriores.
+
+
+### Compatibilidad del snapshot con main
+
+La primera CI propia paso build y los 14 contratos de correo, pero detecto que el manifiesto heredado de SCRUM-245 no incluia contratos StorageProcessing de SCRUM-452 ya mergeados en main. Se fijaron las dependencias mergeadas actuales; la comparacion Git confirma cero cambios en las carpetas de correo y DapperCrudEngine.Dispatch.cs. Se repitieron restore bloqueado y MySQL: 142 correctas, 0 fallos y 2 optativas omitidas. El TRX vigente corresponde a esta ultima ejecucion. Ver dependency-refresh-evidence.json. No se implementa ni se omite el control de SCRUM-452/472.
+
+Control comun SCRUM-472 con los pins actuales: restore bloqueado correcto y 9 pruebas documentales aprobadas. Comando: `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests`; localmente se acortaron rutas de entrada/salida para MAX_PATH. La compilacion completa inicial tenia 224 advertencias; ese contador pertenece a su corte, no se extrapola a otros snapshots.

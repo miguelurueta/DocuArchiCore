@@ -48,3 +48,8 @@ Actor: consumidor interno. Entrada: IServiceDespachoCorreo.ConsultarEstadosAsync
 Precondiciones: el consumidor entrega alias autorizado y MessageId; se validan presencia, longitud y controles. Este metodo no recibe empresa ni compara el alias con DefaultDbAlias; no atribuirle controles adicionales de alcance.
 
 Flujo: validar -> IRepositorioCorreo.ObtenerEstadosPorMessageIdAsync -> devolver datos o lista vacia cuando data es null. Alternativas: entrada invalida devuelve EMAIL_REQUEST_INVALID; fallo de consulta/excepcion no cancelacion devuelve EMAIL_REPOSITORY_ERROR sanitizado; cancelacion se propaga. Resultado: solo lectura, sin escrituras, publicacion ni cambio de estado. Prueba: StateQueryIsReadOnly.
+
+
+### Compatibilidad del snapshot con main
+
+La primera CI propia paso build y los 14 contratos de correo, pero detecto que el manifiesto heredado de SCRUM-245 no incluia contratos StorageProcessing de SCRUM-452 ya mergeados en main. Se fijaron las dependencias mergeadas actuales; la comparacion Git confirma cero cambios en las carpetas de correo y DapperCrudEngine.Dispatch.cs. Se repitieron restore bloqueado y MySQL: 142 correctas, 0 fallos y 2 optativas omitidas. El TRX vigente corresponde a esta ultima ejecucion. Ver dependency-refresh-evidence.json. No se implementa ni se omite el control de SCRUM-452/472.
