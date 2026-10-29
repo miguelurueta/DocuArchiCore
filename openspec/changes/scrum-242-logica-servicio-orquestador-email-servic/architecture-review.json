@@ -3,7 +3,7 @@
   "reviewedAtUtc": "2026-10-29T14:42:51.672586+00:00",
   "commitSha": "ccfd98731ffc29726daec0b1ba421a8d7390f80f",
   "status": "passed",
-  "publicationApproved": false,
+  "publicationApproved": true,
   "scope": "SCRUM-242 reconciliation of already-merged service behavior, documentation tests and dependency evidence; no application code changes",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/11-Cierre-Y-Trazabilidad.md",
@@ -199,5 +199,7 @@
     "Second-company HTTP scenario excluded by explicit user decision; company-scoping unit coverage retained.",
     "Dispose historical EN_COLA records before Worker activation; this change neither activates workers nor sends email.",
     "Document checks validate syntax and structural correspondence, not complete behavioral fidelity or all use-case coverage."
-  ]
+  ],
+  "reviewedSnapshot": "fa78308c1b2e804896efe4450d4b5cd0441041a4",
+  "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/755"
 }
