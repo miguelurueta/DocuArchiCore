@@ -1,10 +1,9 @@
 # Metadata
 
-- Ticket: SCRUM-242 (referencia funcional SCRUMCORE-EMAIL-03).
-- Cambio OpenSpec: scrum-242-logica-servicio-orquestador-email-servic.
-- PR coordinador existente: https://github.com/miguelurueta/DocuArchiCore/pull/583.
-- Ramas satelite locales: scrum-242-despacho-correo en MiApp.Services, MiApp.Repository y DocuArchi.Api.
-- Estado: cambios locales, pruebas focales aprobadas, integracion de broker/publicacion pendientes; MySQL validado.
-- Dependencias: EMAIL-01 reutilizado; extension atomica de EMAIL-02 incluida localmente; EMAIL-05 pendiente, interfaz compartida preparada.
-- Evidencia: Evidencias/scrum242.trx y 05-Pruebas.md.
-- Version de contratos: AppResponses y EmailQueueMessageV1 existentes, sin duplicarlos.
+- Ticket: SCRUM-242 / SCRUMCORE-EMAIL-03.
+- Cambio: scrum-242-logica-servicio-orquestador-email-servic.
+- Rama de cierre: scrum-242-cierre-validado, desde main f7ff5055905981ec36dfd8f01cd7771378c73752.
+- PR historico de planificacion: https://github.com/miguelurueta/DocuArchiCore/pull/583 (solo siete artefactos OpenSpec; no implementacion exclusiva pendiente).
+- Implementacion compartida ya mergeada: Repository #217, Services #328, API #255 y Core #752/#753, bajo SCRUM-245.
+- Estado actual: conciliacion documental y revalidacion de SCRUM-242; su publicacion/cierre no se afirman antes de verificarlos.
+- Evidencias vigentes y limites: 11-Cierre-Y-Trazabilidad.md; las anteriores mantienen su fecha de ejecucion.

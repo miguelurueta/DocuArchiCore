@@ -1,7 +1,7 @@
 # Impacto frontend
 
-No aplica implementar UI ni clientes nuevos: el alcance es un servicio interno. No se crearon endpoints ni rutas HTTP para habilitar pruebas.
+SCRUM-242 es un servicio interno sin UI ni endpoint nuevo. El consumidor HTTP ya implementado y su autorizacion/codigos reales estan documentados en [SCRUM-244/245](../SCRUM-245-mensaje-cola/05-Contratos-Api.md).
 
-Cuando un ticket de API exponga el despacho, debera documentar request/response y codigos HTTP en Swagger/OpenAPI, conservar AppResponses y diferenciar aceptacion persistente, publicacion confirmada y entrega efectiva. Mostrar UserMessage seguro y requestId; no mostrar excepciones tecnicas.
+El cliente usa la misma clave de idempotencia para reintentar la misma intencion y muestra UserMessage/requestId. Aceptacion persistida, publicacion y entrega son estados distintos. Un replay no acredita entrega. Un error post-commit conserva la identidad y puede requerir recuperacion; no generar una clave nueva automaticamente.
 
-PartialSuccess esta disponible como metadata del servicio; su integracion visual pertenece al consumidor futuro. No mostrar una solicitud idempotente como correo entregado ni reintentar con claves nuevas ante un resultado incierto de publicacion.
+La empresa se obtiene del contexto autenticado, no de un campo de autoridad del cliente. FromEmail solo selecciona un remitente autorizado. Un destinatario invalido rechaza la solicitud completa; no se promete exito parcial por EnablePartialSuccess.

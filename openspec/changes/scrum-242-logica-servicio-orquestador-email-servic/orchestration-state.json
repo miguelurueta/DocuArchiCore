@@ -1,279 +1,316 @@
-﻿{
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-242",
-    "changeName":  "scrum-242-logica-servicio-orquestador-email-servic",
-    "phase":  "planning",
-    "flowRunId":  "548d74f359ac41a7af452d9af1fc09f7",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-09-09T22:08:52.8217776Z",
-    "updatedAtUtc":  "2026-09-10T19:58:05.2859178Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "DI optativa de despacho",
-                      "dependsOn":  [
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-242-despacho-correo",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
-                      "dependsOn":  [
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "servicio de despacho y contrato de cola",
-                      "dependsOn":  [
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-242-despacho-correo",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "transaccion atomica Outbox Idempotencia Estado",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-242-despacho-correo",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-09-09T22:08:52.6941158Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-242",
+  "changeName": "scrum-242-logica-servicio-orquestador-email-servic",
+  "phase": "publishing",
+  "flowRunId": "548d74f359ac41a7af452d9af1fc09f7",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-09-09T22:08:52.8217776Z",
+  "updatedAtUtc": "2026-10-29T14:42:51.672586+00:00",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-despacho-correo",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "SCRUM-242 documentation, contract tests and reviewed publication record",
+      "dependsOn": [],
+      "branch": "scrum-242-cierre-validado",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Create reviewed coordinator PR and require CI before merge."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "planned"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-logica-servicio-orquestador-email-servic",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "not_required"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-logica-servicio-orquestador-email-servic",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-logica-servicio-orquestador-email-servic",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-despacho-correo",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-despacho-correo",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Already merged dependency; no new functional diff for SCRUM-242 closure",
+      "dependsOn": [],
+      "branch": "scrum-242-logica-servicio-orquestador-email-servic",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-10-29T14:42:51.672586+00:00",
+    "source": "Pinned already-merged SCRUM-245 implementation; new publication is coordinator-only.",
+    "entries": [
+      {
+        "repo": "MiApp.Models",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "b357236513cc4d8e2553fc1ebd681681582e3572",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "4601184852f87a909e9200c278bc9207d9c4577b",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      },
+      {
+        "repo": "MiApp.Services",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "purpose": "build",
+        "selection": "merged_base",
+        "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "pr": {},
+        "reasonCode": "MERGED_TICKET_DEPENDENCY"
+      }
+    ]
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
 }

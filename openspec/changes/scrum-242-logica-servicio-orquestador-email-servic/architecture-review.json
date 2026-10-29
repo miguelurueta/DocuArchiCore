@@ -1,58 +1,203 @@
-﻿{
-    "skill":  "backend-architecture-review",
-    "reviewedAtUtc":  "2026-09-10T20:01:11.9603591Z",
-    "commitSha":  "48536906f1cb775d2ec4569be423e7bb4bf8af83",
-    "status":  "blocked",
-    "requiredE2E":  true,
-    "e2eEvidence":  "Inventario SCRUM-242 sin cobertura especifica; publicacion y recuperacion reales pendientes de EMAIL-05.",
-    "repositories":  [
-                         {
-                             "repo":  "MiApp.Repository",
-                             "commitSha":  "496ea91962cbe629c120d041d9d2a4d7dce17266",
-                             "branch":  "scrum-242-despacho-correo",
-                             "published":  false
-                         },
-                         {
-                             "repo":  "MiApp.Services",
-                             "commitSha":  "87bb291b60911728f2dc674f194a19fe9e8f1d79",
-                             "branch":  "scrum-242-despacho-correo",
-                             "published":  false
-                         },
-                         {
-                             "repo":  "DocuArchi.Api",
-                             "commitSha":  "273cdb9c54f5fc1830fa228d841d4b91bcd15bd5",
-                             "branch":  "scrum-242-despacho-correo",
-                             "published":  false
-                         },
-                         {
-                             "repo":  "DocuArchiCore",
-                             "commitSha":  "48536906f1cb775d2ec4569be423e7bb4bf8af83",
-                             "branch":  "scrum-242-logica-servicio-orquestador-email-servic",
-                             "published":  false
-                         }
-                     ],
-    "validation":  {
-                       "mysqlVersion":  "8.0.45",
-                       "passed":  43,
-                       "failed":  0,
-                       "skipped":  0,
-                       "evidence":  "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/email-mysql.trx"
-                   },
-    "findings":  [
-                     {
-                         "severity":  "BLOCKER",
-                         "code":  "EMAIL05_IMPLEMENTATION_PENDING",
-                         "message":  "Falta publicador real IServicioColaCorreo; no declarar integracion completa."
-                     },
-                     {
-                         "severity":  "BLOCKER",
-                         "code":  "OUTBOX_RECOVERY_E2E_PENDING",
-                         "message":  "Falta recuperacion y E2E de commit sin publicacion confirmada."
-                     },
-                     {
-                         "severity":  "MAJOR",
-                         "code":  "REMOTE_DEPENDENCIES_PENDING",
-                         "message":  "Commits locales preparados; faltan PRs y resolucion de dependencias remotas."
-                     }
-                 ]
+{
+  "skill": "backend-architecture-review",
+  "reviewedAtUtc": "2026-10-29T14:42:51.672586+00:00",
+  "commitSha": "pending-reviewed-commit",
+  "status": "passed",
+  "publicationApproved": false,
+  "scope": "SCRUM-242 reconciliation of already-merged service behavior, documentation tests and dependency evidence; no application code changes",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/11-Cierre-Y-Trazabilidad.md",
+  "findings": [],
+  "resolvedHistoricalFindings": [
+    "EMAIL05_IMPLEMENTATION_PENDING: real publisher/recovery implemented by SCRUM-245.",
+    "OUTBOX_RECOVERY_E2E_PENDING: existing real disposable MySQL to Azure recovery evidence verified and reused, with limitations.",
+    "REMOTE_DEPENDENCIES_PENDING: Repository #217, Services #328 and API #255 already merged; no empty satellite PRs."
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Existing dispatch error contract is reused unchanged. Fresh disposable MySQL suite reran Production HTTP, cause preservation, correlation and sanitization tests. Requirement explanations are shared with the accepted SCRUM-245 review; evidence points to this new execution.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Serialized Production HTTP preserves public Code, UserMessage, message and requestId.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Controlled Stage/Operation and known timeout/MySQL1146 codes; unknown primary cause has no invented technical code.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "D4FB6BCB4CE7A0E606C35AF10885AE701962DCF32346F0C97E02B2792B41B7CF"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Repository cause is retained internally; secondary rollback failure is distinct and cannot replace primary. Secondary rollback is fault-injected, not a physical server failure.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+          "sha256": "5289287B84033E774E32539282E3120D380FFE40BE0EEB619B9710AB91032B3F"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Long exception canaries containing SQL, credentials and local paths are absent from HTTP and application logs; controlled descriptions are used before any truncation.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "D4FB6BCB4CE7A0E606C35AF10885AE701962DCF32346F0C97E02B2792B41B7CF"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Service and Controller logs share response requestId and expose controlled stage/operation/errorCode/metaStatus/durationMs/usuarioId=42 with synthetic authentication.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Kestrel is configured as Production; safe HTTP metadata is asserted without dependence on console output. Full deployed Program authentication remains outside this fixture.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "2F7CB4A6BA240EE8E7D94243D6535FD61F561BFF9498FF9CA834399DA35DB0BC"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Existing HTTP status, business code and message remain compatible; focused Controller, service and idempotency regressions pass.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/ServicioDespachoCorreo.cs",
+          "sha256": "6481EF21F07853067A21C82F199E3B82A008AC5A50B051686363783DC2E4A390"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Executable HTTP/JSON/log/real MySQL tests and full disposable suite pass; two independent opt-in live tests remain explicitly skipped, retaining prior live evidence.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Email/EmailRepositoryDiagnostic.cs",
+          "sha256": "1FCC33BC24AB3EEE60907BC35BB1D869B3F1CBFDC2C83BED772CBA6A968B63EE"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailErrorProductionHttpTests.cs",
+          "sha256": "C4FA5B92CE5DDC189344DBC49CA4DC03BB5CA5327E9C30BBF079706DB5CE4F82"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242-revalidacion-2026-10-29.trx",
+          "sha256": "AED6DFB07DA2F5450813CF6B6AC070B7C4622CAD9F3DA8F797E4D04E7E4FC572"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <disposable-MySQL-8.0.45-bin>",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "validation": {
+    "mysql": {
+      "total": 144,
+      "passed": 142,
+      "failed": 0,
+      "skipped": 2
+    },
+    "documentation": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "documentationCommand": "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter FullyQualifiedName~DocumentationDiagramsContractTests",
+    "overlap": "All final tests are included in the 144-test suite. The 14-test documentation subset overlaps and is not added to the count.",
+    "remoteCoordinatorCi": "pending own PR",
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --no-restore --verbosity quiet",
+      "errors": 0,
+      "warnings": 224
+    }
+  },
+  "limitations": [
+    "Azure evidence is reused, not reexecuted. Real recovery path starts from disposable committed Outbox; initial service call order is tested separately.",
+    "No unified live HTTP -> provider delivery or physical process-kill test is claimed.",
+    "Second-company HTTP scenario excluded by explicit user decision; company-scoping unit coverage retained.",
+    "Dispose historical EN_COLA records before Worker activation; this change neither activates workers nor sends email.",
+    "Document checks validate syntax and structural correspondence, not complete behavioral fidelity or all use-case coverage."
+  ]
 }

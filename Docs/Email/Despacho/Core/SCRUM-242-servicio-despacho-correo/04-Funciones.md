@@ -1,19 +1,17 @@
 # Funciones, parametros, retorno y errores
 
-| Funcion | Parametros | Retorno | Efectos / errores |
-|---|---|---|---|
-| SolicitarEnvioAsync | SolicitudEnvioCorreoDto solicitud, string defaultDbAlias, CancellationToken ct | AppResponses de RespuestaEnvioCorreoDto | Valida, consulta catalogos, resuelve replay/conflicto, persiste tres entidades y publica tras commit. Errores funcionales sanitizados; cancelacion se propaga. |
-| ConsultarEstadosAsync | string messageId, string defaultDbAlias, CancellationToken ct | AppResponses de IReadOnlyList de RaEmailEstado | Solo lectura mediante ObtenerEstadosPorMessageIdAsync; consulta fallida retorna EMAIL_REPOSITORY_ERROR. |
-| IIdempotencyKeyFactory.Crear | RaEmailOutbox correo, string defaultDbAlias | string email:v1: seguido de SHA-256 hexadecimal | Se usa con contenido validado; no incluye timestamps, MessageId ni CorrelationId. No consulta DB. |
-| IIdempotencyKeyFactory.EsEquivalente | Outbox original, candidato, bool strict | bool | Compara contenido canonico. JSON persistido invalido produce fallo controlado por el servicio. |
-| EmailDispatchOptions.IsValid | Sin parametros | bool | Rechaza limites no positivos (Cc/Bcc permiten cero), y asunto mayor que capacidad del modelo. |
-| RegistrarDespachoAtomicoAsync | Outbox, RaEmailIdempotencia, RaEmailEstado, alias, ct | AppResponses de int | Valida entidades, fija UTC, requiere motor transaccional ampliado; devuelve EMAIL_IDEMPOTENCY_DUPLICATE o error controlado. |
-| InsertDispatchAtomicAsync | QueryOptions outbox/reservation/initialState, ct | QueryResult de int | Valida alias, InnoDB de las tres tablas e indice unico; commit unico o rollback. |
-| IServicioColaCorreo.PublicarAsync | EmailQueueMessageV1 mensaje, ct | Task | Contrato sin implementacion en este ticket. EMAIL-05 debe propagar errores/cancelacion y definir garantia de aceptacion. |
-| AddEmailDispatchService | IServiceCollection, IConfiguration | IServiceCollection | Registra opciones, repositorio, fabrica y servicio; no registra un broker ni un publicador ficticio. |
+Las rutas son relativas a cada repositorio. [Inventario](07-Inventario-Tecnico.md) y [trazabilidad](11-Cierre-Y-Trazabilidad.md) identifican las fuentes y pruebas.
 
-Helpers privados de ServicioDespachoCorreo: Validate valida limites/correo/CRLF y normaliza destinatarios; Reference deriva referencia funcional; Replay verifica contenido; Response/Success/Failure construyen respuestas compatibles. Los helpers Clean/Control/Required/Optional/Address son puros. No realizan SQL ni publicacion.
+| Clase/interfaz | Metodo exacto | Parametros | Retorno | Comportamiento |
+|---|---|---|---|---|
+| IServiceDespachoCorreo / ServicioDespachoCorreo | SolicitarEnvioAsync | solicitud: SolicitudEnvioCorreoDto; defaultDbAlias: string; idEmpresa: int; ct: CancellationToken = default | Task<AppResponses<RespuestaEnvioCorreoDto>> | Firma principal. Valida antes de efectos, resuelve remitente/empresa e idempotencia; persiste tres entidades y publica despues del commit. |
+| IServiceDespachoCorreo / ServicioDespachoCorreo | SolicitarEnvioAsync (obsoleta) | solicitud: SolicitudEnvioCorreoDto; defaultDbAlias: string; cancellationToken: CancellationToken | Task<AppResponses<RespuestaEnvioCorreoDto>> | Delega con idEmpresa=0 y devuelve EMAIL_COMPANY_REQUIRED; no es una entrada valida para producir despachos. |
+| IServiceDespachoCorreo / ServicioDespachoCorreo | ConsultarEstadosAsync | messageId: string; defaultDbAlias: string; ct: CancellationToken | Task<AppResponses<IReadOnlyList<RaEmailEstado>>> | Valida presencia/longitud/controles; ObtenerEstadosPorMessageIdAsync; no escribe ni publica. No atribuirle filtrado por empresa ni una ruta HTTP. |
+| IIdempotencyKeyFactory / IdempotencyKeyFactory | Crear | correo: RaEmailOutbox; defaultDbAlias: string | string | email:v1: + SHA256 de alias y contenido canonico; excluye IDs generados y timestamps. El servicio vuelve a hashear esta semilla bajo el prefijo empresarial. |
+| IIdempotencyKeyFactory / IdempotencyKeyFactory | EsEquivalente | original: RaEmailOutbox; candidato: RaEmailOutbox; strict: bool | bool | Compara contenido canonico; strict=false ignora nombres de presentacion, no cuerpos ni direcciones. |
+| EmailDispatchOptions | IsValid | No aplica | bool | Valida limites y opciones configuradas. |
+| IRepositorioCorreo / RepositorioCorreo | RegistrarDespachoAtomicoAsync | outbox: RaEmailOutbox; reservation: RaEmailIdempotencia; initialState: RaEmailEstado; defaultDbAlias: string; ct: CancellationToken = default | Task<AppResponses<int>> | Una transaccion via IDapperCrudDispatchTransactionEngine.InsertDispatchAtomicAsync. Preserva registro legado de dos entidades. |
+| IServicioColaCorreo / ServicioColaCorreo | PublicarAsync | mensaje: EmailQueueMessageV1; ct: CancellationToken | Task | Valida IDs y delega IMessageBus.PublishAsync. La aceptacion del publicador no equivale a entrega del correo. |
+| EmailServiceCollectionExtensions | AddEmailDispatchEngine / AddEmailDispatchService | services: IServiceCollection; configuration: IConfiguration | IServiceCollection | Composicion modular vigente; ver 02-Cambios-Tecnicos.md. |
 
-Canonizacion: conserva contenido de asunto/cuerpos, proceso, referencias, proveedor/tipo, certificado y grupos To/Cc/Bcc. Ordena destinatarios y normaliza direcciones a minusculas. El modo estricto incluye nombres de presentacion; el no estricto solo los ignora, nunca ignora cambios de destinatario o cuerpo. La clave generada usa modo estricto y alias; su ambito persistente es la DB resuelta por ese alias. Usar IdempotencyKey explicita cuando el cliente necesite estabilidad ante cambios de configuracion de catalogos.
-
-MaxRecipients limita el total recibido To+Cc+Bcc antes de deduplicar. To tiene prioridad sobre Cc y Bcc al deduplicar. Con EnablePartialSuccess=false, cualquier destinatario invalido rechaza todo; con true se descartan invalidos si queda al menos un To valido. CRLF/control en cabeceras se rechaza siempre.
+OperationCanceledException se propaga. Error de repositorio -> EMAIL_REPOSITORY_ERROR; conflicto -> EMAIL_IDEMPOTENCY_CONFLICT; fallo de publicacion post-commit -> EMAIL_QUEUE_PUBLISH_ERROR con identidad persistida. Los errores conservan Code/UserMessage/requestId y metadatos tecnicos controlados. No se devuelve la excepcion cruda.

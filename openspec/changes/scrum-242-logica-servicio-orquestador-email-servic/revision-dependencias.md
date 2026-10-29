@@ -1,3 +1,5 @@
+> Corte historico de preparacion. La dependencia EMAIL-05 ya se implemento y publico mediante SCRUM-245. El estado vigente, pruebas reales y limites se documentan en Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/11-Cierre-Y-Trazabilidad.md.
+
 # Revision de dependencias de SCRUM-242
 
 Revision local: 2026-09-09. Estado actual: servicio y extension atomica implementados localmente; integracion real de EMAIL-05, MySQL y publicacion final pendientes.
