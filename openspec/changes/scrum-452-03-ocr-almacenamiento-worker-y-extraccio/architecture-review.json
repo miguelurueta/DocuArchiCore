@@ -10,15 +10,15 @@
     "reason":  "Revision actualizada con E2E real solicitado por el usuario: API externa Production, 15 peticiones HTTP y hosts automaticos, 3/3 escenarios. Las 248 pruebas previas se clasifican como unitarias/integracion y contrato HTTP aislado, sin atribuirles por si solas el recorrido real completo.",
     "reviewedRepositories":  {
                                  "MiApp.Models":  {
-                                                      "commitSha":  "16d4ce40c4e8f0d40b282301525175057f2239a6",
+                                                      "commitSha":  "98f94787d35852603d4969ae2ebfb8ca57bdc007",
                                                       "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
                                                   },
                                  "MiApp.Repository":  {
-                                                          "commitSha":  "acc3dc6af6bbc21db6eb528dba8a8a5602a70225",
+                                                          "commitSha":  "13566efc16661f5628c32f7d05f18bde20d56f9c",
                                                           "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
                                                       },
                                  "MiApp.Services":  {
-                                                        "commitSha":  "0762a28525552fe10eed9ce41dbd7b943af315a7",
+                                                        "commitSha":  "cffa4e7fee35e7b0b84b5ff80a72be850dbfc548",
                                                         "branch":  "scrum-452-03-ocr-almacenamiento-worker-y-extraccio"
                                                     },
                                  "DocuArchi.Api":  {
@@ -134,6 +134,18 @@
                           {
                               "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/AgentContext/ContextoHistorico/DocumentExtraction/Ocr/TesseractRespuestaHistoricalOcrEngine.cs",
                               "sha256":  "d4b95ae639a6866153bbd1064fb857d77578460088156d31d01bf26de018b1f8"
+                          },
+                          {
+                              "path":  "../MiApp.Models/.github/workflows/multirepo-backend-build.yml",
+                              "sha256":  "ce6b0f5cf26a4d3fd5dac3a090be1d44b5f3750736b9223656d6b2a78acd53ce"
+                          },
+                          {
+                              "path":  "../MiApp.Repository/.github/workflows/multirepo-backend-build.yml",
+                              "sha256":  "6df0bd0e6386a6b0e81784b79cd5a149783271f180418365b36b4ef1a6096a48"
+                          },
+                          {
+                              "path":  "../MiApp.Services/.github/workflows/multirepo-backend-build.yml",
+                              "sha256":  "fc4c5d8ea242bfe9091d2fb3da6349c6333b9c27e80835b09f681dce051d3020"
                           }
                       ],
     "requiredE2E":  true,
@@ -331,7 +343,7 @@
                           "assertions":  "Guardado y consulta HTTP reales, extraccion automatica por hosts sin mocks/invocacion manual, artefactos/chunks/hash originales/replay y cleanup de DB propia."
                       },
     "publicationStatus":  "Evidencias/publication-status.json",
-    "commitSha":  "ea436efe8b266c2ae720644e0dc729468d7453f9",
+    "commitSha":  "7df9f7152f5decdeaf7b42df5f6952756e9a132b",
     "documentationReview":  "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-452-worker-extraccion-compartida/architecture-review.json",
     "coordinatorReview":  "Implementation commit reviewed with final test bytes; the next commit only records this review."
 }
