@@ -6,7 +6,7 @@ Coordinator branch: scrum-242-cierre-validado, based on main f7ff5055905981ec36d
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchiCore | yes | implementation_required | documentation, tests and closure record | existing change reconciled | pending own PR | pending | planned |
+| DocuArchiCore | yes | implementation_required | documentation, tests and closure record | existing change reconciled | https://github.com/miguelurueta/DocuArchiCore/pull/755 | pending | planned |
 | MiApp.Services | yes | traceability_only | implementation already merged via #328 | n/a | https://github.com/miguelurueta/MiApp.Services/pull/328 | n/a | reused_merged |
 | MiApp.Repository | yes | traceability_only | atomic persistence already merged via #217 | n/a | https://github.com/miguelurueta/MiApp.Repository/pull/217 | n/a | reused_merged |
 | DocuArchi.Api | yes | traceability_only | composed module already merged via #255 | n/a | https://github.com/miguelurueta/DocuArchi.Api/pull/255 | n/a | reused_merged |

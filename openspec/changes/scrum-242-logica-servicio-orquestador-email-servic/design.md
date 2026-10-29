@@ -46,7 +46,7 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending coordinator documentation PR (historical planning PR #583)
+Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/755
 
 Full reconstruct policy: final_pr_only
 
@@ -54,6 +54,6 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | DocuArchiCore | documentation | full_reconstruct | none | Reviewed SCRUM-242 evidence and green canonical CI; dependencies already merged |
+| 1 | DocuArchiCore | final_integration | full_reconstruct | none | Reviewed SCRUM-242 evidence and green canonical CI; dependencies already merged |
 
 The initial multi-repository implementation was integrated by SCRUM-245. This publication is documentation/tests only. The initial Problem Statement preserves the historical prompt; the reconciled specs document the current company-aware principal overload, mandatory recipient validation and integrated DI composition. Exact dependency SHAs are pinned; no transient satellite dependency or empty satellite PR is introduced.

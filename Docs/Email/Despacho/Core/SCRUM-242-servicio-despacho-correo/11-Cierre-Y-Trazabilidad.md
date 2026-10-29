@@ -27,7 +27,7 @@ Las evidencias Azure anteriores se reutilizan, no se presentan como nueva ejecuc
 
 ## Publicacion
 
-Revision final, revalidacion local y PR documental propios pendientes de registrar antes de cerrar Jira. El PR #583 conserva la planificacion historica; solo se sustituira al quedar publicado su contenido conciliado, preservando su rama y trazabilidad.
+Revision arquitectonica local aprobada y revalidacion final registradas en 05-Pruebas.md y architecture-review.json. PR propio: [#755](https://github.com/miguelurueta/DocuArchiCore/pull/755). El estado remoto de CI/merge y Jira es la autoridad para el cierre; este documento es el corte previo al merge y no afirma ese resultado antes de verificarlo. El PR #583 conserva la planificacion historica; solo se sustituira al quedar publicado su contenido conciliado, preservando su rama y trazabilidad.
 
 La sintaxis invalida detectada durante la conciliacion fue corregida antes de publicar. Los resultados finales estan en 05-Pruebas.md; no se afirma CI remota propia antes de verificar su ejecucion.
 
