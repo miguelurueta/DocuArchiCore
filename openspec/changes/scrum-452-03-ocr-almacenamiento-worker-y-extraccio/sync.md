@@ -12,8 +12,8 @@ Use this template at the start of each Jira ticket (`SCRUM-452`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | DI, hosts existentes y diagnostico compatible GET | done | https://github.com/miguelurueta/DocuArchi.Api/pull/256 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | coordinador, SQL, pruebas y evidencia | done | https://github.com/miguelurueta/DocuArchiCore/pull/751 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | DI, hosts existentes y diagnostico compatible GET | done | https://github.com/miguelurueta/DocuArchi.Api/pull/256 | pending | merged |
+| DocuArchiCore | yes | implementation_required | coordinador, SQL, pruebas y evidencia | done | https://github.com/miguelurueta/DocuArchiCore/pull/751 | pending | blocked |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | no | no_code_change | sin cambios funcionales | n/a | n/a | n/a | n_a |
