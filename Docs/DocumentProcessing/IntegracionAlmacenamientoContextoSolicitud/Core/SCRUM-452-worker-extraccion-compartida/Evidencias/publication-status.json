@@ -1,104 +1,69 @@
 {
     "issueKey":  "SCRUM-452",
-    "recordedAtUtc":  "2026-10-29T01:08:15.9674738Z",
-    "status":  "satellites_merged_core_validation_pending",
-    "coordinatorPr":  "https://github.com/miguelurueta/DocuArchiCore/pull/751",
-    "satellites":  [
-                       {
-                           "name":  "DocuArchi.Api",
-                           "pr":  {
-                                      "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/256",
-                                      "number":  256,
-                                      "state":  "merged"
-                                  },
-                           "validation":  {
-                                              "mode":  "repo_build",
-                                              "runId":  "",
-                                              "conclusion":  "success",
-                                              "dependencySha":  "",
-                                              "lastCheckedAtUtc":  "",
-                                              "errorCode":  "",
-                                              "nextAction":  ""
-                                          },
-                           "merge":  {
-                                         "sha":  "e4966c48ac128829115641b125c008ce0600d237",
-                                         "mergedAtUtc":  "2026-10-29T01:06:05Z"
-                                     }
-                       },
-                       {
-                           "name":  "MiApp.Services",
-                           "pr":  {
-                                      "url":  "https://github.com/miguelurueta/MiApp.Services/pull/329",
-                                      "number":  329,
-                                      "state":  "merged"
-                                  },
-                           "validation":  {
-                                              "mode":  "repo_build",
-                                              "runId":  "",
-                                              "conclusion":  "success",
-                                              "dependencySha":  "",
-                                              "lastCheckedAtUtc":  "",
-                                              "errorCode":  "",
-                                              "nextAction":  ""
-                                          },
-                           "merge":  {
-                                         "sha":  "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
-                                         "mergedAtUtc":  "2026-10-29T00:59:39Z"
-                                     }
-                       },
-                       {
-                           "name":  "MiApp.Repository",
-                           "pr":  {
-                                      "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/218",
-                                      "number":  218,
-                                      "state":  "merged"
-                                  },
-                           "validation":  {
-                                              "mode":  "repo_build",
-                                              "runId":  "",
-                                              "conclusion":  "success",
-                                              "dependencySha":  "",
-                                              "lastCheckedAtUtc":  "",
-                                              "errorCode":  "",
-                                              "nextAction":  ""
-                                          },
-                           "merge":  {
-                                         "sha":  "1133fe1b1959005ef0b91effaad7826e95618c14",
-                                         "mergedAtUtc":  "2026-10-29T00:44:55Z"
-                                     }
-                       },
-                       {
-                           "name":  "MiApp.Models",
-                           "pr":  {
-                                      "url":  "https://github.com/miguelurueta/MiApp.Models/pull/139",
-                                      "number":  139,
-                                      "state":  "merged"
-                                  },
-                           "validation":  {
-                                              "mode":  "repo_build",
-                                              "runId":  "40792026475",
-                                              "conclusion":  "success",
-                                              "dependencySha":  "",
-                                              "lastCheckedAtUtc":  "2026-10-29T00:13:00.2167035Z",
-                                              "errorCode":  "",
-                                              "nextAction":  ""
-                                          },
-                           "merge":  {
-                                         "sha":  "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
-                                         "mergedAtUtc":  "2026-10-29T00:13:02Z"
-                                     }
-                       }
-                   ],
-    "visibilityPolicy":  "User explicitly authorized temporary public validation windows; restore all five impacted repositories to private after each window.",
-    "modelsSuccessfulCi":  "https://github.com/miguelurueta/MiApp.Models/actions/runs/40792026475",
-    "repositorySuccessfulCi":  "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40792597326",
-    "historicalBlockerEvidence":  "publication-sdk-alignment.json",
-    "localValidation":  {
-                            "liveHttpRequests":  15,
-                            "regressionTestsPassed":  248,
-                            "finalWorkspaceBuild":  "PASS",
-                            "apiSwaggerValidation":  "PASS",
-                            "liveE2ePassed":  3
-                        },
-    "nextAction":  "Run exact immutable Core manifest CI, merge only after success, then archive through the orchestrator."
+    "recordedAtUtc":  "2026-10-29T01:19:34.1879826Z",
+    "status":  "all_five_implementation_prs_merged",
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "runId":  "40797697449",
+                             "headSha":  "1a971fabc9ba5119c2db4b2cd668b1d6c2224fac",
+                             "url":  "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/40797697449",
+                             "conclusion":  "success",
+                             "runAttempt":  1,
+                             "completedAtUtc":  "2026-10-29T01:04:34Z",
+                             "pr":  "https://github.com/miguelurueta/DocuArchi.Api/pull/256",
+                             "mergeSha":  "e4966c48ac128829115641b125c008ce0600d237"
+                         },
+                         {
+                             "repo":  "DocuArchiCore",
+                             "runId":  "40798564633",
+                             "headSha":  "298c2fd681ec1f556c6774b527ad25c93b73dc81",
+                             "url":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40798564633",
+                             "conclusion":  "success",
+                             "runAttempt":  1,
+                             "completedAtUtc":  "2026-10-29T01:14:43Z",
+                             "pr":  "https://github.com/miguelurueta/DocuArchiCore/pull/751",
+                             "mergeSha":  "65b69e8899826aceeef6c966dfb437d195d4ab19"
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "runId":  "40797100883",
+                             "headSha":  "4a0de9df729e7644a41aedab1d546d3fa9361b01",
+                             "url":  "https://github.com/miguelurueta/MiApp.Services/actions/runs/40797100883",
+                             "conclusion":  "success",
+                             "runAttempt":  1,
+                             "completedAtUtc":  "2026-10-29T00:58:31Z",
+                             "pr":  "https://github.com/miguelurueta/MiApp.Services/pull/329",
+                             "mergeSha":  "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "runId":  "40792597326",
+                             "headSha":  "13566efc16661f5628c32f7d05f18bde20d56f9c",
+                             "url":  "https://github.com/miguelurueta/MiApp.Repository/actions/runs/40792597326",
+                             "conclusion":  "success",
+                             "runAttempt":  1,
+                             "completedAtUtc":  "2026-10-29T00:18:04Z",
+                             "pr":  "https://github.com/miguelurueta/MiApp.Repository/pull/218",
+                             "mergeSha":  "1133fe1b1959005ef0b91effaad7826e95618c14"
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "runId":  "40792026475",
+                             "headSha":  "98f94787d35852603d4969ae2ebfb8ca57bdc007",
+                             "url":  "https://github.com/miguelurueta/MiApp.Models/actions/runs/40792026475",
+                             "conclusion":  "success",
+                             "runAttempt":  1,
+                             "completedAtUtc":  "2026-10-29T00:12:48Z",
+                             "pr":  "https://github.com/miguelurueta/MiApp.Models/pull/139",
+                             "mergeSha":  "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf"
+                         }
+                     ],
+    "coreManifest":  "openspec/changes/scrum-452-03-ocr-almacenamiento-worker-y-extraccio/build-manifest.json",
+    "visibilityPolicy":  "Temporary public validation explicitly authorized by user; restore all five impacted repositories to private after each window.",
+    "regressionTestsPassed":  248,
+    "liveE2ePassed":  3,
+    "liveHttpRequests":  15,
+    "productionWorkersActivated":  false,
+    "archive":  "Preparing separate archive PR; Jira closure only after remote archive merge verification."
 }

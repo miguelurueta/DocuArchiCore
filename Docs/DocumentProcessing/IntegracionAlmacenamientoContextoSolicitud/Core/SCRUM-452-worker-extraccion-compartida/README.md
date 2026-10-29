@@ -29,3 +29,5 @@ E2E real adicional: [3 escenarios HTTP con API externa y hosts autom?ticos, resu
 Publicacion parcial: [Models PR #139](https://github.com/miguelurueta/MiApp.Models/pull/139), coordinador #751 actualizado. CI remoto bloqueado; detalle en [Evidencias/publication-status.json](Evidencias/publication-status.json). Reconstruccion final local: build y Swagger PASS, dos avisos advisory y cero errores. Sin merge ni cambio de visibilidad.
 
 Publicacion: cuatro satelites integrados con CI remoto aprobado; Core #751 espera la validacion final del manifiesto inmutable. La autorizacion incluye ventanas publicas temporales y restauracion a privado. Ver Evidencias/publication-status.json y publication-sdk-alignment.json.
+
+Integracion verificada: Models #139, Repository #218, Services #329, API #256 y Core #751 mergeados con CI remoto aprobado. Core valido los siete commits del manifiesto (run 40798564633). Evidencias/publication-status.json registra runs, SHAs y merges; los fallos iniciales se conservan en publication-sdk-alignment.json y publication-base-refresh.json.
