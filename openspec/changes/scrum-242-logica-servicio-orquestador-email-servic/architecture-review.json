@@ -1,7 +1,7 @@
 {
   "skill": "backend-architecture-review",
   "reviewedAtUtc": "2026-10-29T14:42:51.672586+00:00",
-  "commitSha": "3d00ebabaf5b2c89f0d1dd0d6a67c87befe63135",
+  "commitSha": "5240ee00c8ca211136c96efe6b84b57ea77019b8",
   "status": "passed",
   "publicationApproved": true,
   "scope": "SCRUM-242 reconciliation of already-merged service behavior, documentation tests and dependency evidence; no application code changes",
@@ -200,7 +200,7 @@
     "Dispose historical EN_COLA records before Worker activation; this change neither activates workers nor sends email.",
     "Document checks validate syntax and structural correspondence, not complete behavioral fidelity or all use-case coverage."
   ],
-  "reviewedSnapshot": "fa78308c1b2e804896efe4450d4b5cd0441041a4",
+  "reviewedSnapshot": "3dbfd004a0bfffce0d3d8f034fe30e69b1ba9ff9",
   "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/755",
   "dependencyRefresh": {
     "reason": "Required contracts of already-merged SCRUM-452 must match Core main; no email source changes detected.",
