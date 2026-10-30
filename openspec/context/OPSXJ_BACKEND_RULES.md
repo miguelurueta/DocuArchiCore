@@ -2,6 +2,10 @@
 
 Use these rules for OpenSpec update requests created with `opsxj:new`.
 
+At implementation closure apply [DOC-01 to DOC-08](../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md): validate existing documentation locally against code, signatures, inventory, use cases and required diagrams. Preserve CI; do not add remote jobs. Require current local evidence before publication for changes adopting this policy. Structural correspondence does not prove complete behavior fidelity.
+
+Apply [LEG-01 to LEG-08](../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) to new or modified production C# methods, interface signatures and constructors (including primary constructors). Require descriptive Spanish action/object names, useful XML summaries, exact nonempty parameter documentation and meaningful returns. Preserve framework/dependency/compatible contract names only with per-member justification. Validate affected source and record semantic acceptance with current member hashes in `architecture-review.json.codeReadabilityReview`; prompt review alone is insufficient. Include this norm explicitly in handoffs to sibling repositories. Do not rename untouched historical code.
+
 For new APIs or explicit error-contract/handling changes, apply [ERR-01 to ERR-08](../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) and include its link in cross-repository handoffs. Existing equivalent error contracts require compatibility evidence, not a general migration. Text review does not certify runtime behavior.
 
 ## Repository Requirements

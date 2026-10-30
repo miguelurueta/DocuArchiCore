@@ -1,0 +1,246 @@
+{
+    "changeName":  "exigir-legibilidad-metodos-csharp",
+    "recordedAtUtc":  "2026-10-30T20:04:21.8228968Z",
+    "recordedBy":  "Codex",
+    "state":  "working_tree_not_committed",
+    "baseHead":  "07a6f2f75443fa20815a562a7b40ae03d707eb89",
+    "scrum":  null,
+    "scrumAssociation":  "pending_user_identifier",
+    "publishApproval":  false,
+    "apiErrorReview":  {
+                           "reason":  "Tooling de legibilidad; sin API ni cambio de contrato HTTP.",
+                           "scope":  "not_applicable"
+                       },
+    "checks":  [
+                   {
+                       "outcome":  "passed",
+                       "command":  "dotnet build Tools/jira-open/code-readability/CodeReadability.csproj --nologo -v quiet",
+                       "errors":  0,
+                       "warnings":  0
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-code-readability",
+                       "cases":  29,
+                       "requirements":  [
+                                            "RQ-02",
+                                            "RQ-03",
+                                            "RQ-04",
+                                            "RQ-05"
+                                        ]
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-new-architecture-tasks",
+                       "requirements":  [
+                                            "RQ-01"
+                                        ]
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-architecture-review-gate",
+                       "requirements":  [
+                                            "RQ-05"
+                                        ]
+                   },
+                   {
+                       "outcome":  "passed",
+                       "powershellGroups":  14,
+                       "command":  "npm.cmd --prefix Tools/jira-open test",
+                       "nodeCases":  51,
+                       "note":  "Suite completa aprobada; prueba focal ampliada a 29 casos aprobada por separado."
+                   },
+                   {
+                       "command":  "openspec.cmd validate exigir-legibilidad-metodos-csharp --strict",
+                       "outcome":  "passed"
+                   },
+                   {
+                       "command":  "git diff --check",
+                       "outcome":  "passed"
+                   }
+               ],
+    "limits":  [
+                   "Sin E2E funcional de aplicaciones: pruebas reales locales de tooling, Git y Roslyn, con Jira/GitHub simulados.",
+                   "Idioma y significado requieren revision semantica por miembro; el parser no los certifica.",
+                   "No se compilo el host con sus repos hermanos; se evaluaron sus entradas MSBuild para comprobar aislamiento.",
+                   "No hay commit, PR ni aprobacion de publicacion de esta implementacion."
+               ],
+    "files":  [
+                  {
+                      "sha256":  "85aff591bb08d7f569a01dd3bc11a832a5bb97e03a58d3684b54497940946288",
+                      "path":  "AGENTS.md"
+                  },
+                  {
+                      "sha256":  "9270df70d446a9e049a9e79b6ff975e0fb0cae604c25472008709360e5ac216f",
+                      "path":  "DocuArchiCore.csproj"
+                  },
+                  {
+                      "sha256":  "b3065613a24fbb249f7fc61a4645c3e76d6aca08b1e209955336a110ad45982e",
+                      "path":  "openspec/config.yaml"
+                  },
+                  {
+                      "sha256":  "c7124328891fa08636032233f59816c25978c0d8051c8ff551209b60c20ba12f",
+                      "path":  "openspec/context/OPSXJ_BACKEND_RULES.md"
+                  },
+                  {
+                      "sha256":  "c1853133ea97bbbe06a4500e67d483d720872b38985d10d4d78f80d4121ded7e",
+                      "path":  "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md"
+                  },
+                  {
+                      "sha256":  "a31a6cfc502bda61759d99601f0b9e256ce4cfaceda79ed7e8637e2e9c7c2d2c",
+                      "path":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+                  },
+                  {
+                      "sha256":  "0c1e61327a13a517e479a3a9048d67f5752a0c37dd9f264f80055d7ba390d7de",
+                      "path":  "Tools/jira-open/opsxj.ps1"
+                  },
+                  {
+                      "sha256":  "9438a2f082e88a5d875e1850570461ec0259ebf2f7db1c685ea20075ca397493",
+                      "path":  "Tools/jira-open/package.json"
+                  },
+                  {
+                      "sha256":  "50a041c2aadfb1ead2798e5d1201a6465fc562034c88fc874b439da2c0602997",
+                      "path":  "Tools/jira-open/README.md"
+                  },
+                  {
+                      "sha256":  "782ca90ae485f5c876f1cd2d9d846097589820988e9ae33332452a13db9e886c",
+                      "path":  "Tools/jira-open/code-readability-review.ps1"
+                  },
+                  {
+                      "sha256":  "7e13cc91bf9f2a3e6901c492306488c2b53e290a41cf5fa29178b11d4b9267c0",
+                      "path":  "Tools/jira-open/code-readability/CodeReadability.csproj"
+                  },
+                  {
+                      "sha256":  "3ee67ae5368196580ab6ff6717f8710b7dfc4d350b986733a5f6f27cfa76b045",
+                      "path":  "Tools/jira-open/code-readability/Program.cs"
+                  },
+                  {
+                      "sha256":  "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+                      "path":  "Tools/jira-open/code-readability/.gitignore"
+                  },
+                  {
+                      "sha256":  "84deff507ec6fc630bb38deff949e6e4143b315bd1993202b329950fe1e938e0",
+                      "path":  "Tools/jira-open/test-code-readability.ps1"
+                  },
+                  {
+                      "sha256":  "8e9a8014403c3706a6bb57c4b7b58154a4d45c57585323495ce61845b5be629d",
+                      "path":  "Tools/jira-open/test-opsxj-orchestrate-new-architecture-tasks.ps1"
+                  },
+                  {
+                      "sha256":  "2bd8eff81b03079a96286eb99b0cc2b340b728dc18c2fc2028cf814e8cadb185",
+                      "path":  "Tools/jira-open/test-opsxj-architecture-review-gate.ps1"
+                  },
+                  {
+                      "sha256":  "a1bf7a53eee3091dd0a7aae309ceb81ff2382ed946e028de07ffe82f17cdf4ef",
+                      "path":  "Tools/jira-open/test-api-error-implementation-review.ps1"
+                  },
+                  {
+                      "sha256":  "feecbd1744ee60d6d828f126a5fd763ff8d0e7d6d52b06bb6264e2cf716652b9",
+                      "path":  "Tools/jira-open/test-opsxj-orchestrated-suite.ps1"
+                  },
+                  {
+                      "sha256":  "ad374bb862f6956327189c7ea2ecb948108b28d05693a824dd504095875790a7",
+                      "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/proposal.md"
+                  },
+                  {
+                      "sha256":  "8167b1fd13161f18657c6f7f7969a8a8d674c243c1ae001695d98c546e6cc435",
+                      "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/design.md"
+                  },
+                  {
+                      "sha256":  "8e8d50f8acc2679d8573ce4984fae91df4188f2daafa71586e464f19b6d7614f",
+                      "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/tasks.md"
+                  },
+                  {
+                      "sha256":  "353360774d9f690a6b34229b31d650c6289caf6cc90e0b3f51392fd67bb60b23",
+                      "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/specs/opsxj-code-readability/spec.md"
+                  },
+                  {
+                      "sha256":  "4dcb19e6c9a17145bfdd18ade84a85b7d60f5c40f5e080eb0c44915371e1f03d",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Legibilidad-Metodos/01-Resumen.md"
+                  },
+                  {
+                      "sha256":  "f625f4cb5aa1302e49e81a809c3b1b3c4f625609de2aa6dede1d78285089eead",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Legibilidad-Metodos/02-Cambios-Tecnicos.md"
+                  },
+                  {
+                      "sha256":  "85bbb5010ed647f1812f553f7f8334ee782d16a0c980580d1994af54d0b26cfe",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Legibilidad-Metodos/05-Pruebas.md"
+                  }
+              ],
+    "promptReviewExtension":  {
+                                  "note":  "Los hashes y comprobaciones originales se conservan en el registro inicial. Esta extension registra las versiones actuales modificadas; no se repitio la suite completa OPSXJ.",
+                                  "files":  [
+                                                {
+                                                    "sha256":  "66a94ed7b7dea1040fa0ceabcd34bec1c1ab5a08fa443f8f7b8f5fbce597df8c",
+                                                    "path":  "Tools/jira-open/opsxj.ps1"
+                                                },
+                                                {
+                                                    "sha256":  "78202635852dd2c69aad4725ab015d53a85715a0ed723fd0a23bfa8ce6ff1b60",
+                                                    "path":  "Tools/jira-open/test-legibilidad-prompt-review.ps1"
+                                                },
+                                                {
+                                                    "sha256":  "112d5d895040a84dedc1d94d1f8dfc0cd91ea9cd13f50782b5eeda2f66867f61",
+                                                    "path":  "Tools/jira-open/test-opsxj-prompt-review.ps1"
+                                                },
+                                                {
+                                                    "sha256":  "061705d25b731be22dc1aca864550ade97429d6788292fbdf3b98bcc2f98b260",
+                                                    "path":  "Tools/jira-open/fixtures/prompt-review/legibilidad-compliant.md"
+                                                },
+                                                {
+                                                    "sha256":  "9bc763c138f78f5f8b28dc401f3a876d730e8dabf271c34e66fdaad8bdef4f51",
+                                                    "path":  "Tools/jira-open/README.md"
+                                                },
+                                                {
+                                                    "sha256":  "cf3398831719c7e7aed36d3a80c9da71a21737293ba923c972ed6b4902e2c207",
+                                                    "path":  "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md"
+                                                },
+                                                {
+                                                    "sha256":  "6cdbfc100dc7885dc19d622efaf433654dfbb570d28e14b609e9c045f6adaa7e",
+                                                    "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Legibilidad-Metodos/02-Cambios-Tecnicos.md"
+                                                },
+                                                {
+                                                    "sha256":  "5f493d5d3b165a3b97f42551a5c2467be7f622736e0f595c30ff4e47e0704813",
+                                                    "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Legibilidad-Metodos/05-Pruebas.md"
+                                                },
+                                                {
+                                                    "sha256":  "af4de0f35c17f6bbeea741f07948eca07f579d1f19b21aac87b2c28d84c92cde",
+                                                    "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/proposal.md"
+                                                },
+                                                {
+                                                    "sha256":  "9dcd9b74119d5c021acc09c48c039c1ec5c0a2c679d7fbad18c81d8f80d6c278",
+                                                    "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/design.md"
+                                                },
+                                                {
+                                                    "sha256":  "be1a88c101319e7da9fbb4d9a09bd75b042782bcbac7122990e7abc1df72d9e9",
+                                                    "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/tasks.md"
+                                                },
+                                                {
+                                                    "sha256":  "b89eddbbc4be796d596afe3324591d6e6d3be3b64125a39aad5559000fffff98",
+                                                    "path":  "openspec/changes/exigir-legibilidad-metodos-csharp/specs/opsxj-code-readability/spec.md"
+                                                }
+                                            ],
+                                  "checks":  [
+                                                 {
+                                                     "cliMissingLegBlockerCases":  6,
+                                                     "cliAmbiguousLegMajorCase":  "passed",
+                                                     "apiErrorPromptCases":  27,
+                                                     "reportSchema":  "unchanged",
+                                                     "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review",
+                                                     "legCases":  40,
+                                                     "outcome":  "passed",
+                                                     "apiErrorEvidenceCases":  21
+                                                 },
+                                                 {
+                                                     "command":  "openspec.cmd validate exigir-legibilidad-metodos-csharp --strict",
+                                                     "outcome":  "passed"
+                                                 },
+                                                 {
+                                                     "command":  "git diff --check",
+                                                     "outcome":  "passed"
+                                                 }
+                                             ],
+                                  "recordedAtUtc":  "2026-10-30T20:16:22.0262267Z",
+                                  "requirement":  "RQ-06",
+                                  "state":  "working_tree_not_committed"
+                              }
+}

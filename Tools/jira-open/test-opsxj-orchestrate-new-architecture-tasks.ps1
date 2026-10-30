@@ -168,6 +168,24 @@ try {
             Assert-Contains -Value $tasks -Expected "apiErrorReview.scope"
             Assert-Contains -Value $tasks -Expected "ERR-01..08"
             Assert-Contains -Value $design -Expected "REGLA-DIAGNOSTICO-ERRORES-API.md"
+            foreach ($artifact in @($proposal, $design, $tasks, $spec, (Get-Content (Join-Path $changeRoot 'sync.md') -Raw))) {
+                Assert-Contains -Value $artifact -Expected 'REGLA-LEGIBILIDAD-METODOS.md'
+            }
+            Assert-Contains -Value $design -Expected 'code-readability-policy: v1'
+            Assert-Contains -Value $tasks -Expected 'constructores incluidos primarios'
+            Assert-Contains -Value $tasks -Expected 'codeReadabilityReview'
+            Assert-Contains -Value $tasks -Expected 'opsxj:code-readability'
+            Assert-Contains -Value $tasks -Expected 'repos hermanos'
+            Assert-Contains -Value $design -Expected 'documentation-local-policy: v1'
+            Assert-Contains -Value $tasks -Expected 'opsxj:docs-validate-local'
+            Assert-Contains -Value $tasks -Expected 'Sin tareas nuevas en CI.'
+            # Reejecutar no reemplaza refinamientos humanos ni duplica instrucciones.
+            Add-Content -LiteralPath (Join-Path $changeRoot 'design.md') -Value "`nRefinamiento humano conservado."
+            $beforeRerun = Get-Content -LiteralPath (Join-Path $changeRoot 'design.md') -Raw
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add', '.')
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('commit', '-m', 'refinamiento de prueba')
+            & $scriptPath orchestrate:new OPSXJ-7000 -NonInteractive 2>&1 | Out-Null
+            if ((Get-Content -LiteralPath (Join-Path $changeRoot 'design.md') -Raw) -ne $beforeRerun) { throw 'orchestrate:new sobrescribio el refinamiento.' }
         }
         finally {
             Pop-Location

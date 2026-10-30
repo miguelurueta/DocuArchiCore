@@ -6003,6 +6003,7 @@ function Write-ChangeArtifacts {
         "- Jira issue: $($Issue.url)",
         "- OpenSpec change path: openspec/changes/$ChangeName/",
         "- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md",
+        "- Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).",
         "- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
     ) -join "`n"
 
@@ -6015,6 +6016,10 @@ function Write-ChangeArtifacts {
         "",
         "## Context Reference",
         "",
+        "<!-- code-readability-policy: v1 -->",
+        "<!-- documentation-local-policy: v1 -->",
+        "- Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08)",
+        "- Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08): validacion local al cierre, sin tareas nuevas en CI.",
         "- openspec/context/multi-repo-context.md",
         "- openspec/context/OPSXJ_BACKEND_RULES.md",
         "- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
@@ -6028,6 +6033,8 @@ function Write-ChangeArtifacts {
         "- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.",
         "- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.",
         "- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.",
+        "- Nombrar metodos C# nuevos/modificados con verbo en espanol y objeto/finalidad; XML util encima de metodos, interfaces y constructores incluidos primarios: summary, param reales no vacios y returns cuando aplica. Conservar Async y justificar nombres impuestos por framework/dependencia/contrato compatible. Sin renombrado general historico.",
+        "- Validar codigo afectado y registrar revision semantica por miembro/hash en architecture-review.json.codeReadabilityReview; incluir norma LEG-01..08 y AGENTS.md explicitamente en traspasos a repos hermanos.",
         "- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.",
         "- Definir alcance y no-alcance antes de implementar.",
         "- Validar con openspec.cmd validate $ChangeName.",
@@ -6065,6 +6072,7 @@ function Write-ChangeArtifacts {
         "- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.",
         "- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.",
         "- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.",
+        "- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.",
         "",
         "## 5. Documentacion Tecnica",
         "",
@@ -6072,6 +6080,7 @@ function Write-ChangeArtifacts {
         "- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.",
         "- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.",
         "- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.",
+        "- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.",
         "",
         "## 6. Pruebas",
         "",
@@ -6080,6 +6089,7 @@ function Write-ChangeArtifacts {
         "- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.",
         "- [ ] 6.4 Ejecutar DI tests si toca composicion.",
         "- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.",
+        "- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.",
         "",
         "## 7. Revision Arquitectonica Antes De Publish",
         "",
@@ -6087,6 +6097,8 @@ function Write-ChangeArtifacts {
         "- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.",
         "- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.",
         "- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.",
+        "- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.",
+        "- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.",
         "",
         "## 8. Publicacion",
         "",
@@ -6109,7 +6121,21 @@ function Write-ChangeArtifacts {
         "",
         "#### Scenario: Missing implementation constraints",
         "- **WHEN** proposal/design/tasks are reviewed",
-        "- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements"
+        "- **THEN** they explicitly include route confirmation, interface policy, DI registration, AppResponses/try-catch, Code/UserMessage/requestId error contract, sanitization and test requirements",
+        "",
+        "### Requirement: Legibilidad de metodos afectados",
+        "Los metodos C# nuevos o modificados MUST cumplir LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol, XML util y revision semantica con evidencia vigente; incluir la norma en traspasos a repos hermanos.",
+        "",
+        "#### Scenario: Validacion previa a publicacion",
+        "- **WHEN** se revisa la implementacion para publicar",
+        "- **THEN** se valida codigo afectado y codeReadabilityReview por miembro/hash, sin aprobar significado solo por etiquetas XML ni renombrar codigo historico intacto",
+        "",
+        "### Requirement: Validacion documental local al cierre",
+        "El cierre MUST aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md contra codigo, diagramas requeridos, inventario y casos de uso existentes, conservando CI sin tareas nuevas.",
+        "",
+        "#### Scenario: Documentacion incompleta antes de publicar",
+        "- **WHEN** falta un diagrama, simbolo, firma, inventario o evidencia local vigente",
+        "- **THEN** corregir la documentacion y ejecutar el control local antes de publicar; no declarar fidelidad completa solo por correspondencia estructural"
     ) -join "`n"
 
     $templatePath = Join-Path $RepoRoot "openspec\\context\\REPO_IMPACT_TEMPLATE.md"
@@ -6148,6 +6174,8 @@ function Write-ChangeArtifacts {
             '- `no_code_change` deja el repo explicitamente fuera de cambios.'
         ) -join "`n"
     }
+    $sync += "`n`n## Legibilidad en traspasos`n`n- Incluir AGENTS.md y Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) en cada traspaso a repos hermanos; no se heredan automaticamente. Exigir nombres descriptivos en espanol, XML util, validacion del codigo y codeReadabilityReview vigente por miembro.`n"
+    $sync += "`n- Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.`n"
     $sync = Apply-ImpactSelectionToSync -SyncText $sync -SelectedRepos $SelectedRepos
     if ($MigrationReadOnlyRepoPaths -and $MigrationReadOnlyRepoPaths.Count -gt 0) {
         $title = "## Migration Read-Only Repositories"
@@ -6667,6 +6695,58 @@ function Test-ApiErrorImplementationReview {
     }
 }
 
+function Test-LegibilidadCodigoImplementado {
+    <# Reanaliza repositorios del impacto sin preparar checkouts ni confiar en reportes anteriores. #>
+    param([string]$RepoRoot, [string]$ChangeName, [string]$IssueKey, $Review)
+
+    $designPath = Join-Path $RepoRoot "openspec/changes/$ChangeName/design.md"
+    if (-not (Test-Path -LiteralPath $designPath) -or (Get-Content -LiteralPath $designPath -Raw) -notmatch 'code-readability-policy:\s*v1') { return }
+    try {
+        $entries = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName | Where-Object { $_.impact -eq 'yes' -and $_.impactType -eq 'implementation_required' })
+        if ($entries.Count -eq 0) { throw 'No hay repositorios de implementacion declarados para inspeccionar.' }
+        $workspaceRoot = Get-OrchestratorWorkspaceRoot -RepoRoot $RepoRoot
+        $repositories = @()
+        $hasProductionSource = $false
+        $toolConfig = Get-ToolConfig
+        foreach ($entry in $entries) {
+            $repoName = [string]$entry.repo
+            $checkout = if ($repoName -eq 'DocuArchiCore') { $RepoRoot } else { Resolve-RepoRootForCatalogName -WorkspaceRoot $workspaceRoot -RepoName $repoName }
+            $branch = Invoke-GitAtRepoRoot -RepoRoot $checkout -CliArgs @('branch', '--show-current')
+            if ($branch.Trim() -ne $ChangeName) {
+                $managed = Get-OrchestratedRepoWorktreePath -WorkspaceRoot $workspaceRoot -RepoName $repoName -ChangeName $ChangeName -IssueKey $IssueKey
+                if (-not (Test-Path -LiteralPath $managed)) { throw "No se encontro checkout del cambio para $repoName; preparar su implementacion antes de publicar." }
+                $checkout = $managed
+                $branch = Invoke-GitAtRepoRoot -RepoRoot $checkout -CliArgs @('branch', '--show-current')
+                if ($branch.Trim() -ne $ChangeName) { throw "El worktree de $repoName no corresponde a $ChangeName." }
+            }
+            Push-Location $checkout
+            try { $baseRef = Get-OrchestratedRepoBaseRef -BaseBranch ([string]$toolConfig.gitBaseBranch) -ExcludeBranch $ChangeName }
+            finally { Pop-Location }
+            if ([string]::IsNullOrWhiteSpace($baseRef)) { throw "No se encontro rama base local para $repoName." }
+            $baseSha = Invoke-GitAtRepoRoot -RepoRoot $checkout -CliArgs @('merge-base', $baseRef, 'HEAD')
+            $changed = Invoke-GitAtRepoRoot -RepoRoot $checkout -CliArgs @('diff', '--name-only', '--no-renames', $baseSha.Trim(), '--', '*.cs')
+            $untracked = Invoke-GitAtRepoRoot -RepoRoot $checkout -CliArgs @('ls-files', '--others', '--exclude-standard', '--', '*.cs')
+            foreach ($path in @(($changed + "`n" + $untracked) -split "`r?`n")) {
+                if ($path -and $path -notmatch '(?i)(^|/)(tests?|tools|bin|obj|generated|[^/]+\.Tests)/|\.(g|generated|designer)\.cs$' -and (Test-Path -LiteralPath (Join-Path $checkout $path))) { $hasProductionSource = $true }
+            }
+            $repositories += @{ name = $repoName; root = $checkout; baseRef = $baseRef }
+        }
+        # Los cambios sin fuentes productivas no necesitan SDK ni evidencia semantica vacia.
+        if (-not $hasProductionSource) { return }
+        $validator = Join-Path $PSScriptRoot 'code-readability-review.ps1'
+        if (-not (Test-Path -LiteralPath $validator)) { throw 'Falta code-readability-review.ps1 en el coordinador.' }
+        $requestPath = [IO.Path]::GetTempFileName()
+        try {
+            $request = @{ repositories = @($repositories); review = $Review.codeReadabilityReview } | ConvertTo-Json -Depth 30
+            [IO.File]::WriteAllText($requestPath, $request, (New-Object Text.UTF8Encoding($false)))
+            $output = & powershell -NoProfile -ExecutionPolicy Bypass -File $validator -RequestPath $requestPath -Verify 2>&1
+            if ($LASTEXITCODE -ne 0) { 'LEG-01..08: ' + (($output | ForEach-Object { "$_" }) -join "`n") }
+        }
+        finally { Remove-Item -LiteralPath $requestPath -Force -ErrorAction SilentlyContinue }
+    }
+    catch { 'LEG-01..08: ' + $_.Exception.Message }
+}
+
 function Assert-ArchitectureReviewGate {
     param(
         [string]$RepoRoot,
@@ -6686,6 +6766,15 @@ function Assert-ArchitectureReviewGate {
     $changeRoot = Join-Path $RepoRoot ("openspec\changes\{0}" -f $ChangeName)
     $reviewPath = Join-Path $changeRoot "architecture-review.json"
     $errors = New-Object System.Collections.Generic.List[string]
+    $localDocDesign = Join-Path $changeRoot 'design.md'
+    if ((Test-Path -LiteralPath $localDocDesign) -and (Get-Content -LiteralPath $localDocDesign -Raw) -match 'documentation-local-policy:\s*v1') {
+        $module = Join-Path $RepoRoot 'Tools/jira-open/documentation-local.ps1'
+        if (-not (Test-Path -LiteralPath $module)) { [void]$errors.Add('DOC_LOCAL_RUNNER: falta documentation-local.ps1.') }
+        else {
+            . $module
+            foreach ($finding in @(Test-DocumentacionLocalCambio -RepoRoot $RepoRoot -ChangeName $ChangeName -IssueKey $IssueKey)) { [void]$errors.Add([string]$finding) }
+        }
+    }
 
     if (-not (Test-Path -LiteralPath $reviewPath)) {
         [void]$errors.Add("architecture-review.json is missing.")
@@ -6701,6 +6790,9 @@ function Assert-ArchitectureReviewGate {
 
         if ($null -ne $review) {
             foreach ($error in @(Test-ApiErrorImplementationReview -RepoRoot $RepoRoot -Review $review)) {
+                [void]$errors.Add($error)
+            }
+            foreach ($error in @(Test-LegibilidadCodigoImplementado -RepoRoot $RepoRoot -ChangeName $ChangeName -IssueKey $IssueKey -Review $review)) {
                 [void]$errors.Add($error)
             }
             if ([string]$review.skill -ne "backend-architecture-review") {
@@ -9606,6 +9698,85 @@ function Test-ApiErrorPromptRequirements {
     return @($result.ToArray())
 }
 
+function Obtener-AlcanceLegibilidadPrompt {
+    <# Clasifica instrucciones de implementacion; referencias y ejemplos no fijan alcance. #>
+    param([string]$Text)
+    $withoutCode = [regex]::Replace($Text, '(?ms)^\s*(```|~~~)[^\n]*\n.*?^\s*\1[^\n]*(?:\n|$)', '')
+    $active = ConvertTo-ErrorReviewText $withoutCode
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $skipLevel = 0
+    foreach ($line in ($active -split "`n")) {
+        if ($line -match '^\s*(#{1,6})\s+(.+)$') {
+            $level = $Matches[1].Length
+            $title = $Matches[2]
+            if ($skipLevel -and $level -le $skipLevel) { $skipLevel = 0 }
+            if (-not $skipLevel -and $title -match '^(?:referencias?|ejemplos?|antecedentes)\b') { $skipLevel = $level }
+        }
+        if (-not $skipLevel) { [void]$lines.Add($line) }
+    }
+    $active = $lines -join "`n"
+    $sections = [regex]::Matches($active, '(?ms)^\s*#{1,6}\s*(?:objetivo|alcance|aplicabilidad[^\n]*)\s*\n(.*?)(?=^\s*#{1,6}\s|\z)')
+    $scope = if ($sections.Count) { (@($sections | ForEach-Object { $_.Groups[1].Value }) -join "`n") } else { $active }
+    $action = '(?:crear|implementar|desarrollar|agregar|modificar|actualizar|corregir|extender|refactorizar|renombrar|ajustar)'
+    $target = '(?:funcion(?:es)?|metodos?|constructores?|firmas?|api|endpoint|controller|controlador|service|servicio|repository|repositorio|backend)'
+    $implementation = $scope -match "(?m)(?:^|\.\s+)\s*(?:[-+]\s*)?(?:(?:se\s+)?debe[n]?\s+|el agente debe\s+)?$action\b[^\n]{0,180}\b$target\b"
+    $csharp = $active -match '(?:\bc#|\bcsharp\b|\.net\b|\.cs\b|\bbackend\b|docuarchi\.api|miapp\.(?:services|repository|dtos|models))'
+    $excluded = $scope -match '(?m)^\s*(?:[-+]\s*)?tipo\s*:\s*(?:documentacion|frontend|tooling)\b' -or $scope -match '\b(?:sin (?:cambios|modificar)|no modificar)\b[^\n]{0,70}(?:codigo|funciones|metodos)'
+    $excluded = $excluded -or (-not $implementation -and $scope -match '(?m)^\s*(?:[-+]\s*)?(?:documentar|revisar|analizar|explorar)\b')
+    $explicitCsharp = $scope -match '(?:\bc#|\bcsharp\b|\.net\b|\.cs\b)'
+    $tooling = $scope -match 'tipo\s*:\s*tooling\b'
+    $ambiguous = ($implementation -and $explicitCsharp -and $excluded -and (-not $tooling -or $scope -match '\bproduccion\b')) -or (-not $implementation -and -not $excluded -and $csharp)
+    # Tooling C# queda fuera de la norma de produccion salvo declaracion contradictoria de alcance.
+    return [pscustomobject]@{ applies = ($implementation -and $csharp -and -not $excluded); ambiguous = $ambiguous; text = $active; evidence = $scope.Trim() }
+}
+
+function Test-RequisitosLegibilidadPrompt {
+    <# Valida obligaciones textuales LEG; no acredita estructura ni significado del codigo implementado. #>
+    param([object]$Scope)
+    $result = New-Object 'System.Collections.Generic.List[object]'
+    $reference = 'Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md'
+    if ($Scope.ambiguous) {
+        Add-PromptReviewFinding -Findings $result -Severity 'MAJOR' -Code 'LEG_SCOPE_REVIEW_REQUIRED' -Message 'Alcance C# insuficiente o contradictorio; requiere revision manual.' -Expected 'Declarar en OBJETIVO/ALCANCE si crea o modifica funciones C# de produccion.' -Evidence 'Las referencias o una declaracion de tipo no resuelven el alcance de implementacion.'
+    }
+    if (-not $Scope.applies) { return @($result.ToArray()) }
+    $clauses = @([regex]::Split($Scope.text, '\n\s*\n|\n'))
+    $positive = @($clauses | Where-Object {
+        $_ -match '\b(?:aplicar|debe[n]?|exigir|nombrar|usar|documentar|incluir|mantener|conservar|justificar|registrar|revisar|validar|verificar|inspeccionar|ejecutar)\b' -and
+        $_ -notmatch '\b(?:no\s+(?:(?:se\s+)?debe[n]?\s+)?(?:aplicar|exigir|nombrar|documentar|incluir|mantener|justificar|registrar|revisar|validar|verificar)|no es necesario|no hace falta|no aplica|opcional(?:mente)?|solo (?:como )?ejemplo)\b'
+    })
+    $flat = ($positive -join ' ') -replace '\s+', ' '
+    $negative = @($clauses | Where-Object { $_ -match '\b(?:no\s+(?:(?:se\s+)?debe[n]?\s+)?(?:aplicar|exigir|nombrar|documentar|incluir|mantener|justificar|registrar|revisar|validar|verificar)|no es necesario|no hace falta|no aplica|opcional(?:mente)?)\b' })
+    $subjects = @{
+        LEG_NORM_REQUIRED = 'leg-01|regla-legibilidad-metodos'
+        LEG_NAMES_REQUIRED = 'nombres?|espanol'
+        LEG_SCOPE_REQUIRED = 'nuev[oa]s?|modificad[oa]s?|async'
+        LEG_XML_REQUIRED = 'xml|summary|param|returns'
+        LEG_NAME_EXCEPTIONS_REQUIRED = 'excep|framework|dependencia|contrato compatible'
+        LEG_SEMANTIC_REVIEW_REQUIRED = 'revision semantica|codereadabilityreview|sha256|hash'
+    }
+    $labels = @{ norma='LEG_NORM_REQUIRED'; nombres='LEG_NAMES_REQUIRED'; alcance='LEG_SCOPE_REQUIRED'; xml='LEG_XML_REQUIRED'; excepciones='LEG_NAME_EXCEPTIONS_REQUIRED'; evidencia='LEG_SEMANTIC_REVIEW_REQUIRED' }
+    $rules = @(
+        @{ code='LEG_NORM_REQUIRED'; patterns=@('(?:aplicar|exigir|debe[n]?).*regla-legibilidad-metodos\.md', 'leg-01.*(?:leg-08|08)'); expected='Aplicar LEG-01 a LEG-08 con enlace a la norma central.' },
+        @{ code='LEG_NAMES_REQUIRED'; patterns=@('(?:nombrar|usar|exigir|debe[n]?).*nombres?.*descriptiv', 'espanol', 'verbo', 'objeto|finalidad'); expected='Exigir nombres descriptivos en espanol, con verbo y objeto/finalidad, coherentes con el comportamiento.' },
+        @{ code='LEG_SCOPE_REQUIRED'; patterns=@('nuev[oa]s?.*(?:modificad[oa]s?|que se modifiquen)', 'async', 'sin (?:renombrado|migracion).*historic|no (?:renombrar|migrar).*historic'); expected='Aplicar a funciones nuevas y modificadas, conservar Async y excluir renombrado general del historico intacto.' },
+        @{ code='LEG_XML_REQUIRED'; patterns=@('(?:documentar|exigir|debe[n]?).*xml', 'summary.*(?:proposito|comportamiento|que hace)', 'param.*real', 'param.*no vaci', 'returns.*(?:cuando aplica|cuando correspon|retorno)', 'no vaci|util|significativ', 'encima|sobre cada', 'public[oa]s?.*privad|privad[oa]s?.*public', 'interfa[cz]', 'constructor', 'primari'); expected='Exigir XML util encima de metodos publicos/privados, interfaces y constructores incluidos primarios; summary, param reales no vacios y returns cuando aplica.' },
+        @{ code='LEG_NAME_EXCEPTIONS_REQUIRED'; patterns=@('(?:justificar|exigir|debe[n]?).*excep', 'justific', 'por (?:miembro|metodo|funcion)', 'framework', 'dependencia', 'contrato.*compatib', 'nombre', 'xml.*obligatori|no dispensar.*xml'); expected='Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible; no dispensar XML.' },
+        @{ code='LEG_SEMANTIC_REVIEW_REQUIRED'; patterns=@('(?:registrar|exigir|debe[n]?).*revision semantica', 'miembro|metodo|funcion', 'hash|sha256', 'codereadabilityreview', 'codigo|comportamiento'); expected='Exigir inspeccion del codigo y revision semantica por miembro/hash en architecture-review.json.codeReadabilityReview; un PASS textual no certifica significado.' }
+    )
+    foreach ($rule in $rules) {
+        $missing = @($rule.patterns | Where-Object { $flat -notmatch $_ })
+        $contradiction = @($negative | Where-Object {
+            if ($_ -match '\bleg-(norma|nombres|alcance|xml|excepciones|evidencia):') { $labels[$Matches[1]] -eq $rule.code }
+            else { ([regex]::Split($_, '\.\s+|;\s*')[0]) -match $subjects[$rule.code] }
+        }).Count -gt 0
+        if ($missing.Count -or $contradiction) {
+            $evidence = if ($contradiction) { 'Existe una dispensa, negacion u obligatoriedad opcional que contradice la regla.' } else { 'Patrones no acreditados: ' + ($missing -join '; ') }
+            Add-PromptReviewFinding -Findings $result -Severity 'BLOCKER' -Code $rule.code -Message 'Instruccion LEG ausente, opcional o insuficiente.' -Expected ($rule.expected + " Ver $reference.") -Evidence $evidence
+        }
+    }
+    return @($result.ToArray())
+}
+
 function Test-PromptReview {
     param(
         [string]$PromptText
@@ -9615,6 +9786,9 @@ function Test-PromptReview {
     $text = [string]$PromptText
     $lower = $text.ToLowerInvariant()
     $errorScope = Get-ApiErrorPromptScope -Text $text
+    foreach ($finding in @(Test-RequisitosLegibilidadPrompt -Scope (Obtener-AlcanceLegibilidadPrompt -Text $text))) {
+        [void]$findings.Add($finding)
+    }
 
     $requiredBlockerSections = @(
         @{ name = "ROL ESPERADO"; pattern = "(?i)\brol\s+esperado\b" },
@@ -10142,6 +10316,24 @@ function Invoke-DocsReview {
 
         $docsPath = Resolve-DocsReviewInput -RepoRoot $RepoRoot -DocsInput $DocsInput
         $findings = @(Test-DocsReview -DocsPath $docsPath)
+        $localConfig = Join-Path $docsPath 'documentation-local.json'
+        if (Test-Path -LiteralPath $localConfig) {
+            try {
+                . (Join-Path $PSScriptRoot 'documentation-local.ps1')
+                $localRepoMap = @{}
+                $localTicket = [regex]::Match($docsPath, '(?i)SCRUM-[0-9]+').Value
+                if ($localTicket) {
+                    try { $localChange = Resolve-ChangeNameFromIssueKey -RepoRoot $RepoRoot -IssueKey $localTicket }
+                    catch { $localChange = $null }
+                    if ($localChange -and (Test-Path -LiteralPath (Join-Path $RepoRoot "openspec/changes/$localChange"))) {
+                        $localRepoMap = Obtener-RepositoriosDocumentacionLocal -RepoRoot $RepoRoot -ChangeName $localChange -IssueKey $localTicket
+                    }
+                }
+                $localReport = Invocar-ValidadorDocumentacionLocal -RepoRoot $RepoRoot -ConfigPath $localConfig -RepoMap $localRepoMap
+                Write-Output ('Local documentation report: ' + $localReport.reportPath + '; cached=' + $localReport.cached)
+            }
+            catch { $findings += New-PromptReviewFinding -Severity 'BLOCKER' -Code 'DOC_LOCAL_FAILED' -Message $_.Exception.Message -Expected 'Contrato documental local vigente y sin pendientes.' -Evidence $localConfig }
+        }
         $reportPath = Write-DocsReviewReport -RepoRoot $RepoRoot -DocsPath $docsPath -StandardSource $standardSource -Findings $findings
         $blockers = @($findings | Where-Object { $_.severity -eq "BLOCKER" }).Count
         $majors = @($findings | Where-Object { $_.severity -eq "MAJOR" }).Count

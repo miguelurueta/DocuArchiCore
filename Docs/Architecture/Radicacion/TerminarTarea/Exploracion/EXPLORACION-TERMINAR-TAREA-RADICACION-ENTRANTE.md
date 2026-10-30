@@ -1,6 +1,8 @@
 # Exploración: terminar tarea desde Radicación Entrante
 
 Fecha de revisión: 2026-10-07  
+Última ampliación: 2026-10-29, diagnóstico de identidad y propietario de la tarea 968 (sección 15).
+
 Estado: exploración técnica; no constituye una implementación  
 Repositorios revisados:
 
@@ -865,3 +867,158 @@ Frontend
 Hacen falta prompts nuevos, pero deben ser diferenciales. El mayor riesgo de regresión está en el ítem 6: el motor de ejecución ya está bien desarrollado y probado; allí debe corregirse solamente el acoplamiento con preview, no reconstruir la terminación.
 
 La revisión se mantuvo de sólo lectura conforme a `openspec-explore`; no se modificó código funcional durante la auditoría.
+
+## 15. Diagnóstico de identidad y propietario de la tarea 968
+
+Registro de la exploración: 2026-10-29. Los datos siguientes proceden de las consultas `SELECT` efectuadas durante esta sesión; no se volvieron a consultar al redactar esta ampliación y pueden cambiar. No se modificaron usuarios, asignaciones ni tareas.
+
+Esta sección complementa el [diagnóstico consolidado de política y envío](DIAGNOSTICO-POLITICA-Y-ENVIO-RADICACION-2026-10-28.md). Las afirmaciones de las secciones anteriores conservan su contexto histórico; no constituyen una descripción actualizada de todos los componentes desplegados.
+
+### 15.1 Síntoma y punto de rechazo
+
+El usuario encontró el rechazo en `WorkflowTerminationPolicyGateway.ResolveAsync`:
+
+```csharp
+var owner = EffectiveOwner(task);
+if (owner is null || owner.Value != identity.WorkflowUserId)
+    return Reject(request, RadicationCompletionPolicyErrorCatalog.AccessDenied, "task.owner_denied");
+```
+
+La tarea existe y está asignada. El problema observado es la diferencia entre su propietario Workflow y la identidad Workflow correspondiente a `luz.aguilera`, usuaria de Gestión que realiza la consulta. La condición siguiente, `task.invalid`, no es el origen de este rechazo.
+
+### 15.2 Datos comprobados
+
+Se consultaron las conexiones configuradas para `wf` y `DA` del backend local, sin escrituras ni exposición de credenciales.
+
+| Dato | Valor observado |
+|---|---:|
+| Tarea Workflow | 968 |
+| Estado Workflow | 2510 |
+| Estado de Radicación asociado | 223 |
+| Estado del registro de Radicación | 0 |
+| Usuario radicador del registro | 27 |
+| Módulo / requiere respuesta | 2 / 1 |
+| Ruta / actividad de la tarea | 9 / 116 |
+| Flujo / actividad de flujo | 19 / 91 |
+| `Id_Usuario` de la tarea | **136** |
+| `ID_USUARIO_WORKFLOW_FLUJO_TRABAJO` | 0 |
+| `ESTADO_TAREA` / tarea abierta | 0 / sí, `FECHA_FIN IS NULL` |
+| `FECHA_SELECCION` | NULL |
+| `ESTADO_ACTIVIDA_MODULO_RAD` | 0 |
+| Respuesta asociada | 711 |
+| Responsable de esa respuesta | Gestión **140**, relacionado con Workflow **136** |
+
+La identidad de `luz.aguilera` se resolvió en ambas bases:
+
+```text
+Gestión: id_Remit_Dest_Int = 141
+Radicación: Relacion_Id_Usuario_Radicacion = 27
+Relación hacia Workflow: Relacion_Workflow = 137
+Workflow: idU_suario = 137, Relacion_Gestion = 141
+Usuario Workflow activo, grupo 44, ruta 9
+```
+
+El propietario 136 está activo y tiene `Relacion_Gestion = 140`, grupo 63 y ruta 9. No es el usuario Workflow 137 de `luz.aguilera`.
+
+También se encontró otro usuario de Gestión relacionado con el radicador 27: Gestión 32, con relación Workflow 63. Esa relación adicional no cambia la identidad resuelta para `luz.aguilera` y no justifica escoger un usuario arbitrario por compartir el radicador.
+
+Estos datos pertenecen al caso **tarea 968 / estado 223**. Son distintos de la tarea 1070 / estado 254 y del incidente inicial del estado 203.
+
+### 15.3 De dónde sale `owner`
+
+El [repositorio de preview Workflow](../../../../../../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs) proyecta desde `estados_tarea_workflow`:
+
+```text
+etw.Id_Usuario                           -> task.WorkflowUserId
+etw.ID_USUARIO_WORKFLOW_FLUJO_TRABAJO     -> task.FlowWorkflowUserId
+```
+
+En [WorkflowTerminationPolicyGateway.cs](../../../../../../MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs), `EffectiveOwner` aplica estas reglas:
+
+1. Si hay usuario específico de flujo positivo, lo utiliza; si ambos usuarios están informados y son diferentes, devuelve `null` por inconsistencia.
+2. Si no hay usuario específico de flujo, utiliza el `WorkflowUserId` positivo de la tarea; de lo contrario, devuelve `null`.
+
+Para la fila consultada:
+
+```text
+task.WorkflowUserId = 136
+task.FlowWorkflowUserId = 0
+owner = 136
+```
+
+No se obtiene `owner` del login ni del ID de Gestión autenticado: procede de la asignación persistida de la tarea.
+
+### 15.4 De dónde sale `identity.WorkflowUserId`
+
+[WorkflowPreviewAuthorizationService](../../../../../../MiApp.Services/Service/Workflow/Terminar/WorkflowPreviewAuthorizationService.cs) lee `currentUser.UsuarioIdInt`, obtiene el alias del claim `defaulaliaswf` y llama a `FindByManagementUserAsync`.
+
+`WorkflowPreviewIdentityRepository` busca en `usuario_workflow` por `Relacion_Gestion = managementUserId`, exige una identidad única y proyecta `idU_suario` como `WorkflowUserId`. El servicio comprueba los identificadores de usuario, grupo y ruta antes de construir `WorkflowPreviewIdentity`.
+
+Para la cuenta consultada, la resolución esperada es:
+
+```sql
+SELECT idU_suario
+FROM usuario_workflow
+WHERE Relacion_Gestion = 141;
+-- Resultado observado: 137
+```
+
+Por tanto, con una petición cuyo claim `usuarioid` corresponda a Gestión 141:
+
+```text
+identity.ManagementUserId = 141
+identity.WorkflowUserId = 137
+owner = 136
+136 != 137 -> task.owner_denied
+```
+
+La comparación utiliza dos IDs Workflow. No está comparando directamente el ID de Gestión 141 con el propietario Workflow 136. La consulta confirma que las relaciones 141 -> 137 y 137 -> 141 son consistentes. Los claims efectivos de una petición concreta deben comprobarse en el debugger; no se capturó su JWT durante la exploración.
+
+### 15.5 Contradicción entre pertenencia al radicado y propiedad de la tarea
+
+El servicio de política admite la pertenencia de `luz.aguilera` al registro porque su radicador relacionado es 27, igual al guardado en el estado de Radicación 223. Luego el gateway exige que sea propietaria Workflow de la tarea, cuyo propietario es 136 y corresponde a Gestión 140.
+
+La cuenta puede superar la primera comprobación y fallar la segunda sin que haya un error en la conversión de su identidad. La tarea está asignada, pero a otra identidad, coincidente con el responsable/destinatario de la respuesta 711.
+
+Para este caso, la configuración 2 / 1 selecciona el modo gestionado y su búsqueda de tarea activa no exige selección previa. Que `FECHA_SELECCION` sea nula no explica `task.owner_denied`: es un rechazo anterior a la resolución del destino por diferencia de propietario.
+
+### 15.6 Punto del alta moderna que requiere revisión
+
+La inspección de [RegistrarRadicacionEntranteService.cs](../../../../../../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs) identificó esta cadena:
+
+1. `ValidarUsuarioWorkflowInternoAsync`, línea aproximada 821, consulta `requestCanonico.Destinatario.id_Remit_Dest_Int`.
+2. Resuelve `destinatarioInterno.data.Relacion_Workflow`, línea aproximada 852.
+3. `ValidarActividadRelacionadaGrupoAsync` obtiene el grupo/actividad de ese usuario Workflow.
+4. `RegistrarTareaWorkflowInternaAsync` pasa `gruposWorkflow.id_Actividad` y `usuarioWorkflowInterno.idU_suario` al repositorio que crea el estado inicial, líneas aproximadas 1231-1232.
+
+Así, el código revisado puede crear la tarea inicial con usuario y actividad del destinatario. La asignación 136 del caso observado coincide con el responsable/destinatario 140.
+
+En contraste, `radicador/Class_ra_rad_estados_modulo_radicacion.vb` del legado, llamada a `Registra_flujo_documento` alrededor de la línea 1475, utiliza `Session("Id_actividad_Workflow")` y `Session("Id_Usuario_Workflow")` como actividad y usuario iniciales. La resolución del destinatario corresponde a la operación posterior de envío.
+
+Este hallazgo obliga a revisar la separación entre **actor/origen de Radicación** y **destinatario de gestión** antes de decidir una corrección sobre el gateway o el POST. El código de alta es una explicación compatible con los datos, pero no se verificó qué versión o escritor creó históricamente la tarea 968 ni si existieron cambios posteriores de asignación.
+
+### 15.7 Error público y pérdida de causa
+
+El gateway genera `RADICACION_COMPLETION_ACCESS_DENIED` y la fase `task.owner_denied`. Después, [RadicationCompletionPolicyService.ResolveWorkflowErrorCode](../../../../../../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs), alrededor de la línea 271, no conserva `AccessDenied` en su lista explícita y, para modo gestionado, lo transforma en `WORKFLOW_MANAGED_DESTINATION_UNAVAILABLE`.
+
+El catálogo de política asigna HTTP 503 a ese último código. Esto explica cómo un rechazo de propiedad puede presentarse externamente como destino gestionado no disponible, sin haber entrado al resolvedor de destino. No demuestra que esta sea la causa del RequestId histórico del estado 203.
+
+### 15.8 Puntos de interrupción para retomar la revisión
+
+1. `WorkflowPreviewAuthorizationService.ResolveAsync`: observar `managementUserId`, `workflowAlias`, las filas resueltas y la identidad construida.
+2. `WorkflowTerminationPolicyGateway.ResolveAsync`, después de `EffectiveOwner(task)`: observar ambos usuarios de la tarea y `identity.WorkflowUserId`.
+3. `WorkflowTerminationPolicyGateway.Reject`: observar `code` y `stage` antes de cualquier mapeo HTTP.
+4. `BuildWorkflowPolicyAsync`, en `if (!resolution.Success)`: observar `resolution.ErrorCode` antes de llamar a `ResolveWorkflowErrorCode`.
+5. Si se reproduce el alta con datos de prueba autorizados: observar el usuario y actividad que se entregan a `RegistrarTareaWorkflowAsync`, distinguiendo actor y destinatario.
+
+Para `luz.aguilera` y los datos registrados en esta sección se esperan Gestión 141, Workflow 137 y `owner = 136`. Si el debugger muestra otra identidad, comprobar claims, alias e instancia antes de atribuir el resultado al mismo caso.
+
+### 15.9 Alcance de la corrección pendiente
+
+No se implementó una corrección ni se autorizó reparar la asignación de la tarea. La siguiente revisión debe identificar el escritor/versionado del alta y validar funcionalmente quién debe ser propietario de la actividad inicial de Radicación, manteniendo separado al destinatario.
+
+No eliminar la comprobación de propietario ni sustituir el usuario de la tarea por el autenticado para superar el rechazo. Tampoco cambiar solamente `Id_Usuario`: actividad, grupo, ruta, flujo y situación de la tarea deben conservar coherencia y trazabilidad.
+
+La verificación posterior debe cubrir al menos actor distinto del destinatario, actor igual al destinatario, relaciones de identidad inconsistentes o ambiguas y estabilidad de las autorizaciones de Workflow/Gestión de Respuesta. Las reparaciones de registros existentes requieren revisión individual de historial y estado; este diagnóstico no ordena una migración ni una reasignación masiva.
+
+La ampliación es documental. Si se modifica el alta, el contrato o el manejo de errores, el cambio debe tener su propio SCRUM, pruebas ejecutadas y evidencia de compatibilidad/diagnóstico según la norma del repositorio. No se atribuye cumplimiento runtime ni ausencia de regresión a esta exploración.

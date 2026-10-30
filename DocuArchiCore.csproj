@@ -14,6 +14,8 @@
     <Compile Remove="ModelsBck\**" />
     <Compile Remove="RepositorioBCK\**" />
     <Compile Remove="Tools\MySqlToSqlServerMigration\**" />
+    <Compile Remove="Tools\jira-open\code-readability\**" />
+    <Compile Remove="Tools\documentation-tests\source-contract\**" />
     <Compile Remove="Tools\e2e-agent\helpers\Scrum428FixtureToken\**" />
     <Compile Remove="tests\**" />
     <Compile Remove="Tools\e2e-agent\azure-servicebus-probe\**" />
@@ -21,16 +23,22 @@
     <Content Remove="ModelsBck\**" />
     <Content Remove="RepositorioBCK\**" />
     <Content Remove="Tools\MySqlToSqlServerMigration\**" />
+    <Content Remove="Tools\jira-open\code-readability\**" />
+    <Content Remove="Tools\documentation-tests\source-contract\**" />
     <Content Remove="tests\**" />
     <EmbeddedResource Remove="DTOsBck\**" />
     <EmbeddedResource Remove="ModelsBck\**" />
     <EmbeddedResource Remove="RepositorioBCK\**" />
     <EmbeddedResource Remove="Tools\MySqlToSqlServerMigration\**" />
+    <EmbeddedResource Remove="Tools\jira-open\code-readability\**" />
+    <EmbeddedResource Remove="Tools\documentation-tests\source-contract\**" />
     <EmbeddedResource Remove="tests\**" />
     <None Remove="DTOsBck\**" />
     <None Remove="ModelsBck\**" />
     <None Remove="RepositorioBCK\**" />
     <None Remove="Tools\MySqlToSqlServerMigration\**" />
+    <None Remove="Tools\jira-open\code-readability\**" />
+    <None Remove="Tools\documentation-tests\source-contract\**" />
     <None Remove="tests\**" />
   </ItemGroup>
 

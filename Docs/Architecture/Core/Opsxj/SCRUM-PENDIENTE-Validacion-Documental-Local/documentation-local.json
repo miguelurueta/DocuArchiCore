@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repositories": [{"name":"DocuArchiCore", "include":["Tools/documentation-tests/source-contract/Program.cs"]}],
+  "contract":"diagram-contract.json",
+  "inventory":"04-Inventario-Tecnico.md",
+  "useCaseDocument":"02-Casos-De-Uso.md",
+  "requiredDocuments":["01-Resumen.md","02-Casos-De-Uso.md","03-Cambios-Tecnicos.md","04-Inventario-Tecnico.md","06-Uso-Y-Limites.md"],
+  "requiredDiagrams":[],
+  "requiredUseCases":["UC-01","UC-02"]
+}
