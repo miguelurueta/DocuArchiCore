@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $tokens = $null; $parseErrors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot 'opsxj.ps1'), [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
-foreach ($name in @('Get-ApiErrorEvidenceHash','Test-ApiErrorEvidenceFile','Test-ApiErrorImplementationReview','Assert-ArchitectureReviewGate')) {
+foreach ($name in @('Get-ApiErrorEvidenceHash','Test-ApiErrorEvidenceFile','Test-ApiErrorImplementationReview','Test-LegibilidadCodigoImplementado','Assert-ArchitectureReviewGate')) {
     $node = $ast.Find({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name}, $true)
     if (!$node) { throw "Missing $name" }
     . ([scriptblock]::Create($node.Extent.Text))

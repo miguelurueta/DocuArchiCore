@@ -1,0 +1,231 @@
+{
+    "changeName":  "validacion-documental-local-opsxj",
+    "recordedAtUtc":  "2026-10-30T21:18:48.8428722Z",
+    "recordedBy":  "Codex",
+    "state":  "working_tree_not_committed",
+    "scrum":  null,
+    "publishApproval":  false,
+    "apiErrorReview":  {
+                           "reason":  "Tooling documental local, sin nuevas APIs ni cambios de contratos HTTP.",
+                           "scope":  "not_applicable"
+                       },
+    "checks":  [
+                   {
+                       "nodeTests":  25,
+                       "outcome":  "passed",
+                       "requirements":  [
+                                            "RQ-01",
+                                            "RQ-02",
+                                            "RQ-03",
+                                            "RQ-04",
+                                            "RQ-05",
+                                            "RQ-06"
+                                        ],
+                       "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-documentation-local",
+                       "gateScenarios":  10,
+                       "docsReviewCli":  "passed"
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "dotnet build Tools/documentation-tests/source-contract/SourceContract.csproj --no-restore --nologo -v quiet",
+                       "errors":  0,
+                       "warnings":  0
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "SourceContract inline fixtures: unknown pointer, class generic constraint, method generic constraint",
+                       "cases":  3
+                   },
+                   {
+                       "outcome":  "passed",
+                       "powershellGroups":  14,
+                       "command":  "npm.cmd --prefix Tools/jira-open test",
+                       "existingNodeCases":  51
+                   },
+                   {
+                       "command":  "npm.cmd --prefix Tools/jira-open run opsxj:test-orchestrate-new-architecture-tasks",
+                       "outcome":  "passed"
+                   },
+                   {
+                       "outcome":  "passed",
+                       "command":  "dotnet msbuild DocuArchiCore.csproj -getItem:Compile -getItem:Content -getItem:None -getItem:EmbeddedResource",
+                       "note":  "Utility excluded from host inputs; no full application build."
+                   },
+                   {
+                       "useCases":  2,
+                       "diagrams":  4,
+                       "outcome":  "passed",
+                       "cachedSecondExecution":  true,
+                       "command":  "Local validation example and repeated validation",
+                       "symbols":  46
+                   },
+                   {
+                       "command":  "openspec.cmd validate validacion-documental-local-opsxj --strict",
+                       "outcome":  "passed"
+                   },
+                   {
+                       "command":  "git diff --check",
+                       "outcome":  "passed"
+                   }
+               ],
+    "ci":  {
+               "defaultDocumentationTestScriptChanged":  false,
+               "localTestsAddedToDefaultCiSuite":  false,
+               "changedWorkflowFiles":  [
+
+                                        ],
+               "newRemoteJobs":  0
+           },
+    "limits":  [
+                   "Structural correspondence within explicit CSharp inspector scope; does not prove whole-repository documentation or all behavior/use cases.",
+                   "Node/PowerShell gate tested separately; remote application/Jira/GitHub interactions simulated.",
+                   "No historical application documentation was migrated; SCRUM-452 remains archived.",
+                   "Real SCRUM identifier association pending; no commit, PR or publication approval."
+               ],
+    "files":  [
+                  {
+                      "sha256":  "90c36e8282b2ba94a30e9f28038f4301648f86737c1ed90d6b2b0ddaac707ce6",
+                      "path":  "AGENTS.md"
+                  },
+                  {
+                      "sha256":  "788824905c5681e22947c3f2ed7607553a26e0c42c1496f19a13fdc6c2f55cfa",
+                      "path":  "DocuArchiCore.csproj"
+                  },
+                  {
+                      "sha256":  "ae72c573d0f1284560957d80406abac9580bae22b2f2091833a48fdeda25bf70",
+                      "path":  "openspec/context/OPSXJ_BACKEND_RULES.md"
+                  },
+                  {
+                      "sha256":  "8a7d8321ccfd62d5e7170408cb9f0aaa7ed452d981332d9e8d613f4a8c528a47",
+                      "path":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md"
+                  },
+                  {
+                      "sha256":  "19d184a2d3cb1bba8b662943414b31df1243c520a33e3ad3d98a9694b9c538a7",
+                      "path":  "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md"
+                  },
+                  {
+                      "sha256":  "44a0b9f8079fdfd676a1774c143573ee44b00f12438e65e9eebd6193c2f9f454",
+                      "path":  "Tools/documentation-tests/validate-local.mjs"
+                  },
+                  {
+                      "sha256":  "3dc31290b6b6ba582e77a08942498f5570b589e7d35e340f62038495bcdf81b4",
+                      "path":  "Tools/documentation-tests/source-contract/SourceContract.csproj"
+                  },
+                  {
+                      "sha256":  "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033",
+                      "path":  "Tools/documentation-tests/source-contract/Program.cs"
+                  },
+                  {
+                      "sha256":  "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+                      "path":  "Tools/documentation-tests/source-contract/.gitignore"
+                  },
+                  {
+                      "sha256":  "4a6d148971f7dcc1fe08021e69e36d80a1e4a595ea278a8f7f64f04baa484256",
+                      "path":  "Tools/documentation-tests/test-local.mjs"
+                  },
+                  {
+                      "sha256":  "075e813afc0b3f36b2f58f302d18df5795b1a78dad800657c7064d1815f6545a",
+                      "path":  "Tools/documentation-tests/test-local-gate.mjs"
+                  },
+                  {
+                      "sha256":  "e92b959c0554298fbb6309e0aaa66184aad55e286e020c3abbbc2b3f33080998",
+                      "path":  "Tools/documentation-tests/test-local-gate.ps1"
+                  },
+                  {
+                      "sha256":  "6d344f7cec66d79939d72dd63f8d77e089526b3e1a8b56c8e6f5972b3f400357",
+                      "path":  "Tools/jira-open/documentation-local.ps1"
+                  },
+                  {
+                      "sha256":  "49a0ac3fa98bfb62e16c29754102ea478d8878ce06a866ea6e2e77c6f6140f8c",
+                      "path":  "Tools/jira-open/documentation-local-command.ps1"
+                  },
+                  {
+                      "sha256":  "15b78f17d2dbc0264595c8672477489f1651d478f4c91931ba0747a3832b857a",
+                      "path":  "Tools/jira-open/opsxj.ps1"
+                  },
+                  {
+                      "sha256":  "56a83576dd53acbaf0d14131c7f1e157f9f5900aa82630d4b09ff6e2fa41e564",
+                      "path":  "Tools/jira-open/package.json"
+                  },
+                  {
+                      "sha256":  "c5bb0ab80a20de70c10ad2473fa0caedcd4a4eec66bbda5941d760a950d2d9d9",
+                      "path":  "Tools/jira-open/README.md"
+                  },
+                  {
+                      "sha256":  "7bdc77cabea776b75248e552a07c64fc830c5a5b1435f9eceda5ff1eb0729911",
+                      "path":  "Tools/jira-open/test-opsxj-architecture-review-gate.ps1"
+                  },
+                  {
+                      "sha256":  "ea8ac87703d990e40dc362e85b98ca48ba50eb39536a267808186898b638dd2e",
+                      "path":  "Tools/jira-open/test-opsxj-orchestrate-new-architecture-tasks.ps1"
+                  },
+                  {
+                      "sha256":  "580ac164da55fa3fd5728fe23e804431506cd959efacd5eb378b390cedd0c842",
+                      "path":  "openspec/changes/validacion-documental-local-opsxj/proposal.md"
+                  },
+                  {
+                      "sha256":  "2ce7cf6c5898d1f104f135e5481ce7e4b34c8ba19df80f180e2a62828824149f",
+                      "path":  "openspec/changes/validacion-documental-local-opsxj/design.md"
+                  },
+                  {
+                      "sha256":  "3571f3f408ea6a23d5fd7fc586ec26bf687bf03f5a69d1d42fb9478669db3399",
+                      "path":  "openspec/changes/validacion-documental-local-opsxj/tasks.md"
+                  },
+                  {
+                      "sha256":  "f16b2b4825368bfaec036d4ba5eca9fd307d9f4adddcb157e2e996c4d89b0659",
+                      "path":  "openspec/changes/validacion-documental-local-opsxj/local-documentation.json"
+                  },
+                  {
+                      "sha256":  "11a6e65cc622457194d2e190551d804fc5b6f3aefae8af741984bc9d1062f2d6",
+                      "path":  "openspec/changes/validacion-documental-local-opsxj/specs/opsxj-local-documentation/spec.md"
+                  },
+                  {
+                      "sha256":  "1d2cd2502c458ed21f131685b8a2633824bf2f5f1d3acafab8c4adbefc603d45",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/documentation-local.json"
+                  },
+                  {
+                      "sha256":  "1405fcf1613f07fdd2fc0f6b321d8547e0638e097824d56135e5dedd55874f5f",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/Diagramas/04-Clases.md"
+                  },
+                  {
+                      "sha256":  "795d380c61b0d8a1870f4d0d5dae6ab407c6715f286b6ffd7aa278099b38d9d5",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/Diagramas/03-Estados.md"
+                  },
+                  {
+                      "sha256":  "f59297ddb95a79efe4a35bde6b2efb011bb2494ccdcdbc098ff7a8c30a025976",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/Diagramas/02-Secuencia.md"
+                  },
+                  {
+                      "sha256":  "508bafb2fc2cdc46fd3f009a2e41aa03000ea12974706df68c2f121ccc6520b3",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/Diagramas/01-Casos-De-Uso.md"
+                  },
+                  {
+                      "sha256":  "959b719b7ea17c952119bc271239d8033fab643e948e58ee9fc8820e4f19ca13",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/diagram-contract.json"
+                  },
+                  {
+                      "sha256":  "3d6d64bfc0c22fabcfd379141bcf07228a18cacaabc918dde044a9d57b8ab557",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/06-Uso-Y-Limites.md"
+                  },
+                  {
+                      "sha256":  "7072867860b8d15765af7ace158422482b2031056589929dd6c1f448e8400f79",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/05-Pruebas.md"
+                  },
+                  {
+                      "sha256":  "30e7f30315622dd368a291c9bc01b4ef8cc3e5cc94c5e2ad344b70e453054bae",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/04-Inventario-Tecnico.md"
+                  },
+                  {
+                      "sha256":  "e5b9ade891f54f2bf01442cbe7955969da6041510684a61ac9cc2776f6144968",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/03-Cambios-Tecnicos.md"
+                  },
+                  {
+                      "sha256":  "ae1d9eaf3a9b6cb64c42f40d94819ba6c76c860284ce3dc97c226e265017eadb",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/02-Casos-De-Uso.md"
+                  },
+                  {
+                      "sha256":  "0574310a72173c45840665f17790b677eca0df4f460f7d248a8f61b9b515651c",
+                      "path":  "Docs/Architecture/Core/Opsxj/SCRUM-PENDIENTE-Validacion-Documental-Local/01-Resumen.md"
+                  }
+              ]
+}

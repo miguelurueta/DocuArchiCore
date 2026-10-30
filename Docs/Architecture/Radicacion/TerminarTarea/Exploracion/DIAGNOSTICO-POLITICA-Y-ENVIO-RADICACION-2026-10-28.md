@@ -1,8 +1,11 @@
 # Diagnóstico de política y envío de tareas desde Radicación
 
-Fecha: 2026-10-28.  
-Última ampliación: 2026-10-30, decisión sobre el rechazo del marcador en la sección 15; se conservan los alcances de las secciones 13 y 14.  
-Estado: exploración consolidada; no es implementación, diseño aprobado ni certificación de ausencia de regresiones.  
+Fecha: 2026-10-28.
+
+Última ampliación: 2026-10-30, decisión sobre el rechazo del marcador en la sección 15; se conservan los alcances de las secciones 13 y 14.
+
+Estado: exploración consolidada; no es implementación, diseño aprobado ni certificación de ausencia de regresiones.
+
 Alcance: consulta de modalidad y preparación/terminación de tareas desde Radicación Entrante.
 
 La aprobación de la sección 13 corresponde únicamente a la decisión allí delimitada; no aprueba el resto de las alternativas de esta exploración ni acredita su implementación.

@@ -215,6 +215,8 @@ MiDocumento.md
 
 ### Regla De Idioma
 
+Para métodos C# de producción nuevos o modificados prevalece [LEG-01 a LEG-08](../REGLA-LEGIBILIDAD-METODOS.md): verbo en español y objeto/finalidad, XML útil sobre métodos, firmas de interfaz y constructores, parámetros reales y retornos. La excepción histórica de componentes que sigue abajo no dispensa los nombres de métodos nuevos. Revisar significado contra el código y registrar evidencia por miembro/hash en `architecture-review.json.codeReadabilityReview`. No aprobar por presencia de etiquetas XML ni por prompt-review. Incluir la norma en los traspasos a repos hermanos.
+
 Para nuevos componentes, carpetas y documentos, usar nombres en espanol cuando exista un equivalente claro y natural.
 
 Permitido conservar ingles cuando:
@@ -493,6 +495,8 @@ Diagramas/
 ```
 
 Los diagramas deben tener representacion grafica en Mermaid cuando aplique. No basta describirlos en texto.
+
+Para cambios que adoptan la política documental local, aplicar [DOC-01 a DOC-08](../REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) al cierre: revisión del código, alcance explícito, inventario independiente, diagramas requeridos y validación local de firmas/casos. Exigir evidencia vigente antes de publicar; conservar CI sin tareas nuevas. Un PASS de docs-review textual no acredita correspondencia estructural ni fidelidad completa del comportamiento.
 
 #### Modelo De Requerimientos
 

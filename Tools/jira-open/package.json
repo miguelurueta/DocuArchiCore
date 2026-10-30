@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "opsxj:docs-validate-local": "powershell -NoProfile -ExecutionPolicy Bypass -File ./documentation-local-command.ps1",
+    "opsxj:test-documentation-local": "node --test ../documentation-tests/test-local.mjs ../documentation-tests/test-local-gate.mjs",
+    "opsxj:code-readability": "powershell -NoProfile -ExecutionPolicy Bypass -File ./code-readability-review.ps1",
+    "opsxj:test-code-readability": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-code-readability.ps1",
     "opsxj:jira-batch": "powershell -NoProfile -ExecutionPolicy Bypass -File ./jira-batch.ps1",
     "opsxj:test-jira-batch": "node --test ./test-jira-batch.cjs",
     "test": "powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrated-suite.ps1",

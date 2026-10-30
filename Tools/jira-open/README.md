@@ -2,6 +2,35 @@
 
 This folder exposes PowerShell-based integration commands for OpenSpec + Jira.
 
+Validación documental final **solo local**: `npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/<ruta>/documentation-local.json`.
+Los cambios nuevos declaran alcance en `local-documentation.json` del cambio y llevan
+`documentation-local-policy: v1`; antes de publicar se comprueban documentos, Mermaid,
+símbolos Roslyn, firmas, inventario y casos. `docs-review` ejecuta el control cuando la carpeta
+incluye el contrato. Los resultados vigentes se reutilizan por hashes; no se modifica CI.
+[DOC-01 a DOC-08: contrato, exportación, worktrees, caché y límites](../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md).
+Pruebas focales explícitas: `npm.cmd --prefix Tools/jira-open run opsxj:test-documentation-local`.
+
+Los cambios nuevos de `opsxj:orchestrate:new -- SCRUM-XXX -NonInteractive`
+incorporan [LEG-01 a LEG-08](../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md):
+nombres descriptivos en español y XML útil en métodos C# afectados.
+`opsxj:orchestrate:publish` reanaliza el código y exige aceptación semántica vigente
+en `architecture-review.json.codeReadabilityReview`. Requiere SDK .NET 10 si hay
+fuentes productivas afectadas; usa Roslyn del SDK, sin paquetes adicionales.
+Inventario manual: `npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json>`;
+agregar `-Verify` exige revisión. El JSON contiene
+`repositories: [{name, root, baseRef}]` y opcionalmente `review`, con el mismo
+formato de `codeReadabilityReview` explicado en la norma.
+Los cambios anteriores conservan sus artefactos; pueden adoptar explícitamente
+`<!-- code-readability-policy: v1 -->` en su diseño y agregar tareas/evidencia.
+La validación estructural no certifica que un nombre o comentario describa el comportamiento.
+
+`opsxj:prompt-review` también exige las instrucciones LEG en prompts que crean o
+modifican funciones C# de producción. Las omisiones son BLOCKER (exit 1); un alcance
+ambiguo es MAJOR (exit 0, requiere revisión). Referencias, ejemplos y código de muestra
+no acreditan instrucciones. `npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review --`
+ejecuta sus pruebas textuales y CLI junto a las regresiones ERR. Ejemplo completo:
+`fixtures/prompt-review/legibilidad-compliant.md`. Un PASS textual no valida la implementación.
+
 Observabilidad opcional de publicación: añadir `-MeasurePublish` a
 `npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-XXX -NonInteractive`.
 Genera reportes locales ignorados sin consultas remotas adicionales.

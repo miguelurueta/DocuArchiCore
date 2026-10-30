@@ -1,7 +1,9 @@
 # PROMPT 12 — Corrección del propietario inicial de la tarea Workflow en Radicación Entrante
 
-Fecha de elaboración: 2026-10-29.  
-Estado: prompt de implementación; no constituye una corrección ejecutada ni evidencia de cumplimiento runtime.  
+Fecha de elaboración: 2026-10-29.
+
+Estado: prompt de implementación; no constituye una corrección ejecutada ni evidencia de cumplimiento runtime.
+
 SCRUM de implementación: asignar el identificador real del nuevo cambio; no reutilizar el de los antecedentes.
 
 ## ROL ESPERADO

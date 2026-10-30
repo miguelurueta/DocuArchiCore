@@ -1,8 +1,11 @@
 # Exploración del diagnóstico de errores de la política de terminación de Radicación
 
-Fecha: 2026-10-29.  
-Ampliación: 2026-10-30, prompt específico enlazado en la sección 13.  
-Estado: análisis y propuesta documental. No es una implementación, un contrato desplegado ni una certificación de cumplimiento runtime.  
+Fecha: 2026-10-29.
+
+Ampliación: 2026-10-30, prompt específico enlazado en la sección 13.
+
+Estado: análisis y propuesta documental. No es una implementación, un contrato desplegado ni una certificación de cumplimiento runtime.
+
 Alcance: GET de política de terminación de Radicación Entrante. No incluye implementar la propuesta, reparar datos ni cambiar las reglas de autorización o terminación.
 
 ## 1. Objetivo

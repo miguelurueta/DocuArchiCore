@@ -24,6 +24,7 @@ context: |
   - Cross-repo changes are those affecting two or more repositories.
   - Cross-repo proposals and designs must explicitly reference openspec/context/multi-repo-context.md.
   - For opsxj:new backend updates, apply openspec/context/OPSXJ_BACKEND_RULES.md.
+  - Apply Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) to affected production C# methods, interfaces and constructors; require descriptive Spanish names, useful XML and source/semantic review.
   - For SCRUM-23, this repository acts as coordinator only for OpenSpec context and tracking.
   - SCRUM-23 does not imply direct source-code implementation in this repository.
 
@@ -34,7 +35,10 @@ rules:
     - Include a short bullet list of affected repositories in the Impact section.
     - If the change is context-only, state explicitly "No code changes in executor repositories".
   design:
+    - Define naming/XML review and justified name compatibility exceptions under LEG-01..08; transport the norm explicitly to sibling repositories.
     - For cross-repo changes, include a section named `## Context Reference`.
     - In that section, reference `openspec/context/multi-repo-context.md` and summarize cross-repo dependencies.
     - For backend update requests, list repository, architecture, and testing constraints from `openspec/context/OPSXJ_BACKEND_RULES.md`.
     - For context-only changes, include scope boundaries and exclusions.
+  tasks:
+    - Include affected-source validation and per-member semantic evidence under LEG-01..08 before publication; do not impose a general historical rename.

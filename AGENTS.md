@@ -1,5 +1,9 @@
 # Instrucciones del coordinador
 
+Al cerrar cambios que adoptan la política documental local, aplicar [DOC-01 a DOC-08](Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md): contrastar documentación existente con código, validar diagramas/inventario/firmas/casos y conservar evidencia local vigente antes de publicar. Esta validación no añade tareas a CI ni certifica por sí sola fidelidad de comportamiento.
+
+Para métodos C# de producción nuevos o modificados, aplicar [LEG-01 a LEG-08](Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md): nombres descriptivos en español, XML útil sobre métodos/interfaces/constructores, parámetros reales y retornos, excepciones de compatibilidad justificadas y revisión semántica con evidencia vigente. Incluir el enlace explícitamente en traspasos a repos hermanos; no ordenar un renombrado general del código histórico.
+
 Cada implementación debe tener su propia carpeta de documentación técnica identificada por SCRUM dentro del área correspondiente de `Docs`. Los cambios sobre un componente existente deben enlazar su documentación previa y mantener separados sus propios cambios, contratos, pruebas y evidencias; no acumular la documentación de distintos SCRUM en la carpeta de la implementación original. Conservar la trazabilidad de las evidencias y referencias históricas al reorganizar documentación.
 
 Al redactar o revisar prompts de APIs nuevas o cambios explícitos al contrato/manejo de errores, leer y aplicar [ERR-01 a ERR-08](Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md). Declarar la aplicabilidad y exigir evidencia de compatibilidad y pruebas; `prompt-review` solo valida instrucciones textuales.

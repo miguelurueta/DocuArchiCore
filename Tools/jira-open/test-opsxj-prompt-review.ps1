@@ -149,6 +149,8 @@ Archivos, pruebas, reporte y riesgos.
 '@
 
     $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/api-error-compliant.md') -Raw -Encoding UTF8).Replace('Tipo: API existente. Modificar el manejo de errores de POST /api/ejemplo.', 'Tipo: API nueva.')
+    $validPrompt += "`n" + (Get-Content (Join-Path $PSScriptRoot 'fixtures/prompt-review/legibilidad-compliant.md') -Raw -Encoding UTF8)
+    & (Join-Path $PSScriptRoot 'test-legibilidad-prompt-review.ps1')
     & (Join-Path $PSScriptRoot 'test-api-error-prompt-review.ps1')
     & (Join-Path $PSScriptRoot 'test-api-error-implementation-review.ps1')
     $validPath = Join-Path $promptDir "PROMPT-valid.md"
@@ -156,6 +158,24 @@ Archivos, pruebas, reporte y riesgos.
     $valid = Run-PromptReview -RepoRoot $repoRoot -PromptInput "Docs/Architecture/Core/Prompts/PROMPT-valid.md"
     Assert-ExitCode -Actual $valid.exitCode -Expected 0 -Context "valid enterprise prompt" -Output $valid.output
     Assert-Contains -Value $valid.output -Expected "PASS prompt-review"
+
+    foreach ($legCase in @(
+        @('NORMA','LEG_NORM_REQUIRED'), @('NOMBRES','LEG_NAMES_REQUIRED'), @('ALCANCE','LEG_SCOPE_REQUIRED'),
+        @('XML','LEG_XML_REQUIRED'), @('EXCEPCIONES','LEG_NAME_EXCEPTIONS_REQUIRED'), @('EVIDENCIA','LEG_SEMANTIC_REVIEW_REQUIRED')
+    )) {
+        $withoutLeg = [regex]::Replace($validPrompt, '(?m)^LEG-' + $legCase[0] + ':[^\r\n]*', '')
+        $legPath = Join-Path $promptDir ('PROMPT-missing-leg-' + $legCase[0] + '.md')
+        Write-Prompt -Path $legPath -Content $withoutLeg
+        $legResult = Run-PromptReview -RepoRoot $repoRoot -PromptInput $legPath
+        Assert-ExitCode -Actual $legResult.exitCode -Expected 1 -Context ('missing LEG ' + $legCase[0]) -Output $legResult.output
+        Assert-Contains -Value $legResult.output -Expected $legCase[1]
+    }
+
+    $legAmbiguousPath = Join-Path $promptDir 'PROMPT-leg-ambiguous.md'
+    Write-Prompt -Path $legAmbiguousPath -Content ($validPrompt.Replace('Implementar API nueva con Controller, DTO, Model, Service, Repository y DI.', 'Mejorar legibilidad C# del modulo.'))
+    $legAmbiguous = Run-PromptReview -RepoRoot $repoRoot -PromptInput $legAmbiguousPath
+    Assert-ExitCode -Actual $legAmbiguous.exitCode -Expected 0 -Context 'LEG ambiguous scope keeps MAJOR exit contract' -Output $legAmbiguous.output
+    Assert-Contains -Value $legAmbiguous.output -Expected 'LEG_SCOPE_REVIEW_REQUIRED'
 
     $accentPath = Join-Path $promptDir 'PROMPT-accent-variant.md'
     Write-Prompt -Path $accentPath -Content ($validPrompt.ToUpperInvariant().Replace('SANITIZACION', ('SANITIZACI' + [char]0x00D3 + 'N')).Replace("`r`n", "`n"))

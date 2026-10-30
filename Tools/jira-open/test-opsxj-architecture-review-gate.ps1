@@ -52,6 +52,8 @@ function Set-PrCompositionStrategy {
 
     $designPath = Join-Path $RepoRoot ("openspec/changes/{0}/design.md" -f $ChangeName)
     $designText = Get-Content -Path $designPath -Raw
+    # Esta fixture cubre revisiones historicas LEG/ERR; la politica documental tiene pruebas locales dedicadas.
+    $designText = $designText.Replace('<!-- documentation-local-policy: v1 -->', '')
     $replacement = @"
 ## PR Composition Strategy
 
@@ -153,6 +155,11 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'code-readability-review.ps1') -Destination $toolDir
+    New-Item -ItemType Directory -Path (Join-Path $toolDir 'code-readability') -Force | Out-Null
+    foreach ($source in @('Program.cs', 'CodeReadability.csproj', '.gitignore')) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "code-readability/$source") -Destination (Join-Path $toolDir 'code-readability')
+    }
     Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value "@echo off`r`nexit /b 0" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "README.md") -Value "orchestrator repo" -NoNewline
     Set-Content -Path (Join-Path $orchestratorRoot "openspec/context/OPSXJ_BACKEND_RULES.md") -Value "# backend rules" -NoNewline
@@ -300,6 +307,52 @@ try {
             Run-Git -RepoRoot $orchestratorRoot -CliArgs @("update-ref", "refs/heads/main", $squashCommit) | Out-Null
             $squashOutput = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
             Assert-Contains -Value $squashOutput -Expected "Codex agent hint [orchestrate:publish] OPSXJ-7100"
+
+            # Ejercitar el control real con codigo nuevo, ausencia, vigencia y aceptacion semantica.
+            $sourcePath = Join-Path $orchestratorRoot 'Servicio.cs'
+            $utf8 = New-Object Text.UTF8Encoding($false)
+            [IO.File]::WriteAllText($sourcePath, @'
+class Servicio
+{
+    /// <summary>Consulta la cantidad de documentos de la bandeja.</summary>
+    /// <returns>Total de documentos en la bandeja.</returns>
+    public int ConsultarCantidadDocumentos() => 1;
+}
+'@, $utf8)
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add', 'Servicio.cs') | Out-Null
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('commit', '-m', 'codigo productivo para gate') | Out-Null
+            $head = Run-Git -RepoRoot $orchestratorRoot -CliArgs @('rev-parse', 'HEAD')
+            Write-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -IssueKey 'OPSXJ-7100' -CommitSha $head
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message 'revision sin evidencia de legibilidad'
+            $missingSemantic = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $missingSemantic -Expected 'SEMANTIC_REVIEW'
+
+            $requestPath = Join-Path $tempRoot 'legibilidad-request.json'
+            @{ repositories = @(@{ name = 'DocuArchiCore'; root = $orchestratorRoot; baseRef = 'main' }) } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $requestPath
+            $inventoryOutput = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $toolDir 'code-readability-review.ps1') -RequestPath $requestPath
+            if ($LASTEXITCODE -ne 0) { throw "Inventario fallo: $inventoryOutput" }
+            $inventory = ($inventoryOutput -join "`n") | ConvertFrom-Json
+            if (@($inventory.members).Count -ne 1) { throw 'El gate no inspecciona el metodo agregado.' }
+            $reviewPath = Join-Path $orchestratorRoot "openspec/changes/$changeName/architecture-review.json"
+            $payload = Get-Content -LiteralPath $reviewPath -Raw | ConvertFrom-Json
+            $semantic = @{ reviewedBy = 'Revisor prueba'; reviewedAtUtc = [DateTime]::UtcNow.ToString('o'); members = @(@{
+                id = $inventory.members[0].id; sourceHash = $inventory.members[0].sourceHash; status = 'passed'; explanation = 'La consulta y su resultado estan descritos en espanol y corresponden al codigo.'
+            }) }
+            $payload | Add-Member -NotePropertyName codeReadabilityReview -NotePropertyValue $semantic
+            $payload.commitSha = Run-Git -RepoRoot $orchestratorRoot -CliArgs @('rev-parse', 'HEAD')
+            $payload | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $reviewPath -NoNewline
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message 'revision semantica vigente'
+            $semanticPassed = (& $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive 2>&1 | Out-String)
+            Assert-Contains -Value $semanticPassed -Expected 'Codex agent hint [orchestrate:publish] OPSXJ-7100'
+
+            [IO.File]::WriteAllText($sourcePath, ([IO.File]::ReadAllText($sourcePath).Replace('=> 1;', '=> 2;')), $utf8)
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('add', 'Servicio.cs') | Out-Null
+            Run-Git -RepoRoot $orchestratorRoot -CliArgs @('commit', '-m', 'cambio despues de revision') | Out-Null
+            $payload.commitSha = Run-Git -RepoRoot $orchestratorRoot -CliArgs @('rev-parse', 'HEAD')
+            $payload | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $reviewPath -NoNewline
+            Commit-ArchitectureReview -RepoRoot $orchestratorRoot -ChangeName $changeName -Message 'HEAD vigente con hash de metodo obsoleto'
+            $staleSemantic = Invoke-ExpectedFailure { & $scriptPath orchestrate:publish OPSXJ-7100 -NonInteractive }
+            Assert-Contains -Value $staleSemantic -Expected 'SEMANTIC_REVIEW'
         }
         finally {
             Pop-Location
