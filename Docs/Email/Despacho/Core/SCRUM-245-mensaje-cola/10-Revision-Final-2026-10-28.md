@@ -1,3 +1,5 @@
+> Corte historico previo a la publicacion. Los bloqueos se resolvieron posteriormente; el estado vigente y sus evidencias estan en [12-Publicacion.md](12-Publicacion.md) y architecture-review.json.
+
 # Revision final SCRUM-245 - 2026-10-28
 
 Resultado: **BLOCKED para publicacion**. Se revisaron los arboles de trabajo actuales, no commits finales. No se cambio comportamiento productivo durante esta revision.

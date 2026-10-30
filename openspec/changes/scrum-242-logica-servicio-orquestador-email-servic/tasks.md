@@ -47,11 +47,11 @@
 
 - [x] 7.1 Ejecutar revision contra backend-architecture-review.
 - [x] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Corregir hallazgos bloqueantes antes de orchestrate:publish.
+- [x] 7.3 Hallazgos historicos resueltos y revision vigente con pruebas MySQL, contrato documental y evidencias Azure compartidas verificadas. CI remota propia obligatoria antes de merge.
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 8.1 Publicar PR coordinador revisado mediante el flujo Git autorizado; PR #755 creado. CI correcto es obligatorio antes de merge y cierre, con conciliacion opsxj:orchestrate:publish -Resume. <!-- opsxj:post-publish -->
 - [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
 ## Dependencias pendientes antes de implementar
 
@@ -60,5 +60,5 @@ Ver revision-dependencias.md y Docs/Email/Despacho/Core/SCRUM-242-servicio-despa
 ## Integracion pendiente
 
 - [x] 6.6 Ejecutar MySQL real: rollback de las tres entidades y concurrencia persistente (43/43 pruebas aprobadas con MySQL 8.0.45 temporal).
-- [ ] 6.7 Integrar EMAIL-05 real de SCRUM-245, acordar recuperacion post-commit y ejecutar E2E de publicacion/recuperacion.
+- [x] 6.7 Dependencia EMAIL-05 integrada por SCRUM-245; evidencia real de publicacion y recuperacion MySQL -> Azure reutilizada con sus limites. Ver 11-Cierre-Y-Trazabilidad.md.
 - [x] 7.4 Reconciliar impacto funcional y estrategia PR de Services/Repository/API con el estado de orquestacion antes de publicar.

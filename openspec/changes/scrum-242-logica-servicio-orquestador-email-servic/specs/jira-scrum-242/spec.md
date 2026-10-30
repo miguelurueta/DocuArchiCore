@@ -25,16 +25,12 @@ The service MUST validate non-null requests, database alias, active process/prov
 - **WHEN** the request exceeds configured limits, contains CRLF injection or has no valid To recipient or body
 - **THEN** the service rejects it without side effects
 
-### Requirement: Configurable partial success
-The service MUST honor EnablePartialSuccess, deduplicate recipients and indicate discarded invalid recipients without exposing sensitive content. Partial success MUST use existing AppResponses metadata (meta.Status=partial_success and meta.Metadata.PartialSuccess=true), preserving EMAIL-01 DTOs.
+### Requirement: Mandatory recipient validation with legacy option compatibility
+The service MUST validate every To/Cc/Bcc address and reject the entire request when any address is invalid. EnablePartialSuccess remains accepted for compatibility but MUST NOT weaken validation, as integrated in SCRUM-245.
 
-#### Scenario: Partial success disabled
-- **WHEN** any recipient is invalid and EnablePartialSuccess is false
-- **THEN** the service rejects the entire request
-
-#### Scenario: Partial success enabled
-- **WHEN** some recipients are invalid, at least one valid To remains and EnablePartialSuccess is true
-- **THEN** only validated recipients are accepted and the response explicitly indicates partial success
+#### Scenario: Invalid recipient with either legacy option value
+- **WHEN** any recipient is invalid, regardless of EnablePartialSuccess
+- **THEN** the request returns EMAIL_RECIPIENTS_INVALID without persistence or publication
 
 ### Requirement: Stable identities and idempotency
 The service MUST create MessageId only for new operations, preserve valid CorrelationId, and derive a deterministic key when no IdempotencyKey is supplied. Key normalization, business/database scope and content comparison MUST be documented. Persistent uniqueness MUST resolve concurrent requests; a preliminary existence check is insufficient. Replays MUST preserve original identities and avoid new writes/publication.
@@ -102,14 +98,21 @@ The implementation MUST preserve existing IServicioCorreo consumers, extend the 
 - **WHEN** the email module is registered with valid dependency configuration
 - **THEN** IServiceDespachoCorreo resolves once with its repository, queue, options and key factory dependencies
 
-#### Scenario: Infrastructure not yet implemented
-- **WHEN** EmailDispatch:EnableDispatchService is absent or false
-- **THEN** the existing service remains available and the new dispatch service is not automatically registered
+#### Scenario: Compose the integrated dispatch module
+- **WHEN** AddEmailDispatchEngine is called with configured dependencies
+- **THEN** the service and publisher are registered once; UseAzureServiceBus selects Azure and its hosted services, otherwise the local in-memory transport is selected
 
-#### Scenario: Dispatch enabled without publisher
-- **WHEN** dispatch is enabled but no IServicioColaCorreo implementation is registered
-- **THEN** DI validation fails instead of substituting a successful no-op publisher
+#### Scenario: Standalone dispatch registration without a publisher
+- **WHEN** AddEmailDispatchService is used without registering IServicioColaCorreo
+- **THEN** service resolution fails rather than fabricating a production publisher
 
 #### Scenario: Validate delivery readiness
 - **WHEN** the change is proposed for publication
 - **THEN** build and focused test evidence concern the implemented service, unavailable tests have explicit reasons and architectural review is tied to the reviewed commit
+
+### Requirement: Current company-aware dispatch contract
+The principal SolicitarEnvioAsync overload MUST receive a positive idEmpresa from trusted backend context, resolve an authorized company sender and scope persisted idempotency by company. The obsolete overload without company MUST reject before repository or queue effects.
+
+#### Scenario: Missing company
+- **WHEN** idEmpresa is non-positive or the obsolete overload is used
+- **THEN** EMAIL_COMPANY_REQUIRED is returned without persistence or publication

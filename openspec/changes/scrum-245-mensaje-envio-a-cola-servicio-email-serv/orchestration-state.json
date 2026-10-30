@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-245",
   "changeName": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
-  "phase": "publishing",
+  "phase": "published",
   "flowRunId": "26f76cf2f45046b1b41d2a5dc0c354d2",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-09-16T21:52:09.8260293Z",
-  "updatedAtUtc": "2026-10-28T21:14:53.095269+00:00",
+  "updatedAtUtc": "2026-10-28T23:10:43.982420+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -20,7 +20,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255",
         "number": 255,
-        "state": "MERGED"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -29,7 +29,7 @@
         "dependencySha": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Merged after successful CI."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
         "sha": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
@@ -55,24 +55,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
         "number": 752,
-        "state": "OPEN"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "40782826483",
+        "runId": "40783574422",
         "conclusion": "success",
-        "dependencySha": "8363b791cf253bfd491f1658f657ebbc282026af",
+        "dependencySha": "7798c51f9fc41529c65066b91284de8d2c068e7b",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Approved after final remote immutable validation; merge pending."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8",
+        "mergedAtUtc": "2026-10-28T23:03:10Z"
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "ready"
+      "status": "merged"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -101,7 +101,7 @@
       },
       "opsNew": "n/a",
       "opsArchive": "n/a",
-      "status": "n_a"
+      "status": "not_required"
     },
     {
       "name": "DocuArchiCore.Web",
@@ -130,7 +130,7 @@
       },
       "opsNew": "n/a",
       "opsArchive": "n/a",
-      "status": "n_a"
+      "status": "not_required"
     },
     {
       "name": "MiApp.DTOs",
@@ -142,7 +142,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203",
         "number": 203,
-        "state": "MERGED"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -151,7 +151,7 @@
         "dependencySha": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Merged after successful CI."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
         "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
@@ -175,7 +175,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Services/pull/328",
         "number": 328,
-        "state": "MERGED"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -184,7 +184,7 @@
         "dependencySha": "3a339bc878e71a3ea173279bfc861d3ba6672694",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Merged after successful CI."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
         "sha": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
@@ -207,7 +207,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217",
         "number": 217,
-        "state": "MERGED"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -216,7 +216,7 @@
         "dependencySha": "d89aa585d812b36c2e0733bbd993ab26050edd64",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Merged after successful CI."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
         "sha": "4601184852f87a909e9200c278bc9207d9c4577b",
@@ -236,7 +236,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/138",
         "number": 138,
-        "state": "MERGED"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -245,7 +245,7 @@
         "dependencySha": "0e9d597283226063b0a78cc607a953beaac04341",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Merged after successful CI."
+        "nextAction": "Merged with successful PR CI; visibility restored PRIVATE."
       },
       "merge": {
         "sha": "b357236513cc4d8e2553fc1ebd681681582e3572",
@@ -258,7 +258,7 @@
   ],
   "dependencyResolution": {
     "schemaVersion": "1.0",
-    "source": "Verified merged satellite PRs with successful CI; coordinator integration pending.",
+    "source": "Verified six merged PRs; Jira Done; all six repositories restored PRIVATE.",
     "entries": [
       {
         "repo": "MiApp.Models",
@@ -268,9 +268,10 @@
         "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 138,
-          "state": "MERGED",
+          "state": "merged",
           "headSha": "0e9d597283226063b0a78cc607a953beaac04341"
-        }
+        },
+        "purpose": "build"
       },
       {
         "repo": "MiApp.DTOs",
@@ -280,9 +281,10 @@
         "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 203,
-          "state": "MERGED",
+          "state": "merged",
           "headSha": "0812bc5c22c6f07643b09cdaf531062e46862cd8"
-        }
+        },
+        "purpose": "build"
       },
       {
         "repo": "MiApp.Repository",
@@ -292,9 +294,10 @@
         "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 217,
-          "state": "MERGED",
+          "state": "merged",
           "headSha": "d89aa585d812b36c2e0733bbd993ab26050edd64"
-        }
+        },
+        "purpose": "build"
       },
       {
         "repo": "MiApp.Services",
@@ -304,9 +307,10 @@
         "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 328,
-          "state": "MERGED",
+          "state": "merged",
           "headSha": "3a339bc878e71a3ea173279bfc861d3ba6672694"
-        }
+        },
+        "purpose": "build"
       },
       {
         "repo": "DocuArchi.Api",
@@ -316,11 +320,13 @@
         "reasonCode": "MERGED_TICKET_DEPENDENCY",
         "pr": {
           "number": 255,
-          "state": "MERGED",
+          "state": "merged",
           "headSha": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d"
-        }
+        },
+        "purpose": "build"
       }
-    ]
+    ],
+    "resolvedAtUtc": "2026-10-28T23:10:43.982420+00:00"
   },
   "archive": {
     "state": "not_started",

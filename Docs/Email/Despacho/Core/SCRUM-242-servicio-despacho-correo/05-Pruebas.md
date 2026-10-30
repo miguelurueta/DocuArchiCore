@@ -45,3 +45,23 @@ dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restor
 Resultado: 1 aprobada, 0 fallidas, 0 omitidas. La prueba exige los cuatro diagramas, verifica bloques Mermaid basicos y resuelve referencias `code:` contra metadatos compilados, incluyendo pertenencia del metodo y firma canonica.
 
 Esta prueba valida existencia y correspondencia estructural. No demuestra por si sola fidelidad completa del comportamiento ni cobertura total de casos de uso. Los componentes externos pendientes de EMAIL-05/SCRUM-245 no son afirmados como implementados.
+
+
+## Revalidacion vigente - 2026-10-29
+
+Suite MySQL desechable: 142 correctas, 0 fallos, 2 pruebas optativas omitidas (144 total). Evidencia: [TRX actual](Evidencias/scrum242-revalidacion-2026-10-29.trx). Las omisiones corresponden a HTTP/DB live que requieren credenciales optativas; las evidencias anteriores de SCRUM-245 se conservan con sus limites.
+
+Contrato documental reforzado: 14 correctas, 0 fallos y 0 omisiones. [TRX documental](Evidencias/scrum242-documentacion-2026-10-29.trx). Este subconjunto se solapa con la suite, no se suma. Incluye Mermaid real para cuatro archivos requeridos, tipos/metodos compilados, sobrecarga principal, parametros/nombres/nulabilidad/retornos y propietario de las llamadas de secuencia. Casos negativos: archivo ausente, sintaxis invalida, parametro, retorno y propietario incorrectos.
+
+Comandos: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <MySQL-8.0.45-bin>`; `dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter FullyQualifiedName~DocumentationDiagramsContractTests`. Instalar previamente las dependencias fijadas con `npm.cmd --prefix Tools/documentation-tests ci`. El script `node Tools/documentation-tests/validate-scrum242-diagrams.mjs` comprueba sintaxis y archivos; las firmas/propietarios se comprueban en .NET. La CI existente ya invoca ese subconjunto .NET.
+
+OpenSpec estricto aprobado. Las cuatro evidencias Azure verificadas se reutilizan sin presentarlas como nueva ejecucion, con hashes en shared-evidence-review.json. Ver 11-Cierre-Y-Trazabilidad.md. La compilacion y CI propias se registraran al finalizar.
+
+Compilacion completa vigente: `dotnet build DocuArchiCore.sln --no-restore --verbosity quiet`, 0 errores y 224 advertencias existentes. Tras agregar los casos de firmas se repitio la suite completa: 142 aprobadas, 0 fallidas, 2 optativas omitidas, 144 total. El TRX vigente corresponde a esa ultima ejecucion y contiene tambien los 14 contratos documentales; no sumar subconjuntos ni ejecuciones anteriores.
+
+
+### Compatibilidad del snapshot con main
+
+La primera CI propia paso build y los 14 contratos de correo, pero detecto que el manifiesto heredado de SCRUM-245 no incluia contratos StorageProcessing de SCRUM-452 ya mergeados en main. Se fijaron las dependencias mergeadas actuales; la comparacion Git confirma cero cambios en las carpetas de correo y DapperCrudEngine.Dispatch.cs. Se repitieron restore bloqueado y MySQL: 142 correctas, 0 fallos y 2 optativas omitidas. El TRX vigente corresponde a esta ultima ejecucion. Ver dependency-refresh-evidence.json. No se implementa ni se omite el control de SCRUM-452/472.
+
+Control comun SCRUM-472 con los pins actuales: restore bloqueado correcto y 9 pruebas documentales aprobadas. Comando: `dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests`; localmente se acortaron rutas de entrada/salida para MAX_PATH. La compilacion completa inicial tenia 224 advertencias; ese contador pertenece a su corte, no se extrapola a otros snapshots.

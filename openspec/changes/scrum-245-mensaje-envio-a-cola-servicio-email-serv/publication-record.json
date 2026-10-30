@@ -1,7 +1,7 @@
 {
   "issue": "SCRUM-245",
   "branch": "scrum-245-publicacion-validada",
-  "status": "six_draft_prs_open_merge_and_jira_closure_blocked",
+  "status": "six_prs_merged_jira_done_all_private",
   "repositories": {
     "MiApp.Models": {
       "base": "0245186e5f1c187efc4e2749d1d825bdbca74792",
@@ -11,10 +11,13 @@
       ],
       "pr": {
         "headRefOid": "0e9d597283226063b0a78cc607a953beaac04341",
-        "isDraft": true,
+        "isDraft": false,
         "number": 138,
-        "url": "https://github.com/miguelurueta/MiApp.Models/pull/138"
-      }
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/138",
+        "state": "merged",
+        "mergeCommit": "b357236513cc4d8e2553fc1ebd681681582e3572"
+      },
+      "visibility": "PRIVATE"
     },
     "MiApp.DTOs": {
       "base": "53bc203679225026e41a078ccf72617923d12952",
@@ -27,10 +30,13 @@
       ],
       "pr": {
         "headRefOid": "0812bc5c22c6f07643b09cdaf531062e46862cd8",
-        "isDraft": true,
+        "isDraft": false,
         "number": 203,
-        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203"
-      }
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203",
+        "state": "merged",
+        "mergeCommit": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a"
+      },
+      "visibility": "PRIVATE"
     },
     "MiApp.Repository": {
       "base": "c980493242baab322db22973f65ecc5855562ee8",
@@ -43,10 +49,13 @@
       ],
       "pr": {
         "headRefOid": "fc6accf44d350b892ffd00cd7f3728ba3b6bc3a9",
-        "isDraft": true,
+        "isDraft": false,
         "number": 217,
-        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217"
-      }
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217",
+        "state": "merged",
+        "mergeCommit": "4601184852f87a909e9200c278bc9207d9c4577b"
+      },
+      "visibility": "PRIVATE"
     },
     "MiApp.Services": {
       "base": "96361905d1117dfaaef526cc07bc290e257c7cc7",
@@ -76,10 +85,13 @@
       ],
       "pr": {
         "headRefOid": "9c8dbc2dc007d7546fda92a4cde7e3aadcb9fe7a",
-        "isDraft": true,
+        "isDraft": false,
         "number": 328,
-        "url": "https://github.com/miguelurueta/MiApp.Services/pull/328"
-      }
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/328",
+        "state": "merged",
+        "mergeCommit": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf"
+      },
+      "visibility": "PRIVATE"
     },
     "DocuArchi.Api": {
       "base": "353fd1948d7622303f739b13791a81b355e9a969",
@@ -91,10 +103,13 @@
       ],
       "pr": {
         "headRefOid": "fb817bed74e51fdb2d5ff2123fb177beb620e891",
-        "isDraft": true,
+        "isDraft": false,
         "number": 255,
-        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255"
-      }
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255",
+        "state": "merged",
+        "mergeCommit": "0286349a148ab8ea45d2e607e42311fdac18ccfc"
+      },
+      "visibility": "PRIVATE"
     },
     "DocuArchiCore": {
       "base": "95cfdf85b0ee8048ed0c4110b87ba0621b653e98",
@@ -102,7 +117,9 @@
       "pr": {
         "number": 752,
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
-        "isDraft": true
+        "isDraft": false,
+        "state": "merged",
+        "mergeCommit": "48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8"
       },
       "files": [
         ".github/workflows/multirepo-backend-build.yml",
@@ -233,7 +250,8 @@
         "tests/EmailRepository.Tests/Scrum245LiveDatabaseTests.cs"
       ],
       "functionalCommit": "3951b7d4ea938a836770556f4da3876696e29548",
-      "publicationHead": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8"
+      "publicationHead": "e3ed066ccd7e86b1966bc97d21c79dc9784af7e8",
+      "visibility": "PRIVATE"
     }
   },
   "mergePerformed": false,
@@ -293,5 +311,92 @@
     "DocuArchi.Api": "fadd5060d74e0f1294eb51a27f8f9fe4ed26f43d",
     "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
   },
-  "visibilityAuthorization": "User explicitly authorized temporary PUBLIC CI/merge and restoration PRIVATE."
+  "visibilityAuthorization": "User explicitly authorized temporary PUBLIC CI/merge and restoration PRIVATE.",
+  "closure": {
+    "issue": "SCRUM-245",
+    "repositories": [
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "b357236513cc4d8e2553fc1ebd681681582e3572"
+          },
+          "mergedAt": "2026-10-28T22:19:13Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/MiApp.Models/pull/138"
+        },
+        "repo": "MiApp.Models"
+      },
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a"
+          },
+          "mergedAt": "2026-10-28T22:21:58Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/203"
+        },
+        "repo": "MiApp.DTOs"
+      },
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "4601184852f87a909e9200c278bc9207d9c4577b"
+          },
+          "mergedAt": "2026-10-28T22:22:03Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/MiApp.Repository/pull/217"
+        },
+        "repo": "MiApp.Repository"
+      },
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf"
+          },
+          "mergedAt": "2026-10-28T22:27:57Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/MiApp.Services/pull/328"
+        },
+        "repo": "MiApp.Services"
+      },
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "0286349a148ab8ea45d2e607e42311fdac18ccfc"
+          },
+          "mergedAt": "2026-10-28T22:34:25Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/255"
+        },
+        "repo": "DocuArchi.Api"
+      },
+      {
+        "visibility": "PRIVATE",
+        "pr": {
+          "mergeCommit": {
+            "oid": "48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8"
+          },
+          "mergedAt": "2026-10-28T23:03:10Z",
+          "state": "MERGED",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752"
+        },
+        "repo": "DocuArchiCore"
+      }
+    ],
+    "jiraStatus": "Finalizado",
+    "jiraCategory": "done",
+    "verifiedAtUtc": "2026-10-28T23:03:36.2906576Z"
+  },
+  "finalCoordinatorCi": {
+    "attempt": 2,
+    "conclusion": "success",
+    "headSha": "7798c51f9fc41529c65066b91284de8d2c068e7b",
+    "status": "completed",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/40783574422"
+  }
 }
