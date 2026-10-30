@@ -1,11 +1,11 @@
 {
-  "reviewedAtUtc": "2026-10-30T23:39:01.498825+00:00",
+  "reviewedAtUtc": "2026-10-30T23:54:56.282Z",
   "reviewedBy": "Codex",
-  "commitSha": "e766868c3bf1d74858a25ff51775347c9eb4fda5",
+  "commitSha": "0913e2ce22376e67bcc6f25d55138414d8e32452",
   "status": "pending",
   "requiredE2E": true,
   "e2eEvidence": "",
-  "reason": "Tres archivos productivos versionados y suite final de 133 pruebas revisados; aprobación global pendiente de E2E real, revisión final y publicación. No se considera el bloqueo un PASS.",
+  "reason": "Checkpoint del coordinador revisado con 133 pruebas aprobadas, revisión LEG y DOC vigentes. Implementación versionada en Services/Repository; aprobación global pendiente exclusivamente del E2E real y del cierre de publicación.",
   "sourceEvidence": [
     {
       "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
@@ -259,8 +259,8 @@
     ]
   },
   "pending": [
-    "E2E real: confirmar aislamiento del destino/config/request y procedencia del binario antes de login/alta.",
-    "Revisión arquitectónica global, publicación y entrega posterior; no ejecutar publish con esta revisión pending."
+    "E2E real: confirmar aislamiento de localhost:5001 u otro destino, configuración/request y procedencia del binario antes de login/alta.",
+    "Revisión arquitectónica global y publicación pendientes; no ejecutar publish con status pending."
   ],
   "implementationCommits": {
     "MiApp.Repository": "4976ad4b255550b42249c58f4b270d1a0724e281",
