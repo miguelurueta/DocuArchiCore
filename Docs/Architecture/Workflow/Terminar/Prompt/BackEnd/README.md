@@ -224,6 +224,15 @@ los cortes 02/03/05 y aporta evidencia al 07; no implementa lectores documentale
 eventos/outbox ni el cierre independiente de SCRUM-422. No tiene ticket Jira asignado
 por la creación de este documento.
 
+## Envío manual inicial desde Radicación
+
+[Prompt 18 — Corregir envío inicial de Radicación en terminación manual](18-corregir-envio-inicial-radicacion-terminacion-manual.md)
+retira el rechazo automático por marcador en Normal/Final y conecta únicamente el envío
+inicial autorizado con el plan DA 0 -> 2 del motor existente. Las demás terminaciones
+conservan su recorrido sin actualización DA. Exige E2E reales y ERR-01..08; no duplica
+ManagedDestination, BE-13 de pendientes ni el motor transaccional. Prompt preparado,
+sin implementación ni ticket creado por añadir este documento.
+
 ## Observación de consistencia de gates
 
 G-04 significa exclusivamente la aprobación de D-05 (idempotencia y concurrencia).
