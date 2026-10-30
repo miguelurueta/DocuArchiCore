@@ -1,61 +1,110 @@
-## 1. Discovery
+# SCRUM-485 — Corrección del propietario inicial Workflow
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-485 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Plan derivado de [design.md](design.md), [D-01..D-07](refinement.md#decisiones) y [RQ-01..RQ-07](specs/jira-scrum-485/spec.md). Sustituye las 38 tareas de plantilla y desarrolla el mapa preliminar de 21 tareas del refinamiento. Esta lista es la fuente vigente de ejecución; el mapa anterior queda como antecedente. No implica ejecución ni aprobación arquitectónica de la implementación.
 
-## 2. Validacion Arquitectonica Inicial
+Las rutas ../MiApp.* y ../DocuArchi.Api parten de la raíz del coordinador. Áreas abreviadas usadas abajo:
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+| Área | Ruta exacta |
+|---|---|
+| Servicio de alta | ../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs |
+| Grupo Workflow | ../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs |
+| Identidad canónica | ../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs |
+| Pruebas del alta | tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs |
+| Prueba HTTP SCRUM-485 | tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs (archivo nuevo planificado) |
+| Integración SCRUM-485 | tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/PropietarioInicialRadicacionIntegrationTests.cs (archivo nuevo planificado) |
+| E2E SCRUM-485 | Tools/e2e-agent/test/scrum485PropietarioInicialRadicacion.live.e2e.test.js (escenario nuevo planificado) |
+| Documentación | Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/ |
+| Evidencias | Subdirectorio Evidencias/ de Documentación |
 
-## 3. Especificacion
+Aplicar LEG-01..08 durante cada cambio: nombres descriptivos en español, Async y XML útil summary/param/returns sobre métodos, interfaces y constructores afectados; excepciones por compatibilidad justificadas por miembro, sin renombrar históricos intactos. Aplicar ERR-01..08 solo a fallos afectados y DOC-01..08 localmente. No crear APIs, DTOs públicos, modelos de tabla, migraciones, compensaciones distribuidas ni registros individuales nuevos en Program.cs. Conservar las reglas de OPSXJ_BACKEND_RULES y transportar AGENTS/normas/evidencia explícitamente a hermanos.
 
-- [ ] 3.1 Completar specs/jira-scrum-485/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+## 1. Preparación concreta de SCRUM-485
 
-## 4. Implementacion Por Repo
+- [x] 1.1 [S] Alinear el impacto multi-repo con Services/Repository como implementación y API/DTOs/Models como consulta sin diff previsto. Área/archivos: sync.md, orchestration-state.json y estrategia PR de design.md. Origen: D-01, RQ-01. Verificación: declarar secuencia compatible Repository → Services → coordinador y dependencias; no abrir PRs vacías para contratos intactos.
+- [x] 1.2 [M] Completar la trazabilidad de las sesiones legacy usadas para crear usuario y actividad iniciales. Área/archivos: D:/imagenesda/DocuachiNet/DocuArchiNet/radicador/Class_ra_rad_estados_modulo_radicacion.vb, workflow/ClassWorkflow.vb; Evidencias. Origen: D-04, RQ-04. Verificación: seguir desde autenticación hasta Asignar_radicado, separar actor/destinatario/usuario específico de flujo y marcar eslabones no verificables.
+- [x] 1.3 [S] Establecer las precondiciones y el aislamiento del caso real A/B antes de habilitar escrituras de prueba. Área/archivos: Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js como referencia; Evidencias. Origen: D-06, RQ-06. Verificación: identificar API/binario, autenticación, aliases, proveedor, fixture y limpieza sin publicar credenciales; excluir tareas 968/1070/1071 y registrar precondiciones ausentes.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+## 2. Lectura de grupo, actividad y ruta
 
-## 5. Documentacion Tecnica
+- [x] 2.1 [M] Añadir a IGruposWorkflowR/GruposWorkflowR una lectura que exija grupo habilitado, actividad existente en su misma ruta y ruta habilitada. Área/archivos: Grupo Workflow, interfaz e implementación en el mismo archivo. Origen: D-02, RQ-02. Verificación: QueryOptions parametrizados por grupo/ruta/alias; sin inventar habilitación de actividad; distinguir ausencia y fallo conservando DatabaseOperationDiagnostics; no cambiar consultas de otros consumidores.
+- [x] 2.2 [M] Probar la nueva lectura de contexto y su propagación de causa. Área/archivos: tests/TramiteDiasVencimiento.Tests/GruposWorkflowRTests.cs. Origen: D-02, RQ-02. Verificación: inspeccionar relaciones/filtros/alias de QueryOptions y cubrir resultado válido, ausencia, fallo con causa y fallo sin causa; la comprobación de QueryOptions no sustituye integración SQL.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+## 3. Preparación del propietario en el servicio
 
-## 6. Pruebas
+- [x] 3.1 [M] Cambiar ValidarUsuarioWorkflowInternoAsync para resolver la identidad única del actor Gestión ya consultado. Área/archivos: Servicio de alta, constructor y validador privado; IWorkflowPreviewIdentityRepository existente. Origen: D-01, RQ-01. Verificación: FindByManagementUserAsync usa idUsuarioGestion autenticado y alias del servidor; exigir una fila y coherencia con Relacion_Workflow/Relacion_Gestion, grupo y ruta; rechazar ausencia/ambigüedad/cruce antes del alta, sin consultar de nuevo Gestión para elegir propietario.
+- [x] 3.2 [S] Validar habilitación y vigencia de la cuenta Workflow del actor. Área/archivos: Servicio de alta, validación de cuenta; UsuarioWorkflowR existente como dependencia. Origen: D-02, RQ-02. Verificación: comprobar ESTADO_USUARIO y fecha_limite_acceso conforme a la regla real de acceso, incluido el límite de fecha actual; un ID positivo no demuestra habilitación.
+- [x] 3.3 [M] Sustituir la validación de solo id_Actividad por la comprobación del contexto completo en la ruta backend. Área/archivos: Servicio de alta, ValidarActividadRelacionadaGrupoAsync y llamada a Grupo Workflow. Origen: D-02, RQ-02. Verificación: grupo y actividad pertenecen al actor y a RutaWorkflow del pre-registro; rechazar contexto ausente/incompatible antes del repositorio de alta sin sustituir la ruta por la del actor.
+- [x] 3.4 [S] Validar el usuario específico de inicio de flujo contra el propietario efectivo del actor. Área/archivos: Servicio de alta, preparación de actividadInicioFlujo anterior a escrituras. Origen: D-03, RQ-03. Verificación: conservar cero o el mismo usuario; rechazar otro usuario positivo sin borrar/sobrescribir IdUsuarioWorkflowFlujoTrabajo ni intercambiar IdRegistroActividadFlujoTrabajo e IdActividadFlujoTrabajo.
+- [x] 3.5 [S] Entregar usuario y actividad validados del actor a la creación de la tarea inicial. Área/archivos: Servicio de alta, RegistrarTareaWorkflowInternaAsync y llamada a RegistrarTareaWorkflowAsync. Origen: D-04, RQ-04. Verificación: idUsuarioWorkflow/idActividadWorkflow proceden del actor/grupo; conservar ruta, gabinete, flujo, relaciones, selección, marcador y fecha; no sustituir destinatario ni radicador ni cambiar el INSERT parametrizado.
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+## 4. Diagnóstico focal y correlación
 
-## 7. Revision Arquitectonica Antes De Publish
+- [x] 4.1 [M] Definir la respuesta controlada para cada fallo nuevo de identidad/configuración mediante catálogo/factory equivalente existente o ampliación focal justificada. Área/archivos: ../MiApp.Services/Service/Radicacion/Tramite/Errors y ramas afectadas del Servicio de alta. Origen: D-05, RQ-05. Verificación: distinguir relación ausente, identidad ausente/ambigua/cruzada, cuenta no habilitada, grupo/actividad inválidos, ruta o propietario de flujo incompatibles, alias/dependencia ausentes y fallo de consulta; separar Code/UserMessage de Stage/Operation/TechnicalCode/TechnicalDetail y conservar HTTP 400/AppResponses.
+- [x] 4.2 [M] Transportar la causa de las lecturas afectadas hasta la proyección HTTP sin publicar mensajes crudos. Área/archivos: Servicio de alta, lecturas de identidad/cuenta/grupo y diagnóstico existente. Origen: D-05, RQ-05. Verificación: preservar cadena interna y resultados fallidos sin excepción; no convertir fallo de proveedor en identidad inexistente; reutilizar DatabaseOperationDiagnostics y clasificación segura y declarar causa desconocida cuando falte evidencia.
+- [x] 4.3 [S] Emitir el evento estructurado de preparación fallida con correlación HTTP. Área/archivos: Servicio de alta, ILogger e IHttpContextAccessor existentes. Origen: D-05, RQ-05. Verificación: mismo RequestId en respuesta/log, Stage, Operation, ErrorCode, MetaStatus, DurationMs y usuario Gestión resuelto; sin SQL, excepción cruda, JWT, secretos ni contenido documental; comprobar que no requiere registros nuevos en Program.cs.
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+## 5. Pruebas de identidad y preservación funcional
 
-## 8. Publicacion
+- [x] 5.1 [S] Corregir el fixture que actualmente atribuye el propietario al destinatario. Área/archivos: Pruebas del alta, RegistrarRadicacionEntranteAsync_CuandoNoExisteTareaWorkflow_RegistrarTareaWorkflowAsyncSeEjecuta y BuildFixture. Origen: D-01, RQ-01; D-06, RQ-06. Verificación: actor/destinatario con IDs Workflow, grupos y actividades diferentes; esperar usuario/actividad exactos del actor, sin reemplazar aserciones por It.IsAny<int>().
+- [x] 5.2 [M] Añadir la prueba diferencial de las fuentes de identidad en altas válidas. Área/archivos: Pruebas del alta. Origen: D-01, RQ-01. Verificación: A/B y A/A válidos; cambiar solo B → C conserva propietario A y cambiar solo A → D cambia propietario/grupo/actividad a D; destinatario conservado y sin duplicación de tarea.
+- [x] 5.3 [M] Probar rechazo previo por relación ausente, cruzada o ambigua del actor. Área/archivos: Pruebas del alta y mock de IWorkflowPreviewIdentityRepository. Origen: D-01, RQ-01. Verificación: cero/dos filas, relación directa distinta o Relacion_Gestion contradictoria fallan aun con destinatario válido; ninguna escritura de alta/respuesta/tarea y sin fallback.
+- [x] 5.4 [S] Probar los límites de habilitación y vigencia de la cuenta del actor. Área/archivos: Pruebas del alta. Origen: D-02, RQ-02. Verificación: cuenta inexistente/bloqueada/vencida rechazada antes de escribir; fechas nula, actual y futura conservan el comportamiento de la regla real documentada.
+- [x] 5.5 [M] Probar conflictos de grupo, actividad y ruta sin sustitución de configuración. Área/archivos: Pruebas del alta y GruposWorkflowRTests.cs. Origen: D-02, RQ-02. Verificación: grupo ausente/bloqueado, actividad ausente/de otra ruta y ruta incompatible/deshabilitada fallan antes del alta; contexto válido conserva exactamente la ruta del pre-registro.
+- [x] 5.6 [S] Probar las combinaciones del usuario específico de flujo. Área/archivos: Pruebas del alta. Origen: D-03, RQ-03. Verificación: cero y usuario del actor conservados en argumentos exactos; otro usuario rechazado antes de escribir y campo original intacto.
+- [x] 5.7 [S] Probar que los campos manipulables existentes no deciden identidad ni alias autoritativos. Área/archivos: Pruebas del alta y request público actual. Origen: D-01, RQ-01; D-04, RQ-04. Verificación: variar solo hints realmente presentes, sin agregar DTOs; usuario/grupo/actividad/alias proceden del servidor; alias Workflow requerido ausente falla antes de escribir.
+- [x] 5.8 [S] Verificar modalidad backend 3 sin nuevas exigencias Workflow. Área/archivos: Pruebas del alta. Origen: D-04, RQ-04. Verificación: sin relación/alias Workflow nuevos conserva el recorrido previo; no invocar el resolvedor de identidad ni la nueva lectura de grupo por esta corrección; conservar validaciones preexistentes ajenas.
+- [x] 5.9 [S] Verificar reutilización de tarea sin reasignación ni creación sustituta. Área/archivos: Pruebas del alta, ConsultarExistenciaRadicadoRutaWorkflowAsync. Origen: D-04, RQ-04. Verificación: lookup con tarea reutilizable no invoca RegistrarTareaWorkflowAsync ni escribe otro propietario/actividad sobre esa tarea.
+- [x] 5.10 [M] Comprobar que destinatario y radicador conservan responsabilidades separadas del propietario Workflow. Área/archivos: Pruebas del alta; ../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs como componente observado. Origen: D-04, RQ-04. Verificación: A/B produce ID_REMIT_DEST_INT/responsable B, radicador de A y propietario/actividad Workflow de A; observar la construcción real de respuesta, no solo el mock de registro.
+- [x] 5.11 [M] Verificar autorización del actor y rechazo del destinatario/tercero para la nueva tarea. Área/archivos: tests/TramiteDiasVencimiento.Tests/Radicacion/Terminar/WorkflowTerminationPolicyGatewayTests.cs y fixtures de WorkflowPreviewAuthorizationService. Origen: D-04, RQ-04; D-06, RQ-06. Verificación: A supera comparación de propietario con otras precondiciones satisfechas; B/tercero rechazados y propietario efectivo inconsistente sigue sin autorización.
+- [x] 5.12 [S] Ejecutar regresión de provisionamiento al tomar pendientes sin cambiar su política. Área/archivos: tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs. Origen: D-04, RQ-04. Verificación: dependencias/repositorios compartidos no provocan reasignaciones ni alteran creación/reutilización del consumidor; conservar resultado ejecutado del código final.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+## 6. Contrato HTTP en Production
+
+- [x] 6.1 [M] Añadir alta HTTP válida atravesando controller y servicio reales con autenticación de prueba. Área/archivos: Prueba HTTP SCRUM-485; ../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs como frontera existente. Origen: D-04, RQ-04; D-06, RQ-06. Verificación: POST /api/radicacion/registrar-entrante y query tipoModuloRadicacion conservan request/response y HTTP 200; actor desde claims y destinatario distinto; no reemplazar el servicio por mock que oculte la corrección.
+- [x] 6.2 [M] Probar respuesta HTTP serializada de rechazos de identidad/configuración. Área/archivos: Prueba HTTP SCRUM-485. Origen: D-05, RQ-05. Verificación: host Production, HTTP 400, success=false, data nulo, Code/UserMessage y metadata diferenciada por motivo con RequestId; sin escrituras en prevalidación fallida.
+- [x] 6.3 [M] Probar sanitización de causas anidadas y resultados fallidos con datos sensibles. Área/archivos: Prueba HTTP SCRUM-485 y captura ILogger de prueba. Origen: D-05, RQ-05. Verificación: cuerpo/logs sin SQL, rutas, stack traces, secretos ni datos documentales incluso con mensajes largos; verificar sanitización/proyección antes de truncar en Production.
+- [x] 6.4 [S] Probar correlación observable entre HTTP y evento estructurado. Área/archivos: Prueba HTTP SCRUM-485. Origen: D-05, RQ-05. Verificación: mismo RequestId y etapa/operación/código/estado esperados; DurationMs no negativo y usuario correcto; sin depender de stdout ni Development.
+- [x] 6.5 [M] Probar causa conocida, desconocida y resultado de lectura fallido sin excepción hasta HTTP. Área/archivos: Prueba HTTP SCRUM-485 y dependencias afectadas de persistencia. Origen: D-05, RQ-05. Verificación: causa tipada mantiene clasificación; causa desconocida o Success=false sin causa declara esa limitación sin atribuir ausencia de identidad ni presentar un código genérico como causa precisa.
+- [x] 6.6 [S] Verificar compatibilidad de validaciones preexistentes no afectadas. Área/archivos: tests/TramiteDiasVencimiento.Tests/RadicacionControllerContractTests.cs y Prueba HTTP SCRUM-485. Origen: D-05, RQ-05. Verificación: mantener message, Code cuando exista, HTTP status y forma del éxito de ramas intactas; documentar cambios explícitos de ramas afectadas para el consumidor React.
+
+## 7. Persistencia aislada y límites transaccionales
+
+- [x] 7.1 [M] Ejecutar la nueva lectura de grupo/actividad/ruta con el proveedor real en infraestructura aislada. Área/archivos: Integración SCRUM-485 y esquema/seed de prueba asociado. Origen: D-02, RQ-02; D-06, RQ-06. Verificación: contexto válido recuperable; grupo/ruta deshabilitados y actividad de otra ruta rechazados; demostrar SQL/nombres efectivos y no afirmar PASS sin Docker/DB.
+- [x] 7.2 [M] Verificar filas persistidas del alta A/B con servicio y repositorios reales. Área/archivos: Integración SCRUM-485 y fixtures existentes de registro Radicación/Workflow. Origen: D-04, RQ-04; D-06, RQ-06. Verificación: estado Workflow con usuario/actividad A y ruta/flujo configurados; vínculo Radicación correcto, radicador A y respuesta responsable B; selección/marcador/estado inicial preservados.
+- [x] 7.3 [M] Demostrar que identidad/configuración inválida no crea filas en el alta. Área/archivos: Integración SCRUM-485. Origen: D-01, RQ-01; D-02, RQ-02; D-03, RQ-03. Verificación: comparar conteos antes/después de Radicación/respuesta/Workflow para casos negativos con fixtures aislados, sin registros históricos.
+- [x] 7.4 [M] Verificar causa principal y fallo secundario de rollback en los límites actuales. Área/archivos: tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs, RegistroRadicadoTareaWorkflowRepositoryIntegrationTests.cs y Prueba HTTP SCRUM-485 cuando participe la rama afectada. Origen: D-05, RQ-05; D-06, RQ-06. Verificación: rollback no reemplaza causa principal; registrar riesgo de DA confirmada antes de fallar Workflow sin nueva compensación/atomicidad distribuida; justificar con código las ramas no afectadas y conservar su regresión.
+
+## 8. E2E real del registro
+
+- [x] 8.1 [M] Construir el escenario A/B reutilizando el arnés de Radicación con datos aislados. Área/archivos: E2E SCRUM-485. Origen: D-06, RQ-06. Verificación: login/API reales, actor distinto del destinatario, dump E2E desactivado, comprobación persistida en ambos contextos y limpieza limitada al caso; sin envíos/terminaciones ni tareas históricas.
+- [ ] 8.2 [M] Ejecutar el E2E contra el binario correspondiente a los commits corregidos. Área/archivos: E2E SCRUM-485 y Evidencias. Origen: D-06, RQ-06. Verificación: comando real y comparación persistida propietario/actividad A frente a responsable B con procedencia del binario; falta de precondición deja bloqueo y aceptación pendiente, no PASS unitario ni test omitido presentado como éxito.
+
+## 9. Documentación propia y diagramas
+
+- [x] 9.1 [S] Documentar antes/después, decisiones y archivos finales enlazando antecedentes. Área/archivos: Documentación, 01-Resumen.md, 02-Modelo-De-Requerimientos.md, 03-Cambios-Tecnicos.md. Origen: D-07, RQ-07. Verificación: referenciar SCRUM-92/93/95/98/329/417/418/421 y BE-12 sin reescribir sus evidencias; distinguir actor/destinatario/propietario y requisito/repo de cada cambio.
+- [x] 9.2 [M] Construir inventario técnico del alcance con firmas exactas e interfaces/implementaciones. Área/archivos: Documentación, 04-Funciones.md. Origen: D-07, RQ-07. Verificación: inventario contrastado con código final: repo, ruta relativa, clase/interfaz, nombre, parámetros/tipos, retorno, descripción y relaciones; DTOs participantes y No aplica explícitos; alcance/exclusiones justificados.
+- [x] 9.3 [S] Documentar contrato HTTP y consumidor React efectivos. Área/archivos: Documentación, 05-Contratos-Api.md, 06-Documento-Tecnico-Frontend.md; D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts como contexto. Origen: D-05, RQ-05; D-07, RQ-07. Verificación: endpoint/autorización/request/response/errores/status y compatibilidad coinciden con pruebas; React no añade selección de propietario ni IDs autoritativos.
+- [x] 9.4 [S] Registrar resultados ejecutados, observabilidad y límites residuales. Área/archivos: Documentación, 07-Pruebas.md, 08-Observabilidad.md, 09-Riesgos-Y-Compatibilidad.md y Evidencias. Origen: D-05, RQ-05; D-06, RQ-06; D-07, RQ-07. Verificación: comandos/SHAs y aprobadas/fallidas/omitidas diferenciados; sin declarar reparación histórica, aceptación integral con E2E bloqueado ni atomicidad distribuida.
+- [x] 9.5 [S] Representar casos de uso del alta con actor y destinatario separados. Área/archivos: Documentación, Diagramas/01-Casos-De-Uso.md y 02-Modelo-De-Requerimientos.md. Origen: D-07, RQ-07. Verificación: actores/precondiciones/principal/alternativas/errores/resultados vinculados a endpoint/servicio/métodos reales y convención DOC para código/externos/conceptos.
+- [x] 9.6 [M] Representar secuencia exacta de autenticación, preparación y persistencia. Área/archivos: Documentación, Diagramas/02-Secuencia.md. Origen: D-01, RQ-01; D-05, RQ-05; D-07, RQ-07. Verificación: participantes, métodos, parámetros/tipos y retornos reales; rechazo antes de escribir, reutilización y errores representados sin nuevo endpoint.
+- [x] 9.7 [S] Representar estados y vínculos conservados durante el alta inicial. Área/archivos: Documentación, Diagramas/03-Estados.md. Origen: D-04, RQ-04; D-07, RQ-07. Verificación: creación/reutilización y preparación inicial coinciden con persistencia; no añadir cierre 0 → 2, envío posterior ni normalización histórica de selección de otros prompts.
+- [x] 9.8 [S] Representar dependencias de clases afectadas por la resolución del actor. Área/archivos: Documentación, Diagramas/04-Clases.md. Origen: D-01, RQ-01; D-02, RQ-02; D-07, RQ-07. Verificación: interfaces/implementaciones/inyección coinciden con fuentes finales; no clasificar símbolos de código como conceptos para evitar su resolución.
+- [x] 9.9 [M] Configurar el contrato estructural local del alcance documentado. Área/archivos: Documentación, documentation-local.json, diagram-contract.json; local-documentation.json del cambio. Origen: D-07, RQ-07. Verificación: fuentes/contexto/exclusiones explícitos, cuatro diagramas requeridos independientemente de los encontrados, firmas/sobrecargas/casos vinculados y revisión sourceDigest; sin ampliar CI.
+- [x] 9.10 [S] Ejecutar y corregir la validación documental local sobre fuentes finales. Área/archivos: Documentación y Evidencias. Origen: D-07, RQ-07. Verificación: ejecutar opsxj:docs-validate-local con ConfigPath a la carpeta SCRUM-485; conservar resultado vigente sin diagramas/símbolos/firmas ausentes y declarar límite estructural, sin certificar fidelidad completa por ese PASS.
+
+## 10. Revisión final y publicación
+
+- [x] 10.1 [M] Compilar y ejecutar suite focal contra los checkouts finales de integración. Área/archivos: proyectos Services/Repository/Api/coordinador y Evidencias. Origen: D-06, RQ-06. Verificación: build desde fuentes y dotnet test de alta/grupo/HTTP/integración/regresiones afectadas con comandos/SHAs; no --no-build sin procedencia demostrada ni baseline de 60 pruebas presentado como aceptación.
+- [x] 10.2 [M] Validar legibilidad y revisar semánticamente cada miembro afectado con hashes finales. Área/archivos: architecture-review.json.codeReadabilityReview y request de opsxj:code-readability en Evidencias. Origen: D-07, RQ-07. Verificación: analizar contra base real y ejecutar -Verify; nombres españoles descriptivos, XML útil en métodos/interfaces/constructores y excepciones de contrato por miembro; sin renombrado general ni aprobar por etiquetas.
+- [x] 10.3 [M] Registrar revisión ERR-01..08 con evidencia runtime por requisito. Área/archivos: architecture-review.json.apiErrorReview y Evidencias. Origen: D-05, RQ-05. Verificación: scope existing_api_errors, reason concreto, ocho entradas ERR-01..08, código/prueba/resultado SHA256 final, comando ejecutado y explicación observada de compatibilidad/Production/correlación; no passed para omitidas o bloqueadas.
+- [ ] 10.4 [M] Revisar arquitectura de la integración y dependencias efectivamente probadas. Área/archivos: architecture-review.json, sync.md, orchestration-state.json y PRs requeridas. Origen: D-07, RQ-07. Verificación: contratos/capas/transacciones/LEG/DOC/ERR/SHAs coherentes, traspasos con AGENTS/normas/evidencia y sin hallazgos bloqueantes ni aprobar commits distintos a los probados.
+- [ ] 10.5 [S] Publicar con medición después de satisfacer revisión y aceptación vigentes. Área/archivos: Tools/jira-open/opsxj.ps1 y PR coordinador/satélites Services/Repository. Origen: D-07, RQ-07. Verificación: ejecutar npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-485 -NonInteractive -MeasurePublish con gates satisfechos; registrar resultado y no confundir publicar con merge. <!-- opsxj:post-publish -->
+- [ ] 10.6 [S] Entregar el resultado por repositorio con aceptación y límites verificables. Área/archivos: Documentación, PRs y reporte final. Origen: D-06, RQ-06; D-07, RQ-07. Verificación: enumerar archivos/commits, comparación A/B, pruebas reales, pendientes y riesgos; sin afirmar reparación histórica ni envío completo resuelto. <!-- opsxj:post-publish -->
+
+## Dependencias, cobertura y estado
+
+- 2.1 habilita 3.3; 3.1/3.2 preceden a la validación de contexto/flujo y todas preceden a las escrituras verificadas por 3.5. Cada prueba requiere resultado observado; terminar el código no termina la tarea de aceptación.
+- 1.3 identifica precondiciones de 7 y 8. La falta de infraestructura deja aceptación pendiente con comando/motivo/evidencia; no autoriza usar registros históricos ni presentar una integración omitida como aprobada.
+- D-01/RQ-01: 3.1 y 5.1..5.3. D-02/RQ-02: 2.1..2.2, 3.2..3.3, 5.4..5.5 y 7.1. D-03/RQ-03: 3.4 y 5.6. D-04/RQ-04: 3.5, 5.8..5.12 y 7.2. D-05/RQ-05: 4, 6 y 7.4. D-06/RQ-06: 5..8 y 10.1. D-07/RQ-07: 9..10.
+- LEG/ERR/DOC rigen diseño e implementación; las tareas finales reúnen evidencia, no posponen su aplicación. La validación documental no añade CI ni demuestra por sí sola fidelidad completa.
+- Total: 53 tareas (24 S, 29 M, 0 L). 49 completadas y 4 pendientes: E2E real, revisión global, publicación y entrega posterior. La suite final pasó 133 pruebas sin omisiones; las 60 previas son solo baseline. El escenario E2E está preparado y su ejecución real sigue pendiente de entorno/config/request.

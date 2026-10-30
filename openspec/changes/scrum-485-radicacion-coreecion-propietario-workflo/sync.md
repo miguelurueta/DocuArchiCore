@@ -13,12 +13,12 @@ Use this template at the start of each Jira ticket (`SCRUM-485`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | pruebas/docs y reconstrucción final; depende de Repository y Services | done | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | in_progress |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | resolver propietario inicial desde actor; depende de Repository | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | lectura de grupo/actividad/ruta con causa preservada | pending | pending | pending | todo |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -52,3 +52,13 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Traspaso de SCRUM-485
+
+Alcance autorizado: Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs y Errors; Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs. Conservar INSERT de tareas y APIs públicas. Aplicar explícitamente AGENTS.md del coordinador, Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08), REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08) y BE-12 Docs/Architecture/Radicacion/Core/PROMPT-12-BE-CORRECCION-PROPIETARIO-INICIAL-TAREA-WORKFLOW.md. Evidencias: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias. Registrar commits probados finales; estos requisitos no se heredan por proximidad entre repos. Integrar Repository → Services → coordinador, con reconstrucción final completa. No tocar cambios locales previos de API ni rama DTOs ajena.
+
+## Commits locales probados
+
+- MiApp.Repository: 4976ad4b255550b42249c58f4b270d1a0724e281.
+- MiApp.Services: 0617fb8 (corrección principal), seguido de 2577b9804b4b98140b6755c5a15ddb87eb3660d5 como implementación final probada.
+- Suite final: 133 aprobadas, sin omisiones. Revisión global y publicación pendientes de E2E real; no se declara merge ni aprobación final.

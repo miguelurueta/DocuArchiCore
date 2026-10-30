@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-10-28 09:56:53 -05:00
+- Generated: 2026-10-30 18:43:26 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
-- Last commit: 9064503 | 2026-10-27
+- Branch: main
+- Last commit: e4966c4 | 2026-10-28
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,18 +43,21 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
-- Last commit: cb1e5af9 | 2026-10-28
+- Branch: scrum-485-radicacion-coreecion-propietario-workflo
+- Last commit: e766868c | 2026-10-30
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
   - .sln: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.sln
-  - .csproj count: 6
+  - .csproj count: 9
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\documentation-tests\source-contract\SourceContract.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\azure-servicebus-probe\AzureServiceBusProbe.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\helpers\Scrum428FixtureToken\Scrum428FixtureToken.csproj
+    - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\jira-open\code-readability\CodeReadability.csproj
     - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\MySqlToSqlServerMigration\MySqlToSqlServerMigration.csproj
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\documentation-tests\package.json
   - package.json: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\bin\Debug\net10.0\Tools\e2e-agent\package.json
@@ -324,8 +327,8 @@
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
-- Last commit: 4ad97d6 | 2026-10-27
+- Branch: main
+- Last commit: e4cc4bc | 2026-10-28
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -337,8 +340,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
-- Last commit: 2b3a68b | 2026-10-27
+- Branch: scrum-485-radicacion-coreecion-propietario-workflo
+- Last commit: 4976ad4 | 2026-10-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -351,8 +354,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-452-03-ocr-almacenamiento-worker-y-extraccio
-- Last commit: 2af1435 | 2026-10-27
+- Branch: scrum-485-radicacion-coreecion-propietario-workflo
+- Last commit: 2577b98 | 2026-10-30
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:
@@ -396,11 +399,11 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:21: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:22: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum250-anexo\DocuArchi.Api.csproj:23: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:45: <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:46: <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:47: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:48: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:49: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:54: <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:55: <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:56: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:57: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\DocuArchiCore.csproj:58: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:19: <ProjectReference Include="$(SatelliteRoot)/MiApp.Repository/MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\EmailRepository.Tests\EmailRepository.Tests.csproj:20: <ProjectReference Include="$(SatelliteRoot)/MiApp.Services/MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:34: <ProjectReference Include="..\..\DocuArchiCore.csproj" />
@@ -411,6 +414,7 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\TramiteDiasVencimiento.Tests.csproj:39: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj:9: <ProjectReference Include="../../../DocuArchi.Api/DocuArchi.Api.csproj" Aliases="DocuArchiApi" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\WorkflowRealFaultHost\WorkflowRealFaultHost.csproj:10: <ProjectReference Include="../../../MiApp.Repository/MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\azure-servicebus-probe\AzureServiceBusProbe.csproj:10: <ProjectReference Include="../../../../MiApp.Services/MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\helpers\Scrum428FixtureToken\Scrum428FixtureToken.csproj:3: <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /><ProjectReference Include="../../../../../MiApp.Services/MiApp.Services.csproj" /></ItemGroup>
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs\tests\MiApp.DTOs.Tests\MiApp.DTOs.Tests.csproj:20: <ProjectReference Include="..\..\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models\MiApp.Models.csproj:10: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
@@ -418,10 +422,10 @@
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:20: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\MiApp.Repository.csproj:21: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository\tests\MiApp.Repository.Tests\MiApp.Repository.Tests.csproj:21: <ProjectReference Include="..\..\MiApp.Repository.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:36: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:37: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:38: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:39: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:38: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:39: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:40: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
+- D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\MiApp.Services.csproj:41: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services\tests\MiApp.Services.Tests\MiApp.Services.Tests.csproj:17: <ProjectReference Include="..\..\MiApp.Services.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services.scrum126-clean\MiApp.Services.csproj:32: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
 - D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services.scrum126-clean\MiApp.Services.csproj:33: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />

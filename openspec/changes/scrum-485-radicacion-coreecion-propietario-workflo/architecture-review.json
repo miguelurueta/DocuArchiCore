@@ -1,0 +1,286 @@
+{
+  "reviewedAtUtc": "2026-10-30T23:39:01.498825+00:00",
+  "reviewedBy": "Codex",
+  "commitSha": "e766868c3bf1d74858a25ff51775347c9eb4fda5",
+  "status": "pending",
+  "requiredE2E": true,
+  "e2eEvidence": "",
+  "reason": "Tres archivos productivos versionados y suite final de 133 pruebas revisados; aprobación global pendiente de E2E real, revisión final y publicación. No se considera el bloqueo un PASS.",
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "baf7a469ca007d38322ca81dd2bb950d43fd26832db9d194e81857b981572096"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+      "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "56fc9d6ef4678507a5884af37925bc6c56581e09cbdeceb1a19a57d7f177675d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs",
+      "sha256": "eaea761e75cc6a8fc12b237e1ac767d5935c25a613562bb5369ac60a3ee58275"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/GruposWorkflowRTests.cs",
+      "sha256": "c2af959f154d3a9d7c248f0224fbf6237737874192bf9df436d9fd11b4e80321"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs",
+      "sha256": "aebc317758dea70abc9d4110efccfcb8477f3a68da22a3e708e09b6f6c793f8d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+      "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/PropietarioInicialRadicacionIntegrationTests.cs",
+      "sha256": "60583513dcc01b40085a7e343b44e59d11425c548972092498b6c40d2e6400c5"
+    }
+  ],
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-10-30T23:39:01.498825+00:00",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.PropietarioInicialRadicacionErrors.CrearRespuestaFalloPropietarioInicial`0(:string,:string,:string,:Exception?)",
+        "sourceHash": "61391134d31cfa825413594c3e9b56926e242aa520c672db6bf6733ebb8dfa8b",
+        "status": "passed",
+        "explanation": "Catálogo controlado separa código/mensaje funcional de metadata; la proyección existente clasifica causas sin leer mensajes crudos, distingue consulta de identidad frente a actividad/grupo y conserva evidencia secundaria."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.IRegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+        "sourceHash": "27051c56e4d7c9485f4c56b1a67867c0aa5e31f81b29533364578ca37de39f17",
+        "status": "passed",
+        "explanation": "Conserva contrato público español, destinatario/radicador y límites existentes; ejecuta validaciones del actor antes del repositorio de alta y mantiene reutilización/modo sin Workflow."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteService.ctor(:IDetallePlantillaRadicadoR,:IRemitDestInternoR,:ISystemPlantillaRadicadoR,:IRegistrarRadicacionEntranteRepository,:IConfiguracionPlantillaService,:ISolicitaParametrosRadicadosService,:ITipoDocEntranteR,:IValidaCamposRadicacionService,:IValidaPreRegistroWorkflowService,:ISolicitaDatosActividadInicioFlujoRepository,:IRaRadEstadosModuloRadicacionR?,:ICurrentUserService,:ISolicitaEstructuraRutaWorkflowService?,:ISolicitaExistenciaRadicadoRutaWorkflowService?,:IRegistroRadicadoTareaWorkflowRepository?,:IUsuarioWorkflowR?,:IGruposWorkflowR?,:ILogger<RegistrarRadicacionEntranteService>?,:IConfiguration?,:IWorkflowPreviewIdentityRepository?,:IHttpContextAccessor?)",
+        "sourceHash": "c5a27682dc24f9b6a6c6f322493f47e56eb981c73c76670a50ee84ae9e2617fb",
+        "status": "passed",
+        "explanation": "Constructor conserva nombre del tipo e incorpora las dependencias opcionales de identidad/correlación; cada param explica su papel real y no lleva returns."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+        "sourceHash": "645c176c34d2c388591eb3012f8a2021d37c45f6bcaaf4d71c2cd89cba49cbaf",
+        "status": "passed",
+        "explanation": "Conserva contrato público español, destinatario/radicador y límites existentes; ejecuta validaciones del actor antes del repositorio de alta y mantiene reutilización/modo sin Workflow."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.ValidarIdentidadWorkflowDelActorAsync`0(:RemitDestInterno,:int,:bool)",
+        "sourceHash": "98dd609712cccbbebd007ab8c7e88e30ebd21b0185efbd820ded556f69ff5452",
+        "status": "passed",
+        "explanation": "Resuelve exclusivamente por actor Gestión reutilizado y consulta canónica; comprueba cardinalidad, relaciones, grupo/ruta, estado y fecha antes de escribir; no usa destinatario como fallback."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.ValidarGrupoActividadYRutaDelActorAsync`0(:TipoDocEntrante,:UsuarioWorkflow?,:int,:SolicitaDatosActividadInicioFlujo?)",
+        "sourceHash": "533ca328187520fb467f3496ae64f5006f8a295de5de8182aef3dd6c5c0c61a0",
+        "status": "passed",
+        "explanation": "Valida compatibilidad con ruta backend y propietario específico de flujo antes de leer el grupo habilitado; transporta causa interna y corta el alta en fallo."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearFalloPropietarioInicial`0(:string,:string,:Exception?)",
+        "sourceHash": "8c902f3f3c9592b60d7a7baa28d69267ae51924b7c82eeb204bbb585156cdf18",
+        "status": "passed",
+        "explanation": "Construye fallo seguro y log sin excepción cruda, enlazados por TraceIdentifier o correlación generada; campos y duración de instancia scoped comprobados en HTTP Production."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Grupo/GruposWorkflowR.cs:MiApp.Repository.Repositorio.Workflow.Grupo.IGruposWorkflowR.ConsultarGrupoConActividadEnRutaHabilitadaAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+        "sourceHash": "6a9a83ea8fe3fcb3358df046e5b8aa6e2ea9657920e783675116394699970528",
+        "status": "passed",
+        "explanation": "La firma y consulta expresan grupo/actividad/ruta habilitados; QueryOptions parametriza ID/alias, joins comprueban ruta de actividad y diagnóstico conserva fallo; verificado con MySQL real."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Grupo/GruposWorkflowR.cs:MiApp.Repository.Repositorio.Workflow.Grupo.GruposWorkflowR.ConsultarGrupoConActividadEnRutaHabilitadaAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+        "sourceHash": "0602616c5d0df3ffca241e0100efe1fb826ce0c14685aac9c2227ff0da22c8e1",
+        "status": "passed",
+        "explanation": "La firma y consulta expresan grupo/actividad/ruta habilitados; QueryOptions parametriza ID/alias, joins comprueban ruta de actividad y diagnóstico conserva fallo; verificado con MySQL real."
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "POST /api/radicacion/registrar-entrante: nuevas validaciones de identidad/contexto de propietario inicial y diagnóstico focal; ramas históricas ajenas sin migración general. Evidencia de working tree; actualizar commits finales antes de aprobación. Commits de implementación: {\"MiApp.Services\": \"2577b9804b4b98140b6755c5a15ddb87eb3660d5\", \"MiApp.Repository\": \"4976ad4b255550b42249c58f4b270d1a0724e281\"}",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Se observó HTTP 400 con success=false/data nulo, Code/UserMessage separado de metadata; el mensaje funcional coincide con UserMessage y las validaciones ajenas conservan su contrato.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+          "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "La respuesta serializada contiene Stage/Operation/TechnicalCode/TechnicalDetail útiles según motivo; timeout y ausencia de causa precisa se distinguen por su detalle controlado.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+          "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "La cadena tipada y DatabaseOperationDiagnostics alcanzan HTTP tanto con excepción como con resultado fallido; MySQL real conserva causa; la evidencia secundaria no reemplaza timeout principal.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+          "sha256": "56fc9d6ef4678507a5884af37925bc6c56581e09cbdeceb1a19a57d7f177675d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Mensajes largos con SQL/ruta/token/documento centinela no aparecen en respuesta ni log; el código proyecta una lista permitida antes de truncar, sin ex.Message público.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+          "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "El evento observado coincide en RequestId con meta.RequestId y contiene Stage/Operation/ErrorCode/MetaStatus/DurationMs/usuario Gestión; no incluye excepción cruda.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "baf7a469ca007d38322ca81dd2bb950d43fd26832db9d194e81857b981572096"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "El host usa Environments.Production y el diagnóstico se observa en el cuerpo HTTP, sin depender de Development, stdout o consola del navegador.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+          "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Se revisó el controller y PropertyNamingPolicy=null del host público y el mapper React; pruebas conservan HTTP 200/401 y validación histórica HTTP 400/message/Field, sin cambiar request ni DTOs.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+          "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "La suite ejecutó 133 casos sin omisiones, incluidos HTTP Production, correlación, sanitización, propagación, compatibilidad y MySQL real; las aserciones fueron inspeccionadas. El E2E externo se declara aparte pendiente.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "baf7a469ca007d38322ca81dd2bb950d43fd26832db9d194e81857b981572096"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+          "sha256": "2a6b184768bfdbdedc894350b7b75a2ebdd54a78b9c3c28e99fc7038cf16cee7"
+        },
+        "result": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+          "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter 'FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~RadicacionControllerContractTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryIntegrationTests|FullyQualifiedName~TomarSharedDiagnosticTests' --verbosity quiet -p:WarningLevel=0 -p:NuGetAudit=false --logger 'trx;LogFileName=scrum485-final.trx' --results-directory .tmp/scrum485/test-results",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "pending": [
+    "E2E real: confirmar aislamiento del destino/config/request y procedencia del binario antes de login/alta.",
+    "Revisión arquitectónica global, publicación y entrega posterior; no ejecutar publish con esta revisión pending."
+  ],
+  "implementationCommits": {
+    "MiApp.Repository": "4976ad4b255550b42249c58f4b270d1a0724e281",
+    "MiApp.Services": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+  },
+  "localDocumentationReview": {
+    "status": "passed",
+    "report": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-local.json",
+      "sha256": "e3ae96b9055f9642965a297443989eaf43bbdc2e89a8b9397543f0bd50d1ed0b"
+    },
+    "sourceDigest": "15eb7982a34261b23d60de19679090d2ea98320c2e298170b20e6a25b0dbe83a",
+    "scope": "Tres archivos productivos modificados; 72 símbolos, cuatro diagramas y tres casos. No certifica E2E ni totalidad del negocio."
+  },
+  "codeReadabilityEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-legibilidad-final.json",
+    "sha256": "bddf00fd44628d76177f776c2fd56de808209551f25c6997802397141aec2623"
+  },
+  "e2ePendingEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-precondiciones.json",
+    "sha256": "fb7edd2e2bdec1960a03adf880898fa0eaea44610b79765a001c6c66597e0742"
+  }
+}

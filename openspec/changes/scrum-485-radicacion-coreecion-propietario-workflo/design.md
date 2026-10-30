@@ -35,6 +35,8 @@ actividadInicioFlujo.IdUsuarioWorkflowFlujoTrabajo
 
 ## Approach
 
+El diseño propuesto y las decisiones D-01..D-07 están en [refinement.md](refinement.md), con matriz de aceptación y mapa atómico propuesto. Las 53 tareas concretas vigentes están en tasks.md y sustituyen la plantilla y el mapa preliminar. Se conserva arriba la captura de Jira como antecedente. Implementación no aplicada.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -46,7 +48,7 @@ actividadInicioFlujo.IdUsuarioWorkflowFlujoTrabajo
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -61,12 +63,14 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Repository | implementation | repo_build | none | lectura de contexto y causa probadas |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | alta actor/destinatario y HTTP Production probados |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services | pruebas, E2E y revisión LEG/DOC/ERR vigentes |

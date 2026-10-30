@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "include": ["Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs", "Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs"],
+      "references": ["bin/Debug/net10.0/MiApp.Services.dll", "bin/Debug/net10.0/MiApp.Repository.dll", "bin/Debug/net10.0/MiApp.Models.dll", "bin/Debug/net10.0/MiApp.DTOs.dll", ".tmp/scrum485-doc-refs/Microsoft.AspNetCore.Http.Abstractions.dll", ".tmp/scrum485-doc-refs/Microsoft.AspNetCore.Http.Features.dll", ".tmp/scrum485-doc-refs/Microsoft.Extensions.Logging.Abstractions.dll", ".tmp/scrum485-doc-refs/Microsoft.Extensions.Configuration.Abstractions.dll", ".tmp/scrum485-doc-refs/Microsoft.Extensions.Primitives.dll"]
+    },
+    {
+      "name": "MiApp.Repository",
+      "include": ["Repositorio/Workflow/Grupo/GruposWorkflowR.cs"],
+      "references": ["bin/Debug/net10.0/MiApp.Repository.dll", "bin/Debug/net10.0/MiApp.Models.dll", "bin/Debug/net10.0/MiApp.DTOs.dll"]
+    }
+  ],
+  "contract": "diagram-contract.json",
+  "inventory": "04-Funciones.md",
+  "useCaseDocument": "02-Modelo-De-Requerimientos.md",
+  "requiredDocuments": ["01-Resumen.md", "02-Modelo-De-Requerimientos.md", "03-Cambios-Tecnicos.md", "04-Funciones.md", "05-Contratos-Api.md", "06-Documento-Tecnico-Frontend.md", "07-Pruebas.md", "08-Observabilidad.md", "09-Riesgos-Y-Compatibilidad.md"],
+  "requiredUseCases": ["UC-01", "UC-02", "UC-03"],
+  "requiredDiagrams": []
+}
