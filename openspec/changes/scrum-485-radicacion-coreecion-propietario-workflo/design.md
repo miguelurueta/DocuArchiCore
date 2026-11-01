@@ -35,7 +35,7 @@ actividadInicioFlujo.IdUsuarioWorkflowFlujoTrabajo
 
 ## Approach
 
-El diseño propuesto y las decisiones D-01..D-07 están en [refinement.md](refinement.md), con matriz de aceptación y mapa atómico propuesto. Las 53 tareas concretas vigentes están en tasks.md y sustituyen la plantilla y el mapa preliminar. Se conserva arriba la captura de Jira como antecedente. Implementación no aplicada.
+El diseño propuesto y las decisiones D-01..D-07 están en [refinement.md](refinement.md), con matriz de aceptación y mapa atómico propuesto. Las 53 tareas concretas vigentes están en tasks.md y sustituyen la plantilla y el mapa preliminar. Se conserva arriba la captura de Jira como antecedente. Implementación aplicada y probada; los commits y resultados vigentes están en architecture-review.json y en la documentación propia de SCRUM-485.
 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.

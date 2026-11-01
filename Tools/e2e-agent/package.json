@@ -45,7 +45,7 @@
     "e2e:scrum428": "node --test test/scrum428WorkflowTerminationErrors.live.e2e.test.js",
     "test:scrum428:react": "node --test test/scrum428WorkflowErrorCompatibility.test.js",
     "e2e:scrum452": "node run-scrum452-live.cjs --live",
-    "e2e:scrum485": "node --test test/scrum485PropietarioInicialRadicacion.live.e2e.test.js"
+    "e2e:scrum485": "node run-scrum485-real.cjs"
   },
   "dependencies": {
     "axios": "^1.7.9",

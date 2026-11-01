@@ -1,0 +1,70 @@
+{
+  "reviewedAtUtc": "2026-11-01T11:03:00.090598+00:00",
+  "status": "passed",
+  "command": "npm.cmd --prefix Tools/e2e-agent run e2e:scrum485 -- --live --current-test-db",
+  "environment": {
+    "marker": "scrum485-1793530704908-86d627",
+    "status": "passed",
+    "provenance": {
+      "MiApp.Services": {
+        "commit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+        "assemblySha256": "a11da7bc389bf54f348af4141950cb7ec6d65de05d411775de241d7d84bac5a9"
+      },
+      "MiApp.Repository": {
+        "commit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+        "assemblySha256": "d83ad9f2f715abc1ded9b076cd0bfb62633b3cac9eaf046ec8d149676aeb1e9c"
+      },
+      "api": {
+        "commit": "e4966c48ac128829115641b125c008ce0600d237",
+        "assemblySha256": "7fbda63e48795b895047f5a03611e0eb6d22578d1cee7bea72ff55edadb7d8b3",
+        "preexistingLocalChanges": [
+          "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+          "DocuArchi.Api.csproj.user",
+          "appsettings.Development.json"
+        ]
+      },
+      "harness": {
+        "launcherSha256": "8fe3c54cb3ab6508987a42d9ba1dfb53e192ef752c36b518efbff79804de72f9",
+        "testSha256": "eca35c195dd95a88b0aa427a9417c0e8a1e183d66b7869aa28b83bfdc56146cc"
+      }
+    },
+    "authentication": "Real login; JWT validated by the complete Production API, no DI replacements",
+    "actorGestion": 141,
+    "actorWorkflow": 137,
+    "actorGroup": 44,
+    "actorActivity": 91,
+    "destinationGestion": 144,
+    "destinationWorkflow": 135,
+    "destinationActivity": 115,
+    "databaseMode": "existing-local-test-da-wf",
+    "allowedDatabaseMutations": "real login and one new registration through the existing API; no catalog or historical task updates",
+    "keepCreated": true,
+    "requestDumpDisabled": true,
+    "historicalTasksCopied": false,
+    "runtimeEnvironment": "Production",
+    "command": "npm.cmd --prefix Tools/e2e-agent run e2e:scrum485 -- --live --current-test-db"
+  },
+  "result": {
+    "status": "passed",
+    "marker": "SCRUM485-2a6af263-72a3-4156-ae8a-28863a066d3f",
+    "servicesCommit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+    "repositoryCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+    "cleanup": "retained_for_followup",
+    "httpStatus": 200,
+    "httpDurationMs": 375,
+    "errorCodes": [],
+    "validationFields": [],
+    "created": {
+      "stateId": 272,
+      "radicadoId": 991,
+      "taskId": 1088
+    },
+    "retainedReason": "Alta de prueba conservada para ampliar escenarios por instrucción del usuario."
+  },
+  "verification": "HTTP 200 y todas las aserciones del caso E2E real aprobadas; propietario/actividad del actor y responsable del destinatario contrastados con filas DA/WF.",
+  "limits": [
+    "Bases actuales del equipo de pruebas, uso autorizado por el usuario; no aislamiento por Docker ni modificaciones de catálogos/históricos.",
+    "Alta conservada para ampliar escenarios. No se acredita navegador ni terminación/envío completo.",
+    "Los intentos anteriores fallidos se conservan como antecedentes; el intento HTTP sin respuesta se comprobó sin alta con su marcador antes de repetir."
+  ]
+}

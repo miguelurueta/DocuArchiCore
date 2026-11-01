@@ -61,4 +61,4 @@ Alcance autorizado: Services/Service/Radicacion/Tramite/RegistrarRadicacionEntra
 
 - MiApp.Repository: 4976ad4b255550b42249c58f4b270d1a0724e281.
 - MiApp.Services: 0617fb8 (corrección principal), seguido de 2577b9804b4b98140b6755c5a15ddb87eb3660d5 como implementación final probada.
-- Suite final: 133 aprobadas, sin omisiones. Revisión global y publicación pendientes de E2E real; no se declara merge ni aprobación final.
+- Suite final: 133 aprobadas, sin omisiones. E2E real posterior aprobado en las bases DA/WF actuales del equipo de pruebas: HTTP 200, propietario 137/actividad 91 del actor 141 y responsable destinatario 144. Evidencia: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-base-local-actual.json. Alta conservada para ampliar escenarios: radicado interno 991, estado 272, tarea 1088. Publicación y validaciones remotas se registran por separado; no se declara merge.

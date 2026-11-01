@@ -8,4 +8,6 @@
 - La modalidad sin Workflow no adquiere consultas ni requisitos nuevos por esta corrección. Se conservan las validaciones previas ajenas al alcance.
 - API y DTOs no cambian. El diagnóstico focal es aditivo y limitado a ramas afectadas; los errores históricos de otras operaciones no se migran de forma general.
 - La consulta real se verificó con MySQL 5.7 aislado. La evidencia no certifica otros motores/versiones ni el esquema desplegado en un entorno no revisado.
-- Publicación requiere commits finales revisados, LEG/DOC/ERR y aceptación ejecutada. E2E pendiente bloquea declarar resolución integral. No se modifica CI ni se interpreta una validación estructural como demostración completa del negocio.
+- Publicación requiere commits finales revisados, LEG/DOC/ERR y aceptación ejecutada. El E2E del alta pasó en las bases locales actuales; no acredita los flujos posteriores de envío/terminación. No se modifica CI ni se interpreta una validación estructural como demostración completa del negocio.
+
+El usuario autorizó ejecutar el E2E sobre las bases existentes del equipo de pruebas y conservar el alta para otros escenarios. La nueva ejecución escribe únicamente mediante el endpoint real; no modifica esquemas, catálogos ni tareas históricas. Los intentos previos y sus fallos permanecen documentados.

@@ -1,11 +1,11 @@
 {
-  "reviewedAtUtc": "2026-10-30T23:54:56.282Z",
+  "reviewedAtUtc": "2026-11-01T11:04:53.050880+00:00",
   "reviewedBy": "Codex",
   "commitSha": "0913e2ce22376e67bcc6f25d55138414d8e32452",
   "status": "pending",
   "requiredE2E": true,
-  "e2eEvidence": "",
-  "reason": "Checkpoint del coordinador revisado con 133 pruebas aprobadas, revisión LEG y DOC vigentes. Implementación versionada en Services/Repository; aprobación global pendiente exclusivamente del E2E real y del cierre de publicación.",
+  "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-base-local-actual.json",
+  "reason": "Fuentes, contratos y transacciones revisados con 133 pruebas focales aprobadas y E2E real Production sobre DA/WF actuales. LEG/DOC/ERR vigentes; propietario 137 y actividad 91 del actor, respuesta del destinatario 144. Alta nueva conservada por instrucción del usuario. Publicación y CI/merge se registran aparte.",
   "sourceEvidence": [
     {
       "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
@@ -240,7 +240,7 @@
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "La suite ejecutó 133 casos sin omisiones, incluidos HTTP Production, correlación, sanitización, propagación, compatibilidad y MySQL real; las aserciones fueron inspeccionadas. El E2E externo se declara aparte pendiente.",
+        "explanation": "La suite ejecutó 133 casos sin omisiones, incluidos HTTP Production, correlación, sanitización, propagación, compatibilidad y MySQL real; las aserciones fueron inspeccionadas. El E2E real posterior se registra por separado en e2e-base-local-actual.json.",
         "code": {
           "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
           "sha256": "baf7a469ca007d38322ca81dd2bb950d43fd26832db9d194e81857b981572096"
@@ -258,10 +258,7 @@
       }
     ]
   },
-  "pending": [
-    "E2E real: confirmar aislamiento de localhost:5001 u otro destino, configuración/request y procedencia del binario antes de login/alta.",
-    "Revisión arquitectónica global y publicación pendientes; no ejecutar publish con status pending."
-  ],
+  "pending": [],
   "implementationCommits": {
     "MiApp.Repository": "4976ad4b255550b42249c58f4b270d1a0724e281",
     "MiApp.Services": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
@@ -269,18 +266,30 @@
   "localDocumentationReview": {
     "status": "passed",
     "report": {
-      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-local.json",
-      "sha256": "e3ae96b9055f9642965a297443989eaf43bbdc2e89a8b9397543f0bd50d1ed0b"
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-base-actual.json",
+      "sha256": "3a460b058997885e41baaa0f84cc9d2decc324c0a59d4e15625c491ada8efc6d"
     },
     "sourceDigest": "15eb7982a34261b23d60de19679090d2ea98320c2e298170b20e6a25b0dbe83a",
     "scope": "Tres archivos productivos modificados; 72 símbolos, cuatro diagramas y tres casos. No certifica E2E ni totalidad del negocio."
   },
   "codeReadabilityEvidence": {
-    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-legibilidad-final.json",
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-legibilidad-base-actual.json",
     "sha256": "bddf00fd44628d76177f776c2fd56de808209551f25c6997802397141aec2623"
   },
   "e2ePendingEvidence": {
     "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-precondiciones.json",
     "sha256": "fb7edd2e2bdec1960a03adf880898fa0eaea44610b79765a001c6c66597e0742"
-  }
+  },
+  "e2eRuntimeEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-base-local-actual.json",
+    "sha256": "caeb3d0ed2045146cdc9e7273a94c9047763ee76df7e3411c9320c8b575e0ef2"
+  },
+  "skill": "backend-architecture-review",
+  "findings": [],
+  "reviewNotes": [
+    "Sin cambios en API/DTOs públicos ni en autorización/terminación. Se conservan las modificaciones previas de API.",
+    "Repository 4976ad4 y Services 2577b98 son los commits compilados y ejecutados, con DLL verificadas contra la API.",
+    "No se aporta atomicidad distribuida ni reparación histórica; se mantienen los límites documentados.",
+    "Publicación debe respetar Repository -> Services -> coordinador y registrar las validaciones remotas reales; esta revisión no declara merge ni CI aprobados."
+  ]
 }
