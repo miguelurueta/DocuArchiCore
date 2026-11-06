@@ -129,7 +129,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Equal("ra_plantilla_100", GetRegistroGeneralValue(result, "Nombre_Plantilla"));
         Assert.Equal("RAD-501", GetRegistroGeneralValue(result, "consecutivo"));
         Assert.Equal("COD-501", GetRegistroGeneralValue(result, "codbarra"));
-        Assert.Equal(1, GetRegistroGeneralValue(result, "flag_flow"));
+        Assert.Equal(0, GetRegistroGeneralValue(result, "flag_flow"));
     }
 
     [Fact]
@@ -152,7 +152,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
             radicadoTexto: "RAD-501");
 
         Assert.Equal("RAD-501", GetSolicitudRespuestaValue(result, "RADICADO"));
-        Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
+        Assert.Equal("Remitente", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
         Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "USUARIO_RESPONSABLE"));
         Assert.Equal("TRAMITE DIRECTO", GetSolicitudRespuestaValue(result, "TRAMITE_DOCUMENTO"));
         Assert.Equal(77, GetSolicitudRespuestaValue(result, "ID_USER"));
@@ -643,6 +643,20 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         protected override DbParameter CreateDbParameter() => new FakeDbParameter();
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
         {
+            if (CommandText.Contains("FROM system_plantilla_radicado", StringComparison.OrdinalIgnoreCase)
+                && CommandText.Contains("FOR UPDATE", StringComparison.OrdinalIgnoreCase))
+            {
+                var plantilla = new DataTable();
+                plantilla.Columns.Add("id_Plantilla", typeof(int));
+                plantilla.Rows.Add(100);
+                return plantilla.CreateDataReader();
+            }
+            if (CommandText.Contains("SELECT id_estado_radicado FROM ra_rad_estados_modulo_radicacion", StringComparison.OrdinalIgnoreCase))
+            {
+                var activos = new DataTable();
+                activos.Columns.Add("id_estado_radicado", typeof(long));
+                return activos.CreateDataReader();
+            }
             var stepName = ExtractStepName(CommandText);
             if (string.Equals(stepName, _failOnStep, StringComparison.OrdinalIgnoreCase))
             {
@@ -655,6 +669,19 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
                 CaptureParameters(stepName);
             }
 
+            if (CommandText.Contains("FROM ra_registro_general_radicacion WHERE", StringComparison.OrdinalIgnoreCase))
+            {
+                var identidad = new DataTable();
+                identidad.Columns.Add("Plantilla", typeof(int)); identidad.Columns.Add("Documento", typeof(int));
+                identidad.Columns.Add("Tabla", typeof(string)); identidad.Columns.Add("Consecutivo", typeof(string));
+                identidad.Rows.Add(100, 777, "ra_plantilla_100", "777");
+                return identidad.CreateDataReader();
+            }
+            if (CommandText.Contains("SELECT id_Radicado FROM", StringComparison.OrdinalIgnoreCase))
+            {
+                var documento = new DataTable(); documento.Columns.Add("id_Radicado", typeof(int)); documento.Rows.Add(777);
+                return documento.CreateDataReader();
+            }
             if (CommandText.Contains("information_schema.columns", StringComparison.OrdinalIgnoreCase))
             {
                 var schemaTable = new DataTable();
@@ -662,6 +689,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
 
                 string[] columns =
                 [
+                    "ID_PLANTILLA_RADICACION_PADRE", "ID_RADICADO_PLANTILLA_PADRE", "ID_RADICADO_GENERAL_PADRE",
+                    "ID_PLANTILLA_RADICACION_HIJO", "ID_RADICADO_PLANTILLA_HIJO", "ID_RADICADO_GENERAL_HIJO",
                     "system_plantilla_radicado_id_plantilla",
                     "id_radicado_plantilla",
                     "nombre_plantilla",

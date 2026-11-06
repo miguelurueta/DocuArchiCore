@@ -52,14 +52,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     private static RegistrarRadicacionEntranteService CrearServicioConContexto(Fixture fx,
         ICurrentUserService? usuario = null, ILogger<RegistrarRadicacionEntranteService>? logger = null,
         IHttpContextAccessor? accessor = null) => new(
-            fx.DetalleRepo.Object, fx.RemitRepo.Object, fx.PlantillaRepo.Object, fx.RegistrarRepo.Object,
+            fx.RelojOperativo ?? new MiApp.Services.Service.DateHelper.DateHelper(), fx.DetalleRepo.Object, fx.RemitRepo.Object, fx.PlantillaRepo.Object, fx.RepositorioConDiagnostico ?? fx.RegistrarRepo.Object,
             fx.ConfiguracionPlantillaService.Object, fx.ParametrosService.Object, fx.TipoDocEntranteRepo.Object,
             fx.ValidaCamposRadicacionService.Object, fx.ValidaPreRegistroWorkflowService.Object,
-            fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.RaRadEstadosModuloRadicacionRepository.Object,
+            fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.ConfirmacionVinculoConDiagnostico ?? fx.RaRadEstadosModuloRadicacionRepository.Object,
             usuario ?? fx.CurrentUserService.Object, fx.SolicitaEstructuraRutaWorkflowService.Object,
             fx.SolicitaExistenciaRadicadoRutaWorkflowService.Object, fx.RegistroTareaWorkflowRepository.Object,
             fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object, logger: logger,
-            identidadWorkflowRepository: fx.IdentityRepo.Object, httpContextAccessor: accessor);
+            identidadWorkflowRepository: fx.IdentityRepo.Object, httpContextAccessor: accessor, expedienteRepository: fx.RepositorioExpediente);
 
     private static void ComprobarSinEscrituras(Fixture fx)
     {
@@ -113,7 +113,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         Assert.Equal(actividadActor, tarea.Arguments[4]);
         Assert.Equal(actorWorkflow, tarea.Arguments[5]);
         Assert.Equal(0, tarea.Arguments[8]);
-        Assert.Equal(0, tarea.Arguments[9]);
+        Assert.Equal(1, tarea.Arguments[9]);
+        Assert.Equal(0, tarea.Arguments[11]);
         Assert.Equal(destinatario, request.Destinatario.id_Remit_Dest_Int);
         if (actorGestion != destinatario)
             fx.RemitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(destinatario, "DA"), Times.Never);
@@ -196,8 +197,11 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             var tarea = Assert.Single(fx.RegistroTareaWorkflowRepository.Invocations);
             Assert.Equal(901, tarea.Arguments[5]);
             Assert.Equal(99, tarea.Arguments[6]);
-            Assert.Equal(77, tarea.Arguments[7]);
+            Assert.Equal(inicio.IdRegistroActividadFlujoTrabajo, tarea.Arguments[7]);
+            Assert.NotEqual(inicio.IdActividadFlujoTrabajo, tarea.Arguments[7]);
             Assert.Equal(usuarioFlujo, tarea.Arguments[8]);
+            Assert.Equal(1, tarea.Arguments[9]);
+            Assert.Equal(0, tarea.Arguments[11]);
         }
         else ComprobarSinEscrituras(fx);
     }

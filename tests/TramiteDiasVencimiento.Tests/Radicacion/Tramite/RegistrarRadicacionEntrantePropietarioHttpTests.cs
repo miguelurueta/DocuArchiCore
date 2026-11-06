@@ -34,7 +34,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     // HTTP real en Production; las lecturas/escrituras se doblan explícitamente.
     // Estas pruebas no se presentan como E2E de autenticación ni persistencia real.
     private static async Task<(WebApplication App, HttpClient Client, CloseRadicationHttpTests.CaptureProvider Logs)>
-        IniciarHostPropietario(Fixture fx)
+        IniciarHostPropietario(Fixture fx, IFechaLimiteRespuestaService? vencimiento = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");
@@ -55,6 +55,12 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         builder.Services.AddSingleton(ip.Object);
         builder.Services.AddSingleton(Mock.Of<IValidarRadicacionEntranteService>());
         builder.Services.AddSingleton(Mock.Of<IFlujoInicialRadicacionService>());
+        builder.Services.AddSingleton(vencimiento ?? Mock.Of<IFechaLimiteRespuestaService>());
+        builder.Services.AddSingleton(Mock.Of<IFlujosRelacionadosTramiteService>());
+        builder.Services.AddSingleton(Mock.Of<IRelacionTipoRestriccionService>());
+        builder.Services.AddSingleton(Mock.Of<ITotalDiasVencimientoTramiteService>());
+        builder.Services.AddSingleton(Mock.Of<IListaDiasFeriadosTramiteService>());
+        builder.Services.AddSingleton(Mock.Of<IListaRadicadosPendientesService>());
         builder.Services.AddScoped<IRegistrarRadicacionEntranteService>(provider => CrearServicioConContexto(fx,
             provider.GetRequiredService<ICurrentUserService>(), provider.GetRequiredService<ILogger<RegistrarRadicacionEntranteService>>(),
             provider.GetRequiredService<IHttpContextAccessor>()));

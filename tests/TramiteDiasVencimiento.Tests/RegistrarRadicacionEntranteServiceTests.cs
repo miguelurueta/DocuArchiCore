@@ -322,14 +322,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             18,
             901,
             99,
-            77,
+            66,
             0,
-            0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -382,14 +382,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             18,
             901,
             77,
-            77,
+            66,
             0,
-            0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -443,12 +443,12 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             0,
             0,
             0,
-            0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -609,7 +609,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
+            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -656,7 +656,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
+            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -696,7 +696,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
+                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
             {
                 success = false,
@@ -711,7 +711,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
 
         Assert.False(result.success);
-        Assert.Equal("registro tarea workflow failed", result.message);
+        Assert.Equal("RADICACION_REGISTRO_WORKFLOW_FALLIDO", result.errors.OfType<AppError>().Single().Code);
+        Assert.DoesNotContain("registro tarea workflow failed", System.Text.Json.JsonSerializer.Serialize(result));
     }
 
     [Fact]
@@ -955,6 +956,10 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             .ReturnsAsync(new AppResponses<List<ValidationError>?> { success = true, data = null });
         fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 1, "DA"))
             .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = moduloRegistro }, errors = [] });
+        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 2, "DA"))
+            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION SIMPLIFICADA" }, errors = [] });
+        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 3, "DA"))
+            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION INTERNA" }, errors = [] });
         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulaliaswf")).Returns("WF");
         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulalias")).Returns("DA");
         fx.SolicitaEstructuraRutaWorkflowService.Setup(r => r.SolicitaEstructuraRutaWorkflowAsync("WF"))
@@ -976,7 +981,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
+                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
             {
                 success = true,
@@ -1054,7 +1059,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         util_default_radicado = 1
     };
 
-    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 1, int? idWfFlujosTrabajo = null) => new()
+    // Los casos que no ejercen Workflow usan soporte3. Modalidad1 ahora tiene su suite de continuidad propia.
+    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 3, int? idWfFlujosTrabajo = null) => new()
     {
         id_Tipo_Doc_Entrante = 302,
         Descripcion_Doc = "TRAMITE",
@@ -1155,12 +1161,32 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     private static SolicitaDatosActividadInicioFlujo BuildActividadInicioFlujo() => new()
     {
         IdRegistroActividadFlujoTrabajo = 66,
-        IdActividadFlujoTrabajo = 77,
+        IdActividadFlujoTrabajo = 18,
         IdUsuarioWorkflowFlujoTrabajo = 0
     };
 
     private sealed class Fixture
     {
+        public Fixture()
+        {
+            RegistrarRepo.As<IConsultaRadicadosRelacionados>();
+            RaRadEstadosModuloRadicacionRepository.As<ITraspasoAutomaticoWorkflowRadicacion>()
+                .Setup(r => r.ConfirmarTraspasoAutomaticoWorkflowAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>>>(), It.IsAny<DatabaseOperationDiagnostics>()))
+                .Returns((string alias, int plantilla, int radicado, int tramite, string tabla, string consecutivo, int actor,
+                    int ruta, Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>> crear, DatabaseOperationDiagnostics diagnostico) => crear(0));
+            RegistroTareaWorkflowRepository.As<IRegistroWorkflowSinSeleccion>()
+                .Setup(r => r.RegistrarTareaWorkflowSinSeleccionAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(),
+                    It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<int>(), It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(),
+                    It.IsAny<DatabaseOperationDiagnostics>(), It.IsAny<long>()))
+                .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto> { success = true, data = new() { idTareaWorkflow = 321 }, errors = [] });
+        }
+
+        public IRegistrarRadicacionEntranteRepository? RepositorioConDiagnostico { get; set; }
+        public IRaRadEstadosModuloRadicacionR? ConfirmacionVinculoConDiagnostico { get; set; }
+        public MiApp.Services.Service.DateHelper.IDateHelper? RelojOperativo { get; set; }
         public Mock<IDetallePlantillaRadicadoR> DetalleRepo { get; } = new();
         public Mock<IRemitDestInternoR> RemitRepo { get; } = new();
         public Mock<ISystemPlantillaRadicadoR> PlantillaRepo { get; } = new();
@@ -1172,6 +1198,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         public Mock<IValidaPreRegistroWorkflowService> ValidaPreRegistroWorkflowService { get; } = new();
         public Mock<ISolicitaDatosActividadInicioFlujoRepository> SolicitaDatosActividadInicioFlujoRepository { get; } = new();
         public Mock<IRaRadEstadosModuloRadicacionR> RaRadEstadosModuloRadicacionRepository { get; } = new();
+        public MiApp.Repository.Repositorio.GestorDocumental.Expedientes.IExpedienteRepository? RepositorioExpediente { get; set; }
         public Mock<ICurrentUserService> CurrentUserService { get; } = new();
         public Mock<ISolicitaEstructuraRutaWorkflowService> SolicitaEstructuraRutaWorkflowService { get; } = new();
         public Mock<ISolicitaExistenciaRadicadoRutaWorkflowService> SolicitaExistenciaRadicadoRutaWorkflowService { get; } = new();

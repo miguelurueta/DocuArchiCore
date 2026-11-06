@@ -49,6 +49,35 @@ namespace TramiteDiasVencimiento.Tests
             Assert.True(decision.EjecutaQ08);
         }
 
+        [Theory]
+        [InlineData(1,1,3,true)]
+        [InlineData(2,1,3,true)]
+        [InlineData(3,1,1,false)]
+        [InlineData(3,1,2,false)]
+        [InlineData(3,0,1,false)]
+        [InlineData(0,1,3,true)]
+        [InlineData(-1,1,3,true)]
+        [InlineData(4,1,3,true)]
+        public void Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(int modulo,int requiere,int moduloRequest,bool respuesta)
+        {
+            var request=BuildRequest(moduloRequest);request.TipoRadicado.TipoRadicacion="PQR";
+            var tipo=BuildTipoDocEntrante(modulo);tipo.requiere_respuesta=requiere;
+            var decision=new RegistroRadicacionPolicyService().Evaluate(request,tipo);
+            Assert.Equal(respuesta,decision.EjecutaQ06Q07);
+            var moduloEfectivo=modulo>0?modulo:moduloRequest;
+            Assert.Equal(moduloEfectivo is 2 or 3,decision.EjecutaQ08);
+            Assert.True(decision.EjecutaQ09);
+            Assert.Equal(requiere,tipo.requiere_respuesta);
+        }
+
+        [Fact]
+        public void Evaluate_SoporteAdmiteRequestNuloSinCrearSolicitud()
+        {
+            var tipo=BuildTipoDocEntrante(3);tipo.requiere_respuesta=1;
+            var decision=new RegistroRadicacionPolicyService().Evaluate(null!,tipo);
+            Assert.False(decision.EjecutaQ06Q07);Assert.True(decision.EjecutaQ08);Assert.False(decision.EjecutaQ09);
+        }
+
         private static RegistrarRadicacionEntranteRequestDto BuildRequest(int tipoModuloRadicacion)
         {
             return new RegistrarRadicacionEntranteRequestDto
