@@ -193,10 +193,14 @@ async function main() {
   check(exitCode === 0, 'LIVE_TEST_FAILED');
   console.log('SCRUM485: E2E real aprobado.');
 }
-main().catch(error => {
-  console.error(/^SCRUM485_[A-Za-z_]+$/.test(error.message) ? error.message : 'SCRUM485_RUN_FAILED'); process.exitCode = 1;
-}).finally(async () => {
+async function detenerApisPropias() {
   for (const child of processes.reverse()) {
     if (child.exitCode === null) { child.kill(); await Promise.race([once(child, 'exit'), delay(5000)]); }
   }
-});
+}
+module.exports = { readBatch, configString, startApi, detenerApisPropias, owned };
+if (require.main === module) {
+  main().catch(error => {
+    console.error(/^SCRUM485_[A-Za-z_]+$/.test(error.message) ? error.message : 'SCRUM485_RUN_FAILED'); process.exitCode = 1;
+  }).finally(detenerApisPropias);
+}

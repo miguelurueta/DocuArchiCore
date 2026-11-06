@@ -205,3 +205,8 @@ Decisión29.1 implementada: lista válida determina TipoPlantillaRadicado3 en co
 
 
 Aceptación posterior: autorización expresa del usuario para mover únicamente0117 a pendiente, API200 y cambio exclusivo del estado. Caso corregido0118 usa remitente190/destinatario195 y área57;37comprobaciones,178columnas de nueve tablas y diferencias clasificadas, referencias intactas. No se altera el backend para ocultar errores del arnés. Queda aceptación manual29.14, sin publicación integral.
+
+
+### Composicion operativa de publicacion backend485+487
+
+API y Models pasan a implementation_required por la dependencia SCRUM-487 ya identificada: un archivo DI y dos archivos Models, sin nuevo contrato HTTP. Models precede Repository, luego Services, API y Core. Conservar atribucion487 y no cerrar sus tareas globales4.3/4.5. DTOs sin diff permanece trazabilidad de contexto. React excluido del cierre por instruccion del usuario. Publicacion y merge autorizados posteriormente por el usuario, con ventana PUBLIC y restauracion PRIVATE; no cambiar el flujo de validacion ni omitir checks.

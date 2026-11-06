@@ -1,3 +1,7 @@
+## Secuencia vigente de publicacion backend485+487
+
+La dependencia existente SCRUM-487 autoriza el impacto de implementacion API/Models con sus cambios reales; no se crean PR vacias de trazabilidad. Orden Models -> Repository -> Services -> API -> Core, con merge verificado de cada predecesor. DTOs/Abstractions conservan versiones fijadas sin PR ni cambio de visibilidad. React fuera. Ventana publica autorizada expresamente por el usuario, con restauracion PRIVATE al finalizar incluso si falla. La planificacion historica traceability_only de API/Models queda sustituida para esta composicion compatible.
+
 # Repo Impact Plan Template
 
 Alcance vigente: backend solamente, por instrucci?n ?react no?. El incidente de parser React queda externo y no bloquea el cierre backend. Persisten integraci?n can?nica de commits485+487, dependencias API/Models del consumidor y revisi?n final por commits antes de10.5. No se aprueba frontend ni se modifican sus archivos. Las copias documentales de los bundles son instant?neas anteriores a esta decisi?n; conservar sus hashes y aplicar la decisi?n vigente del coordinador al preparar el contexto final.
@@ -22,14 +26,14 @@ Use this template at the start of each Jira ticket (`SCRUM-485`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | pruebas/docs y reconstrucción final; depende de Repository y Services | done | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | in_progress |
+| DocuArchi.Api | yes | implementation_required | Dependencia compatible SCRUM-487; implementacion real; depende de MiApp.Models, MiApp.Repository, MiApp.Services | pending | pending | pending | todo |
+| DocuArchiCore | yes | implementation_required | Integracion final y pruebas485+487; depende de MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pending | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | propietario del actor y ampliación de preparación/activo/fechas/vencimiento; depende de Repository | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | contexto y ampliación de activo único/datos/respuesta/marcadores/fechas/auditoría | pending | pending | pending | todo |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | Implementacion485 y consumidor compatible487; depende de MiApp.Models, MiApp.Repository | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | Implementacion485 y consumidor compatible487; depende de MiApp.Models | pending | pending | pending | todo |
+| MiApp.Models | yes | implementation_required | Dependencia compatible SCRUM-487; implementacion real | pending | pending | pending | todo |
 
 ## Operating Rule
 

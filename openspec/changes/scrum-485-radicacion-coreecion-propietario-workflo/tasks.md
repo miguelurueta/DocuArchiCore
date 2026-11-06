@@ -172,7 +172,7 @@ Aplicar LEG-01..08 durante cada cambio: nombres descriptivos en español, Async 
 - [x] 20.2 [S] Ejecutar el control documental local sobre las fuentes finales ampliadas. Área/archivos: configuración DOC de SCRUM-485 y Evidencias. Origen: D-15, RQ-15; D-07, RQ-07. Verificación: opsxj:docs-validate-local con reporte/sourceDigest vigente, sin agregar jobs a CI ni certificar por estructura la cobertura funcional completa.
 - [x] 20.3 [M] Renovar la revisión semántica LEG de los miembros nuevos o modificados. Área/archivos: architecture-review.json.codeReadabilityReview y Evidencias. Origen: D-15, RQ-15; D-07, RQ-07. Verificación: nombres españoles descriptivos, XML útil, firmas y excepciones justificadas por miembro con hashes finales; ejecutar el control y revisar significado, no solo etiquetas.
 - [x] 20.4 [M] Renovar la evidencia ERR-01..08 del alcance ampliado. Área/archivos: architecture-review.json.apiErrorReview y Evidencias. Origen: D-15, RQ-15; D-05, RQ-05. Verificación: ocho requisitos con código/prueba/resultado reales, HTTP Production, compatibilidad, causa, sanitización y correlación ejecutadas; ningún PASS por evidencia original ajena a los cambios nuevos.
-- [ ] 20.5 [M] Revisar la integración ampliada antes de reanudar publicación. Área/archivos: architecture-review.json, sync.md, orchestration-state.json y evidencias finales. Origen: D-15, RQ-15; D-07, RQ-07. Verificación: fuentes/commits reconstruidos, nuevo E2E y revisión DOC/LEG/ERR vigentes; registrar pendientes de configuración/decisiones y levantar expresamente la detención de publicación antes de 10.5.
+- [x] 20.5 [M] Revisar la integración ampliada antes de reanudar publicación. Área/archivos: architecture-review.json, sync.md, orchestration-state.json y evidencias finales. Origen: D-15, RQ-15; D-07, RQ-07. Verificación: fuentes/commits reconstruidos, nuevo E2E y revisión DOC/LEG/ERR vigentes; registrar pendientes de configuración/decisiones y levantar expresamente la detención de publicación antes de 10.5.
 
 ## 21. Corrección de fecha de auditoría consumida por el legado
 
@@ -456,3 +456,6 @@ Preparaci?n independiente de20.5: ocho commits revisados485+487 en cinco bundles
 
 
 Instrucci?n posterior del usuario ?react no?: cierre limitado a backend. Se retira React como bloqueo de20.5 y permanece como seguimiento externo sin aprobaci?n ni correcci?n local.30.8?30.11 conservan cierre externo. Backend a?n requiere integraci?n can?nica485+487 y revisi?n/evidencia por commits;20.5/10.5/10.6 pendientes,156/159. No se infiere aprobaci?n de checks backend pendientes ni se autoriza merge. Evidencia alcance-cierre-backend-sin-react.json.
+
+
+Revision canonical backend20.5 completada:874PASS generales y31MySQL; restore locked/build Release, LEG139 y DOC485674/4/11 masDOC487630/5/8. Fuentes/commits y ERR vinculados, matriz real previa y marcador22.4 conservados. React fuera por usuario; no se cierran4874.3/4.5. Levantada detencion tecnica para publicacion secuencial con checks vigentes y ventana PUBLIC autorizada/restauracion PRIVATE obligatoria.10.5/10.6 pendientes;157/159. Evidencia publicacion-validacion-canonical.json.

@@ -11,17 +11,21 @@
     {
       "name": "DocuArchi.Api",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
+      "impactType": "implementation_required",
+      "reason": "Dependencia compatible backend de SCRUM-487 requerida por SCRUM-485; cambios reales documentados y revisados, sin nuevo contrato HTTP",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services"
+      ],
       "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
       "pr": {
-        "url": "n/a",
+        "url": "pending",
         "number": null,
-        "state": "not_required"
+        "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -35,7 +39,8 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "todo",
+      "implementationOwnerIssue": "SCRUM-487"
     },
     {
       "name": "DocuArchiCore",
@@ -43,8 +48,10 @@
       "impactType": "implementation_required",
       "reason": "Pruebas, documentación, evidencia y reconstrucción final",
       "dependsOn": [
+        "MiApp.Models",
         "MiApp.Repository",
-        "MiApp.Services"
+        "MiApp.Services",
+        "DocuArchi.Api"
       ],
       "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
       "pr": {
@@ -162,6 +169,7 @@
       "impactType": "implementation_required",
       "reason": "Owner correction plus preparation, active-state coordination, operational dates and deadline scope extension.",
       "dependsOn": [
+        "MiApp.Models",
         "MiApp.Repository"
       ],
       "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
@@ -192,7 +200,9 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "Context plus atomic active-state check, dynamic data, response, flags, dates and audit scope extension.",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models"
+      ],
       "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
       "pr": {
         "url": "n/a",
@@ -219,17 +229,17 @@
     {
       "name": "MiApp.Models",
       "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
+      "impactType": "implementation_required",
+      "reason": "Dependencia compatible backend de SCRUM-487 requerida por SCRUM-485; cambios reales documentados y revisados, sin nuevo contrato HTTP",
       "dependsOn": [],
       "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
       "pr": {
-        "url": "n/a",
+        "url": "pending",
         "number": null,
-        "state": "not_required"
+        "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -243,7 +253,8 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "tracked"
+      "status": "todo",
+      "implementationOwnerIssue": "SCRUM-487"
     }
   ],
   "dependencyResolution": {
@@ -1006,12 +1017,11 @@
     "publicationAuthorized": false
   },
   "currentTaskProgress": {
-    "complete": 156,
+    "complete": 157,
     "total": 159,
     "remaining": [
       "10.5",
-      "10.6",
-      "20.5"
+      "10.6"
     ],
     "source": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md"
   },
@@ -1078,7 +1088,7 @@
     }
   ],
   "finalIntegrationReadiness": {
-    "status": "backend_branch_adoption_and_final_review_pending",
+    "status": "backend_review_passed_ordered_publication_pending",
     "issueKey": "SCRUM-487",
     "localAcceptance": {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-marcador-verificado-2026-11-05.json",
@@ -1101,7 +1111,7 @@
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-compatible.json",
       "sha256": "93b15133068213d19a9d1b8d0ba8cb5602054b2403ef5159562d44eb5678e966"
     },
-    "acceptance": "backend_final_review_pending_frontend_excluded",
+    "acceptance": "backend_technical_review_passed_frontend_excluded",
     "compatibilityPrerequisites": {
       "owner": "SCRUM-487",
       "repositories": [
@@ -1141,12 +1151,16 @@
         "scope": "direct controller/service/DI; no HTTP serialization or React UI"
       },
       "frontendModalidadTasks": "30.8-30.11 remain completed externally; not reopened",
-      "remaining": "External parser correction with real-wire fixture and evidence; legitimate eligibility source remains separate. Functional acceptance, canonical branch/PR adoption and final review still pending.",
+      "remaining": "External tracking only; excluded from backend closure. No frontend acceptance or correction inferred.",
       "blocksBackendClosure": false
     },
     "portableTransport": {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-versionado-commits.json",
       "sha256": "24113205382fc29616efc287c98fb677101cf67db9e3d01df619c8395d69383c"
+    },
+    "preparedBranches": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ramas-backend-preparacion.json",
+      "sha256": "d8f95232538b4b8f89a1bcc38e3ee161ff0ee1e23d014539fcc721be2a588413"
     }
   },
   "rq28CompatibleIntegration": {
@@ -1215,7 +1229,7 @@
       "scope": "direct controller/service/DI; no HTTP serialization or React UI"
     },
     "frontendModalidadTasks": "30.8-30.11 remain completed externally; not reopened",
-    "remaining": "External parser correction with real-wire fixture and evidence; legitimate eligibility source remains separate. Functional acceptance, canonical branch/PR adoption and final review still pending.",
+    "remaining": "External tracking only; excluded from backend closure. No frontend acceptance or correction inferred.",
     "documentation": {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-documentacion-local-final.json",
       "sha256": "62fb462887030f64109d4a42a72b2b25be02edbead7dec6bdbd8ad29cafed115"
@@ -1248,5 +1262,33 @@
   "backendClosureScope": {
     "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/alcance-cierre-backend-sin-react.json",
     "sha256": "e896421189ad249ca396f66fb7db071895fbb7d0204dd7552ca7068847464f6d"
+  },
+  "backendClosureBranches": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ramas-backend-preparacion.json",
+    "sha256": "d8f95232538b4b8f89a1bcc38e3ee161ff0ee1e23d014539fcc721be2a588413",
+    "status": "canonical_named_local_branches_prepared_not_published",
+    "coreDocumentationCommit": "b57bae3818db9742dd1192575645a24a09642389"
+  },
+  "backendClosureDocumentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/cierre-backend-documentacion-local.json",
+    "sha256": "07149bbc64bd08c62b2bfb4c3ae36ab05693e49c497dbc530853a438673ff42a"
+  },
+  "publicationWindow": {
+    "authorizedBy": "user",
+    "instruction": "cambiar el estado de los repos mergear y luego volver al estado privado",
+    "repositories": [
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ],
+    "restoreVisibility": "private",
+    "status": "not_opened",
+    "reactExcluded": true
+  },
+  "canonicalBackendReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
+    "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
   }
 }
