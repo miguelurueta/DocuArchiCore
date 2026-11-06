@@ -26,14 +26,14 @@ Use this template at the start of each Jira ticket (`SCRUM-485`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/257 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | Integracion final y pruebas485+487; depende de MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pending | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Dependencia compatible backend de SCRUM-487 requerida por SCRUM-485; cambios reales documentados y revisados, sin nuevo contrato HTTP | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/257 | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | Pruebas, documentación, evidencia y reconstrucción final | pending | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Implementacion485 y consumidor compatible487; depende de MiApp.Models, MiApp.Repository | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/219 | pending | in_review |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/140 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Owner correction plus preparation, active-state coordination, operational dates and deadline scope extension. | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | Context plus atomic active-state check, dynamic data, response, flags, dates and audit scope extension. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/219 | pending | ci_pending |
+| MiApp.Models | yes | implementation_required | Dependencia compatible backend de SCRUM-487 requerida por SCRUM-485; cambios reales documentados y revisados, sin nuevo contrato HTTP | pending | https://github.com/miguelurueta/MiApp.Models/pull/140 | pending | merged |
 
 ## Operating Rule
 
@@ -57,15 +57,6 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 - Incluir AGENTS.md y Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) en cada traspaso a repos hermanos; no se heredan automaticamente. Exigir nombres descriptivos en espanol, XML util, validacion del codigo y codeReadabilityReview vigente por miembro.
 
 - Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
-
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
 
 ## Traspaso de SCRUM-485
 
@@ -192,3 +183,12 @@ Revision incremental y cierre tecnico:30.13/30.16 completadas con matriz documen
 ## Transporte local de versiones revisadas
 
 Ocho commits485+487 conservados en cinco bundles incrementales: Models, Repository, Services, API y pruebas Core. Cada bundle se verific? e import? en un repositorio bare nuevo, contrastando HEAD y ?rbol; bases y dependencias sin diff fijadas en manifiesto. Copia documental propia por SCRUM entregada aparte, sin adoptar sobre checkouts compartidos. Documento51 y Evidencias/traspaso-versionado-commits.json. No equivale a PR, build nuevo ni aceptaci?n UI; persisten20.5/10.5/10.6 y detenci?n de publicaci?n.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |

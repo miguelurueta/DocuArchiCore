@@ -2,11 +2,11 @@
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-485",
     "changeName":  "scrum-485-radicacion-coreecion-propietario-workflo",
-    "phase":  "implementation",
+    "phase":  "publishing",
     "flowRunId":  "bc160277a25a436d8178194476551040",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-30T22:22:20.3061730Z",
-    "updatedAtUtc":  "2026-11-06T15:37:33.8521236Z",
+    "updatedAtUtc":  "2026-11-06T15:50:38.6287839Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -22,7 +22,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/257",
                                  "number":  257,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -31,7 +31,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -39,7 +39,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "in_review",
+                      "status":  "waiting_dependencies",
                       "implementationOwnerIssue":  "SCRUM-487"
                   },
                   {
@@ -57,7 +57,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/759",
                                  "number":  759,
-                                 "state":  "pr_created"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -65,8 +65,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "SCOPE_EXTENSION_PENDING",
-                                         "nextAction":  "20.5 backend: adoptar productor485 y consumidor compatible487 en ramas/PR canonicas, incluir dependencias API/Models de487 y artefactos; ligar revision y evidencia final a commits reales. React externo no bloquea este cierre.10.5/10.6 pendientes."
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -74,7 +74,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -182,7 +182,7 @@
                       "pr":  {
                                  "url":  "n/a",
                                  "number":  null,
-                                 "state":  "planned"
+                                 "state":  "waiting_dependencies"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -190,8 +190,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "SCOPE_EXTENSION_PENDING",
-                                         "nextAction":  "20.5: candidato conjunto485+487 verificado localmente; adoptar commits y artefactos en ramas/PR reales, integrar dependencias API/Models de487, cerrar aceptacion funcional y evidencia final. Publicacion detenida."
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Repository: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -199,7 +199,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "todo"
+                      "status":  "waiting_dependencies"
                   },
                   {
                       "name":  "MiApp.Repository",
@@ -213,16 +213,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/219",
                                  "number":  219,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "42244750269",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "MiApp.Models=4bf5fd2c3d554521a2728625894d386538a5c1ff",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "SCOPE_EXTENSION_PENDING",
-                                         "nextAction":  "20.5: candidato conjunto485+487 verificado localmente; adoptar commits y artefactos en ramas/PR reales, integrar dependencias API/Models de487, cerrar aceptacion funcional y evidencia final. Publicacion detenida."
+                                         "errorCode":  "",
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -230,7 +230,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -244,24 +244,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/140",
                                  "number":  140,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "42244767698",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-06T15:50:31.8065239Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+                                    "mergedAtUtc":  "2026-11-06T15:50:34.2856252Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "in_review",
+                      "status":  "merged",
                       "implementationOwnerIssue":  "SCRUM-487"
                   }
               ],
