@@ -1,0 +1,441 @@
+{
+  "issueKey": "SCRUM-485",
+  "recordedAtUtc": "2026-11-06T18:57:40.224Z",
+  "status": "passed_backend_revalidation_with_canonical_dto",
+  "dtoDependency": {
+    "issueKey": "SCRUM-485",
+    "recordedAtUtc": "2026-11-06T18:47:17.201Z",
+    "reason": "Canonical main of DTOs includes merged SCRUM-245 PR203; local snapshot omitted its email validation attributes and broke historical documentation CI contracts.",
+    "previous": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+    "current": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+    "changes": [
+      "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+      "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+      "packages.lock.json"
+    ],
+    "diff": "DTOs/Email/Core/CorreoDestinatarioDto.cs   | 6 ++++++\n DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | 2 ++\n DTOs/Email/Queue/EmailQueueMessageV1.cs    | 4 +++-\n packages.lock.json                         | 6 ++++++\n 4 files changed, 17 insertions(+), 1 deletion(-)",
+    "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+    "newDtoCode": false,
+    "newDtoPr": false,
+    "visibilityChanged": false,
+    "revalidationRequired": true,
+    "previousReports": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\antes-dto-canonical-1793990836785"
+  },
+  "runtime": [
+    {
+      "name": "publicacion-restore-solution",
+      "exitCode": 0,
+      "args": [
+        "restore",
+        "DocuArchiCore.sln",
+        "--locked-mode",
+        "--configfile",
+        "NuGet.config"
+      ],
+      "startedAtUtc": "2026-11-06T18:47:17.458Z",
+      "finishedAtUtc": "2026-11-06T18:47:29.710Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-restore-solution.log",
+        "sha256": "e140b860fa531e6bb447a76e7d87e99de98c07c78ea2ef076356a96403846061"
+      }
+    },
+    {
+      "name": "publicacion-restore-tests",
+      "exitCode": 0,
+      "args": [
+        "restore",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--locked-mode",
+        "--configfile",
+        "NuGet.config"
+      ],
+      "startedAtUtc": "2026-11-06T18:47:29.714Z",
+      "finishedAtUtc": "2026-11-06T18:47:41.534Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-restore-tests.log",
+        "sha256": "8c1b709101d97f6ee9a4d48deceb4057c4a356ab7111c96b8c292ae81459d2ed"
+      }
+    },
+    {
+      "name": "publicacion-build",
+      "exitCode": 0,
+      "args": [
+        "build",
+        "DocuArchiCore.sln",
+        "--configuration",
+        "Release",
+        "--no-restore"
+      ],
+      "startedAtUtc": "2026-11-06T18:47:41.536Z",
+      "finishedAtUtc": "2026-11-06T18:48:25.317Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-build.log",
+        "sha256": "7f954311566313d166334eb7b18b20589b265cdf727626b94ddbef3a4093be14"
+      }
+    },
+    {
+      "name": "publicacion-tests",
+      "exitCode": 0,
+      "args": [
+        "test",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "--filter",
+        "(FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+        "--logger",
+        "trx;LogFileName=publicacion-tests.trx",
+        "--results-directory",
+        "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+        "--verbosity",
+        "quiet",
+        "-m:1"
+      ],
+      "startedAtUtc": "2026-11-06T18:48:25.320Z",
+      "finishedAtUtc": "2026-11-06T18:51:21.766Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-tests.log",
+        "sha256": "3afe1d77226f0507610cc98367e2b7171b0ae5cc9c7cf55189adaff2aaddfce2"
+      },
+      "trx": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-tests.trx",
+        "sha256": "ce11ea9aa88e360afd12a42277a4d8353409802170e514c901ee17d2b93d62d0"
+      },
+      "counters": {
+        "total": 874,
+        "executed": 874,
+        "passed": 874,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    },
+    {
+      "name": "publicacion-tests-mysql",
+      "exitCode": 0,
+      "args": [
+        "test",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~WorkflowTerminationMySqlIntegrationTests",
+        "--logger",
+        "trx;LogFileName=publicacion-tests-mysql.trx",
+        "--results-directory",
+        "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+        "--verbosity",
+        "quiet",
+        "-m:1"
+      ],
+      "startedAtUtc": "2026-11-06T18:51:21.769Z",
+      "finishedAtUtc": "2026-11-06T18:51:33.998Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-tests-mysql.log",
+        "sha256": "02b9ad87d723f8ef2ad1ee7417bd9961c375d023aa7f2acb5aaf8a5f348ab04b"
+      },
+      "trx": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-publicacion-tests-mysql.trx",
+        "sha256": "d9c2a5cbfdc3f4b5ff49de73b80d5639540b1a922842790d69056aa775938dc9"
+      },
+      "counters": {
+        "total": 31,
+        "executed": 31,
+        "passed": 31,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    }
+  ],
+  "ciProfiles": {
+    "issueKey": "SCRUM-485",
+    "dtoSha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+    "status": "passed",
+    "runs": [
+      {
+        "name": "ci-docs-negative",
+        "bin": "cmd.exe",
+        "args": [
+          "/d",
+          "/s",
+          "/c",
+          "npm.cmd --prefix Tools/documentation-tests test"
+        ],
+        "log": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-ci-docs-negative.log",
+          "sha256": "783c3288af616cc58c7cb628d86728ec0acc5e24531f5fe23775ca1fdc982a1f"
+        },
+        "startedAtUtc": "2026-11-06T18:52:04.610Z",
+        "finishedAtUtc": "2026-11-06T18:52:48.623Z",
+        "exitCode": 0
+      },
+      {
+        "name": "ci-email-documentation",
+        "bin": "dotnet",
+        "args": [
+          "test",
+          "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+          "--configuration",
+          "Release",
+          "--filter",
+          "FullyQualifiedName~DocumentationDiagramsContractTests",
+          "--logger",
+          "trx;LogFileName=ci-email-documentation.trx",
+          "--results-directory",
+          "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+          "--verbosity",
+          "quiet"
+        ],
+        "log": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-ci-email-documentation.log",
+          "sha256": "4b3688aa7cd759d173db03dab4908e24e4bedefc6f7fe246ff308e12c6eba401"
+        },
+        "startedAtUtc": "2026-11-06T18:52:48.628Z",
+        "finishedAtUtc": "2026-11-06T18:53:29.287Z",
+        "exitCode": 0,
+        "trx": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ci-email-documentation.trx",
+          "sha256": "1970a85063cf13b7e6f724eb664a0e2fbeb0c4324b5372ffed6925537a5b7b8a"
+        }
+      },
+      {
+        "name": "ci-scrum472-documentation",
+        "bin": "dotnet",
+        "args": [
+          "test",
+          "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+          "--configuration",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "--filter",
+          "FullyQualifiedName~Scrum472DocumentationContractTests",
+          "--logger",
+          "trx;LogFileName=ci-scrum472-documentation.trx",
+          "--results-directory",
+          "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+          "--verbosity",
+          "quiet"
+        ],
+        "log": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-ci-scrum472-documentation.log",
+          "sha256": "9e573d0757e6a6bb6b5f41d2c4cb76be75c7bad4de23dfbfd0394b6a9f73a4fb"
+        },
+        "startedAtUtc": "2026-11-06T18:55:46.368Z",
+        "finishedAtUtc": "2026-11-06T18:55:54.265Z",
+        "exitCode": 0,
+        "trx": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ci-scrum472-documentation.trx",
+          "sha256": "1658ebb44359c1e71aef310150ea82b7285b93d47dc5e8d81342e7c49c7fd3fa"
+        }
+      },
+      {
+        "name": "ci-other-documentation",
+        "bin": "dotnet",
+        "args": [
+          "test",
+          "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+          "--configuration",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "--filter",
+          "FullyQualifiedName~InstrumentosArchivisticosDocumentationContractTests|FullyQualifiedName~Scrum380NotificationDocumentationTests|FullyQualifiedName~Scrum390DocumentationContractTests|FullyQualifiedName~Scrum400DocumentationContractTests|FullyQualifiedName~Scrum401DocumentationContractTests|FullyQualifiedName~Scrum405DocumentationContractTests|FullyQualifiedName~Scrum406AutocompleteDocumentationContractTests|FullyQualifiedName~Scrum411DocumentationContractTests|FullyQualifiedName~Scrum413DocumentationContractTests|FullyQualifiedName~Scrum414DocumentationContractTests|FullyQualifiedName~Scrum418DocumentationContractTests|FullyQualifiedName~WorkflowTerminationDocumentationDiagramsTests",
+          "--logger",
+          "trx;LogFileName=ci-other-documentation.trx",
+          "--results-directory",
+          "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+          "--verbosity",
+          "quiet"
+        ],
+        "log": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-ci-other-documentation.log",
+          "sha256": "e7b459a1c7607fa083f6c10f5837e15d04a295e5b2c50d20f75606c30664ae70"
+        },
+        "startedAtUtc": "2026-11-06T18:55:54.269Z",
+        "finishedAtUtc": "2026-11-06T18:55:57.368Z",
+        "exitCode": 0,
+        "trx": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ci-other-documentation.trx",
+          "sha256": "7414fa4269160c2aa31fb89eeac280c9dd13ff4dbd4a20d394fe996a5f470a13"
+        }
+      },
+      {
+        "name": "ci-node-scrum485",
+        "bin": "cmd.exe",
+        "args": [
+          "/d",
+          "/s",
+          "/c",
+          "npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern scrum-485"
+        ],
+        "log": {
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/dto-canonical-ci-node-scrum485.log",
+          "sha256": "7c146e20049e5f707db570312c4ceb129d151e831fdfea50e51ace140d3cc72b"
+        },
+        "startedAtUtc": "2026-11-06T18:55:57.370Z",
+        "finishedAtUtc": "2026-11-06T18:56:02.684Z",
+        "exitCode": 0
+      }
+    ],
+    "businessWrites": false,
+    "previousFailedAttempt": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\perfiles-ci-antes-inventario472-1793991346362.json",
+    "finishedAtUtc": "2026-11-06T18:56:02.685Z"
+  },
+  "previousFunctionalReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
+    "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+  },
+  "sources": [
+    {
+      "repo": "DocuArchi.Api",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "files": [
+        "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "files": [
+        "../MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+        "../MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "files": [
+        "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+        "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+        "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+        "../MiApp.Services/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+        "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "files": [
+        "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+        "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+        "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "files": [
+        "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+        "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+        "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+        "packages.lock.json"
+      ]
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "files": []
+    }
+  ],
+  "productionSourceChangesThisRevalidation": 0,
+  "businessWrites": false,
+  "reactAccepted": false,
+  "global487TasksClosed": false,
+  "remote": {
+    "merged": [
+      {
+        "repo": "MiApp.Models",
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/140",
+        "mergeSha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/219",
+        "mergeSha": "5e5eebb781b68871ea8c4d5a7a79a67c63803e1e"
+      },
+      {
+        "repo": "MiApp.Services",
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/330",
+        "mergeSha": "29d9bce7b440c2b153dfd7f14b3f46d405858b33"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/257",
+        "mergeSha": "69de0bff456bc6a2a00050e10b84dbc0eaf31dcd"
+      }
+    ],
+    "coordinatorPr": "https://github.com/miguelurueta/DocuArchiCore/pull/759",
+    "coordinatorStatus": "pending_current_ci_and_merge",
+    "finalVisibility": {
+      "miguelurueta/DocuArchiCore": "PRIVATE",
+      "miguelurueta/MiApp.Services": "PRIVATE",
+      "miguelurueta/MiApp.Models": "PRIVATE",
+      "miguelurueta/DocuArchi.Api": "PRIVATE",
+      "miguelurueta/MiApp.Repository": "PRIVATE"
+    }
+  },
+  "limits": [
+    "No frontend acceptance",
+    "SCRUM-487 global4.3/4.5 remain open",
+    "Legacy Docker and physical SQL Server not executed",
+    "Earlier unfiltered Node attempt remains failed; do not count it as PASS"
+  ]
+}
