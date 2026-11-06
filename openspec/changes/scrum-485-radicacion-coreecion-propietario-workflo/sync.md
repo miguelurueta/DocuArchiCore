@@ -26,14 +26,14 @@ Use this template at the start of each Jira ticket (`SCRUM-485`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Dependencia compatible SCRUM-487; implementacion real; depende de MiApp.Models, MiApp.Repository, MiApp.Services | pending | pending | pending | todo |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/257 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | Integracion final y pruebas485+487; depende de MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | pending | https://github.com/miguelurueta/DocuArchiCore/pull/759 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | Implementacion485 y consumidor compatible487; depende de MiApp.Models, MiApp.Repository | pending | pending | pending | todo |
-| MiApp.Repository | yes | implementation_required | Implementacion485 y consumidor compatible487; depende de MiApp.Models | pending | pending | pending | todo |
-| MiApp.Models | yes | implementation_required | Dependencia compatible SCRUM-487; implementacion real | pending | pending | pending | todo |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/219 | pending | in_review |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/140 | pending | in_review |
 
 ## Operating Rule
 
