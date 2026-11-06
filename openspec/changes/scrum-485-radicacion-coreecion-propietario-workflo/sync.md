@@ -31,8 +31,8 @@ Use this template at the start of each Jira ticket (`SCRUM-485`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Owner correction plus preparation, active-state coordination, operational dates and deadline scope extension. | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | Context plus atomic active-state check, dynamic data, response, flags, dates and audit scope extension. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/219 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | Owner correction plus preparation, active-state coordination, operational dates and deadline scope extension. | done | https://github.com/miguelurueta/MiApp.Services/pull/330 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Context plus atomic active-state check, dynamic data, response, flags, dates and audit scope extension. | pending | https://github.com/miguelurueta/MiApp.Repository/pull/219 | pending | merged |
 | MiApp.Models | yes | implementation_required | Dependencia compatible backend de SCRUM-487 requerida por SCRUM-485; cambios reales documentados y revisados, sin nuevo contrato HTTP | pending | https://github.com/miguelurueta/MiApp.Models/pull/140 | pending | merged |
 
 ## Operating Rule
