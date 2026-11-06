@@ -2,9 +2,9 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "requiredE2E": true,
-  "reviewedAtUtc": "2026-11-06T14:37:39.912Z",
+  "reviewedAtUtc": "2026-11-06T15:00:55.064Z",
   "reviewedBy": "Codex",
-  "commitSha": "38369350fe93df088e2265fe6eafd5432821a4ae",
+  "commitSha": "06a1c29673332ac2d060ffbd69e22f8e101f63d2",
   "updatedAtUtc": "2026-11-06T14:37:39.912Z",
   "reason": "Revision final del alcance backend485 y consumidor compatible487 sobre ramas canonicas: restore locked/build Release aprobados;874pruebas generales y31MySQL sin fallos;LEG139 sin hallazgos;DOC485674simbolos/4diagramas/11casos yDOC487630/5/8. Contratos ERR existentes contrastados y fuentes ligadas a los commits. Matriz real previa y marcador aceptado conservados. React excluido por usuario; no se cierran tareas globales487 ni variantes no ejecutadas. Se levanta la detencion tecnica para publicacion secuencial; checks/merge y restauracion privada se verifican en10.5.",
   "previousReview": {
@@ -3099,5 +3099,19 @@
   "canonicalBackendReview": {
     "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
     "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+  },
+  "backendPublication": {
+    "functionalSnapshot": "a4a854b3f9cc07233e1d307bd81568305b6e74e5",
+    "manifest": {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/build-manifest.json",
+      "sha256": "e4a1f3b1342edbce3bb83c23b8f10b938fc6eec2ca80b44f4672ecf9acccd447"
+    },
+    "validationUnitId": "sha256:2bc589d9971afb5425c8f088be3c3bb9e1dd6b1a4e9b3f72b131e93c3f584b3a",
+    "nodeVerification": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-node-verificacion.json",
+      "sha256": "a468c2d3fb248ed4faf151c7c3f25bc065cfd0a6692cf63b5b85aa7da2894708"
+    },
+    "remoteVisibility": "authorized_public_window_restore_private",
+    "publicationStatus": "not_started"
   }
 }
