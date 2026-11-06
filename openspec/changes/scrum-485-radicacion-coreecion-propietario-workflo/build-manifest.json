@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "a4a854b3f9cc07233e1d307bd81568305b6e74e5",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-485-radicacion-coreecion-propietario-workflo"
+    },
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-485-radicacion-coreecion-propietario-workflo"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-485-radicacion-coreecion-propietario-workflo"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-485-radicacion-coreecion-propietario-workflo"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-485-radicacion-coreecion-propietario-workflo"
+      }
+    }
+  ]
+}

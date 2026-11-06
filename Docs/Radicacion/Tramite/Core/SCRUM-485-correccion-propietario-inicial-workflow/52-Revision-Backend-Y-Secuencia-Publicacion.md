@@ -19,3 +19,8 @@ La validacion estructural DOC no acredita cobertura conductual total. Se conserv
 Utilizar Tools/jira-open/repo-visibility.ps1 con repositorios explicitos, PUBLIC antes de las validaciones/merge y PRIVATE en finally para cada repo, comprobando su estado final. Mantener los checks y los gates normales; no usar force, admin, skip ni tratar un fallo de cuota como PASS. Conservar evidencia de los comandos, PRs, checks y merges reales.
 
 La revison final y20.5 se completan solamente tras fijar el contexto verificado.10.5 registra publicacion/medicion y10.6 entrega los resultados, sin confundirlos con validacion frontend. Los informes historicos y el paquete QA previo conservan sus versiones y hashes.
+
+
+## Plan inmutable y verificacion Node
+
+El build-manifest fija siete SHA: cinco ramas de integracion aprobadas y DTOs/Abstractions en sus bases sin cambios. Se valida el contrato y se verificara accesibilidad remota antes de las PRs. La unidad CI usa el snapshot funcional del coordinador; los metadatos posteriores no se convierten en otra implementacion. Unidades Node:121PASS/una omitida en29archivos. El intento sin filtro incluyo otros SCRUM y fallo12casos por credenciales/fixtures live ausentes y DLL Debug de OCR; no se presenta como PASS ni se corrigen esas areas. El perfil CI existente selecciona el ticket; las pruebas de negocio485 ya documentadas no se repiten.
