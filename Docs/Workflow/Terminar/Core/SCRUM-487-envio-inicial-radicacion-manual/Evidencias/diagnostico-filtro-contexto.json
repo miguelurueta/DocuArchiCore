@@ -1,0 +1,60 @@
+{
+  "issueKey": "SCRUM-487",
+  "diagnosis": {
+    "capturedAtUtc": "2026-11-04T15:04:00.879Z",
+    "withoutWhere": [
+      {
+        "id_estado_radicado": 1,
+        "id_tarea_workflow": 670
+      },
+      {
+        "id_estado_radicado": 2,
+        "id_tarea_workflow": 671
+      }
+    ],
+    "withWhere": [
+      {
+        "id_estado_radicado": 298,
+        "id_tarea_workflow": 1112
+      }
+    ],
+    "actualLinks": [
+      {
+        "id_estado_radicado": 298,
+        "id_tarea_workflow": 1112,
+        "estado": 0
+      }
+    ],
+    "terminationAuditCount": 0,
+    "idempotencyCount": 0
+  },
+  "reproductionBefore": {
+    "counters": {
+      "total": "3",
+      "executed": "3",
+      "passed": "1",
+      "failed": "2",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "trxSha256": "e9e60191f97b1f86dca9ccf4bd9a0a54a4d3d29c509f9083faaed7d8cd674653"
+  },
+  "correction": {
+    "repository": "MiApp.Repository",
+    "file": "Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+    "method": "ConsultarVinculosRadicacionAsync",
+    "before": "AND e.id_tarea_workflow = @IdTarea",
+    "after": "WHERE e.id_tarea_workflow = @IdTarea"
+  },
+  "afterResult": "mysql-results.json; three mixed-task scenarios included among 31 passed"
+}

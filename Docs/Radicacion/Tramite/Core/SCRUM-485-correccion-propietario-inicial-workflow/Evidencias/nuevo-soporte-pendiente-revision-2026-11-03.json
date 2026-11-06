@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "capturedAtUtc": "2026-11-03T15:17:20.007Z",
+  "readOnlyVerification": true,
+  "registrationReport": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-pendiente-revision-2026-11-03.json",
+    "sha256": "631bccbf678a3700adc5ae9a32748cf2788ff05af1e57ca9a0808d25648bf9e1"
+  },
+  "harnessSha256": "e6737aee4d2b4d90c365d49dddc0082cd167aab9b453ccb97e78e0e355ff3e7b",
+  "retainedOwnRecord": {
+    "radicado": "2600456700113",
+    "radicadoId": 1006,
+    "stateId": 287,
+    "taskId": 0,
+    "retained": true,
+    "finalState": 1
+  },
+  "legacyPendingQueryMatch": [
+    {
+      "id_estado_radicado": 287,
+      "consecutivo_radicado": "2600456700113",
+      "estado": 1,
+      "id_tarea_workflow": 0,
+      "id_usuario_radicado": 27,
+      "system_plantilla_radicado_id_Plantilla": 67
+    }
+  ],
+  "legacySource": "D:/imagenesda/GestorDocumental/radicador/Class_ra_rad_estados_modulo_radicacion.vb:2177",
+  "checksPassed": 23,
+  "http": [
+    {
+      "operation": "register",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {}
+    },
+    {
+      "operation": "own-document-to-pending",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "0HNPPNKM1P8OD:00000004"
+    }
+  ],
+  "templateFlag": 7,
+  "responseRequests": 0,
+  "closureAudits": 0,
+  "previous0112State": 2,
+  "referenceUnchanged": true,
+  "reason": "Explicit user choice: create another equivalent support and retain pending for joint document review, no closure.",
+  "harness": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-soporte-pendiente-revision-2026-11-03.cjs.txt",
+    "sha256": "e6737aee4d2b4d90c365d49dddc0082cd167aab9b453ccb97e78e0e355ff3e7b"
+  },
+  "verificationCommand": "node .tmp/scrum485-soporte-implementacion/verificar-nuevo-pendiente.cjs",
+  "registrationCommand": "node Tools/e2e-agent/run-scrum485-support-policy.cjs --live --current-test-db"
+}

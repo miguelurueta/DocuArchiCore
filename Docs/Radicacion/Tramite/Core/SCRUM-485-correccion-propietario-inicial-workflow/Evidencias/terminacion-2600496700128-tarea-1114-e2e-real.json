@@ -1,0 +1,169 @@
+{
+  "issueKey": "SCRUM-485",
+  "executedAtUtc": "2026-11-05T13:37:05.054Z",
+  "status": "rejected_without_target_mutation",
+  "authorization": "Usuario: ejecutala, después de presentar tarea1114 y conector258; autorización de una terminación real.",
+  "scope": "Una terminación por el POST existente con datos frescos; sin crear otro radicado, cambios SQL manuales, subida de documentos ni reintentos de mutación.",
+  "environment": "Production",
+  "postAttempts": 1,
+  "checks": [
+    {
+      "code": "POLITICA_Y_PREVIEW_FRESCOS",
+      "status": "passed"
+    },
+    {
+      "code": "HTTP_200_TERMINACION",
+      "status": "failed"
+    },
+    {
+      "code": "RECHAZO_CON_REGISTROS_DA_INTACTOS",
+      "status": "passed"
+    },
+    {
+      "code": "RECHAZO_CON_REGISTROS_WF_INTACTOS",
+      "status": "passed"
+    }
+  ],
+  "processOverrides": {
+    "Logging__EventLog__LogLevel__Default": "None",
+    "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+    "reason": "Solo proceso de pruebas completo con las bases DA/WF actuales. Sin modificar archivos/configuración persistida."
+  },
+  "before": {
+    "radicado": "2600496700128",
+    "radicationStateId": 300,
+    "radicationState": 0,
+    "taskId": 1114,
+    "currentWorkflowState": {
+      "id": 2796,
+      "activityId": 91,
+      "owner": 137,
+      "selected": true,
+      "closed": false,
+      "radicationMarker": 1,
+      "flowId": 22,
+      "flowNodeId": 170
+    },
+    "stateCount": 1,
+    "idempotencyCount": 0,
+    "auditCount": 0
+  },
+  "harnessSha256": "f68702b915b938b3ba47ded876fe1a5738bc563765c417ea1b64170a370d354c",
+  "request": {
+    "endpoint": "/api/workflow/tareas/1114/terminaciones",
+    "body": {
+      "tokenVersion": 2796,
+      "idConector": 258
+    },
+    "idempotencyKey": "12e5c0dd-e5db-40fe-9ad0-a353374684c5",
+    "correlationId": "9ebd1c85-125b-4f40-8b50-f5818f82b88b"
+  },
+  "postStartedAtUtc": "2026-11-05T13:37:28.837Z",
+  "http": {
+    "status": 503,
+    "success": false,
+    "durationMs": 205,
+    "requestId": "9ebd1c85-125b-4f40-8b50-f5818f82b88b",
+    "metaStatus": "preparation_unavailable",
+    "errors": [
+      {
+        "code": "WORKFLOW_TERMINATION_PREPARATION_UNAVAILABLE",
+        "type": "Technical",
+        "field": null,
+        "userMessage": "La terminación no está disponible temporalmente. Intente más tarde."
+      }
+    ],
+    "diagnostic": {
+      "Stage": "validation",
+      "Operation": "validate-termination",
+      "TechnicalCode": "WORKFLOW_TERMINATION_PREPARATION_UNAVAILABLE",
+      "TechnicalDetail": "La preparaci?n de terminación no está disponible."
+    },
+    "result": null,
+    "notification": null
+  },
+  "after": {
+    "radicationStates": [
+      {
+        "id": 300,
+        "state": 0,
+        "taskId": 1114
+      }
+    ],
+    "sourceWorkflowState": {
+      "id": 2796,
+      "activityId": 91,
+      "owner": 137,
+      "selected": true,
+      "closed": false,
+      "radicationMarker": 1,
+      "flowId": 22,
+      "flowNodeId": 170
+    },
+    "newWorkflowStates": [],
+    "stateCount": 1,
+    "idempotencyCount": 0,
+    "auditCount": 0
+  },
+  "snapshots": {
+    "beforeDa": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "afterDa": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "beforeWf": "0581e82404785609cc94e18acd547455c2b47ddcec41e80721f60b6b953c22c9",
+    "afterWf": "0581e82404785609cc94e18acd547455c2b47ddcec41e80721f60b6b953c22c9",
+    "daTables": [
+      "RAD_GESTION",
+      "ra_rad_estados_modulo_radicacion",
+      "ra_registro_general_radicacion",
+      "ra_respuesta_radicado"
+    ],
+    "wfTables": [
+      "INICIO_TAREAS_WORKFLOW",
+      "ESTADOS_TAREA_WORKFLOW",
+      "workflow_terminaciones_idempotencia",
+      "wf_log_workflow"
+    ]
+  },
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "15aaa8513bd3cfaeaddc98e9f82a033c61104da5c9e0aa3c651b0dd343e26909"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "eda8319f6556d0ba2942f708813937ea4b888881aeb664fe07dccc8d70d77b9d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+      "sha256": "81d50b1133f5c727ef32e6aaabc644e4fa555a6dd1b3903443677ca6f779e118"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "sha256": "e035e711e2306240390519f8b5584a875e9ca67518fc0517a072dc36bf49b796"
+    }
+  ],
+  "limits": [
+    "No application source or persisted configuration changed",
+    "No browser executed",
+    "Only the listed target records are compared; not all databases or external notification systems",
+    "Generic preparation rejection does not identify its specific internal guard by itself",
+    "No second POST or automatic repair; durable intent file prevents accidental replay from this launcher"
+  ]
+}

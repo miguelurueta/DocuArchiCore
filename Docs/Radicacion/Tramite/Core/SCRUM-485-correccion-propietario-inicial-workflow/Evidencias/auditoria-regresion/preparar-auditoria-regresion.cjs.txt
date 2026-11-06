@@ -1,0 +1,28 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=process.cwd(),audit=path.resolve('.tmp/scrum485-implementation/auditoria-regresion');fs.mkdirSync(audit,{recursive:true});
+const manifest=JSON.parse(fs.readFileSync('.tmp/scrum485-implementation/manifiesto.json','utf8'));
+const hash=p=>fs.existsSync(p)?crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'):null;
+const states=manifest.map(x=>({file:x.relative,actual:hash(path.resolve('..',x.relative)),base:x.originalSha256,stage:x.stagedSha256}));
+if(!states.every(x=>x.actual===x.base))throw Error('Sibling source differs from baseline; inspect before auditing.');
+fs.writeFileSync(path.join(audit,'estado-fuentes.json'),JSON.stringify({at:new Date().toISOString(),allSiblingFilesUnchanged:true,states},null,2));
+const bin=path.resolve('tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0');
+const cp=require('node:child_process');
+const originalRepo=path.resolve('../MiApp.Repository');
+const repositoryFiles=cp.execFileSync('rg',['--files',originalRepo,'-g','*.cs','-g','!**/obj/**','-g','!**/bin/**','-g','!**/tests/**'],{encoding:'utf8',windowsHide:true}).trim().split(/\r?\n/);
+const tests=['RegistrarRadicacionEntranteRepositoryTransactionTests.cs','TomarRadicadoPendienteRepositoryTests.cs'];
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
+for(const mode of ['baseline','draft']){
+ const dir=path.join(audit,mode);fs.mkdirSync(dir,{recursive:true});
+ const repoDir=path.join(audit,mode+'-repository');fs.mkdirSync(repoDir,{recursive:true});
+ const repositorySources=repositoryFiles.map(p=>{const candidate=path.resolve('.tmp/scrum485-implementation/stage/MiApp.Repository',path.relative(originalRepo,p));return mode==='draft'&&fs.existsSync(candidate)?candidate:p;});
+ if(mode==='draft') for(const entry of manifest.filter(x=>x.relative.startsWith('MiApp.Repository')&&x.originalSha256===null))repositorySources.push(path.resolve('.tmp/scrum485-implementation/stage',entry.relative));
+ const repositoryRefs=fs.readdirSync(bin).filter(n=>n.endsWith('.dll')&&!['System.Data.SqlClient.dll','MiApp.Repository.dll','MiApp.Services.dll','TramiteDiasVencimiento.Tests.dll','DocuArchi.Api.dll','DocuArchiCore.dll'].includes(n));
+ const repoXml='<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NuGetAudit>false</NuGetAudit><RestoreSources>'+esc(repoDir)+'</RestoreSources><AssemblyName>MiApp.Repository</AssemblyName></PropertyGroup><ItemGroup>'+repositorySources.map(p=>'<Compile Include="'+esc(p)+'" />').join('')+'</ItemGroup><ItemGroup>'+repositoryRefs.map(n=>'<Reference Include="'+esc(n.slice(0,-4))+'"><HintPath>'+esc(path.join(bin,n))+'</HintPath></Reference>').join('')+'</ItemGroup></Project>';
+ fs.writeFileSync(path.join(repoDir,'Repository.csproj'),repoXml.replace('</Project>','<ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup></Project>'));
+ const sources=[...tests.map(n=>path.resolve('tests/TramiteDiasVencimiento.Tests',n)),path.join(audit,'Program.cs'),path.join(audit,'Modulo3PreservacionTests.cs')];
+ const refs=fs.readdirSync(bin).filter(n=>n.endsWith('.dll')&&!['TramiteDiasVencimiento.Tests.dll','DocuArchi.Api.dll','DocuArchiCore.dll'].includes(n));
+ const xml='<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NuGetAudit>false</NuGetAudit><RestoreSources>'+esc(dir)+'</RestoreSources><AssemblyName>Scrum485.Regression.'+mode+'</AssemblyName></PropertyGroup><ItemGroup>'+sources.map(p=>'<Compile Include="'+esc(p)+'" />').join('')+'</ItemGroup><ItemGroup>'+refs.map(n=>'<Reference Include="'+esc(n.slice(0,-4))+'"><HintPath>'+esc(n==='MiApp.Repository.dll'?path.join(repoDir,'bin/Debug/net10.0/MiApp.Repository.dll'):path.join(bin,n))+'</HintPath></Reference>').join('')+'</ItemGroup></Project>';
+ fs.writeFileSync(path.join(dir,'Audit.csproj'),xml.replace('</Project>','<ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup></Project>'));
+}
+console.log(JSON.stringify({sources:'unchanged',auditRoot:audit,baselineAndDraft:'isolated builds; no project references or package downloads',tests:tests},null,2));

@@ -1,0 +1,253 @@
+{
+  "issueKey": "SCRUM-487",
+  "decision": "D-07",
+  "requirement": "RQ-06",
+  "status": "completed_and_verified",
+  "startedAtUtc": "2026-11-05T16:17:04.675Z",
+  "authorization": "Usuario autorizó tareas, implementación y E2E: fixture nuevo con alta y dos envíos; sin reparar0128.",
+  "environment": "Production",
+  "http": [
+    {
+      "operation": "policy",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNPRB1EDGHF3:00000001",
+      "codes": []
+    },
+    {
+      "operation": "preview-258",
+      "status": 200,
+      "success": true,
+      "requestId": "cabadef611d2bec6d842ed9fd9ca5eea",
+      "codes": []
+    },
+    {
+      "operation": "termination-258",
+      "status": 200,
+      "success": true,
+      "requestId": "43b9d7054037fb916be6ebbfdcf5ef14",
+      "codes": []
+    },
+    {
+      "operation": "preview-272",
+      "status": 200,
+      "success": true,
+      "requestId": "3b59370c5933fe03cf4e4ac32c6ef603",
+      "codes": []
+    },
+    {
+      "operation": "termination-272",
+      "status": 200,
+      "success": true,
+      "requestId": "4f031697b4878ad3f7561d20f1f74a60",
+      "codes": []
+    }
+  ],
+  "checks": [
+    {
+      "code": "INITIAL_POLICY_SUCCESS",
+      "passed": true
+    },
+    {
+      "code": "RECEIVED_EFFECTIVE_ACTIVITY",
+      "passed": true
+    },
+    {
+      "code": "LEGACY_INBOX_INCLUDES_RECEIVED_STATE",
+      "passed": true
+    },
+    {
+      "code": "EXACTLY_THREE_STATES_SAME_TASK",
+      "passed": true
+    },
+    {
+      "code": "NEXT_FLOW_NODE_172",
+      "passed": true
+    },
+    {
+      "code": "BOTH_COMPLETIONS_COMMITTED",
+      "passed": true
+    },
+    {
+      "code": "RADICATION_SENT_ONCE",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL0128_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No browser navigation",
+    "Explicit selection preparation for a new owned state; no modern selection endpoint",
+    "External email disabled only for own process",
+    "0128/2797 preserved, not repaired"
+  ],
+  "preflight": {
+    "actorGestion": 141,
+    "actorWorkflow": 137,
+    "recipientManagement": 141,
+    "recipientWorkflow": 137,
+    "effectiveActivity": 91,
+    "configuredVirtualActivity": 130,
+    "flow": 22,
+    "node": 179,
+    "connectors": [
+      258,
+      272
+    ]
+  },
+  "reconciliation": {
+    "previousReport": "e2e-actividad-virtual-intento1-409.json",
+    "unchangedTargetSha256": "349b1516c645eaa20e3ac66a572ed2277b59c8301bcbcc16b14319254e82dbda",
+    "sameBody": true,
+    "sameIdempotencyKey": true,
+    "priorCompletedIntentCount": 0
+  },
+  "protected0128Before": "8449a8673ec9411b2bfcb0342589508243f6fa5ec03281bcdc718ecc480f52b1",
+  "inputSha256": "3c8d0bf67c751e40e7fefa01474f85cac0ee88d379195bd226f40a6469de438d",
+  "created": {
+    "radicado": "2600466700129",
+    "radicationStateId": 301,
+    "taskId": 1115
+  },
+  "initialSend": {
+    "tokenVersion": 2798,
+    "effectiveActivity": 91,
+    "connectorIds": [
+      258
+    ]
+  },
+  "received": {
+    "id_Estado": 2799,
+    "Inicio_Tareas_Workflow_id_Tarea": 1115,
+    "Id_Actividad": 91,
+    "Id_Usuario": 137,
+    "Fecha_Seleccion": null,
+    "Fecha_Fin": null,
+    "Estado_Tarea": 0,
+    "ID_FLUJO_TRABAJO": 22,
+    "ID_ACTIVIDAD_FLUJO_TRABAJO": 179,
+    "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 137,
+    "ESTADO_ACTIVIDA_MODULO_RAD": 0
+  },
+  "inboxAtReception": [
+    {
+      "id_Estado": 2799
+    }
+  ],
+  "selectionPreparation": {
+    "selectedOwnedRows": 1,
+    "mode": "Explicit fixture preparation; not a selection endpoint or UI test"
+  },
+  "continuation": {
+    "tokenVersion": 2799,
+    "effectiveActivity": 91,
+    "connectorIds": [
+      272
+    ]
+  },
+  "finalStates": [
+    {
+      "id_Estado": 2798,
+      "Inicio_Tareas_Workflow_id_Tarea": 1115,
+      "Id_Actividad": 91,
+      "Id_Usuario": 137,
+      "Fecha_Seleccion": "2026-11-05 10:28:54.000000",
+      "Fecha_Fin": "2026-11-05 11:18:03.000000",
+      "Estado_Tarea": 0,
+      "ID_FLUJO_TRABAJO": 22,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 170,
+      "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 0
+    },
+    {
+      "id_Estado": 2799,
+      "Inicio_Tareas_Workflow_id_Tarea": 1115,
+      "Id_Actividad": 91,
+      "Id_Usuario": 137,
+      "Fecha_Seleccion": "2026-11-05 11:18:03.000000",
+      "Fecha_Fin": "2026-11-05 11:18:36.000000",
+      "Estado_Tarea": 0,
+      "ID_FLUJO_TRABAJO": 22,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 179,
+      "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 137,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 0
+    },
+    {
+      "id_Estado": 2800,
+      "Inicio_Tareas_Workflow_id_Tarea": 1115,
+      "Id_Actividad": 92,
+      "Id_Usuario": null,
+      "Fecha_Seleccion": null,
+      "Fecha_Fin": null,
+      "Estado_Tarea": 0,
+      "ID_FLUJO_TRABAJO": 22,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 172,
+      "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 0
+    }
+  ],
+  "idempotency": [
+    {
+      "estado": "COMPLETED",
+      "id_estado_cerrado": 2798,
+      "id_tarea_sucesora": 2799,
+      "radicacion_actualizada": true
+    },
+    {
+      "estado": "COMPLETED",
+      "id_estado_cerrado": 2799,
+      "id_tarea_sucesora": 2800,
+      "radicacion_actualizada": false
+    }
+  ],
+  "finalRadication": [
+    {
+      "estado": 2,
+      "id_tarea_workflow": 1115
+    }
+  ],
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "5059148aa65de1a39ae66577969b19f8fd99f6073b419dbed61b0c29b6f23713"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "ecb525a6eb7b61df3fc388a855323ee27f2d8933d94514f6ad5017a4a02d1b63"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+      "sha256": "c3ae4ff0b03474a6fce5661776d723e5680f6b8b072f8618a664dbe2ffd8eead"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f"
+    }
+  ],
+  "unusedPreparedPayloadSha256": "29bb365f89f37a7c22c8c484e67661872a03b0088066cf64c2179362bee7c133",
+  "inputSource": "Registro real del intento1; la reanudaci?n no ejecuta otro POST de alta. La preparaci?n de payload no utilizada en el arn?s reanudado se identifica aparte.",
+  "harnessProvenance": {
+    "executedSnapshot": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-harness-ejecutado.cjs.txt",
+    "sha256": "58ffb483e52ec8e4efd1305acff9553cf1e6b4e873a5ece70caa170ce3f444a5"
+  }
+}

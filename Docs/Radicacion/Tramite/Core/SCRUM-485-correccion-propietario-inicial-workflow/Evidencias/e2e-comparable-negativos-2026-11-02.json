@@ -1,0 +1,149 @@
+{
+  "status": "passed_negative_cases_only",
+  "scenario": "Comparable legacy input without PLACA; negative cases for both valid modern TipoRadicado values",
+  "referenceRadicado": "2600456700100",
+  "runtimeEnvironment": "Production",
+  "authentication": "Real login and JWT, complete API and original DI",
+  "positiveE2E": false,
+  "cases": [
+    {
+      "idTipoRadicado": 1,
+      "tipoRadicado": "EXTERNA",
+      "httpStatus": 400,
+      "success": false,
+      "validationFields": [
+        "PLACA"
+      ],
+      "errorCodes": [],
+      "businessTableCountsBefore": {
+        "DA/RAD_GESTION": 885,
+        "DA/ra_registro_general_radicacion": 1071,
+        "DA/ra_rad_estados_modulo_radicacion": 254,
+        "DA/ra_respuesta_radicado": 641,
+        "DA/ra_log_respuesta_radicado": 3541,
+        "WF/INICIO_TAREAS_WORKFLOW": 810,
+        "WF/ESTADOS_TAREA_WORKFLOW": 2584,
+        "WF/DAT_ADIC_TARCONTABILIDADCCV": 794
+      },
+      "businessTableCountsAfter": {
+        "DA/RAD_GESTION": 885,
+        "DA/ra_registro_general_radicacion": 1071,
+        "DA/ra_rad_estados_modulo_radicacion": 254,
+        "DA/ra_respuesta_radicado": 641,
+        "DA/ra_log_respuesta_radicado": 3541,
+        "WF/INICIO_TAREAS_WORKFLOW": 810,
+        "WF/ESTADOS_TAREA_WORKFLOW": 2584,
+        "WF/DAT_ADIC_TARCONTABILIDADCCV": 794
+      },
+      "changedTables": []
+    },
+    {
+      "idTipoRadicado": 2,
+      "tipoRadicado": "INTERNA",
+      "httpStatus": 400,
+      "success": false,
+      "validationFields": [
+        "PLACA"
+      ],
+      "errorCodes": [],
+      "businessTableCountsBefore": {
+        "DA/RAD_GESTION": 885,
+        "DA/ra_registro_general_radicacion": 1071,
+        "DA/ra_rad_estados_modulo_radicacion": 254,
+        "DA/ra_respuesta_radicado": 641,
+        "DA/ra_log_respuesta_radicado": 3541,
+        "WF/INICIO_TAREAS_WORKFLOW": 810,
+        "WF/ESTADOS_TAREA_WORKFLOW": 2584,
+        "WF/DAT_ADIC_TARCONTABILIDADCCV": 794
+      },
+      "businessTableCountsAfter": {
+        "DA/RAD_GESTION": 885,
+        "DA/ra_registro_general_radicacion": 1071,
+        "DA/ra_rad_estados_modulo_radicacion": 254,
+        "DA/ra_respuesta_radicado": 641,
+        "DA/ra_log_respuesta_radicado": 3541,
+        "WF/INICIO_TAREAS_WORKFLOW": 810,
+        "WF/ESTADOS_TAREA_WORKFLOW": 2584,
+        "WF/DAT_ADIC_TARCONTABILIDADCCV": 794
+      },
+      "changedTables": []
+    }
+  ],
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "a976806eeec229018a2fb97500478af5a9536695529ffa2681414497accedcaa"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "57074b653afe0540534a28ce88410281bfa5acaa3d3028e29ba4c81b0450223a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "b1f061355213b7f33f7d277913e4d42c6669abcf1f8c957ed7e939918b2b5460"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "9763bae0b1cbefb1194a5780303abafe8783ac200a88bd9cb760581c10089820"
+    }
+  ],
+  "provenance": [
+    {
+      "repository": "MiApp.Repository",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "workingTree": "uncommitted expansion identified by source hashes",
+      "assemblySha256": "23f2c532838c808fa53018026fd229d2f2b7275e2e6f8aee577d736915c14a4d"
+    },
+    {
+      "repository": "MiApp.Services",
+      "baseCommit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "workingTree": "uncommitted expansion identified by source hashes",
+      "assemblySha256": "c26c01dbf4de3f19427f55af5334bfb5e69928488186ca7f0056b696975dc0cc"
+    }
+  ],
+  "apiAssemblySha256": "78fcdfb5d9d02531997d4dfd73f391675941b9e5e7e53d3b487969ca0fe6d5ed",
+  "harnessSha256": "cf28de3ae85022679313983d37efe48497e64678a30d6c51f348a701be3ebeed",
+  "phase": "completed",
+  "conclusion": "Both valid modern TipoRadicado cases reject the absent required dynamic field PLACA; this does not establish a dependency on internal/external. No row-count changes observed in the eight business tables. Positive E2E remains pending real input.",
+  "capturedAtUtc": "2026-11-02T22:39:05.140Z"
+}

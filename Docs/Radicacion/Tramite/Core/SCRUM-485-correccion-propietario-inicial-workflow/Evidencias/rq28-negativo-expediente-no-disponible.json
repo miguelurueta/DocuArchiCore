@@ -1,0 +1,43 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "case": "expediente-no-disponible",
+  "status": "precondition_unavailable_no_post",
+  "environment": "Production",
+  "scope": "API/login/base DA-WF reales; un rechazo, sin solicitud válida de alta ni cambios a React",
+  "startedAtUtc": "2026-11-06T10:41:07.825Z",
+  "checks": [
+    {
+      "code": "ENTRADA_POSITIVA_ANTERIOR_INTEGRA",
+      "passed": true
+    },
+    {
+      "code": "TRAMITE295_HABILITADO_Y_EXPEDIENTE_OBLIGATORIO",
+      "passed": true
+    },
+    {
+      "code": "EXPEDIENTE_DE_LA_ENTRADA_BASE_ABIERTO",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA0082_SIGUE_EXISTIENDO",
+      "passed": true
+    },
+    {
+      "code": "CUATRO_CASOS_SIGUEN_PENDIENTES",
+      "passed": true
+    },
+    {
+      "code": "SIN_ACTIVO_INCOMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "IDENTIDADES_NEGATIVAS_CONTRASTADAS",
+      "passed": true
+    }
+  ],
+  "postAttempts": 0,
+  "created": [],
+  "reason": "No hay expediente no activo con codigo canonico; no se crea ni modifica un fixture para forzar este caso.",
+  "finishedAtUtc": "2026-11-06T10:41:18.688Z"
+}

@@ -1,0 +1,76 @@
+{
+  "issueKey": "SCRUM-487",
+  "decision": "D-07",
+  "requirement": "RQ-06",
+  "status": "failed_reconcile_before_any_retry",
+  "startedAtUtc": "2026-11-05T15:28:19.571Z",
+  "authorization": "Usuario autorizó tareas, implementación y E2E: fixture nuevo con alta y dos envíos; sin reparar0128.",
+  "environment": "Production",
+  "http": [
+    {
+      "operation": "registration",
+      "status": 200,
+      "success": true,
+      "codes": []
+    },
+    {
+      "operation": "policy",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNPRA5VPVIRC:00000001",
+      "codes": []
+    },
+    {
+      "operation": "preview-258",
+      "status": 200,
+      "success": true,
+      "requestId": "10a762a4ed3cf439c359b2d9531021c8",
+      "codes": []
+    },
+    {
+      "operation": "termination-258",
+      "status": 409,
+      "success": false,
+      "requestId": "9492a4043cd7c2798eb5c6a7e40d41d7",
+      "codes": [
+        "WORKFLOW_TASK_CONCURRENCY_CONFLICT"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "code": "INITIAL_POLICY_SUCCESS",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No browser navigation",
+    "Explicit selection preparation for a new owned state; no modern selection endpoint",
+    "External email disabled only for own process",
+    "0128/2797 preserved, not repaired"
+  ],
+  "preflight": {
+    "actorGestion": 141,
+    "actorWorkflow": 137,
+    "recipientManagement": 141,
+    "recipientWorkflow": 137,
+    "effectiveActivity": 91,
+    "configuredVirtualActivity": 130,
+    "flow": 22,
+    "node": 179,
+    "connectors": [
+      258,
+      272
+    ]
+  },
+  "protected0128Before": "8449a8673ec9411b2bfcb0342589508243f6fa5ec03281bcdc718ecc480f52b1",
+  "inputSha256": "3c8d0bf67c751e40e7fefa01474f85cac0ee88d379195bd226f40a6469de438d",
+  "created": {
+    "radicado": "2600466700129",
+    "radicationStateId": 301,
+    "taskId": 1115
+  },
+  "failureCode": "TERMINATION_FAILED_RECONCILE_258",
+  "failureType": "Error",
+  "missingEnvironmentKeys": []
+}

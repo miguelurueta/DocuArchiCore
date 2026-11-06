@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const {configString}=require(path.resolve('Tools/e2e-agent/run-scrum485-real.cjs'));
+let connection;for(const name of ['appsettings.json','appsettings.Development.json'])connection=configString(fs.readFileSync(path.resolve('../DocuArchi.Api',name),'utf8'),'MySqlConnection_DA')||connection;
+if(!connection)throw Error('Configuracion privada no disponible');
+const home=path.resolve('.tmp/scrum485-regresion-politica-soporte');
+const result=cp.spawnSync('dotnet',[path.join(home,'simulacion/bin/Debug/net10.0/Checks.dll'),path.resolve('tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0'),path.join(home,'simulacion-resultado.json')],{encoding:'utf8',windowsHide:true,timeout:180000,env:{...process.env,SCRUM485_LOCAL_MYSQL_CONNECTION_STRING:connection}});
+fs.writeFileSync(path.join(home,'simulacion-ejecucion.log'),String(result.stdout||'')+'\n'+String(result.stderr||''));
+const reportPath=path.join(home,'simulacion-resultado.json');
+if(fs.existsSync(reportPath)){const r=JSON.parse(fs.readFileSync(reportPath,'utf8'));console.log(JSON.stringify({status:r.status,passed:r.passed,failed:r.failed,failedChecks:r.checks.filter(c=>c.status==='failed')}));}else console.log(JSON.stringify({status:'execution_failed_before_report',exitCode:result.status,errorType:result.error?.code}));
+process.exitCode=result.status??1;

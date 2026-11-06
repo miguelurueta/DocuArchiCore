@@ -1,0 +1,491 @@
+diff --git a/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs b/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs
+index 5cc369c..6b77e58 100644
+--- a/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs
++++ b/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs
+@@ -176,6 +176,10 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+         _currentUser = currentUser;
+     }
+ 
++    /// <summary>Normaliza la correlación y registra el diagnóstico seguro del resultado de terminación.</summary>
++    /// <param name="command">Comando enlazado por el servidor con actor e intención.</param>
++    /// <param name="cancellationToken">Cancelación del recorrido de terminación.</param>
++    /// <returns>Resultado funcional confirmado, repetido o rechazado con causa técnica controlada.</returns>
+     public async Task<CompleteWorkflowTaskServiceResult> CompleteAsync(
+         CompleteWorkflowTaskCommand command, CancellationToken cancellationToken)
+     {
+@@ -185,7 +189,7 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+         var progress = new ExecutionProgress();
+         using var scope = _logger?.BeginScope(new Dictionary<string, object?> { ["RequestId"] = command.RequestId });
+         CompleteWorkflowTaskServiceResult result;
+-        try { result = await CompleteCoreAsync(command, progress, cancellationToken).ConfigureAwait(false); }
++        try { result = await CompletarTerminacionWorkflowAsync(command, progress, cancellationToken).ConfigureAwait(false); }
+         catch (OperationCanceledException exception)
+         {
+             var diagnostic = WorkflowTerminationDiagnostics.FromException(exception, progress.Operation);
+@@ -217,7 +221,12 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+         public WorkflowFailureOperation Operation { get; set; } = WorkflowFailureOperation.BindRequest;
+     }
+ 
+-    private async Task<CompleteWorkflowTaskServiceResult> CompleteCoreAsync(
++    /// <summary>Reconcilia replay, prepara y valida la transición y la ejecuta en la topología atómica antes de notificar.</summary>
++    /// <param name="command">Intención autenticada con versión, selección y clave de idempotencia.</param>
++    /// <param name="progress">Operación en curso que permite conservar diagnóstico si ocurre un fallo.</param>
++    /// <param name="cancellationToken">Cancelación de preparación y confirmación.</param>
++    /// <returns>Resultado confirmado/repetido o rechazo tipado sin ocultar causas disponibles.</returns>
++    private async Task<CompleteWorkflowTaskServiceResult> CompletarTerminacionWorkflowAsync(
+         CompleteWorkflowTaskCommand command, ExecutionProgress progress,
+         CancellationToken cancellationToken)
+     {
+@@ -335,7 +344,8 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+                 new TrustedWorkflowTopologyRequest(
+                     preparation.WorkflowAlias,
+                     preparation.RadicacionAlias,
+-                    preparation.RequiresRadicacionUpdate),
++                    preparation.RequiresRadicacionUpdate)
++                { RequiresManualRadicacionContext = preparation.RadicacionTransition?.ContextoInicialManual is not null },
+                 cancellationToken)
+             .ConfigureAwait(false);
+         if (!topologyResult.IsEligible || topologyResult.Topology is null)
+@@ -380,7 +390,7 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+             progress.Operation = WorkflowFailureOperation.Commit;
+             var committed = await _unitOfWork.ExecuteAsync(
+                     topologyResult.Topology,
+-                    (scope, transactionCancellationToken) => ExecuteInTransactionAsync(
++                    (scope, transactionCancellationToken) => EjecutarTerminacionEnTransaccionAsync(
+                         effectiveCommand,
+                         preparation,
+                         connector,
+@@ -560,7 +570,15 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+         };
+     }
+ 
+-    private async Task<CompleteWorkflowTaskServiceResult> ExecuteInTransactionAsync(
++    /// <summary>Revalida el plan autorizado bajo bloqueo y coordina cierre, sucesor, DA, auditoría e intención.</summary>
++    /// <param name="command">Intención autenticada con versión y clave de idempotencia.</param>
++    /// <param name="preparation">Plan backend que distingue actividad efectiva y destino virtual.</param>
++    /// <param name="connector">Conector canónico reconsultado; nulo para destino gestionado.</param>
++    /// <param name="topology">Esquemas y capacidades transaccionales autorizados.</param>
++    /// <param name="scope">Conexión y transacción compartidas del motor.</param>
++    /// <param name="cancellationToken">Cancelación de reservas y escrituras.</param>
++    /// <returns>Resultado canónico preparado para commit o excepción que provoca rollback.</returns>
++    private async Task<CompleteWorkflowTaskServiceResult> EjecutarTerminacionEnTransaccionAsync(
+         CompleteWorkflowTaskCommand command,
+         TrustedWorkflowTerminationPreparation preparation,
+         ResolvedTransitionConnector? connector,
+@@ -617,7 +635,7 @@ public sealed class CompleteWorkflowTaskService : ICompleteWorkflowTaskService
+         if (!MatchesLockedTask(preparation.ConnectorContext, locked.Task)
+             || locked.Task.RouteId != preparation.StateInstruction!.RouteId
+             || (connector is not null
+-                && preparation.StateInstruction.ActivityId != connector.DestinationActivityId))
++                && !MatchesTrustedSuccessorPlan(preparation, connector)))
+         {
+             throw new WorkflowTerminationExecutionException(CompleteWorkflowTaskServiceStatus.ConcurrencyConflict);
+         }
+diff --git a/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs b/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs
+index 506c70d..481277c 100644
+--- a/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs
++++ b/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs
+@@ -52,10 +52,18 @@ public static class WorkflowTerminationDiagnostics
+         return new(operation, cause, rollback, cleanup);
+     }
+ 
++    /// <summary>Proyecta únicamente descriptores permitidos; conserva la causa principal y separa fallos secundarios.</summary>
++    /// <param name="diagnostic">Operación y causa tipadas que no contienen mensajes del proveedor.</param>
++    /// <returns>Metadata pública sanitizada disponible también en Production.</returns>
+     public static Dictionary<string, object?> ToMetadata(WorkflowTerminationDiagnostic diagnostic)
+     {
+         var (stage, operation, code, detail) = Describe(diagnostic.Operation);
+-        if (diagnostic.Operation == WorkflowFailureOperation.EvaluateDocumentRequirements)
++        if (diagnostic.Operation is WorkflowFailureOperation.ReadRadicacion or WorkflowFailureOperation.UpdateRadicacion
++            && diagnostic.Cause is >= WorkflowFailureCause.RadicacionLinkMissing and <= WorkflowFailureCause.RadicacionContextChanged)
++        {
++            (code, detail) = DescribirFalloContextoRadicacion(diagnostic.Cause);
++        }
++        else if (diagnostic.Operation == WorkflowFailureOperation.EvaluateDocumentRequirements)
+         {
+             (code, detail) = diagnostic.Cause switch
+             {
+@@ -117,6 +125,21 @@ public static class WorkflowTerminationDiagnostics
+         return metadata;
+     }
+ 
++    /// <summary>Traduce motivos del envío inicial a códigos y explicaciones públicas controladas.</summary>
++    /// <param name="causa">Motivo comprobado de vínculo, autorización, configuración o concurrencia.</param>
++    /// <returns>Código técnico específico y detalle seguro sin datos documentales.</returns>
++    private static (string Code, string Detail) DescribirFalloContextoRadicacion(WorkflowFailureCause causa) => causa switch
++    {
++        WorkflowFailureCause.RadicacionLinkMissing => ("WORKFLOW_RADICACION_LINK_MISSING", "No existe un vínculo de Radicación verificable para el envío inicial."),
++        WorkflowFailureCause.RadicacionLinkAmbiguous => ("WORKFLOW_RADICACION_LINK_AMBIGUOUS", "El vínculo o su contexto de Radicación no es único."),
++        WorkflowFailureCause.RadicacionOwnerMismatch => ("WORKFLOW_RADICACION_OWNER_MISMATCH", "El actor no acredita el radicador y el permiso de plantilla requeridos."),
++        WorkflowFailureCause.RadicacionPending => ("WORKFLOW_RADICACION_PENDING", "El radicado está pendiente; debe tomarse antes de realizar el envío inicial."),
++        WorkflowFailureCause.RadicacionInitialContextInvalid => ("WORKFLOW_RADICACION_INITIAL_CONTEXT_INVALID", "El estado actual no acredita un envío inicial coherente de Radicación."),
++        WorkflowFailureCause.RadicacionConfigurationInvalid => ("WORKFLOW_RADICACION_CONFIGURATION_INVALID", "La configuración no autoriza el envío inicial manual de Radicación."),
++        WorkflowFailureCause.RadicacionContextChanged => ("WORKFLOW_RADICACION_CONTEXT_CHANGED", "El contexto autorizado de Radicación cambió antes de confirmar la terminación."),
++        _ => ("WORKFLOW_RADICACION_PREPARATION_QUERY_FAILED", "No fue posible consultar el contexto requerido de Radicación.")
++    };
++
+     private static (string Stage, string Operation, string Code, string Detail) Describe(WorkflowFailureOperation operation) => operation switch
+     {
+         WorkflowFailureOperation.BindRequest => ("request", "bind-request", "WORKFLOW_REQUEST_INVALID", "La solicitud de terminación no pudo validarse."),
+diff --git a/Service/Workflow/Terminar/TransitionConnectorResolver.cs b/Service/Workflow/Terminar/TransitionConnectorResolver.cs
+index d25827f..132a857 100644
+--- a/Service/Workflow/Terminar/TransitionConnectorResolver.cs
++++ b/Service/Workflow/Terminar/TransitionConnectorResolver.cs
+@@ -9,10 +9,16 @@ public interface ITransitionConnectorResolver
+     Task<IReadOnlyList<ResolvedTransitionConnector>> ResolveAsync(TransitionResolutionContext context, CancellationToken cancellationToken);
+ }
+ 
++/// <summary>Resuelve conectores autorizados y acredita la separación entre actividad operativa y nodo virtual.</summary>
++/// <param name="repository">Lectura canónica de conectores Ruta/Flujo.</param>
++/// <param name="authorizationService">Identidad y grupo efectivos de la sesión.</param>
++/// <param name="taskRepository">Estado seleccionado y metadatos persistidos del nodo.</param>
++/// <param name="validadorActividadVirtual">Acreditación de discrepancias virtuales; su ausencia mantiene el rechazo seguro.</param>
+ public sealed class TransitionConnectorResolver(
+     ITransitionConnectorRepository repository,
+     IWorkflowPreviewAuthorizationService authorizationService,
+-    IWorkflowTaskPreviewRepository taskRepository) : ITransitionConnectorResolver
++    IWorkflowTaskPreviewRepository taskRepository,
++    IValidadorActividadVirtualOrigenWorkflow? validadorActividadVirtual = null) : ITransitionConnectorResolver
+ {
+     public async Task<IReadOnlyList<ResolvedTransitionConnector>> ResolveAsync(
+         TransitionResolutionContext context, CancellationToken cancellationToken)
+@@ -26,6 +32,10 @@ public sealed class TransitionConnectorResolver(
+         return result.Status == TransitionConnectorSelectionStatus.Success ? result.Connectors : [];
+     }
+ 
++    /// <summary>Valida estado, actor y origen configurado antes de consultar los conectores disponibles.</summary>
++    /// <param name="context">Contexto operativo que será contrastado con datos persistidos.</param>
++    /// <param name="cancellationToken">Cancelación de autorización y consultas.</param>
++    /// <returns>Selección canónica o categoría de rechazo compatible, con diagnóstico tipado si está disponible.</returns>
+     public async Task<TransitionConnectorSelectionResult> ResolveSelectionAsync(
+         TransitionResolutionContext context, CancellationToken cancellationToken)
+     {
+@@ -83,6 +93,7 @@ public sealed class TransitionConnectorResolver(
+                 task.TaskId, task.RouteName, identity.WorkflowAlias, cancellationToken).ConfigureAwait(false);
+             if (sources.Count != 1 || sources[0].FlowId is null or < 0 || sources[0].FlowId != task.FlowId)
+                 return Failure(TransitionConnectorSelectionStatus.ConfigurationIncomplete);
++            var actividadConfiguradaOrigen = task.ActivityId;
+             if (task.FlowId > 0)
+             {
+                 if (task.FlowActivityId <= 0)
+@@ -90,8 +101,13 @@ public sealed class TransitionConnectorResolver(
+                 var activities = await taskRepository.FindFlowActivityAsync(
+                     task.FlowActivityId, identity.WorkflowAlias, cancellationToken).ConfigureAwait(false);
+                 if (activities.Count != 1 || activities[0].FlowActivityId != task.FlowActivityId
+-                    || activities[0].FlowId != task.FlowId || activities[0].ActivityId != task.ActivityId)
++                    || activities[0].FlowId != task.FlowId || activities[0].ActivityId is not > 0)
+                     return Failure(TransitionConnectorSelectionStatus.ConfigurationIncomplete);
++                if (activities[0].ActivityId != task.ActivityId
++                    && (validadorActividadVirtual is null || !await validadorActividadVirtual.ValidarOrigenVirtualAsync(
++                        task, activities[0], identity, cancellationToken).ConfigureAwait(false)))
++                    return Failure(TransitionConnectorSelectionStatus.ConfigurationIncomplete);
++                actividadConfiguradaOrigen = activities[0].ActivityId!.Value;
+             }
+ 
+             // The effective group comes from the current authenticated relation, never the caller.
+@@ -107,7 +123,8 @@ public sealed class TransitionConnectorResolver(
+                     return Failure(TransitionConnectorSelectionStatus.ConfigurationIncomplete);
+                 var flow = await repository.GetFlowConnectorsAsync(context.WorkflowId!.Value,
+                     context.SourceFlowActivityId.Value, context.UserId, context.WorkflowAlias, cancellationToken);
+-                if (flow.Any(row => !Valid(row, context)))
++                var contextoConfigurado = context with { SourceActivityId = actividadConfiguradaOrigen };
++                if (flow.Any(row => !Valid(row, contextoConfigurado)))
+                     return Failure(TransitionConnectorSelectionStatus.ConfigurationIncomplete);
+                 connectors = flow.Select(MapFlow).ToList();
+             }
+diff --git a/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs b/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs
+new file mode 100644
+index 0000000..7b08746
+--- /dev/null
++++ b/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs
+@@ -0,0 +1,64 @@
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
++
++namespace MiApp.Services.Service.Workflow.Terminar;
++
++/// <summary>Acredita una actividad operativa distinta de la configurada en un nodo virtual del flujo.</summary>
++public interface IValidadorActividadVirtualOrigenWorkflow
++{
++    /// <summary>Contrasta el responsable persistido, su grupo y actividad con el estado y actor autorizados.</summary>
++    /// <param name="tarea">Estado seleccionado y propietario previamente autorizados.</param>
++    /// <param name="nodo">Nodo único leído del flujo persistido.</param>
++    /// <param name="identidad">Identidad Workflow resuelta desde la sesión autenticada.</param>
++    /// <param name="cancellationToken">Cancelación de las lecturas de configuración y relaciones.</param>
++    /// <returns>Verdadero solo para un destino virtual cuya resolución coincide con el estado y actor.</returns>
++    Task<bool> ValidarOrigenVirtualAsync(WorkflowPreviewTaskRow tarea, WorkflowFlowActivityRow nodo,
++        WorkflowPreviewIdentity identidad, CancellationToken cancellationToken);
++}
++
++/// <summary>Reutiliza las políticas y relaciones backend de los dos destinos virtuales compatibles con el legado.</summary>
++/// <param name="politicas">Clasifica la actividad configurada sin inferir su tipo por el nombre visible.</param>
++/// <param name="destinosVirtuales">Resuelve responsable, grupo y actividad con cardinalidad única.</param>
++/// <param name="usuarioActual">Aporta exclusivamente el alias DA autorizado de la sesión.</param>
++public sealed class ValidadorActividadVirtualOrigenWorkflow(
++    IWorkflowActivityDestinationPolicyResolver politicas,
++    IWorkflowVirtualDestinationRepository destinosVirtuales,
++    ICurrentUserService usuarioActual) : IValidadorActividadVirtualOrigenWorkflow
++{
++    /// <summary>Admite la diferencia de actividad únicamente cuando las relaciones persistidas la justifican.</summary>
++    /// <param name="tarea">Estado seleccionado con actividad operativa y propietario efectivos.</param>
++    /// <param name="nodo">Nodo único que conserva la posición dentro del flujo.</param>
++    /// <param name="identidad">Actor autorizado con ruta y grupo actuales.</param>
++    /// <param name="cancellationToken">Cancelación de las lecturas existentes.</param>
++    /// <returns>Resultado de la acreditación; una relación ausente o incoherente devuelve falso.</returns>
++    /// <exception cref="OperationCanceledException">La operación fue cancelada.</exception>
++    /// <remarks>Los fallos de persistencia se propagan al resolvedor canónico y conservan su diagnóstico tipado.</remarks>
++    public async Task<bool> ValidarOrigenVirtualAsync(WorkflowPreviewTaskRow tarea, WorkflowFlowActivityRow nodo,
++        WorkflowPreviewIdentity identidad, CancellationToken cancellationToken)
++    {
++        cancellationToken.ThrowIfCancellationRequested();
++        if (tarea.FlowId is not > 0 || nodo.FlowId != tarea.FlowId
++            || nodo.FlowActivityId != tarea.FlowActivityId || nodo.ActivityId is not > 0
++            || tarea.RouteId != identidad.WorkflowRouteId || tarea.WorkflowUserId != identidad.WorkflowUserId
++            || (tarea.FlowWorkflowUserId > 0 && tarea.FlowWorkflowUserId != identidad.WorkflowUserId))
++            return false;
++
++        var politica = await politicas.ResolveAsync(nodo.ActivityId.Value, identidad.WorkflowAlias, cancellationToken)
++            .ConfigureAwait(false);
++        var tipo = politica?.DestinationPolicy switch
++        {
++            WorkflowNormalDestinationPolicy.ResponsibleUser => WorkflowVirtualDestinationKind.ResponsibleUser,
++            WorkflowNormalDestinationPolicy.FilingResponsibleUser => WorkflowVirtualDestinationKind.FilingResponsibleUser,
++            _ => (WorkflowVirtualDestinationKind?)null
++        };
++        var aliasRadicacion = usuarioActual.GetClaimValue("defaulalias")?.Trim();
++        if (tipo is null || string.IsNullOrWhiteSpace(aliasRadicacion)) return false;
++
++        var destino = await destinosVirtuales.ResolveAsync(tipo.Value, tarea.TaskId, tarea.RouteId,
++            identidad.WorkflowAlias, aliasRadicacion, cancellationToken).ConfigureAwait(false);
++        return destino.IsReady && destino.WorkflowUserId == identidad.WorkflowUserId
++            && destino.WorkflowGroupId == identidad.WorkflowGroupId
++            && destino.ActivityId == tarea.ActivityId;
++    }
++}
+diff --git a/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs b/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs
+index d2a0022..5fd978c 100644
+--- a/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs
++++ b/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs
+@@ -1,13 +1,26 @@
+ using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Models.Models.Radicacion.Terminar;
+ using MiApp.Repository.Repositorio.Workflow.Terminar;
+ using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
+ 
+ namespace MiApp.Services.Service.Workflow.Terminar;
+ 
+ /// <summary>
+-/// Builds the trusted Normal-transition plan entirely from claims and current
+-/// persistence. Unsupported or incomplete policy data fails before the UoW.
++/// Prepara terminaciones Normal/Final desde identidad y datos persistidos; incorpora DA únicamente para un envío inicial autorizado.
+ /// </summary>
++/// <param name="currentUser">Claims autenticados que aportan alias autorizados.</param>
++/// <param name="taskRepository">Lectura de la tarea activa y seleccionada.</param>
++/// <param name="connectorResolver">Conectores canónicos y permisos efectivos.</param>
++/// <param name="activityMetadataRepository">Metadatos y actividad final de la ruta.</param>
++/// <param name="activityPolicyResolver">Política del destino seleccionado.</param>
++/// <param name="destinationResolver">Resolución del propietario o grupo siguiente.</param>
++/// <param name="virtualDestinationRepository">Destinos virtuales existentes de Workflow.</param>
++/// <param name="requirementEvaluator">Validaciones documentales del conector.</param>
++/// <param name="authorizationService">Identidad y autorización Workflow del actor.</param>
++/// <param name="managedDestinationResolver">Preparación gestionada compatible, cuando está registrada.</param>
++/// <param name="managedDestinationTokenService">Validación del token de destino gestionado.</param>
++/// <param name="radicacionPreparationRepository">Preparación DA del modo gestionado existente.</param>
++/// <param name="radicacionManualContextRepository">Lectura del vínculo y procedencia inicial para envío manual.</param>
+ public sealed class WorkflowTerminationPreparationResolver(
+     ICurrentUserService currentUser,
+     IWorkflowTerminationPreparationTaskRepository taskRepository,
+@@ -20,9 +33,14 @@ public sealed class WorkflowTerminationPreparationResolver(
+     IWorkflowPreviewAuthorizationService authorizationService,
+     IWorkflowManagedDestinationResolver? managedDestinationResolver = null,
+     IManagedDestinationPreviewTokenService? managedDestinationTokenService = null,
+-    IWorkflowRadicacionPreparationRepository? radicacionPreparationRepository = null)
++    IWorkflowRadicacionPreparationRepository? radicacionPreparationRepository = null,
++    IWorkflowRadicacionManualContextRepository? radicacionManualContextRepository = null)
+     : IWorkflowTerminationPreparationResolver
+ {
++    /// <summary>Valida selección, actor y conector y compone el plan manual o gestionado sin realizar escrituras.</summary>
++    /// <param name="command">Intención enlazada por el servidor con identidad, versión y selección.</param>
++    /// <param name="cancellationToken">Cancelación de la preparación.</param>
++    /// <returns>Plan confiable o rechazo tipado con diagnóstico seguro disponible.</returns>
+     public async Task<TrustedWorkflowTerminationPreparation> ResolveAsync(
+         CompleteWorkflowTaskCommand command, CancellationToken cancellationToken)
+     {
+@@ -102,6 +120,10 @@ public sealed class WorkflowTerminationPreparationResolver(
+             ? WorkflowTransitionOperation.Final
+             : WorkflowTransitionOperation.Normal;
+ 
++        var radicacionManual = await PrepararEnvioInicialRadicacionAsync(
++            task, identity!, workflowAlias, cancellationToken).ConfigureAwait(false);
++        if (radicacionManual.Fallo is not null) return radicacionManual.Fallo;
++
+         if (operation == WorkflowTransitionOperation.Final)
+         {
+             var finalRequirementResult = await requirementEvaluator.EvaluateAsync(
+@@ -111,7 +133,6 @@ public sealed class WorkflowTerminationPreparationResolver(
+                     connector.DestinationActivityId, connector.Source),
+                 cancellationToken).ConfigureAwait(false);
+             if (!finalRequirementResult.Allowed) return RequirementFailure(finalRequirementResult, workflowAlias);
+-            if (task.RadicacionActivityState != 0) return Unavailable();
+ 
+             var finalState = new TrustedWorkflowStateInstruction(
+                 task.RouteId,
+@@ -131,12 +152,12 @@ public sealed class WorkflowTerminationPreparationResolver(
+             return new TrustedWorkflowTerminationPreparation(
+                 WorkflowTerminationPreparationStatus.Ready,
+                 workflowAlias,
+-                null,
+-                false,
++                radicacionManual.Alias,
++                radicacionManual.Transicion is not null,
+                 context,
+                 false,
+                 null,
+-                null,
++                radicacionManual.Transicion,
+                 finalRequirementResult.SatisfiedRequirements)
+             {
+                 Operation = WorkflowTransitionOperation.Final,
+@@ -149,6 +170,7 @@ public sealed class WorkflowTerminationPreparationResolver(
+             connector.DestinationActivityId, workflowAlias, cancellationToken).ConfigureAwait(false);
+         if (policy is null) return Unavailable();
+         WorkflowSuccessorDestinationResult destination;
++        var actividadEfectivaDestino = connector.DestinationActivityId;
+         var usesVirtualDestination = policy.DestinationPolicy != WorkflowNormalDestinationPolicy.Ordinary;
+         if (usesVirtualDestination)
+         {
+@@ -166,6 +188,7 @@ public sealed class WorkflowTerminationPreparationResolver(
+                 WorkflowSuccessorDestinationStatus.Ready,
+                 resolved.WorkflowUserId,
+                 null);
++            actividadEfectivaDestino = resolved.ActivityId;
+             if (task.FlowId <= 0)
+             {
+                 connector = connector with { DestinationActivityId = resolved.ActivityId };
+@@ -186,13 +209,9 @@ public sealed class WorkflowTerminationPreparationResolver(
+             cancellationToken).ConfigureAwait(false);
+         if (!requirementResult.Allowed) return RequirementFailure(requirementResult, workflowAlias);
+ 
+-        // A non-zero persisted Radicacion marker proves that its policy is involved,
+-        // but it does not define expected/target states. Do not invent them.
+-        if (task.RadicacionActivityState != 0) return Unavailable();
+-
+         var successor = new TrustedWorkflowSuccessorInstruction(
+             task.RouteId,
+-            connector.DestinationActivityId,
++            actividadEfectivaDestino,
+             destination.WorkflowUserId,
+             task.FlowId,
+             connector.DestinationFlowActivityId ?? 0,
+@@ -208,12 +227,12 @@ public sealed class WorkflowTerminationPreparationResolver(
+         return new TrustedWorkflowTerminationPreparation(
+             WorkflowTerminationPreparationStatus.Ready,
+             workflowAlias,
+-            null,
+-            false,
++            radicacionManual.Alias,
++            radicacionManual.Transicion is not null,
+             context,
+             false,
+             successor,
+-            null,
++            radicacionManual.Transicion,
+             requirementResult.SatisfiedRequirements)
+         {
+             UsesVirtualDestinationPolicy = usesVirtualDestination,
+@@ -221,6 +240,94 @@ public sealed class WorkflowTerminationPreparationResolver(
+         };
+     }
+ 
++    /// <summary>Acredita el primer estado y su vínculo DA antes de construir un plan manual; no modifica registros.</summary>
++    /// <param name="task">Estado seleccionado cuya identidad y propietario ya fueron validados.</param>
++    /// <param name="identity">Actor Workflow autorizado y su identidad Gestión.</param>
++    /// <param name="workflowAlias">Alias Workflow confiable de la identidad.</param>
++    /// <param name="cancellationToken">Cancelación de las lecturas de contexto.</param>
++    /// <returns>Alias y transición DA aplicables, ausencia explícita de actualización o rechazo diagnosticado.</returns>
++    private async Task<(string? Alias, TrustedRadicacionStateTransition? Transicion,
++        TrustedWorkflowTerminationPreparation? Fallo)> PrepararEnvioInicialRadicacionAsync(
++        WorkflowTerminationPreparationTask task, WorkflowPreviewIdentity identity, string workflowAlias,
++        CancellationToken cancellationToken)
++    {
++        if (radicacionManualContextRepository is null)
++            return task.RadicacionActivityState == 0 ? (null, null, null)
++                : (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionConfigurationInvalid, workflowAlias));
++        var aliasDa = currentUser.GetClaimValue("defaulalias")?.Trim();
++        if (string.IsNullOrWhiteSpace(aliasDa))
++            return task.RadicacionActivityState == 0 ? (null, null, null)
++                : (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionLinkMissing, workflowAlias));
++
++        var vinculos = await radicacionManualContextRepository.ConsultarVinculosBasicosRadicacionAsync(
++            task.TaskId, aliasDa, cancellationToken).ConfigureAwait(false);
++        if (vinculos.Count == 0)
++            return task.RadicacionActivityState == 0 ? (null, null, null)
++                : (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionLinkMissing, workflowAlias));
++        if (vinculos.Count != 1)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionLinkAmbiguous, workflowAlias));
++        var vinculo = vinculos[0];
++        var estados = await radicacionManualContextRepository.ConsultarPrimerosEstadosWorkflowAsync(
++            task.TaskId, workflowAlias, cancellationToken).ConfigureAwait(false);
++        if (vinculo.Estado == 2 && task.RadicacionActivityState == 0 && estados.Count == 2
++            && estados[0] < task.StateId && estados[1] <= task.StateId)
++            return (null, null, null);
++        if (estados.Count != 1 || estados[0] != task.StateId || task.RadicacionActivityState is not (0 or 1)
++            || vinculo.IdTareaWorkflow != task.TaskId || vinculo.IdEstadoRadicado <= 0)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionInitialContextInvalid, workflowAlias));
++        if (vinculo.Estado == 1)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionPending, workflowAlias));
++        if (vinculo.Estado != 0)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionInitialContextInvalid, workflowAlias));
++        var contextos = await radicacionManualContextRepository.ConsultarVinculosRadicacionAsync(
++            task.TaskId, identity.ManagementUserId, aliasDa, cancellationToken).ConfigureAwait(false);
++        if (contextos.Count == 0)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionLinkMissing, workflowAlias));
++        if (contextos.Count != 1)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionLinkAmbiguous, workflowAlias));
++        var contextoAutorizacion = contextos[0];
++        if (contextoAutorizacion.IdEstadoRadicado != vinculo.IdEstadoRadicado
++            || contextoAutorizacion.IdTareaWorkflow != vinculo.IdTareaWorkflow || contextoAutorizacion.Estado != vinculo.Estado)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionContextChanged, workflowAlias));
++        vinculo = contextoAutorizacion;
++        if (vinculo.IdRadicador <= 0 || vinculo.IdRadicadorDelActor != vinculo.IdRadicador
++            || vinculo.IdGestionDelRadicador != identity.ManagementUserId || vinculo.PermisoRadicar != 1)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionOwnerMismatch, workflowAlias));
++
++        var modalidad = RadicationCompletionPolicyRules.Evaluate(new RadicationCompletionPolicyRecord
++        {
++            IdPlantilla = vinculo.IdPlantilla, IdTipoDocEntrante = vinculo.IdTipoDocumento,
++            IdPlantillaTipoDocEntrante = vinculo.IdPlantillaDelTipo,
++            UtilTipoModuloEnvio = vinculo.ModuloEnvio, RequiereRespuesta = vinculo.RequiereRespuesta
++        });
++        if (modalidad.Mode != RadicationCompletionMode.WorkflowConnectorSelection
++            || vinculo.IdPlantillaExistente != vinculo.IdPlantilla || vinculo.TipoDocumentoHabilitado != 1
++            || vinculo.TipoTramite <= 0 || vinculo.RutaConfigurada != task.RouteId
++            || identity.WorkflowRouteId != task.RouteId)
++            return (null, null, CrearFalloContextoRadicacion(WorkflowFailureCause.RadicacionConfigurationInvalid, workflowAlias));
++
++        return (aliasDa, new TrustedRadicacionStateTransition(vinculo.IdEstadoRadicado, task.TaskId, 0, 2)
++        {
++            ContextoInicialManual = new ContextoConfiableEnvioInicialRadicacion
++            {
++                Vinculo = vinculo with { }, IdEstadoWorkflowInicial = task.StateId,
++                IdUsuarioGestion = identity.ManagementUserId
++            }
++        }, null);
++    }
++
++    /// <summary>Clasifica una condición DA conocida sin publicar identificadores ni textos del proveedor.</summary>
++    /// <param name="causa">Motivo tipado comprobado al consultar el contexto.</param>
++    /// <param name="aliasWorkflow">Alias autorizado que conserva el resultado de preparación.</param>
++    /// <returns>Rechazo de acceso o configuración con diagnóstico técnico controlado.</returns>
++    private static TrustedWorkflowTerminationPreparation CrearFalloContextoRadicacion(
++        WorkflowFailureCause causa, string aliasWorkflow) =>
++        Failure(causa == WorkflowFailureCause.RadicacionOwnerMismatch
++            ? WorkflowTerminationPreparationStatus.AccessDenied
++            : causa == WorkflowFailureCause.RadicacionContextChanged ? WorkflowTerminationPreparationStatus.ConcurrencyConflict
++            : WorkflowTerminationPreparationStatus.ConfigurationIncomplete,
++            aliasWorkflow) with { Diagnostic = new(WorkflowFailureOperation.ReadRadicacion, causa) };
++
+     private async Task<TrustedWorkflowTerminationPreparation> ResolveManagedAsync(
+         CompleteWorkflowTaskCommand command,
+         WorkflowTerminationPreparationTask task,

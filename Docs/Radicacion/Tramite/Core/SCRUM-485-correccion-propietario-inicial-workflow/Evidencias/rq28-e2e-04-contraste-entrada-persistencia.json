@@ -1,0 +1,52 @@
+{
+    "scrum":  "SCRUM-485",
+    "case":  "ambos",
+    "radicado":  "2600456700138",
+    "input":  {
+                  "expediente":  {
+                                     "idExpediente":  647,
+                                     "Expediente":  "SCRUM427-1792625687804-ca9c97-8-renamed"
+                                 },
+                  "relacionados":  [
+                                       {
+                                           "consecutivoRelacionadohijo":  "2600576700082",
+                                           "idregistroradicadohijo":  0,
+                                           "idplantillahijo":  0
+                                       }
+                                   ],
+                  "tipoRadicado":  {
+                                       "IdTipoRadicado":  2,
+                                       "TipoRadicacion":  "INTERNA"
+                                   },
+                  "modalidad":  {
+                                    "IdTipoPlantillaRdicado":  2,
+                                    "TipoPlantillaRadicado":  "ANEXO"
+                                }
+              },
+    "persisted":  {
+                      "propietarioWorkflow":  137,
+                      "relation":  {
+                                       "ID_RELACION":  6,
+                                       "ID_PLANTILLA_RADICACION_PADRE":  67,
+                                       "ID_RADICADO_PLANTILLA_PADRE":  1031,
+                                       "ID_RADICADO_GENERAL_PADRE":  "2600456700138",
+                                       "ID_PLANTILLA_RADICACION_HIJO":  67,
+                                       "ID_RADICADO_PLANTILLA_HIJO":  975,
+                                       "ID_RADICADO_GENERAL_HIJO":  "2600576700082"
+                                   },
+                      "radicador":  27,
+                      "expedienteCode":  "SCRUM427-1792625687804-ca9c97-8-renamed",
+                      "expedienteId":  647,
+                      "estadoWorkflow":  2811,
+                      "idRadicado":  1031,
+                      "estadoDA":  310,
+                      "modalidad":  3,
+                      "marcadorWorkflow":  1,
+                      "tipoRadicado":  "INTERNA",
+                      "actividad":  91,
+                      "estado":  0,
+                      "tipoRadicadoId":  2,
+                      "tarea":  1123
+                  },
+    "scope":  "Extracto de captura E2E con ambos vínculos; no es otra consulta ni otra mutación"
+}

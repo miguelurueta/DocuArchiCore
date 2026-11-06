@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "status": "passed_with_explicit_differences",
+  "capturedAtUtc": "2026-11-03T23:59:31.858Z",
+  "legacy": "2600456700110",
+  "modern": "2600456700122",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 41,
+      "equal": 33,
+      "differences": [
+        {
+          "field": "id_Radicado",
+          "explanation": "Nueva identidad documental o vínculo con documento y estado propios de esta alta."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo propio de la nueva alta."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo propio de la nueva alta."
+        },
+        {
+          "field": "Fecha_Radicado",
+          "explanation": "Instante operativo propio de la nueva alta, coherente entre ambas escrituras."
+        },
+        {
+          "field": "id_tipo_flujo_workflow",
+          "explanation": "Ausencia de flujo0/NULL previamente documentada; modalidad3 no genera tarea Workflow."
+        },
+        {
+          "field": "PLACA",
+          "explanation": "Valor moderno obligatorio del fixture previo, independiente de interna/externa y declarado en los casos anteriores."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "Descripción del TipoRadicado moderno previamente declarado."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "Identidad del TipoRadicado moderno explícito previamente declarado."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 7,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_registro_general_radicado",
+          "explanation": "Nueva identidad autogenerada del registro general."
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "explanation": "Nueva identidad documental o vínculo con documento y estado propios de esta alta."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo propio de la nueva alta."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo propio de la nueva alta."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": false,
+      "omittedUnderApprovedPolicy": true,
+      "explanation": "Solicitud y auditoría omitidas por modalidad3 conforme a RQ-20; no se reparan las filas históricas del legacy0110."
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 6,
+      "differences": [
+        {
+          "field": "id_estado_radicado",
+          "explanation": "Nueva identidad documental o vínculo con documento y estado propios de esta alta."
+        },
+        {
+          "field": "id_radicado",
+          "explanation": "Nueva identidad documental o vínculo con documento y estado propios de esta alta."
+        },
+        {
+          "field": "consecutivo_radicado",
+          "explanation": "Consecutivo completo propio de la nueva alta."
+        },
+        {
+          "field": "fecha_registro",
+          "explanation": "Instante operativo propio de la nueva alta, coherente entre ambas escrituras."
+        },
+        {
+          "field": "estado",
+          "explanation": "Referencia legacy pendiente frente a nueva alta asignada para agregar documentos."
+        },
+        {
+          "field": "log_error_wf_asing",
+          "explanation": "Ausencia de error representada por NULL o cadena vacía."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": false,
+      "omittedUnderApprovedPolicy": true,
+      "explanation": "Solicitud y auditoría omitidas por modalidad3 conforme a RQ-20; no se reparan las filas históricas del legacy0110."
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": true,
+      "omittedUnderApprovedPolicy": false
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": true,
+      "omittedUnderApprovedPolicy": false
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": true,
+      "omittedUnderApprovedPolicy": false
+    }
+  ],
+  "commonColumnsCompared": 60,
+  "equalColumns": 42,
+  "differentColumns": 18,
+  "unexplainedDifferences": [],
+  "unexplainedCardinalityDifferences": [],
+  "approvedOmittedTables": [
+    "ra_respuesta_radicado",
+    "ra_log_respuesta_radicado"
+  ],
+  "privateSnapshotSha256": "78f1845cbb0b6dece2abfbfa8863aa1a52e85a586423e30fa48b4b02bcd282fc",
+  "businessWritesPerformed": false,
+  "limits": [
+    "Solo compara columnas cuando ambas filas existen; no cuenta como comparadas las columnas de solicitud/auditoría omitidas intencionalmente.",
+    "No certifica carga documental ni terminación; la nueva alta se conserva asignada0."
+  ]
+}

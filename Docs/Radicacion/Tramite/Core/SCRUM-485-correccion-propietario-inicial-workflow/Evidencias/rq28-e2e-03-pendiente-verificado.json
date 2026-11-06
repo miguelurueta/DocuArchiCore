@@ -1,0 +1,63 @@
+{
+  "atUtc": "2026-11-05T23:35:22.750Z",
+  "scrum": "SCRUM-485",
+  "case": "relacionado",
+  "radicado": "2600456700137",
+  "readOnly": true,
+  "userStatement": "lo envie a pendiente",
+  "transitionAttributedTo": "Usuario; agente verifica mediante SELECT, sin POST de pendiente",
+  "stateDA": 309,
+  "estado": 1,
+  "documento": 1030,
+  "workflowTask": 1122,
+  "activeCount": 0,
+  "beforeGroupsSha256": "44b5dae2936b7d5f1faaae57d0cedf2ab378fd9a620af480682521d258fefe21",
+  "afterGroupsSha256": "44b5dae2936b7d5f1faaae57d0cedf2ab378fd9a620af480682521d258fefe21",
+  "changedStateFields": [
+    "estado"
+  ],
+  "checks": [
+    {
+      "code": "ESTADO_DA_UNICO309",
+      "passed": true
+    },
+    {
+      "code": "PENDIENTE1_CONFIRMADO",
+      "passed": true
+    },
+    {
+      "code": "MISMO_DOCUMENTO1030_Y_TAREA1122",
+      "passed": true
+    },
+    {
+      "code": "MISMO_RADICADOR27_PLANTILLA67",
+      "passed": true
+    },
+    {
+      "code": "MODALIDAD_RELACIONADO3_INTERNA2",
+      "passed": true
+    },
+    {
+      "code": "SIN_EXPEDIENTE",
+      "passed": true
+    },
+    {
+      "code": "RELACION5_CONSERVADA",
+      "passed": true
+    },
+    {
+      "code": "CONTEXTO_DOCUMENTAL_Y_WORKFLOW_CONSERVADO",
+      "passed": true
+    },
+    {
+      "code": "CERO_ACTIVOS_RADICADOR27_PLANTILLA67",
+      "passed": true
+    },
+    {
+      "code": "SOLO_CAMBIO_ESTADO_DA",
+      "passed": true
+    }
+  ],
+  "status": "pending_confirmed",
+  "authorizationForNextCase": "Not inferred solely from pending notification; keep per-case approval."
+}

@@ -1,0 +1,64 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "blocked_or_execution_failed",
+  "executedAtUtc": "2026-11-05T12:33:40.186Z",
+  "scope": "HTTP real sobre un radicado existente; solo login y GET de política. Sin crear fixtures ni ejecutar comandos de terminación.",
+  "checks": [],
+  "references": [
+    "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js"
+  ],
+  "environment": "Production",
+  "configurationOverride": {
+    "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+    "reason": "Solo proceso efímero para probar la funcionalidad; Development lo habilita y Production base lo deshabilita. No modifica archivos."
+  },
+  "fixture": {
+    "radicado": "2600496700128",
+    "stateId": 300,
+    "taskId": 1114,
+    "typeId": 298,
+    "typeDescription": "FACTURA CONTRATACION SERVICIO",
+    "radicador": 27,
+    "templateId": 67,
+    "state": 0,
+    "utilTipoModuloEnvio": 2,
+    "requiereRespuesta": 0,
+    "documentalMode": 2,
+    "openWorkflowStates": [
+      {
+        "stateId": 2796,
+        "owner": 137,
+        "activityId": 91,
+        "routeId": 9,
+        "flowId": 22,
+        "flowNodeId": 170,
+        "selected": true,
+        "radicationMarker": 1
+      }
+    ]
+  },
+  "expectedModeFromImplementedRules": "WorkflowConnectorSelection",
+  "provenance": [
+    {
+      "name": "DocuArchi.Api",
+      "apiAssemblySha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Services",
+      "apiAssemblySha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Repository",
+      "apiAssemblySha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Models",
+      "apiAssemblySha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240",
+      "matchesSiblingOutput": true
+    }
+  ],
+  "failureCode": "SCRUM485_API_NOT_READY"
+}

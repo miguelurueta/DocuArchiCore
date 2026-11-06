@@ -1,0 +1,602 @@
+{
+  "status": "passed_core_checks_with_comparison_differences",
+  "scenario": "Positive real registration compared with legacy 2600456700100",
+  "referenceRadicado": "2600456700100",
+  "positiveE2E": true,
+  "runtimeEnvironment": "Production",
+  "authentication": "Real login and JWT; complete API/original DI",
+  "checks": [
+    {
+      "code": "DAT_RADICADO_EQUALS_GENERATED",
+      "status": "passed"
+    },
+    {
+      "code": "WORKFLOW_LOOKUP_BY_RADICADO",
+      "status": "passed"
+    },
+    {
+      "code": "GENERAL_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "DA_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_SENDER_AND_RESPONSE_FLAG",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_RESPONSIBLE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "ACTOR_WORKFLOW_OWNER",
+      "status": "passed"
+    },
+    {
+      "code": "ROUTE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "MARKERS_INITIAL_COMPLETE",
+      "status": "passed"
+    },
+    {
+      "code": "MODERN_TIPO_RADICADO_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENT_AND_DUE_DATES",
+      "status": "passed"
+    },
+    {
+      "code": "OPERATIONAL_INSTANT_SHARED",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_INSTANT_SHARED",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_OPERATION_AND_CONTENT",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_MODULE",
+      "status": "passed"
+    },
+    {
+      "code": "DUPLICATE_ACTIVE_REJECTED",
+      "status": "passed"
+    },
+    {
+      "code": "DUPLICATE_DID_NOT_CREATE_RECORD",
+      "status": "passed"
+    },
+    {
+      "code": "OWN_STATE_MOVED_TO_PENDING",
+      "status": "passed"
+    },
+    {
+      "code": "NEW_RECORD_ALLOWED_AFTER_PENDING",
+      "status": "passed"
+    },
+    {
+      "code": "DAT_RADICADO_EQUALS_GENERATED",
+      "status": "passed"
+    },
+    {
+      "code": "WORKFLOW_LOOKUP_BY_RADICADO",
+      "status": "passed"
+    },
+    {
+      "code": "GENERAL_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "DA_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_SENDER_AND_RESPONSE_FLAG",
+      "status": "passed"
+    },
+    {
+      "code": "ANSWER_RESPONSIBLE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "ACTOR_WORKFLOW_OWNER",
+      "status": "passed"
+    },
+    {
+      "code": "ROUTE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "MARKERS_INITIAL_COMPLETE",
+      "status": "passed"
+    },
+    {
+      "code": "MODERN_TIPO_RADICADO_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENT_AND_DUE_DATES",
+      "status": "passed"
+    },
+    {
+      "code": "OPERATIONAL_INSTANT_SHARED",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_INSTANT_SHARED",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_OPERATION_AND_CONTENT",
+      "status": "passed"
+    },
+    {
+      "code": "AUDIT_MODULE",
+      "status": "passed"
+    },
+    {
+      "code": "LEGACY_ROWS_UNCHANGED",
+      "status": "passed"
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700101",
+      "radicadoId": 994,
+      "stateId": 275,
+      "taskId": 1092,
+      "retained": true,
+      "finalState": 1
+    },
+    {
+      "radicado": "2600456700102",
+      "radicadoId": 995,
+      "stateId": 276,
+      "taskId": 1093,
+      "finalState": 0,
+      "retained": true
+    }
+  ],
+  "unexpectedDifferences": [
+    {
+      "table": "plantilla",
+      "field": "id_tipo_flujo_workflow",
+      "legacyNull": false,
+      "modernNull": true,
+      "legacyType": "number",
+      "modernType": "object"
+    },
+    {
+      "table": "respuesta",
+      "field": "ID_RUTA_WF",
+      "legacyNull": true,
+      "modernNull": false,
+      "legacyType": "object",
+      "modernType": "number"
+    },
+    {
+      "table": "respuesta",
+      "field": "id_usuario_gestion_propietario",
+      "legacyNull": true,
+      "modernNull": false,
+      "legacyType": "object",
+      "modernType": "number"
+    },
+    {
+      "table": "estado_DA",
+      "field": "estado",
+      "legacyNull": false,
+      "modernNull": false,
+      "legacyType": "number",
+      "modernType": "number"
+    },
+    {
+      "table": "estado_DA",
+      "field": "log_error_wf_asing",
+      "legacyNull": true,
+      "modernNull": false,
+      "legacyType": "object",
+      "modernType": "string"
+    },
+    {
+      "table": "estado_workflow",
+      "field": "Duracion_Inicio_Seleccion",
+      "legacyNull": true,
+      "modernNull": false,
+      "legacyType": "object",
+      "modernType": "number"
+    },
+    {
+      "table": "estado_workflow",
+      "field": "ESTADO_ACTIVIDA_MODULO_RAD",
+      "legacyNull": false,
+      "modernNull": false,
+      "legacyType": "number",
+      "modernType": "number"
+    }
+  ],
+  "expectedDifferences": [
+    {
+      "table": "plantilla",
+      "field": "id_Radicado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "plantilla",
+      "field": "Consecutivo_Rad",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "plantilla",
+      "field": "Consecutivo_CodBarra",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "plantilla",
+      "field": "Fecha_Radicado",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "plantilla",
+      "field": "PLACA",
+      "reason": "Diferencia declarada de entrada moderna; dato reutilizado de la prueba 0098."
+    },
+    {
+      "table": "plantilla",
+      "field": "TipoRadicado",
+      "reason": "Diferencia declarada de entrada moderna; dato reutilizado de la prueba 0098."
+    },
+    {
+      "table": "plantilla",
+      "field": "IdTipoRadicado",
+      "reason": "Diferencia declarada de entrada moderna; dato reutilizado de la prueba 0098."
+    },
+    {
+      "table": "registro_general",
+      "field": "id_registro_general_radicado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "registro_general",
+      "field": "id_Radicado_plantilla",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "registro_general",
+      "field": "Consecutivo_Rad",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "registro_general",
+      "field": "Consecutivo_CodBarra",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "respuesta",
+      "field": "ID_RESPUESTA_RADICADO",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "respuesta",
+      "field": "RADICADO",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "respuesta",
+      "field": "ID_TAREA_WF",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "respuesta",
+      "field": "FECHA_REGISTRO",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "respuesta",
+      "field": "TipoRadicado",
+      "reason": "Diferencia declarada de entrada moderna; dato reutilizado de la prueba 0098."
+    },
+    {
+      "table": "respuesta",
+      "field": "IdTipoRadicado",
+      "reason": "Diferencia declarada de entrada moderna; dato reutilizado de la prueba 0098."
+    },
+    {
+      "table": "estado_DA",
+      "field": "id_estado_radicado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "estado_DA",
+      "field": "id_radicado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "estado_DA",
+      "field": "consecutivo_radicado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "estado_DA",
+      "field": "fecha_registro",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "estado_DA",
+      "field": "id_tarea_workflow",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "auditoria",
+      "field": "id_tran",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "auditoria",
+      "field": "DATE_TRANS",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "auditoria",
+      "field": "ID_RESPUESTA_RADICADO",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "auditoria",
+      "field": "CAMPOS",
+      "reason": "Texto de auditoría del nuevo evento; estructura y referencia comprobadas por separado."
+    },
+    {
+      "table": "auditoria",
+      "field": "IP_TRANS",
+      "reason": "Origen técnico HTTP local del nuevo evento."
+    },
+    {
+      "table": "auditoria",
+      "field": "HORA_REGISTRO",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "inicio_workflow",
+      "field": "id_Tarea",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "inicio_workflow",
+      "field": "Fecha_Ini_Workflow",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "estado_workflow",
+      "field": "id_Estado",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "estado_workflow",
+      "field": "Inicio_Tareas_Workflow_id_Tarea",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "estado_workflow",
+      "field": "Fecha_Inicio",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "estado_workflow",
+      "field": "Fecha_Seleccion",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    },
+    {
+      "table": "datos_dinamicos_workflow",
+      "field": "ID_DAT",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "datos_dinamicos_workflow",
+      "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "datos_dinamicos_workflow",
+      "field": "RADICADO",
+      "reason": "Identificador/consecutivo nuevo; integridad cruzada comprobada por separado."
+    },
+    {
+      "table": "datos_dinamicos_workflow",
+      "field": "FECHARADICADO",
+      "reason": "Otro evento de alta; coherencia del instante moderno comprobada por separado."
+    }
+  ],
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "reason": "Modern required field, reused from earlier successful modern E2E 2600456700098; legacy does not use this field."
+    },
+    {
+      "field": "PLACA",
+      "reason": "Required dynamic field in current template; existing value reused from earlier successful modern E2E 2600456700098. Missing in legacy reference, so equality is not claimed for this field."
+    }
+  ],
+  "inputProvenance": {
+    "referenceRadicado": "2600456700100",
+    "reusedModernFixture": "2600456700098",
+    "payloadSha256": "c75ff5482ecc9cd4bbc211177f27e1e36bc87d84ef6604df432c2018758807be",
+    "inputFileSha256": "4a4cffc0e574436e1ea5642394c26d23127ba93c4b24885fabbc7ad390a68472",
+    "selection": "Reuses TipoRadicado and existing PLACA from the earlier successful modern E2E under the request for a real positive comparison; not a claim of user-selected values."
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "a976806eeec229018a2fb97500478af5a9536695529ffa2681414497accedcaa"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "57074b653afe0540534a28ce88410281bfa5acaa3d3028e29ba4c81b0450223a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "b1f061355213b7f33f7d277913e4d42c6669abcf1f8c957ed7e939918b2b5460"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "9763bae0b1cbefb1194a5780303abafe8783ac200a88bd9cb760581c10089820"
+    }
+  ],
+  "provenance": [
+    {
+      "repository": "MiApp.Repository",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "workingTree": "uncommitted expansion checked by source hashes",
+      "assemblySha256": "23f2c532838c808fa53018026fd229d2f2b7275e2e6f8aee577d736915c14a4d"
+    },
+    {
+      "repository": "MiApp.Services",
+      "baseCommit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "workingTree": "uncommitted expansion checked by source hashes",
+      "assemblySha256": "c26c01dbf4de3f19427f55af5334bfb5e69928488186ca7f0056b696975dc0cc"
+    }
+  ],
+  "harnessSha256": "ff346b39a318a59430442334d1191b4b931f8ee298ba9c8eea4c35692e8257a4",
+  "apiAssemblySha256": "78fcdfb5d9d02531997d4dfd73f391675941b9e5e7e53d3b487969ca0fe6d5ed",
+  "routeName": "CONTABILIDADCCV",
+  "legacySnapshot": {
+    "daCapturedAtUtc": "2026-11-01T15:54:48.156Z",
+    "wfCapturedAtUtc": "2026-11-01T15:57:02.728Z",
+    "daSha256": "e959bd7f87fbbfadfa38d0b223ef2a089a8fce4a6069e9c9b9f4ce219232bd67",
+    "wfSha256": "e32648afbc3a2fb4b2f94da990e302d5cf141bd3316999f0850159495a176092"
+  },
+  "legacyLiveBeforeSha256": "c7ab3dea5e82713322538e14d183adbdfb65c62e8b01ba295736368c2e5ab947",
+  "phase": "completed",
+  "httpCalls": [
+    {
+      "operation": "create-first",
+      "httpStatus": 200,
+      "success": true,
+      "errorCodes": [],
+      "validationFields": []
+    },
+    {
+      "operation": "reject-second-while-active",
+      "httpStatus": 400,
+      "success": false,
+      "errorCodes": [
+        "RADICACION_REGISTRO_ACTIVE_EXISTS"
+      ],
+      "validationFields": [
+        "estado"
+      ]
+    },
+    {
+      "operation": "send-own-record-to-pending",
+      "httpStatus": 200,
+      "success": true
+    },
+    {
+      "operation": "create-after-pending",
+      "httpStatus": 200,
+      "success": true,
+      "errorCodes": [],
+      "validationFields": []
+    }
+  ],
+  "comparedTables": [
+    {
+      "table": "plantilla",
+      "legacyColumns": 41,
+      "modernColumns": 41
+    },
+    {
+      "table": "registro_general",
+      "legacyColumns": 7,
+      "modernColumns": 7
+    },
+    {
+      "table": "respuesta",
+      "legacyColumns": 59,
+      "modernColumns": 59
+    },
+    {
+      "table": "estado_DA",
+      "legacyColumns": 12,
+      "modernColumns": 12
+    },
+    {
+      "table": "auditoria",
+      "legacyColumns": 12,
+      "modernColumns": 12
+    },
+    {
+      "table": "inicio_workflow",
+      "legacyColumns": 5,
+      "modernColumns": 5
+    },
+    {
+      "table": "estado_workflow",
+      "legacyColumns": 18,
+      "modernColumns": 18
+    },
+    {
+      "table": "datos_dinamicos_workflow",
+      "legacyColumns": 17,
+      "modernColumns": 17
+    }
+  ],
+  "legacyLiveAfterSha256": "c7ab3dea5e82713322538e14d183adbdfb65c62e8b01ba295736368c2e5ab947",
+  "capturedAtUtc": "2026-11-02T22:55:39.050Z"
+}

@@ -1,0 +1,47 @@
+{
+  "capturedAtUtc": "2026-11-05T14:22:45.047Z",
+  "mode": "Post-completion read-only verification, no HTTP",
+  "recipient": [
+    {
+      "idU_suario": 179,
+      "login_Usuario": "auxiliardos.contratacion",
+      "Nombre_Usuario": "Angel Perez Sotomayor",
+      "Grupos_Workflow_Id_Grupo": 85,
+      "ESTADO_USUARIO": 1
+    }
+  ],
+  "states": [
+    {
+      "id_Estado": 2796,
+      "Inicio_Tareas_Workflow_id_Tarea": 1114,
+      "Id_Actividad": 91,
+      "Id_Usuario": 137,
+      "Fecha_Seleccion": "2026-11-04 15:39:56.000000",
+      "Fecha_Fin": "2026-11-05 09:20:21.000000",
+      "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+      "ID_FLUJO_TRABAJO": 22,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 170
+    },
+    {
+      "id_Estado": 2797,
+      "Inicio_Tareas_Workflow_id_Tarea": 1114,
+      "Id_Actividad": 130,
+      "Id_Usuario": 179,
+      "Fecha_Seleccion": null,
+      "Fecha_Fin": null,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+      "ID_FLUJO_TRABAJO": 22,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 179
+    }
+  ],
+  "idempotency": [
+    {
+      "id_terminacion_idempotencia": 26,
+      "estado": "COMPLETED",
+      "id_estado_cerrado": 2796,
+      "id_tarea_sucesora": 2797,
+      "id_log_workflow": 163,
+      "radicacion_actualizada": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "issueKey": "SCRUM-487",
+  "decision": "D-07",
+  "requirement": "RQ-06",
+  "status": "preflight_blocked",
+  "startedAtUtc": "2026-11-05T15:25:34.471Z",
+  "authorization": "Usuario autorizó tareas, implementación y E2E: fixture nuevo con alta y dos envíos; sin reparar0128.",
+  "environment": "Production",
+  "http": [],
+  "checks": [],
+  "limitations": [
+    "No browser navigation",
+    "Explicit selection preparation for a new owned state; no modern selection endpoint",
+    "External email disabled only for own process",
+    "0128/2797 preserved, not repaired"
+  ],
+  "preflight": {
+    "actorGestion": 141,
+    "actorWorkflow": 137,
+    "recipientManagement": 141,
+    "recipientWorkflow": 137,
+    "effectiveActivity": 91,
+    "configuredVirtualActivity": 130,
+    "flow": 22,
+    "node": 179,
+    "connectors": [
+      258,
+      272
+    ]
+  },
+  "protected0128Before": "8449a8673ec9411b2bfcb0342589508243f6fa5ec03281bcdc718ecc480f52b1",
+  "inputSha256": "173efa4f83d3c0df6bd807fe4d969557b0ec1e500e4ef59b2abcf1472f288910",
+  "failureCode": "CONTROLLED_FAILURE_DETAILS_PRIVATE"
+}

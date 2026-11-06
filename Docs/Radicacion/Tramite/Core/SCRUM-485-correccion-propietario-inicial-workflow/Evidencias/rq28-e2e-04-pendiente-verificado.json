@@ -1,0 +1,97 @@
+{
+  "atUtc": "2026-11-05T23:49:12.141Z",
+  "scrum": "SCRUM-485",
+  "case": "ambos",
+  "radicado": "2600456700138",
+  "readOnly": true,
+  "userStatement": "enviado a pendiente",
+  "transitionAttributedTo": "Usuario; agente verifica mediante SELECT, sin POST de pendiente",
+  "stateDA": 310,
+  "estado": 1,
+  "documento": 1031,
+  "workflowTask": 1123,
+  "activeCount": 0,
+  "beforeGroupsSha256": "410fec3bbf0a3e29c418fc9aea9ea7596caa15dcc8930eb77309f3a21f20cfe5",
+  "afterGroupsSha256": "410fec3bbf0a3e29c418fc9aea9ea7596caa15dcc8930eb77309f3a21f20cfe5",
+  "changedStateFields": [
+    "estado"
+  ],
+  "checks": [
+    {
+      "code": "ESTADO_DA_UNICO310",
+      "passed": true
+    },
+    {
+      "code": "PENDIENTE1_CONFIRMADO",
+      "passed": true
+    },
+    {
+      "code": "MISMO_DOCUMENTO1031_Y_TAREA1123",
+      "passed": true
+    },
+    {
+      "code": "MISMO_RADICADOR27_PLANTILLA67",
+      "passed": true
+    },
+    {
+      "code": "MODALIDAD_RELACIONADO3_INTERNA2",
+      "passed": true
+    },
+    {
+      "code": "EXPEDIENTE647_CONSERVADO",
+      "passed": true
+    },
+    {
+      "code": "RELACION6_CONSERVADA",
+      "passed": true
+    },
+    {
+      "code": "CONTEXTO_DOCUMENTAL_Y_WORKFLOW_CONSERVADO",
+      "passed": true
+    },
+    {
+      "code": "CERO_ACTIVOS_RADICADOR27_PLANTILLA67",
+      "passed": true
+    },
+    {
+      "code": "CUATRO_CASOS_PENDIENTES_CON_VINCULOS",
+      "passed": true
+    },
+    {
+      "code": "SOLO_CAMBIO_ESTADO_DA",
+      "passed": true
+    }
+  ],
+  "status": "pending_confirmed",
+  "matrixStates": [
+    {
+      "id_estado_radicado": 307,
+      "consecutivo_radicado": "2600456700135",
+      "id_radicado": 1028,
+      "id_tarea_workflow": 1120,
+      "estado": 1
+    },
+    {
+      "id_estado_radicado": 308,
+      "consecutivo_radicado": "2600456700136",
+      "id_radicado": 1029,
+      "id_tarea_workflow": 1121,
+      "estado": 1
+    },
+    {
+      "id_estado_radicado": 309,
+      "consecutivo_radicado": "2600456700137",
+      "id_radicado": 1030,
+      "id_tarea_workflow": 1122,
+      "estado": 1
+    },
+    {
+      "id_estado_radicado": 310,
+      "consecutivo_radicado": "2600456700138",
+      "id_radicado": 1031,
+      "id_tarea_workflow": 1123,
+      "estado": 1
+    }
+  ],
+  "noFurtherRegistrationsAuthorized": true
+}

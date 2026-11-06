@@ -1,0 +1,77 @@
+{
+  "status": "local_git_transport_verified_adoption_pending",
+  "recordedAtUtc": "2026-11-06T13:52:51.628Z",
+  "packagePath": ".tmp\\s485int-1793966973998\\traspaso-versionado",
+  "manifest": {
+    "path": ".tmp/s485int-1793966973998/traspaso-versionado/manifest.json",
+    "sha256": "624d654c43f631510bbf790d3203b9d9dfdd8de94fb75f238af8bf6bc38e5855"
+  },
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "base": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "tree": "ec999016676da7718916766407977cd71ba16a16",
+      "bundle": {
+        "path": "bundles/MiApp.Models.bundle",
+        "sha256": "65001a5214364adca22dda39d4b9183a10eb9da24f2eb823fcab4599218fc50c"
+      },
+      "commits": 1,
+      "importedIntoNewBareRepository": true
+    },
+    {
+      "repo": "MiApp.Repository",
+      "base": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "tree": "aa8987c6ef40509f6570cac20182235bd3b36f14",
+      "bundle": {
+        "path": "bundles/MiApp.Repository.bundle",
+        "sha256": "a82707803428e8ad10df756bf1390fa8ab9fb01052fad7ac1263e5b5d00f8b60"
+      },
+      "commits": 2,
+      "importedIntoNewBareRepository": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "base": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "tree": "5042b2f19f4063fda41745fca67c0ee66c2e626e",
+      "bundle": {
+        "path": "bundles/MiApp.Services.bundle",
+        "sha256": "e60a712e0d42c2b9e606c874280bc0a47ade61b63efcfeeb0ba98495b1c3745c"
+      },
+      "commits": 2,
+      "importedIntoNewBareRepository": true
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "base": "e4966c48ac128829115641b125c008ce0600d237",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "tree": "7d22b3dbfde1ffa75b1605bef544e0b43e405c1b",
+      "bundle": {
+        "path": "bundles/DocuArchi.Api.bundle",
+        "sha256": "2de7f9958110a187af042546034e14392259b68ba4789fa464cca610ceaff8dc"
+      },
+      "commits": 1,
+      "importedIntoNewBareRepository": true
+    },
+    {
+      "repo": "DocuArchiCore",
+      "base": "73799db70a1b85a2ea342975cd805649dbbb47ef",
+      "head": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+      "tree": "205f6b53a24dec664c0fc2a841496059bdc52a7b",
+      "bundle": {
+        "path": "bundles/DocuArchiCore.bundle",
+        "sha256": "7d419130cf1177299238ff0044a16c95ffd93131d031c7a8944a7b05a13ff3c1"
+      },
+      "commits": 2,
+      "importedIntoNewBareRepository": true
+    }
+  ],
+  "documentsCopiedSeparately": true,
+  "reactModified": false,
+  "originalBranchesOrIndicesChanged": false,
+  "published": false,
+  "progress": "156/159",
+  "acceptance": "blocked_external_consumer_fix_and_final_integration"
+}

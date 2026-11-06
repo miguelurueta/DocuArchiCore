@@ -1,0 +1,1797 @@
+{
+  "capturedAtUtc": "2026-11-03T00:06:33.827Z",
+  "status": "confirmed_legacy_reference_comparison_with_nonidentical_inputs",
+  "readOnly": true,
+  "reference": {
+    "radicado": "2600466700106",
+    "provenance": "Explicitly supplied by user as registered in the old repository"
+  },
+  "modern": "2600496700105",
+  "currentRecords": [
+    {
+      "radicado": "2600466700106",
+      "radicadoId": 999,
+      "generalId": 1172,
+      "radicacionStateId": 280,
+      "radicacionState": 1,
+      "radicacionLinkedTask": 1097,
+      "taskIds": [
+        1097
+      ],
+      "workflowStateId": 2768,
+      "workflowOwner": 137,
+      "workflowActivity": 91,
+      "workflowFlowId": 22,
+      "workflowFlowNode": 170,
+      "workflowMarker": 1,
+      "selected": false,
+      "templateFlag": 7,
+      "dynamicId": 878
+    },
+    {
+      "radicado": "2600496700105",
+      "radicadoId": 998,
+      "generalId": 1171,
+      "radicacionStateId": 279,
+      "radicacionState": 1,
+      "radicacionLinkedTask": 1096,
+      "taskIds": [
+        1096
+      ],
+      "workflowStateId": 2767,
+      "workflowOwner": 137,
+      "workflowActivity": 91,
+      "workflowFlowId": 22,
+      "workflowFlowNode": 91,
+      "workflowMarker": 0,
+      "selected": true,
+      "templateFlag": 7,
+      "dynamicId": 877,
+      "number": "2600496700105"
+    }
+  ],
+  "comparedTables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 41,
+      "columns": [
+        {
+          "field": "id_Radicado",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "Destinatario_Externo_id_Dest_Ext",
+          "classification": "different_form_input",
+          "legacy": 136,
+          "modern": 32
+        },
+        {
+          "field": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "classification": "equal",
+          "legacy": 190,
+          "modern": 190
+        },
+        {
+          "field": "Usuario_Radicador_id_usuario",
+          "classification": "equal",
+          "legacy": 27,
+          "modern": 27
+        },
+        {
+          "field": "System_Plantilla_Radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Fecha_Radicado",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Documento",
+          "classification": "different_form_input",
+          "legacy": "2023-04-22",
+          "modern": "2019-10-07"
+        },
+        {
+          "field": "Descripcion_Documento",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "Numero_Folios",
+          "classification": "different_form_input",
+          "legacy": 2,
+          "modern": 1
+        },
+        {
+          "field": "Flag_Flow",
+          "classification": "equal",
+          "legacy": 7,
+          "modern": 7
+        },
+        {
+          "field": "Estado_Radicado",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Destinatario_Cor",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "Remitente_Cor",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "IDENTIFICACION_REMITENTE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "Anexos_Cor",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 15
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "Asunto",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 20
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "Expediente",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "id_Expediente",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Codigo_Sede",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Id_Imagen",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Nombre_Gabinete",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Estado_Leido",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "CITARADICADO",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "FECHALIMITERESPUESTA",
+          "classification": "equal",
+          "legacy": "2026-12-14",
+          "modern": "2026-12-14"
+        },
+        {
+          "field": "Id_area_remit_dest_interno",
+          "classification": "different_form_input",
+          "legacy": 46,
+          "modern": 49
+        },
+        {
+          "field": "Area_remit_dest_interno",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 18
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 14
+          }
+        },
+        {
+          "field": "Tipo_radicado_plantilla",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "CARGO_DESTINATARIO",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 68
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 18
+          }
+        },
+        {
+          "field": "GRUPOSOCIAL",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "GRUPOETNICO",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "MEDIORECEPCION",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 18
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 13
+          }
+        },
+        {
+          "field": "NOMBREPETICIONA",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "tipo_doc_entrante_id_tipo_doc_entrante",
+          "classification": "equal",
+          "legacy": 298,
+          "modern": 298
+        },
+        {
+          "field": "CODIGOCLIENTE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 5
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 5
+          }
+        },
+        {
+          "field": "PERIODOFACTURA",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "id_tipo_flujo_workflow",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "PLACA",
+          "classification": "declared_modern_input_difference",
+          "legacy": null,
+          "modern": {
+            "valueOmitted": true,
+            "length": 3
+          }
+        },
+        {
+          "field": "TipoRadicado",
+          "classification": "declared_modern_input_difference",
+          "legacy": "NO DEFINIDO",
+          "modern": "INTERNA"
+        },
+        {
+          "field": "IdTipoRadicado",
+          "classification": "declared_modern_input_difference",
+          "legacy": 0,
+          "modern": 2
+        }
+      ]
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 7,
+      "columns": [
+        {
+          "field": "id_registro_general_radicado",
+          "classification": "new_record_identity",
+          "legacy": 1172,
+          "modern": 1171
+        },
+        {
+          "field": "System_Plantilla_Radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "Nombre_plantilla_radicado",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 11
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 11
+          }
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Flag_Flow",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        }
+      ]
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "comparedColumns": 0,
+      "columns": []
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 12,
+      "columns": [
+        {
+          "field": "id_estado_radicado",
+          "classification": "new_record_identity",
+          "legacy": 280,
+          "modern": 279
+        },
+        {
+          "field": "system_plantilla_radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "id_radicado",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "consecutivo_radicado",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "fecha_registro",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "estado",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "remitente",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "id_usuario_radicado",
+          "classification": "equal",
+          "legacy": 27,
+          "modern": 27
+        },
+        {
+          "field": "id_tarea_workflow",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+          "classification": "equal",
+          "legacy": 298,
+          "modern": 298
+        },
+        {
+          "field": "tipo_plantilla_radicado",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "log_error_wf_asing",
+          "classification": "null_vs_empty_no_error",
+          "legacy": null,
+          "modern": {
+            "valueOmitted": true,
+            "length": 0
+          }
+        }
+      ]
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "comparedColumns": 0,
+      "columns": []
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 5,
+      "columns": [
+        {
+          "field": "id_Tarea",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "Rutas_Workflow_id_Ruta",
+          "classification": "equal",
+          "legacy": 9,
+          "modern": 9
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Flag_sistema",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Id_Dat_Ext",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        }
+      ]
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 18,
+      "columns": [
+        {
+          "field": "id_Estado",
+          "classification": "new_record_identity",
+          "legacy": 2768,
+          "modern": 2767
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta",
+          "classification": "equal",
+          "legacy": 9,
+          "modern": 9
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "Id_Actividad",
+          "classification": "equal",
+          "legacy": 91,
+          "modern": 91
+        },
+        {
+          "field": "Id_Usuario",
+          "classification": "equal",
+          "legacy": 137,
+          "modern": 137
+        },
+        {
+          "field": "Fecha_Inicio",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "classification": "preserved_modern_selection_policy",
+          "legacy": null,
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Fin",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Duracion_Inicio_Seleccion",
+          "classification": "preserved_modern_selection_policy",
+          "legacy": null,
+          "modern": 0
+        },
+        {
+          "field": "Duracion_Seleccion_Fin",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Estado_Prioridad",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Estado_Tarea",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ID_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "ID_ACTIVIDAD_FLUJO_TRABAJO",
+          "classification": "confirmed_wrong_flow_node",
+          "legacy": 170,
+          "modern": 91
+        },
+        {
+          "field": "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ESTADO_RECUPERACION_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ESTADO_ACTIVIDA_MODULO_RAD",
+          "classification": "known_initial_marker_difference",
+          "legacy": 1,
+          "modern": 0
+        },
+        {
+          "field": "TOTAL_DURACION_ACTIVIDAD",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        }
+      ]
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 17,
+      "columns": [
+        {
+          "field": "ID_DAT",
+          "classification": "new_record_identity",
+          "legacy": 878,
+          "modern": 877
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "ID_GABINETE",
+          "classification": "equal",
+          "legacy": 13,
+          "modern": 13
+        },
+        {
+          "field": "ID_IMAGEN",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "RADICADO",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "FECHARADICADO",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 07:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "BENEFICIARIO",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "FECHAVENCIMIENTO",
+          "classification": "equal",
+          "legacy": "2026-12-14",
+          "modern": "2026-12-14"
+        },
+        {
+          "field": "TRAMITE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "FLUJO_INTERNO_WF",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "IDENTIFICACION",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "ASUNTO",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 20
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "FLUJO_TRABAJO_WF",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "estado_modulo_radicado",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "estado_tramite",
+          "classification": "equal",
+          "legacy": "Por tramitar",
+          "modern": "Por tramitar"
+        },
+        {
+          "field": "SUBTOTAL",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "SUBTOTALES",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        }
+      ]
+    }
+  ],
+  "comparedOriginalFailure": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 41,
+      "columns": [
+        {
+          "field": "id_Radicado",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "Destinatario_Externo_id_Dest_Ext",
+          "classification": "different_form_input",
+          "legacy": 136,
+          "modern": 32
+        },
+        {
+          "field": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "classification": "equal",
+          "legacy": 190,
+          "modern": 190
+        },
+        {
+          "field": "Usuario_Radicador_id_usuario",
+          "classification": "equal",
+          "legacy": 27,
+          "modern": 27
+        },
+        {
+          "field": "System_Plantilla_Radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Fecha_Radicado",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Documento",
+          "classification": "different_form_input",
+          "legacy": "2023-04-22",
+          "modern": "2019-10-07"
+        },
+        {
+          "field": "Descripcion_Documento",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "Numero_Folios",
+          "classification": "different_form_input",
+          "legacy": 2,
+          "modern": 1
+        },
+        {
+          "field": "Flag_Flow",
+          "classification": "review_required",
+          "legacy": 7,
+          "modern": 2
+        },
+        {
+          "field": "Estado_Radicado",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Destinatario_Cor",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "Remitente_Cor",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "IDENTIFICACION_REMITENTE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "Anexos_Cor",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 15
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "Asunto",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 20
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "Expediente",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "id_Expediente",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Codigo_Sede",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Id_Imagen",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Nombre_Gabinete",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Estado_Leido",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "CITARADICADO",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "FECHALIMITERESPUESTA",
+          "classification": "equal",
+          "legacy": "2026-12-14",
+          "modern": "2026-12-14"
+        },
+        {
+          "field": "Id_area_remit_dest_interno",
+          "classification": "different_form_input",
+          "legacy": 46,
+          "modern": 49
+        },
+        {
+          "field": "Area_remit_dest_interno",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 18
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 14
+          }
+        },
+        {
+          "field": "Tipo_radicado_plantilla",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "CARGO_DESTINATARIO",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 68
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 18
+          }
+        },
+        {
+          "field": "GRUPOSOCIAL",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "GRUPOETNICO",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "MEDIORECEPCION",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 18
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 13
+          }
+        },
+        {
+          "field": "NOMBREPETICIONA",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "tipo_doc_entrante_id_tipo_doc_entrante",
+          "classification": "equal",
+          "legacy": 298,
+          "modern": 298
+        },
+        {
+          "field": "CODIGOCLIENTE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 5
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 5
+          }
+        },
+        {
+          "field": "PERIODOFACTURA",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "id_tipo_flujo_workflow",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "PLACA",
+          "classification": "declared_modern_input_difference",
+          "legacy": null,
+          "modern": {
+            "valueOmitted": true,
+            "length": 3
+          }
+        },
+        {
+          "field": "TipoRadicado",
+          "classification": "declared_modern_input_difference",
+          "legacy": "NO DEFINIDO",
+          "modern": "INTERNA"
+        },
+        {
+          "field": "IdTipoRadicado",
+          "classification": "declared_modern_input_difference",
+          "legacy": 0,
+          "modern": 2
+        }
+      ]
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 7,
+      "columns": [
+        {
+          "field": "id_registro_general_radicado",
+          "classification": "new_record_identity",
+          "legacy": 1172,
+          "modern": 1171
+        },
+        {
+          "field": "System_Plantilla_Radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "Nombre_plantilla_radicado",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 11
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 11
+          }
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "Flag_Flow",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        }
+      ]
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "comparedColumns": 0,
+      "columns": []
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 12,
+      "columns": [
+        {
+          "field": "id_estado_radicado",
+          "classification": "new_record_identity",
+          "legacy": 280,
+          "modern": 279
+        },
+        {
+          "field": "system_plantilla_radicado_id_Plantilla",
+          "classification": "equal",
+          "legacy": 67,
+          "modern": 67
+        },
+        {
+          "field": "id_radicado",
+          "classification": "new_record_identity",
+          "legacy": 999,
+          "modern": 998
+        },
+        {
+          "field": "consecutivo_radicado",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "fecha_registro",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "estado",
+          "classification": "review_required",
+          "legacy": 1,
+          "modern": 0
+        },
+        {
+          "field": "remitente",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "id_usuario_radicado",
+          "classification": "equal",
+          "legacy": 27,
+          "modern": 27
+        },
+        {
+          "field": "id_tarea_workflow",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 0
+        },
+        {
+          "field": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+          "classification": "equal",
+          "legacy": 298,
+          "modern": 298
+        },
+        {
+          "field": "tipo_plantilla_radicado",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "log_error_wf_asing",
+          "classification": "null_vs_empty_no_error",
+          "legacy": null,
+          "modern": {
+            "valueOmitted": true,
+            "length": 0
+          }
+        }
+      ]
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "comparedColumns": 0,
+      "columns": []
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 5,
+      "columns": [
+        {
+          "field": "id_Tarea",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "Rutas_Workflow_id_Ruta",
+          "classification": "equal",
+          "legacy": 9,
+          "modern": 9
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Flag_sistema",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "Id_Dat_Ext",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        }
+      ]
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 18,
+      "columns": [
+        {
+          "field": "id_Estado",
+          "classification": "new_record_identity",
+          "legacy": 2768,
+          "modern": 2767
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta",
+          "classification": "equal",
+          "legacy": 9,
+          "modern": 9
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "Id_Actividad",
+          "classification": "equal",
+          "legacy": 91,
+          "modern": 91
+        },
+        {
+          "field": "Id_Usuario",
+          "classification": "equal",
+          "legacy": 137,
+          "modern": 137
+        },
+        {
+          "field": "Fecha_Inicio",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 19:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "classification": "preserved_modern_selection_policy",
+          "legacy": null,
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "Fecha_Fin",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Duracion_Inicio_Seleccion",
+          "classification": "preserved_modern_selection_policy",
+          "legacy": null,
+          "modern": 0
+        },
+        {
+          "field": "Duracion_Seleccion_Fin",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "Estado_Prioridad",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "Estado_Tarea",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ID_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "ID_ACTIVIDAD_FLUJO_TRABAJO",
+          "classification": "confirmed_wrong_flow_node",
+          "legacy": 170,
+          "modern": 91
+        },
+        {
+          "field": "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ESTADO_RECUPERACION_FLUJO_TRABAJO",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "ESTADO_ACTIVIDA_MODULO_RAD",
+          "classification": "known_initial_marker_difference",
+          "legacy": 1,
+          "modern": 0
+        },
+        {
+          "field": "TOTAL_DURACION_ACTIVIDAD",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        }
+      ]
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "comparedColumns": 17,
+      "columns": [
+        {
+          "field": "ID_DAT",
+          "classification": "new_record_identity",
+          "legacy": 878,
+          "modern": 877
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "classification": "new_record_identity",
+          "legacy": 1097,
+          "modern": 1096
+        },
+        {
+          "field": "ID_GABINETE",
+          "classification": "equal",
+          "legacy": 13,
+          "modern": 13
+        },
+        {
+          "field": "ID_IMAGEN",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "RADICADO",
+          "classification": "new_record_identity",
+          "legacy": "2600466700106",
+          "modern": "2600496700105"
+        },
+        {
+          "field": "FECHARADICADO",
+          "classification": "different_registration_event",
+          "legacy": "2026-11-02 07:04:09.000000",
+          "modern": "2026-11-02 18:52:51.000000"
+        },
+        {
+          "field": "BENEFICIARIO",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 37
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 37
+          }
+        },
+        {
+          "field": "FECHAVENCIMIENTO",
+          "classification": "equal",
+          "legacy": "2026-12-14",
+          "modern": "2026-12-14"
+        },
+        {
+          "field": "TRAMITE",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 29
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 29
+          }
+        },
+        {
+          "field": "FLUJO_INTERNO_WF",
+          "classification": "equal",
+          "legacy": 1,
+          "modern": 1
+        },
+        {
+          "field": "IDENTIFICACION",
+          "classification": "equal",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 9
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 9
+          }
+        },
+        {
+          "field": "ASUNTO",
+          "classification": "different_form_input",
+          "legacy": {
+            "valueOmitted": true,
+            "length": 20
+          },
+          "modern": {
+            "valueOmitted": true,
+            "length": 2
+          }
+        },
+        {
+          "field": "FLUJO_TRABAJO_WF",
+          "classification": "equal",
+          "legacy": 22,
+          "modern": 22
+        },
+        {
+          "field": "estado_modulo_radicado",
+          "classification": "equal",
+          "legacy": 0,
+          "modern": 0
+        },
+        {
+          "field": "estado_tramite",
+          "classification": "equal",
+          "legacy": "Por tramitar",
+          "modern": "Por tramitar"
+        },
+        {
+          "field": "SUBTOTAL",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        },
+        {
+          "field": "SUBTOTALES",
+          "classification": "equal",
+          "legacy": null,
+          "modern": null
+        }
+      ]
+    }
+  ],
+  "comparedPopulatedColumns": 100,
+  "inputDifferences": [
+    {
+      "field": "Fecha_Documento",
+      "legacy": "2023-04-22",
+      "modern": "2019-10-07"
+    },
+    {
+      "field": "Numero_Folios",
+      "legacy": 2,
+      "modern": 1
+    },
+    {
+      "field": "Destinatario_Externo_id_Dest_Ext",
+      "legacy": 136,
+      "modern": 32
+    },
+    {
+      "field": "Id_area_remit_dest_interno",
+      "legacy": 46,
+      "modern": 49
+    },
+    {
+      "field": "IdTipoRadicado",
+      "legacy": 0,
+      "modern": 2
+    },
+    {
+      "field": "Asunto",
+      "legacy": {
+        "valueOmitted": true,
+        "length": 20
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 2
+      }
+    },
+    {
+      "field": "Anexos_Cor",
+      "legacy": {
+        "valueOmitted": true,
+        "length": 15
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 2
+      }
+    },
+    {
+      "field": "MEDIORECEPCION",
+      "legacy": {
+        "valueOmitted": true,
+        "length": 18
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "field": "PLACA",
+      "legacy": null,
+      "modern": {
+        "valueOmitted": true,
+        "length": 3
+      }
+    }
+  ],
+  "sameCoreConfiguration": true,
+  "configuration": [
+    {
+      "id_Tipo_Doc_Entrante": 298,
+      "Descripcion_Doc": "FACTURA CONTRATACION SERVICIO",
+      "requiere_respuesta": 0,
+      "activo_modulo_respuesta": 0,
+      "util_tipo_modulo_envio": 2,
+      "id_ruta": 9,
+      "ID_WF_FLUJOS_TRABAJO": null,
+      "numero_dias_vence": 30
+    }
+  ],
+  "configuredInitialActivities": [
+    {
+      "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO": 170,
+      "listado_actividades_workflow_Id_Actividad": 91,
+      "ID_USUARIO_WORKFLOW": 0,
+      "ACTIVIDAD_INICIO": 1,
+      "wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO": 22
+    }
+  ],
+  "changesToModernRecordAfterFailedAttempt": [
+    {
+      "table": "RAD_GESTION",
+      "field": "Flag_Flow",
+      "atFailedApiAttempt": 2,
+      "now": 7
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "estado",
+      "atFailedApiAttempt": 0,
+      "now": 1
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "id_tarea_workflow",
+      "atFailedApiAttempt": 0,
+      "now": 1096
+    }
+  ],
+  "changeAttribution": "Changes occurred after the captured failed API attempt. This comparison only reads; actor, mechanism and exact intervening time were not established.",
+  "consecutiveExplanation": {
+    "implementedPattern": "yy + area.PadLeft(4) + plantilla.PadLeft(2) + contador.PadLeft(5)",
+    "legacyArea": 46,
+    "modernArea": 49,
+    "source": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:1028",
+    "classification": "Area/recipient input differs; the different prefix is not asserted as a generation defect."
+  },
+  "sources": {
+    "snapshotSha256": "0b2cacce36d72684738eee493e1002760d5b997b07383faa16a65a3b382ca4a8",
+    "originalFailureSnapshotSha256": "4ab52b2e3c2612c1946bad6c8f41b47c4db03013b3f47f3b67f0511386d7e9e0"
+  },
+  "limits": [
+    "Original 0105 input was not identical to 0106; documentary and destination differences are not classified as application defects.",
+    "No POST, transition, termination or repair executed in this comparison.",
+    "Current 0105 linkage must not be attributed to the previously failed API call. Original first-failure state remains preserved separately.",
+    "0104 remains unconfirmed and is excluded as a validated old-repository baseline.",
+    "No new current preview call was made; HTTP 409 is the previously observed result for task 1096."
+  ],
+  "auxiliaryCounts": {
+    "DA": {
+      "capturedAtUtc": "2026-11-03T00:07:43.710Z",
+      "readOnly": true,
+      "alias": "DA",
+      "rows": [
+        {
+          "radicado": "2600466700106",
+          "relacionados": 0,
+          "relaciones_respuestas": 0,
+          "pqr": 0,
+          "anexos_respuesta": 0,
+          "log_radicados": 0,
+          "expediente_externo": 0,
+          "cierres": 0
+        },
+        {
+          "radicado": "2600496700105",
+          "relacionados": 0,
+          "relaciones_respuestas": 0,
+          "pqr": 0,
+          "anexos_respuesta": 0,
+          "log_radicados": 0,
+          "expediente_externo": 0,
+          "cierres": 0
+        }
+      ]
+    },
+    "WF": {
+      "capturedAtUtc": "2026-11-03T00:07:43.819Z",
+      "readOnly": true,
+      "alias": "WF",
+      "rows": [
+        {
+          "radicado": "2600466700106",
+          "log_estados": 0,
+          "log_workflow": 0,
+          "pendientes_workflow": 0,
+          "gestion_tarea": 0
+        },
+        {
+          "radicado": "2600496700105",
+          "log_estados": 0,
+          "log_workflow": 0,
+          "pendientes_workflow": 0,
+          "gestion_tarea": 0
+        }
+      ]
+    }
+  },
+  "confirmedFindings": [
+    {
+      "code": "FLOW_INITIAL_NODE_MAPPING_WRONG_ID",
+      "legacyNode": 170,
+      "modernNode": 91,
+      "expectedNode": 170,
+      "status": "confirmed_against_user_supplied_legacy_record"
+    },
+    {
+      "code": "RADICATION_BINDING_REQUIRES_NONEXISTENT_RESPONSE",
+      "status": "confirmed_against_successful_legacy_record_without_response",
+      "description": "Confirmed legacy 0106 has no response/audit, but has a committed task link and template flag 7. Original modern 0105 POST returned HTTP 400 and left its task link zero/flag 2. Later changes to 0105 do not demonstrate success of that original API call."
+    },
+    {
+      "code": "RADICATION_INITIAL_MARKER_ALLOWS_ENLACE_INBOX",
+      "legacyMarker": 1,
+      "modernMarker": 0,
+      "status": "known_open_issue_reconfirmed"
+    }
+  ]
+}

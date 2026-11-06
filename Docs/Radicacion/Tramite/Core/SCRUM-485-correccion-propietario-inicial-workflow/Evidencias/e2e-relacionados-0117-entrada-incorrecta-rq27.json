@@ -1,0 +1,327 @@
+{
+  "status": "failed",
+  "scope": "RQ-27: alta relacionada real TUTELAS3 y comparación con legacy0116",
+  "environment": "Production",
+  "checks": [
+    {
+      "code": "REFERENCIA_LEGACY_UNICA",
+      "passed": true
+    },
+    {
+      "code": "HIJO_EXISTENTE_975",
+      "passed": true
+    },
+    {
+      "code": "CONFIGURACION_TUTELAS",
+      "passed": true
+    },
+    {
+      "code": "CONFIGURACION_RELACIONADO3_DISPONIBLE",
+      "passed": true
+    },
+    {
+      "code": "SIN_ACTIVO_INCOMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_LEGACY_COMPLETA",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Services",
+      "passed": true
+    },
+    {
+      "code": "ACTOR_REAL_LUZ_141",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_inexistente",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_SIN_ESCRITURAS_inexistente",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_cruzado",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_SIN_ESCRITURAS_cruzado",
+      "passed": true
+    },
+    {
+      "code": "ALTA_HTTP_200",
+      "passed": true
+    },
+    {
+      "code": "ALTA_PROPIA_UNICA",
+      "passed": true
+    },
+    {
+      "code": "ESTADO_DA_UNICO",
+      "passed": true
+    },
+    {
+      "code": "TAREA_WORKFLOW_CREADA",
+      "passed": true
+    },
+    {
+      "code": "UNA_FILA_EN_NUEVE_GRUPOS",
+      "passed": true
+    },
+    {
+      "code": "TIPO_RELACIONADO3",
+      "passed": true
+    },
+    {
+      "code": "PADRE_COMPLETO",
+      "passed": true
+    },
+    {
+      "code": "HIJO_RESUELTO975",
+      "passed": true
+    },
+    {
+      "code": "PARAMETROS_DOCUMENTALES_COMPARABLES",
+      "passed": false
+    }
+  ],
+  "http": [
+    {
+      "operation": "inexistente",
+      "status": 400,
+      "success": false,
+      "codes": [
+        "RADICACION_RELACION_NOT_FOUND"
+      ],
+      "requestId": "0HNPPUM5R3BVK:00000003"
+    },
+    {
+      "operation": "cruzado",
+      "status": 400,
+      "success": false,
+      "codes": [
+        "RADICACION_RELACION_INCONSISTENT"
+      ],
+      "requestId": "0HNPPUM5R3BVK:00000004"
+    },
+    {
+      "operation": "alta-relacionada",
+      "status": 200,
+      "success": true,
+      "codes": []
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600496700117",
+      "radicadoId": 1010,
+      "retained": true,
+      "stateId": 290,
+      "taskId": 1104,
+      "finalState": 0,
+      "relationId": 2
+    }
+  ],
+  "uploads": 0,
+  "closures": 0,
+  "pendingOperations": 0,
+  "referenceBeforeSha256": "570f17ede69bc3d2eaaa20f62c70984c5b851d59cf48f8b5e1bbccff1d5fe103",
+  "countersBefore": {
+    "Consecutivo_Rad": "116",
+    "Consecutivo_CodBarra": "116"
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c"
+    }
+  ],
+  "inputPolicy": {
+    "source": "Valores persistidos del legacy0116; usuario confirma cambio posterior a TUTELAS.",
+    "typeId": 3,
+    "documentDate": "2026-10-29",
+    "dueDate": "2026-11-04",
+    "relatedChild": "2600576700082",
+    "childIdsSubmitted": 0,
+    "tipoRadicado": {
+      "IdTipoRadicado": 2,
+      "TipoRadicacion": "INTERNA",
+      "source": "Valor válido reutilizado del fixture moderno anterior; legacy conserva NO DEFINIDO/0, diferencia explícita."
+    },
+    "screenshotDueDateUsed": false,
+    "placa": {
+      "legacyEmpty": true,
+      "modernSource": "Valor del fixture moderno ya probado, necesario por validación obligatoria; independiente de TipoRadicado."
+    }
+  },
+  "phase": "single-positive-registration",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ra_entr_relacion_radicados",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1
+    }
+  ],
+  "formComparison": [
+    {
+      "field": "Descripcion_Documento",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Fecha_Documento",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Numero_Folios",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Destinatario_Cor",
+      "equal": false,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Remitente_Cor",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "IDENTIFICACION_REMITENTE",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Anexos_Cor",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "Asunto",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "FECHALIMITERESPUESTA",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "GRUPOSOCIAL",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "GRUPOETNICO",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "MEDIORECEPCION",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "NOMBREPETICIONA",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "CODIGOCLIENTE",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "PERIODOFACTURA",
+      "equal": true,
+      "explicitFixtureDifference": false
+    },
+    {
+      "field": "PLACA",
+      "equal": false,
+      "explicitFixtureDifference": true
+    },
+    {
+      "field": "id_tipo_flujo_workflow",
+      "equal": true,
+      "explicitFixtureDifference": false
+    }
+  ],
+  "failure": "REL485_PARAMETROS_DOCUMENTALES_COMPARABLES",
+  "capturedAtUtc": "2026-11-03T21:59:14.375Z"
+}

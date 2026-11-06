@@ -1,0 +1,97 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "status": "negative_matrix_verified_with_explicit_pending_fixture_and_frontend",
+  "reviewedAtUtc": "2026-11-06T10:48:11.255Z",
+  "matrix": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-resumen.json",
+    "sha256": "52f29475f03256cd97062058d672785177675a34e8ad4cde315c611722042926"
+  },
+  "documentaryValidation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-matriz-negativa.json",
+    "sha256": "72b7c44f1e2e855e036863d62c85c001ca98b4444de5ef2532bf5e307a7a902e",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-rq28-negatives/documentacion-matriz-negativa.json",
+    "status": "passed",
+    "symbols": 517,
+    "diagrams": 4,
+    "useCases": 11,
+    "sourceDigest": "603a6000eb510f5c31d27df1e739d3c94cc44bddd1769698698992ddbb5c444b",
+    "limits": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ]
+  },
+  "completedGuard": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-reenvio-bloqueado.json",
+    "sha256": "eaa9743e34c98ec40b207904f1406a51fc836eb6189b9dbb4a05e5c5aa0b0724",
+    "command": "node Tools/e2e-agent/run-scrum485-modalidad-negative-matrix.cjs --current-test-db",
+    "exitCode": 1,
+    "expectedRejection": true,
+    "launchedCases": 0,
+    "conclusion": "La primera guarda existente bloquea la matriz antes de crear procesos de caso; no hay login, consultas ni POST."
+  },
+  "frontendHandoff": {
+    "prompt": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+      "sha256": "07e6db390681c21e2d7e3b9fd4f841dcdef4f193f6b66e7812b6f2969eac4f1d"
+    },
+    "textualReview": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-prompt-frontend-revision-actualizada.json",
+      "sha256": "c54a31b6e514698874d91e88e7a85a8249158d49a5af436cfb1f023db319a5c1"
+    },
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+    "status": "prepared_implementation_not_authorized",
+    "inspectedConsumers": [
+      {
+        "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts",
+        "sha256": "ecc784c135e3df38197e15f4c83c972964aa0254791d928fed13f00eeac752ab"
+      },
+      {
+        "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/hooks/useRegistrarRadicacion.ts",
+        "sha256": "b09e0fde8b066593110c91d8c95f37fb6e50f5f43ebba14329089c07bd663190"
+      }
+    ],
+    "observations": [
+      "Mapper mantiene copia de tipoRadicadoId a IdTipoPlantillaRdicado.",
+      "Dos fallbacks de plantillaId mantienen el codigo de modalidad como fuente."
+    ],
+    "limits": [
+      "Prompt-review valida instrucciones textuales, no implementacion ni comportamiento frontend.",
+      "Restriccion del usuario: no editar React hasta autorizacion expresa."
+    ]
+  },
+  "unchangedApiEvidenceReferences": 24,
+  "readabilityPriorResult": {
+    "status": "passed",
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-tras-corregir-failure.json",
+    "sha256": "56711b100817db6efdd2c9a1a188a5548d459796fd856a42b1c8aaeabe435d10",
+    "members": 132,
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-solicitud-final.json -Verify"
+  },
+  "newProductionCode": false,
+  "broadFunctionalTestsRepeated": false,
+  "openspec": {
+    "command": "openspec.cmd validate scrum-485-radicacion-coreecion-propietario-workflo",
+    "status": "valid",
+    "exitCode": 0
+  },
+  "tasks": {
+    "complete": 150,
+    "total": 159,
+    "pending": [
+      "10.5",
+      "10.6",
+      "20.5",
+      "30.8",
+      "30.9",
+      "30.10",
+      "30.11",
+      "30.13",
+      "30.16"
+    ]
+  },
+  "publicationAuthorized": false,
+  "limits": [
+    "Sin fixture no activo, aceptacion/UI y commits/revision de integracion no se aprueba30.13,30.16 ni20.5.",
+    "Siete rechazos adicionales con126controles; un caso no ejecutado. No es cobertura universal del endpoint ni del catalogo."
+  ]
+}

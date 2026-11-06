@@ -1,0 +1,44 @@
+{
+  "provenance": {
+    "source": "user_supplied_browser_network_capture",
+    "requestUrl": "http://localhost:5173/api/radicacion/estados/302/politica-terminacion",
+    "method": "GET",
+    "httpStatus": 200,
+    "remoteAddress": "[::1]:5173",
+    "captureTime": null,
+    "backendProcessVersion": null,
+    "note": "Browser observations supplied by the user. No new request or business mutation executed by the coordinator. Port5173 identifies the frontend/proxy, not the backend process version."
+  },
+  "body": {
+    "success": true,
+    "message": "OK",
+    "data": {
+      "PolicyVersion": "1.0",
+      "Mode": "WorkflowConnectorSelection",
+      "Action": {
+        "Key": "select-workflow-transition",
+        "Label": "Enviar a flujo",
+        "RequiresConfirmation": false,
+        "ConfirmationMessage": null
+      },
+      "Workflow": {
+        "TaskId": "1116",
+        "TokenVersion": 2801,
+        "TransitionsPreviewUri": "/api/workflow/tareas/1116/transiciones",
+        "ManagedDestinationPreview": null
+      },
+      "NextAction": null
+    },
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ok",
+      "RequestId": "0HNPS0EOR8SOO:00000001",
+      "ResponseVersion": "1.0",
+      "RetryAfterMs": null,
+      "Metadata": null
+    },
+    "errors": []
+  }
+}

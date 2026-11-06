@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "status": "bounded_backend_incremental_review_complete_final_integration_pending",
+  "reviewedAtUtc": "2026-11-06T11:37:22.337Z",
+  "completedTasks": [
+    "30.13",
+    "30.16"
+  ],
+  "scope": "Ejecucion tecnica de matriz y revision incremental backend sobre snapshots/checkpoints locales; integracion funcional final en20.5.",
+  "matrix": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-tecnico-matriz.json",
+    "sha256": "a8f1d98d02c11b58f869dbff5a9ec4c785d71d2e7476aed7ffcb41d1576ddffa"
+  },
+  "isolatedValidation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-aislada.json",
+    "sha256": "69b7e79051951cd525f607cab6156952a69f8b871f3102e498d5a594038eb0ec"
+  },
+  "documentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-integracion-aislada-final.json",
+    "sha256": "a35f52c21d107ebd61251e840aa0806955b59f0d2ed634038f1024dcffaeb61e",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-rq28-negatives/documentacion-integracion-aislada-final.json",
+    "status": "passed",
+    "symbols": 517,
+    "diagrams": 4,
+    "useCases": 11
+  },
+  "previousApiReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-api-error-review-anterior-aislado.json",
+    "sha256": "4228b1f419dd99b28a87da9ccfdf439be4dc457413cd88648755ad00a3775da3"
+  },
+  "previousFindings": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-hallazgos-antes-revision-incremental.json",
+    "sha256": "85caeec63163fe7c6cca11f4da93d79036d0aa8494acc321e2d10acba4cfbb78"
+  },
+  "externalFrontend": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-frontend-cierre-externo-usuario.json",
+    "sha256": "2b35a863c284828d8307bf3556e9007376614cec6022a73a25429b852d0c3587"
+  },
+  "taskProgress": {
+    "complete": 156,
+    "total": 159,
+    "pending": [
+      "10.5",
+      "10.6",
+      "20.5"
+    ]
+  },
+  "overallArchitectureStatus": "pending",
+  "publicationApproved": false,
+  "limits": [
+    "No aprobacion humana o UI inferida: informes E2E originales se conservan.",
+    "Checkpoints locales en clones, sin push ni cambios de ramas/indices originales; paquete Core documental de publicacion aun no completado.",
+    "Procedencia/publicacion de consumidor compatible SCRUM487 sin vincular al plan final; no degradar marcador1.",
+    "No se reutiliza cache SCRUM451 como evidencia SCRUM485 ni se marca full_reconstruct del checkout principal."
+  ]
+}

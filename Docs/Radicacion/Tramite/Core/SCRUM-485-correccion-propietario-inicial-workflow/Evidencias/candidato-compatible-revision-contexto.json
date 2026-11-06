@@ -1,0 +1,17 @@
+{
+  "originalReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-06T10:25:01.029Z",
+    "sourceDigest": "603a6000eb510f5c31d27df1e739d3c94cc44bddd1769698698992ddbb5c444b",
+    "explanation": "Revisión incremental RQ-28: 27 archivos y 517 símbolos de Services/Repository; se añade el resolvedor privado, se contrasta su orden tras ambos validadores y se distingue clave funcional de modalidad. Se conservan las descripciones previas y se actualizan secuencia, inventario y UC-10/UC-11. Revalidación posterior a restaurar Failure: las fuentes de este alcance conservan sus hashes; solo cambió la DLL de referencia MiApp.Services tras compilar y superar13pruebas de RadicationCompletionPolicyTests. Se comprobó el inventario candidato de517símbolos y la restauración exacta del archivo ajeno al alta; no se alteró la factory ni el contrato HTTP. La validación estructural no demuestra fidelidad conductual integral ni aceptación UI; límites globales en45 y corrección documentada en46.",
+    "pending": []
+  },
+  "candidateReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-06T12:28:17.185Z",
+    "sourceDigest": "c051dadd09995ab961bd3d2f347c9e09159b63911b1bbfd420bdcce9aefdb452",
+    "explanation": "Revisión incremental RQ-28: 27 archivos y 517 símbolos de Services/Repository; se añade el resolvedor privado, se contrasta su orden tras ambos validadores y se distingue clave funcional de modalidad. Se conservan las descripciones previas y se actualizan secuencia, inventario y UC-10/UC-11. Revalidación posterior a restaurar Failure: las fuentes de este alcance conservan sus hashes; solo cambió la DLL de referencia MiApp.Services tras compilar y superar13pruebas de RadicationCompletionPolicyTests. Se comprobó el inventario candidato de517símbolos y la restauración exacta del archivo ajeno al alta; no se alteró la factory ni el contrato HTTP. La validación estructural no demuestra fidelidad conductual integral ni aceptación UI; límites globales en45 y corrección documentada en46. Revision del contexto candidato485+487: fuentes comparadas contra primarias sin diferencias de texto normalizado; inventario existente conservado (517 simbolos). Se contrasta preparacion del marcador0/1, rechazo pendiente, transicion DA0a2 y continuidad; referencias recompiladas del paquete Release y ASP.NET10.0.12 dentro de clones. Pruebas conjuntas873PASS/una omitida y LEG133 identificadas aparte. Esta renovacion de referencias no aprueba aceptacion global, UI ni publicacion.",
+    "pending": []
+  },
+  "config": ".tmp\\s485int-1793966973998\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\documentation-local.json"
+}

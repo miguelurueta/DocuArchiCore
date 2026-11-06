@@ -1,0 +1,249 @@
+{
+  "capturedAtUtc": "2026-11-03T00:00:01.094Z",
+  "status": "failed_real_e2e_with_committed_partial_rows",
+  "case": {
+    "typeId": 298,
+    "typeName": "FACTURA CONTRATACION SERVICIO",
+    "templateId": 67,
+    "flowId": 22,
+    "flowName": "FACTURA CONTRATO SERVICIO",
+    "expectedFlowNode": 170,
+    "actorActivity": 91,
+    "actorWorkflow": 137,
+    "requiresResponse": 0,
+    "reference": "2600496700104",
+    "referenceIdentification": "Found in local database by matching screenshot fields; not a newly created record by this harness."
+  },
+  "attempt": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-flujo-22-alta-fallida-2026-11-02.json",
+    "sha256": "50bbd015d1a48ddfe1ba71fa60b2bb1da4e4d4e86fb8682207fe987e41d67714",
+    "command": "node Tools/e2e-agent/run-scrum485-flow.cjs --live --current-test-db",
+    "http": [
+      {
+        "operation": "register",
+        "status": 400,
+        "success": false,
+        "codes": [
+          "RADICACION_VINCULO_WORKFLOW_FALLIDO"
+        ]
+      }
+    ]
+  },
+  "inspection": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-flujo-22-inspeccion-2026-11-02.json",
+    "sha256": "2b924658315740ff37ffb97e0735f4161d442a682a2fb9adbf550311c856b2dd",
+    "command": "node Tools/e2e-agent/run-scrum485-flow.cjs --live --current-test-db --inspect-only",
+    "passed": 16,
+    "failed": [
+      {
+        "code": "RADICATION_STATE_LINKS_COMMITTED_WORKFLOW",
+        "status": "failed",
+        "detail": {
+          "expected": 1096,
+          "actual": 0
+        }
+      },
+      {
+        "code": "FLOW_NODE_IS_REGISTERED_INITIAL_NODE",
+        "status": "failed",
+        "detail": {
+          "expected": 170,
+          "actual": 91
+        }
+      },
+      {
+        "code": "INITIAL_RADICATION_MARKER_EXCLUDES_WORKFLOW_INBOX",
+        "status": "failed",
+        "detail": {
+          "expected": 1,
+          "actual": 0
+        }
+      },
+      {
+        "code": "TEMPLATE_AND_GENERAL_FLAGS",
+        "status": "failed"
+      },
+      {
+        "code": "FLOW_CONNECTOR_PREVIEW_AVAILABLE",
+        "status": "failed"
+      }
+    ],
+    "http": [
+      {
+        "operation": "preview-flow-connectors",
+        "status": 409,
+        "success": false,
+        "codes": [
+          "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE"
+        ],
+        "diagnostic": {},
+        "requestId": "bb189e4d1f0067d4d75eba8a4fb252fb"
+      }
+    ]
+  },
+  "persisted": {
+    "radicado": "2600496700105",
+    "radicadoId": 998,
+    "radicacionStateId": 279,
+    "radicacionState": 0,
+    "radicacionLinkedTask": 0,
+    "templateFlag": 2,
+    "workflowTask": 1096,
+    "workflowState": 2767,
+    "persistedFlowNode": 91,
+    "activityMarker": 0,
+    "retained": true
+  },
+  "tableCounts": [
+    {
+      "table": "RAD_GESTION",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 41
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 7
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "reference": 0,
+      "failedModern": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 12
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "reference": 0,
+      "failedModern": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 5
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 18
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "reference": 1,
+      "failedModern": 1,
+      "comparedColumns": 17
+    }
+  ],
+  "legacyUnchanged": true,
+  "findings": [
+    {
+      "code": "RADICATION_BINDING_REQUIRES_NONEXISTENT_RESPONSE",
+      "severity": "BLOCKER",
+      "status": "confirmed",
+      "description": "The procedure creates response/audit only when requiere_respuesta=1, but binding unconditionally requires responseRows.Count==1. This legitimate module-2 workflow case requires no response and the binding fails after DA and Workflow commits.",
+      "sources": [
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+          "sha256": "7e03abbd002cffbfd6dd90fad004ec5ffa256a8a0656e9c246197ab2c394ae67",
+          "lines": [
+            22
+          ]
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+          "sha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1",
+          "lines": [
+            147
+          ]
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "b1f061355213b7f33f7d277913e4d42c6669abcf1f8c957ed7e939918b2b5460",
+          "lines": [
+            646,
+            658
+          ]
+        }
+      ],
+      "correctionDirection": "Derive whether response is required from validated server configuration. Allow its absence only when not required, retain uniqueness and cross-binding checks, and confirm state/task/template marker in the existing DA binding transaction. Do not create a fictitious response to bypass the guard."
+    },
+    {
+      "code": "FLOW_INITIAL_NODE_MAPPING_WRONG_ID",
+      "severity": "BLOCKER",
+      "status": "confirmed",
+      "description": "ID_ACTIVIDAD_FLUJO_TRABAJO persists generic activity 91 instead of initial flow registration/node 170. Flow 22 has initial node 170 and no node with primary key 91. The legacy stores 170; real preview returns 409 configuration incomplete.",
+      "sources": [
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "b1f061355213b7f33f7d277913e4d42c6669abcf1f8c957ed7e939918b2b5460",
+          "lines": [
+            1319
+          ]
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Workflow/Flujo/SolicitaDatosActividadInicioFlujoRepository.cs",
+          "sha256": "8d34ef8eeff594da65d10a2e1e03b9d6c4e54e8eceed07d8ad453429decfaa47",
+          "lines": [
+            61
+          ]
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+          "sha256": "35826e5e8af9e78358a16a9e4be4d2b99055f89f569d719fa5ffb8e445fc3685",
+          "lines": [
+            89
+          ]
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+          "sha256": "0436e5e0f148361a54475b0fea2aff5a845f1f99b39b5e18e41d3892e066932c",
+          "lines": [
+            92
+          ]
+        },
+        {
+          "repo": "DocuArchiNet",
+          "path": "radicador/ClassRadicador.vb",
+          "sha256": "3ab0fe4e048bb44ce2b270d948820f9e47ac1e2d5271298244fc1ffa97e3f0fc",
+          "lines": [
+            1830
+          ]
+        },
+        {
+          "repo": "DocuArchiNet",
+          "path": "workflow/Class_flujo_trabajo_workflow.vb",
+          "sha256": "beb8cc384acfff82489d87f2343491279c01ce1037f428cf3ba9b64a8c01b156",
+          "lines": [
+            5880
+          ]
+        }
+      ],
+      "correctionDirection": "Use IdRegistroActividadFlujoTrabajo for the flow node, retaining actor group activity for Id_Actividad and existing owner rules. Update tests that currently expect generic IdActividadFlujoTrabajo in this parameter."
+    }
+  ],
+  "knownOpenFinding": "RADICATION_INITIAL_MARKER_ALLOWS_ENLACE_INBOX",
+  "limitations": [
+    "One registration POST failed; the subsequent run performed read-only inspection and GET preview, not another POST.",
+    "No termination, connector selection/execution, pending transition or repair was performed on the failed fixture.",
+    "Real reference 0104 unchanged; 0105 remains active in DA with task link zero and a separately committed WF task 1096.",
+    "No application logic, template configuration, date rules or historical records were modified for this case.",
+    "Remaining tipo_tramite=1 profiles are not certified; this failed case is not acceptance of the configuration matrix."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "typo_corrected_and_verified",
+  "reviewedAtUtc": "2026-11-06T10:26:10.818Z",
+  "source": {
+    "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+    "sha256": "6186ec1c779e0943b983b8e5e7ac1912951e4ad82cf003d704c58d3e57b5c558",
+    "restoredToHead": true,
+    "calls": 13,
+    "declaration": "Failure"
+  },
+  "correction": "Restaurar exclusivamente Fail93ure a Failure; el archivo productivo vuelve exactamente a HEAD.",
+  "applicability": {
+    "LEG": "Restauracion del miembro historico: sin diff productivo final. Verificacion global incremental vuelve a132miembros aprobados.",
+    "ERR": "Sin cambio de factory, contrato HTTP, mensajes o manejo de errores; evidencia de alta preservada.",
+    "DOC": "Fuentes documentadas intactas; DLL de referencia Services cambio tras compilar. Inventario517 y contraste conservados; sourceDigest actualizado y validado."
+  },
+  "tests": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~RadicationCompletionPolicyTests --logger \"trx;LogFileName=correccion-failure.trx\" --results-directory .tmp/scrum485-rq28-negatives/test-results --verbosity quiet",
+    "exitCode": 0,
+    "buildExecuted": true,
+    "restore": false,
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "rawTrx": {
+      "path": ".tmp/scrum485-rq28-negatives/test-results/correccion-failure.trx",
+      "sha256": "734ea87d1c1851b687ff50ed0478ac9c364e05fe2aed3e89bb2b719c5d891a10"
+    },
+    "source": {
+      "path": "tests/TramiteDiasVencimiento.Tests/RadicationCompletionPolicyTests.cs",
+      "sha256": "65b629a634e44f98d6479a5c2c265e3fb00ffecf676b8129014170d128ac240f"
+    }
+  },
+  "readability": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-tras-corregir-failure.json",
+    "sha256": "56711b100817db6efdd2c9a1a188a5548d459796fd856a42b1c8aaeabe435d10",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-solicitud-final.json -Verify",
+    "status": "passed",
+    "members": 132,
+    "findings": []
+  },
+  "documentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-tras-corregir-failure.json",
+    "sha256": "ef42c754403e2c1f1acb6981277b12ae0f02a6e76750d4d426f2b402e872441b",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-rq28-negatives/documentacion-correccion-failure-final.json",
+    "status": "passed",
+    "symbols": 517,
+    "diagrams": 4,
+    "useCases": 11,
+    "sourceDigest": "603a6000eb510f5c31d27df1e739d3c94cc44bddd1769698698992ddbb5c444b",
+    "limits": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ]
+  },
+  "documentationInitialAttempt": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-correccion-failure-intento-inicial.json",
+    "sha256": "3d42b0cbc8d47e01e85249ce8ca37bc82807a9947337ae72e1e22d2f0d960cfb",
+    "status": "failed",
+    "reason": "Cambio de DLL Services invalido sourceDigest de referencias. Contraste revisado y validacion repetida; no es PASS."
+  },
+  "historicalBlockedReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-retoma-negativa.json",
+    "sha256": "05f7ef9de278ce7f306f010bcc3b42fe0c26182b12e6fd710af593975f6e6b03"
+  },
+  "remainingTasks": 9,
+  "publicationAuthorized": false,
+  "newBusinessRegistrations": 0,
+  "frontendChanged": false
+}

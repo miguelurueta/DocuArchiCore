@@ -1,0 +1,70 @@
+{
+  "capturedAtUtc": "2026-11-04T12:39:08.953Z",
+  "status": "pending",
+  "reason": "RQ-27 backend, E2E corregida0118 y aceptación del usuario completos. Se conservan cinco pendientes globales:10.5,10.6,19.4,20.5 y22.4. Sin publicación.",
+  "pending": [
+    "Remaining configuration profiles with user",
+    "Review residual legacy differences and their consumers, especially Workflow marker and NULL/zero representations",
+    "Final integral review and commits before any publication",
+    "Resolve initial Radicación activity marker discrepancy for ENLASE with termination compatibility",
+    "Implement and accept Prompt 18 before activating marker 1 in initial Radicación registration; see document 16.",
+    "Correct binding for legitimate workflows without response, preserving validation and partial-commit diagnostics",
+    "Correct persisted initial flow node ID and independently verify preview",
+    "Correct and rerun with identical inputs from confirmed legacy 0106; current 0105 became linked/pending after the captured failed attempt, not by this comparison",
+    "Refine correction scope for pending task creation and preserve the existing valid-response path; execute post-change regressions and equivalent real E2E"
+  ],
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "code": "ROUTE_SELECTION_FIRST_ACTIVE",
+      "message": "Existing pre-registration chooses first active route by id_Ruta ASC, not tipo_doc_entrante.id_ruta. Current comparable case has only route 9 and matches; general configuration matrix remains pending, no routing change applied."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "EXPANSION_CONFIGURATION_MATRIX_PENDING",
+      "message": "Positive E2E executed for tramite 3/template 67; remaining configurations and residual legacy differences require review. No full parity or universal regression claim."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "RADICATION_INITIAL_MARKER_ALLOWS_ENLACE_INBOX",
+      "message": "The actual activity 91 is ENLASE. ClassListandoTareas does not apply estado_modulo_radicado=0 for ENLASE and requires activity marker zero. Both new rows satisfy its base user/waiting predicates; legacy 0100 does not. Modern correspondence inbox still excludes both new rows because Fecha_Seleccion is non-null. Do not conflate the two queues.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-tablas-legacy-vs-moderno-2026-11-02.json",
+      "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json"
+    },
+    {
+      "severity": "INFO",
+      "code": "RESPONSE_AUDIT_LEGACY_DATE_PROJECTION_INCOMPLETE",
+      "message": "Full shared timestamp is now persisted in HORA_REGISTRO. Direct legacy projection passed in real registration 0103; historical rows unchanged.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/correccion-fecha-auditoria-2026-11-02.json",
+      "status": "resolved_for_new_registrations"
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "RADICATION_BINDING_REQUIRES_NONEXISTENT_RESPONSE",
+      "message": "The procedure creates response/audit only when requiere_respuesta=1, but binding unconditionally requires responseRows.Count==1. This legitimate module-2 workflow case requires no response and the binding fails after DA and Workflow commits.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-e2e-flujo-22-2026-11-02.json",
+      "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json"
+    },
+    {
+      "severity": "BLOCKER",
+      "code": "FLOW_INITIAL_NODE_MAPPING_WRONG_ID",
+      "message": "ID_ACTIVIDAD_FLUJO_TRABAJO persists generic activity 91 instead of initial flow registration/node 170. Flow 22 has initial node 170 and no node with primary key 91. The legacy stores 170; real preview returns 409 configuration incomplete.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-e2e-flujo-22-2026-11-02.json",
+      "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json"
+    },
+    {
+      "severity": "MAJOR",
+      "code": "FLOW_NODE_MAPPING_DUPLICATED_IN_PENDING_PROVISIONING",
+      "message": "Pending task creation also passes generic initial activity as flow node; code confirmed, complete creation branch not exercised by its four current provisioner unit tests. Reuse of an existing task must remain unchanged.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-riesgo-regresion-correcciones-flujo-2026-11-02.json"
+    }
+  ],
+  "codeReadabilityEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-expediente-2026-11-03.json",
+    "sha256": "5e1cec361051f6b25c4b4b611c64f1afb329c34befc3c993ad6c0ac463deae31",
+    "status": "passed",
+    "members": 68,
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum485-expediente/code-readability-request.json -Verify"
+  },
+  "scope": "Estado previo histórico; no es el dictamen vigente."
+}

@@ -1,0 +1,190 @@
+{
+    "scrum":  "SCRUM-485",
+    "requirement":  "RQ-28",
+    "atUtc":  "2026-11-05T23:45:22.3123037Z",
+    "status":  "four_positive_api_cases_and_all_pending_states_verified_integral_review_pending",
+    "scope":  "Four authorized real API registrations; no React edits, UI, uploads or termination",
+    "registrations":  4,
+    "checksArePerCaseNotUniqueAcrossMatrix":  true,
+    "sameSourceAndHarnessHashes":  true,
+    "harnessSha256":  "f8a6f1062b9ba64368ccb49b5179075692cd739efb2b23f547ab0db1ff794b15",
+    "cases":  [
+                  {
+                      "case":  "nuevo",
+                      "status":  "automatic_passed_user_acceptance_pending",
+                      "radicado":  "2600456700135",
+                      "documento":  1028,
+                      "stateDA":  307,
+                      "workflowTask":  1120,
+                      "modalityAsserted":  1,
+                      "expedienteId":  0,
+                      "relatedRadicado":  null,
+                      "checksPassed":  35,
+                      "postAttempts":  1,
+                      "http":  [
+                                   {
+                                       "operation":  "fecha-limite",
+                                       "status":  200,
+                                       "success":  true
+                                   },
+                                   {
+                                       "operation":  "registrar",
+                                       "status":  200,
+                                       "success":  true
+                                   }
+                               ],
+                      "report":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-nuevo.json",
+                      "sha256":  "fbaeb42765cf49f9357deeae76f732b0528b3a656ed26855202b5044ffbfbd78",
+                      "lastObserved":  {
+                                           "state":  1,
+                                           "atUtc":  "2026-11-05T23:10:29.915Z",
+                                           "evidence":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-pendiente-verificado.json",
+                                           "sha256":  "1b8282fa4b8e183b75a27de1cb1d07279888a505c5a28c4521a2c89f27f359e2"
+                                       }
+                  },
+                  {
+                      "case":  "anexo",
+                      "status":  "automatic_passed_user_acceptance_pending",
+                      "radicado":  "2600456700136",
+                      "documento":  1029,
+                      "stateDA":  308,
+                      "workflowTask":  1121,
+                      "modalityAsserted":  2,
+                      "expedienteId":  647,
+                      "relatedRadicado":  null,
+                      "checksPassed":  36,
+                      "postAttempts":  1,
+                      "http":  [
+                                   {
+                                       "operation":  "fecha-limite",
+                                       "status":  200,
+                                       "success":  true
+                                   },
+                                   {
+                                       "operation":  "registrar",
+                                       "status":  200,
+                                       "success":  true
+                                   }
+                               ],
+                      "report":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-anexo.json",
+                      "sha256":  "68950904698fd7d8adfd8cb40c1201bb2be3ff351471a8c9a5be94c4db500bfd",
+                      "lastObserved":  {
+                                           "state":  1,
+                                           "atUtc":  "2026-11-05T23:22:39.090Z",
+                                           "evidence":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-pendiente-verificado.json",
+                                           "sha256":  "d8d2797cc515a32f2e16db681cedfc83d87a5ee2462f81db3e14b07df6fe9fea"
+                                       }
+                  },
+                  {
+                      "case":  "relacionado",
+                      "status":  "automatic_passed_user_acceptance_pending",
+                      "radicado":  "2600456700137",
+                      "documento":  1030,
+                      "stateDA":  309,
+                      "workflowTask":  1122,
+                      "modalityAsserted":  3,
+                      "expedienteId":  0,
+                      "relatedRadicado":  "2600576700082",
+                      "checksPassed":  37,
+                      "postAttempts":  1,
+                      "http":  [
+                                   {
+                                       "operation":  "fecha-limite",
+                                       "status":  200,
+                                       "success":  true
+                                   },
+                                   {
+                                       "operation":  "registrar",
+                                       "status":  200,
+                                       "success":  true
+                                   }
+                               ],
+                      "report":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-relacionado.json",
+                      "sha256":  "6db912614a04c2884de80c26645334b23cd38757c405688ef98715a0d9f048d5",
+                      "lastObserved":  {
+                                           "state":  1,
+                                           "atUtc":  "2026-11-05T23:35:22.750Z",
+                                           "evidence":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-pendiente-verificado.json",
+                                           "sha256":  "cc3d70da91c0b72e54fac67bc8325207ef001e127864b44c20d772089473f3a7"
+                                       }
+                  },
+                  {
+                      "case":  "ambos",
+                      "status":  "automatic_passed_user_acceptance_pending",
+                      "radicado":  "2600456700138",
+                      "documento":  1031,
+                      "stateDA":  310,
+                      "workflowTask":  1123,
+                      "modalityAsserted":  3,
+                      "expedienteId":  647,
+                      "relatedRadicado":  "2600576700082",
+                      "checksPassed":  38,
+                      "postAttempts":  1,
+                      "http":  [
+                                   {
+                                       "operation":  "fecha-limite",
+                                       "status":  200,
+                                       "success":  true
+                                   },
+                                   {
+                                       "operation":  "registrar",
+                                       "status":  200,
+                                       "success":  true
+                                   }
+                               ],
+                      "report":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-ambos.json",
+                      "sha256":  "b0ac6ff2b58653f574d366a16a8412794abc0f575beaa641d0fba36a212a1e7f",
+                      "lastObserved":  {
+                                           "state":  1,
+                                           "atUtc":  "2026-11-05T23:49:12.141Z",
+                                           "evidence":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-pendiente-verificado.json",
+                                           "sha256":  "8fa90bf9d9a239f21d022f1cb244348a145ff289adc7bf07040a5b2a3114b153"
+                                       }
+                  }
+              ],
+    "remaining":  [
+                      "Final functional acceptance and integral SCRUM review",
+                      "30.7 error contract review",
+                      "30.14..30.16 integral checks",
+                      "Frontend handoff/UI outside current authorization",
+                      "20.5 and publication gates"
+                  ],
+    "latestMatrixStatesRead":  {
+                                   "evidence":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-pendiente-verificado.json",
+                                   "states":  [
+                                                  {
+                                                      "id_estado_radicado":  307,
+                                                      "consecutivo_radicado":  "2600456700135",
+                                                      "id_radicado":  1028,
+                                                      "id_tarea_workflow":  1120,
+                                                      "estado":  1
+                                                  },
+                                                  {
+                                                      "id_estado_radicado":  308,
+                                                      "consecutivo_radicado":  "2600456700136",
+                                                      "id_radicado":  1029,
+                                                      "id_tarea_workflow":  1121,
+                                                      "estado":  1
+                                                  },
+                                                  {
+                                                      "id_estado_radicado":  309,
+                                                      "consecutivo_radicado":  "2600456700137",
+                                                      "id_radicado":  1030,
+                                                      "id_tarea_workflow":  1122,
+                                                      "estado":  1
+                                                  },
+                                                  {
+                                                      "id_estado_radicado":  310,
+                                                      "consecutivo_radicado":  "2600456700138",
+                                                      "id_radicado":  1031,
+                                                      "id_tarea_workflow":  1123,
+                                                      "estado":  1
+                                                  }
+                                              ],
+                                   "atUtc":  "2026-11-05T23:49:12.141Z",
+                                   "sha256":  "8fa90bf9d9a239f21d022f1cb244348a145ff289adc7bf07040a5b2a3114b153",
+                                   "readOnly":  true
+                               },
+    "noFurtherRegistrationsAuthorized":  true,
+    "updatedAtUtc":  "2026-11-05T23:52:26.0590507Z"
+}

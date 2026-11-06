@@ -1,0 +1,94 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "recordedAtUtc": "2026-11-06T10:58:05.241Z",
+  "status": "http_production_mysql_isolated_inactive_passed",
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter FullyQualifiedName~ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida --logger \"trx;LogFileName=expediente-inactivo-sql.trx\" --results-directory .tmp/scrum485-rq28-negatives/test-results --verbosity quiet",
+  "launcher": {
+    "path": ".tmp/scrum485-rq28-negatives/probar-expediente-inactivo-sql.cjs",
+    "sha256": "89ee166e65a01862a7eb604c3999e603cda72e619a58e7017fabb0bd7b3e0013"
+  },
+  "test": {
+    "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+    "sha256": "aa1d341273f530e354f9da164bde9a118437309c75943c9d6045e8e62e1680f6"
+  },
+  "testSnapshot": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ExpedienteRelacionadoRadicacionMySqlTests-inactivo-http.cs.txt",
+    "sha256": "aa1d341273f530e354f9da164bde9a118437309c75943c9d6045e8e62e1680f6"
+  },
+  "fixtureFactory": {
+    "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+    "sha256": "008b76a67fd6e6eaf6bc6086bb649e1b2505344130117846b8ae2a97cae352f2"
+  },
+  "host": {
+    "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+    "sha256": "06268f3162c72e644c2f579009c8a5befc6b1ff8255590b0d7369d9999368f97"
+  },
+  "result": {
+    "exitCode": 0,
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "rawTrx": {
+      "path": ".tmp/scrum485-rq28-negatives/test-results/expediente-inactivo-sql.trx",
+      "sha256": "94ea1c1197cb192b842bfe2e8e4d4de50b82fa29f54ad3648f06a4aa6c9cbe97"
+    },
+    "testName": "ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida"
+  },
+  "scenarios": [
+    {
+      "id": 0,
+      "expectedHttp": 400,
+      "expectedCode": "RADICACION_EXPEDIENTE_REQUIRED",
+      "expectedDocumentRows": 0
+    },
+    {
+      "id": 90,
+      "expectedHttp": 200,
+      "expectedDocumentRows": 1,
+      "expectedCanonicalCode": "EXP-90"
+    },
+    {
+      "id": 91,
+      "expectedHttp": 400,
+      "expectedCode": "RADICACION_EXPEDIENTE_NOT_AVAILABLE",
+      "expectedDocumentRows": 0
+    }
+  ],
+  "assertions": [
+    "HTTP serializado en Production; data nulo y codigo/mensaje del rechazo.",
+    "RequestId y codigo iguales entre respuesta y evento; Stage validation.",
+    "Cero documento/general/estado DA y ambos consecutivos en0 para los rechazos.",
+    "Respuesta/auditoria en0 y expediente91 conserva estado0/codigoEXP-91 en todos los escenarios.",
+    "El caso valido conserva codigo canonico EXP-90, sin reflejar el texto no canonico del cliente en rechazos."
+  ],
+  "fixtureOwnership": {
+    "prefix": "scrum485_activos_<GUID>",
+    "databaseOverridden": true,
+    "cleanupNameValidated": true,
+    "businessDatabaseModified": false
+  },
+  "documentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-inactivo-sql.json",
+    "sha256": "2ed8edb18f5521da5aa0e723239d3547f4f2c58d96a84cbfae6a09eb3440035e",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-rq28-negatives/documentacion-inactivo-sql.json",
+    "status": "passed",
+    "symbols": 517,
+    "diagrams": 4,
+    "useCases": 11,
+    "sourceDigest": "603a6000eb510f5c31d27df1e739d3c94cc44bddd1769698698992ddbb5c444b"
+  },
+  "originalBusinessMatrixReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-matriz-negativa.json",
+    "sha256": "6030bd60a2cd1aa930063c1d0c1f64ccd095dc0a915162e9ebf19f7590eced92"
+  },
+  "limits": [
+    "Un test con tres escenarios, no tres tests independientes.",
+    "Autenticacion y dependencias preparatorias de prueba; servicio/repositorios/lector SQL reales.",
+    "Un alta valida en esquema aislado propio; ninguna fila DA/WF de negocio modificada.",
+    "E2E de expediente inactivo sobre datos de negocio actuales sigue no ejecutada; no se presenta como aprobada.",
+    "No reconstruccion total: solo compilacion del proyecto de pruebas usando referencias productivas existentes.",
+    "Sin cambios productivos C#, React, commits, publicacion, merge o Jira. Aceptacion/UI y revision/commits pendientes."
+  ]
+}

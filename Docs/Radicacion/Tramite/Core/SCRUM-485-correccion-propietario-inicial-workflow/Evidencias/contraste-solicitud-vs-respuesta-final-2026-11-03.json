@@ -1,0 +1,61 @@
+{
+  "capturedAtUtc": "2026-11-03T13:06:10.032Z",
+  "readOnly": true,
+  "config": [
+    {
+      "id_Tipo_Doc_Entrante": 6,
+      "util_tipo_modulo_envio": 3,
+      "requiere_respuesta": 1,
+      "activo_modulo_respuesta": 1
+    }
+  ],
+  "states": [
+    {
+      "consecutivo_radicado": "2600456700110",
+      "estado": 1,
+      "id_tarea_workflow": 0
+    },
+    {
+      "consecutivo_radicado": "2600456700111",
+      "estado": 1,
+      "id_tarea_workflow": 0
+    }
+  ],
+  "responses": [
+    {
+      "RADICADO": "2600456700110",
+      "ID_RESPUESTA_RADICADO": 742,
+      "ID_TAREA_WF": null,
+      "ID_RUTA_WF": null,
+      "ESTADO_RESPUESTA": 0,
+      "TieneFechaRespuesta": 0,
+      "TieneRadicadoRespuesta": 0,
+      "TieneDocumentoRespuesta": 0
+    },
+    {
+      "RADICADO": "2600456700111",
+      "ID_RESPUESTA_RADICADO": 743,
+      "ID_TAREA_WF": null,
+      "ID_RUTA_WF": null,
+      "ESTADO_RESPUESTA": 0,
+      "TieneFechaRespuesta": 0,
+      "TieneRadicadoRespuesta": 0,
+      "TieneDocumentoRespuesta": 0
+    }
+  ],
+  "audits": [
+    {
+      "RADICADO": "2600456700110",
+      "Total": 1
+    },
+    {
+      "RADICADO": "2600456700111",
+      "Total": 1
+    }
+  ],
+  "userStatement": "Para este tipo tramite no genera flujo workflow ni respuesta radicado.",
+  "interpretationStatus": "awaiting_distinction_between_initial_request_row_and_final_response_document",
+  "observation": "Both rows exist as unanswered requests; current config requires response. This observation is not business acceptance of request creation.",
+  "noCodeOrConfigurationChanges": true,
+  "responseRowsNotRemoved": true
+}

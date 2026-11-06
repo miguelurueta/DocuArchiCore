@@ -1,0 +1,105 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "local_scoped_commits_prepared_not_published",
+  "workspace": ".tmp\\s485iso-1793963781545",
+  "commits": [
+    {
+      "repo": "MiApp.Repository",
+      "baseSha": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "commitSha": "afa21edae0d92f4720dfa5f9962f7c1ff4516209",
+      "branch": "scrum-485-validacion-aislada",
+      "files": [
+        "Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs"
+      ],
+      "kind": "production_scope_checkpoint",
+      "path": ".tmp\\s485iso-1793963781545\\MiApp.Repository",
+      "patch": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-miapp-repository-aislado.patch",
+        "sha256": "95c9647603e663d2217d8942319aa89e9d4ea30107e95fc8789463967f877a8b"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "baseSha": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "commitSha": "e93e8e0b630556d54ab650d37e7fee67c8e73fbc",
+      "branch": "scrum-485-validacion-aislada",
+      "files": [
+        "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs"
+      ],
+      "kind": "production_scope_checkpoint",
+      "path": ".tmp\\s485iso-1793963781545\\MiApp.Services",
+      "patch": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-miapp-services-aislado.patch",
+        "sha256": "cbddb14d0e326a92d96f8eece1fe4ff73a87117ba7a569b9ebc602807b1b9cfb"
+      }
+    },
+    {
+      "repo": "DocuArchiCore",
+      "baseSha": "73799db70a1b85a2ea342975cd805649dbbb47ef",
+      "commitSha": "0cf02699fc0d5bf6474fd2ffe0abbd0376ee840c",
+      "branch": "scrum-485-validacion-aislada",
+      "files": [
+        "tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs"
+      ],
+      "kind": "test_source_checkpoint_not_complete_publication_package",
+      "path": ".tmp\\s485iso-1793963781545\\DocuArchiCore",
+      "patch": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-docuarchicore-aislado.patch",
+        "sha256": "5616da4ff33e04ed375742a99f6d208c595d4f3f4e2c14b6cc7093f8941197ac"
+      }
+    }
+  ],
+  "primaryChangedSinceSnapshot": [],
+  "pushed": false,
+  "sourceBytesIdenticalToTestedSnapshot": true,
+  "note": "Los commits se crean despues de las pruebas con los mismos bytes fuente; no se declara que el binario anterior incorpore sus nuevas etiquetas Git. Checkpoints locales, sin cambiar ramas/indices de los repos originales.",
+  "originalGitBranchesOrIndicesChanged": false
+}

@@ -1,0 +1,171 @@
+{
+  "scope": "Planning/documentation only; no implementation, Jira synchronization or new business records.",
+  "capturedAtUtc": "2026-11-05T12:02:39.341624+00:00",
+  "decision": "D-28",
+  "requirement": "RQ-28",
+  "tasks": {
+    "newPending": 16,
+    "small": 1,
+    "medium": 15,
+    "range": "30.1..30.16"
+  },
+  "policy": [
+    {
+      "expediente": false,
+      "related": false,
+      "mode": 1
+    },
+    {
+      "expediente": true,
+      "related": false,
+      "mode": 2
+    },
+    {
+      "expediente": false,
+      "related": true,
+      "mode": 3
+    },
+    {
+      "expediente": true,
+      "related": true,
+      "mode": 3
+    }
+  ],
+  "checks": {
+    "taskTraceability": "passed",
+    "relativeLinks": [
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../35-Politica-Nuevo-Anexo-Relacionado.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../../../../../../openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../26-Expediente-Relacionado-Obligatorio-Y-Validado.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../32-Implementacion-Y-E2E-Radicacion-Relacionada.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../33-Regresion-Final-E2E-Una-A-Una.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "target": "../../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "../../../../../openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "26-Expediente-Relacionado-Obligatorio-Y-Validado.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "32-Implementacion-Y-E2E-Radicacion-Relacionada.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "33-Regresion-Final-E2E-Una-A-Una.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+        "exists": true
+      },
+      {
+        "file": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+        "target": "../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+        "exists": true
+      }
+    ],
+    "promptReview": {
+      "status": "pass",
+      "summary": {
+        "blockers": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 1
+      }
+    },
+    "promptCharacters": 19671
+  },
+  "sources": [
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md",
+      "sha256": "a0f5b3ae66f4a2b5e9a071e0db7d788f2615dbb6c4d1d3d1bcf6d7aad1149776"
+    },
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/design.md",
+      "sha256": "3d46c651d4a7b180cc643014baf649340c110a17f8453349a26f660400d459e8"
+    },
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/refinement.md",
+      "sha256": "a5daeabb281e1de723c43ec38b617dfca149c9a2e60895b4c11680cadd18d42b"
+    },
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/proposal.md",
+      "sha256": "795f5693544f983cf65b001ac8270087825bd408616dbfcb013b6f0d1ccdc66f"
+    },
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/specs/jira-scrum-485/spec.md",
+      "sha256": "ad227db19c4f983ec7fc158332f9b8637c6ef6f691113bd553443711cbbafa5b"
+    },
+    {
+      "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/sync.md",
+      "sha256": "52a2ae4e7aff479ea8045a6cdd9fed68aa11b92778ea234361acfc83b015d498"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+      "sha256": "62a95a06688e556d662079cc4b1cd5ada93863358c7d8002d59386c1ca90777d"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+      "sha256": "ba07f17f5ba2fda52e4407b8b9e74f9b1a2fa4341304f5d68acbca562f96365c"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/01-Resumen.md",
+      "sha256": "d1818d99caa7878873fa9b524766c15910a18cfccfe2178729d19668df03b1e5"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/06-Documento-Tecnico-Frontend.md",
+      "sha256": "a52ba0a09d0c26b0036e8bb878d5fe5cd0810a4c0b2348c1dbfa19c6b4c857db"
+    }
+  ],
+  "limits": [
+    "No runtime behavior certified",
+    "No E2E executed for RQ-28",
+    "Existing architecture review does not certify RQ-28"
+  ]
+}

@@ -1,5 +1,19 @@
 ## Context
 
+Retoma vigente 2026-11-05: el usuario restringe React a consulta y prompts de traspaso. Los cambios React de esta sesión fueron retirados; no se implementan30.8..30.11 aquí. Las E2E de RQ-28 se ejecutan contra API real una por una, con verificación DA/WF; la aceptación UI queda pendiente y no se atribuye a estas pruebas.
+
+### D-28 / RQ-28 — Modalidad canónica por relaciones, aprobada 2026-11-05
+
+Ampliación vigente de planificación: Nuevo1 sin vínculos, Anexo2 solo con expediente y Relacionado3 con radicados relacionados, también si existe expediente. Conservar ambos vínculos en el caso combinado; no crear modo4. TipoRadicado Interna/Externa, ID de plantilla, módulo de registro y modo de envío siguen separados. Sustituye para esta decisión la conservación ciega de modalidad de29.1 cuando no hay relacionados; no reescribe resultados históricos. Conservar rechazo compatible de relacionado3 explícito sin referencias y rechazar identidades inválidas sin degradarlas a ausencia.
+
+Validar expediente y relacionados antes de resolver la modalidad en la copia canónica y antes de consultar la configuración que corresponda a ella. Primero contrastar significado/consumidores/datos de ra_rad_config_plantilla_radicacion.Tipo_radicacion_plantilla: el uso actual como filtro no prueba equivalencia con todas las clasificaciones homónimas. Persistir expediente y vínculos Q04 en la transacción DA existente; preservar rollback y las reglas previas de propietario, respuesta, fechas, selección/marcador y exclusión del activo. No reparar históricos ni crear endpoint/DTO/migración.
+
+Contraste realizado en30.1: los valores de configuración son1/RADICACION,2/RADICACION SIMPLIFICADA,3/RADICACION INTERNA y4/RADICACION PUBLICA. Esa clave identifica el módulo funcional, no Nuevo/Anexo/Relacionado. La implementación backend resuelve primero la modalidad documental sobre los vínculos validados y consulta configuración con requestCanonico.tipoModuloRadicacion. No se redefine la tabla ni se cambian sus filas. La matriz automatizada verifica ambas decisiones separadas y conserva Interna/Externa.
+
+React pasa a ser área de implementación futura acotada a esta ampliación: retirar casillas Nuevo/Relacionado y derivar un indicador de solo lectura mediante la misma resolución interna que usa el mapper. Selección/limpieza de expediente y radicados independientes; ambos se conservan y se muestran como Relacionado con expediente, código3. Revisar fallbacks que confunden modalidad con plantilla; no inferir campos dinámicos desde Interna/Externa. No se implementa código React/backend al crear el plan.
+
+Fuente detallada: [decisión técnica35](../../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md) y [prompt frontend](../../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md). Tareas30.1..30.16 pendientes; ERR/LEG/DOC y E2E real requieren evidencia nueva, sin heredar PASS previos. Los pendientes de publicación/entrega existentes se mantienen.
+
 - Jira issue key: SCRUM-485
 - Jira summary: RADICACION-COREECION-PROPIETARIO-WORKFLOW
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-485
@@ -35,7 +49,7 @@ actividadInicioFlujo.IdUsuarioWorkflowFlujoTrabajo
 
 ## Approach
 
-El diseño propuesto y las decisiones D-01..D-07 están en [refinement.md](refinement.md), con matriz de aceptación y mapa atómico propuesto. Las 53 tareas concretas vigentes están en tasks.md y sustituyen la plantilla y el mapa preliminar. Se conserva arriba la captura de Jira como antecedente. Implementación aplicada y probada; los commits y resultados vigentes están en architecture-review.json y en la documentación propia de SCRUM-485.
+El diseño original y las decisiones D-01..D-07 están en [refinement.md](refinement.md). Sus 53 tareas y resultados se conservan como antecedente del propietario inicial. La ampliación autorizada el 2026-11-01 incorpora D-08..D-15 y RQ-08..RQ-15; las nuevas tareas pendientes están en tasks.md. La captura de Jira anterior describe el alcance original, no el alcance ampliado. architecture-review.json queda pendiente de una nueva revisión integral; los PASS anteriores no acreditan las correcciones nuevas.
 
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
@@ -71,6 +85,123 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Repository | implementation | repo_build | none | lectura de contexto y causa probadas |
-| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | alta actor/destinatario y HTTP Production probados |
-| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services | pruebas, E2E y revisión LEG/DOC/ERR vigentes |
+| 1 | MiApp.Repository | implementation | repo_build | none | contexto, control de activo, datos y persistencia de alta probados |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | preparación, fechas, vencimiento y HTTP Production ampliados probados |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository, MiApp.Services | correcciones terminadas, nuevo E2E comparativo y revisión LEG/DOC/ERR vigentes |
+
+## Ampliación autorizada el 2026-11-01
+
+El usuario solicitó incorporar las ocho correcciones exploradas al mismo SCRUM y retomar E2E después de terminarlas. Rigen las decisiones D-08..D-15 de refinement.md y el [documento de ampliación](../../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/10-Ampliacion-Correcciones-Alta-Radicacion.md). Esta sección prevalece sobre las restricciones del texto histórico que conservaban todos los marcadores y fechas sin cambio: ahora se autorizan exclusivamente los ajustes delimitados abajo, no cambios generales en Workflow ni reparaciones históricas.
+
+| Decisión / requisito | Preparación y persistencia previstas | Verificación principal |
+|---|---|---|
+| D-08 / RQ-08 | Exclusión mutua por alias, radicador relacionado y plantilla para alta y toma de pendientes. Reutilizar mecanismos y filas estables existentes; validar ausencia de estado 0 dentro de la protección que cubre el INSERT/cambio 1 → 0. Una consulta del frontend, una consulta previa suelta o el lock de consecutivos no bastan. | Concurrencia alta/alta, alta/toma y toma/toma deja como máximo un activo; otro usuario/plantilla no se rechaza por un activo ajeno. |
+| D-09 / RQ-09 | Completar relaciones dinámicas después de obtener el consecutivo backend, antes del INSERT Workflow. Conservar la validación previa de configuración; no tomar consecutivo autoritativo del cliente ni reescribir la tarea reutilizada. | La fila dinámica creada contiene el consecutivo del alta y la búsqueda por radicado recupera su tarea. |
+| D-10 / RQ-10 | Corregir campos específicos de RegistroSolicitudRespuestaBuilder: DESTINATARIO externo y TIPO_RESPUESTA_ELAB_USUARIO desde requiere_respuesta. Conservar responsable interno e identificadores de propietario/destinatario separados. | Persistencia con remitente, destinatario y actor distintos demuestra cada fuente y los casos requiere_respuesta 0/1. |
+| D-11 / RQ-11 | Confirmar matriz por modalidad y consumidores; retirar constantes 1 de los dos builders donde sean incorrectas. En el caso contrastado de módulo 2: plantilla 2 antes de vínculo, 7 después de confirmarlo; general inicial 0. Actualizar el marcador de plantilla junto a la confirmación DA del vínculo, sin fingir atomicidad entre DA/WF. | Éxito y fallo de vínculo no publican el mismo marcador; módulos 1/3 conservan la regla que se compruebe para cada uno. |
+| D-12 / RQ-12 | Capturar una sola fecha operativa local usando IDateHelper y su retorno tipado; pasarla por contratos internos a builders y alta Workflow. No invocar un formateador que ignore la fecha recibida para normalizar datos históricos. | Fecha/hora operativa coherente entre filas de la misma alta, incluidos cambios de día; fecha documental, vencimiento y timestamps técnicos UTC conservan su significado. |
+| D-13 / RQ-13 | Ajustar el cálculo de días laborales para Radicación contrastándolo con DateAgregarLaborales del legado y los feriados configurados. El caso domingo 2026-11-01 + 1 debe producir 2026-11-03 por la regla, sin fecha fija. Inspeccionar otros consumidores antes de cambiar el servicio compartido. El POST sigue persistiendo la fecha documental/de vencimiento válida recibida, sin recalcularla silenciosamente. | Matriz de fines de semana, feriados, cero días y cambio de año; respuesta HTTP del endpoint existente y regresiones de consumidores. |
+| D-14 / RQ-14 | Mapear desc_op y CAMPOS de auditoría con el esquema y formato reales. Mantener identidad, módulo y correlación. No volcar CAMPOS a logs operativos ni respuestas HTTP. | La auditoría persistida contiene operación y campos esperados, y su fallo respeta el rollback DA existente. |
+| D-15 / RQ-15 | Separar aceptación nueva de la evidencia original. Preparar entradas comparables, TipoRadicado válido elegido explícitamente y verificación de tablas completa; ejecutar E2E solo después de las correcciones. | Evidencia nueva con API/binarios/commits, entrada, resultado y filas comparadas; configuraciones aún no ejecutadas permanecen pendientes. |
+
+### Fronteras y secuencia
+
+Implementación principal: Services y Repository. Conservar la frontera HTTP, contratos públicos, DI modular y Dapper/QueryOptions o SQL parametrizado transaccional existente según la operación. Los cambios de firmas internas deben incluir todos sus consumidores y dobles de pruebas; no crear otra infraestructura transversal de reloj, ORM, errores o transacciones. Aplicar explícitamente AGENTS/ERR/LEG/DOC del coordinador en los traspasos.
+
+Orden: definir mecanismo de activo y matriz de marcadores → implementar correcciones → pruebas focales/HTTP/persistencia/concurrencia → nuevo E2E sobre DA/WF actuales sin Docker → ampliar casos con el usuario → documentación/revisión local vigente → publicación solo al levantar expresamente la detención actual. Las tareas 10.5/10.6 no se adelantan por aparecer antes de los bloques agregados.
+
+Fuera de esta ampliación: normalización histórica de selección (BE-13), terminación manual desde Radicación (Prompt 18), filtros de bandejas, reparación de registros 0098/0099/0100 y cambios masivos de configuración. PLACA y configuraciones adicionales requieren comprobación; no se introducen valores ficticios para hacer pasar E2E. Se conserva TipoRadicado del sistema nuevo y FECHA_SELECCION inicial moderna. Ningún PASS del alcance original certifica estos cambios.
+
+
+### Entrada positiva y resultado posterior — 2026-11-02
+
+Para ejecutar la E2E solicitada se reutilizó la entrada legacy 0100 y se declararon dos diferencias modernas: TipoRadicado INTERNA (2) y PLACA del fixture existente 0098. No se inventaron valores ni se cambió metadata; PLACA es independiente de interna/externa. La elección del fixture es del agente, no una selección atribuida al usuario. Resultado: 0101/0102 creados y retenidos, 37 comprobaciones aprobadas y dos búsquedas reales por consecutivo; contraste de ocho grupos/171 columnas con siete diferencias residuales documentadas en 13-E2E-Real-Comparacion-Legacy.md. La matriz de configuraciones y revisión integral siguen abiertas; no se declara paridad completa ni se reanuda publicación.
+
+### D-16 / RQ-16 — Fecha de auditoría consumida por el legado
+
+La auditoría posterior demostró que HORA_REGISTRO es varchar y los consumidores legacy lo proyectan directamente como FECHA/FECHA_REGISTRO. Se corrige únicamente ConstruirAuditoriaInicialRespuesta para guardar el mismo instante operativo compartido con formato yyyy-MM-dd HH:mm:ss y cultura invariante. DATE_TRANS conserva su contrato; no se crea otra fuente de tiempo ni se reparan filas anteriores. Las pruebas deben interpretar directamente la columna consumida, cerca de medianoche y cambio de año; reconstruir DATE_TRANS más hora no acredita esta compatibilidad.
+
+### D-17 — Dependencia del marcador inicial con terminación
+
+El usuario precisa que ESTADO_ACTIVIDA_MODULO_RAD=1 corresponde al estado inicial bajo gestión de Radicación, modalidad backend util_tipo_modulo_envio=2, mientras permanece activo o pendiente allí. La gestión por Workflow de modalidad 1 conserva marcador 0 y su recorrido separado; las modalidades sin creación no reciben tareas nuevas. No admite fallback a 0 en modalidad 2 por la limitación del consumidor. Se conserva FECHA_SELECCION moderna y recuperación 0. WorkflowTerminationPreparationResolver debe adaptarse para procesar el envío inicial autorizado con marcador 1; conserva propietario, vínculo, unicidad y validaciones de Ruta/Flujo. El plan DA 0 a 2 y la persistencia de marcador 0 al cerrar/crear el siguiente pertenecen al motor de terminación y al Prompt 18, ticket SCRUM-487 confirmado en Jira. Se exige aceptación coordinada; la dependencia de integración no modifica el valor obligatorio del alta. No se afirma implementación runtime por registrar esta decisión.
+
+### D-18 / RQ-18 — Nodo inicial del flujo
+
+Corregir únicamente el argumento recibido por la persistencia del estado: IdRegistroActividadFlujoTrabajo identifica el nodo; IdActividadFlujoTrabajo identifica la actividad genérica. No intercambiar aliases ni modificar el DTO compartido. Aplicar al alta y a la creación desde pendientes; conservar retorno temprano de tarea existente. El alta ya valida ambos identificadores; el provisionador debe comprobar también el nodo positivo. La actividad del actor, el propietario y el usuario específico de flujo mantienen sus fuentes actuales.
+
+### D-19 / RQ-19 — Ausencia legítima de respuesta
+
+Mantener el recorrido de una respuesta válida y sus bloqueos actuales. Solo ante cero respuestas consultar requiere_respuesta por estado, trámite y plantilla relacionados en servidor, mediante la conexión/transacción DA existente. Únicamente cero explícito autoriza. No ampliar el SELECT FOR UPDATE del estado con nuevos joins; no omitir el vínculo de estado ni Flag_Flow por faltar respuesta. Conservar rechazo de duplicados/cruces, reintentos y rollback. No altera la separación transaccional existente DA/Workflow ni repara el intento histórico 0105.
+
+### D-20 / RQ-20 — Soporte documental sin solicitud de respuesta
+
+El usuario confirmó que modalidad 3 no debe crear ra_respuesta_radicado ni su auditoría y autorizó implementarlo. Desactivar Q06/Q07 conjuntamente solo cuando tipo_doc_entrante backend declara util_tipo_modulo_envio=3; conservar Q08/Q09 y las reglas de módulos 1/2. No decidir por IdTareaWorkflow=0 ni por el fallback del request. No cambiar flags originales, fechas del formulario, propietarios o históricos. El análisis previo de 214 comprobaciones es simulación, no aceptación del parche real.
+
+### D-21 / RQ-21 — Marcador preparado de soporte dentro de DA
+
+La E2E 0110/0111 probó plantilla 7 legacy frente a 2 moderno. La modalidad 3 no tiene preparación Workflow posterior al commit DA: insertar su marcador 7 dentro de la transacción que registra documento/general/estado permite confirmarlo solo si toda la preparación DA termina; un fallo posterior revierte también ese marcador. Conservar 2 antes del vínculo y 7 después para modalidad 2; conservar flow_tipo para modalidad 1. Distinguir el valor backend original del módulo efectivo con fallback mediante contexto interno tipado; request=3 con backend desconocido no activa el tratamiento nuevo. No invocar confirmación Workflow ni crear tareas artificiales.
+
+### D-22 / RQ-22 — Advertencia auxiliar, segura y no bloqueante
+
+Para backend 3 con requiere_respuesta=1, registrar un evento estructurado con requestId, usuario Gestión, IDs de trámite/plantilla, etapa/operación, duración medida e indicador configurado/efectivo. Reutilizar el logger y el contexto ya inyectados en el servicio; no añadir dependencias a la política pura ni modificar constructores o respuesta HTTP exitosa. Un fallo exclusivo del proveedor de logging no impide el alta; conservar su excepción en contexto interno de la petición sin serializarla, loguearla cruda ni capturar errores de persistencia en ese helper. Pruebas HTTP Production y logger que lanza deben demostrar esos límites.
+
+### D-23 / RQ-23 — Aceptación real y actualización de expectativas
+
+Actualizar tests que hoy crean respuesta en módulo 3: conservar sus aserciones de respuesta/auditoría en módulos válidos y añadir ausencia en soporte. Verificar módulo backend frente a request, nulabilidad, rollback, concurrencia, estado DA y contrato HTTP. E2E real con entrada del legacy 0110 debe esperar cero respuesta/auditoría/tareas en la nueva alta y plantilla 7, preservando diferencias declaradas de TipoRadicado/PLACA/flujo NULL y los datos originales. Validar pendiente/toma/política/cierre sobre el registro propio cuando la infraestructura existente lo permita; un bloqueo se registra sin afirmar PASS. No reparar 742/743 ni ejecutar cambios administrativos o migraciones generales.
+
+
+### D-24 / RQ-24 — Conservar el punto de revisión documental conjunta
+
+La prueba de soporte conserva asignado en estado 0 por defecto para continuar documentación. Pendiente 1 solo se ejecuta cuando se solicita explícitamente mediante --leave-pending. El cierre es un ejercicio posterior explícitamente solicitado, con banderas de habilitación técnica que no equivalen a autorización. No reabrir un registro cerrado mediante el endpoint 0-a-1 ni reescribir evidencias previas; resolver el fixture disponible con el usuario.
+
+
+### D-25 / RQ-25 — Expediente relacionado validado antes de persistir
+
+Usar obliga_exp_radicado del trámite leído por backend: exactamente 1 exige ID positivo, las otras configuraciones conservan la ausencia opcional. Validar cualquier selección informada, incluso opcional: rechazar negativos, texto sin identidad, ausencia en DA, expediente no activo y respuesta incoherente. El ID es la identidad: resolver CODIGO_UNICO desde DA y reemplazar texto del cliente en el request canónico, sin mutar el request original. Una selección por ID válido puede omitir texto; el backend lo completa.
+
+Añadir capacidad diagnóstica mínima a ExpedienteRepository ya registrado, consultando ID_EXPEDIENTE/CODIGO_UNICO/ESTADO_EXPEDIENTE mediante IDapperCrudEngine, sin nueva tabla ni dependencia DI de API. Conservar IExpedienteRepository y fallback GetByIdAsync para implementaciones existentes. La sobrecarga opcional del constructor mantiene consumidores previos; un expediente informado sin lector configurado falla de forma controlada. El servicio actual de selección define activo como EstadoExpediente=1; no introducir nuevas reglas de propiedad/área ni modificar el módulo Expedientes.
+
+Ejecutar la validación después de leer TipoDocEntrante y antes de parámetros, validaciones dinámicas y escrituras/consecutivos. Conservar errores existentes y HTTP 400 del controller; añadir códigos funcionales específicos, UserMessage, RequestId y metadata técnica segura. Reutilizar ExpedienteDetailDiagnostic para causas tipadas. Conservar DatabaseOperationDiagnostics en contexto interno y separar fallo auxiliar de logging, sin publicar mensajes de proveedor. ERR-01..08 aplica a estas nuevas ramas de error, no a una migración general.
+
+Alcance de producción: MiApp.Repository y MiApp.Services. React conserva DTO y selector/validación ya existentes; la obligación se hace efectiva en el POST y usa el mensaje de error existente. No añadir campos HTTP obligatorios ni crear expedientes, adjuntos, índices o reparación histórica. Pruebas de servicio, repositorio, HTTP Production, SQL local y compatibilidad; una prueba con base actual no debe crear registros nuevos ni mover el0113 que el usuario está revisando. La consulta previa de expediente no pretende bloquear de forma distribuida su estado durante toda la radicación.
+
+Traspaso explícito a hermanos: aplicar Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) y Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08) del coordinador. Nombres españoles/XML útiles en miembros afectados, excepciones de compatibilidad justificadas, revisión por hash, HTTP serializado Production y evidencia por requisito. Documentar en la carpeta propia de SCRUM-485, enlazando documentación previa; sin CI nuevo.
+
+### D-26 / RQ-26 — Traspaso automático a Workflow, backend
+
+Ampliación solicitada por el usuario después de identificar la configuración modalidad1. React y carga documental quedan fuera del cambio por aclaración expresa del usuario. El objetivo termina al dejar la tarea disponible en Workflow después de una sola radicación. Inspección inicial: RegistrarRadicacionEntranteService.RequiereWorkflowPorTipoEnvio solo habilita creación inmediata en modalidad2; el legado ClassRadicador.Registra_Radicacion_entrante también restringe ese paso a2. No ampliar esa condición sin separar la confirmación que exige un estado DA ausente en1.
+
+El traspaso debe proceder del radicado y trámite persistidos, con comprobación del actor Workflow, propietario, actividad/nodo, ruta, modalidad y gabinete asociado a la tarea. Reutilizar validadores y creación Workflow existentes. Conservar requiere_respuesta y las validaciones del alta ya implementadas; no confundir habilitación de gestión de respuesta, marcador Workflow0 y estado DA. No alterar modalidades2/3 ni registros históricos. No se adopta una nueva incorporación manual. La revisión localizó el servidor de enlace configurado7/ENLACE_COMPACTO y la diferencia entre su filtro Flag_Flow0 y flow_tipo1 de los38 trámites activos leídos. Definir el traspaso automático y su recuperación antes de implementar; el borrador de .tmp no se aplica como solución. No modificar almacenamiento temporal/definitivo, APIs de carga, inventario, imagen principal ni vínculo de expediente del documento dentro de esta ampliación.
+
+Aplica ERR-01..08 a las fronteras/ramas afectadas del alta o traspaso; LEG-01..08 a miembros nuevos/modificados y DOC-01..08 con validación local. Traspaso a repos hermanos: leer y aplicar las tres normas de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md, REGLA-LEGIBILIDAD-METODOS.md y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md del coordinador. Registrar evidencia actual por requisito y revisión de hashes; un PASS previo de304 focales/24SQL no acredita esta ampliación.
+
+El fixture0114/documento10054 del usuario conserva su estado y su inconsistencia de expediente como hallazgo separado. Las nuevas pruebas reales se deben ejecutar sobre fixture propio, sin pendiente/cierre automáticos. No se introduce una migración general de APIs ni CI nuevo.
+
+Revisión de regresión: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/28-Revision-Regresion-Continuidad-Workflow-Modalidad1.md. Baseline actual175 aprobadas/0fallidas/3omitidas; no acredita el recorrido nuevo. Hallazgos bloqueantes para un parche trivial: confirmación exige estado DA ausente en1 y creación compartida selecciona y marca1 para consumidores actuales. Riesgo alto hasta demostrar unicidad/concurrencia y recuperación DA/WF. Los hallazgos de primera imagen y expediente documental se conservan fuera del alcance de implementación y aceptación de este SCRUM. La revisión no prescribe aún una nueva cola, HostedService, tabla ni API manual.
+
+Decisión de implementación después de aprobación del usuario: ejecutar el traspaso como fase automática posterior al commit DA dentro de la coordinación backend del POST existente. No mover la creación dentro de la transacción de alta, no añadir acción de incorporación a React ni un servidor de scripts. Separar preparación compartida1/2 de creación/confirmación de gestión2. Modalidad1 recibe marcador de plantilla4 durante la fase pendiente y1 al confirmar; el enlace legado que solo recoge0 no compite por nuevos registros. Conservar configuración flow_tipo y filas históricas, sin ponerlas0 ni reprocesarlas automáticamente.
+
+La confirmación de1 identifica registro general/plantilla/radicado bajo bloqueo DA, comprueba trámite/modalidad y respuesta aplicable y ejecuta una creación WF idempotente serializada por ruta. La tarea nace marcador0/selecciónNULL; el repositorio anterior conserva sus contratos y selección de otros consumidores. Si WF confirmó pero falla DA, reejecutar el traspaso sobre la misma identidad recupera esa tarea; no volver a radicar para recuperar el vínculo. DA/WF siguen siendo transacciones separadas: un fallo parcial se comunica explícitamente y no se anuncia rollback global ni recuperación tras caída de proceso no implementada. Esta retoma no incorpora un barrido de pendientes históricos ni un HostedService.
+
+
+### D-27 / RQ-27 — Completar radicación relacionada, pendiente de implementación
+
+El usuario solicita registrar tareas para implementar después y dejar E2E real exigida. Fuente detallada: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/30-Plan-Radicacion-Relacionada-Y-E2E-Real.md. Mantener Q04 dentro del POST existente y de la transacción DA: nuevo padre documental/consecutivo completo, hijos existentes resueltos en alias DA, seis columnas coherentes y una relación por hijo. No añadir otro POST de relación para remediar un alta parcialmente vinculada.
+
+Inspección: Q04 recibe nuevoConsecutivo numérico en lugar de consecutivoRadicadoTexto; convierte IDs hijo no positivos a NULL aunque el esquema real exige NOT NULL. El servicio filtra texto/objetos vacíos sin consultar identidad ni deduplicar. El legado guarda consecutivo completo, plantilla actual e ID hijo0; esta representación histórica no obliga a conservar identidades incompletas en las nuevas altas. La tabla local estaba vacía en la lectura: no hay E2E relacionada ni comparación histórica acreditada. Dos pruebas de commit/rollback pasan con un esquema simulado que no reproduce sus seis columnas.
+
+Preparar la lectura canónica reutilizando capacidades existentes y registro general/plantilla real, sin asumir que todos los documentos viven en RAD_GESTION. Aceptar referencia por consecutivo y completar IDs omitidos, contrastar los positivos suministrados y rechazar ausencia/ambigüedad/cruce sin consumo del contador. Deduplicar por identidad canónica; conservar clave única y probar rollback real de Q04. No incorporar política nueva de cierre de radicados ni migrar datos existentes.
+
+29.1 precede a implementación: resolver la regla compatible entre lista válida y TipoPlantillaRadicado3, dado que el mapper React reutiliza tipoRadicadoId y la configuración de plantilla se consulta por esa modalidad. No mezclarla con TipoRadicado interna/externa ni util_tipo_modulo_envio. Resolver la copia canónica antes de consultar la configuración aplicable y conservar solicitudes sin relación; no introducir nuevos campos requeridos. Traspaso React como consumidor, sin edición frontend autorizada en esta planificación. No ampliar aquí las reglas del anexo2 o expediente ya implementadas.
+
+Preservar RQ-25/RQ-26 y modalidades backend1/2/3, incluidos propietario/actividad/nodo, respuesta, fechas, exclusión de activo, marcador y selección. No tocar0114/documento10054 ni0115/tarea1102. Carga documental, Workflow tomar/terminar y relaciones de documentos ya existentes por Consulta Previa quedan fuera de esta ampliación.
+
+Aceptación: SQL local con esquema propio realista, HTTP Production, regresión y E2E con API/login/base reales sin Docker. Negativo sin escrituras; positivo de una sola alta comparado tabla por tabla con un caso relacionado creado realmente desde el legado, entradas equivalentes/diferencias explícitas y referencias intactas. Referencia legacy suministrada y verificada:2600576700116 relacionado con2600576700082; documento31 y evidencia referencia-legacy-relacionado-0116.json. La base guarda TUTELAS3/vencimiento2026-11-04, distintos de la captura; usar parámetros persistidos y no atribuir causa sin evidencia. La nueva alta moderna y su comparación siguen pendientes. Otro activo incompatible bloquea esa E2E; no moverlo automáticamente a pendiente ni cerrarlo. Conservar el nuevo radicado para comprobación manual, sin subir archivos ni terminar.
+
+Aplican ERR-01..08, LEG-01..08 y DOC-01..08 desde diseño. Traspasar a hermanos los enlaces del coordinador Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md, REGLA-LEGIBILIDAD-METODOS.md y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md; exigir causa preservada y sanitizada, HTTP/log correlacionado Production, nombres españoles/XML/firmas y revisión por hashes, evidencia por requisito y commits revisados cuando existan. Validación documental solo local, sin CI. Las evidencias vigentes del alcance anterior no acreditan RQ-27; publicación integral sigue pendiente.
+
+
+Decisión29.1 implementada: lista válida determina TipoPlantillaRadicado3 en copia canónica antes de configuración, IDs omitidos resueltos y positivos contrastados, sin alterar TipoRadicado. Lista vacía conserva modalidad salvo3 que requiere selección. Q04 revalida bajo bloqueo y persiste padre completo. E2E0117 no acredita comparación idéntica por error de reconstrucción del arnés; ver documento32 y autorización pendiente, sin modificar backend para ocultarlo.
+
+
+Aceptación posterior: autorización expresa del usuario para mover únicamente0117 a pendiente, API200 y cambio exclusivo del estado. Caso corregido0118 usa remitente190/destinatario195 y área57;37comprobaciones,178columnas de nueve tablas y diferencias clasificadas, referencias intactas. No se altera el backend para ocultar errores del arnés. Queda aceptación manual29.14, sin publicación integral.

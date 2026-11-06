@@ -1,0 +1,117 @@
+{
+  "status": "failed",
+  "environment": "Production",
+  "scope": "Real login, mandatory expediente295 missing rejection and exactly one valid registration with expediente647",
+  "checks": [],
+  "http": [
+    {
+      "operation": "resolve-due-date",
+      "status": 404,
+      "codes": []
+    }
+  ],
+  "created": [],
+  "closureExecuted": false,
+  "pendingExecuted": false,
+  "candidates": {
+    "typeId": 295,
+    "expedienteId": 647,
+    "expedienteCode": "SCRUM427-1792625687804-ca9c97-8-renamed",
+    "expedienteState": 1,
+    "actorGestion": 141,
+    "radicador": 27,
+    "templateId": 67
+  },
+  "previous0113": {
+    "stateBefore": 1,
+    "changedByThisRun": false
+  },
+  "beforeSha256": "d57e862aa9e2a026b1b2307715f102ff62160b368ea8b69154125e3ae4a18838",
+  "beforeMaxId": 1006,
+  "referenceBeforeSha256": "f2f2d9e355410e211b480ad8c868cc899c232aad7759132226791d2a4d7fed46",
+  "expedienteBeforeSha256": "52360ba15e177f6782989f44e93fdc68e75c46cbd0f4d80d4c025b5c5dd5e8a9",
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "274afcb2deb89a352514d1aa509ae1e677e9de7e192fb2cf3259c6ddcdd76104"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "0008b4d66ff84ca0bbcb2c247944caa4758c17cd61a6eac0079dcf6540ac91e2"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "c9421809b845d09f22d06322acfad37f8d0255175810d214a0d097659886479f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "37ea73b4b45393af7888c0d03f25ff937f572763ff1ccd9a387452e103230871"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "5c3045cbda6699bb91c476dbbbdad60005c0b9e8ab9044d48062b31957604b83"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "4f3d38c4211eaa0067f76091d04cb138734827b22f97fea5cb21ca8e93ba0912"
+    }
+  ],
+  "harnessSha256": "ae682e681fb363559eee1b8dc54b3f5c9635b4a7066e93efc588b88026d67675",
+  "phase": "start-api",
+  "failure": "SCRUM485_EXP_REG_VENCIMIENTO_NO_DISPONIBLE",
+  "capturedAtUtc": "2026-11-03T17:11:08.413Z"
+}

@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs');
+const reference=JSON.parse(fs.readFileSync('.tmp/comparacion-radicado-0100/solicitud-equivalente.json','utf8'));
+const snapshot=JSON.parse(fs.readFileSync('.tmp/comparacion-radicados-0098-0099/DA-principal.json','utf8'));
+const field=(o,k)=>o?.[Object.keys(o||{}).find(n=>n.toLowerCase()===k.toLowerCase())];
+function buscar(o){if(!o||typeof o!=='object')return null;if(String(field(o,'Consecutivo_Rad'))==='2600456700098'&&Object.keys(o).some(k=>k.toLowerCase()==='placa'))return o;for(const v of Object.values(o)){const r=buscar(v);if(r)return r;}return null;}
+const prior=buscar(snapshot);
+if(!prior)throw Error('No se localiza la fila del alta moderna anterior en el snapshot.');
+const placa=field(prior,'PLACA'),tipo=field(prior,'TipoRadicado'),idTipo=field(prior,'IdtipoRadicado');
+console.log(JSON.stringify({previousRadicado:'2600456700098',plateAvailable:typeof placa==='string'&&placa.trim().length>0,previousTipoRadicado:tipo,previousTipoRadicadoId:idTipo,plateInLegacyReference:reference.request.Campos.some(c=>c.NombreCampo.toUpperCase()==='PLACA')}));
+if(typeof placa!=='string'||!placa.trim()||![1,2].includes(Number(idTipo)))process.exit(2);
+const payload=structuredClone(reference.request);payload.IdPlantilla=67;
+payload.TipoRadicado={IdTipoRadicado:Number(idTipo),TipoRadicacion:String(tipo)};
+payload.Campos.push({IdDetallePlantillaRadicado:0,NombreCampo:'PLACA',Valor:placa.trim()});
+fs.writeFileSync('.tmp/scrum485-implementation/entrada-positiva-privada.json',JSON.stringify({referenceRadicado:reference.sourceRadicado,actorGestion:reference.actorGestion,payload,
+ inputDifferences:[{field:'TipoRadicado',reason:'Modern required field, reused from earlier successful modern E2E 2600456700098; legacy does not use this field.'},{field:'PLACA',reason:'Required dynamic field in current template; existing value reused from earlier successful modern E2E 2600456700098. Missing in legacy reference, so equality is not claimed for this field.'}],reusedModernFixture:'2600456700098'},null,2)+'\n',{mode:0o600});

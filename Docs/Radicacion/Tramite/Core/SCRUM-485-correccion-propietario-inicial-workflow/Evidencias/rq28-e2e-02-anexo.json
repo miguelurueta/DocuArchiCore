@@ -1,0 +1,324 @@
+{
+  "scrum": "SCRUM-485",
+  "requirement": "RQ-28",
+  "case": "anexo",
+  "status": "automatic_passed_user_acceptance_pending",
+  "environment": "Production",
+  "startedAtUtc": "2026-11-05T23:15:14.845Z",
+  "scope": "API real y lectura DA/WF; sin UI React, cargas, pendiente, toma ni terminación",
+  "checks": [
+    {
+      "code": "TRAMITE_HABILITADO_MODALIDAD_ENVIO2",
+      "passed": true
+    },
+    {
+      "code": "RUTA9_SIN_FLUJO_Y_RESPUESTA",
+      "passed": true
+    },
+    {
+      "code": "OBLIGATORIEDAD_EXPEDIENTE_COMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "SIN_OTRO_ACTIVO",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_Y_CONFIGURACION_NORMAL_UNICAS",
+      "passed": true
+    },
+    {
+      "code": "EXPEDIENTE_ABIERTO647",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp_Services_COINCIDE_CON_PRUEBAS",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp_Repository_COINCIDE_CON_PRUEBAS",
+      "passed": true
+    },
+    {
+      "code": "LOGIN_REAL_LUZ141",
+      "passed": true
+    },
+    {
+      "code": "FECHA_LIMITE_API_REAL",
+      "passed": true
+    },
+    {
+      "code": "SIN_ACTIVO_INMEDIATAMENTE_ANTES_DEL_POST",
+      "passed": true
+    },
+    {
+      "code": "ALTA_HTTP200_EXITOSA",
+      "passed": true
+    },
+    {
+      "code": "UNA_SOLA_ALTA_PROPIA",
+      "passed": true
+    },
+    {
+      "code": "ESTADO_DA_UNICO",
+      "passed": true
+    },
+    {
+      "code": "FILAS_ESPERADAS_UNICAS",
+      "passed": true
+    },
+    {
+      "code": "MODALIDAD_CANONICA_POR_VINCULOS",
+      "passed": true
+    },
+    {
+      "code": "CLASIFICACION_INTERNA2_INDEPENDIENTE",
+      "passed": true
+    },
+    {
+      "code": "EXPEDIENTE_CORRECTO",
+      "passed": true
+    },
+    {
+      "code": "CANTIDAD_RELACIONES_CORRECTA",
+      "passed": true
+    },
+    {
+      "code": "RADICADOR27_ASIGNADO0",
+      "passed": true
+    },
+    {
+      "code": "DOCUMENTO_GENERAL_ESTADO_COHERENTES",
+      "passed": true
+    },
+    {
+      "code": "TAREA_Y_CONSECUTIVOS_COHERENTES",
+      "passed": true
+    },
+    {
+      "code": "RESPUESTA_Y_AUDITORIA_COHERENTES",
+      "passed": true
+    },
+    {
+      "code": "ACTOR_PROPIETARIO137_ACTIVIDAD91",
+      "passed": true
+    },
+    {
+      "code": "DESTINATARIO_Y_REMITENTE_SEPARADOS",
+      "passed": true
+    },
+    {
+      "code": "RUTA9_SIN_NODO_DE_FLUJO",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR1_SELECCION_Y_ESTADO_ABIERTO",
+      "passed": true
+    },
+    {
+      "code": "MARCADORES_PLANTILLA7_GENERAL0",
+      "passed": true
+    },
+    {
+      "code": "FECHAS_DOCUMENTAL_Y_VENCIMIENTO",
+      "passed": true
+    },
+    {
+      "code": "INSTANTE_OPERATIVO_COMPARTIDO",
+      "passed": true
+    },
+    {
+      "code": "AUDITORIA_FECHA_COMPLETA",
+      "passed": true
+    },
+    {
+      "code": "CAMPOS_FORMULARIO_CONSERVADOS",
+      "passed": true
+    },
+    {
+      "code": "CONSECUTIVO_Y_DOCUMENTO_INCREMENTAN_UNO",
+      "passed": true
+    },
+    {
+      "code": "RELACIONES_INCREMENTAN_LO_ESPERADO",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIAS_Y_EXPEDIENTE_MAESTRO_INTACTOS",
+      "passed": true
+    },
+    {
+      "code": "UN_ACTIVO_PROPIO",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "operation": "fecha-limite",
+      "status": 200,
+      "success": true,
+      "durationMs": 66,
+      "codes": []
+    },
+    {
+      "operation": "registrar",
+      "status": 200,
+      "success": true,
+      "durationMs": 386,
+      "codes": []
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700136",
+      "radicadoId": 1029,
+      "retained": true,
+      "stateId": 308,
+      "taskId": 1121,
+      "finalState": 0
+    }
+  ],
+  "postAttempts": 1,
+  "scenario": {
+    "tramite": 295,
+    "expediente": true,
+    "relacionados": false,
+    "recibida": 1,
+    "esperada": 2,
+    "actorGestion": 141,
+    "radicador": 27,
+    "propietarioWorkflow": 137,
+    "plantilla": 67,
+    "tipoRadicadoId": 2,
+    "configuracionEsperadaId": 198
+  },
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Configuracion/ConfiguracionPlantillaRepository.cs",
+      "sha256": "bdc32aa512ad2e1f780e49d0f3b0af240b699811e0fe20d17ca9772228b495dd"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Services",
+      "sha256": "2e757c9e3b8c8dfd14403864c062d8f20f94f31b4ff2119a7a07282dc364d9b1"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    }
+  ],
+  "harnessSha256": "f8a6f1062b9ba64368ccb49b5179075692cd739efb2b23f547ab0db1ff794b15",
+  "phase": "retained-assigned-for-user-review",
+  "inputSha256": "39704dbcc4f0acbd296902c1512760b569d4c79d577bb5831aaa12f4ab6e60d3",
+  "inputPolicy": {
+    "source": "Entrada legacy0100 persistida y PLACA del fixture moderno ya probado; asunto único y fechas actuales explícitos",
+    "documentaryDate": "2026-11-05",
+    "dueDate": "2026-11-16",
+    "modalidadRecibida": 1,
+    "tipoRadicado": "INTERNA/2",
+    "expected": 2,
+    "links": {
+      "expediente": true,
+      "relacionados": false
+    },
+    "placaIndependentOfInternaExterna": true
+  },
+  "referenceBeforeSha256": "1243fb9f74d4c1074db8ae614c93a7e832e1e614f79ca69d8a42be8ec96fd45f",
+  "countersBefore": [
+    [
+      {
+        "Consecutivo_Rad": "135",
+        "Consecutivo_CodBarra": "135"
+      }
+    ],
+    [
+      {
+        "Total": 920
+      }
+    ],
+    [
+      {
+        "Total": 4
+      }
+    ]
+  ],
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "rows": 1
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "rows": 1
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "rows": 1
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "rows": 1
+    },
+    {
+      "table": "ra_entr_relacion_radicados",
+      "rows": 0
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "rows": 1
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "rows": 1
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "rows": 1
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "rows": 1
+    }
+  ],
+  "countersAfter": [
+    [
+      {
+        "Consecutivo_Rad": "136",
+        "Consecutivo_CodBarra": "136"
+      }
+    ],
+    [
+      {
+        "Total": 921
+      }
+    ],
+    [
+      {
+        "Total": 4
+      }
+    ]
+  ],
+  "referenceAfterSha256": "1243fb9f74d4c1074db8ae614c93a7e832e1e614f79ca69d8a42be8ec96fd45f",
+  "finishedAtUtc": "2026-11-05T23:17:16.803Z"
+}

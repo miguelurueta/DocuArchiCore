@@ -1,0 +1,69 @@
+{
+  "queriedAtUtc": "2026-11-05T13:43:10.438Z",
+  "mode": "Read-only SQL diagnosis; no HTTP or POST",
+  "destinationMetadata": [
+    {
+      "ActivityId": 130,
+      "ActivityName": "SUPERVISOR",
+      "GeneralActivityId": 5,
+      "ActivityType": "USUARIO",
+      "ActivityTypeName": "USUARIORESPONSABLE",
+      "ActivityGrouping": 2,
+      "IsFinalMarker": 0
+    }
+  ],
+  "finalActivities": [
+    {
+      "ActivityId": 97,
+      "GeneralActivityId": 2,
+      "ActivityTypeName": "USUARIO",
+      "IsFinalMarker": 1
+    }
+  ],
+  "connector": [
+    {
+      "ID_REGISTRO_ACTIVIDAD_ENVIO": 258,
+      "ID_ACTIVIDAD_DESTINO": 130,
+      "IDENT_ACTIVIDAD_FLUJO_TRAB_DESTINO": 179,
+      "ID_USUARIO_WORKFLOW_DESTINO": null,
+      "Estado_evia_correo": 1,
+      "Estado_soicita_autorizacion": 0,
+      "Estado_soicita_autorizacion_firma_digital": 0,
+      "Estado_copia_estructura": 0,
+      "Estado_asigna_expediente": 0,
+      "estado_firma_digital": 0,
+      "estado_valida_balanceo": 0,
+      "Estado_copia_estructura_total": 0
+    }
+  ],
+  "ordinaryDestinationGroups": [
+    {
+      "GroupId": 87,
+      "RouteId": 9,
+      "ActivityId": 130
+    }
+  ],
+  "currentState": [
+    {
+      "id_Estado": 2796,
+      "Id_Usuario": 137,
+      "Id_Actividad": 91,
+      "FECHA_FIN": null,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 1
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "15aaa8513bd3cfaeaddc98e9f82a033c61104da5c9e0aa3c651b0dd343e26909"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowActivityDestinationPolicyResolver.cs",
+      "sha256": "9dec0e99bc1aebd44075c23beaf01c0de99f275df55059e830ed52d9c1b38a97"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowDocumentRequirementEvaluator.cs",
+      "sha256": "df7c0d1ee010c0cc25b030a548fec3fa919eff06e857cc794c81265e0f28fb45"
+    }
+  ]
+}

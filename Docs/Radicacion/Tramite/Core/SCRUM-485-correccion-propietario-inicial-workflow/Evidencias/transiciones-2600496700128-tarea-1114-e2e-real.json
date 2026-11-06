@@ -1,0 +1,224 @@
+{
+  "issueKey": "SCRUM-485",
+  "executedAtUtc": "2026-11-05T13:29:13.961Z",
+  "status": "passed_api_and_react_parser",
+  "scope": "Login y GET de transiciones del radicado autorizado existente; sin POST de terminación, cambios de selección ni fixtures.",
+  "references": [
+    "Tools/e2e-agent/test/scrum390WorkflowPreview.live.e2e.test.js"
+  ],
+  "checks": [
+    {
+      "code": "SIN_TOKEN_HTTP_401",
+      "status": "passed"
+    },
+    {
+      "code": "HTTP_200",
+      "status": "passed"
+    },
+    {
+      "code": "RESPUESTA_EXITOSA",
+      "status": "passed"
+    },
+    {
+      "code": "ID_TAREA_CORRECTO",
+      "status": "passed"
+    },
+    {
+      "code": "VERSION_ES_ESTADO_ACTUAL",
+      "status": "passed"
+    },
+    {
+      "code": "RUTA_Y_ACTIVIDAD_ACTUALES",
+      "status": "passed"
+    },
+    {
+      "code": "LISTA_DE_TRANSICIONES",
+      "status": "passed"
+    },
+    {
+      "code": "REQUEST_ID_PRESENTE",
+      "status": "passed"
+    },
+    {
+      "code": "CONECTORES_COINCIDEN_CON_CONFIGURACION_FILTRADA",
+      "status": "passed"
+    },
+    {
+      "code": "ORIGEN_FLUJO_Y_PERMITIDAS",
+      "status": "passed"
+    },
+    {
+      "code": "DESTINOS_COINCIDEN_CON_BASE",
+      "status": "passed"
+    },
+    {
+      "code": "SIN_CAMPOS_INTERNOS_DE_EJECUCION",
+      "status": "passed"
+    },
+    {
+      "code": "PARSER_REACT_ACEPTA_RESPUESTA_REAL",
+      "status": "passed"
+    },
+    {
+      "code": "REGISTROS_DA_SIN_CAMBIOS",
+      "status": "passed"
+    },
+    {
+      "code": "REGISTROS_WF_SIN_CAMBIOS",
+      "status": "passed"
+    },
+    {
+      "code": "CONFIGURACION_FILTRADA_SIN_CAMBIOS",
+      "status": "passed"
+    }
+  ],
+  "environment": "Production",
+  "processOverrides": {
+    "Logging__EventLog__LogLevel__Default": "None",
+    "note": "API efímera con bases actuales y configuración JWT/DA/WF en memoria. Console conserva diagnóstico; no cambia configuración persistida."
+  },
+  "fixture": {
+    "radicado": "2600496700128",
+    "radicationStateId": 300,
+    "taskId": 1114,
+    "stateId": 2796,
+    "owner": 137,
+    "routeId": 9,
+    "activityId": 91,
+    "flowId": 22,
+    "flowNode": 170,
+    "radicationMarker": 1
+  },
+  "configuredConnectors": [
+    {
+      "id": 258,
+      "sourceActivityId": 91,
+      "destinationActivityId": 130,
+      "sourceNode": 170,
+      "destinationNode": 179,
+      "destinationActivityName": "SUPERVISOR"
+    }
+  ],
+  "actorGestion": 141,
+  "endpoint": "/api/workflow/tareas/1114/transiciones",
+  "http": {
+    "status": 200,
+    "success": true,
+    "durationMs": 116,
+    "requestId": "ad5315ac66e97749bcf3d0ad83810ecb",
+    "taskId": 1114,
+    "state": "Activa",
+    "tokenVersion": 2796,
+    "effectiveRoute": {
+      "IdRuta": 9,
+      "NombreRuta": "CONTABILIDADCCV",
+      "IdActividadActual": 91,
+      "NombreActividadActual": "ESCANERVILLAVO"
+    },
+    "transitions": [
+      {
+        "id": 258,
+        "source": "Flujo",
+        "name": "Enviar a SUPERVISOR",
+        "destination": "SUPERVISOR",
+        "permitted": true,
+        "requirements": [
+          {
+            "code": "EMAIL_NOTIFICATION_CONFIGURED",
+            "description": "Notificacion por correo configurada.",
+            "source": "ConfiguracionWorkflow"
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "reactParser": {
+    "sourceSha256": "301927c637b0e8fbad81cd0ecb0f3e0b68ca2ad0c8f4b84857a5cca5efefe290",
+    "status": "accepted",
+    "taskId": 1114,
+    "tokenVersion": 2796,
+    "connectors": [
+      {
+        "id": 258,
+        "source": "Flujo",
+        "permitted": true
+      }
+    ]
+  },
+  "invariants": {
+    "daTables": [
+      "RAD_GESTION",
+      "ra_rad_estados_modulo_radicacion",
+      "ra_registro_general_radicacion",
+      "ra_respuesta_radicado"
+    ],
+    "wfTables": [
+      "INICIO_TAREAS_WORKFLOW",
+      "ESTADOS_TAREA_WORKFLOW"
+    ],
+    "connectorConfiguration": "Filtered current-flow connectors and destination activity names",
+    "beforeDa": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "afterDa": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "beforeWf": "6505a1e0d253b72e9af19482650cb8378b2487acd8c4d5c9c0ccf9ad158485bf",
+    "afterWf": "6505a1e0d253b72e9af19482650cb8378b2487acd8c4d5c9c0ccf9ad158485bf",
+    "beforeConfiguration": "852163d522ab1ad1085508e4216586e2da9a95cfef7fac883a564fe8995588c8",
+    "afterConfiguration": "852163d522ab1ad1085508e4216586e2da9a95cfef7fac883a564fe8995588c8"
+  },
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240",
+      "matchesSiblingOutput": true
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "Tools/e2e-agent/run-workflow-preview-existing.cjs",
+      "sha256": "27f438d37388489342920f9d8e6d0c2b7082276acd783ce2762cac22eeadd152"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum390WorkflowPreview.live.e2e.test.js",
+      "sha256": "eaa7eda5b4c294891871d0883cff04584ed63857e21cace4b05ab3f046e078b8"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTransitionPreviewController.cs",
+      "sha256": "54c48704687f312a4a50842ebfe2e7972556a8609c7ed79a8f1cf0d41b5f52f5"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/ConsultarTransicionesDisponiblesService.cs",
+      "sha256": "1cedfc6c1ff7ef5a50e6e12724e2d5665f7f619af620cada94e013c3404f5365"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "0436e5e0f148361a54475b0fea2aff5a845f1f99b39b5e18e41d3892e066932c"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/TransitionConnectorRepository.cs",
+      "sha256": "81dd4dc860b9375c3ba9589e4c395bf7f2428734ebe8b9492453e624bf6b08f8"
+    }
+  ],
+  "limits": [
+    "No browser executed; frontend parser invoked in memory with the real response",
+    "Permitida=true previews canonical connector eligibility, not successful completion of every execution prerequisite",
+    "No termination, connector selection command, upload, pending or reassignment executed",
+    "Snapshot checks cover the listed target records and filtered configuration, not all database tables",
+    "This launcher requires a flow task; route-only and other actors/configurations not certified",
+    "Binary hashes identify executed assemblies; equality with sibling output does not prove source-to-binary identity"
+  ]
+}

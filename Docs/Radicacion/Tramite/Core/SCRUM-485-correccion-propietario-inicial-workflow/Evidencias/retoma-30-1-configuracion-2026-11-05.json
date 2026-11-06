@@ -1,0 +1,86 @@
+{
+  "scope": "SCRUM-485 tarea30.1",
+  "executedAtUtc": "2026-11-05T22:22:26.367Z",
+  "readOnly": true,
+  "queries": [
+    "SELECT id_rad_config_plantilla_radicacion,system_plantilla_radicado_id_Plantilla,Tipo_radicacion_plantilla,Descripcion_tipo_radicacion,util_notificacion_remitente,util_notificacion_destinatario,util_valida_restriccion_radicacion FROM ra_rad_config_plantilla_radicacion ORDER BY system_plantilla_radicado_id_Plantilla,Tipo_radicacion_plantilla",
+    "SELECT Tipo_radicado_plantilla,IdtipoRadicado,COUNT(*) AS cantidad FROM RAD_GESTION GROUP BY Tipo_radicado_plantilla,IdtipoRadicado ORDER BY Tipo_radicado_plantilla,IdtipoRadicado"
+  ],
+  "rows": [
+    [
+      {
+        "id_rad_config_plantilla_radicacion": 198,
+        "system_plantilla_radicado_id_Plantilla": 67,
+        "Tipo_radicacion_plantilla": 1,
+        "Descripcion_tipo_radicacion": "RADICACION",
+        "util_notificacion_remitente": 1,
+        "util_notificacion_destinatario": 1,
+        "util_valida_restriccion_radicacion": 1
+      },
+      {
+        "id_rad_config_plantilla_radicacion": 199,
+        "system_plantilla_radicado_id_Plantilla": 67,
+        "Tipo_radicacion_plantilla": 2,
+        "Descripcion_tipo_radicacion": "RADICACION SIMPLIFICADA",
+        "util_notificacion_remitente": 1,
+        "util_notificacion_destinatario": 1,
+        "util_valida_restriccion_radicacion": 1
+      },
+      {
+        "id_rad_config_plantilla_radicacion": 200,
+        "system_plantilla_radicado_id_Plantilla": 67,
+        "Tipo_radicacion_plantilla": 3,
+        "Descripcion_tipo_radicacion": "RADICACION INTERNA",
+        "util_notificacion_remitente": 1,
+        "util_notificacion_destinatario": 1,
+        "util_valida_restriccion_radicacion": 1
+      },
+      {
+        "id_rad_config_plantilla_radicacion": 201,
+        "system_plantilla_radicado_id_Plantilla": 67,
+        "Tipo_radicacion_plantilla": 4,
+        "Descripcion_tipo_radicacion": "RADICACION PUBLICA",
+        "util_notificacion_remitente": 0,
+        "util_notificacion_destinatario": 1,
+        "util_valida_restriccion_radicacion": 1
+      }
+    ],
+    [
+      {
+        "Tipo_radicado_plantilla": 1,
+        "IdtipoRadicado": 0,
+        "cantidad": 778
+      },
+      {
+        "Tipo_radicado_plantilla": 1,
+        "IdtipoRadicado": 1,
+        "cantidad": 47
+      },
+      {
+        "Tipo_radicado_plantilla": 1,
+        "IdtipoRadicado": 2,
+        "cantidad": 19
+      },
+      {
+        "Tipo_radicado_plantilla": 2,
+        "IdtipoRadicado": 0,
+        "cantidad": 55
+      },
+      {
+        "Tipo_radicado_plantilla": 2,
+        "IdtipoRadicado": 2,
+        "cantidad": 16
+      },
+      {
+        "Tipo_radicado_plantilla": 3,
+        "IdtipoRadicado": 0,
+        "cantidad": 1
+      },
+      {
+        "Tipo_radicado_plantilla": 3,
+        "IdtipoRadicado": 2,
+        "cantidad": 3
+      }
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..');process.chdir(root);
+const react='D:/imagenesda/React/DocuArchiCore.react',area='Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow',ev=area+'/Evidencias';
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const ref=p=>({path:p,sha256:hash(p)});
+const capturePath=ev+'/politica-302-respuesta-aportada-usuario.json',capture=JSON.parse(fs.readFileSync(capturePath,'utf8'));
+const ts=require(react+'/node_modules/typescript');
+const sourcePath=react+'/src/modules/radicacion/terminarTarea/types/radicationCompletionPolicy.parser.ts';
+const text=fs.readFileSync(sourcePath,'utf8'),before=hash(sourcePath);
+const context={exports:{}};
+vm.runInNewContext(ts.transpileModule(text,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,context);
+const parse=context.exports.parseRadicationCompletionPolicy;
+function observe(name,body){try{const result=parse(body);return {name,status:'accepted',mode:result.mode,taskId:result.workflow?.taskId};}catch(e){return {name,status:'rejected',errorType:e.name,message:e.message};}}
+const b=capture.body,d=b.data,a=d.Action,w=d.Workflow;
+const controls={...b,meta:{status:b.meta.Status,requestId:b.meta.RequestId,responseVersion:b.meta.ResponseVersion},data:{policyVersion:d.PolicyVersion,mode:d.Mode,action:{key:a.Key,label:a.Label,requiresConfirmation:a.RequiresConfirmation,confirmationMessage:a.ConfirmationMessage},workflow:{taskId:w.TaskId,tokenVersion:w.TokenVersion,transitionsPreviewUri:w.TransitionsPreviewUri}}};
+const observations=[observe('Exact user-supplied response body',b),observe('Synthetic camelCase control, transformation only in memory',controls)];
+if(observations[0].status!=='rejected'||observations[1].status!=='accepted')throw Error('El parser cambio; revisar diagnostico antes de registrar');
+if(hash(sourcePath)!==before)throw Error('Fuente React cambio durante lectura');
+const ws='.tmp/s485int-1793966973998';
+const trxSource=ws+'/test-results/politica-get-verificacion-focal.trx',trx=fs.readFileSync(trxSource,'utf8');
+const tags=[...trx.matchAll(/<UnitTestResult\b([^>]+)>/g)].map(m=>Object.fromEntries([...m[1].matchAll(/(\w+)="([^"]*)"/g)].map(a=>[a[1],a[2]])));
+const counters={passed:tags.filter(x=>x.outcome==='Passed').length,failed:tags.filter(x=>!['Passed','NotExecuted'].includes(x.outcome)).length,skipped:tags.filter(x=>x.outcome==='NotExecuted').length};
+if(counters.passed!==13||counters.failed||counters.skipped)throw Error('Pruebas focales no verificadas');
+const trxPath=ev+'/politica-get-verificacion-focal.trx',logPath=ev+'/politica-get-verificacion-focal.log';fs.copyFileSync(trxSource,trxPath);fs.copyFileSync(ws+'/politica-get-verificacion-focal.log',logPath);
+const candidate=JSON.parse(fs.readFileSync(ev+'/rq28-integracion-compatible.json','utf8'));
+const suiteCoverage=candidate.runs.map(r=>({run:r.name,containsRadicationCompletionPolicyTests:fs.readFileSync(r.trx.path,'utf8').includes('TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.')}));
+const report={issueKey:'SCRUM-485',recordedAtUtc:new Date().toISOString(),status:'confirmed_consumer_wire_mismatch_functional_acceptance_blocked',capture:ref(capturePath),parser:ref(sourcePath),observations,
+ firstMismatch:{expected:'meta.status',received:'meta.Status',expectedValue:'ok',actualLookup:'undefined'},
+ secondMismatch:'Nested data.PolicyVersion/Mode/Action/Workflow also use PascalCase; changing only meta is insufficient.',
+ getTests:{command:'dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~RadicationCompletionPolicyTests --logger trx;LogFileName=politica-get-verificacion-focal.trx --results-directory ../test-results --verbosity quiet -m:1',workspace:ws,head:'a248a898bc514653c5c0e6563e628612adfd5f6c',result:counters,trx:ref(trxPath),log:ref(logPath),scope:'Existing direct controller/service/DI tests. No production HTTP serializer, real React UI or live GET302 execution in this test run.'},
+ previous873SuiteCoverage:suiteCoverage,
+ eligibility:{status:'missing_at_page_boundary',page:ref(react+'/src/modules/radicacion/pages/RadicacionPage.tsx'),coordinator:ref(react+'/src/modules/radicacion/terminarTarea/hooks/useRadicationCompletionCoordinator.ts'),note:'Page passes completion.session without eligibility; preserve explicit guard, do not infer eligibility from GET200.'},
+ limits:['No conclusion about an unobserved GET199 response','The user capture does not identify the running backend commit','No live browser UI test or command POST performed','13 direct tests do not resolve the parser mismatch or prove serialized HTTP consumer compatibility'],
+ reactFilesModified:false,backendFilesModified:false,businessWritesPerformed:false,tasks30_8To30_11Reopened:false,task20_5:'pending',publication:'held'};
+const out=ev+'/politica-302-diagnostico-y-pruebas-get.json';fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({report:out,parserMismatch:observations[0].status,control:observations[1].status,directGetTests:counters,reactFilesModified:false}));

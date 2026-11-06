@@ -1,0 +1,208 @@
+{
+  "status": "passed_with_explicit_differences",
+  "capturedAtUtc": "2026-11-03T22:55:23.540Z",
+  "legacy": "2600466700106",
+  "modern": "2600466700119",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 41,
+      "equal": 34,
+      "differences": [
+        {
+          "field": "id_Radicado",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        },
+        {
+          "field": "Fecha_Radicado",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras."
+        },
+        {
+          "field": "PLACA",
+          "explanation": "Entrada moderna obligatoria previamente declarada, independiente de interna/externa."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "Descripción del TipoRadicado moderno previamente declarado."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "TipoRadicado moderno explícito previamente declarado."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 7,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_registro_general_radicado",
+          "explanation": "Nueva identidad autogenerada, posterior a la referencia legacy."
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 5,
+      "differences": [
+        {
+          "field": "id_estado_radicado",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "id_radicado",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "consecutivo_radicado",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        },
+        {
+          "field": "fecha_registro",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras."
+        },
+        {
+          "field": "estado",
+          "explanation": "Referencia legacy pendiente y nueva alta asignada para revisión."
+        },
+        {
+          "field": "id_tarea_workflow",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "log_error_wf_asing",
+          "explanation": "Ausencia de error representada por NULL o cadena vacía."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 0,
+      "modernRows": 0,
+      "columns": 0,
+      "equal": 0,
+      "differences": [],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 5,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_Tarea",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 18,
+      "equal": 13,
+      "differences": [
+        {
+          "field": "id_Estado",
+          "explanation": "Nueva identidad autogenerada, posterior a la referencia legacy."
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "Fecha_Inicio",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras."
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "explanation": "Selección inicial moderna de modalidad2, conservada y ligada al instante operativo."
+        },
+        {
+          "field": "Duracion_Inicio_Seleccion",
+          "explanation": "Duración inicial0 de la selección moderna."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 17,
+      "equal": 13,
+      "differences": [
+        {
+          "field": "ID_DAT",
+          "explanation": "Nueva identidad autogenerada, posterior a la referencia legacy."
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "explanation": "Identidad o vínculo del nuevo registro, contrastado con los IDs de la respuesta y Workflow."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo del nuevo radicado."
+        },
+        {
+          "field": "FECHARADICADO",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras."
+        }
+      ],
+      "cardinalityMatches": true
+    }
+  ],
+  "totalColumns": 100,
+  "equalColumns": 71,
+  "differentColumns": 29,
+  "unexplainedDifferences": [],
+  "privateSnapshotSha256": "d82d58abc4c0452545d4ab1c83475f77d3274184553491fb611a6b382e7be107",
+  "businessWritesPerformed": false
+}
