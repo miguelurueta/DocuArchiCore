@@ -2,11 +2,11 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "requiredE2E": true,
-  "reviewedAtUtc": "2026-11-06T15:15:01.132Z",
+  "reviewedAtUtc": "2026-11-06T18:57:42.371Z",
   "reviewedBy": "Codex",
-  "commitSha": "9b7c50359e62dcf3c999238d835f1978e54ee944",
-  "updatedAtUtc": "2026-11-06T14:37:39.912Z",
-  "reason": "Revision final del alcance backend485 y consumidor compatible487 sobre ramas canonicas: restore locked/build Release aprobados;874pruebas generales y31MySQL sin fallos;LEG139 sin hallazgos;DOC485674simbolos/4diagramas/11casos yDOC487630/5/8. Contratos ERR existentes contrastados y fuentes ligadas a los commits. Matriz real previa y marcador aceptado conservados. React excluido por usuario; no se cierran tareas globales487 ni variantes no ejecutadas. Se levanta la detencion tecnica para publicacion secuencial; checks/merge y restauracion privada se verifican en10.5.",
+  "commitSha": "df935f6f62e3746789bacf55a35971b8d19a3fe3",
+  "updatedAtUtc": "2026-11-06T18:57:42.371Z",
+  "reason": "Revision final del alcance backend485 y consumidor compatible487 sobre ramas canonicas: restore locked/build Release aprobados;874pruebas generales y31MySQL sin fallos;LEG139 sin hallazgos;DOC485674simbolos/4diagramas/11casos yDOC487630/5/8. Contratos ERR existentes contrastados y fuentes ligadas a los commits. Matriz real previa y marcador aceptado conservados. React excluido por usuario; no se cierran tareas globales487 ni variantes no ejecutadas. Se levanta la detencion tecnica para publicacion secuencial; checks/merge y restauracion privada se verifican en10.5. Revalidación de dependencia DTOs canónica6a38c2d ya mergeada en SCRUM-245; fuentes productivas485/487 intactas,905 pruebas generales/MySQL y perfiles CI históricos aprobados. Entrega159/159 documentada con cuatro satélites mergeados y Core759 pendiente de CI/merge; no equivale a archivo ni aceptación UI.",
   "previousReview": {
     "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/architecture-review-alcance-original-2026-11-01.json",
     "sha256": "70b2bab65308bcfd5028b27059c916a4703d22c672cf9c958a4a8b3bd18e6de2",
@@ -323,7 +323,8 @@
     "MiApp.Repository": "060a241f7e77debe51193ec74377040dfc73a59c",
     "MiApp.Services": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
     "DocuArchi.Api": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
-    "DocuArchiCore": "38369350fe93df088e2265fe6eafd5432821a4ae"
+    "DocuArchiCore": "38369350fe93df088e2265fe6eafd5432821a4ae",
+    "MiApp.DTOs": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a"
   },
   "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-tecnico-matriz.json",
   "e2ePendingEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-positivo-comparacion-2026-11-02.json",
@@ -1327,8 +1328,8 @@
           "sha256": "bcf8233df5fecc95868bf6f0b2b664b61397e5d69f8642f1ad087cf05d193a1d"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1346,8 +1347,8 @@
           "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1365,8 +1366,8 @@
           "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1384,8 +1385,8 @@
           "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1403,8 +1404,8 @@
           "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1422,8 +1423,8 @@
           "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1441,8 +1442,8 @@
           "sha256": "bcf8233df5fecc95868bf6f0b2b664b61397e5d69f8642f1ad087cf05d193a1d"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1460,8 +1461,8 @@
           "sha256": "bcf8233df5fecc95868bf6f0b2b664b61397e5d69f8642f1ad087cf05d193a1d"
         },
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-          "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+          "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
         },
         "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter (FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas --logger trx;LogFileName=publicacion-tests.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
         "testOutcome": "passed"
@@ -1651,8 +1652,8 @@
   },
   "localDocumentationReview": {
     "status": "passed_explicit_structural_scope",
-    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-documentacion-canonical.json",
-    "sha256": "63fafefd54f4a599890e5914a8c75eee9e30e3a08fb9f2938776cb2c1024458c"
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/documentacion-dto-canonical.json",
+    "sha256": "8329e633640e8bbe61e1043110c3a43433751eb6d8c30cf5fc7383f451cbf4a7"
   },
   "findings": [
     {
@@ -1777,9 +1778,7 @@
     }
   ],
   "pending": [
-    "10.5: publicar y mergear en orden con checks actuales, repos PUBLIC durante la ventana y restauracion PRIVATE verificada; no usar force/admin ni cerrar487 global.",
-    "10.5: publicar con medicion despues de20.5 y gates vigentes; no equivale a merge.",
-    "10.6: entrega final verificable por repositorio.",
+    "Flujo operativo: CI vigente y merge Core759, archivo orquestado y Jira; restauración PRIVATE obligatoria.",
     "Cobertura: variante inactivo en datos de negocio actuales y57tipos de catalogo historicos no ejecutados; limites explicitos, no presentados como aprobados.",
     "Hallazgo de propagacion documental durante almacenamiento sigue separado de este SCRUM."
   ],
@@ -2916,12 +2915,9 @@
     }
   },
   "currentTaskProgress": {
-    "complete": 157,
+    "complete": 159,
     "total": 159,
-    "remaining": [
-      "10.5",
-      "10.6"
-    ],
+    "remaining": [],
     "source": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md"
   },
   "rq28IncrementalReview": {
@@ -3097,21 +3093,21 @@
     "status": "backend_review_passed_remote_publication_pending"
   },
   "canonicalBackendReview": {
-    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-validacion-canonical.json",
-    "sha256": "3a95f83488d8b8b4445ea1ed1c0295555e142c91a4bad01f4476137e75e2b7e5"
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revalidacion-dto-canonical.json",
+    "sha256": "6f0af43c5d9ccdb29c1e0ce5feae7a6359e429b909fe4d49451de696922c6dab"
   },
   "backendPublication": {
-    "functionalSnapshot": "a4a854b3f9cc07233e1d307bd81568305b6e74e5",
+    "functionalSnapshot": "a3d2c726e7ac72f5b46274bc7f5ffcff7e7dc9ce",
     "manifest": {
       "path": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/build-manifest.json",
-      "sha256": "e4a1f3b1342edbce3bb83c23b8f10b938fc6eec2ca80b44f4672ecf9acccd447"
+      "sha256": "45d8f0507b8bf45751199dcb3c36ed31e46e5f54ad3731a32d92f47d99dd727e"
     },
-    "validationUnitId": "sha256:2bc589d9971afb5425c8f088be3c3bb9e1dd6b1a4e9b3f72b131e93c3f584b3a",
+    "validationUnitId": "sha256:ff534622dc50e4e06b3f73afb16a94c7bcfbff3c42c96608414e57ece39cb924",
     "nodeVerification": {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-node-verificacion.json",
       "sha256": "a468c2d3fb248ed4faf151c7c3f25bc065cfd0a6692cf63b5b85aa7da2894708"
     },
     "remoteVisibility": "authorized_public_window_restore_private",
-    "publicationStatus": "not_started"
+    "publicationStatus": "four_satellites_merged_core_ci_pending"
   }
 }
