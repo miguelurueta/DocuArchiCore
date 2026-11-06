@@ -13,6 +13,7 @@ public sealed class WorkflowErrorCatalogDocumentationTests
         Assert.NotNull(directory);
         var root = directory!.FullName;
         var docs = File.ReadAllText(Path.Combine(root, "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/05-Contratos-Api.md"));
+        docs += File.ReadAllText(Path.Combine(root, "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/05-Contratos-Api.md"));
         foreach (var file in new[] { "WorkflowTerminationErrors.cs", "WorkflowTerminationDiagnostics.cs" })
         {
             var source = File.ReadAllText(Path.GetFullPath(Path.Combine(root, "../MiApp.Services/Service/Workflow/Terminar/Errors", file)));

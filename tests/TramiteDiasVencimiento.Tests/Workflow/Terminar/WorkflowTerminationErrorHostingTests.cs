@@ -101,6 +101,13 @@ public sealed class Scrum428HttpFactory : WebApplicationFactory<DocuArchiApi::Pr
         Logs = logs;
     }
 
+    public Scrum428HttpFactory(ICompleteWorkflowTaskService customService, Action assertNoWrites, Func<string> logs)
+    {
+        service = customService;
+        AssertNoWrites = assertNoWrites;
+        Logs = logs;
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment(Environments.Production);

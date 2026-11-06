@@ -83,7 +83,7 @@ public sealed class DockerRequiredFactAttribute : FactAttribute
 /// Testcontainers instance or explicitly supplied admin connection, always with
 /// disposable WF and DA schemas. It never writes a business database.
 /// </summary>
-public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+public sealed partial class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
 {
     private const long OriginalTaskId = 9001;
     private const long OriginalStateId = 9101;
@@ -331,9 +331,12 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         TaskCompletionSource? firstLockAcquired = null,
         TimeSpan? delayAfterLock = null,
         bool failAfterRadicacionUpdate = false,
-        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal)
+        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal,
+        ContextoConfiableEnvioInicialRadicacion? contextoManual = null,
+        bool flujoManual = false,
+        Func<WorkflowTransitionScope, CancellationToken, Task>? despuesDeValidarContexto = null)
     {
-        var topology = await ResolveTopologyAsync();
+        var topology = await ResolveTopologyAsync(contextoManual is not null);
         var dialect = new MySqlWorkflowDatabaseDialect();
         var crud = new DapperCrudEngine(new DisposableMySqlConnectionFactory(_workflowConnectionString));
         var idempotency = new WorkflowIdempotencyRepository(
@@ -341,7 +344,8 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
         var tasks = new WorkflowTaskTransitionRepository(
             new DapperCrudWorkflowTaskTransitionStore(crud, dialect, new MySqlWorkflowTaskLockReader()));
         var successors = new WorkflowSuccessorTaskRepository(new DapperCrudWorkflowSuccessorTaskStore(crud, dialect));
-        var radicacion = new WorkflowRadicacionTransitionRepository(new DapperCrudWorkflowRadicacionTransitionStore(crud, dialect));
+        var contextRepository = contextoManual is null ? null : CrearRepositorioContextoManual();
+        var radicacion = new WorkflowRadicacionTransitionRepository(new DapperCrudWorkflowRadicacionTransitionStore(crud, dialect, contextRepository));
         var audit = new WorkflowTerminationAuditRepository(new DapperCrudWorkflowTerminationAuditStore(crud, dialect));
         var key = CreateIdempotencyKey(clientRequestId, operation);
         var payloadHash = CreatePayloadHash();
@@ -394,7 +398,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                     : await successors.CreateAsync(
                         OriginalTaskId,
                         new TrustedWorkflowSuccessorInstruction(
-                            41, 51, 61, 0, 0, 0, 0, 0, 0, 0),
+                            41, 51, 61, flujoManual ? 39 : 0, flujoManual ? 178 : 0, flujoManual ? 61 : 0, 0, 0, 0, 0),
                         scope,
                         cancellationToken);
 
@@ -403,8 +407,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                     new TrustedRadicacionStateTransition(
                         RadicacionStateId,
                         OriginalTaskId,
-                        OriginalRadicacionState,
-                        TargetRadicacionState),
+                        contextoManual is null ? OriginalRadicacionState : 0,
+                        contextoManual is null ? TargetRadicacionState : 2)
+                    { ContextoInicialManual = contextoManual },
                     scope,
                     cancellationToken);
 
@@ -413,6 +418,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
                     throw new InvalidOperationException(
                         "Induced failure after the conditional Radicacion update.");
                 }
+
+                if (despuesDeValidarContexto is not null)
+                    await despuesDeValidarContexto(scope, cancellationToken);
 
                 var auditLogId = await audit.CreateAsync(
                     new TrustedWorkflowTerminationAudit(
@@ -469,7 +477,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             CancellationToken.None);
     }
 
-    private async Task<WorkflowAtomicTopology> ResolveTopologyAsync()
+    private async Task<WorkflowAtomicTopology> ResolveTopologyAsync(bool contextoManual = false)
     {
         var settings = new Dictionary<string, string?>
         {
@@ -486,11 +494,12 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
             new MySqlWorkflowDatabaseDialect());
 
         var result = await gate.ResolveAsync(
-            new TrustedWorkflowTopologyRequest("WF", "DA", RequiresRadicacionUpdate: true),
+            new TrustedWorkflowTopologyRequest("WF", "DA", RequiresRadicacionUpdate: true)
+            { RequiresManualRadicacionContext = contextoManual },
             CancellationToken.None);
 
-        return result.Topology
-            ?? throw new InvalidOperationException($"The disposable MySQL topology was rejected: {result.Failure}.");
+        return result.IsEligible ? result.Topology!
+            : throw new InvalidOperationException($"The disposable MySQL topology was rejected: {result.Failure}.");
     }
 
     private IWorkflowTransitionUnitOfWork CreateUnitOfWork() =>

@@ -141,7 +141,8 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
 
         var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
 
-        Assert.Equal(WorkflowTerminationPreparationStatus.PreparationUnavailable, result.Status);
+        Assert.Equal(WorkflowTerminationPreparationStatus.ConfigurationIncomplete, result.Status);
+        Assert.Equal(WorkflowFailureCause.RadicacionConfigurationInvalid, result.Diagnostic!.Cause);
     }
 
     [Theory]
@@ -196,12 +197,16 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
 
         Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
         Assert.True(result.UsesVirtualDestinationPolicy);
-        Assert.Equal(130, result.Successor!.ActivityId);
+        Assert.Equal(55, result.Successor!.ActivityId);
         Assert.Equal(20, result.Successor.FlowId);
         Assert.Equal(177, result.Successor.FlowActivityId);
         Assert.Equal(91, result.Successor.FlowWorkflowUserId);
         Assert.Equal(91, result.Successor.WorkflowUserId);
         Assert.Null(result.Successor.WorkflowGroupId);
+        harness.Requirements.Verify(value => value.EvaluateAsync(
+            It.Is<ResolvedTransitionConnector>(c => c.DestinationActivityId == 130 && c.DestinationFlowActivityId == 177),
+            It.Is<WorkflowDocumentRequirementContext>(c => c.DestinationActivityId == 130),
+            It.IsAny<CancellationToken>()), Times.Once);
         harness.VirtualDestination.Verify(value => value.ResolveAsync(
             kind,
             100, 22, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
@@ -391,13 +396,16 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
         int finalActivityId = 99,
         WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found,
         bool taskFound = true,
-        IWorkflowDocumentRequirementEvaluator? evaluatorOverride = null)
+        IWorkflowDocumentRequirementEvaluator? evaluatorOverride = null,
+        IWorkflowRadicacionManualContextRepository? manualContextRepository = null,
+        bool hasRadicacionAlias = true,
+        int actorRouteId = 22)
     {
         connector ??= CreateConnector();
         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
         currentUser.Setup(value => value.GetClaimValue("defaulaliaswf")).Returns("WF");
-        if (virtualPolicy != WorkflowNormalDestinationPolicy.Ordinary)
-            currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns("DA");
+        if (virtualPolicy != WorkflowNormalDestinationPolicy.Ordinary || manualContextRepository is not null)
+            currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns(hasRadicacionAlias ? "DA" : null);
         var tasks = new Mock<IWorkflowTerminationPreparationTaskRepository>(MockBehavior.Strict);
         tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
             .ReturnsAsync(taskFound ? [task] : []);
@@ -466,7 +474,8 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
         return new Harness(
             new WorkflowTerminationPreparationResolver(
                 currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object, activityPolicy.Object,
-                destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization()),
+                destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization(actorRouteId),
+                radicacionManualContextRepository: manualContextRepository),
             connectors,
             virtualDestination,
             destination,
@@ -481,12 +490,12 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
         new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "key"),
         new WorkflowPayloadHash(new string('A', 64)));
 
-    private static IWorkflowPreviewAuthorizationService ManualAuthorization()
+    private static IWorkflowPreviewAuthorizationService ManualAuthorization(int routeId = 22)
     {
         var authorization = new Mock<IWorkflowPreviewAuthorizationService>();
         authorization.Setup(x => x.ResolveAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(new WorkflowPreviewAuthorizationResult(WorkflowPreviewAuthorizationStatus.Authorized,
-                new WorkflowPreviewIdentity(71, 71, 4, 22, "WF")));
+                new WorkflowPreviewIdentity(71, 71, 4, routeId, "WF")));
         return authorization.Object;
     }
     private static ResolvedTransitionConnector CreateConnector(
