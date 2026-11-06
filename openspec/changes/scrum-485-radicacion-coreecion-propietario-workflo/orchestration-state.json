@@ -6,7 +6,7 @@
     "flowRunId":  "bc160277a25a436d8178194476551040",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-30T22:22:20.3061730Z",
-    "updatedAtUtc":  "2026-11-06T16:13:07.4120865Z",
+    "updatedAtUtc":  "2026-11-06T16:17:01.1497884Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -22,24 +22,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/257",
                                  "number":  257,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "42244758122",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.Models=4bf5fd2c3d554521a2728625894d386538a5c1ff;MiApp.Repository=5e5eebb781b68871ea8c4d5a7a79a67c63803e1e;MiApp.Services=29d9bce7b440c2b153dfd7f14b3f46d405858b33",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-06T16:16:55.7949993Z",
                                          "errorCode":  "",
-                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "69de0bff456bc6a2a00050e10b84dbc0eaf31dcd",
+                                    "mergedAtUtc":  "2026-11-06T16:16:58.4364629Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending",
+                      "status":  "merged",
                       "implementationOwnerIssue":  "SCRUM-487"
                   },
                   {
@@ -57,7 +57,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/759",
                                  "number":  759,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -65,8 +65,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -74,7 +74,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "blocked"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -191,11 +191,11 @@
                                          "dependencySha":  "MiApp.Models=4bf5fd2c3d554521a2728625894d386538a5c1ff;MiApp.Repository=5e5eebb781b68871ea8c4d5a7a79a67c63803e1e",
                                          "lastCheckedAtUtc":  "2026-11-06T16:13:01.0998393Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
-                                    "mergedAtUtc":  "2026-11-06T16:13:04.1860075Z"
+                                    "mergedAtUtc":  "2026-11-06T16:13:02Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
