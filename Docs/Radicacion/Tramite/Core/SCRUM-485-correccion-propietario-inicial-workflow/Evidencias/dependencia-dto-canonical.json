@@ -1,0 +1,20 @@
+{
+  "issueKey": "SCRUM-485",
+  "recordedAtUtc": "2026-11-06T18:47:17.201Z",
+  "reason": "Canonical main of DTOs includes merged SCRUM-245 PR203; local snapshot omitted its email validation attributes and broke historical documentation CI contracts.",
+  "previous": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+  "current": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+  "changes": [
+    "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+    "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+    "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "packages.lock.json"
+  ],
+  "diff": "DTOs/Email/Core/CorreoDestinatarioDto.cs   | 6 ++++++\n DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | 2 ++\n DTOs/Email/Queue/EmailQueueMessageV1.cs    | 4 +++-\n packages.lock.json                         | 6 ++++++\n 4 files changed, 17 insertions(+), 1 deletion(-)",
+  "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+  "newDtoCode": false,
+  "newDtoPr": false,
+  "visibilityChanged": false,
+  "revalidationRequired": true,
+  "previousReports": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\antes-dto-canonical-1793990836785"
+}

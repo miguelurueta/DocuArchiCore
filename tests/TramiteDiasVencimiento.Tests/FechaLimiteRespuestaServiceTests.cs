@@ -44,7 +44,7 @@ public class FechaLimiteRespuestaServiceTests
                 errors = []
             });
 
-        var holiday = NextWeekday(DateTime.Today.AddDays(1));
+        var holiday = new DateTime(2026, 11, 2);
         feriadosRepo
             .Setup(r => r.SolicitaListaDiasFeriados("DA"))
             .ReturnsAsync(new AppResponses<List<string>>
@@ -62,7 +62,7 @@ public class FechaLimiteRespuestaServiceTests
             feriadosRepo.Object,
             mapper.Object);
 
-        var result = await service.SolicitaFechaLimiteRespuesta(200, "DA");
+        var result = await service.SolicitaFechaLimiteRespuesta(200, "DA", new DateTime(2026, 11, 1));
 
         Assert.True(result.success);
         Assert.Equal("OK", result.message);
@@ -71,8 +71,7 @@ public class FechaLimiteRespuestaServiceTests
         Assert.Equal(100, result.data.IdPlantilla);
         Assert.Equal(3, result.data.DiasVencimiento);
 
-        var expected = CalculateBusinessDueDate(DateTime.Today, 3, [holiday]);
-        Assert.Equal(expected.ToString("yyyy-MM-dd"), result.data.FechaLimiteRespuesta);
+        Assert.Equal("2026-11-06", result.data.FechaLimiteRespuesta);
     }
 
     [Fact]
@@ -243,6 +242,29 @@ public class FechaLimiteRespuestaServiceTests
         Assert.DoesNotContain(
             result.errors!.Cast<AppError>(),
             e => e.Message.Contains("fallo simulado", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Theory]
+    [InlineData("2026-11-01", 1, null, "2026-11-03")]
+    [InlineData("2026-10-31", 1, null, "2026-11-03")]
+    [InlineData("2026-07-16", 1, null, "2026-07-17")]
+    [InlineData("2026-07-17", 1, null, "2026-07-20")]
+    [InlineData("2026-07-17", 1, "2026-07-20", "2026-07-21")]
+    [InlineData("2026-11-02", 1, "2026-11-02", "2026-11-04")]
+    [InlineData("2026-12-31", 1, "2027-01-01", "2027-01-04")]
+    public async Task VencimientoUsaReglaLaboralConEntradasExplicitas(string inicio,int dias,string? feriado,string esperado)
+    {
+        var plantilla=new Mock<ISystemPlantillaRadicadoR>();
+        plantilla.Setup(r=>r.SolicitaEstructuraPlantillaRadicacionDefault("DA")).ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
+        {success=true,data=new(){id_Plantilla=100,Nombre_Plantilla_Radicado="PRUEBA",Tipo_Plantilla="PRUEBA"}});
+        var vencimiento=new Mock<ITotalDiasVencimientoTramiteRepository>();
+        vencimiento.Setup(r=>r.SolicitaTotalDiasVencimientoTramite(100,200,"DA")).ReturnsAsync(new AppResponses<int>{success=true,data=dias});
+        var feriados=new Mock<IListaDiasFeriadosTramiteRepository>();
+        feriados.Setup(r=>r.SolicitaListaDiasFeriados("DA")).ReturnsAsync(new AppResponses<List<string>>{success=true,data=feriado==null?[]:[feriado]});
+        var servicio=new FechaLimiteRespuestaService(plantilla.Object,vencimiento.Object,feriados.Object,BuildMapper().Object);
+        var resultado=await servicio.SolicitaFechaLimiteRespuesta(200,"DA",DateTime.Parse(inicio));
+        Assert.True(resultado.success);
+        Assert.Equal(esperado,resultado.data.FechaLimiteRespuesta);
     }
 
     private static Mock<AutoMapper.IMapper> BuildMapper()

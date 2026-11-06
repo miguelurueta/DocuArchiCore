@@ -1,0 +1,142 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "bounded_backend_incremental_review_passed_final_integration_pending",
+  "reviewedAtUtc": "2026-11-06T11:35:18.848Z",
+  "scope": {
+    "productionFiles": 27,
+    "productionChanges": 25,
+    "testSourceFiles": 27,
+    "testChanges": 26,
+    "repositories": [
+      {
+        "repo": "DocuArchiCore",
+        "baseHead": "73799db70a1b85a2ea342975cd805649dbbb47ef",
+        "path": ".tmp\\s485iso-1793963781545\\DocuArchiCore"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "baseHead": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "path": ".tmp\\s485iso-1793963781545\\DocuArchiCore.Abstractions"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "baseHead": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+        "path": ".tmp\\s485iso-1793963781545\\MiApp.DTOs"
+      },
+      {
+        "repo": "MiApp.Models",
+        "baseHead": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+        "path": ".tmp\\s485iso-1793963781545\\MiApp.Models"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "baseHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+        "path": ".tmp\\s485iso-1793963781545\\MiApp.Repository"
+      },
+      {
+        "repo": "MiApp.Services",
+        "baseHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+        "path": ".tmp\\s485iso-1793963781545\\MiApp.Services"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "baseHead": "e4966c48ac128829115641b125c008ce0600d237",
+        "path": ".tmp\\s485iso-1793963781545\\DocuArchi.Api"
+      }
+    ],
+    "workspace": ".tmp\\s485iso-1793963781545"
+  },
+  "snapshot": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-workspace-aislado.json",
+    "sha256": "701bd9a745cfe4380c7a315fff7b1bc63608107feda23659c1e018f0ae338ca4"
+  },
+  "checkpoints": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-checkpoints-aislados.json",
+    "sha256": "b0ee4e717e96c2e0fd626bed9c7ba291ff5a3331a7760dff83b9c6b1c34a717d"
+  },
+  "technicalMatrixClosure": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-tecnico-matriz.json",
+    "sha256": "a8f1d98d02c11b58f869dbff5a9ec4c785d71d2e7476aed7ffcb41d1576ddffa"
+  },
+  "restore": {
+    "solution": {
+      "command": "dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config",
+      "exitCode": 0,
+      "log": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485iso-1793963781545\\restore-solution.log",
+        "sha256": "410fcfc5915a0a4151962bb58be253727030714028f72606304f7e818d7be3a8"
+      }
+    },
+    "tests": {
+      "command": "dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --locked-mode --configfile NuGet.config",
+      "exitCode": 0,
+      "log": {
+        "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485iso-1793963781545\\restore-tests.log",
+        "sha256": "409711e963389d98610bbb1303b262843d50eb98889c21d4f44ad3f9328f4c62"
+      }
+    }
+  },
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Release --no-restore",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 559,
+    "log": {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485iso-1793963781545\\build-solution.log",
+      "sha256": "5f035d6abe5e4091beafb75c50f7bc00efc36638b0957cafe457492964a025df"
+    }
+  },
+  "tests": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter \"(FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~TomarRadicadoPendienteMySqlTests)&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=scrum485-aislado.trx\" --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485iso-1793963781545\\test-results --verbosity quiet",
+    "exitCode": 0,
+    "total": 313,
+    "passed": 312,
+    "failed": 0,
+    "skipped": 1,
+    "skippedTests": [
+      "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteMySqlTests.RealMysqlPolicyPersistenceRecoveryAndFailuresThroughProductionHttp"
+    ],
+    "trx": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-aislada.trx",
+      "sha256": "f8e0c0b7f1966355b9ff2d7c5b3f459575061c5429b062d1848ac6f11281a1a6"
+    },
+    "excludedFilter": "PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+    "mysql": "Conexion privada para fixtures de esquemas propios, sin cambios a DA/WF de negocio.",
+    "resultPolicy": "Se derivan omisiones de los UnitTestResult; Counters.notExecuted del TRX informa0 aunque existe un resultado NotExecuted."
+  },
+  "readability": {
+    "status": "passed",
+    "members": 93,
+    "findings": [],
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-aislada.json",
+      "sha256": "e7ab26e973c4839f69c4654084d07e413a37a8666898e7aeec858cfad497b851"
+    },
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum485-rq28-negatives/legibilidad-aislada-request.json -Verify"
+  },
+  "github": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-github-readiness.json",
+    "sha256": "35db347b36b697c9356e83b5f9ce2443e59872a99b50221e69476935067c098d"
+  },
+  "markerLocalAcceptance": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-marcador-verificado-2026-11-05.json",
+    "sha256": "22eaea0a856275377e142f67219dea38e0e78cc98f36b18a3b0f71483393ed19"
+  },
+  "remainingPublicationDependency": {
+    "issueKey": "SCRUM-487",
+    "status": "compatible_consumer_commits_not_bound_to_publication_plan",
+    "localAcceptance": "passed22.4",
+    "reason": "El consumidor compatible esta probado en el checkout combinado, pero sus cambios Workflow/Terminar no forman parte de los checkpoints485. Falta procedencia/integracion de sus commits o PR en el plan de publicacion."
+  },
+  "sourceBytesIdenticalAfterTestingAndCheckpoint": true,
+  "primaryChangedSinceSnapshot": [],
+  "primaryGitBranchesOrIndicesChanged": false,
+  "approvedForPublication": false,
+  "limits": [
+    "Checkpoints locales posteriores a pruebas con los mismos bytes; no se declara reconstruccion de sus nuevas etiquetas Git.",
+    "El checkpoint Core contiene pruebas, no todos los artefactos documentales de publicacion.",
+    "No se materializo el manifiesto final remoto ni se resolvio SCRUM487; no registrar esta prueba como gate full_reconstruct del checkout principal.",
+    "React realizado externamente segun el usuario; no revisado ni ejecutado aqui. Aceptacion funcional final en20.5.",
+    "Una prueba Docker omitida y una integracion Docker excluida por filtro; no se presentan como aprobadas."
+  ]
+}

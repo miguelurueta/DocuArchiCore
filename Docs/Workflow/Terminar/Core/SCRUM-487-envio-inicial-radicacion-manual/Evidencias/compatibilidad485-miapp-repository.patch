@@ -1,0 +1,639 @@
+diff --git a/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs b/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs
+index 1ecfbc1..59b1e62 100644
+--- a/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs
++++ b/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs
+@@ -59,13 +59,32 @@ public sealed class DapperCrudWorkflowSuccessorTaskStore(
+     };
+ }
+ 
++/// <summary>Actualiza DA en la transacción Workflow y revalida el contexto inicial manual cuando el plan lo exige.</summary>
++/// <param name="crud">CRUD transaccional que informa la cantidad exacta de filas afectadas.</param>
++/// <param name="dialect">Calificación de tablas por proveedor.</param>
++/// <param name="radicacionManualContextRepository">Revalidación de contexto manual, registrada obligatoriamente en producción.</param>
+ public sealed class DapperCrudWorkflowRadicacionTransitionStore(
+     IDapperCrudTransactionalEngine crud,
+-    IWorkflowDatabaseDialect dialect) : IWorkflowRadicacionTransitionStore
++    IWorkflowDatabaseDialect dialect,
++    IWorkflowRadicacionManualContextRepository? radicacionManualContextRepository = null) : IWorkflowRadicacionTransitionStore
+ {
++    /// <summary>Revalida el envío manual y aplica el cambio DA condicionado; conserva el enlace gestionado existente.</summary>
++    /// <param name="topology">Topología confiable que califica el esquema DA de la sesión.</param>
++    /// <param name="transition">Estado esperado/destino y contexto interno preparado por el servidor.</param>
++    /// <param name="scope">Conexión y transacción únicas del motor Workflow.</param>
++    /// <param name="cancellationToken">Cancelación de revalidación y escritura.</param>
++    /// <returns>Cantidad real de filas DA actualizadas; el repositorio superior exige exactamente una.</returns>
+     public async Task<int> UpdateAsync(WorkflowAtomicTopology topology, TrustedRadicacionStateTransition transition, WorkflowTransitionScope scope, CancellationToken cancellationToken)
+     {
+         var schema = topology.RadicacionSchema ?? throw new InvalidOperationException("Trusted DA schema required.");
++        if (transition.ContextoInicialManual is not null)
++        {
++            if (radicacionManualContextRepository is null)
++                throw new WorkflowPersistenceFailureException(WorkflowFailureOperation.UpdateRadicacion,
++                    failureCause: WorkflowFailureCause.RadicacionConfigurationInvalid);
++            await radicacionManualContextRepository.RevalidarContextoInicialAsync(
++                topology, transition.ContextoInicialManual, scope, cancellationToken).ConfigureAwait(false);
++        }
+         var result = await crud.UpdateExactBeginTransV2Async(new QueryOptions
+         {
+             TableName = dialect.RadicacionCrudTable(schema, "ra_rad_estados_modulo_radicacion"),
+diff --git a/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs b/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs
+index 5367b86..0da396c 100644
+--- a/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs
++++ b/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs
+@@ -56,6 +56,11 @@ public sealed class MySqlWorkflowDatabaseDialect : IWorkflowDatabaseDialect
+     public string QuoteQualifiedName(string schema, string objectName) =>
+         $"{QuoteIdentifier(schema)}.{QuoteIdentifier(objectName)}";
+ 
++    /// <summary>Consulta el contrato de la topología MySQL y los motores de las tablas requeridas por el plan.</summary>
++    /// <param name="connection">Conexión MySQL abierta por la infraestructura.</param>
++    /// <param name="topology">Esquemas y necesidades DA acreditados por el servidor.</param>
++    /// <param name="cancellationToken">Cancelación de las consultas de metadatos.</param>
++    /// <returns>Estado del contrato de tablas, idempotencia y permisos sin modificar datos de negocio.</returns>
+     public async Task<WorkflowTopologyMetadata> ReadMetadataAsync(
+         IDbConnection connection, WorkflowAtomicTopology topology, CancellationToken cancellationToken)
+     {
+@@ -63,21 +68,25 @@ public sealed class MySqlWorkflowDatabaseDialect : IWorkflowDatabaseDialect
+             throw new InvalidOperationException("MySQL connection required.");
+         cancellationToken.ThrowIfCancellationRequested();
+ 
++        var radicacionTables = topology.RequiresManualRadicacionContext
++            ? new[] { "ra_rad_estados_modulo_radicacion", "tipo_doc_entrante", "system_plantilla_radicado", "remit_dest_interno", "usuario_radicador", "permisos_plantilla" }
++            : new[] { "ra_rad_estados_modulo_radicacion" };
++
+         var tables = (await connection.QueryAsync<TableRow>(new CommandDefinition(
+             """
+             SELECT table_schema AS SchemaName, table_name AS TableName, engine AS Engine
+             FROM information_schema.tables
+             WHERE (table_schema=@WorkflowSchema AND table_name IN @WorkflowTables)
+                OR (@RequiresRadicacionUpdate=1 AND table_schema=@RadicacionSchema
+-                   AND table_name='ra_rad_estados_modulo_radicacion');
++                   AND table_name IN @RadicacionTables);
+             """,
+-            new { topology.WorkflowSchema, WorkflowTables, topology.RequiresRadicacionUpdate, topology.RadicacionSchema },
++            new { topology.WorkflowSchema, WorkflowTables, topology.RequiresRadicacionUpdate, topology.RadicacionSchema, RadicacionTables = radicacionTables },
+             cancellationToken: cancellationToken))).ToArray();
+         var workflowReady = WorkflowTables.All(name => tables.Any(row =>
+             Same(row.SchemaName, topology.WorkflowSchema) && Same(row.TableName, name) && Same(row.Engine, "InnoDB")));
+-        var radicacionReady = !topology.RequiresRadicacionUpdate || tables.Any(row =>
+-            Same(row.SchemaName, topology.RadicacionSchema) && Same(row.TableName, "ra_rad_estados_modulo_radicacion")
+-            && Same(row.Engine, "InnoDB"));
++        var radicacionReady = !topology.RequiresRadicacionUpdate || radicacionTables.All(name => tables.Any(row =>
++            Same(row.SchemaName, topology.RadicacionSchema) && Same(row.TableName, name)
++            && Same(row.Engine, "InnoDB")));
+ 
+         var contract = await connection.QuerySingleAsync<ContractRow>(new CommandDefinition(
+             """
+diff --git a/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs b/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs
+index 5d8cf85..6171b4c 100644
+--- a/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs
++++ b/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs
+@@ -52,6 +52,11 @@ public sealed class SqlServerWorkflowDatabaseDialect : IWorkflowDatabaseDialect
+     public string QuoteQualifiedName(string schema, string objectName) =>
+         $"{QuoteIdentifier(schema)}.{QuoteIdentifier(objectName)}";
+ 
++    /// <summary>Consulta metadatos SQL Server y exige las tablas de contexto del envío manual cuando corresponde.</summary>
++    /// <param name="connection">Conexión SQL Server de la infraestructura.</param>
++    /// <param name="topology">Esquemas autorizados y necesidad de contexto DA manual.</param>
++    /// <param name="cancellationToken">Cancelación de la consulta.</param>
++    /// <returns>Disponibilidad estructural de las tablas y contrato de idempotencia existente.</returns>
+     public async Task<WorkflowTopologyMetadata> ReadMetadataAsync(IDbConnection connection, WorkflowAtomicTopology topology, CancellationToken cancellationToken)
+     {
+         if (connection is not SqlConnection sqlConnection) throw new InvalidOperationException("SQL Server connection required.");
+@@ -60,10 +65,10 @@ public sealed class SqlServerWorkflowDatabaseDialect : IWorkflowDatabaseDialect
+         var command = new CommandDefinition("""
+             SELECT
+                 CAST(CASE WHEN EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@WorkflowSchema AND t.name IN ('inicio_tareas_workflow','estados_tarea_workflow','wf_log_workflow','workflow_terminaciones_idempotencia') AND t.is_memory_optimized=0) THEN 1 ELSE 0 END AS bit) AS WorkflowTablesAreInnoDb,
+-                CAST(CASE WHEN @RequiresRadicacionUpdate=0 OR EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name='ra_rad_estados_modulo_radicacion' AND t.is_memory_optimized=0) THEN 1 ELSE 0 END AS bit) AS RadicacionTableIsInnoDb,
++                CAST(CASE WHEN @RequiresRadicacionUpdate=0 OR (EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name='ra_rad_estados_modulo_radicacion' AND t.is_memory_optimized=0) AND (@RequiresManualRadicacionContext=0 OR (SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name IN ('tipo_doc_entrante','system_plantilla_radicado','remit_dest_interno','usuario_radicador','permisos_plantilla') AND t.is_memory_optimized=0)=5)) THEN 1 ELSE 0 END AS bit) AS RadicacionTableIsInnoDb,
+                 CAST(1 AS bit) AS HasCrossSchemaWritePrivilege,
+                 CAST(CASE WHEN EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@WorkflowSchema AND t.name='workflow_terminaciones_idempotencia') THEN 1 ELSE 0 END AS bit) AS IdempotencySchemaContractSatisfied;
+-            """, new { WorkflowSchema = workflowSchema, RadicacionSchema = radicacionSchema, RequiresRadicacionUpdate = topology.RequiresRadicacionUpdate }, cancellationToken: cancellationToken);
++            """, new { WorkflowSchema = workflowSchema, RadicacionSchema = radicacionSchema, topology.RequiresRadicacionUpdate, topology.RequiresManualRadicacionContext }, cancellationToken: cancellationToken);
+         return await sqlConnection.QuerySingleAsync<WorkflowTopologyMetadata>(command).ConfigureAwait(false);
+     }
+ 
+diff --git a/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs b/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs
+index 0b652d9..2b2eccf 100644
+--- a/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs
++++ b/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs
+@@ -6,6 +6,11 @@ namespace MiApp.Repository.Repositorio.Workflow.Terminar;
+ 
+ public sealed class SqlServerWorkflowTopologyMetadataReader : IWorkflowTopologyMetadataReader
+ {
++    /// <summary>Comprueba tablas, permisos y contrato de idempotencia de SQL Server antes de permitir la transacción.</summary>
++    /// <param name="workflowConnectionString">Conexión interna resuelta desde configuración autorizada.</param>
++    /// <param name="topology">Topología que indica si debe protegerse también el contexto inicial manual DA.</param>
++    /// <param name="cancellationToken">Cancelación de conexión y metadatos.</param>
++    /// <returns>Resultado de comprobaciones estructurales y permisos sin mutar datos de negocio.</returns>
+     public async Task<WorkflowTopologyMetadata> ReadAsync(string workflowConnectionString, WorkflowAtomicTopology topology, CancellationToken cancellationToken)
+     {
+         await using var connection = new SqlConnection(workflowConnectionString);
+@@ -13,7 +18,7 @@ public sealed class SqlServerWorkflowTopologyMetadataReader : IWorkflowTopologyM
+         var command = new CommandDefinition("""
+             SELECT
+                 CAST(CASE WHEN (SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@WorkflowSchema AND t.name IN ('estados_tarea_workflow','inicio_tareas_workflow','wf_log_workflow','workflow_terminaciones_idempotencia')) = 4 THEN 1 ELSE 0 END AS bit) AS WorkflowTablesAreInnoDb,
+-                CAST(CASE WHEN @Requires=0 OR EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name='ra_rad_estados_modulo_radicacion') THEN 1 ELSE 0 END AS bit) AS RadicacionTableIsInnoDb,
++                CAST(CASE WHEN @Requires=0 OR (EXISTS (SELECT 1 FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name='ra_rad_estados_modulo_radicacion') AND (@RequiresManualContext=0 OR (SELECT COUNT(*) FROM sys.tables t JOIN sys.schemas s ON s.schema_id=t.schema_id WHERE s.name=@RadicacionSchema AND t.name IN ('tipo_doc_entrante','system_plantilla_radicado','remit_dest_interno','usuario_radicador','permisos_plantilla') AND t.is_memory_optimized=0)=5)) THEN 1 ELSE 0 END AS bit) AS RadicacionTableIsInnoDb,
+                 CAST(CASE WHEN
+                     HAS_PERMS_BY_NAME(QUOTENAME(@WorkflowSchema) + N'.[estados_tarea_workflow]', 'OBJECT', 'UPDATE') = 1
+                     AND HAS_PERMS_BY_NAME(QUOTENAME(@WorkflowSchema) + N'.[estados_tarea_workflow]', 'OBJECT', 'INSERT') = 1
+@@ -45,7 +50,7 @@ public sealed class SqlServerWorkflowTopologyMetadataReader : IWorkflowTopologyM
+                                    OR (ic.key_ordinal=4 AND c.name='client_request_id'))) = 4
+                     )
+                     THEN 1 ELSE 0 END AS bit) AS IdempotencySchemaContractSatisfied;
+-            """, new { WorkflowSchema = topology.WorkflowSchema, RadicacionSchema = topology.RadicacionSchema ?? topology.WorkflowSchema, Requires = topology.RequiresRadicacionUpdate }, cancellationToken: cancellationToken);
++            """, new { WorkflowSchema = topology.WorkflowSchema, RadicacionSchema = topology.RadicacionSchema ?? topology.WorkflowSchema, Requires = topology.RequiresRadicacionUpdate, RequiresManualContext = topology.RequiresManualRadicacionContext }, cancellationToken: cancellationToken);
+         return await connection.QuerySingleAsync<WorkflowTopologyMetadata>(command).ConfigureAwait(false);
+     }
+ }
+diff --git a/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs b/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs
+index 380f151..fc0fd8e 100644
+--- a/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs
++++ b/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs
+@@ -17,10 +17,17 @@ public enum WorkflowTopologyFailure
+     CrossSchemaPrivilegeUnavailable = 6
+ }
+ 
++/// <summary>Solicitud interna del servidor para comprobar si el plan Workflow/DA cabe en una transacción.</summary>
++/// <param name="WorkflowAlias">Alias Workflow autorizado.</param>
++/// <param name="RadicacionAlias">Alias DA autorizado únicamente cuando aplica una actualización.</param>
++/// <param name="RequiresRadicacionUpdate">Indica si el plan debe modificar DA junto con Workflow.</param>
+ public sealed record TrustedWorkflowTopologyRequest(
+     string WorkflowAlias,
+     string? RadicacionAlias,
+-    bool RequiresRadicacionUpdate);
++    bool RequiresRadicacionUpdate)
++{
++    public bool RequiresManualRadicacionContext { get; init; }
++}
+ 
+ public sealed record WorkflowTopologyGateResult(
+     bool IsEligible,
+@@ -72,6 +79,10 @@ public sealed class WorkflowAtomicTopologyGate : IWorkflowAtomicTopologyGate
+         _dialect = dialect;
+     }
+ 
++    /// <summary>Comprueba dominio transaccional y metadatos antes de permitir escrituras; amplía las tablas exigidas solo para el contexto manual inicial.</summary>
++    /// <param name="request">Alias y necesidades internas acreditados en la preparación del servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la comprobación de topología.</param>
++    /// <returns>Topología elegible de una conexión o motivo de rechazo sin escribir datos de negocio.</returns>
+     public async Task<WorkflowTopologyGateResult> ResolveAsync(
+         TrustedWorkflowTopologyRequest request,
+         CancellationToken cancellationToken)
+@@ -100,7 +111,8 @@ public sealed class WorkflowAtomicTopologyGate : IWorkflowAtomicTopologyGate
+             var resolution = _dialect.CreateUnverifiedTopology(
+                 request, workflowConnectionString, radicacionConnectionString);
+             if (!resolution.IsEligible || resolution.Topology is null) return resolution;
+-            var unverifiedTopology = resolution.Topology;
++            var unverifiedTopology = resolution.Topology with
++            { RequiresManualRadicacionContext = request.RequiresManualRadicacionContext };
+ 
+             var metadata = await _metadataReader.ReadAsync(
+                 workflowConnectionString,
+@@ -197,6 +209,11 @@ public sealed class MySqlWorkflowTopologyMetadataReader : IWorkflowTopologyMetad
+         "fecha_expiracion"
+     ];
+ 
++    /// <summary>Consulta motores, contrato de idempotencia y permisos; exige contexto DA transaccional cuando el plan manual lo necesita.</summary>
++    /// <param name="workflowConnectionString">Conexión resuelta internamente; no se publica ni registra.</param>
++    /// <param name="topology">Esquemas y necesidades de la transacción autorizada.</param>
++    /// <param name="cancellationToken">Cancelación de lectura de metadatos.</param>
++    /// <returns>Comprobaciones reales de tablas, contrato y permisos del servidor MySQL.</returns>
+     public async Task<WorkflowTopologyMetadata> ReadAsync(
+         string workflowConnectionString,
+         WorkflowAtomicTopology topology,
+@@ -205,6 +222,10 @@ public sealed class MySqlWorkflowTopologyMetadataReader : IWorkflowTopologyMetad
+         await using var connection = new MySqlConnection(workflowConnectionString);
+         await connection.OpenAsync(cancellationToken);
+ 
++        var radicacionTables = topology.RequiresManualRadicacionContext
++            ? new[] { RadicacionTable, "tipo_doc_entrante", "system_plantilla_radicado", "remit_dest_interno", "usuario_radicador", "permisos_plantilla" }
++            : new[] { RadicacionTable };
++
+         var tableRows = await connection.QueryAsync<TableEngineRow>(new CommandDefinition(
+             """
+             SELECT table_schema AS SchemaName, table_name AS TableName, engine AS Engine
+@@ -212,7 +233,7 @@ public sealed class MySqlWorkflowTopologyMetadataReader : IWorkflowTopologyMetad
+             WHERE (table_schema = @WorkflowSchema AND table_name IN @WorkflowTables)
+                OR (@RequiresRadicacionUpdate = 1
+                    AND table_schema = @RadicacionSchema
+-                   AND table_name = @RadicacionTable);
++                   AND table_name IN @RadicacionTables);
+             """,
+             new
+             {
+@@ -220,7 +241,7 @@ public sealed class MySqlWorkflowTopologyMetadataReader : IWorkflowTopologyMetad
+                 WorkflowTables,
+                 topology.RequiresRadicacionUpdate,
+                 topology.RadicacionSchema,
+-                RadicacionTable
++                RadicacionTables = radicacionTables
+             },
+             cancellationToken: cancellationToken));
+ 
+@@ -229,10 +250,10 @@ public sealed class MySqlWorkflowTopologyMetadataReader : IWorkflowTopologyMetad
+                 && string.Equals(row.TableName, table, StringComparison.OrdinalIgnoreCase)
+                 && string.Equals(row.Engine, "InnoDB", StringComparison.OrdinalIgnoreCase)));
+ 
+-        var radicacionTableIsInnoDb = !topology.RequiresRadicacionUpdate || tableRows.Any(row =>
++        var radicacionTableIsInnoDb = !topology.RequiresRadicacionUpdate || radicacionTables.All(table => tableRows.Any(row =>
+             string.Equals(row.SchemaName, topology.RadicacionSchema, StringComparison.OrdinalIgnoreCase)
+-            && string.Equals(row.TableName, RadicacionTable, StringComparison.OrdinalIgnoreCase)
+-            && string.Equals(row.Engine, "InnoDB", StringComparison.OrdinalIgnoreCase));
++            && string.Equals(row.TableName, table, StringComparison.OrdinalIgnoreCase)
++            && string.Equals(row.Engine, "InnoDB", StringComparison.OrdinalIgnoreCase)));
+ 
+         var idempotencyColumns = await connection.QueryAsync<string>(new CommandDefinition(
+             """
+diff --git a/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs b/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs
+new file mode 100644
+index 0000000..c1d8c1e
+--- /dev/null
++++ b/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs
+@@ -0,0 +1,278 @@
++using Dapper;
++using Microsoft.Data.SqlClient;
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.DataAccess;
++using MySql.Data.MySqlClient;
++
++namespace MiApp.Repository.Repositorio.Workflow.Terminar;
++
++/// <summary>Hechos persistidos de un vínculo DA; no contiene información documental ni parámetros del cliente.</summary>
++public sealed record ContextoRadicacionManual
++{
++    public long IdEstadoRadicado { get; set; }
++    public long IdTareaWorkflow { get; set; }
++    public int Estado { get; set; }
++    public int IdRadicador { get; set; }
++    public int IdPlantilla { get; set; }
++    public int IdTipoDocumento { get; set; }
++    public int IdPlantillaDelTipo { get; set; }
++    public int ModuloEnvio { get; set; }
++    public int RequiereRespuesta { get; set; }
++    public int TipoDocumentoHabilitado { get; set; }
++    public int TipoTramite { get; set; }
++    public int RutaConfigurada { get; set; }
++    public int IdPlantillaExistente { get; set; }
++    public int IdRadicadorDelActor { get; set; }
++    public int IdGestionDelRadicador { get; set; }
++    public int PermisoRadicar { get; set; }
++}
++
++/// <summary>Snapshot interno que obliga a revalidar el envío inicial en la transacción que actualizará DA.</summary>
++public sealed record ContextoConfiableEnvioInicialRadicacion
++{
++    public required ContextoRadicacionManual Vinculo { get; init; }
++    public long IdEstadoWorkflowInicial { get; init; }
++    public int IdUsuarioGestion { get; init; }
++}
++
++/// <summary>Lecturas acotadas y revalidación de la procedencia inicial de Radicación.</summary>
++public interface IWorkflowRadicacionManualContextRepository
++{
++    /// <summary>Consulta únicamente el vínculo persistido DA para no exigir configuración de Radicación a tareas puras o posteriores.</summary>
++    /// <param name="idTarea">Tarea Workflow autorizada.</param>
++    /// <param name="aliasRadicacion">Alias DA confiable disponible en el contexto del servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la lectura mínima.</param>
++    /// <returns>Hasta dos vínculos sin filtrar estado; no consulta identidad, plantilla ni permisos.</returns>
++    Task<IReadOnlyList<ContextoRadicacionManual>> ConsultarVinculosBasicosRadicacionAsync(
++        long idTarea, string aliasRadicacion, CancellationToken cancellationToken);
++
++    /// <summary>Consulta vínculos DA de la tarea sin ocultar pendientes ni enviados y conserva la cardinalidad.</summary>
++    /// <param name="idTarea">Tarea autorizada en Workflow.</param>
++    /// <param name="idUsuarioGestion">Actor autenticado cuya relación de radicador se consultará.</param>
++    /// <param name="aliasRadicacion">Alias DA resuelto por servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la lectura.</param>
++    /// <returns>Hasta dos filas; cero es ausencia y dos acreditan ambigüedad.</returns>
++    Task<IReadOnlyList<ContextoRadicacionManual>> ConsultarVinculosRadicacionAsync(
++        long idTarea, int idUsuarioGestion, string aliasRadicacion, CancellationToken cancellationToken);
++
++    /// <summary>Obtiene los dos primeros estados para distinguir el origen inicial de una actividad posterior.</summary>
++    /// <param name="idTarea">Tarea cuyo historial se comprueba.</param>
++    /// <param name="aliasWorkflow">Alias Workflow autorizado.</param>
++    /// <param name="cancellationToken">Cancelación de la lectura.</param>
++    /// <returns>Hasta dos identificadores de estado en orden ascendente.</returns>
++    Task<IReadOnlyList<long>> ConsultarPrimerosEstadosWorkflowAsync(
++        long idTarea, string aliasWorkflow, CancellationToken cancellationToken);
++
++    /// <summary>Bloquea y contrasta el snapshot después de crear el sucesor; un cambio aborta la transacción completa.</summary>
++    /// <param name="topology">Topología atómica elegible del motor.</param>
++    /// <param name="contexto">Hechos autorizados durante la preparación manual.</param>
++    /// <param name="scope">Conexión y transacción únicas de la terminación.</param>
++    /// <param name="cancellationToken">Cancelación de la operación.</param>
++    /// <returns>Tarea completada si existe el mismo contexto y exactamente origen más sucesor.</returns>
++    Task RevalidarContextoInicialAsync(WorkflowAtomicTopology topology,
++        ContextoConfiableEnvioInicialRadicacion contexto, WorkflowTransitionScope scope,
++        CancellationToken cancellationToken);
++}
++
++/// <summary>Consulta el contexto manual con CRUD y encapsula las relecturas especiales de bloqueo por proveedor.</summary>
++/// <param name="crud">Motor CRUD con propagación de causa de consulta.</param>
++/// <param name="dialect">Dialectos de las tablas y bloqueos de la topología autorizada.</param>
++public sealed class WorkflowRadicacionManualContextRepository(IDapperCrudEngine crud, IWorkflowDatabaseDialect dialect)
++    : IWorkflowRadicacionManualContextRepository
++{
++    private const string Proyeccion = "e.id_estado_radicado AS IdEstadoRadicado, e.id_tarea_workflow AS IdTareaWorkflow, "
++        + "e.estado AS Estado, e.id_usuario_radicado AS IdRadicador, e.system_plantilla_radicado_id_Plantilla AS IdPlantilla, "
++        + "COALESCE(e.tipo_doc_entrante_id_Tipo_Doc_Entrante,0) AS IdTipoDocumento, "
++        + "COALESCE(t.system_plantilla_radicado_id_plantilla,0) AS IdPlantillaDelTipo, "
++        + "COALESCE(t.util_tipo_modulo_envio,0) AS ModuloEnvio, COALESCE(t.requiere_respuesta,0) AS RequiereRespuesta, "
++        + "COALESCE(t.estado_tipo_documento,0) AS TipoDocumentoHabilitado, COALESCE(t.tipo_tramite,0) AS TipoTramite, COALESCE(t.id_ruta,0) AS RutaConfigurada, "
++        + "COALESCE(p.id_plantilla,0) AS IdPlantillaExistente, COALESCE(a.Relacion_Id_Usuario_Radicacion,0) AS IdRadicadorDelActor, "
++        + "COALESCE(r.Relacion_Gestion,0) AS IdGestionDelRadicador, COALESCE(pp.Permiso_Radicado,0) AS PermisoRadicar";
++
++    /// <summary>Lee la relación DA de la tarea sin depender de tablas de configuración, preservando ausencia y ambigüedad reales.</summary>
++    /// <param name="idTarea">Tarea cuya relación se clasifica antes de consultar autorización DA.</param>
++    /// <param name="aliasRadicacion">Alias DA resuelto por el servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la lectura.</param>
++    /// <returns>Hasta dos vínculos con ID y estado; un fallo de consulta se propaga y nunca se interpreta como ausencia.</returns>
++    public async Task<IReadOnlyList<ContextoRadicacionManual>> ConsultarVinculosBasicosRadicacionAsync(
++        long idTarea, string aliasRadicacion, CancellationToken cancellationToken)
++    {
++        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(idTarea);
++        ArgumentException.ThrowIfNullOrWhiteSpace(aliasRadicacion);
++        cancellationToken.ThrowIfCancellationRequested();
++        var opciones = new QueryOptions
++        {
++            DefaultAlias = aliasRadicacion,
++            TableName = dialect.RadicacionAliasLocalCrudTable("ra_rad_estados_modulo_radicacion"),
++            RawSelect = "id_estado_radicado AS IdEstadoRadicado, id_tarea_workflow AS IdTareaWorkflow, estado AS Estado",
++            Filters = new() { ["id_tarea_workflow"] = idTarea },
++            Limit = 2
++        };
++        return await ConsultarContextoConDiagnosticoAsync<ContextoRadicacionManual>(opciones, cancellationToken).ConfigureAwait(false);
++    }
++
++    /// <summary>Consulta como máximo dos vínculos DA sin filtrar el estado, conservando evidencia de configuración incompleta.</summary>
++    /// <param name="idTarea">Tarea Workflow autorizada que vincula los estados DA.</param>
++    /// <param name="idUsuarioGestion">Actor autenticado cuya relación de radicador se verifica.</param>
++    /// <param name="aliasRadicacion">Alias DA confiable del servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la consulta.</param>
++    /// <returns>Filas de contexto o ausencia real; un fallo CRUD se propaga como causa técnica.</returns>
++    public async Task<IReadOnlyList<ContextoRadicacionManual>> ConsultarVinculosRadicacionAsync(
++        long idTarea, int idUsuarioGestion, string aliasRadicacion, CancellationToken cancellationToken)
++    {
++        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(idTarea);
++        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(idUsuarioGestion);
++        ArgumentException.ThrowIfNullOrWhiteSpace(aliasRadicacion);
++        cancellationToken.ThrowIfCancellationRequested();
++        var opciones = new QueryOptions
++        {
++            DefaultAlias = aliasRadicacion,
++            TableName = dialect.RadicacionAliasLocalCrudTable("ra_rad_estados_modulo_radicacion") + " e",
++            RawSelect = Proyeccion,
++            Joins = ConstruirRelacionesContexto(dialect.RadicacionAliasLocalCrudTable),
++            RawConditions = ["WHERE e.id_tarea_workflow = @IdTarea"],
++            RawParameters = new() { ["IdTarea"] = idTarea, ["IdUsuarioGestion"] = idUsuarioGestion },
++            Limit = 2
++        };
++        return await ConsultarContextoConDiagnosticoAsync<ContextoRadicacionManual>(opciones, cancellationToken).ConfigureAwait(false);
++    }
++
++    /// <summary>Consulta los dos primeros estados históricos para acreditar si el actual es el único estado de origen.</summary>
++    /// <param name="idTarea">Tarea cuyo historial completo se contrasta sin filtros de selección.</param>
++    /// <param name="aliasWorkflow">Alias Workflow autorizado.</param>
++    /// <param name="cancellationToken">Cancelación de la consulta.</param>
++    /// <returns>Hasta dos IDs en orden ascendente o excepción de persistencia con causa conservada.</returns>
++    public async Task<IReadOnlyList<long>> ConsultarPrimerosEstadosWorkflowAsync(
++        long idTarea, string aliasWorkflow, CancellationToken cancellationToken)
++    {
++        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(idTarea);
++        ArgumentException.ThrowIfNullOrWhiteSpace(aliasWorkflow);
++        cancellationToken.ThrowIfCancellationRequested();
++        var estados = await ConsultarContextoConDiagnosticoAsync<IdentificadorEstadoWorkflow>(new QueryOptions
++        {
++            DefaultAlias = aliasWorkflow,
++            TableName = dialect.WorkflowCrudTable("estados_tarea_workflow"),
++            RawSelect = "id_Estado AS IdEstado",
++            Filters = new() { ["Inicio_Tareas_Workflow_id_Tarea"] = idTarea },
++            OrderByFields = [new() { Column = "id_Estado", Direction = "ASC" }],
++            Limit = 2
++        }, cancellationToken).ConfigureAwait(false);
++        return estados.Select(estado => estado.IdEstado).ToArray();
++    }
++
++    /// <summary>Ejecuta lecturas de contexto conservando operación y causa tanto en resultados fallidos como en excepciones del motor.</summary>
++    /// <typeparam name="T">Proyección interna de vínculo, autorización o historial.</typeparam>
++    /// <param name="opciones">Consulta construida internamente con alias y parámetros autorizados.</param>
++    /// <param name="cancellationToken">Cancelación que se propaga sin transformarla en fallo de persistencia.</param>
++    /// <returns>Filas leídas o excepción de lectura DA con cadena interna conservada y sin texto de proveedor publicado.</returns>
++    private async Task<IReadOnlyList<T>> ConsultarContextoConDiagnosticoAsync<T>(QueryOptions opciones,
++        CancellationToken cancellationToken) where T : class
++    {
++        try
++        {
++            cancellationToken.ThrowIfCancellationRequested();
++            var resultado = await crud.GetAllAsync<T>(opciones).ConfigureAwait(false);
++            cancellationToken.ThrowIfCancellationRequested();
++            if (!resultado.Success) throw WorkflowPersistenceFailure.From(resultado, WorkflowFailureOperation.ReadRadicacion);
++            return resultado.Data.ToArray();
++        }
++        catch (OperationCanceledException) { throw; }
++        catch (WorkflowPersistenceFailureException) { throw; }
++        catch (Exception excepcion)
++        { throw new WorkflowPersistenceFailureException(WorkflowFailureOperation.ReadRadicacion, excepcion); }
++    }
++
++    /// <summary>Bloquea rango y contexto DA y contrasta el snapshot autorizado dentro de la transacción del envío.</summary>
++    /// <param name="topology">Topología de una conexión y esquemas verificados por el gate.</param>
++    /// <param name="contexto">Hechos tipados acreditados en la preparación inicial.</param>
++    /// <param name="scope">Conexión/transacción comunes, con aislamiento que impide vínculos fantasma.</param>
++    /// <param name="cancellationToken">Cancelación de las relecturas bloqueadas.</param>
++    /// <returns>Tarea completada si no cambió el contexto; de lo contrario propaga conflicto para rollback.</returns>
++    public async Task RevalidarContextoInicialAsync(WorkflowAtomicTopology topology,
++        ContextoConfiableEnvioInicialRadicacion contexto, WorkflowTransitionScope scope,
++        CancellationToken cancellationToken)
++    {
++        ArgumentNullException.ThrowIfNull(contexto);
++        var esquema = topology.RadicacionSchema ?? throw new InvalidOperationException("Trusted DA schema required.");
++        var sqlServer = dialect.EngineName == "sqlserver";
++        if (!sqlServer && dialect.EngineName != "mysql")
++            throw new WorkflowPersistenceFailureException(WorkflowFailureOperation.UpdateRadicacion,
++                failureCause: WorkflowFailureCause.PersistenceContract);
++        if (!sqlServer && scope.Transaction.IsolationLevel is not (System.Data.IsolationLevel.Serializable or System.Data.IsolationLevel.RepeatableRead))
++            throw new WorkflowPersistenceFailureException(WorkflowFailureOperation.UpdateRadicacion,
++                failureCause: WorkflowFailureCause.PersistenceContract);
++        string Tabla(string nombre) => dialect.QuoteQualifiedName(esquema, nombre);
++        string ConBloqueo(string nombre, string alias) => Tabla(nombre) + " " + alias
++            + (sqlServer ? " WITH (UPDLOCK,HOLDLOCK,ROWLOCK)" : string.Empty);
++        try
++        {
++            // El snapshot se relee dentro de la transacción. No se abre una segunda conexión DA.
++            var relaciones = ConstruirRelacionesContexto(Tabla, sqlServer);
++            var consulta = $"SELECT {(sqlServer ? "TOP (2) " : string.Empty)}{Proyeccion} FROM {ConBloqueo("ra_rad_estados_modulo_radicacion", "e")} "
++                + string.Join(" ", relaciones) + " WHERE e.id_tarea_workflow = @IdTarea"
++                + (sqlServer ? ";" : " LIMIT 2 FOR UPDATE;");
++            var filas = (await scope.Connection.QueryAsync<ContextoRadicacionManual>(new CommandDefinition(
++                consulta, new { IdTarea = contexto.Vinculo.IdTareaWorkflow, contexto.IdUsuarioGestion },
++                scope.Transaction, cancellationToken: cancellationToken)).ConfigureAwait(false)).Take(2).ToArray();
++            if (filas.Length != 1 || filas[0] != contexto.Vinculo)
++                throw CrearConflictoContextoInicial();
++
++            var tablaEstados = dialect.QuoteQualifiedName(topology.WorkflowSchema, "estados_tarea_workflow");
++            var consultaEstados = $"SELECT {(sqlServer ? "TOP (3) " : string.Empty)}id_Estado FROM {tablaEstados}"
++                + (sqlServer ? " WITH (UPDLOCK,HOLDLOCK,ROWLOCK)" : string.Empty)
++                + " WHERE Inicio_Tareas_Workflow_id_Tarea = @IdTarea ORDER BY id_Estado"
++                + (sqlServer ? ";" : " LIMIT 3 FOR UPDATE;");
++            var estados = (await scope.Connection.QueryAsync<long>(new CommandDefinition(consultaEstados,
++                new { IdTarea = contexto.Vinculo.IdTareaWorkflow }, scope.Transaction,
++                cancellationToken: cancellationToken)).ConfigureAwait(false)).ToArray();
++            // El motor ya creó exactamente un sucesor/final antes de actualizar DA.
++            if (estados.Length != 2 || estados[0] != contexto.IdEstadoWorkflowInicial)
++                throw CrearConflictoContextoInicial();
++        }
++        catch (OperationCanceledException) { throw; }
++        catch (WorkflowTransitionConcurrencyException) { throw; }
++        catch (WorkflowPersistenceFailureException) { throw; }
++        catch (MySqlException excepcion) when (excepcion.Number is 1205 or 1213)
++        {
++            throw new WorkflowTransitionConcurrencyException(new WorkflowPersistenceFailureException(
++                WorkflowFailureOperation.UpdateRadicacion, excepcion, WorkflowFailureCause.Concurrency));
++        }
++        catch (SqlException excepcion) when (excepcion.Number is 1205 or 1222)
++        {
++            throw new WorkflowTransitionConcurrencyException(new WorkflowPersistenceFailureException(
++                WorkflowFailureOperation.UpdateRadicacion, excepcion, WorkflowFailureCause.Concurrency));
++        }
++        catch (Exception excepcion)
++        { throw new WorkflowPersistenceFailureException(WorkflowFailureOperation.UpdateRadicacion, excepcion); }
++    }
++
++    /// <summary>Conserva la causa DA al señalar concurrencia al motor transaccional común.</summary>
++    /// <returns>Conflicto con motivo técnico controlado y cadena interna conservada.</returns>
++    private static WorkflowTransitionConcurrencyException CrearConflictoContextoInicial() =>
++        new(new WorkflowPersistenceFailureException(WorkflowFailureOperation.UpdateRadicacion,
++            failureCause: WorkflowFailureCause.RadicacionContextChanged));
++
++    /// <summary>Construye relaciones estáticas; LEFT JOIN permite diagnosticar vínculos incompletos sin esconderlos.</summary>
++    /// <param name="tabla">Calificador confiable de tablas según alias o esquema.</param>
++    /// <param name="bloquearSqlServer">Agrega bloqueos transaccionales a cada tabla en SQL Server.</param>
++    /// <returns>Relaciones parametrizadas de plantilla, tipo, actor, radicador y permiso.</returns>
++    private static List<string> ConstruirRelacionesContexto(Func<string, string> tabla, bool bloquearSqlServer = false)
++    {
++        string Fuente(string nombre, string alias) => tabla(nombre) + " " + alias
++            + (bloquearSqlServer ? " WITH (UPDLOCK,HOLDLOCK,ROWLOCK)" : string.Empty);
++        return
++        [
++            $"LEFT JOIN {Fuente("tipo_doc_entrante", "t")} ON t.id_Tipo_Doc_Entrante = e.tipo_doc_entrante_id_Tipo_Doc_Entrante",
++            $"LEFT JOIN {Fuente("system_plantilla_radicado", "p")} ON p.id_plantilla = e.system_plantilla_radicado_id_Plantilla",
++            $"LEFT JOIN {Fuente("remit_dest_interno", "a")} ON a.id_Remit_Dest_Int = @IdUsuarioGestion",
++            $"LEFT JOIN {Fuente("usuario_radicador", "r")} ON r.id_usuario = e.id_usuario_radicado",
++            $"LEFT JOIN {Fuente("permisos_plantilla", "pp")} ON pp.Usuario_Radicador_id_usuario = e.id_usuario_radicado AND pp.System_Plantilla_Radicado_id_Plantilla = e.system_plantilla_radicado_id_Plantilla"
++        ];
++    }
++
++    /// <summary>Proyección mínima de historial usada únicamente para acreditar la procedencia.</summary>
++    public sealed class IdentificadorEstadoWorkflow
++    {
++        public long IdEstado { get; set; }
++    }
++}
+diff --git a/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs b/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs
+index dbe39b3..cb9a111 100644
+--- a/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs
++++ b/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs
+@@ -9,6 +9,7 @@ public sealed record TrustedRadicacionStateTransition(long RadicacionStateId, lo
+     public long ResponseId { get; init; }
+     public int WorkflowRouteId { get; init; }
+     public bool BindLegacyResponse { get; init; }
++    public ContextoConfiableEnvioInicialRadicacion? ContextoInicialManual { get; init; }
+ }
+ 
+ public interface IWorkflowRadicacionTransitionStore
+diff --git a/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs b/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs
+index bce36b8..8616a70 100644
+--- a/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs
++++ b/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs
+@@ -65,11 +65,23 @@ public interface IWorkflowMySqlTransactionSessionFactory
+         CancellationToken cancellationToken);
+ }
+ 
++/// <summary>Capacidad explícita de aislamiento para impedir vínculos fantasma durante el envío inicial DA.</summary>
++public interface IWorkflowMySqlInitialRadicacionSessionFactory
++{
++    /// <summary>Abre una única sesión serializable para Workflow y Radicación del mismo servidor.</summary>
++    /// <param name="workflowAlias">Alias Workflow resuelto y verificado por el servidor.</param>
++    /// <param name="cancellationToken">Cancelación de la apertura de conexión y transacción.</param>
++    /// <returns>Sesión propietaria de una transacción serializable; el UoW controla commit y rollback.</returns>
++    Task<IWorkflowMySqlTransactionSession> AbrirSesionEnvioInicialRadicacionAsync(
++        string workflowAlias, CancellationToken cancellationToken);
++}
++
+ /// <summary>
+ /// Opens the server-configured workflow alias once and owns the matching
+ /// MySqlTransaction. It never receives connection strings from a caller.
+ /// </summary>
+-public sealed class MySqlWorkflowTransactionSessionFactory : IWorkflowMySqlTransactionSessionFactory
++public sealed class MySqlWorkflowTransactionSessionFactory : IWorkflowMySqlTransactionSessionFactory,
++    IWorkflowMySqlInitialRadicacionSessionFactory
+ {
+     private readonly IDbConnectionFactory _dbConnectionFactory;
+ 
+@@ -78,8 +90,29 @@ public sealed class MySqlWorkflowTransactionSessionFactory : IWorkflowMySqlTrans
+         _dbConnectionFactory = dbConnectionFactory;
+     }
+ 
+-    public async Task<IWorkflowMySqlTransactionSession> OpenAsync(
++    /// <summary>Conserva el aislamiento ReadCommitted de las terminaciones Workflow ordinarias y gestionadas.</summary>
++    /// <param name="workflowAlias">Alias confiable de la conexión Workflow.</param>
++    /// <param name="cancellationToken">Cancelación de la apertura.</param>
++    /// <returns>Sesión transaccional ordinaria compatible con el contrato existente.</returns>
++    public Task<IWorkflowMySqlTransactionSession> OpenAsync(string workflowAlias, CancellationToken cancellationToken) =>
++        AbrirSesionWorkflowAsync(workflowAlias, IsolationLevel.ReadCommitted, cancellationToken);
++
++    /// <summary>Abre la sesión serializable que protege de vínculos fantasma el envío inicial manual de Radicación.</summary>
++    /// <param name="workflowAlias">Alias Workflow confiable de la topología elegible.</param>
++    /// <param name="cancellationToken">Cancelación de la apertura.</param>
++    /// <returns>Sesión MySQL de una sola conexión y transacción serializable.</returns>
++    public Task<IWorkflowMySqlTransactionSession> AbrirSesionEnvioInicialRadicacionAsync(
++        string workflowAlias, CancellationToken cancellationToken) =>
++        AbrirSesionWorkflowAsync(workflowAlias, IsolationLevel.Serializable, cancellationToken);
++
++    /// <summary>Abre y entrega una conexión/transacción del aislamiento elegido; libera recursos si la apertura falla.</summary>
++    /// <param name="workflowAlias">Alias resuelto por el servidor.</param>
++    /// <param name="aislamiento">Aislamiento interno fijado por el recorrido ordinario o de envío inicial.</param>
++    /// <param name="cancellationToken">Cancelación de conexión y transacción.</param>
++    /// <returns>Sesión MySQL propietaria de los recursos abiertos.</returns>
++    private async Task<IWorkflowMySqlTransactionSession> AbrirSesionWorkflowAsync(
+         string workflowAlias,
++        IsolationLevel aislamiento,
+         CancellationToken cancellationToken)
+     {
+         ArgumentException.ThrowIfNullOrWhiteSpace(workflowAlias);
+@@ -102,7 +135,7 @@ public sealed class MySqlWorkflowTransactionSessionFactory : IWorkflowMySqlTrans
+             }
+ 
+             var rawTransaction = await mySqlConnection
+-                .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken)
++                .BeginTransactionAsync(aislamiento, cancellationToken)
+                 .ConfigureAwait(false);
+ 
+             if (rawTransaction is not MySqlTransaction mySqlTransaction)
+@@ -144,6 +177,11 @@ public sealed class MySqlWorkflowTransitionUnitOfWork : IWorkflowTransitionUnitO
+         _sessionFactory = sessionFactory;
+     }
+ 
++    /// <summary>Ejecuta la transición en una sola sesión y revierte fallos; el envío inicial manual usa aislamiento serializable.</summary>
++    /// <param name="topology">Topología y necesidad de contexto DA acreditadas por el servidor.</param>
++    /// <param name="operation">Operación que comparte conexión y transacción con todos sus repositorios.</param>
++    /// <param name="cancellationToken">Cancelación de la operación completa.</param>
++    /// <returns>Resultado confirmado, o propaga el error principal con evidencia de rollback/cleanup.</returns>
+     public async Task<T> ExecuteAsync<T>(
+         WorkflowAtomicTopology topology,
+         Func<WorkflowTransitionScope, CancellationToken, Task<T>> operation,
+@@ -161,9 +199,11 @@ public sealed class MySqlWorkflowTransitionUnitOfWork : IWorkflowTransitionUnitO
+ 
+         cancellationToken.ThrowIfCancellationRequested();
+ 
+-        var session = await _sessionFactory
+-            .OpenAsync(topology.WorkflowAlias, cancellationToken)
+-            .ConfigureAwait(false);
++        var session = topology.RequiresManualRadicacionContext
++            ? _sessionFactory is IWorkflowMySqlInitialRadicacionSessionFactory initialFactory
++                ? await initialFactory.AbrirSesionEnvioInicialRadicacionAsync(topology.WorkflowAlias, cancellationToken).ConfigureAwait(false)
++                : throw new InvalidOperationException("An initial Radicacion isolation capability is required.")
++            : await _sessionFactory.OpenAsync(topology.WorkflowAlias, cancellationToken).ConfigureAwait(false);
+ 
+         var scope = new WorkflowTransitionScope(session.Connection, session.Transaction);
+         Exception? primaryFailure = null;

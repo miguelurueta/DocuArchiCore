@@ -1,0 +1,1519 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-11-03T14:17:10.681Z",
+  "issue": "SCRUM-485",
+  "requirements": [
+    "RQ-20",
+    "RQ-21",
+    "RQ-22",
+    "RQ-23"
+  ],
+  "status": "passed_for_explicit_support_correction_scope",
+  "publicationApproved": false,
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "274afcb2deb89a352514d1aa509ae1e677e9de7e192fb2cf3259c6ddcdd76104"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "0008b4d66ff84ca0bbcb2c247944caa4758c17cd61a6eac0079dcf6540ac91e2"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "c9421809b845d09f22d06322acfad37f8d0255175810d214a0d097659886479f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "586e8c0aa22a6f154f333ac487fb0ad4e2af862b6a80720e247014c7c86d84dc"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    }
+  ],
+  "repositoryHeads": [
+    {
+      "repository": "MiApp.Repository",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "explanation": "HEAD is the provenance base, not a commit containing the current uncommitted corrections; source and assembly hashes identify the executed code."
+    },
+    {
+      "repository": "MiApp.Services",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "explanation": "HEAD is the provenance base, not a commit containing the current uncommitted corrections; source and assembly hashes identify the executed code."
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "head": "e4966c48ac128829115641b125c008ce0600d237",
+      "explanation": "HEAD is the provenance base, not a commit containing the current uncommitted corrections; source and assembly hashes identify the executed code."
+    }
+  ],
+  "testSources": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs",
+      "sha256": "c95244650f7d60a99489bee8ffed11a89f22e8f78fe87c8c82a049fb85349ff6"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+      "sha256": "80eb4e1126d14b778f966ad45ad78454553e51b1c7b105cf7f35d20b92a096f0"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+      "sha256": "d3380b5e611e20fdaf91b08f648df93c6d630e3038c7e1bbedef53842098e786"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs",
+      "sha256": "753621f0652d09d374e1cbf54a4679032659c8cb734c1101aeb5e1c38fa1bbd0"
+    }
+  ],
+  "baseline": {
+    "policyAndMarker": {
+      "rawLocalPath": ".tmp/scrum485-soporte-implementacion/politica-rojo.trx",
+      "sha256": "6b0282ca6614934682b7ee3317d2fbefd524d228122677ab869cbe99096eeb8e",
+      "counters": {
+        "total": 24,
+        "executed": 24,
+        "passed": 20,
+        "failed": 4,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "tests": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2027, mes: 1, dia: 1, hora: 0, minuto: 0, segundo: 1)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaDescribeElRadicadoSinConfundirloConElIdentificadorDeRespuesta",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2026, mes: 11, dia: 2, hora: 0, minuto: 0, segundo: 0)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 0, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 1, moduloRequest: 2, respuesta: False)",
+          "outcome": "Failed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 0, moduloRequest: 1, respuesta: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.FechaDocumentalRecibidaNoSeSustituyePorElDiaDeAlta",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.RespuestaSeparaRemitenteResponsableActorEIndicadorConfigurado",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 0, tipoModuloRadicacionRequest: 2, ejecutaQ08Esperado: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 3, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 4, requiere: 1, moduloRequest: 3, respuesta: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2026, mes: 11, dia: 1, hora: 23, minuto: 59, segundo: 59)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteAdmiteRequestNuloSinCrearSolicitud",
+          "outcome": "Failed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_CuandoTipoDocEntranteEsNull_UsaTipoModuloRadicacionComoFallback",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 0, requiere: 1, moduloRequest: 3, respuesta: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 2, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.MarcadorInicialDistingueModalidadDeEstadoWorkflow",
+          "outcome": "Failed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 1, requiere: 1, moduloRequest: 3, respuesta: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 2, requiere: 1, moduloRequest: 3, respuesta: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 1, tipoModuloRadicacionRequest: 2, ejecutaQ08Esperado: False)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_CuandoRequestEsNull_UsaTipoModuloEnvioBackend",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.ColumnasLocalesYUtcRepresentanElMismoInstanteCapturado",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: -1, requiere: 1, moduloRequest: 3, respuesta: True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 1, moduloRequest: 1, respuesta: False)",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    "explanation": "Real production policy before patch: 20 passed and four failed. Proposed-policy simulation in prior analysis is historical and not counted as production acceptance."
+  },
+  "build": {
+    "command": "dotnet build tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -v:q",
+    "status": "passed",
+    "errors": 0,
+    "warnings": 379,
+    "logLocalPath": ".tmp/scrum485-soporte-implementacion/build-verde.log",
+    "logSha256": "930d1fbfa7c8c629fc901b864a1c2c51bf1a75dbe3c6993af9d3bcd33df30e00",
+    "note": "Existing dependency/compiler warnings retained; not a warning-free build."
+  },
+  "restore": {
+    "command": "dotnet restore tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --ignore-failed-sources -p:NuGetAudit=false",
+    "status": "passed",
+    "packagesChanged": false,
+    "reason": "Refresh stale transitive assets. ActualApiProgram_ResolvesCloseGraphAndPublishesCanonicalOpenApi now passed and Azure.Communication.Email.dll is copied to the test output."
+  },
+  "focal": {
+    "rawLocalPath": ".tmp/scrum485-soporte-implementacion/resultados/regresion-verde.trx",
+    "sha256": "d2f014f8a8b8285e3b082ca851097af5cb2902ec2b40a9736b810df45956ff8b",
+    "counters": {
+      "total": 239,
+      "executed": 234,
+      "passed": 234,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "tests": [
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoConfiguracionTieneModalidadFuncional_EnviaModuloAuditoriaRadicacion(descripcionTipoRadicacion: &quot;RADICACION PUBLICA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoNoHayFlujoBackend_RegistraWorkflowPorRutaLegacy",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_MapsServiceStatusToHttp(status: UnexpectedFailure, expected: 500)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(caso: &quot;rollback&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(caso: &quot;commit-indeterminado&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.RealMysql_CommitReplayAuthorizationConcurrencyRollbackAndNonTransactionalGate",
+        "outcome": "NotExecuted"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.PersistedTaskWinsOverClientHintAndNeedsNoWorkflowAlias",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_DeclaresAuthenticatedGetRouteAndExactSignature",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.UnsupportedModuleHasDescriptionAndNoEffects(module: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(fechaBase: &quot;2026-11-01&quot;, dias: 1, feriado: &quot;2026-11-02&quot;, vencimientoEsperado: &quot;2026-11-04&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;vencida&quot;, motivo: &quot;CUENTA_NO_HABILITADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_ConservaUsuarioEspecificoORechazaIncompatibilidad(usuarioFlujo: 0, permitido: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoRutaWorkflowInternaNoExiste_RetornaValidacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationServiceTests.KnownCauseAndSecondaryRollbackRemainInternal_ResponseAndLogAreSafeAndCorrelated",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TramiteControllerContractTests.SolicitaFechaLimiteRespuesta_CuandoFechaBaseNoViene_ConservaCompatibilidad",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_AliasWorkflowAusenteFallaAntesDeEscribir",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_NormalizaReturnRegistraRadicacionLegacy",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpPreservesWireAndOwnershipStatus(module: 3, owner: 55, status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_SeleccionDeConector_EntregaSoloPreviewWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoConfiguracionTieneModalidadFuncional_EnviaModuloAuditoriaRadicacion(descripcionTipoRadicacion: &quot;RADICACION SIMPLIFICADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;actividad-ausente&quot;, motivo: &quot;GRUPO_ACTIVIDAD_INVALIDOS&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteAdmiteRequestNuloSinCrearSolicitud",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.PublicDto_ExposesTokenVersionAsInt64JsonNumber",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionRechazaActivoSinCrearTareaYConservaCorrelacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_QueryDelServidorYModalidadBackendPrevalecenSobreHintDelBody",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoNoExisteTareaWorkflow_RegistrarTareaWorkflowAsyncSeEjecuta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 1, moduloRequest: 2, respuesta: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaDescribeElRadicadoSinConfundirloConElIdentificadorDeRespuesta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACIÓN INTERNA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.ConfiguredDatabase_ReadOnlyTopologyGate_ValidatesRealSchemaAndPrivileges",
+        "outcome": "NotExecuted"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 1, moduloRequest: 1, respuesta: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_CuandoYaTieneActivoEstadoCero_BloqueaSinWorkflowNiUpdate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;sin-identidad&quot;, motivo: &quot;IDENTIDAD_AUSENTE&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_ConTareaExistente_CambiaEstadoUnoACero",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteMySqlTests.RealMysqlPolicyPersistenceRecoveryAndFailuresThroughProductionHttp",
+        "outcome": "NotExecuted"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetPolicy_ConsultaCorrecta_RetornaPoliticaDeclarativa",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.PersistedTaskWinsOverHintWithoutWorkflowAlias",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_CuandoTipoDocEntranteEsNull_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ConservaFronteraYValidacionPreexistente(caso: &quot;valido&quot;, status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoNoAplicaWorkflowPorTipoEnvio_RelacionWorkflowInvalidaNoBloqueaRegistro",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 3, requiere: 0, moduloRequest: 1, respuesta: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_IdentificadorInvalido_NoInvocaMotor",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.SolicitaFechaLimiteRespuesta_CuandoNoHayDias_RetornaSinResultados",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.ExplicitInvalidTaskDoesNotWrite(task: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.HintCannotSkipServerUserResolutionOrExposeDelegatedDescription",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.EveryPublicErrorHasControlledDescriptionAndRejectsDelegatedSecrets",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-07-17&quot;, dias: 1, feriado: null, esperado: &quot;2026-07-20&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 1, tipoModuloRadicacionRequest: 2, ejecutaQ08Esperado: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_UsuarioSinPertenencia_FallaCerradoYSinWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;desconocida&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_ResuelveGrafoCompletoConMotoresSoportados(engine: &quot;sqlserver&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;ambigua&quot;, motivo: &quot;IDENTIDAD_AMBIGUA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(scenario: &quot;failed-result&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoRequestValidoNoWorkflow_ConsultaRutaYOmiteUsuarioWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_MapsServiceStatusToHttp(status: ConfigurationIncomplete, expected: 409)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(caso: &quot;resultado-fallido&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.ExplicitInvalidTaskDoesNotWrite(task: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.ColumnasLocalesYUtcRepresentanElMismoInstanteCapturado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_SanitizesUnsafeRequestIdOnSuccess",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;Radicacion&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteRepositoryTests.SolicitaRegistro_ConfiguraConsultaParametrizadaPorId",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.FalloExclusivoDelLoggerNoBloqueaSoporteNiSePublica(conContexto: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;secundario&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaCausaWorkflowYVinculoSinExponerProveedor(vinculo: False, conCausa: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.Module3PreservesTaskAndNeverCallsWorkflow(persisted: 123)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 2, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-07-17&quot;, dias: 1, feriado: &quot;2026-07-20&quot;, esperado: &quot;2026-07-21&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 1, respuesta: 1, nodo: 170, marcador: 0, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_RegistraGatewayYResolvedorGestionadoReales",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_AutorizaMismaIdentidadYRechazaDestinatarioTerceroOInconsistencia(consumidorGestion: 10, propietarioInconsistente: False, permitido: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(fechaBase: &quot;2026-12-31&quot;, dias: 1, feriado: &quot;2027-01-01&quot;, vencimientoEsperado: &quot;2027-01-04&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.DatosGeneradosDeWorkflowUsanConsecutivoBackendYUnInstanteOperativo",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.AddWorkflowTerminar_ReusesConfiguredDialectForPreview(engine: &quot;sqlserver&quot;, expectedDialect: typeof(MiApp.Repository.Repositorio.Workflow.Terminar.SqlServerWorkflowDatabaseDialect))",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoExistenciaWorkflowFalla_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoWorkflowYTipoModuloEnvioRequiereActividad_ConsultaUsuarioYGrupoAntesDeRegistrar",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.AvailableProviderCauseSurvivesFailedResponseWithoutThrow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TramiteControllerContractTests.SolicitaFechaLimiteRespuesta_CuandoFechaBaseViene_DelegaAlServiceConFechaBase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_CuandoWorkflowFalla_NoActualizaEstado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ConservaFronteraYValidacionPreexistente(caso: &quot;tramite-invalido&quot;, status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_MapsServiceStatusToHttp(status: AccessDenied, expected: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;fallo-sin-excepcion&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.FalloExclusivoDelLoggerNoBloqueaSoporteNiSePublica(conContexto: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: &quot;PRODUCCION&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_AutorizaMismaIdentidadYRechazaDestinatarioTerceroOInconsistencia(consumidorGestion: 10, propietarioInconsistente: True, permitido: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoYaExisteTareaWorkflow_NoRegistraNuevaTarea",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-11-01&quot;, dias: 1, feriado: null, esperado: &quot;2026-11-03&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;sin-relacion&quot;, motivo: &quot;ACTOR_SIN_RELACION&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioRequiereActividadYGrupoNoTieneActividad_RetornaValidacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_CuandoEstadoNoEsUno_RetornaErrorSinUpdate",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteRepositoryTests.SolicitaActivoExistente_ExcluyeRegistroObjetivo",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;timeout&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2027, mes: 1, dia: 1, hora: 0, minuto: 0, segundo: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpPreservesWireAndOwnershipStatus(module: 0, owner: 55, status: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoExistenciaWorkflowRetornaSuccessSinDatos_ContinuaSinCancelar",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_ConservaUsuarioEspecificoORechazaIncompatibilidad(usuarioFlujo: 901, permitido: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;resultado-con-causa&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 1, requiere: 1, moduloRequest: 3, respuesta: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;grupo-con-causa&quot;, motivo: &quot;CONSULTA_FALLIDA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationServiceTests.InvalidRequestsNeverReachPersistence(key: &quot;key&quot;, version: &quot;1.0&quot;, confirmed: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaCausaWorkflowYVinculoSinExponerProveedor(vinculo: False, conCausa: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceIntegrationTests.SolicitaFechaLimiteRespuesta_CuandoHayDatos_RetornaFechaCorrecta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoRequestEsNull_RetornaValidacionControlada",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.UnsupportedModuleHasDescriptionAndNoEffects(module: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.AddWorkflowTerminar_RegistersPreviewGraphAsScoped",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_ConservaUsuarioEspecificoORechazaIncompatibilidad(usuarioFlujo: 902, permitido: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2026, mes: 11, dia: 2, hora: 0, minuto: 0, segundo: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;ambigua&quot;, motivo: &quot;IDENTIDAD_AMBIGUA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_CuandoRequestEsNull_UsaTipoModuloEnvioBackend",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_CuandoUpdateNoAfectaUnaFila_RetornaConcurrencia",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.UnsupportedModuleHasDescriptionAndNoEffects(module: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(modulo: 2, requiere: 1, advertencia: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: -1, requiere: 1, moduloRequest: 3, respuesta: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(fechaBase: &quot;2026-11-01&quot;, dias: 0, feriado: null, vencimientoEsperado: null)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;grupo-cruzado&quot;, motivo: &quot;GRUPO_ACTIVIDAD_INVALIDOS&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.AddWorkflowTerminar_ReusesConfiguredDialectForPreview(engine: &quot;mysql&quot;, expectedDialect: typeof(MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowDatabaseDialect))",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoConfiguracionTieneModalidadFuncional_EnviaModuloAuditoriaRadicacion(descripcionTipoRadicacion: &quot;RADICACION INTERNA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoPreRegistroWorkflowFalla_RetornaErrorYNoRegistra",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.MarcadorInicialDistingueModalidadDeEstadoWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoFaltaClaimWorkflowParaRutaInterna_RetornaValidacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_DestinoGestionadoNoDisponible_FallaSinComando",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: &quot;WORKFLOW&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.SolicitaFechaLimiteRespuesta_CuandoIdTipoTramiteInvalido_RetornaValidacionSinConsultarRepos",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteControllerDiagnosticTests.BoundaryExceptionPreservesAvailableCauseAndOriginal500",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.SoporteHttpProductionConservaRespuestaExitosaYEmiteAdvertenciaSegura",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_FuentesDiferencialesConservanActorYDestinatario(actorGestion: 10, destinatario: 33, actorWorkflow: 901, grupoActor: 7, actividadActor: 18)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_MultiplesFilas_RetornaAmbiguedadSinElegirLaPrimera",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(fechaBase: &quot;2026-11-01&quot;, dias: 1, feriado: null, vencimientoEsperado: &quot;2026-11-03&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(scenario: &quot;secondary&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_FuentesDiferencialesConservanActorYDestinatario(actorGestion: 20, destinatario: 33, actorWorkflow: 905, grupoActor: 8, actividadActor: 28)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;grupo-ausente&quot;, motivo: &quot;GRUPO_ACTIVIDAD_INVALIDOS&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_AutorizaMismaIdentidadYRechazaDestinatarioTerceroOInconsistencia(consumidorGestion: 50, propietarioInconsistente: False, permitido: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(anio: 2026, mes: 11, dia: 1, hora: 23, minuto: 59, segundo: 59)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationHostingTests.ActualApiProgram_ResolvesCloseGraphAndPublishesCanonicalOpenApi",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_ModalidadTresNoExigeIdentidadNiGrupoNuevos",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioRequiereActividadRelacionada_ConsultaGrupoWorkflowAntesDeRegistrar",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoTipoEnvioWorkflowRequiereActividadInicialYNoExiste_RetornaValidacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionRechazaFechaNoDisponibleAntesDeEscribir(lanza: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(caso: &quot;timeout&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+        "outcome": "NotExecuted"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;bloqueada&quot;, motivo: &quot;CUENTA_NO_HABILITADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.HintCannotAvoidRequiredWorkflowConfiguration",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.Module3UpdateOmitsTaskFromValuesAndAllRules",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_CuentaVigenteHastaHoyONullPermiteAlta(dias: 1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 0, nodo: 0, marcador: 1, esperado: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoPreRegistroWorkflowNoRetornaRuta_RetornaValidacionYNoRegistra",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(scenario: &quot;known&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEsWorkflowPeroTipoEnvioNoRequiereWorkflow_ConsultaRutaInternaYOmitePreRegistro",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_CuentaVigenteHastaHoyONullPermiteAlta(dias: -1)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_CuentaVigenteHastaHoyONullPermiteAlta(dias: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-12-31&quot;, dias: 1, feriado: &quot;2027-01-01&quot;, esperado: &quot;2027-01-04&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;grupo-bloqueado&quot;, motivo: &quot;GRUPO_ACTIVIDAD_INVALIDOS&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoRegistroTareaWorkflowFalla_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.UnsupportedModuleHasDescriptionAndNoEffects(module: 4)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_DestinoGestionado_PropagaContratoEjecutableCompleto",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 2, requiere: 1, moduloRequest: 3, respuesta: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACION SIMPLIFICADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_ConsultaUnaFilaParametrizada_ConservaAliasYFiltro",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationServiceTests.InvalidRequestsNeverReachPersistence(key: &quot;&quot;, version: &quot;1.0&quot;, confirmed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;cruzada-directa&quot;, motivo: &quot;RELACION_CRUZADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(fechaBase: &quot;2026-11-02&quot;, dias: 1, feriado: null, vencimientoEsperado: &quot;2026-11-03&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionRechazaFechaNoDisponibleAntesDeEscribir(lanza: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ProductionDiagnosticaSinFiltrarCausaCruda(caso: &quot;sin-relacion&quot;, motivo: &quot;ACTOR_SIN_RELACION&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 1, nodo: 170, marcador: 1, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioHttp_ConservaFronteraYValidacionPreexistente(caso: &quot;sin-auth&quot;, status: 401)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(modulo: 1, requiere: 1, advertencia: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.RespuestaSeparaRemitenteResponsableActorEIndicadorConfigurado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACION PUBLICA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaCausaWorkflowYVinculoSinExponerProveedor(vinculo: True, conCausa: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 0, nodo: 170, marcador: 1, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(scenario: &quot;unknown&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.PrimaryAndSecondaryDescriptionsSurviveWithoutLeakingRawCause",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(modulo: 3, requiere: 1, advertencia: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.FechaDocumentalRecibidaNoSeSustituyePorElDiaDeAlta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACIÓN SIMPLIFICADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;cruzada-inversa&quot;, motivo: &quot;RELACION_CRUZADA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_PreviewTokenInvalid_SanitizesRequestIdAndPreservesTypedError",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoFaltaClaimWorkflowParaRegistrarTarea_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationServiceTests.InvalidRequestsNeverReachPersistence(key: null, version: &quot;1.0&quot;, confirmed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.SolicitaFechaLimiteRespuesta_CuandoFechaBaseViene_CalculaDesdeFechaBase",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetPolicy_CuandoLaBanderaEstaDeshabilitada_Retorna503YSinConsultarServicios",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.PublicDto_OmitsForbiddenTechnicalFieldsAndMappingIsValid",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.Module3PreservesTaskAndNeverCallsWorkflow(persisted: 0)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_FuentesDiferencialesConservanActorYDestinatario(actorGestion: 10, destinatario: 10, actorWorkflow: 901, grupoActor: 7, actividadActor: 18)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationServiceTests.InvalidRequestsNeverReachPersistence(key: &quot;key&quot;, version: &quot;2.0&quot;, confirmed: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_ConfiguracionEnConflicto_FallaCerradoYSinInvocarWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationSchemaMySqlTests.ApprovedDdl_CanRunTwice_EnforcesIntentAndAuditUniqueness_AndRollsBack",
+        "outcome": "NotExecuted"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_RechazaConfiguracionAntesDeEscribir(caso: &quot;ruta-distinta&quot;, motivo: &quot;RUTA_INCOMPATIBLE&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoFrontEnviaFlujoCero_UsaFlujoBackend",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.SolicitaFechaLimiteRespuesta_CuandoHayExcepcion_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoConsultaUsuarioWorkflowFallaYTipoEnvioLoRequiere_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.ContratoPublico_NoExponeContextoInternoDelGateway",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.TomaPendiente_SinTareaWorkflow_CreaWorkflowAntesDeActualizar",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.SolicitaFechaLimiteRespuesta_CuandoHayDatos_RetornaSuccessConFechaCalculada",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(modulo: 3, requiere: 0, advertencia: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpPreservesWireAndOwnershipStatus(module: 2, owner: 56, status: 403)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ProductionHttpPreservesWireAndOwnershipStatus(module: 2, owner: 55, status: 200)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 4, requiere: 1, moduloRequest: 3, respuesta: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaCausaWorkflowYVinculoSinExponerProveedor(vinculo: True, conCausa: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.MoreThanOneUpdatedRowIsIntegrityFailure",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.CloseRadicationHttpTests.ProductionHttp_UsesPublicContract_RejectsMalformedBody_AndCorrelatesSanitizedErrors",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_MapsServiceStatusToHttp(status: TaskNotFoundOrInactive, expected: 404)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACIÓN PUBLICA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_MapsServiceStatusToHttp(status: InvalidTaskId, expected: 400)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_AutorizaMismaIdentidadYRechazaDestinatarioTerceroOInconsistencia(consumidorGestion: 33, propietarioInconsistente: False, permitido: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioInicial_FuentesDiferencialesConservanActorYDestinatario(actorGestion: 10, destinatario: 34, actorWorkflow: 901, grupoActor: 7, actividadActor: 18)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoNoHayRepositorioRegistroTareaWorkflow_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.GetAsync_CierreDirecto_DevuelvePoliticaSinInvocarWorkflow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACIÓN&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACION&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(caso: &quot;desconocida&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 0, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoConsultaUsuarioWorkflowLanzaExcepcionYTipoEnvioLoRequiere_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteDiagnosticTests.FailedQueryWithoutThrowRetainsCauseAndDoesNotBecomeNotFound",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-07-16&quot;, dias: 1, feriado: null, esperado: &quot;2026-07-17&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyTests.AddRadicacionTerminar_ResuelveGrafoCompletoConMotoresSoportados(engine: &quot;mysql&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: &quot;RADICACION INTERNA&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 3, tipoModuloRadicacionRequest: 1, ejecutaQ08Esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(modulo: 0, requiere: 1, advertencia: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-11-02&quot;, dias: 1, feriado: &quot;2026-11-02&quot;, esperado: &quot;2026-11-04&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RegistrarRadicacionEntranteAsync_CuandoActualizaEstadoModuloFalla_RetornaErrorControlado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: &quot;DOCUARCHI&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_DeterminaQ08_PriorizandoTipoModuloEnvioBackend(utilTipoModuloEnvio: 0, tipoModuloRadicacionRequest: 2, ejecutaQ08Esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RegistroRadicacionPolicyServiceTests.Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(modulo: 0, requiere: 1, moduloRequest: 3, respuesta: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.RadicationCompletionPolicyRepositoryTests.GetAsync_FallaDelMotor_RetornaErrorSanitizado",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests.VencimientoUsaReglaLaboralConEntradasExplicitas(inicio: &quot;2026-10-31&quot;, dias: 1, feriado: null, esperado: &quot;2026-11-03&quot;)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.ErrorFactory_UsesStableUniqueCodesAndNeverIncludesRawFailureDetails",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowPreviewContractTests.Controller_PropagatesCancellationToken",
+        "outcome": "Passed"
+      }
+    ],
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~WorkflowCompletionServiceTests\" --logger \"trx;LogFileName=regresion-verde.trx\" --results-directory .tmp/scrum485-soporte-implementacion/resultados --verbosity quiet",
+    "scope": "Actual sources, controller/HTTP Production fixtures with explicit persistence doubles, policy, service preparation/errors, pending, repository transactions, completion policy, close and actual host DI."
+  },
+  "mysql": {
+    "rawLocalPath": ".tmp/scrum485-soporte-implementacion/resultados/verde-mysql.trx",
+    "sha256": "1665f9c8d6676cb736782878e6442c0849f541d5205c27bfdb4425a4339b06ba",
+    "counters": {
+      "total": 22,
+      "executed": 22,
+      "passed": 22,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "tests": [
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.MarcadorIncompatibleRevierteVinculosDaYRespuesta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoSinRespuestaRevierteCuandoElMarcadorDePlantillaEsIncompatible",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.FalloConsultaObligatoriedadConservaCausaYRevierteVinculoSinRespuesta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.AltaYTomaConcurrentesNoActivanDosEstadosDelMismoRadicador",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.DosAltasConcurrentesDelMismoContextoCreanUnSoloActivoYConsecutivo",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoConfirmadoActualizaMarcadorUnaVezSinTerminarRadicacion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoOpcionalConRespuestaExistenteConservaValidacionesDeDuplicidadYCruce",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.SoporteNoConsultaTablasDeSolicitudNiAuditoriaAunqueRequieraRespuesta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.FalloQ03RevierteConsecutivoYLiberaLaExclusion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.AltasConcurrentesEnPlantillasDistintasConservanAmbosContextos",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoSinRespuestaOpcionalConfirmaEstadoYPlantillaYAdmiteReintento",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.ContextosDistintosNoSeRechazanPorUnActivoAjeno",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.DosTomasConcurrentesConservanUnActivoYElOtroPendiente",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.TomasConcurrentesDeContextosDistintosNoSeRechazanEntreSi",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.PoliticaRealConservaModalidadesYFallbackYPreparaSoporteSinRespuesta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoSinRespuestaRechazaConfiguracionAusenteODeOtraPlantilla",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoSinRespuestaRechazaObligatoriaNulaYValoresDesconocidos",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.FalloQ08DeSoporteRevierteMarcadorConsecutivoYPreparacionCompleta",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.VinculoConRespuestaValidaNoConsultaObligatoriedadAdicional",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.AuditoriaNoDisponibleRevierteTodasLasEscriturasDa",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.AuditoriaCompletaPersisteDestinatarioExternoIndicadorYDescripcion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.AltaRadicacionActivoUnicoMySqlTests.SoportesConcurrentesSinRespuestaConservanExclusionDeActivo",
+        "outcome": "Passed"
+      }
+    ],
+    "command": "node .tmp/scrum485-soporte-implementacion/ejecutar-mysql.cjs",
+    "runner": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ejecutar-mysql-soporte-sin-respuesta-2026-11-03.cjs.txt",
+    "scope": "Actual local MySQL; owned ephemeral schemas; no Docker or changes to existing business records. Validates canonical modes, request fallback, request/audit suppression, Q07 positive/failure mode2, concurrency and complete Q08 rollback."
+  },
+  "omissions": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.RealMysql_CommitReplayAuthorizationConcurrencyRollbackAndNonTransactionalGate",
+      "outcome": "NotExecuted",
+      "note": "Conditional integration environment/profile or Docker not enabled. Not counted as passed; actual local MySQL and real API evidence are reported separately."
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.ConfiguredDatabase_ReadOnlyTopologyGate_ValidatesRealSchemaAndPrivileges",
+      "outcome": "NotExecuted",
+      "note": "Conditional integration environment/profile or Docker not enabled. Not counted as passed; actual local MySQL and real API evidence are reported separately."
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteMySqlTests.RealMysqlPolicyPersistenceRecoveryAndFailuresThroughProductionHttp",
+      "outcome": "NotExecuted",
+      "note": "Conditional integration environment/profile or Docker not enabled. Not counted as passed; actual local MySQL and real API evidence are reported separately."
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+      "outcome": "NotExecuted",
+      "note": "Conditional integration environment/profile or Docker not enabled. Not counted as passed; actual local MySQL and real API evidence are reported separately."
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.CloseRadicationSchemaMySqlTests.ApprovedDdl_CanRunTwice_EnforcesIntentAndAuditUniqueness_AndRollsBack",
+      "outcome": "NotExecuted",
+      "note": "Conditional integration environment/profile or Docker not enabled. Not counted as passed; actual local MySQL and real API evidence are reported separately."
+    }
+  ],
+  "e2e": {
+    "registration": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-sin-respuesta-alta-2026-11-03.json",
+      "sha256": "f04ad8587f0132fc2e13a27fa08e67fea7b2143271501d0d8e6385cc92a8d889",
+      "command": "node Tools/e2e-agent/run-scrum485-support-policy.cjs --live --current-test-db",
+      "status": "failed_execution",
+      "passed": 21,
+      "initialBlocker": "503 RADICACION_COMPLETION_POLICY_DISABLED, after successful registration/pending/take; no full-pass claim for this first execution.",
+      "assemblies": [
+        {
+          "repository": "MiApp.Repository",
+          "sha256": "b4bdfc271be1627a7d5bf9572658c0a8b686de3c8f46c20b4fd6bb8264e92c84",
+          "sourceState": "Current working-tree corrections, identified by source hashes."
+        },
+        {
+          "repository": "MiApp.Services",
+          "sha256": "36c11781b1a025f8960775d7c2e2db536decd6e32a608737632a113890c77b54",
+          "sourceState": "Current working-tree corrections, identified by source hashes."
+        }
+      ],
+      "warning": [
+        {
+          "RequestId": "0HNPPMD5LD1RQ:00000003",
+          "Stage": "policy",
+          "Operation": "resolver-respuesta-soporte",
+          "ErrorCode": "RADICACION_SOPORTE_RESPUESTA_OMITIDA",
+          "MetaStatus": "WARNING",
+          "DurationMs": 115,
+          "UsuarioId": 141,
+          "IdPlantilla": 67,
+          "IdTipoTramite": 6,
+          "ConfiguredRequiresResponse": true,
+          "EffectiveRequiresResponse": false
+        }
+      ]
+    },
+    "continuation": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-sin-respuesta-ciclo-2026-11-03.json",
+      "sha256": "9fb59a0bba04ebc6ab8b048a5e0f713a9da58973a0f0c6d9d7f5b9c96bcc2348",
+      "command": "node Tools/e2e-agent/run-scrum485-support-lifecycle.cjs --live --current-test-db --registration-report .tmp/scrum485-1793714599723-2249fe/soporte-politica-sanitizado.json",
+      "status": "passed",
+      "passed": 6,
+      "configurationOverride": {
+        "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+        "scope": "Only this ephemeral API process, no persisted configuration or business-type changes."
+      },
+      "http": [
+        {
+          "operation": "policy-with-local-feature",
+          "status": 200,
+          "success": true,
+          "codes": [],
+          "requestId": "0HNPPMI5JO4T7:00000003",
+          "diagnostic": {}
+        },
+        {
+          "operation": "close-own-document",
+          "status": 200,
+          "success": true,
+          "codes": [],
+          "requestId": "0HNPPMI5JO4T7:00000004",
+          "diagnostic": {}
+        },
+        {
+          "operation": "replay-close",
+          "status": 200,
+          "success": true,
+          "codes": [],
+          "requestId": "0HNPPMI5JO4T7:00000005",
+          "diagnostic": {}
+        }
+      ],
+      "created": [
+        {
+          "radicado": "2600456700112",
+          "radicadoId": 1005,
+          "stateId": 286,
+          "taskId": 0,
+          "retained": true,
+          "finalState": 2,
+          "createdInThisRun": false
+        }
+      ]
+    },
+    "independentComparison": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/contraste-soporte-sin-respuesta-2026-11-03.json",
+      "sha256": "47f667c00d8da018eae2da8ef74e5318a970df05cb4c61df42c8611f36a6beb4",
+      "command": "node .tmp/scrum485-soporte-implementacion/verificar-referencia.cjs",
+      "referenceUnchanged": true,
+      "unknownDifferences": []
+    },
+    "retainedOwnRecord": {
+      "radicado": "2600456700112",
+      "radicadoId": 1005,
+      "stateId": 286,
+      "taskId": 0,
+      "retained": true,
+      "finalState": 2,
+      "createdInThisRun": false
+    },
+    "intentionalLegacyDifferences": {
+      "responseRequest": {
+        "legacy": 1,
+        "modern": 0
+      },
+      "responseRequestAudit": {
+        "legacy": 1,
+        "modern": 0
+      },
+      "rule": "User-approved RQ-20, no response request without Workflow in backend module 3. Historical response rows remain unchanged."
+    },
+    "historicalBusinessRowsModified": false,
+    "persistedTypeConfigurationModified": false,
+    "instrumentIssues": "Two continuation attempts failed before creating the API log because the harness omitted its owned temporary directory. Fixed mkdir before host startup, then successful continuation on the same record. No additional registration or business writes in failed startup attempts."
+  },
+  "readability": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-soporte-sin-respuesta-2026-11-03.json",
+    "sha256": "cabddd52936076f118085188ac49dbc733e1be39a18672c5ff0916476fa37e5a",
+    "status": "passed",
+    "members": 63,
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum485-soporte-implementacion/code-readability-request.json -Verify"
+  },
+  "documentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-soporte-sin-respuesta-2026-11-03.json",
+    "sha256": "275bd1ce923f174c988e5faf2e0ac99a7a2e5f7cef575df8a2d607f4e91d88ed",
+    "status": "passed",
+    "symbols": 380,
+    "diagrams": 4,
+    "useCases": 7,
+    "sourceDigest": "b780fa4483fdf267b9c96216d0b94eb09223876c73fbe805d5a735183938dfc3",
+    "fingerprint": "481fb64439efdf1755acae47e3ea3acb7c249ffd77cc22672265b487920b75a4",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-soporte-implementacion/doc-final.json -Refresh"
+  },
+  "contracts": {
+    "existingPublicContractPreserved": true,
+    "newHttpErrorCodes": false,
+    "newRequiredFrontendChanges": false,
+    "warningIsNonBlockingDiagnostic": true,
+    "configurationPrecedence": "Backend module3 overrides requires_response for initial response-request creation only; modes1/2 and unknown/fallback behavior preserved."
+  },
+  "limits": [
+    "No general migration or repair of historical support requests, flow 0/NULL representations or management owners.",
+    "Remaining procedure matrix, SCRUM-487 Workflow termination and integrated approval/publication remain pending.",
+    "No full UI/upload/digitization or all-template/configuration coverage claim.",
+    "Production-policy feature flag enabled only in the ephemeral test process; persisted configuration remains unchanged.",
+    "Structural documentation validation alone does not prove complete behavioral fidelity."
+  ]
+}

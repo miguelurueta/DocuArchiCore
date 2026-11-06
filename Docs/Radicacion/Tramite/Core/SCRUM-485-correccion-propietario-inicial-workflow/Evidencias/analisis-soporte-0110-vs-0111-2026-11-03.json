@@ -1,0 +1,259 @@
+{
+  "capturedAtUtc": "2026-11-03T12:59:58.860Z",
+  "scope": "SCRUM-485 task 19.4, module 3 support with response required. No production code or data repair.",
+  "status": "failed_legacy_parity_flag_flow",
+  "rawEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-soporte-0110-vs-0111-2026-11-03.json",
+    "sha256": "ab6147eb355aaabe0172e618f06b0e58c09539a78b0fbda9eedf1261a2314948",
+    "status": "failed_functional_checks"
+  },
+  "command": "node Tools/e2e-agent/run-scrum485-support.cjs --live --current-test-db --release-reference-to-pending",
+  "checksPassed": 28,
+  "checksFailed": 1,
+  "failedChecks": [
+    {
+      "code": "TEMPLATE_FLAG_MATCHES_LEGACY",
+      "status": "failed",
+      "detail": {
+        "legacy": 7,
+        "modern": 2
+      }
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700111",
+      "radicadoId": 1004,
+      "stateId": 285,
+      "taskId": 0,
+      "retained": true,
+      "finalState": 0
+    }
+  ],
+  "referencePreparation": {
+    "radicado": "2600456700110",
+    "stateId": 284,
+    "oldState": 0,
+    "newState": 1,
+    "throughExistingApi": true,
+    "reason": "Explicit test setup: active uniqueness blocks equivalent registration for same actor/template."
+  },
+  "reference": {
+    "radicado": "2600456700110",
+    "initialSha256": "e64f3e95fcc52dcdd162d6453474b53dbb64e2293f41c0389454e709d2cbdc3c",
+    "comparisonBeforeSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+    "afterSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+    "unchangedAfterPreparation": true,
+    "onlyDocumentedStateChanged": true
+  },
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 41
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 7
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 59
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 12
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 12
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    }
+  ],
+  "columnsCompared": 131,
+  "workflowGlobalCounts": {
+    "before": [
+      819,
+      2595,
+      803
+    ],
+    "after": [
+      819,
+      2595,
+      803
+    ]
+  },
+  "confirmedFindings": [
+    {
+      "table": "RAD_GESTION",
+      "field": "Flag_Flow",
+      "legacy": 7,
+      "modern": 2,
+      "status": "confirmed_not_corrected",
+      "cause": "Module 3 retains initial marker 2 and skips the Workflow-bound confirmation that changes module 2 to 7. Legacy confirms 7 for both modules.",
+      "notEquivalentTo": "DA state or ESTADO_ACTIVIDA_MODULO_RAD; no Workflow state exists in this case."
+    }
+  ],
+  "otherDifferences": [
+    {
+      "table": "RAD_GESTION",
+      "field": "id_tipo_flujo_workflow",
+      "legacy": 0,
+      "modern": null,
+      "status": "previously_reviewed_representation_difference",
+      "referenceDocument": "21-E2E-Ruta-Sin-Flujo-Legacy-0108.md"
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "field": "id_usuario_gestion_propietario",
+      "legacy": null,
+      "modern": 141,
+      "responsibleInternalUser": 144,
+      "status": "preexisting_modern_difference_requires_explicit_ownership_semantics_review",
+      "evidence": "Already recorded in document 13. Actual response-preparation consumer prioritizes a positive proprietor; no response-preparation request executed and no HTTP 403 claim."
+    }
+  ],
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "reason": "Campo obligatorio moderno: se conserva INTERNA/2 del fixture E2E anterior; el legado no lo usa."
+    },
+    {
+      "field": "PLACA",
+      "reason": "Campo dinámico obligatorio de la plantilla actual; valor existente reutilizado del fixture anterior, independiente de interna/externa."
+    }
+  ],
+  "screenshotAgreement": {
+    "status": "matched_visible_values",
+    "fields": [
+      "Descripcion_Documento",
+      "Fecha_Documento",
+      "FECHALIMITERESPUESTA",
+      "Numero_Folios",
+      "Anexos_Cor",
+      "GRUPOSOCIAL",
+      "MEDIORECEPCION"
+    ],
+    "subject": "Read complete subject from database; screenshot truncates it."
+  },
+  "codeEvidence": [
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "method": "ObtenerMarcadorInicialPlantilla",
+      "finding": "Initial template marker 2 for module 2 or 3.",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "repository": "MiApp.Services",
+      "root": "../MiApp.Services",
+      "file": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "method": "RegistrarRadicacionEntranteAsync",
+      "finding": "Workflow creation only for module 2; subsequent binding confirmation only for positive created task. No final template confirmation for module 3 in this path.",
+      "sha256": "c5c9752e3b8efb3c8acf9650d397c4cd256b52df250ce6721722f6d7194561d2"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "method": "ConfirmarMarcadorPlantillaVinculadaAsync",
+      "finding": "Template 2-to-7 confirmation in the Workflow binding path only for module 2.",
+      "sha256": "274afcb2deb89a352514d1aa509ae1e677e9de7e192fb2cf3259c6ddcdd76104"
+    },
+    {
+      "repository": "DocuArchiNet",
+      "root": "D:/imagenesda/DocuachiNet/DocuArchiNet",
+      "file": "radicador/ClassRadicador.vb",
+      "method": "Registra_Radicacion_entrante",
+      "finding": "Common module 2/3 path confirms template marker 7 even with task zero.",
+      "sha256": "3ab0fe4e048bb44ce2b270d948820f9e47ac1e2d5271298244fc1ffa97e3f0fc"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "method": "ConstruirSolicitudRespuesta",
+      "finding": "Existing management-actor fallback ID_USER/id_usuario_gestion_propietario explains NULL versus 141; responsible internal user remains independent.",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "method": "Contexto",
+      "finding": "Context reader maps id_usuario_gestion_propietario to IdPropietario. Read-only context outside the 16 productive source inventory files.",
+      "sha256": "559063e28cccd719305226a4dfc9490e7b64bd716b0ed165518f55ab6e04ad70"
+    },
+    {
+      "repository": "MiApp.Services",
+      "root": "../MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "method": "Preparar",
+      "finding": "Authorization prefers positive IdPropietario over IdResponsable. Source inspection only; no Gestion de Respuesta HTTP executed.",
+      "sha256": "22fd87f46b696956aa7043517b5650f147c2806ae6c4948479d4491db16231bc"
+    },
+    {
+      "repository": "DocuArchiNet",
+      "root": "D:/imagenesda/DocuachiNet/DocuArchiNet",
+      "file": "Gestion/Classgestionrespuesta.vb",
+      "method": "Responder_a_la_solicitud",
+      "sha256": "004687bb03ee3e331a6ec3041605c8dde4a7181c0982072be3ce441d7dc49c9b",
+      "finding": "Sets id_usuario_gestion_propietario during response operation. Source inspected, operation not executed in this test."
+    }
+  ],
+  "productionSourcesChanged": false,
+  "businessMutations": {
+    "referenceStateTransition": {
+      "radicado": "2600456700110",
+      "stateId": 284,
+      "oldState": 0,
+      "newState": 1,
+      "throughExistingApi": true,
+      "reason": "Explicit test setup: active uniqueness blocks equivalent registration for same actor/template."
+    },
+    "newRecord": [
+      {
+        "radicado": "2600456700111",
+        "radicadoId": 1004,
+        "stateId": 285,
+        "taskId": 0,
+        "retained": true,
+        "finalState": 0
+      }
+    ],
+    "dataRepairs": []
+  },
+  "pending": [
+    "Approve/design bounded module-3 final template marker correction, preserving atomic DA preparation and other modes.",
+    "Review response proprietor semantics with Gestion de Respuesta separately; do not equate fallback field to audit ID_USER automatically.",
+    "Actual document upload and support completion not tested.",
+    "Remaining procedure matrix and integrated approval/publication."
+  ]
+}

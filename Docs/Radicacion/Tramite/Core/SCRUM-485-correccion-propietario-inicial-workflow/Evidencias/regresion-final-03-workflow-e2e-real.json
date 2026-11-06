@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "status": "automatic_passed_user_acceptance_pending",
+  "capturedAtUtc": "2026-11-03T23:36:47.831Z",
+  "requirement": "RQ-15",
+  "existingTask": "19.4",
+  "case": 3,
+  "executionApproval": {
+    "statement": "autorizado",
+    "source": "Usuario en esta conversación después de presentar el caso3/SOLICITUD",
+    "scope": "Crear una sola alta de continuación Workflow y conservar la tarea para revisión. No autoriza caso4 ni carga, selección o terminación."
+  },
+  "created": [
+    {
+      "radicado": "2600456700121",
+      "radicadoId": 1014,
+      "taskId": 1108,
+      "retained": true
+    }
+  ],
+  "checks": [
+    {
+      "code": "CONFIGURACION_MODALIDAD1",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_0114_EXISTE",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Services",
+      "passed": true
+    },
+    {
+      "code": "ACTOR_REAL_141",
+      "passed": true
+    },
+    {
+      "code": "FECHA_LIMITE_API",
+      "passed": true
+    },
+    {
+      "code": "ALTA_HTTP_200",
+      "passed": true
+    },
+    {
+      "code": "ALTA_UNICA",
+      "passed": true
+    },
+    {
+      "code": "IDENTIDAD_WORKFLOW_DEVUELTA",
+      "passed": true
+    },
+    {
+      "code": "CARDINALIDAD_SIN_ESTADO_DA",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_PLANTILLA_CONFIRMADO",
+      "passed": true
+    },
+    {
+      "code": "RESPUESTA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "AUDITORIA_RESPUESTA",
+      "passed": true
+    },
+    {
+      "code": "PROPIETARIO_Y_ACTIVIDAD_AUTENTICADOS",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_WORKFLOW_CERO",
+      "passed": true
+    },
+    {
+      "code": "SELECCION_NULA",
+      "passed": true
+    },
+    {
+      "code": "RUTA_SIN_FLUJO",
+      "passed": true
+    },
+    {
+      "code": "DINAMICA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "SIN_CARGA_DOCUMENTAL",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_0114_INTACTA",
+      "passed": true
+    },
+    {
+      "code": "UN_SOLO_CONSECUTIVO",
+      "passed": true
+    }
+  ],
+  "http": {
+    "status": 200,
+    "success": true,
+    "codes": []
+  },
+  "environment": "Production",
+  "configuration": {
+    "tramiteId": 2,
+    "name": "SOLICITUD",
+    "templateId": 67,
+    "modality": 1,
+    "routeId": 9,
+    "flowId": 0,
+    "nodeId": 0,
+    "requiresResponse": true,
+    "requiresExpediente": false
+  },
+  "persistence": {
+    "cardinality": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "workflowMarker": 0,
+    "selectionNull": true,
+    "radicationStateRows": 0,
+    "initialOwner": 137,
+    "initialActivity": 91,
+    "templateMarker": 1,
+    "generalMarker": 0,
+    "responseBoundToTaskAndRoute": true
+  },
+  "baseline": {
+    "type": "Previously approved modern initial snapshot",
+    "radicado": "2600456700115",
+    "taskId": 1102,
+    "legacyComparison": false
+  },
+  "columnComparison": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-workflow-comparacion-columnas.json",
+    "sha256": "b27aa32059d51a3cbe6df0688e06ff2a8a756b20121118fb7f8453b2eb551407",
+    "columns": 159,
+    "equal": 131,
+    "differences": 28,
+    "unexplained": 0
+  },
+  "untouchedReference": {
+    "stateId": 288,
+    "radicado": "2600456700114",
+    "beforeSha256": "470be7b44f05bc56695b31077d55216e35682665a817e9060eec2c00c5cd2711",
+    "afterSha256": "470be7b44f05bc56695b31077d55216e35682665a817e9060eec2c00c5cd2711"
+  },
+  "nativeSourceFiles": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    }
+  ],
+  "verifiedSources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c"
+    }
+  ],
+  "inputSha256": "ee38d1a8e004620d81b26f6165f17e9cc07903d23ea60603ab8ba786c22ab571",
+  "harness": {
+    "path": "Tools/e2e-agent/run-scrum485-workflow-transfer.cjs",
+    "sha256": "4177280b5320696707a2ca625ec500f5b8b9c1f0ca40611b29fc2dff54f41669"
+  },
+  "command": "node Tools/e2e-agent/run-scrum485-workflow-transfer.cjs --live --current-test-db",
+  "privateRunDirectory": ".tmp/scrum485-1793748951102-53bbee/",
+  "originalReportSha256": "aab4bc0b993d66dce7e5d9152fc065d1c72c3d5a3abbd69e0ed36523aee8a86a",
+  "userAcceptance": {
+    "status": "pending",
+    "automatedUiTest": false
+  },
+  "limits": [
+    "Regresión comparada contra la captura inicial del moderno0115, no contra un nuevo alta legacy.",
+    "API completa, autenticación y persistencia reales; presencia en la interfaz Workflow pendiente de revisión del usuario.",
+    "No ejecuta carga documental, selección ni terminación.",
+    "Una alta y un incremento de consecutivo; no se modificaron código productivo ni configuraciones.",
+    "El caso4 y los pendientes globales conservan su autorización y estado separados."
+  ]
+}

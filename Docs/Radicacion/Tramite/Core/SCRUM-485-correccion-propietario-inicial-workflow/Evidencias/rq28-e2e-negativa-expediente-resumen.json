@@ -1,0 +1,393 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "task": "30.13",
+  "status": "individual_negative_passed_matrix_pending",
+  "recordedAtUtc": "2026-11-06T10:15:35.353Z",
+  "userInstruction": "continua",
+  "environment": "Production",
+  "commands": {
+    "preflight": "node Tools/e2e-agent/run-scrum485-modalidad-negatives.cjs --case expediente-obligatorio-ausente --current-test-db",
+    "live": "node Tools/e2e-agent/run-scrum485-modalidad-negatives.cjs --case expediente-obligatorio-ausente --current-test-db --live --authorize-one-rejection"
+  },
+  "attempts": [
+    {
+      "kind": "preflight",
+      "exitCode": 0,
+      "checksPassed": 8,
+      "postAttempts": 0,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-preflight.json",
+        "sha256": "969096481ffec5d700f1de7069bdcc2b62f718792dc7b21bb7c7f06acf16926c"
+      }
+    },
+    {
+      "kind": "sandbox_live",
+      "exitCode": 1,
+      "checksPassed": 8,
+      "postAttempts": 0,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-sandboxAttempt.json",
+        "sha256": "9bbf57a143d71b138f3e27bc923cf33b9dcd864c407668251948a5a65b8a5a0e"
+      },
+      "failure": "Windows EventLog acceso denegado al atender sondeo de Kestrel; System.Diagnostics.EventLogInternal.OpenForWrite y HttpsRedirectionMiddleware. Sin POST de radicacion.",
+      "rawLogPublished": false
+    },
+    {
+      "kind": "escalated_live",
+      "status": "passed",
+      "checksPassed": 16,
+      "postAttempts": 1,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-live.json",
+        "sha256": "1920571dfe6b5273191e7161e9cb92a66d02dea1b9df9db8c74fd5bba3de1be2"
+      }
+    },
+    {
+      "kind": "completed_guard",
+      "exitCode": 1,
+      "expectedRejection": true,
+      "postAttempts": 0,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-replayGuard.json",
+        "sha256": "cb281b47234ae0fd8b5e0c9c4487a4c1fbd8f58b1eb1fce809bd1449e7d6b8fb"
+      }
+    }
+  ],
+  "expectedErrorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+  "actualHttp": {
+    "status": 400,
+    "success": false,
+    "errorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "userMessage": "El trámite exige seleccionar un expediente relacionado.",
+    "requestId": "0HNPRTPHJLVEQ:00000001",
+    "stage": "validation",
+    "operation": "validar-expediente-radicacion",
+    "technicalCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "technicalDetail": "El trámite exige seleccionar un expediente relacionado."
+  },
+  "logEvidence": {
+    "requestId": "0HNPRTPHJLVEQ:00000001",
+    "stage": "validation",
+    "operation": "validar-expediente-radicacion",
+    "errorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "metaStatus": "ERROR",
+    "durationMs": 56,
+    "usuarioId": 141,
+    "rawLogPublished": false
+  },
+  "created": [],
+  "persistence": {
+    "counterUnchanged": true,
+    "daRowCountsBefore": [
+      923,
+      1109,
+      6,
+      660,
+      3560,
+      290
+    ],
+    "daRowCountsAfter": [
+      923,
+      1109,
+      6,
+      660,
+      3560,
+      290
+    ],
+    "wfRowCountsBefore": [
+      842,
+      2633,
+      826
+    ],
+    "wfRowCountsAfter": [
+      842,
+      2633,
+      826
+    ],
+    "pending": [
+      {
+        "idEstado": 307,
+        "estado": 1,
+        "tarea": 1120
+      },
+      {
+        "idEstado": 308,
+        "estado": 1,
+        "tarea": 1121
+      },
+      {
+        "idEstado": 309,
+        "estado": 1,
+        "tarea": 1122
+      },
+      {
+        "idEstado": 310,
+        "estado": 1,
+        "tarea": 1123
+      }
+    ]
+  },
+  "beforeSha256": "63dac6032255880d83a9a6bd07e8c3294dae3acfc4fdc1013b27bce98819ec38",
+  "afterSha256": "63dac6032255880d83a9a6bd07e8c3294dae3acfc4fdc1013b27bce98819ec38",
+  "sources": [
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+      "sha256": "eacb91c3d4ab14e70df54c4a41aacd70e25af510aa33261373900b5561d9d81e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Services",
+      "sha256": "2e757c9e3b8c8dfd14403864c062d8f20f94f31b4ff2119a7a07282dc364d9b1"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    }
+  ],
+  "harness": {
+    "path": "Tools/e2e-agent/run-scrum485-modalidad-negatives.cjs",
+    "sha256": "0b4f1ada9e33068352e46da289e708a5efea6a1abf32fe7259ba43777875b89d"
+  },
+  "currentHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "commitSha": "73799db70a1b85a2ea342975cd805649dbbb47ef"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "commitSha": "e4966c48ac128829115641b125c008ce0600d237"
+    },
+    {
+      "repo": "MiApp.Services",
+      "commitSha": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "commitSha": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "committedImplementation": false,
+  "previousApiEvidenceVerified": [
+    {
+      "requirement": "ERR-01",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-01",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+    },
+    {
+      "requirement": "ERR-01",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-02",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-02",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "requirement": "ERR-02",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-03",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-03",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "requirement": "ERR-03",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-04",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    },
+    {
+      "requirement": "ERR-04",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "requirement": "ERR-04",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-05",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-05",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "requirement": "ERR-05",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-06",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-06",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "requirement": "ERR-06",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-07",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-07",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+    },
+    {
+      "requirement": "ERR-07",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "requirement": "ERR-08",
+      "kind": "code",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "requirement": "ERR-08",
+      "kind": "test",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+    },
+    {
+      "requirement": "ERR-08",
+      "kind": "result",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    }
+  ],
+  "previousArchitecturePending": [
+    "22.4: implementar/aceptar SCRUM487 manual Ruta/Flujo con contexto confiable y rechazo de contexto inválido; no degradar marcador1 del alta.",
+    "20.5: completar revisión integral/commits y levantar expresamente la detención antes de publicar.",
+    "10.5: publicación con medición tras gates satisfechos.",
+    "10.6: entrega final verificable por repositorio.",
+    "Cobertura:57 tipos de catálogo no ejecutados en la ronda; no se presentan como aprobados.",
+    "Hallazgo de propagación documental al expediente durante almacenamiento sigue separado."
+  ],
+  "previousReviewReferences": {
+    "documentationReview": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-revision-integral-validacion-documental.json",
+      "sha256": "5c7a46f642bddba0757298a99dd9f43a4c8dafe8c68ecba348a13ab7d8345328",
+      "status": "passed_explicit_structural_scope",
+      "symbols": 516,
+      "diagrams": 4,
+      "useCases": 10,
+      "sourceDigest": "462b9def6acc8af27bb41e81625f76dced3fd4c7bdb4d1110162ed3b3eba0faa",
+      "fingerprint": "f1cbacf037e92c54497b2de101a84a24fba4651b89fbf6ec648d041b1018b22d",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-integral-review/documentacion-integral.json -Refresh",
+      "limits": [
+        "Structural correspondence of explicit scope, not complete behavioral/application coverage.",
+        "Nullable optional constructor dependency is documented by exact signature and manual/code/API review; graph edge checker does not admit that nullable type annotation. The edge is not claimed as automatically checked."
+      ],
+      "explanation": "Structural validation passed. Task19.4 reconciled with63 catalog rows,six explicitly tested types and57 unexecuted rows. LEG revalidation92 members and28 resolver plus8 provisioner tests passed with explicit interpretation. Publication not approved: manual marker1 rejects persist and SCRUM487 is ToDo; four tasks remain. No new business writes or publication."
+    },
+    "codeReadabilityEvidence": {
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-legibilidad-verificada.json",
+      "sha256": "ba75ac2cc8b4f30ac879fdd943051b08c0f21902a244570a81954badf0b6e31d",
+      "members": 92,
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum485-relacionado-implementacion/code-readability-request.json -Verify"
+    }
+  },
+  "taskProgress": {
+    "complete": 150,
+    "total": 159,
+    "remaining": [
+      "10.5",
+      "10.6",
+      "20.5",
+      "30.8",
+      "30.9",
+      "30.10",
+      "30.11",
+      "30.13",
+      "30.16"
+    ]
+  },
+  "limits": [
+    "Solo expediente obligatorio ausente con referencia valida; otros negativos RQ-28 pendientes.",
+    "No demuestra causa de proveedor ni rollback secundario; evidencia de esas pruebas conservada en45.",
+    "React permanece en consulta; no acredita UI ni aceptacion humana del resultado nuevo.",
+    "Cuatro altas positivas anteriores conservadas en pendiente1; ninguna alta nueva ni movimientos por el agente.",
+    "Sin publicacion, merge ni escrituras Jira; fuentes locales sin commits nuevos de la ampliacion."
+  ]
+}

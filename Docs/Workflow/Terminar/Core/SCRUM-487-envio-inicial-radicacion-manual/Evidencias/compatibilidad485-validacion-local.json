@@ -1,0 +1,35 @@
+{
+  "issueKey": "SCRUM-487",
+  "consumerCommits": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-commits-locales.json",
+    "sha256": "30683e58a50141360d25a72b7fe21ee70fc93659b90ab6745c58ee1baed585e9"
+  },
+  "combinedValidation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-compatible.json",
+    "sha256": "93b15133068213d19a9d1b8d0ba8cb5602054b2403ef5159562d44eb5678e966"
+  },
+  "physicalMysql": {
+    "name": "compatibilidad-workflow-mysql",
+    "exitCode": 0,
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --no-build --filter FullyQualifiedName~WorkflowTerminationMySqlIntegrationTests --logger \"trx;LogFileName=compatibilidad-workflow-mysql.trx\" --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
+    "log": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.log",
+      "sha256": "b00e426d106dec3c269b7c02f13d3984271d60fd9724aff00d7d96f29781c0b7"
+    },
+    "physicalMysql": true,
+    "result": {
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "total": 31
+    },
+    "omitted": [],
+    "trx": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.trx",
+      "sha256": "f418038255e11f94cafe40f569793ba2e3bd09aacf1c88859d4c7df2b0a7e54f"
+    }
+  },
+  "globalTasksClosed": false,
+  "acceptance": "pending",
+  "published": false
+}

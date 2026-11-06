@@ -1,0 +1,208 @@
+{
+  "capturedAtUtc": "2026-11-02T23:05:58.390Z",
+  "status": "core_checks_passed_comparison_not_full_parity",
+  "positiveReport": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-positivo-comparacion-2026-11-02.json",
+    "sha256": "f9fd21715a4ccd2f4186401ee3b3957811c70b8a736c4aa622c07081bb5fadb3"
+  },
+  "lookupReport": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/busqueda-consecutivo-real-2026-11-02.json",
+    "sha256": "17e36def7eb5b17b26c322520b52b5a832ca97440a948ead8df158037e9aab94"
+  },
+  "executedCommand": "node Tools/e2e-agent/run-scrum485-positive.cjs --live --current-test-db --positive --verify-active-release",
+  "supplementaryLookupCommand": "node .tmp/scrum485-implementation/verificar-busqueda-real.cjs --run",
+  "checks": {
+    "passed": 37,
+    "failed": 0,
+    "supplementaryLookupMatches": 2
+  },
+  "created": [
+    {
+      "radicado": "2600456700101",
+      "radicadoId": 994,
+      "stateId": 275,
+      "taskId": 1092,
+      "retained": true,
+      "finalState": 1
+    },
+    {
+      "radicado": "2600456700102",
+      "radicadoId": 995,
+      "stateId": 276,
+      "taskId": 1093,
+      "finalState": 0,
+      "retained": true
+    }
+  ],
+  "legacyReferenceUnchanged": true,
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "legacy": 0,
+      "modern": 2,
+      "label": "INTERNA",
+      "provenance": "Reused earlier successful modern fixture 2600456700098; chosen by agent for the authorized positive test, not presented as a user selection."
+    },
+    {
+      "field": "PLACA",
+      "legacyPresent": false,
+      "modernPresent": true,
+      "provenance": "Existing value reused from fixture 2600456700098; private value omitted. Independent of internal/external."
+    }
+  ],
+  "comparison": {
+    "groups": 8,
+    "columns": 171,
+    "rawDifferencesPreserved": true,
+    "differences": [
+      {
+        "table": "plantilla",
+        "field": "id_tipo_flujo_workflow",
+        "legacy": 0,
+        "modern": null,
+        "assessment": "Representación moderna previa a la ampliación: ausencia de flujo se escribe NULL. El lector legacy Class_plantillas_radicacion.vb lo normaliza a cero; eso no demuestra equivalencia en todos los consumidores SQL."
+      },
+      {
+        "table": "respuesta",
+        "field": "ID_RUTA_WF",
+        "legacy": null,
+        "modern": 9,
+        "assessment": "La confirmación moderna del vínculo ya completaba la ruta 9 antes de la ampliación. No es una nueva escritura de esta ampliación."
+      },
+      {
+        "table": "respuesta",
+        "field": "id_usuario_gestion_propietario",
+        "legacy": null,
+        "modern": 141,
+        "assessment": "El builder moderno anterior ya registraba al actor Gestión 141; no confundir con propietario Workflow 137 ni destinatario interno 144."
+      },
+      {
+        "table": "estado_DA",
+        "field": "estado",
+        "legacy": 1,
+        "modern": 0,
+        "assessment": "La captura legacy tiene estado 1; el alta moderna previa ya crea estado 0. Se verificó la exclusión y el paso propio 0 a 1. No se atribuye una causa no observada al estado legacy."
+      },
+      {
+        "table": "estado_DA",
+        "field": "log_error_wf_asing",
+        "legacy": null,
+        "modern": "",
+        "assessment": "El builder moderno anterior ya escribía texto vacío sin error; la fila legacy tiene NULL."
+      },
+      {
+        "table": "estado_workflow",
+        "field": "Duracion_Inicio_Seleccion",
+        "legacy": null,
+        "modern": 0,
+        "assessment": "El repositorio Workflow previo ya inicializaba cero, mientras el legacy conserva NULL. La selección moderna no nula se mantiene por decisión previa; no se normalizan tareas históricas."
+      },
+      {
+        "table": "estado_workflow",
+        "field": "ESTADO_ACTIVIDA_MODULO_RAD",
+        "legacy": 1,
+        "modern": 0,
+        "assessment": "El alta moderna ya pasaba cero al repositorio Workflow. El legacy observado tiene uno. Se conserva el comportamiento moderno previo; este caso no certifica bandejas ni terminación legacy."
+      }
+    ]
+  },
+  "baselineSourceEvidence": [
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseSha256": "9f5afad58e8fe8e2c6422b65945d9ac379cfe538b880a89ef1d53aa0687802e1",
+      "currentSha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e",
+      "matchingBaseLines": [
+        {
+          "line": 210,
+          "text": "int? tipoFlujo = request.RE_flujo_trabajo?.id_tipo_flujo_workflow > 0"
+        },
+        {
+          "line": 213,
+          "text": "if (tipoFlujo is null)"
+        },
+        {
+          "line": 215,
+          "text": "var tipoFlujoRaw = request.Campos"
+        },
+        {
+          "line": 218,
+          "text": "tipoFlujo = int.TryParse(tipoFlujoRaw, out var tipoFlujoTmp) ? tipoFlujoTmp : null;"
+        },
+        {
+          "line": 260,
+          "text": "TipoFlujo = tipoFlujo,"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseSha256": "3570d95caeb5306bff0983aa4db06da14d602438c9c6a33711a3ef05dde1f7f9",
+      "currentSha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84",
+      "matchingBaseLines": [
+        {
+          "line": 42,
+          "text": "new(idUsuarioGestion, \"ID_USER\", \"id_usuario_gestion_propietario\"),"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseSha256": "21f653d666a7887ef51c6b2e32a17ca920872a925442337ee576bccc6c30c1f9",
+      "currentSha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1",
+      "matchingBaseLines": [
+        {
+          "line": 130,
+          "text": "SET ID_RUTA_WF = @IdRutaWorkflow, ID_TAREA_WF = @IdTareaWorkflow"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseSha256": "9075e0912ec69e63d7475f053d930447ea3d1ae5724e016b4142a1b6c02ca73e",
+      "currentSha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22",
+      "matchingBaseLines": [
+        {
+          "line": 42,
+          "text": "new(0, \"estado\"),"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseSha256": "a236a2a0cf79c161c9575fc24fafd9046cdf30504a665cfeeaa35322e0a99c7d",
+      "currentSha256": "89d672ca4bfbc5f5878f77b53027433c98785fc9f5f2426692ef6a1336c5a4fa",
+      "matchingBaseLines": [
+        {
+          "line": 168,
+          "text": "ESTADO_ACTIVIDA_MODULO_RAD = estadoActividaModuloRad"
+        },
+        {
+          "line": 354,
+          "text": "ESTADO_ACTIVIDA_MODULO_RAD"
+        },
+        {
+          "line": 371,
+          "text": "@ESTADO_ACTIVIDA_MODULO_RAD"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No browser/UI exercised: HTTP API and real DA/WF databases.",
+    "Second registration verified on persistence assertions; exhaustive 171-column legacy comparison applies to the first new registration.",
+    "No assertion of full parity or complete coverage of tipo_tramite=1 configurations.",
+    "Unchanged legacy historical rows; only the first new test record was moved to pending through the API.",
+    "General route resolution still selects first active route; this fixture has one enabled route 9.",
+    "Expansion source files remain uncommitted; publication and merge remain stopped."
+  ]
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "severity": "MAJOR",
+    "code": "ROUTE_SELECTION_FIRST_ACTIVE",
+    "message": "Existing pre-registration chooses first active route by id_Ruta ASC, not tipo_doc_entrante.id_ruta. Current comparable case has only route 9 and matches; general configuration matrix remains pending, no routing change applied."
+  },
+  {
+    "severity": "INFO",
+    "code": "EXPANSION_CONFIGURATION_MATRIX_PENDING",
+    "message": "Matriz conciliada:63filas,6tipos ejecutados y57no ejecutados explícitos. No afirma cobertura completa.",
+    "status": "reconciled_with_explicit_unexecuted_rows",
+    "currentEvidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-matriz-tipo-tramite1.json",
+      "sha256": "547329f01a1f8c57e74a3b9ddd01a9a960d5ba55042832f921900f293268cfeb"
+    }
+  },
+  {
+    "severity": "INFO",
+    "code": "RADICATION_INITIAL_MARKER_ALLOWS_ENLACE_INBOX",
+    "message": "Productor modalidad2 guarda marcador1 en las E2E vigentes; no se reparan históricos. La aceptación manual del consumidor es un bloqueo separado.",
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-tablas-legacy-vs-moderno-2026-11-02.json",
+    "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json",
+    "status": "resolved_for_new_registrations_consumer_pending",
+    "currentEvidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-e2e-real.json",
+      "sha256": "43190412f327e01dd87c1132718affd6c16bd61262bbbf668dd315d844752857"
+    }
+  },
+  {
+    "severity": "INFO",
+    "code": "RESPONSE_AUDIT_LEGACY_DATE_PROJECTION_INCOMPLETE",
+    "message": "Full shared timestamp is now persisted in HORA_REGISTRO. Direct legacy projection passed in real registration 0103; historical rows unchanged.",
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/correccion-fecha-auditoria-2026-11-02.json",
+    "status": "resolved_for_new_registrations"
+  },
+  {
+    "severity": "INFO",
+    "code": "RADICATION_BINDING_REQUIRES_NONEXISTENT_RESPONSE",
+    "message": "Altas flujo298 y ruta296 sin respuesta confirman vínculo con éxito; las filas históricas fallidas se conservan.",
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-e2e-flujo-22-2026-11-02.json",
+    "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json",
+    "status": "resolved_for_new_registrations",
+    "currentEvidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-e2e-real.json",
+      "sha256": "43190412f327e01dd87c1132718affd6c16bd61262bbbf668dd315d844752857"
+    }
+  },
+  {
+    "severity": "INFO",
+    "code": "FLOW_INITIAL_NODE_MAPPING_WRONG_ID",
+    "message": "Caso1 confirma nodo170 distinto de actividad91, vínculo y preview200.",
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-e2e-flujo-22-2026-11-02.json",
+    "confirmedComparisonEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json",
+    "status": "resolved_for_new_registrations",
+    "currentEvidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-e2e-real.json",
+      "sha256": "43190412f327e01dd87c1132718affd6c16bd61262bbbf668dd315d844752857"
+    }
+  },
+  {
+    "severity": "INFO",
+    "code": "FLOW_NODE_MAPPING_DUPLICATED_IN_PENDING_PROVISIONING",
+    "message": "Creación de pendiente pasa IdRegistroActividadFlujoTrabajo; ocho pruebas actuales pasaron. La ronda8 conserva tarea existente y no prueba por sí sola creación histórica.",
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-riesgo-regresion-correcciones-flujo-2026-11-02.json",
+    "status": "resolved_in_code_and_focal_tests",
+    "currentEvidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-pruebas-focales.json",
+      "sha256": "2c8bb4ca7038782e608d5de7c859e585a1bacc9f4ccf13bde9fe253819884f20"
+    }
+  },
+  {
+    "severity": "BLOCKER",
+    "code": "SCRUM487_MANUAL_MARKER_ONE_NOT_ACCEPTED",
+    "status": "open_external_dependency",
+    "message": "Manual Normal/Final actuales rechazan marcador1 y no preparan plan DA0→2; SCRUM487 Por hacer. Aceptación22.4 pendiente.",
+    "evidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-posterior-ronda-e2e.json",
+      "sha256": "2816e66a2d562a0d08fe996c57f860f2b7e0fac6d7407d688f88a5760e88edce"
+    }
+  }
+]

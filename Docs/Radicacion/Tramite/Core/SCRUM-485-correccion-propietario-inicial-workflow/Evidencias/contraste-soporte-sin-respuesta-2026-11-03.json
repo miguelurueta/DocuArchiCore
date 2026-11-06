@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "capturedAtUtc": "2026-11-03T14:13:53.930Z",
+  "scope": "Read-only verification of eight legacy table groups after real new support registration. No database writes.",
+  "reference": "2600456700110",
+  "modern": "2600456700112",
+  "referenceBeforeSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+  "referenceAfterSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+  "referenceUnchanged": true,
+  "reviewedLiteralDifference": {
+    "table": "RAD_GESTION",
+    "field": "id_tipo_flujo_workflow",
+    "legacy": 0,
+    "modern": null,
+    "classification": "Pre-existing representation difference, no Workflow generated, outside the approved correction."
+  },
+  "intentionalDifference": {
+    "responseRequest": {
+      "legacy": 1,
+      "modern": 0
+    },
+    "responseRequestAudit": {
+      "legacy": 1,
+      "modern": 0
+    },
+    "rule": "User-approved RQ-20, no response request without Workflow in backend module 3. Historical response rows remain unchanged."
+  },
+  "unknownDifferences": [],
+  "checksPassedInRegistrationRun": 21
+}

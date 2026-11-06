@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "bounded_e2e_round_passed_and_approved",
+  "recordedAtUtc": "2026-11-04T12:12:23.909Z",
+  "scrum": "SCRUM-485",
+  "approval": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-aceptacion-usuario.json",
+    "sha256": "48918e5b87a941f0826c040170c7baff6871da06fb9ef32b53daf3fa39775212"
+  },
+  "cases": [
+    {
+      "case": 1,
+      "name": "Flujo",
+      "status": "passed",
+      "radicado": "2600466700119",
+      "taskId": 1106,
+      "checks": 21,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-e2e-real.json",
+        "sha256": "43190412f327e01dd87c1132718affd6c16bd61262bbbf668dd315d844752857"
+      }
+    },
+    {
+      "case": 2,
+      "name": "Ruta",
+      "status": "passed",
+      "radicado": "2600466700120",
+      "taskId": 1107,
+      "checks": 23,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-ruta-e2e-real.json",
+        "sha256": "5a3a92b67ebd8b442159c4d62415ccc1401556fa6659a222fcc668361606f7a7"
+      }
+    },
+    {
+      "case": 3,
+      "name": "Continuación Workflow",
+      "status": "passed",
+      "radicado": "2600456700121",
+      "taskId": 1108,
+      "checks": 21,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-workflow-e2e-real.json",
+        "sha256": "53d57a6c7c646e585307e4a4014f558a2bde221a73f0a5c620eb45f403adfdfd"
+      }
+    },
+    {
+      "case": 4,
+      "name": "Soporte documental",
+      "status": "passed",
+      "radicado": "2600456700122",
+      "taskId": 0,
+      "checks": 21,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-soporte-e2e-real.json",
+        "sha256": "2ade3ed3c761d3e4d95cdadccdc78bebf4404bceb339ee9a3b209bdb70b5121b"
+      }
+    },
+    {
+      "case": 5,
+      "name": "Expediente obligatorio",
+      "status": "passed",
+      "radicado": "2600456700123",
+      "taskId": 1109,
+      "checks": 22,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-expediente-e2e-real.json",
+        "sha256": "ad9c4768e8dde9382d6ea161e6b8b4d23db11d5f92051a52a02d11984220d293"
+      }
+    },
+    {
+      "case": 6,
+      "name": "Radicado relacionado",
+      "status": "passed",
+      "radicado": "2600576700124",
+      "taskId": 1110,
+      "checks": 37,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-relacionado-e2e-real.json",
+        "sha256": "e21050dd94d8defddbc4e5ebffde6be88c415f97dd9f7cab6ba40d162d32c42c"
+      }
+    },
+    {
+      "case": 7,
+      "name": "Alta normal sin relaciones",
+      "status": "passed",
+      "radicado": "2600456700125",
+      "taskId": 1111,
+      "checks": 29,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-normal-e2e-real.json",
+        "sha256": "b668071a91d71f90eb4044c3d0e822d9dcb8c4c5a9eae5aa528307e0b5893804"
+      }
+    },
+    {
+      "case": 8,
+      "name": "Pendiente y retoma",
+      "status": "passed",
+      "radicado": "2600456700125",
+      "taskId": 1111,
+      "checks": 20,
+      "evidence": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-pendiente-retoma-e2e-real.json",
+        "sha256": "877c50d763774a13c33270270905e2f8534cfc33afec9c8740f5057e2743deaf"
+      }
+    }
+  ],
+  "executedScenarios": 8,
+  "successfulChecksAcrossTheseRuns": 194,
+  "failedChecksInAcceptedRuns": 0,
+  "newRadicadosAcrossAcceptedRuns": 7,
+  "reusedRadicadoInCase8": "2600456700125",
+  "stateAtEndOfCase8": 0,
+  "taskAtEndOfCase8": 1111,
+  "pendingGlobalTasks": [
+    "10.5",
+    "10.6",
+    "19.4",
+    "20.5",
+    "22.4"
+  ],
+  "limits": [
+    "Ronda acotada de ocho escenarios, no cobertura completa de todos los trámites o configuraciones.",
+    "194 comprobaciones de estas ejecuciones no se presentan como pruebas unitarias únicas ni se suman a regresiones anteriores.",
+    "Referencias de casos3 y5 son capturas modernas aprobadas; el resto identifica su referencia y diferencias de entrada por caso.",
+    "El primer intento de arranque del caso1 y su reejecución aprobada permanecen en su evidencia original.",
+    "La verificación delegada adicional de11 comprobaciones del caso6 se conserva aparte, fuera del total de194.",
+    "No se certifica UI automatizada, todas las cargas documentales ni ausencia universal de regresión.",
+    "Hallazgo de propagación documental al expediente durante almacenamiento de0114 sigue separado y no se declara corregido.",
+    "Sin publicación, merge ni cierre global del SCRUM."
+  ]
+}

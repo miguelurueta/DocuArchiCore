@@ -1,0 +1,156 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "task": "30.13",
+  "recordedAtUtc": "2026-11-06T10:46:33.704Z",
+  "status": "seven_additional_negatives_passed_inactive_expediente_fixture_unavailable",
+  "userInstruction": "continua con el flujo",
+  "frontendChanged": false,
+  "published": false,
+  "merged": false,
+  "cases": [
+    {
+      "case": "expediente-identidad-invalida",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-identidad-invalida.json",
+      "sha256": "4a8197fcb424e2392a6619c4e6791ea466262b47a6176593b8c7cab94f4f5445",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_EXPEDIENTE_INVALID"
+    },
+    {
+      "case": "expediente-sin-identidad",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-sin-identidad.json",
+      "sha256": "b2f15936d639d491c68c4b895e7ffb07c7cb6f445fd5bab71e860849235a8b4f",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_EXPEDIENTE_INVALID"
+    },
+    {
+      "case": "expediente-inexistente",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-inexistente.json",
+      "sha256": "c01a7bfc34a4d843813f38661f5bedbe3aaa50610d15b94aaa94ba4259ab7879",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_EXPEDIENTE_NOT_FOUND"
+    },
+    {
+      "case": "expediente-no-disponible",
+      "status": "precondition_unavailable_no_post",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-no-disponible.json",
+      "sha256": "eb208128c976ddfc5c9244e913be833ef7877b138dcd39ca15febe839e9bde63",
+      "postAttempts": 0,
+      "checksPassed": 7,
+      "reason": "No hay expediente no activo con codigo canonico; no se crea ni modifica un fixture para forzar este caso."
+    },
+    {
+      "case": "relacionado-inexistente",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-inexistente.json",
+      "sha256": "5723a1a20fdf8e08be0cb76bb4cff8b05c12ec44a528f6042a1833a04be4c16b",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_RELACION_NOT_FOUND"
+    },
+    {
+      "case": "relacionado-identidad-cruzada",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-identidad-cruzada.json",
+      "sha256": "9d971516a7742ad9d31ad3b5e97f16e27c30c6c35ec38930e31d59c2ea4fa987",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_RELACION_INCONSISTENT"
+    },
+    {
+      "case": "relacionado-identidad-invalida",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-identidad-invalida.json",
+      "sha256": "2ca0893fbb33f5c77bb2dc16667966a315055c184f7576b10b1b2248ca60d401",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_RELACION_INVALID"
+    },
+    {
+      "case": "relacionado-sin-referencias",
+      "status": "passed",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-sin-referencias.json",
+      "sha256": "d31e3899de9162e9faec467dbd9afb99d3824144b54e23e4adba8b2bb09b562e",
+      "postAttempts": 1,
+      "checksPassed": 18,
+      "errorCode": "RADICACION_RELACION_REQUIRED"
+    }
+  ],
+  "totalAdditionalBusinessPosts": 7,
+  "newBusinessRegistrations": 0,
+  "passedAdditionalChecks": 126,
+  "historicalRequiredRejection": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-live.json",
+    "sha256": "1920571dfe6b5273191e7161e9cb92a66d02dea1b9df9db8c74fd5bba3de1be2",
+    "repeated": false
+  },
+  "historicalHarness": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-negativo-expediente-version-original.cjs.txt",
+    "sha256": "0b4f1ada9e33068352e46da289e708a5efea6a1abf32fe7259ba43777875b89d",
+    "reason": "Version previa preservada byte a byte; el archivo Tools del mismo nombre evoluciono para los casos adicionales."
+  },
+  "matrices": {
+    "preflight": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-preflight-matriz.json",
+      "sha256": "eeb4245635106e7902f46485cd231cf321251a8ba55a81ef3c0f940c14ec99b4"
+    },
+    "live": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-ejecucion-matriz.json",
+      "sha256": "ada4795cd5e366d041f137cb701ee3e33a10fc30bb5cc6b31c9f8aa8fdc2c633"
+    }
+  },
+  "commands": {
+    "preflight": "node Tools/e2e-agent/run-scrum485-modalidad-negative-matrix.cjs --current-test-db",
+    "live": "node Tools/e2e-agent/run-scrum485-modalidad-negative-matrix.cjs --current-test-db --live --authorize-negative-matrix"
+  },
+  "processExit": {
+    "preflight": 1,
+    "live": 1,
+    "explanation": "Ambos runners retornan1 por fixture no disponible, no por rechazos ejecutados fallidos. No es aprobacion completa."
+  },
+  "harnesses": [
+    {
+      "source": "Tools/e2e-agent/run-scrum485-modalidad-negatives.cjs",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/run-scrum485-modalidad-negatives.cjs.txt",
+      "sha256": "42b9d174b2eff0e14b129772e06af7ddea28bcb22d8d5df74e7ab828482b45f2"
+    },
+    {
+      "source": "Tools/e2e-agent/run-scrum485-modalidad-negative-matrix.cjs",
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/run-scrum485-modalidad-negative-matrix.cjs.txt",
+      "sha256": "930dd6114ce8a332f93c8e9e60e171f3de38f14bd68af822eb23ebb790533ba8"
+    }
+  ],
+  "currentHeads": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "73799db70a1b85a2ea342975cd805649dbbb47ef"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "e4966c48ac128829115641b125c008ce0600d237"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "unchangedApiEvidenceReferences": 24,
+  "taskComplete": false,
+  "limits": [
+    "Siete casos nuevos con18controles cada uno; no se suman como pruebas unitarias unicas.",
+    "Expediente no activo con codigo canonico ausente: cero POST de ese caso. No se creo ni altero un expediente.",
+    "No prueba fallos de proveedor ni rollback inducido de Q04; esos resultados tienen evidencia propia.",
+    "No nueva alta valida, movimientos DA, carga documental ni terminacion; cuatro positivos anteriores siguen pendientes1.",
+    "React permanece solo consulta; aceptacion/interfaz, commits e integracion/publicacion pendientes."
+  ]
+}

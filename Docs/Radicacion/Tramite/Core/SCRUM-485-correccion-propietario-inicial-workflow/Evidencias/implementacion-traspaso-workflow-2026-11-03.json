@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "status": "passed_with_explicit_limits",
+  "requirement": "RQ-26",
+  "capturedAtUtc": "2026-11-03T20:39:12.268Z",
+  "implementationApplied": true,
+  "scope": [
+    "Backend modalidad1 automático después de alta DA",
+    "Cero estados DA modalidad1",
+    "Tarea única marcador0 selecciónNULL",
+    "Modos2/3 y contratos previos conservados"
+  ],
+  "documentation": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/29-Implementacion-Traspaso-Automatico-Workflow.md",
+  "tests": {
+    "regression": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-regresion-final-2026-11-03.trx",
+      "sha256": "8e138e97abaa626ac225c89230ba2018ebf1a675f741ddde3c73662a706e5a2a",
+      "counters": {
+        "total": 244,
+        "executed": 237,
+        "passed": 237,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "omitted": [
+        "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteMySqlTests.RealMysqlPolicyPersistenceRecoveryAndFailuresThroughProductionHttp",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_FalloDaDespuesDelCommitWorkflowRecuperaLaMismaTarea",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_SinRespuestaNoLaInventaYRechazaPropietarioAjeno",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_ConcurrenciaRecuperaUnaTareaSinEstadoDaNiSeleccion",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteSqlRealExigePoliticaBackendYConservaPersistenciaCanonica"
+      ]
+    },
+    "httpCompatibility": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-http-compatibilidad-final-2026-11-03.trx",
+      "sha256": "afc97405a4387126f1d20022e67171aaae1a48254188e88ba0c1e0f7c86a2bfc",
+      "counters": {
+        "total": 66,
+        "executed": 63,
+        "passed": 63,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "omitted": [
+        "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.ConfiguredDatabase_ReadOnlyTopologyGate_ValidatesRealSchemaAndPrivileges",
+        "TramiteDiasVencimiento.Tests.CloseRadicationMySqlTests.RealMysql_CommitReplayAuthorizationConcurrencyRollbackAndNonTransactionalGate",
+        "TramiteDiasVencimiento.Tests.CloseRadicationSchemaMySqlTests.ApprovedDdl_CanRunTwice_EnforcesIntentAndAuditUniqueness_AndRollsBack"
+      ]
+    },
+    "mysqlLocal": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-verde-mysql-2026-11-03.trx",
+      "sha256": "ba30428c7f8c5061a8df3f4c4b4cccbb74446c36244f7ff60e28933960191c98",
+      "counters": {
+        "total": 27,
+        "executed": 27,
+        "passed": 27,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "omitted": []
+    }
+  },
+  "e2e": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-traspaso-workflow-0115-2026-11-03.json",
+    "sha256": "e846f933e3e1bd2cc3256f3433111dc0779c2ab12d9cf3bb035e796e8dee64a9"
+  },
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "0008b4d66ff84ca0bbcb2c247944caa4758c17cd61a6eac0079dcf6540ac91e2"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "8428b1717cdf63617dcaafeb5a7f381ca2cc0c9060db7e92e98cb00a6f58a18c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    }
+  ],
+  "documentationValidation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-traspaso-workflow-2026-11-03.json",
+    "sha256": "2a533541f7271f15fc7340827c33ecf7741989cb6cfb1019bb0548e943926bd6"
+  },
+  "codeReadability": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-traspaso-workflow-2026-11-03.json",
+    "sha256": "bbc0814f2fb26bcf6f0a5f56e21f61a66160eb1887e5f5298943877632fcae79",
+    "members": 82
+  },
+  "harness": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-traspaso-workflow-2026-11-03.cjs.txt",
+    "sha256": "4177280b5320696707a2ca625ec500f5b8b9c1f0ca40611b29fc2dff54f41669"
+  },
+  "businessRecords": {
+    "created": [
+      {
+        "radicado": "2600456700115",
+        "radicadoId": 1008,
+        "taskId": 1102,
+        "retained": true
+      }
+    ],
+    "previous0114Unchanged": true,
+    "previous0114StateAtStart": 2,
+    "uploads": 0,
+    "closures": 0,
+    "pendingOperations": 0
+  },
+  "limits": [
+    "No se garantiza ausencia universal de regresiones; alcances y omisiones TRX explícitos.",
+    "DA y WF no tienen transacción distribuida. Reejecutar fase interna recupera misma tarea; no hay barrido al reiniciar ni endpoint de recuperación.",
+    "E2E real de API/autenticación/persistencia; no demuestra bandeja React/legacy ni carga documental.",
+    "Modalidad1 con flujo cubre identidad/nodo mediante contratos compartidos; E2E nueva corresponde a ruta9 sin flujo.",
+    "No se modificó documento10054 ni la inconsistencia de expediente0114.",
+    "No se ejecutó CI ni se publicaron commits."
+  ]
+}

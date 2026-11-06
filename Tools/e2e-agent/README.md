@@ -405,3 +405,17 @@ Reutiliza login, cliente HTTP, validación de fixtures y lector MySQL existentes
 Comprueba 401 sin token/firma inválida, creación válida, fallos reales de lookup/consecutivo/inserción/auditoría/XML y creación posterior. Cada fallo exige HTTP 500, código público y UserMessage estables, diagnóstico de operación, RequestId compartido con el evento real, ausencia de marcadores sensibles y SQL/XML sin persistencia parcial. Los cambios que provocan fallos solo pueden ejecutarse por `docker exec` en el contenedor con el nombre y label de propiedad de la ejecución; el origen recibe SELECT/SHOW CREATE TABLE. El login conserva su comportamiento normal de sesión.
 
 Los informes sanitizados quedan en `reports/scrum-426-expediente-diagnostics/`. El runner usa el proveedor JSON Console existente para capturar eventos de esta ejecución; el diagnóstico HTTP no depende de leer stdout. La comprobación de Production sin Console se ejecuta por separado en `CrearExpedienteDiagnosticHttpTests`. El launcher detiene sus procesos y elimina exclusivamente su contenedor temporal; conserva informes y XML propios en `.tmp` para revisión local. No ejecuta un navegador ni reproduce el incidente IIS histórico.
+
+## SCRUM-485: propietario inicial en las bases locales de pruebas
+
+```powershell
+npm.cmd --prefix Tools/e2e-agent run e2e:scrum485 -- --live --current-test-db
+```
+
+Usa las conexiones DA/WF configuradas en `DocuArchi.Api/appsettings.json` y sus valores locales de `appsettings.Development.json`. Inicia una API completa en Production sobre un puerto libre, con esas conexiones, el JWT configurado y los servicios originales. Reutiliza `config.scrum402.local.json`, el perfil `instrumentosManager`, las credenciales locales de `.env`, el cliente HTTP y el lector MySQL existentes. Los workers OCR/Office y el volcado documental E2E quedan desactivados en este proceso. Requiere los binarios compilados de Services/Repository coincidentes con los cargados por la API y checkouts de implementación limpios.
+
+La ejecución exige ambos flags porque crea un radicado mediante el endpoint real en las bases actuales del equipo de pruebas. No crea contenedores ni cambia esquemas, catálogos o tareas históricas. Resuelve la plantilla y la identidad desde la configuración existente; contrasta propietario/actividad del actor y responsable de respuesta del destinatario. El request base local se indica con `SCRUM485_REQUEST_DUMP`; `SCRUM485_SOURCE_CONFIG` y `SCRUM485_DESTINATION_ID` permiten variar configuración y destinatario del fixture. Nunca son reglas de propietario de la aplicación.
+
+Por defecto conserva el alta con su marcador único y sus IDs para ampliar pruebas. Los informes de cada ejecución quedan separados en `reports/scrum-485-owner-live/<ejecución>/`, con procedencia de commits/binarios y resultado de persistencia. El request y la configuración se guardan únicamente en `.tmp` local; no se publican credenciales, tokens ni contenido documental. `--cleanup-created` solicita limpiar exclusivamente los registros nuevos comprobados del escenario; nunca restablece consecutivos. Si un alta falla parcialmente, el informe indica revisión pendiente y no intenta borrar registros históricos ni compensar automáticamente.
+
+El caso ejecuta HTTP y consultas reales; no incluye navegador ni acredita por sí solo terminación/envío completo. La evidencia revisada y sus límites se documentan en [SCRUM-485](../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/07-Pruebas.md).

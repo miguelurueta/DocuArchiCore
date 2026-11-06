@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "baseSha": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.PropietarioInicialRadicacionErrors.CrearRespuestaFalloPropietarioInicial`0(:string,:string,:string,:Exception?)",
+      "sourceHash": "61391134d31cfa825413594c3e9b56926e242aa520c672db6bf6733ebb8dfa8b",
+      "nombre": "CrearRespuestaFalloPropietarioInicial",
+      "line": 33
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.IRegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+      "sourceHash": "27051c56e4d7c9485f4c56b1a67867c0aa5e31f81b29533364578ca37de39f17",
+      "nombre": "RegistrarRadicacionEntranteAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteService.ctor(:IDetallePlantillaRadicadoR,:IRemitDestInternoR,:ISystemPlantillaRadicadoR,:IRegistrarRadicacionEntranteRepository,:IConfiguracionPlantillaService,:ISolicitaParametrosRadicadosService,:ITipoDocEntranteR,:IValidaCamposRadicacionService,:IValidaPreRegistroWorkflowService,:ISolicitaDatosActividadInicioFlujoRepository,:IRaRadEstadosModuloRadicacionR?,:ICurrentUserService,:ISolicitaEstructuraRutaWorkflowService?,:ISolicitaExistenciaRadicadoRutaWorkflowService?,:IRegistroRadicadoTareaWorkflowRepository?,:IUsuarioWorkflowR?,:IGruposWorkflowR?,:ILogger<RegistrarRadicacionEntranteService>?,:IConfiguration?,:IWorkflowPreviewIdentityRepository?,:IHttpContextAccessor?)",
+      "sourceHash": "c5a27682dc24f9b6a6c6f322493f47e56eb981c73c76670a50ee84ae9e2617fb",
+      "nombre": "RegistrarRadicacionEntranteService",
+      "line": 106
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+      "sourceHash": "645c176c34d2c388591eb3012f8a2021d37c45f6bcaaf4d71c2cd89cba49cbaf",
+      "nombre": "RegistrarRadicacionEntranteAsync",
+      "line": 162
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.ValidarIdentidadWorkflowDelActorAsync`0(:RemitDestInterno,:int,:bool)",
+      "sourceHash": "98dd609712cccbbebd007ab8c7e88e30ebd21b0185efbd820ded556f69ff5452",
+      "nombre": "ValidarIdentidadWorkflowDelActorAsync",
+      "line": 850
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.ValidarGrupoActividadYRutaDelActorAsync`0(:TipoDocEntrante,:UsuarioWorkflow?,:int,:SolicitaDatosActividadInicioFlujo?)",
+      "sourceHash": "533ca328187520fb467f3496ae64f5006f8a295de5de8182aef3dd6c5c0c61a0",
+      "nombre": "ValidarGrupoActividadYRutaDelActorAsync",
+      "line": 903
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearFalloPropietarioInicial`0(:string,:string,:Exception?)",
+      "sourceHash": "8c902f3f3c9592b60d7a7baa28d69267ae51924b7c82eeb204bbb585156cdf18",
+      "nombre": "CrearFalloPropietarioInicial",
+      "line": 946
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Grupo/GruposWorkflowR.cs:MiApp.Repository.Repositorio.Workflow.Grupo.IGruposWorkflowR.ConsultarGrupoConActividadEnRutaHabilitadaAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "6a9a83ea8fe3fcb3358df046e5b8aa6e2ea9657920e783675116394699970528",
+      "nombre": "ConsultarGrupoConActividadEnRutaHabilitadaAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Grupo/GruposWorkflowR.cs:MiApp.Repository.Repositorio.Workflow.Grupo.GruposWorkflowR.ConsultarGrupoConActividadEnRutaHabilitadaAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "0602616c5d0df3ffca241e0100efe1fb826ce0c14685aac9c2227ff0da22c8e1",
+      "nombre": "ConsultarGrupoConActividadEnRutaHabilitadaAsync",
+      "line": 40
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

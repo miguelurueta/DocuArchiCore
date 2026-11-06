@@ -1,0 +1,22 @@
+using System.Data;
+using System.Text.Json;
+using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.DataAccess;
+using MiApp.Repository.Repositorio.Workflow.RutaTrabajo;
+using MySql.Data.MySqlClient;
+var input=JsonDocument.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("SCRUM485_LOOKUP_INPUT")!));
+var repo=new SolicitaExistenciaRadicadoRutaWorkflowRepository(new DapperCrudEngine(new FabricaLectura()));
+var filas=new List<object>();var correcto=true;
+foreach(var record in input.RootElement.GetProperty("created").EnumerateArray()){
+ var consecutive=record.GetProperty("radicado").GetString()!;var task=record.GetProperty("taskId").GetInt64();
+ var result=await repo.SolicitaExistenciaRadicadoRutaWorkflowAsync(consecutive,input.RootElement.GetProperty("routeName").GetString()!,"WF");
+ var found=result.success&&result.data?.IdTareaWorkflow==task;
+ correcto &= found;filas.Add(new {radicado=consecutive,expectedTaskId=task,actualTaskId=result.data?.IdTareaWorkflow,success=result.success,matched=found});
+}
+Console.WriteLine(JsonSerializer.Serialize(new {status=correcto?"passed":"failed",source="Actual SolicitaExistenciaRadicadoRutaWorkflowRepository with real MySQL connection and WF alias; read-only",records=filas}));
+return correcto?0:1;
+sealed class FabricaLectura:IDbConnectionFactory{
+ public IDbConnection GetOpenConnection(string? dbAlias=null){var c=new MySqlConnection(Environment.GetEnvironmentVariable("SCRUM485_LOOKUP_CONNECTION"));c.Open();return c;}
+ public async Task<IDbConnection> GetOpenConnectionAsync(string? dbAlias=null){var c=new MySqlConnection(Environment.GetEnvironmentVariable("SCRUM485_LOOKUP_CONNECTION"));await c.OpenAsync();return c;}
+ public string ProviderBsd()=>"mysql";public IEnumerable<string> GetAvailableAliases()=>["WF"];
+}

@@ -1,0 +1,15 @@
+{
+  "status": "failed_execution",
+  "environment": "Production",
+  "scope": "Continue only the owned support record from the prior real registration E2E",
+  "checks": [],
+  "http": [],
+  "created": [],
+  "configurationOverride": {
+    "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+    "scope": "Only this ephemeral API process, no persisted configuration or business-type changes."
+  },
+  "failure": "SCRUM485_LIFECYCLE_CIERRE_REQUIERE_CONFIRMACION_EXPLICITA",
+  "failureType": "Error",
+  "capturedAtUtc": "2026-11-03T14:49:52.906Z"
+}

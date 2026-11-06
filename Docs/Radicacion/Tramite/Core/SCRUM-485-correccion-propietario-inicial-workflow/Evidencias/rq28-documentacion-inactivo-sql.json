@@ -1,0 +1,490 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-06T10:57:05.585Z",
+  "fingerprint": "9f1f8531c81c82053311213540e5fb481cda38cb8bfacc0765ae4f4656f6db84",
+  "sourceDigest": "603a6000eb510f5c31d27df1e739d3c94cc44bddd1769698698992ddbb5c444b",
+  "cached": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sources": [
+        "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "sources": [
+        "Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "exclusions": [],
+  "symbols": 517,
+  "diagrams": 4,
+  "useCases": 11,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\01-Resumen.md",
+      "sha256": "067b96e7e3ee983259f8a81c9e845cf43893c343cbf8559e6db7b4fdc7efa768"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\02-Modelo-De-Requerimientos.md",
+      "sha256": "0c2f2d5cc1447084fa26205fef6287924406a98d01b7487c0492d2a5c89ed3bc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\03-Cambios-Tecnicos.md",
+      "sha256": "e92f2715f4eaf2ed225a736b8430eee1e86210fbace154ebf272133931244de2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\04-Funciones.md",
+      "sha256": "0fccf167d101d9f6fe34451772175d3b1f7dd7abcefa243d938dec043d3a413c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\05-Contratos-Api.md",
+      "sha256": "1cbe1384b82d68d2702e67d5bff90006b9f771321ce0dbc26994d33d4c69cbc6"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\06-Documento-Tecnico-Frontend.md",
+      "sha256": "a52ba0a09d0c26b0036e8bb878d5fe5cd0810a4c0b2348c1dbfa19c6b4c857db"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\07-Pruebas.md",
+      "sha256": "ab485c9ad5bce4c88ebbb21edc93e12369b05d7cef2b6f39d100773ee6b8f5a9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\08-Observabilidad.md",
+      "sha256": "c8cc1cda8f5122c4f9950032946549072d708c5572c358b67a769caf4b2ed0bf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\09-Riesgos-Y-Compatibilidad.md",
+      "sha256": "7c972593ed4f41a53ee520258f676c6d83b98caca960cc4e6376521519cb34b6"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\10-Ampliacion-Correcciones-Alta-Radicacion.md",
+      "sha256": "ce57a061c8ec744d79d77c7bd6f6e57a37c804772686243d10430d6a83e4b8ec"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\11-Auditoria-Regresion-Ampliacion.md",
+      "sha256": "64909b08685be849d1a3dd76838357c87518cf6355cb5861eccfbed18363bdf2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\12-Matriz-Marcadores-Y-Preparacion-E2E.md",
+      "sha256": "995dc0d9566b9cf2914e1cfd8a66120c1e88cd80d4c413566ecfd15a9cedd12a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\13-E2E-Real-Comparacion-Legacy.md",
+      "sha256": "780f229a74169f4cd684af977d30252f71162ecd9235cb6f2646a0ce62d997a7"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\14-Auditoria-Tablas-Legacy-Vs-Moderno.md",
+      "sha256": "56f8a5791cab514da95eefdf135f475fa93b5e1d7acc74b493f7fcc77a30b4d4"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\15-Correccion-Fecha-Auditoria-Legacy.md",
+      "sha256": "1a5fb00ffe109fd1debb86416a689b6e9af92f3351bfdbc5755e14adf0a92432"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\16-Dependencia-Marcador-Con-Terminacion.md",
+      "sha256": "d40a3c30c82e2a6190858a764014b067776845ea9c7cabcff606086814d6a129"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\17-E2E-Flujo-22-Factura-Contratacion-Servicio.md",
+      "sha256": "34a6decd53dfca4b50eff8637b28db2931153e18c6c226391f700e3d6f1b2e19"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\18-Comparacion-Confirmada-Legacy-0106-Vs-E2E-0105.md",
+      "sha256": "064257a7f98747cd4fc6a5d0e46f5e2ca5006cf897d812a74d6437486ccea0f1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\19-Revision-Regresion-Correcciones-Flujo-Y-Respuesta.md",
+      "sha256": "f60825771390b4adda43601206ec690c49f6f0ffc3aa187745de10eec8dfaa44"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\20-Correcciones-Nodo-Respuesta-Y-Marcador.md",
+      "sha256": "5590c9a97e65afc7a1c49fc8bbe367391795fb4fcf4b981b636f5445ea452299"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\21-E2E-Ruta-Sin-Flujo-Legacy-0108.md",
+      "sha256": "9cae42ecd70f0cc1ac6f702d070bd656d7f59726546a3db9f30ba7dfcc5a23fc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\22-E2E-Soporte-Documental-Legacy-0110.md",
+      "sha256": "fe81417e30a82af37e420a27f1987cfecd59292af35114bf3767a1b62594d736"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\23-Revision-Regresion-Politica-Soporte-Sin-Respuesta.md",
+      "sha256": "26833c83cb078876fb4f44597bcb8cd26bbfdbf3555adc0299a02f3f7d06b6cb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\24-Implementacion-Soporte-Sin-Solicitud-Respuesta.md",
+      "sha256": "549195162aee506c8d79fe110834d57930a5615bec0192cb8a326baaf0100803"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\25-Punto-Revision-Documental-Sin-Cierre-Automatico.md",
+      "sha256": "dd431d3e118fbd8acb0a7b7f573482e74d84286aad70dad20bb5896f3c2025eb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\26-Expediente-Relacionado-Obligatorio-Y-Validado.md",
+      "sha256": "03f08c5764e77eecf1c1d287969f96230b54eec063651716b07173ee1e8264ee"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\27-E2E-Real-Expediente-Obligatorio-295.md",
+      "sha256": "5edebccead13541494628370840423880b9d2f3c2f31097bcdced0183067127c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\28-Revision-Regresion-Continuidad-Workflow-Modalidad1.md",
+      "sha256": "84b0c5260b97de42f46525db27ae6fc27da4a78cbb5cf577dbd1c73040ac7dcb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\29-Implementacion-Traspaso-Automatico-Workflow.md",
+      "sha256": "d93d0effdf4e1dc2f18c280867ac43e00364dad4b7ca219adbded630f1fd0585"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\30-Plan-Radicacion-Relacionada-Y-E2E-Real.md",
+      "sha256": "d9edccaf30e0d54fc6b84c630549e00f0210966050cf47ad878332c5c15c9fff"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\31-Referencia-Legacy-Relacionado-0116.md",
+      "sha256": "6736320cf3233111d09bb544180c47af5f062477d59520332947f0a9a282be95"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\32-Implementacion-Y-E2E-Radicacion-Relacionada.md",
+      "sha256": "797d66dfc31e6c7db3d9e6ffd20735372359d359c74046ebca09dc6a217a9b9b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\33-Regresion-Final-E2E-Una-A-Una.md",
+      "sha256": "c60013d53b8b86e60609411d356d36c9365552ae1112d5addb7f9c62e1e9062b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\34-Revision-Integral-Y-Pendientes-De-Publicacion.md",
+      "sha256": "0bf1cb2a29f1642c7529def2ccac1f6e53faeae61dfd35d1609cae2ab4b3777c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\35-Politica-Nuevo-Anexo-Relacionado.md",
+      "sha256": "1d4ff268974c7828a1b1d29d7b1f94bd7d3b655ec41079208d5ab32032b06ea7"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\36-E2E-Politica-Terminacion-Front-0128.md",
+      "sha256": "ceb479dd58e272cdf1e8c1b87fd35be5f77525c7f8e99ab91f8b85bbf886f9b0"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\37-E2E-Transiciones-Front-0128-Tarea-1114.md",
+      "sha256": "c5c7238c4c56e1108d8adf27ec27c9ab64eb3d77a43e97ddb6e74acfdb1f4e46"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\38-E2E-Terminacion-Front-0128-Rechazo-Preparacion.md",
+      "sha256": "32060e7a9c4b86a9dbac89347d55528019f1c87cb025a8fa53cf73d5197f9f2b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\39-Rectificacion-Version-Probada-SCRUM487.md",
+      "sha256": "2ad09839323d4879ba02c6db10d152a488579b571754d84d60fe4f23c1f8b767"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\40-Viabilidad-Traspaso-SCRUM487-NET10.md",
+      "sha256": "bd8d321387b394ce7601852b5c4a6f51991984e7352866ffe3054dbaa5ea57c8"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\41-Implementacion-Modalidad-Documental-Y-E2E-Nuevo.md",
+      "sha256": "c21ae35b25d3c40f5d57dcb81e270cb732164fe6ecd164db9a51077c208e0fb1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\42-E2E-Anexo-Expediente-647.md",
+      "sha256": "57d5f91692d1e1d36cc9d9b146c0adf4fdc562060030a4e551dc64c0b0079775"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\43-E2E-Relacionado-Radicado-0082.md",
+      "sha256": "2b358b6be42a4b2445de01eefdfcd9fc50aeef0271ac6e0e6ea70cf2398a7111"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\44-E2E-Ambos-Vinculos-Y-Matriz-Backend.md",
+      "sha256": "5231d281a807b639215f06ef71b18d69c1c14e777ce0c944233bf4b412808158"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\45-Revision-Final-Backend-RQ28.md",
+      "sha256": "e2e5db844f31d6d8db8a424b2fcb63547bcb9b2d5aa79850127a5d0c5ea8f2cc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\46-E2E-Negativa-Expediente-Obligatorio-RQ28.md",
+      "sha256": "eab055aa078890ee5c5ca3120f4c08c679d65a1f83e434ad7a6c628428bba028"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\47-Matriz-Negativa-Backend-RQ28.md",
+      "sha256": "272b837c02744ac971abd715b13c2623c591e6c8435cb4e06e2d2e7ece3bfe8e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\diagram-contract.json",
+      "sha256": "b641a243fbebba54f7ab883eb5334914c202a0163c844cc6b5951be440266d64"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\Diagramas\\01-Casos-De-Uso.md",
+      "sha256": "70b9fb666d570a1b4023883c118eae057c4aea9d3d6d3ac96f9923afb795d56c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\Diagramas\\02-Secuencia.md",
+      "sha256": "a0aad1547f64c4b3a61e2f60a4861baba67a8145430ab10f02c8414e5b90d29e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\Diagramas\\03-Estados.md",
+      "sha256": "893622a07b7768890dd9f876b06f40954f862774cd392fa2fcbe422ca0cde185"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\Diagramas\\04-Clases.md",
+      "sha256": "5069e704f0e73ac02b502babba30e2dc6e86cd6d938804f2127cdd32d694bc2a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\documentation-local.json",
+      "sha256": "077dd0085e2d6f30d6ae124b32978f2cb5d191492fd817fd5e5fd17312897678"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Radicacion\\Tramite\\Core\\SCRUM-485-correccion-propietario-inicial-workflow\\PromptFront\\01-separar-clasificacion-y-modalidad-radicacion.md",
+      "sha256": "07e6db390681c21e2d7e3b9fd4f841dcdef4f193f6b66e7812b6f2969eac4f1d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-diagrams.mjs",
+      "sha256": "750746f3603ee64e92f09af797d7f2e0bb62971fd6efdb81a1b15d2223676762"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-local.mjs",
+      "sha256": "fe6072f6db249868949a2ac05fb7b5db2ed84ac8ae395dc3cca577efd6a88139"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum485-doc-refs\\AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\.tmp\\scrum485-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\bin\\Debug\\net10.0\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\bin\\Debug\\net10.0\\MiApp.DTOs.dll",
+      "sha256": "f087643fb91fb127f2eaf6bb947f1a2c2f20189357021d95b0d4c3413bf5eae5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\bin\\Debug\\net10.0\\MiApp.Models.dll",
+      "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\bin\\Debug\\net10.0\\MiApp.Repository.dll",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\GestorDocumental\\Expedientes\\ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\PlantillaRadicado\\RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\PlantillaRadicado\\TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\Tramite\\ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\Grupo\\GruposWorkflowR.cs",
+      "sha256": "56fc9d6ef4678507a5884af37925bc6c56581e09cbdeceb1a19a57d7f177675d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\RutaTrabajo\\RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Workflow\\RutaTrabajo\\RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "1fae7aa024a039a404141ec7846a016e271fd9b8bc53960cb1b17a33ffbc1a89"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "d3714725c1f38d791d93c4ce23296747051e6dfdb3ceea453b32408116390d2f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\.tmp\\scrum485-doc-refs\\Microsoft.Extensions.Primitives.dll",
+      "sha256": "5b40af41b1b354f88e64e5b04619f70aaefe693ff377ac0bb9bc7f70c4018cc1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.DTOs.dll",
+      "sha256": "f087643fb91fb127f2eaf6bb947f1a2c2f20189357021d95b0d4c3413bf5eae5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.Models.dll",
+      "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.Repository.dll",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.Services.dll",
+      "sha256": "fb627cda61b606391b9f7dafda38622f40d73f382e65fe3c78360c333ca32ebf"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\Errors\\ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\Errors\\ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\Errors\\PropietarioInicialRadicacionErrors.cs",
+      "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\Errors\\RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\ModalidadDocumentalRadicacionService.cs",
+      "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\RegistrarRadicacionEntranteService.cs",
+      "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\Radicacion\\Tramite\\ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ]
+}

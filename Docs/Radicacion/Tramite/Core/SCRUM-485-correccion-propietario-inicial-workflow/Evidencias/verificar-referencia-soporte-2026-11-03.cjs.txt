@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {readBatch,configString}=require('../../Tools/e2e-agent/run-scrum485-real.cjs');
+const hashValue=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const report=JSON.parse(fs.readFileSync('.tmp/scrum485-1793714599723-2249fe/soporte-politica-sanitizado.json','utf8'));
+const snapshot=JSON.parse(fs.readFileSync('.tmp/scrum485-1793714599723-2249fe/support-comparison-private.json','utf8'));
+const field='id_tipo_flujo_workflow';
+if(snapshot.reference[0][0][field]!==0||snapshot.modern[0][0][field]!==null)throw Error('Diferencia de flujo distinta de la previamente revisada');
+process.env.SCRUM307_MYSQL_DATA_DLL=path.join(process.env.USERPROFILE,'.nuget/packages/mysql.data/6.9.12/lib/net45/MySql.Data.dll');
+const conns={};for(const name of ['appsettings.json','appsettings.Development.json']){const t=fs.readFileSync(path.resolve('../DocuArchi.Api',name),'utf8');for(const a of ['DA','WF'])conns[a]=configString(t,'MySqlConnection_'+a)||conns[a];}
+const number='2600456700110',literal="CONVERT(0x"+Buffer.from(number,'utf8').toString('hex')+' USING utf8)';
+const current=[...readBatch(conns.DA,[`SELECT * FROM RAD_GESTION WHERE Consecutivo_Rad=${literal}`,`SELECT * FROM ra_registro_general_radicacion WHERE Consecutivo_Rad=${literal}`,`SELECT * FROM ra_respuesta_radicado WHERE RADICADO=${literal}`,`SELECT * FROM ra_rad_estados_modulo_radicacion WHERE consecutivo_radicado=${literal}`,`SELECT l.* FROM ra_log_respuesta_radicado l JOIN ra_respuesta_radicado r ON r.ID_RESPUESTA_RADICADO=l.ID_RESPUESTA_RADICADO WHERE r.RADICADO=${literal} ORDER BY l.id_tran`]),...readBatch(conns.WF,[`SELECT h.* FROM INICIO_TAREAS_WORKFLOW h JOIN DAT_ADIC_TARCONTABILIDADCCV d ON d.INICIO_TAREAS_WORKFLOW_ID_TAREA=h.id_Tarea WHERE d.RADICADO=${literal}`,`SELECT s.* FROM ESTADOS_TAREA_WORKFLOW s JOIN DAT_ADIC_TARCONTABILIDADCCV d ON d.INICIO_TAREAS_WORKFLOW_ID_TAREA=s.Inicio_Tareas_Workflow_id_Tarea WHERE d.RADICADO=${literal}`,`SELECT * FROM DAT_ADIC_TARCONTABILIDADCCV WHERE RADICADO=${literal}`])];
+const after=hashValue(current),before=report.referenceBeforeSha256;
+if(after!==before)throw Error('La referencia histórica cambió respecto del inicio del alta');
+const proof={status:'passed',capturedAtUtc:new Date().toISOString(),scope:'Read-only verification of eight legacy table groups after real new support registration. No database writes.',reference:report.referenceRadicado,modern:report.created[0].radicado,referenceBeforeSha256:before,referenceAfterSha256:after,referenceUnchanged:true,reviewedLiteralDifference:{table:'RAD_GESTION',field,legacy:0,modern:null,classification:'Pre-existing representation difference, no Workflow generated, outside the approved correction.'},intentionalDifference:report.intentionalLegacyDifferences,unknownDifferences:report.differences.filter(d=>d.category==='review_required'&&d.field!==field).map(d=>({table:d.table,field:d.field})),checksPassedInRegistrationRun:report.checks.filter(c=>c.status==='passed').length};
+if(proof.unknownDifferences.length)throw Error('Existen diferencias sin revisar');
+fs.writeFileSync('.tmp/scrum485-soporte-implementacion/contraste-soporte-verificado.json',JSON.stringify(proof,null,2)+'\n');
+console.log(JSON.stringify({status:proof.status,referenceUnchanged:proof.referenceUnchanged,unknownDifferences:proof.unknownDifferences.length}));

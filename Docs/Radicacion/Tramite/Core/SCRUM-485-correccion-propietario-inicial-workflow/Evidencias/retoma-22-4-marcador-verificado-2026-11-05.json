@@ -1,0 +1,298 @@
+﻿{
+    "scrum":  "SCRUM-485",
+    "task":  "22.4",
+    "reviewedAtUtc":  "2026-11-05T22:23:38.0444767Z",
+    "scope":  "Aceptación técnica coordinada del marcador inicial; no cierre integral SCRUM-487 ni publicación",
+    "status":  "passed",
+    "realE2E":  [
+                    {
+                        "path":  "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0131-terminacion-asignacion.json",
+                        "sha256":  "8803a9095c7fb8082c0dbdf7e98a4ae11c00ceaee0607cc0a6e66ccb5dd4ae72",
+                        "status":  "completed_and_assignment_verified",
+                        "postAttempts":  1,
+                        "before":  {
+                                       "id_Estado":  2802,
+                                       "Inicio_Tareas_Workflow_id_Tarea":  1117,
+                                       "Id_Actividad":  91,
+                                       "Id_Usuario":  137,
+                                       "Fecha_Inicio":  "2026-11-05 15:25:05.000000",
+                                       "Fecha_Seleccion":  "2026-11-05 15:25:05.000000",
+                                       "Fecha_Fin":  null,
+                                       "Estado_Tarea":  0,
+                                       "ID_FLUJO_TRABAJO":  25,
+                                       "ID_ACTIVIDAD_FLUJO_TRABAJO":  197,
+                                       "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                       "ESTADO_ACTIVIDA_MODULO_RAD":  1
+                                   },
+                        "checks":  [
+                                       {
+                                           "code":  "TARGET_STILL_ACTIVE_AND_UNIQUE",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SOURCE_VERSION_OWNER_FLOW_AND_SELECTION",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "CONNECTOR_AND_DESTINATION_GROUP_CONFIGURED",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RUNTIME_MATCHES_MiApp_Services",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RUNTIME_MATCHES_MiApp_Repository",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "REAL_AUTHENTICATED_ACTOR",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "POLICY_FLOW_SELECTION_FRESH",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "PREVIEW_CONNECTOR_302_TO_ACTIVITY_92",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "TARGET_UNCHANGED_BEFORE_POST",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "HTTP_200_TERMINATION",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SOURCE_CLOSED_AND_EXACTLY_ONE_NEW_STATE",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SAME_TASK_FLOW_CORRECT_NODE_ACTIVITY",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "GROUP_RECEPTION_WITHOUT_FICTITIOUS_OWNER",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RADICATION_SENT_AND_SAME_WORKFLOW_LINK",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "ONE_COMPLETED_INTENT_AND_NEW_AUDIT",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "DOCUMENT_AND_GENERAL_RECORDS_PRESERVED",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "GROUP_INBOX_INCLUDES_RECEIVED_STATE",
+                                           "passed":  true
+                                       }
+                                   ],
+                        "after":  {
+                                      "radicationStates":  [
+                                                               {
+                                                                   "id":  303,
+                                                                   "state":  2,
+                                                                   "task":  1117
+                                                               }
+                                                           ],
+                                      "workflowStates":  [
+                                                             {
+                                                                 "id_Estado":  2802,
+                                                                 "Inicio_Tareas_Workflow_id_Tarea":  1117,
+                                                                 "Id_Actividad":  91,
+                                                                 "Id_Usuario":  137,
+                                                                 "Fecha_Inicio":  "2026-11-05 15:25:05.000000",
+                                                                 "Fecha_Seleccion":  "2026-11-05 15:25:05.000000",
+                                                                 "Fecha_Fin":  "2026-11-05 15:39:08.000000",
+                                                                 "Estado_Tarea":  0,
+                                                                 "ID_FLUJO_TRABAJO":  25,
+                                                                 "ID_ACTIVIDAD_FLUJO_TRABAJO":  197,
+                                                                 "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                                                 "ESTADO_ACTIVIDA_MODULO_RAD":  0
+                                                             },
+                                                             {
+                                                                 "id_Estado":  2803,
+                                                                 "Inicio_Tareas_Workflow_id_Tarea":  1117,
+                                                                 "Id_Actividad":  92,
+                                                                 "Id_Usuario":  null,
+                                                                 "Fecha_Inicio":  "2026-11-05 15:39:08.000000",
+                                                                 "Fecha_Seleccion":  null,
+                                                                 "Fecha_Fin":  null,
+                                                                 "Estado_Tarea":  0,
+                                                                 "ID_FLUJO_TRABAJO":  25,
+                                                                 "ID_ACTIVIDAD_FLUJO_TRABAJO":  198,
+                                                                 "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                                                 "ESTADO_ACTIVIDA_MODULO_RAD":  0
+                                                             }
+                                                         ],
+                                      "idempotency":  [
+                                                          {
+                                                              "state":  "COMPLETED",
+                                                              "radicationUpdated":  true
+                                                          }
+                                                      ],
+                                      "auditCount":  1,
+                                      "documentCount":  0
+                                  }
+                    },
+                    {
+                        "path":  "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0132-terminacion-asignacion.json",
+                        "sha256":  "1f94819cb8e70ea60ea279d4ea311b23fee704870787ca97d3ea2edf66f2cbc1",
+                        "status":  "completed_and_assignment_verified",
+                        "postAttempts":  1,
+                        "before":  {
+                                       "id_Estado":  2804,
+                                       "Inicio_Tareas_Workflow_id_Tarea":  1118,
+                                       "Id_Actividad":  91,
+                                       "Id_Usuario":  137,
+                                       "Fecha_Inicio":  "2026-11-05 15:50:56.000000",
+                                       "Fecha_Seleccion":  "2026-11-05 15:50:56.000000",
+                                       "Fecha_Fin":  null,
+                                       "Estado_Tarea":  0,
+                                       "ID_FLUJO_TRABAJO":  0,
+                                       "ID_ACTIVIDAD_FLUJO_TRABAJO":  0,
+                                       "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                       "ESTADO_ACTIVIDA_MODULO_RAD":  1
+                                   },
+                        "checks":  [
+                                       {
+                                           "code":  "TARGET_STILL_ACTIVE_AND_UNIQUE",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SOURCE_VERSION_OWNER_FLOW_AND_SELECTION",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "CONNECTOR_AND_DESTINATION_GROUP_CONFIGURED",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RUNTIME_MATCHES_MiApp_Services",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RUNTIME_MATCHES_MiApp_Repository",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "REAL_AUTHENTICATED_ACTOR",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "POLICY_ROUTE_SELECTION_FRESH",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "PREVIEW_ROUTE_CONNECTOR_1_TO_ACTIVITY_92",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "TARGET_UNCHANGED_BEFORE_POST",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "HTTP_200_TERMINATION",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SOURCE_CLOSED_AND_EXACTLY_ONE_NEW_STATE",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "SAME_TASK_FLOW_CORRECT_NODE_ACTIVITY",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "GROUP_RECEPTION_WITHOUT_FICTITIOUS_OWNER",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "RADICATION_SENT_AND_SAME_WORKFLOW_LINK",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "ONE_COMPLETED_INTENT_AND_NEW_AUDIT",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "DOCUMENT_AND_GENERAL_RECORDS_PRESERVED",
+                                           "passed":  true
+                                       },
+                                       {
+                                           "code":  "GROUP_INBOX_INCLUDES_RECEIVED_STATE",
+                                           "passed":  true
+                                       }
+                                   ],
+                        "after":  {
+                                      "radicationStates":  [
+                                                               {
+                                                                   "id":  304,
+                                                                   "state":  2,
+                                                                   "task":  1118
+                                                               }
+                                                           ],
+                                      "workflowStates":  [
+                                                             {
+                                                                 "id_Estado":  2804,
+                                                                 "Inicio_Tareas_Workflow_id_Tarea":  1118,
+                                                                 "Id_Actividad":  91,
+                                                                 "Id_Usuario":  137,
+                                                                 "Fecha_Inicio":  "2026-11-05 15:50:56.000000",
+                                                                 "Fecha_Seleccion":  "2026-11-05 15:50:56.000000",
+                                                                 "Fecha_Fin":  "2026-11-05 16:04:47.000000",
+                                                                 "Estado_Tarea":  0,
+                                                                 "ID_FLUJO_TRABAJO":  0,
+                                                                 "ID_ACTIVIDAD_FLUJO_TRABAJO":  0,
+                                                                 "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                                                 "ESTADO_ACTIVIDA_MODULO_RAD":  0
+                                                             },
+                                                             {
+                                                                 "id_Estado":  2805,
+                                                                 "Inicio_Tareas_Workflow_id_Tarea":  1118,
+                                                                 "Id_Actividad":  92,
+                                                                 "Id_Usuario":  null,
+                                                                 "Fecha_Inicio":  "2026-11-05 16:04:47.000000",
+                                                                 "Fecha_Seleccion":  null,
+                                                                 "Fecha_Fin":  null,
+                                                                 "Estado_Tarea":  0,
+                                                                 "ID_FLUJO_TRABAJO":  0,
+                                                                 "ID_ACTIVIDAD_FLUJO_TRABAJO":  0,
+                                                                 "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO":  0,
+                                                                 "ESTADO_ACTIVIDA_MODULO_RAD":  0
+                                                             }
+                                                         ],
+                                      "idempotency":  [
+                                                          {
+                                                              "state":  "COMPLETED",
+                                                              "radicationUpdated":  true
+                                                          }
+                                                      ],
+                                      "auditCount":  1,
+                                      "documentCount":  0
+                                  }
+                    }
+                ],
+    "tests":  {
+                  "trx":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-retoma-marcador-correcto\\maum__WORKFLOW_2026-11-05_17_21_48_net10.0.trx",
+                  "total":  60,
+                  "sha256":  "2a35132231392e977b35219b56b0c03f813842d222e768c0627da0586c6e955e",
+                  "failed":  0,
+                  "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter FullyQualifiedName~WorkflowTerminationPreparationResolverTests --logger trx --results-directory .tmp/scrum485-retoma-marcador-correcto --verbosity normal",
+                  "initialAttempt":  "Filtro por nombre de archivo produjo cero casos; no se cuenta como prueba aprobada",
+                  "passed":  60,
+                  "sourcesCompiledBeforeRun":  true
+              },
+    "limits":  [
+                   "No se repitieron POST de terminación ni altas",
+                   "Matriz global 4.3/4.5 de SCRUM-487 sigue pendiente",
+                   "La evidencia es HTTP/BD y pruebas controladas; no se inventa observación UI del usuario"
+               ]
+}

@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-485",
+  "reviewedAtUtc": "2026-11-01T17:50:58.899Z",
+  "status": "changes_required",
+  "scope": "Isolated Repository builds plus 14 existing Fact tests and one added module-3 preservation test. Source overlay only; no production/test databases, sibling sources, live API, CI, Docker or publication modified.",
+  "runner": "Invokes the unmodified existing Fact methods and their Xunit assertions from a local console runner; this is not a full dotnet test or HTTP/E2E acceptance.",
+  "baseline": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "results": [
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaRegistro_ConfiguraConsultaParametrizadaPorId",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaActivoExistente_ExcluyeRegistroObjetivo",
+        "outcome": "passed"
+      },
+      {
+        "test": "Modulo3PreservacionTests.TomarModulo3SinTarea_NoEscribeElVinculoWorkflow",
+        "outcome": "passed"
+      }
+    ],
+    "assemblySha256": "e814742090c2611316c0542ec1e97ff4ff5158dda13d9cbf962a051416b657a3",
+    "repositorySha256": "4ddc446766e6bb83852924c395afe7d0c24adb0a972b27b854ffaf221cc35b74"
+  },
+  "draft": {
+    "total": 15,
+    "passed": 8,
+    "failed": 7,
+    "results": [
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.EqualException",
+        "message": "Assert.Equal() Failure: Values differ\r\nExpected: 1\r\nActual:   0"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.EqualException",
+        "message": "Assert.Equal() Failure: Values differ\r\nExpected: DESTINATARIO BACKEND\r\nActual:   Remitente"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+        "outcome": "failed",
+        "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+        "message": "Controlled audit capture: exception type only; provider content omitted."
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+        "outcome": "failed",
+        "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+        "message": "Controlled audit capture: exception type only; provider content omitted."
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.ContainsException",
+        "message": "Assert.Contains() Failure: Item not found in collection\r\nCollection: [\"Q01\", \"Q02\", \"Q03\", \"Q05\", \"Q06\", ···]\r\nNot found:  \"Q08\""
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaRegistro_ConfiguraConsultaParametrizadaPorId",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+        "outcome": "failed",
+        "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+        "message": "Controlled audit capture: exception type only; provider content omitted."
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaActivoExistente_ExcluyeRegistroObjetivo",
+        "outcome": "passed"
+      },
+      {
+        "test": "Modulo3PreservacionTests.TomarModulo3SinTarea_NoEscribeElVinculoWorkflow",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.DoesNotContainException",
+        "message": "Assert.DoesNotContain() Failure: Sub-string found\r\n                                ↓ (pos 56)\r\nString: ···\"ion SET estado = 0, id_tarea_workflow = @\"···\r\nFound:  \"id_tarea_workflow\""
+      }
+    ],
+    "assemblySha256": "0e1c4b780ed25ca469448e4e81c46126fda9933cfc963cec77b32ba61ed39c42",
+    "repositorySha256": "51acd70de0f8f56ea94df1e86a66f2b0325ed46be39c0c874800c9a12c115ad9"
+  },
+  "differences": [
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+      "classification": "expected_behavior_change_requiring_updated_expectations",
+      "exceptionType": "Xunit.Sdk.EqualException",
+      "message": "Assert.Equal() Failure: Values differ\r\nExpected: 1\r\nActual:   0"
+    },
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+      "classification": "expected_behavior_change_requiring_updated_expectations",
+      "exceptionType": "Xunit.Sdk.EqualException",
+      "message": "Assert.Equal() Failure: Values differ\r\nExpected: DESTINATARIO BACKEND\r\nActual:   Remitente"
+    },
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+      "classification": "blocking_behavior_regression",
+      "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+      "message": "Controlled audit capture: exception type only; provider content omitted."
+    },
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+      "classification": "test_fixture_needs_new_transaction_queries",
+      "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+      "message": "Controlled audit capture: exception type only; provider content omitted."
+    },
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+      "classification": "blocking_behavior_regression",
+      "exceptionType": "Xunit.Sdk.ContainsException",
+      "message": "Assert.Contains() Failure: Item not found in collection\r\nCollection: [\"Q01\", \"Q02\", \"Q03\", \"Q05\", \"Q06\", ···]\r\nNot found:  \"Q08\""
+    },
+    {
+      "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+      "classification": "construction_dependency_compatibility_change",
+      "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+      "message": "Controlled audit capture: exception type only; provider content omitted."
+    },
+    {
+      "test": "Modulo3PreservacionTests.TomarModulo3SinTarea_NoEscribeElVinculoWorkflow",
+      "classification": "blocking_behavior_regression",
+      "exceptionType": "Xunit.Sdk.DoesNotContainException",
+      "message": "Assert.DoesNotContain() Failure: Sub-string found\r\n                                ↓ (pos 56)\r\nString: ···\"ion SET estado = 0, id_tarea_workflow = @\"···\r\nFound:  \"id_tarea_workflow\""
+    }
+  ],
+  "sourceState": {
+    "allSiblingFilesUnchanged": true,
+    "manifest": ".tmp/scrum485-implementation/auditoria-regresion/estado-fuentes.json"
+  },
+  "limitations": [
+    "No real MySQL concurrency test executed",
+    "Services draft not compiled by this Repository-focused audit",
+    "No serialized HTTP Production or E2E execution",
+    "Expected mapping corrections are not classified as regressions solely because old tests expect old values"
+  ],
+  "testSourceHashes": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "b3aec40929bae32ffdaea0a3e81dc230057276a8e988e72d1b1a42a5a26ec3cd"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+      "sha256": "618927ca2b10a42588418852bc87ac0cc005735969ed42c780f887257c9a6ad0"
+    },
+    {
+      "path": ".tmp/scrum485-implementation/auditoria-regresion/Modulo3PreservacionTests.cs",
+      "sha256": "258a9d1eb9f781314a790a2d00cd76b1f147c5f922e0c353f54175f311ba30b5"
+    }
+  ],
+  "preservedAuditSources": [
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/Modulo3PreservacionTests.cs.txt",
+      "sha256": "258a9d1eb9f781314a790a2d00cd76b1f147c5f922e0c353f54175f311ba30b5"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/Program.cs.txt",
+      "sha256": "225b74dcf30a524de35ce0f806f487ffe78a7a5a277ddef5a6de48293e68d77e"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/ejecutar.cjs.txt",
+      "sha256": "319a6ad615f1b541c51a95f5cfc5daac301c7bc5fc13999260a1411e2b0c7909"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/preparar-auditoria-regresion.cjs.txt",
+      "sha256": "7d19c9ba340e1c7a0ca86f8d1d755709a2dfc98b62a2c5f8e2ee5111e113dc7d"
+    }
+  ],
+  "preparedSourceManifest": [
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\PlantillaRadicado\\RaRadEstadosModuloRadicacionR.cs",
+      "originalSha256": "b6327ad02e3670be9b1be10113ebe86c1de60cfec74538e73aa56908013c0068",
+      "stagedSha256": "a804fb9df14174ea3657200d1c5797f2c515118859eddb93f2574af6a491c119"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\ExclusionActivoRadicacion.cs",
+      "originalSha256": null,
+      "stagedSha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistrarRadicacionEntranteRepository.cs",
+      "originalSha256": "8d21193f7e095dca790b8272a22bb1be175ed3058ffd04ea0624ada64cf7b393",
+      "stagedSha256": "40c9432e9b529f891c7456fcf5dc293af0848264ea01e8fd5508ef23568b189d"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroEstadoIniciallBuilder.cs",
+      "originalSha256": "fef1105a151035b3715e44779c7a318cf17bd6436c56319e49b3443a2a441df5",
+      "stagedSha256": "0ed1cf03db0199698972ec44c60595823e409cc32f2dbb843f3b05242f84bf3e"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroGeneralBuilder.cs",
+      "originalSha256": "a43106ba6f624b323f84f38610030f1804b160d83ea4b972ef90e7793e776d10",
+      "stagedSha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroLogRespuestalBuilder.cs",
+      "originalSha256": "70354fe72b356198f96e5c339dae3cc545c50cdcf14500acc34c0f6078bd32e7",
+      "stagedSha256": "fe1da02f2064cb8e45273c4c692b62604d22937f24818bf0a54a86f10820a1b2"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroPlantillaBuilder.cs",
+      "originalSha256": "9ea225eea0f438925522366e1f04cbc7a5c30ea342825bdc07c9416dc5b6e3c1",
+      "stagedSha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\RegistroSolicitudRespuestaBuilder.cs",
+      "originalSha256": "7726d74a88b31245dbbab431df122fefe3467370fd33dd5368fd71768ab28979",
+      "stagedSha256": "af475e9383cab39f3b983db349242b528ca90916617b30fc392cc636823089c3"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\TomarRadicadoPendienteRepository.cs",
+      "originalSha256": "546ff7c80c400b7a4b1c1f1b5067953b1961f53a65ae446670ceead3f35d9bb2",
+      "stagedSha256": "4cadf4734a26666b83fb9fe1fe2689f25b840324c7b9a6f2a636f96045d39ad2"
+    },
+    {
+      "relative": "MiApp.Repository\\Repositorio\\Radicador\\Tramite\\ValoresInternosAltaRadicacion.cs",
+      "originalSha256": null,
+      "stagedSha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "relative": "MiApp.Services\\Service\\Radicacion\\Tramite\\Errors\\ErroresAltaRadicacion.cs",
+      "originalSha256": null,
+      "stagedSha256": "94da4639055ae7b64edaa0886e8566827df74c8716098f9eb49cabedf103465f"
+    },
+    {
+      "relative": "MiApp.Services\\Service\\Radicacion\\Tramite\\FechaLimiteRespuestaService.cs",
+      "originalSha256": "a0407685cadcedaad3f86f7b54003b4888f9039f270ae97d60563fadd8c99780",
+      "stagedSha256": "06d287374f9332621484894d42886e341fa8ee86f235d27e9268ff19acf9f112"
+    },
+    {
+      "relative": "MiApp.Services\\Service\\Radicacion\\Tramite\\RegistrarRadicacionEntranteService.cs",
+      "originalSha256": "baf7a469ca007d38322ca81dd2bb950d43fd26832db9d194e81857b981572096",
+      "stagedSha256": "e87169cd86b3b2b8bab94b69a2c55ea4bf550d44e7a6c75805558382595838b2"
+    },
+    {
+      "relative": "MiApp.Services\\Service\\Radicacion\\Tramite\\TomarRadicadoPendienteService.cs",
+      "originalSha256": "9002fcb12c594c31138c9ea8d257c48eabaf2826b3e3f6aaf69c39cc2c5eef0b",
+      "stagedSha256": "2dd34e7e78ca4f226c91bbd4dcfe4f87d5f59fd51cbf2dd1715ee68becd96591"
+    }
+  ],
+  "commands": {
+    "repositoryBuilds": [
+      "dotnet build .tmp/scrum485-implementation/auditoria-regresion/baseline-repository/Repository.csproj -v quiet",
+      "dotnet build .tmp/scrum485-implementation/auditoria-regresion/draft-repository/Repository.csproj -v quiet"
+    ],
+    "auditBuilds": [
+      "dotnet build .tmp/scrum485-implementation/auditoria-regresion/baseline/Audit.csproj -v quiet",
+      "dotnet build .tmp/scrum485-implementation/auditoria-regresion/draft/Audit.csproj -v quiet"
+    ],
+    "execution": "node .tmp/scrum485-implementation/auditoria-regresion/ejecutar.cjs"
+  }
+}

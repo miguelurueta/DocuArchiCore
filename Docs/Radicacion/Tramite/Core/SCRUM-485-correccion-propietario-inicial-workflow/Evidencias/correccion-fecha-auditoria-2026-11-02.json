@@ -1,0 +1,90 @@
+{
+  "capturedAtUtc": "2026-11-02T23:38:00.107Z",
+  "status": "audit_date_corrected_marker_dependency_open",
+  "changes": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331",
+      "member": "ConstruirAuditoriaInicialRespuesta",
+      "effect": "HORA_REGISTRO now retains the complete shared local timestamp with invariant culture; no HTTP error contract changed."
+    }
+  ],
+  "red": {
+    "counters": {
+      "total": 3,
+      "executed": 3,
+      "passed": 0,
+      "failed": 3,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "trxSha256": "d1f5382c1ae0b1a70a25541c5bdef4de165dd7a39a40e9f310174653b30c128d",
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha --logger \"trx;LogFileName=auditoria-fecha-rojo.trx\" --results-directory .tmp/scrum485-auditoria-correccion/test-results"
+  },
+  "green": {
+    "counters": {
+      "total": 59,
+      "executed": 59,
+      "passed": 59,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "trxSha256": "c8ca5da51bf653c92e5ea796dc4bbbb26ecdcff70d35a78db2bfbe7561290763",
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"(FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~WorkflowTerminationPreparationResolverTests)\" --logger \"trx;LogFileName=auditoria-fecha-verde.trx\" --results-directory .tmp/scrum485-auditoria-correccion/test-results"
+  },
+  "e2e": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-fecha-auditoria-completa-2026-11-02.json",
+    "sha256": "b08d480b24b4a11033a3c54875363cb4742fa21f52fc9b2465cdca82eb2f9c8d",
+    "command": "node Tools/e2e-agent/run-scrum485-audit-date.cjs --live --current-test-db --positive --release-previous-owned-fixture",
+    "checksPassed": 20,
+    "checksFailed": 0,
+    "created": [
+      {
+        "radicado": "2600456700103",
+        "radicadoId": 996,
+        "stateId": 277,
+        "taskId": 1094,
+        "finalState": 0,
+        "retained": true
+      }
+    ],
+    "projection": {
+      "column": "HORA_REGISTRO AS FECHA_REGISTRO",
+      "value": "2026-11-02 18:35:39",
+      "expected": "2026-11-02 18:35:39"
+    },
+    "legacyUnchanged": true
+  },
+  "readability": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-fecha-auditoria-2026-11-02.json",
+    "sha256": "2210bf4f2aeaf716774178702ae11a6937c51c1618582c0c1bb628c02a649369",
+    "members": 57
+  },
+  "limitations": [
+    "Initial Radicación marker remains unchanged; Prompt 18 implementation and coordinated acceptance are pending.",
+    "No new termination or historical repair was executed. Only own unchanged fixture 0102 was sent to pending via the authorized API.",
+    "Original results 153 focal/11 MySQL/37 E2E remain historical; this correction executed 59 focal and 20 live checks.",
+    "Publication and merge remain stopped; expanded working tree is not a new implementation commit."
+  ]
+}

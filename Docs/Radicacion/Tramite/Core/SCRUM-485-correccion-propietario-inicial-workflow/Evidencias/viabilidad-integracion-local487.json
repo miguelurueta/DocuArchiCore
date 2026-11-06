@@ -1,0 +1,137 @@
+{
+  "scope": "Read-only integration feasibility: no git apply mutation, build, copy, restart or POST",
+  "repositories": [
+    {
+      "repository": "DocuArchi.Api",
+      "files": [
+        {
+          "path": "Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "cc956665005172a3c5f2d64c5a049d456b3b819886495a37bb6c616a337b12b9"
+        }
+      ],
+      "patchCheckExit": 0,
+      "patchCheckDiagnostics": []
+    },
+    {
+      "repository": "MiApp.Services",
+      "files": [
+        {
+          "path": "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "1df275fb48ca05aa923f2a31d48f6fe3607ffa31af0f762b2d1dacef158fe6ed"
+        },
+        {
+          "path": "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        {
+          "path": "Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7"
+        }
+      ],
+      "patchCheckExit": 0,
+      "patchCheckDiagnostics": []
+    },
+    {
+      "repository": "MiApp.Repository",
+      "files": [
+        {
+          "path": "Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "1db3e28395311449aa6267c365582d6788ee88a2eef972fab51884486db2e1c4"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "aae1b72ac995a13a8c53ee3ed1f8eefbc840da8d504b16e47752f97c458ea5dc"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "1f8af421c78250f437f72772d318df37a164e72883346018dad2ef42bcf3c43f"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "ff823f9a9d0b778220fd6dcdcf397931e7510ce6b72bd715019e7bddf6b954fd"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "2c362df0503563dac6fcfe48c64d2d594d9ad49bd184fca9b7958fa4ee9dc837"
+        },
+        {
+          "path": "Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+          "new": true,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "81ef234ef56e49f905b2ada6551c95dd02371f14f0f0b976a03a2909b3ccdb5b"
+        }
+      ],
+      "patchCheckExit": 0,
+      "patchCheckDiagnostics": []
+    },
+    {
+      "repository": "MiApp.Models",
+      "files": [
+        {
+          "path": "Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "66ce88fcc472624072301f304d64a839021ff6cd0f47a9ab78e7b5f2179dd146"
+        },
+        {
+          "path": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+          "new": false,
+          "targetMatchesOriginalBase": true,
+          "targetAlreadyHasChange": false,
+          "plannedSha256": "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe"
+        }
+      ],
+      "patchCheckExit": 0,
+      "patchCheckDiagnostics": []
+    }
+  ],
+  "runtimeConfigIdentical": true,
+  "dependencyLibraryKeysIdentical": true,
+  "dependenciesOnlyPrimary": [],
+  "dependenciesOnly487": [],
+  "totalProductionFiles": 14,
+  "allPatchesApplicable": true
+}

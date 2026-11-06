@@ -1,0 +1,21 @@
+{
+  "status": "blocked",
+  "recordedAtUtc": "2026-10-30T23:50:58.058811+00:00",
+  "command": "$env:RUN_SCRUM485_LIVE_E2E='1'; npm.cmd --prefix Tools/e2e-agent run e2e:scrum485",
+  "exitCode": 1,
+  "stage": "preconditions",
+  "reason": "El escenario exige identificar el entorno de pruebas aislado. SCRUM485_ISOLATED_TARGET, SCRUM485_CONFIG_PATH y SCRUM485_INPUTS_PATH no están declarados.",
+  "observedConfig": {
+    "path": "Tools/e2e-agent/config.local.json",
+    "apiOrigin": "http://localhost:5001",
+    "authConfigured": true,
+    "isolationVerified": false,
+    "runtimeProvenanceVerified": false
+  },
+  "effects": "Se detuvo antes de login/POST/SQL del escenario; no se ejecutaron altas ni limpieza en ese destino.",
+  "discoveryWithoutLiveFlag": {
+    "passed": 0,
+    "skipped": 1
+  },
+  "acceptance": "pending"
+}

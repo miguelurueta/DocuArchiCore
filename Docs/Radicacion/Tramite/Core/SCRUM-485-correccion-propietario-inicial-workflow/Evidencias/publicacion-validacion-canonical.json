@@ -1,0 +1,459 @@
+{
+  "issueKey": "SCRUM-485",
+  "compatibleDependency": "SCRUM-487",
+  "status": "passed_backend_canonical_publication_review",
+  "recordedAtUtc": "2026-11-06T14:37:39.900Z",
+  "workspace": ".tmp\\s485int-1793966973998",
+  "runs": [
+    {
+      "name": "publicacion-restore-solution",
+      "exitCode": 0,
+      "args": [
+        "restore",
+        "DocuArchiCore.sln",
+        "--locked-mode",
+        "--configfile",
+        "NuGet.config"
+      ],
+      "startedAtUtc": "2026-11-06T14:25:57.395Z",
+      "finishedAtUtc": "2026-11-06T14:26:00.178Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-restore-solution.log",
+        "sha256": "00050c968da63930080ba940af4d2db6a7fd7f5b525de4b80568eea095872201"
+      }
+    },
+    {
+      "name": "publicacion-restore-tests",
+      "exitCode": 0,
+      "args": [
+        "restore",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--locked-mode",
+        "--configfile",
+        "NuGet.config"
+      ],
+      "startedAtUtc": "2026-11-06T14:26:00.180Z",
+      "finishedAtUtc": "2026-11-06T14:26:02.748Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-restore-tests.log",
+        "sha256": "5ea38b2aaf63b0fc158a8c9ea4b34c6eb310311c3992337f7be7ca3b668b7dd3"
+      }
+    },
+    {
+      "name": "publicacion-build",
+      "exitCode": 0,
+      "args": [
+        "build",
+        "DocuArchiCore.sln",
+        "--configuration",
+        "Release",
+        "--no-restore"
+      ],
+      "startedAtUtc": "2026-11-06T14:26:02.749Z",
+      "finishedAtUtc": "2026-11-06T14:26:22.409Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-build.log",
+        "sha256": "08e89903a1f7ab068397b6eabe3df6871cb3f2aeb2b9dbe45cd7954e6cdeb45d"
+      }
+    },
+    {
+      "name": "publicacion-tests",
+      "exitCode": 0,
+      "args": [
+        "test",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "--filter",
+        "(FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~GruposWorkflowRTests|FullyQualifiedName~RadicationCompletionPolicyTests|FullyQualifiedName~WorkflowTerminationPolicyGatewayTests|FullyQualifiedName~WorkflowManagedDestinationPolicyResolverTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+        "--logger",
+        "trx;LogFileName=publicacion-tests.trx",
+        "--results-directory",
+        "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+        "--verbosity",
+        "quiet",
+        "-m:1"
+      ],
+      "startedAtUtc": "2026-11-06T14:26:22.410Z",
+      "finishedAtUtc": "2026-11-06T14:28:58.407Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-tests.log",
+        "sha256": "54f35cd1255ae24c42bce9025df7696120c4279e15553711fff0a324d0da27aa"
+      },
+      "trx": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-tests.trx",
+        "sha256": "d8ff35bad0ee6bf91c0327acb8c0d9a021b7d2b89a32dcb81b8516db64d1606a"
+      },
+      "result": {
+        "passed": 874,
+        "failed": 0,
+        "skipped": 0,
+        "total": 874
+      }
+    },
+    {
+      "name": "publicacion-tests-mysql",
+      "exitCode": 0,
+      "args": [
+        "test",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "--no-build",
+        "--filter",
+        "FullyQualifiedName~WorkflowTerminationMySqlIntegrationTests",
+        "--logger",
+        "trx;LogFileName=publicacion-tests-mysql.trx",
+        "--results-directory",
+        "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results",
+        "--verbosity",
+        "quiet",
+        "-m:1"
+      ],
+      "startedAtUtc": "2026-11-06T14:28:58.409Z",
+      "finishedAtUtc": "2026-11-06T14:29:09.036Z",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-tests-mysql.log",
+        "sha256": "d05015fcf6aa1ff61ceb094d7286868aa89741b0292133ef81678c1906667dd7"
+      },
+      "trx": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-tests-mysql.trx",
+        "sha256": "9a4ea881a5e67227c35ef56758b130b47db05736091e8a3510fde5d69ad615ff"
+      },
+      "result": {
+        "passed": 31,
+        "failed": 0,
+        "skipped": 0,
+        "total": 31
+      }
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+      "sha256": "66ce88fcc472624072301f304d64a839021ff6cd0f47a9ab78e7b5f2179dd146",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "base": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "sha256": "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "base": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "dc0ee89b33221ab3723bfd727e2c9046d0a8416d051923faf8f13bc6d7e53420",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "bb96ba805d54493998bddda25374621820e4e46788ff07e30c3a1e1ad8e5c8dd",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "d5f8f448c8dd5fa0f9b0271237fe678b7396d389fa50daeb9f25df098513024d",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "4830e1b34ff185c669eed82591b76033a5b6c122a6b7eacf7ef252301c488ac7",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "fcef3d9ff2b4146adfe5160841beb42852ebc2ee80380f42cf483edf726e523b",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "5293a63ff1f969dd98d06a0304642716c2d6138b7ad247e5b209d42a86cc0604",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "e244df202b40fa28de1091ad6c060e1ede162d77af741282b3a160455205d9b7",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "347bd8fd48f0183de094ac1d7a11e7e410650455de1ba66ca952e3146c86a0f5",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "0085276bd5da0ac0bb8db36c0bc0ac5f2645319526b327a01d56e67123f3f5ba",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "2b804b59c5f46e9eb8d4a50f162f5d2ed5a3831694cf323993be69eeacad7c67",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "b675917f95b8efab89692919ec9e68c843dff944657a72dfd6b920b3a797fa86",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "sha256": "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+      "sha256": "1db3e28395311449aa6267c365582d6788ee88a2eef972fab51884486db2e1c4",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+      "sha256": "aae1b72ac995a13a8c53ee3ed1f8eefbc840da8d504b16e47752f97c458ea5dc",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+      "sha256": "1f8af421c78250f437f72772d318df37a164e72883346018dad2ef42bcf3c43f",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+      "sha256": "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+      "sha256": "b9b90b209662cab967ca1408a2b7484363ac5c4d78b1e631dfa1718c38eca19a",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+      "sha256": "ff823f9a9d0b778220fd6dcdcf397931e7510ce6b72bd715019e7bddf6b954fd",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+      "sha256": "2c362df0503563dac6fcfe48c64d2d594d9ad49bd184fca9b7958fa4ee9dc837",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "base": "1133fe1b1959005ef0b91effaad7826e95618c14"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "db36174797918357a0c902a2b20390156e59d710e12db27d75fd028805abd3f2",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+      "sha256": "90da5b91f3a48d9b2cb810d55cef8edfde1d4b166558d7fd48e45b4c8c0daf23",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "73afb923bab383cad7c614839c9cbeb062e8c2ae3e5ccd88791474d5cd4e2cec",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "35800b3f5fd1fb2f96f80c26d701f5aa2360200ce4deeeda64fc4da486a2151c",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "0b3ef0f431b4cf956b632168f66c616b05f8b1e272b33f94dcd56dde9a33a35a",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "7e3a46c782efec3e8eaea03e9502149002ffbe7226a594dff3992112c3187b7e",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "44265fd4900590c19520b20eb3a457d67c69a16cdc677250e3813fd35d09f4ba",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "55c0982c2cbf01b1a3802e06a0cdbb22378418502904d17f043835389cbddb74",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+      "sha256": "c3ae4ff0b03474a6fce5661776d723e5680f6b8b072f8618a664dbe2ffd8eead",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "base": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "base": "e4966c48ac128829115641b125c008ce0600d237"
+    }
+  ],
+  "readableMembers": 139,
+  "backendOnly": true,
+  "reactAccepted": false,
+  "global487TasksClosed": false,
+  "e2e": {
+    "technicalMatrix": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-tecnico-matriz.json",
+      "sha256": "a8f1d98d02c11b58f869dbff5a9ec4c785d71d2e7476aed7ffcb41d1576ddffa"
+    },
+    "markerCompatibility": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-marcador-verificado-2026-11-05.json",
+      "sha256": "22eaea0a856275377e142f67219dea38e0e78cc98f36b18a3b0f71483393ed19"
+    },
+    "note": "Existing authorized real cases preserved. No new business mutation performed; source snapshots and acceptance limits retained."
+  },
+  "exclusions": [
+    "Legacy Docker integration explicitly excluded; zero skipped does not mean Docker was exercised",
+    "Physical SQL Server excluded",
+    "Frontend acceptance and global487 E2E4.3 outside this closure",
+    "Old cached SCRUM451 evidence not reused"
+  ],
+  "published": false,
+  "mergeAllowedOnlyAfterCurrentChecksAndDependencies": true
+}

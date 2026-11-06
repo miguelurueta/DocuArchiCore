@@ -1,0 +1,45 @@
+{
+  "status": "diagnostic_inference_retracted",
+  "recordedAtUtc": "2026-11-02T20:48:21.509Z",
+  "authority": "Aclaración explícita del usuario: PLACA no tiene relación con interna ni externa y no debe condicionarse a esa distinción.",
+  "correction": "Se confundieron indicadores de metadata con una regla funcional. Se retiran el hallazgo de modalidad y el bloqueo E2E derivados de esa inferencia.",
+  "codeInspection": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/DetallePlantillaRadicadoR.cs",
+      "method": "SolicitaCamposDnamicos",
+      "observation": "Consulta campos dinámicos filtrando por plantilla.",
+      "sha256": "d3f93769e72f886b4e63a155a6723011311a08ecb2aa245f8a9b5f8bca33fe6e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidaCamposObligatoriosService.cs",
+      "method": "ValidaCamposObligatoriosAsync",
+      "observation": "Selecciona los campos dinámicos por Campo_Obligatorio y Estado_Campo sin imponer relación de PLACA con interna/externa.",
+      "sha256": "54f726a4bf1b77e8d4008285bf3ef27e32e2283bf0ba2472f3b6168cde4e663f"
+    }
+  ],
+  "changedApplicationCode": false,
+  "changedDatabaseMetadata": false,
+  "newRuntimeTestsExecuted": false,
+  "historicalEvidencePreserved": [
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/verificacion-fuentes-finales-2026-11-02.json",
+      "sha256": "67aa28c33bdecc87524a17b366a6a38098e9c4833779d6b8259c117294c2c3cb",
+      "note": "Sus hipótesis/limitaciones relativas a modalidad de PLACA quedan rectificadas por este documento; los resultados de ejecución se conservan."
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ampliacion-alta-2026-11-01.json",
+      "sha256": "e95e1bb677912769b0c0722ebac1d8343f9d44ac9127b654c1fe725db8d811f0",
+      "note": "Sus hipótesis/limitaciones relativas a modalidad de PLACA quedan rectificadas por este documento; los resultados de ejecución se conservan."
+    }
+  ],
+  "updatedDocuments": [
+    "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/05-Contratos-Api.md",
+    "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/07-Pruebas.md",
+    "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/09-Riesgos-Y-Compatibilidad.md",
+    "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/11-Auditoria-Regresion-Ampliacion.md",
+    "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/10-Ampliacion-Correcciones-Alta-Radicacion.md",
+    "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md",
+    "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/sync.md"
+  ],
+  "remainingE2EWork": "Preparar la entrada comparable válida y comprobar los campos dinámicos efectivos; no elegir TipoRadicado en función de PLACA."
+}

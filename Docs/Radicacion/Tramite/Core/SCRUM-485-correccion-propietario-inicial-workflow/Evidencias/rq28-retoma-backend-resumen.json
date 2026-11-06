@@ -1,0 +1,89 @@
+{
+    "scrum":  "SCRUM-485",
+    "requirement":  "RQ-28",
+    "atUtc":  "2026-11-05T23:03:55.5272154Z",
+    "status":  "backend_implemented_first_api_e2e_passed_user_acceptance_pending",
+    "frontend":  "Read only. Own modifications reverted; no frontend implementation authorized.",
+    "newCode":  [
+                    "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs"
+                ],
+    "newTests":  [
+                     "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+                     "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs"
+                 ],
+    "results":  [
+                    {
+                        "scope":  "regresion_alta",
+                        "skipped":  11,
+                        "failed":  0,
+                        "passed":  168
+                    },
+                    {
+                        "scope":  "mysql_local",
+                        "skipped":  0,
+                        "failed":  0,
+                        "passed":  30
+                    },
+                    {
+                        "scope":  "matriz_nueva_antes_e2e",
+                        "skipped":  0,
+                        "failed":  0,
+                        "passed":  17
+                    },
+                    {
+                        "checksFailed":  0,
+                        "scope":  "e2e_api_nuevo",
+                        "radicado":  "2600456700135",
+                        "checksPassed":  35,
+                        "workflowTask":  1120,
+                        "postAttempts":  1,
+                        "stateDA":  307
+                    }
+                ],
+    "pending":  [
+                    "Anexo API E2E",
+                    "Relacionado API E2E",
+                    "Ambos API E2E",
+                    "User acceptance for new record",
+                    "Frontend handoff and UI acceptance",
+                    "30.7/30.14/30.15/30.16 integral review"
+                ],
+    "artifacts":  [
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-matriz-backend-17-casos.trx",
+                          "sha256":  "d4a57e185dc3d8242ce5163df846660cc41f19d7563f5071e9a7da23a681b79b"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-regresion-alta-168.trx",
+                          "sha256":  "3e7c5bb54fca9503b55d99b7c35e6c14d2a3f99d9c92e9dafef866d005ada450"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-mysql-local-30.trx",
+                          "sha256":  "48ebe01bcce10bd4d69b5de8a9f03b474427731084e4d476b168e52643180e31"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-nuevo.json",
+                          "sha256":  "fbaeb42765cf49f9357deeae76f732b0528b3a656ed26855202b5044ffbfbd78"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-intencion-completada.json",
+                          "sha256":  "5c9b294e685ee588b49b37fa5f0a2fee2d503391980cc561852eec38fec96e06"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-reenvio-bloqueado.json",
+                          "sha256":  "a47c24dcec71e9bd60df0b12b80324b0c4d4fa30f7da41b41d0330867d26dda1"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-harness-ejecutado.cjs.txt",
+                          "sha256":  "f8a6f1062b9ba64368ccb49b5179075692cd739efb2b23f547ab0db1ff794b15"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-30-1-configuracion-2026-11-05.json",
+                          "sha256":  "f0ffcb2b8af90f3ab2b6de165cbc6963b944f4c5af9ec103f75998556697d532"
+                      },
+                      {
+                          "path":  "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-marcador-verificado-2026-11-05.json",
+                          "sha256":  "22eaea0a856275377e142f67219dea38e0e78cc98f36b18a3b0f71483393ed19"
+                      }
+                  ]
+}

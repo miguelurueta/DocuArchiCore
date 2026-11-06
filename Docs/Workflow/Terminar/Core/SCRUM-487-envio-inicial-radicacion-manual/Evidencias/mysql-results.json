@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "capturedAtUtc": "2026-11-04T15:06:21.410Z",
+  "command": "node .tmp/scrum487/ejecutar-mysql-local.cjs (wrapper local: SCRUM379_MYSQL_ADMIN_CONNECTION_STRING cargada en memoria desde configuración privada; dotnet test --no-build --no-restore --filter FullyQualifiedName~WorkflowTerminationMySqlIntegrationTests)",
+  "sourceTrx": ".tmp/scrum487-tests/mysql/scrum487-mysql.trx",
+  "sourceTrxSha256": "2730d4b580bcc0feda16eddf48862015d788802082614a1671acbdec38263978",
+  "counters": {
+    "total": "31",
+    "executed": "31",
+    "passed": "31",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "tests": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(cambio: &quot;modalidad&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_ParallelDistinctKeys_LeavesOneCommittedTransition",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlBloqueaVinculoFantasmaHastaCommitORollback(rollback: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: True, final: False, marcador: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: False, final: False, marcador: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: True, final: False, marcador: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: False, final: True, marcador: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(cambio: &quot;pendiente&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(cambio: &quot;permiso&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_CommitAndReplay_PersistsOneAtomicNormalTransition",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: True, final: True, marcador: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlDosIntencionesManualesConfirmanUnSoloEnvio(final: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_FinalFailureAfterRadicacionUpdate_RollsBackStateAndKeepsTheSameTask",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlDosIntencionesManualesConfirmanUnSoloEnvio(final: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: True, final: True, marcador: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlGateExigeContextoTransaccionalSoloParaEnvioInicial(tabla: &quot;permisos_plantilla&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlConsultaContextoExcluyeRadicadosDeOtrasTareas(cantidadVinculosPropios: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(cambio: &quot;propietario&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlConsultaContextoExcluyeRadicadosDeOtrasTareas(cantidadVinculosPropios: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlLecturaMinimaNoExigeTablasDeConfiguracion(sinVinculo: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_FailureAfterRadicacionUpdate_RollsBackWorkflowRadicacionAuditAndIdempotency",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlGateExigeContextoTransaccionalSoloParaEnvioInicial(tabla: &quot;tipo_doc_entrante&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlDeadlockDeContextoConservaConcurrenciaYCausaDA(filasCompetidor: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlLecturaMinimaNoExigeTablasDeConfiguracion(sinVinculo: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: False, final: True, marcador: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlConsultaContextoExcluyeRadicadosDeOtrasTareas(cantidadVinculosPropios: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_CommitAndReplay_PersistsOneFinalStateOnTheSameTask",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(cambio: &quot;duplicado&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.ExecuteAsync_ParallelFinalDistinctKeys_LeavesOneFinalState",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlBloqueaVinculoFantasmaHastaCommitORollback(rollback: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationMySqlIntegrationTests.Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(flujo: False, final: False, marcador: 0)",
+      "outcome": "Passed"
+    }
+  ]
+}

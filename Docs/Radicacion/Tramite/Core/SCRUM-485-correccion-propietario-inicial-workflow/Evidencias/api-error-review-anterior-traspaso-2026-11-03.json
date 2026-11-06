@@ -1,0 +1,178 @@
+{
+  "scope": "existing_api_errors",
+  "reason": "New expediente validation branches in existing registration contract, preserving prior errors and status semantics; no general API migration. Actual code, HTTP serialization, cause, sanitization and correlation inspected and executed.",
+  "requirements": [
+    {
+      "id": "ERR-01",
+      "status": "passed",
+      "explanation": "El POST conserva message funcional, datos nulos y errors.Code/UserMessage/Field en rechazo. HTTP Production verifica obligatoriedad, invalidez, ausencia e inactividad, y éxito200 sin agregar campos requeridos al cliente. Las ramas previas se repitieron en la regresión.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "sha256": "37ea73b4b45393af7888c0d03f25ff937f572763ff1ccd9a387452e103230871"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-02",
+      "status": "passed",
+      "explanation": "Los rechazos de expediente publican Stage/Operation/TechnicalCode/TechnicalDetail sanitizados. La consulta fallida sin causa conserva EXPEDIENTE_LOOKUP_CAUSE_UNAVAILABLE y declara la limitación, sin fabricar una excepción ni causa específica.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-03",
+      "status": "passed",
+      "explanation": "La capacidad nueva captura QueryResult.Cause o la excepción real en DatabaseOperationDiagnostics. Tests de resultados con/sin causa, excepción y SQL1054 observan causa preservada en contexto interno y rechazo sin escrituras. Los fallos de logging quedan separados; no se añade compensación.",
+      "code": {
+        "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+        "sha256": "a332d2291975aec8d85d50c30d70da4074a7832141c70c2ea3d66ecd10540b2a"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "node .tmp/scrum485-expediente/ejecutar-mysql.cjs",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-04",
+      "status": "passed",
+      "explanation": "HTTP Production y tests de repositorio inyectan secretos, SQL, rutas y mensajes extensos. Respuesta y evento excluyen esos centinelas porque usan catálogo y ExpedienteDetailDiagnostic sobre tipos, antes de truncar. La lectura real de columna fallida no publica CODIGO_UNICO ni mensaje de proveedor.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-05",
+      "status": "passed",
+      "explanation": "HTTP Production enlaza exactamente meta.RequestId con el logger, código de error y duración Stopwatch medida. Incluye Stage/Operation/MetaStatus/UsuarioId sin expediente ni contenido documental. Logger fallido no cambia la respuesta; la E2E observa correlación pública en cada rechazo.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "sha256": "37ea73b4b45393af7888c0d03f25ff937f572763ff1ccd9a387452e103230871"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-06",
+      "status": "passed",
+      "explanation": "Las pruebas HTTP declaran y comprueban Production; los diagnósticos seguros están en el JSON. La prueba adicional usa API completa Production con login real. No depende de Development ni de stdout para informar al cliente.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-07",
+      "status": "passed",
+      "explanation": "Controller sigue devolviendo400 para respuesta fallida y200 para éxito, conserva serializador y DTO de React. Selector ya valida estructura y renderer usa mensajes de rechazo existentes. Los constructores aceptan llamadas fuente anteriores y la aplicación completa fue reconstruida; no se afirma ABI antigua.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "sha256": "37ea73b4b45393af7888c0d03f25ff937f572763ff1ccd9a387452e103230871"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-08",
+      "status": "passed",
+      "explanation": "Final ejecutado: 304 focales, siete omisiones explícitas y24 MySQL locales, incluidos HTTP Production con persistencia real y rechazo sin filas/consecutivo. E2E completa verifica cinco errores esperados y conservación del0113/consecutivo. LEG68 y DOC447/4/8 son controles separados, no sustituyen estas pruebas.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "sha256": "37ea73b4b45393af7888c0d03f25ff937f572763ff1ccd9a387452e103230871"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+        "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~AltaRadicacionDatosInicialesTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepository|FullyQualifiedName~TomarRadicadoPendiente|FullyQualifiedName~FechaLimiteRespuesta|FullyQualifiedName~CloseRadication|FullyQualifiedName~RadicationCompletionPolicy|FullyQualifiedName~WorkflowPreviewContractTests|FullyQualifiedName~ConsultaExpedienteRadicacionRepositoryTests|FullyQualifiedName~ExpedienteDetailRepositoryTests|FullyQualifiedName~ExpedientesApiTests\" --logger \"trx;LogFileName=final-regresion.trx\" --results-directory .tmp/scrum485-expediente/resultados --verbosity quiet",
+      "testOutcome": "passed"
+    }
+  ],
+  "additionalEvidence": {
+    "repositoryTest": {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs",
+      "sha256": "aad41e5a47aa48234a612887938374aa13238fc52ba5e19890cdf42a24e69b76"
+    },
+    "e2e": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-expediente-validacion-2026-11-03.json",
+      "sha256": "2f13b0db37734d1f37872d498aa2f122f433c1a1cb3269a9bc505d5b74d2124c"
+    },
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+      "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+    },
+    "positiveRegistration": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-expediente-295-negativo-positivo-2026-11-03.json",
+      "sha256": "1a72e789dc0b7dd3325f4fd8975d0f63327ed160784e251b1effcbb70781b840",
+      "command": "node Tools/e2e-agent/run-scrum485-expediente-required-registration.cjs --live --current-test-db",
+      "status": "passed"
+    }
+  }
+}

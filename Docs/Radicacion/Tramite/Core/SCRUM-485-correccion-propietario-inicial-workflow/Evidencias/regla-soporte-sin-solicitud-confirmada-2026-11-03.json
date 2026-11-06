@@ -1,0 +1,36 @@
+{
+  "recordedAtUtc": "2026-11-03T13:13:17.000Z",
+  "scope": "Documentary support mode 3",
+  "confirmedBusinessRule": "Do not create initial ra_respuesta_radicado request because this support mode has no Workflow task.",
+  "existingRequests": [
+    742,
+    743
+  ],
+  "existingRequestsAcceptance": "Contradict confirmed expected rule; preserved, not repaired.",
+  "recommendation": {
+    "status": "proposed_not_implemented",
+    "precedence": "Mode 3 makes request generation effectively false even if requiere_respuesta is 1.",
+    "diagnostic": "Structured correlated warning; preserve raw configuration.",
+    "otherModes": "Preserve existing rules; do not gate by runtime task ID zero.",
+    "administration": "Consider rejecting new incompatible configurations at save time separately."
+  },
+  "codeEvidence": [
+    {
+      "repository": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "method": "Evaluate",
+      "sha256": "7e03abbd002cffbfd6dd90fad004ec5ffa256a8a0656e9c246197ab2c394ae67",
+      "observation": "Q06/Q07 currently uses requiere_respuesta only."
+    },
+    {
+      "repository": "MiApp.Models",
+      "file": "Models/Radicacion/Terminar/CloseRadicationModels.cs",
+      "method": "RadicationCompletionPolicyRules.Evaluate",
+      "sha256": "f18b8176000bdf4d1bb80f022f7368c0e0973f0bde0839765bb13926e81480df",
+      "observation": "Mode 3 closes regardless of RequiresResponse."
+    }
+  ],
+  "productionChanges": false,
+  "configurationChanges": false,
+  "responseRowsDeleted": false
+}

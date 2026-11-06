@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "status": "automatic_passed_user_acceptance_pending",
+  "capturedAtUtc": "2026-11-04T00:25:00.892Z",
+  "requirement": "RQ-15",
+  "existingTask": "19.4",
+  "case": 6,
+  "executionApproval": {
+    "statement": "autorizado",
+    "source": "Usuario en esta conversación después de presentar los dos rechazos y una única alta relacionada",
+    "scope": "Dos negativos sin escrituras, una alta relacionada con2600576700082, comparación con legacy0116 y conservación asignado0. Sin carga, pendiente, terminación ni caso7."
+  },
+  "environment": "Production",
+  "checks": [
+    {
+      "code": "REFERENCIA_LEGACY_UNICA",
+      "passed": true
+    },
+    {
+      "code": "HIJO_EXISTENTE_975",
+      "passed": true
+    },
+    {
+      "code": "CONFIGURACION_TUTELAS",
+      "passed": true
+    },
+    {
+      "code": "CONFIGURACION_RELACIONADO3_DISPONIBLE",
+      "passed": true
+    },
+    {
+      "code": "SIN_ACTIVO_INCOMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_LEGACY_COMPLETA",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Services",
+      "passed": true
+    },
+    {
+      "code": "IDENTIDADES_DEL_LEGADO_RECONSTRUIDAS",
+      "passed": true
+    },
+    {
+      "code": "ACTOR_REAL_LUZ_141",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_inexistente",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_SIN_ESCRITURAS_inexistente",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_cruzado",
+      "passed": true
+    },
+    {
+      "code": "NEGATIVO_SIN_ESCRITURAS_cruzado",
+      "passed": true
+    },
+    {
+      "code": "ALTA_HTTP_200",
+      "passed": true
+    },
+    {
+      "code": "ALTA_PROPIA_UNICA",
+      "passed": true
+    },
+    {
+      "code": "ESTADO_DA_UNICO",
+      "passed": true
+    },
+    {
+      "code": "TAREA_WORKFLOW_CREADA",
+      "passed": true
+    },
+    {
+      "code": "UNA_FILA_EN_NUEVE_GRUPOS",
+      "passed": true
+    },
+    {
+      "code": "TIPO_RELACIONADO3",
+      "passed": true
+    },
+    {
+      "code": "PADRE_COMPLETO",
+      "passed": true
+    },
+    {
+      "code": "HIJO_RESUELTO975",
+      "passed": true
+    },
+    {
+      "code": "PARAMETROS_DOCUMENTALES_COMPARABLES",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_GENERAL",
+      "passed": true
+    },
+    {
+      "code": "RESPUESTA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "AUDITORIA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "ASIGNADO_PARA_REVISION",
+      "passed": true
+    },
+    {
+      "code": "PROPIETARIO_ACTIVIDAD",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_RADICACION1",
+      "passed": true
+    },
+    {
+      "code": "SELECCION_MODERNA_CONSERVADA",
+      "passed": true
+    },
+    {
+      "code": "RUTA_SIN_FLUJO",
+      "passed": true
+    },
+    {
+      "code": "DINAMICA_CONSECUTIVO",
+      "passed": true
+    },
+    {
+      "code": "SIN_EXPEDIENTE_NI_CARGA",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_PLANTILLA7",
+      "passed": true
+    },
+    {
+      "code": "UN_SOLO_INCREMENTO",
+      "passed": true
+    },
+    {
+      "code": "UNA_NUEVA_RELACION",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIAS_INTACTAS",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "operation": "inexistente",
+      "status": 400,
+      "success": false,
+      "codes": [
+        "RADICACION_RELACION_NOT_FOUND"
+      ],
+      "requestId": "0HNPQ17AM82RA:00000003"
+    },
+    {
+      "operation": "cruzado",
+      "status": 400,
+      "success": false,
+      "codes": [
+        "RADICACION_RELACION_INCONSISTENT"
+      ],
+      "requestId": "0HNPQ17AM82RA:00000004"
+    },
+    {
+      "operation": "alta-relacionada",
+      "status": 200,
+      "success": true,
+      "codes": []
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600576700124",
+      "radicadoId": 1017,
+      "retained": true,
+      "stateId": 296,
+      "taskId": 1110,
+      "finalState": 0,
+      "relationId": 4
+    }
+  ],
+  "configuration": {
+    "tramiteId": 3,
+    "description": "TUTELAS",
+    "templateId": 67,
+    "modality": 2,
+    "documentMode": 3,
+    "requiresResponse": true,
+    "requiresExpediente": false,
+    "routeId": 9,
+    "flowId": 0
+  },
+  "input": {
+    "documentDate": "2026-10-29",
+    "dueDate": "2026-11-04",
+    "pages": 1,
+    "childConsecutive": "2600576700082",
+    "childDocumentIdSubmitted": 0,
+    "childTemplateIdSubmitted": 0,
+    "differences": [
+      "PLACA moderna obligatoria tomada del fixture previamente probado; independiente de interna/externa.",
+      "TipoRadicado moderno INTERNA2 frente a NO DEFINIDO0 legacy."
+    ],
+    "sha256": "57cfef217276e390c37de85d656f75d837b41f418f5ca657ff87139a8b15b3b9"
+  },
+  "persistence": {
+    "relatedChild": "2600576700082",
+    "resolvedChildDocumentId": 975,
+    "resolvedChildTemplateId": 67,
+    "relationId": 4,
+    "parentDocumentId": 1017,
+    "parentFullConsecutive": "2600576700124",
+    "state": 0,
+    "marker": 1,
+    "selectionPresent": true,
+    "workflowOwner": 137,
+    "activityId": 91,
+    "responseBoundToTaskAndRoute": true,
+    "tables": [
+      {
+        "table": "RAD_GESTION",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ra_registro_general_radicacion",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ra_entr_relacion_radicados",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ra_respuesta_radicado",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ra_rad_estados_modulo_radicacion",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ra_log_respuesta_radicado",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "INICIO_TAREAS_WORKFLOW",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "ESTADOS_TAREA_WORKFLOW",
+        "legacyRows": 1,
+        "modernRows": 1
+      },
+      {
+        "table": "DAT_ADIC_TARCONTABILIDADCCV",
+        "legacyRows": 1,
+        "modernRows": 1
+      }
+    ]
+  },
+  "countersBefore": {
+    "Consecutivo_Rad": "123",
+    "Consecutivo_CodBarra": "123"
+  },
+  "countersAfter": {
+    "Consecutivo_Rad": "124",
+    "Consecutivo_CodBarra": "124"
+  },
+  "referenceBeforeSha256": "570f17ede69bc3d2eaaa20f62c70984c5b851d59cf48f8b5e1bbccff1d5fe103",
+  "referenceAfterSha256": "570f17ede69bc3d2eaaa20f62c70984c5b851d59cf48f8b5e1bbccff1d5fe103",
+  "negativeSnapshotScope": [
+    "Consecutivo documental y código de barras",
+    "MAX(id_Radicado) y COUNT(*) de RAD_GESTION",
+    "COUNT(*) de ra_entr_relacion_radicados"
+  ],
+  "comparison": {
+    "referenceType": "Legacy supplied by user",
+    "legacyRadicado": "2600576700116",
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-relacionado-comparacion-columnas.json",
+    "sha256": "73ffd196f103d30d32b6b7c9342eab5dc6ef0533dc52d0e94bec9111333cf20f",
+    "columns": 178,
+    "equal": 130,
+    "differences": 48,
+    "unexplained": 0,
+    "identities": [
+      {
+        "field": "Destinatario_Externo_id_Dest_Ext",
+        "equal": true
+      },
+      {
+        "field": "Remit_Dest_Interno_id_Remit_Dest_Int",
+        "equal": true
+      },
+      {
+        "field": "Id_area_remit_dest_interno",
+        "equal": true
+      },
+      {
+        "field": "Tipo_radicado_plantilla",
+        "equal": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    }
+  ],
+  "nativeSourceFiles": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c"
+    }
+  ],
+  "harness": {
+    "path": "Tools/e2e-agent/run-scrum485-related-registration.cjs",
+    "sha256": "6149bc8bc9b6bb7a21cfaf8de8075048f109c97ea5cd3322d73ee659c2438419"
+  },
+  "command": "node Tools/e2e-agent/run-scrum485-related-registration.cjs --live --current-test-db",
+  "privateRunDirectory": ".tmp/scrum485-1793751735915-7bfce6/",
+  "originalReportSha256": "2906f34e12210967ec86c8c914c5540978a71048bb51d97b14b80150220eb677",
+  "userAcceptance": {
+    "status": "pending",
+    "automatedUiTest": false
+  },
+  "uploads": 0,
+  "closures": 0,
+  "pendingOperations": 0,
+  "limits": [
+    "Comparación con diferencias modernas explícitas; no declara igualdad literal de dos altas distintas.",
+    "La prueba guarda la relación del radicado; no ejecuta carga documental, UI, selección adicional ni terminación.",
+    "El snapshot negativo no es una auditoría de cada columna de todas las tablas. Las referencias protegidas y contadores declarados se verifican por separado.",
+    "No se modificaron lógica productiva, configuración, hijo975 ni referencia legacy0116. Caso7 no autorizado."
+  ]
+}

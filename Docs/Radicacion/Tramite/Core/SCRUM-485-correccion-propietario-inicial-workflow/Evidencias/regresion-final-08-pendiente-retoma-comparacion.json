@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "capturedAtUtc": "2026-11-04T12:06:54.674Z",
+  "radicado": "2600456700125",
+  "pendingComparison": [
+    {
+      "table": "RAD_GESTION",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 41,
+      "differences": []
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 7,
+      "differences": []
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 59,
+      "differences": []
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 12,
+      "differences": [
+        {
+          "field": "estado",
+          "allowed": true,
+          "reason": "Transición de estado DA explícitamente autorizada."
+        }
+      ]
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 12,
+      "differences": []
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 5,
+      "differences": []
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 18,
+      "differences": []
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "etapa": "pending",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 17,
+      "differences": []
+    }
+  ],
+  "finalComparison": [
+    {
+      "table": "RAD_GESTION",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 41,
+      "differences": []
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 7,
+      "differences": []
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 59,
+      "differences": []
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 12,
+      "differences": []
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 12,
+      "differences": []
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 5,
+      "differences": []
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 18,
+      "differences": []
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "etapa": "retaken",
+      "beforeRows": 1,
+      "afterRows": 1,
+      "columns": 17,
+      "differences": []
+    }
+  ],
+  "columnsPerCheckpoint": 171,
+  "pendingChangedColumns": 1,
+  "finalChangedColumns": 0,
+  "snapshots": {
+    "beforeSha256": "c153dd6947cbd3365cec7d60290ca7f7a2a9236bbe98540b2c8ca1d0a0ad8507",
+    "pendingSha256": "2447042ef3422804473b748a315c6466c5da58fd257ce5385a6186821c636a51",
+    "pendingWithOnlyStateNormalizedSha256": "c153dd6947cbd3365cec7d60290ca7f7a2a9236bbe98540b2c8ca1d0a0ad8507",
+    "finalSha256": "c153dd6947cbd3365cec7d60290ca7f7a2a9236bbe98540b2c8ca1d0a0ad8507"
+  },
+  "privateFiles": {
+    "beforeSha256": "4127256a94073f6f21b572771401e4db41aa593909bd73c030f80c7fd4bf7799",
+    "pendingSha256": "b9c1e86dee128e12021fef191b4608f8b33136db6bbb9813c6f163ae4821d8b8",
+    "finalSha256": "4127256a94073f6f21b572771401e4db41aa593909bd73c030f80c7fd4bf7799"
+  },
+  "scope": "Ocho grupos del mismo radicado antes, pendiente y retomado; todos los campos coinciden al final. En pendiente solo cambia estadoDA0→1.",
+  "businessWritesPerformed": false,
+  "limits": [
+    "No es comparación de otro alta ni contra legacy; no cuenta checkpoints como columnas únicas adicionales.",
+    "No audita todas las tablas/filas del sistema ni prueba concurrencia, propietarios ajenos o fechas históricas ausentes."
+  ]
+}

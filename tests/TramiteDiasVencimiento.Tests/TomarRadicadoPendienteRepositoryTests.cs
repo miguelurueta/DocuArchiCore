@@ -48,34 +48,22 @@ public sealed class TomarRadicadoPendienteRepositoryTests
     [Fact]
     public async Task TomaPendiente_ConfiguraUpdateEstrictoEstadoUno()
     {
-        var dapperMock = new Mock<IDapperCrudEngine>();
-        QueryOptions? captured = null;
-        dapperMock
-            .Setup(d => d.UpdateDynamicWithValidationAsync(It.IsAny<QueryOptions>(), nameof(TomarRadicadoPendienteRepository.TomaPendiente)))
-            .Callback<QueryOptions, string>((q, _) => captured = q)
-            .ReturnsAsync(new QueryResult<bool>
-            {
-                Success = true,
-                Message = "YES",
-                TotalRecords = 1,
-                Data = [true]
-            });
-
-        var repository = new TomarRadicadoPendienteRepository(dapperMock.Object);
-
+        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+        var factory = new FabricaPendientesTransaccionPrueba();
+        var repository = new TomarRadicadoPendienteRepository(engine.Object, factory);
         var result = await repository.TomaPendiente(99, 100, 55, 123, "DA");
-
         Assert.True(result.success);
         Assert.Equal(1, result.data);
-        Assert.NotNull(captured);
-        Assert.Equal(0, captured!.UpdateValues["estado"]);
-        Assert.Equal(123L, captured.UpdateValues["id_tarea_workflow"]);
-        Assert.Equal(0, captured.ReglasValidacionCampo["estado"]);
-        Assert.Equal(123L, captured.ReglasValidacionCampo["id_tarea_workflow"]);
-        Assert.Equal(1, captured.Filters["estado"]);
-        Assert.Equal(99L, captured.Filters["id_estado_radicado"]);
-        Assert.Equal(55, captured.Filters["id_usuario_radicado"]);
-        Assert.Equal(100, captured.Filters["system_plantilla_radicado_id_Plantilla"]);
+        Assert.True(factory.Connection.Committed);
+        Assert.Contains("SET estado = 0", factory.Connection.UpdateSql);
+        Assert.Contains("AND estado = 1", factory.Connection.UpdateSql);
+        Assert.Contains("id_usuario_radicado = @idUsuarioRadicador", factory.Connection.UpdateSql);
+        Assert.Contains("system_plantilla_radicado_id_Plantilla = @idPlantilla", factory.Connection.UpdateSql);
+        Assert.Equal(99L, factory.Connection.UpdateParameters["idEstadoRadicado"]);
+        Assert.Equal(55, factory.Connection.UpdateParameters["idUsuarioRadicador"]);
+        Assert.Equal(100, factory.Connection.UpdateParameters["idPlantilla"]);
+        Assert.Equal(123L, factory.Connection.UpdateParameters["idTareaWorkflow"]);
+        engine.VerifyNoOtherCalls();
     }
 
     [Fact]

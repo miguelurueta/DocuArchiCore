@@ -1,0 +1,744 @@
+{
+  "issueKey": "SCRUM-487",
+  "case": "ruta-normal-1",
+  "status": "passed",
+  "userAcceptance": "pending",
+  "capturedAtUtc": "2026-11-04T15:08:32.433Z",
+  "command": "node .tmp/scrum487-workspaces/DocuArchiCore/Tools/e2e-agent/run-scrum487-initial-manual.cjs --producer-root D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore --live --current-test-db --approved-case-ruta-normal-1 --resume D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum487-workspaces/DocuArchiCore/.tmp/scrum487-case1-1793803956201-d14219/result.json",
+  "result": {
+    "radicado": "2600466700126",
+    "taskId": 1112,
+    "stateId": 298,
+    "newWorkflowStateId": 2793,
+    "connectorId": 1,
+    "radicacionState": 2
+  },
+  "http": [
+    {
+      "operation": "policy",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "0HNPQGLB6H8T3:00000003"
+    },
+    {
+      "operation": "preview",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "cfd1ef505cbf1dbe83f5e9dd56278f32"
+    },
+    {
+      "operation": "complete",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "scrum487-case1-1793804791663-46027e"
+    },
+    {
+      "operation": "replay",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "scrum487-case1-1793804791663-46027e"
+    }
+  ],
+  "hostOverrides": {
+    "radicacionTerminationPolicy": true,
+    "emailDispatch": false,
+    "environment": "Production"
+  },
+  "preview": {
+    "taskId": 1112,
+    "tokenVersion": 2792,
+    "routeId": 9,
+    "transitions": [
+      {
+        "connectorId": 1,
+        "source": "Ruta",
+        "allowed": true,
+        "requirementCodes": [
+          "EMAIL_NOTIFICATION_CONFIGURED"
+        ]
+      }
+    ]
+  },
+  "registration": {
+    "RAD_GESTION": [
+      {
+        "id_Radicado": 1019,
+        "Consecutivo_Rad": "2600466700126",
+        "Descripcion_Documento": "FACTURA SERVICIOS PUBLICOS",
+        "Fecha_Documento": "2023-04-25",
+        "FECHALIMITERESPUESTA": "2026-11-06",
+        "Numero_Folios": 2,
+        "id_tipo_flujo_workflow": null,
+        "IdTipoRadicado": 2
+      }
+    ],
+    "ra_registro_general_radicacion": [
+      {
+        "id_registro_general_radicado": 1192,
+        "Consecutivo_Rad": "2600466700126",
+        "id_Radicado_plantilla": 1019
+      }
+    ],
+    "ra_respuesta_radicado": {
+      "count": 0
+    },
+    "ra_log_respuesta_radicado": {
+      "count": 0
+    },
+    "DAT_ADIC_TARCONTABILIDADCCV": [
+      {
+        "ID_DAT": 893,
+        "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1112,
+        "RADICADO": "2600466700126",
+        "FLUJO_TRABAJO_WF": 0
+      }
+    ]
+  },
+  "registrationDifference": {
+    "table": "RAD_GESTION",
+    "field": "id_tipo_flujo_workflow",
+    "legacy": 0,
+    "modern": null,
+    "workflowFlowId": 0,
+    "dynamicFlowId": 0,
+    "classification": "No flow in both representations; documented producer representation difference, not exact equality. No product data modified."
+  },
+  "records": {
+    "before": {
+      "da": [
+        {
+          "id_estado_radicado": 298,
+          "id_tarea_workflow": 1112,
+          "estado": 0,
+          "id_usuario_radicado": 27,
+          "system_plantilla_radicado_id_Plantilla": 67,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 296
+        }
+      ],
+      "taskRecords": [
+        {
+          "id_Tarea": 1112,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      "states": [
+        {
+          "id_Estado": 2792,
+          "Inicio_Tareas_Workflow_id_Tarea": 1112,
+          "Id_Actividad": 91,
+          "Id_Usuario": 137,
+          "FECHA_SELECCION": "2026-11-04 09:54:06.000000",
+          "FECHA_FIN": null,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 1,
+          "ID_FLUJO_TRABAJO": 0
+        }
+      ],
+      "audit": 0,
+      "completedIntentions": 0,
+      "auditRecords": [],
+      "intentionRecords": []
+    },
+    "after": {
+      "da": [
+        {
+          "id_estado_radicado": 298,
+          "id_tarea_workflow": 1112,
+          "estado": 2,
+          "id_usuario_radicado": 27,
+          "system_plantilla_radicado_id_Plantilla": 67,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 296
+        }
+      ],
+      "taskRecords": [
+        {
+          "id_Tarea": 1112,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      "states": [
+        {
+          "id_Estado": 2792,
+          "Inicio_Tareas_Workflow_id_Tarea": 1112,
+          "Id_Actividad": 91,
+          "Id_Usuario": 137,
+          "FECHA_SELECCION": "2026-11-04 09:54:06.000000",
+          "FECHA_FIN": "2026-11-04 10:07:27.000000",
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "ID_FLUJO_TRABAJO": 0
+        },
+        {
+          "id_Estado": 2793,
+          "Inicio_Tareas_Workflow_id_Tarea": 1112,
+          "Id_Actividad": 92,
+          "Id_Usuario": null,
+          "FECHA_SELECCION": null,
+          "FECHA_FIN": null,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "ID_FLUJO_TRABAJO": 0
+        }
+      ],
+      "audit": 1,
+      "completedIntentions": 1,
+      "auditRecords": [
+        {
+          "id_log_workflow": 162,
+          "usuario_workflow_idU_suario": 137,
+          "fecha_hora": "2026-11-04 10:07:27.000000",
+          "operacion": "Termina",
+          "ID_TAREA_WORKFLOW": 1112,
+          "datos_operacion": "terminacion=normal;origen=manual_connector;conector=1;estado_cerrado=2792;estado_creado=2793;radicacion_actualizada=1",
+          "id_operacion": 2792
+        }
+      ],
+      "intentionRecords": [
+        {
+          "id_terminacion_idempotencia": 25,
+          "inicio_tareas_workflow_id_tarea": 1112,
+          "id_usuario_workflow": 137,
+          "operacion": "1",
+          "estado": "COMPLETED",
+          "id_estado_cerrado": 2792,
+          "id_tarea_sucesora": 2793,
+          "id_log_workflow": 162,
+          "radicacion_actualizada": true,
+          "codigo_resultado": "WORKFLOW_TERMINATION_COMPLETED"
+        }
+      ]
+    },
+    "afterReplay": {
+      "da": [
+        {
+          "id_estado_radicado": 298,
+          "id_tarea_workflow": 1112,
+          "estado": 2,
+          "id_usuario_radicado": 27,
+          "system_plantilla_radicado_id_Plantilla": 67,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 296
+        }
+      ],
+      "taskRecords": [
+        {
+          "id_Tarea": 1112,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      "states": [
+        {
+          "id_Estado": 2792,
+          "Inicio_Tareas_Workflow_id_Tarea": 1112,
+          "Id_Actividad": 91,
+          "Id_Usuario": 137,
+          "FECHA_SELECCION": "2026-11-04 09:54:06.000000",
+          "FECHA_FIN": "2026-11-04 10:07:27.000000",
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "ID_FLUJO_TRABAJO": 0
+        },
+        {
+          "id_Estado": 2793,
+          "Inicio_Tareas_Workflow_id_Tarea": 1112,
+          "Id_Actividad": 92,
+          "Id_Usuario": null,
+          "FECHA_SELECCION": null,
+          "FECHA_FIN": null,
+          "ESTADO_ACTIVIDA_MODULO_RAD": 0,
+          "ID_FLUJO_TRABAJO": 0
+        }
+      ],
+      "audit": 1,
+      "completedIntentions": 1,
+      "auditRecords": [
+        {
+          "id_log_workflow": 162,
+          "usuario_workflow_idU_suario": 137,
+          "fecha_hora": "2026-11-04 10:07:27.000000",
+          "operacion": "Termina",
+          "ID_TAREA_WORKFLOW": 1112,
+          "datos_operacion": "terminacion=normal;origen=manual_connector;conector=1;estado_cerrado=2792;estado_creado=2793;radicacion_actualizada=1",
+          "id_operacion": 2792
+        }
+      ],
+      "intentionRecords": [
+        {
+          "id_terminacion_idempotencia": 25,
+          "inicio_tareas_workflow_id_tarea": 1112,
+          "id_usuario_workflow": 137,
+          "operacion": "1",
+          "estado": "COMPLETED",
+          "id_estado_cerrado": 2792,
+          "id_tarea_sucesora": 2793,
+          "id_log_workflow": 162,
+          "radicacion_actualizada": true,
+          "codigo_resultado": "WORKFLOW_TERMINATION_COMPLETED"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "code": "TYPE296_CURRENT_MANUAL_CONFIGURATION",
+      "passed": true
+    },
+    {
+      "code": "NO_OTHER_ACTIVE_RADICADO",
+      "passed": true
+    },
+    {
+      "code": "RADICACION_CONTEXT_TABLES_TRANSACTIONAL",
+      "passed": true
+    },
+    {
+      "code": "NORMAL_ROUTE_CANDIDATE_EXISTS",
+      "passed": true
+    },
+    {
+      "code": "IDEMPOTENCY_TABLE_EXISTS",
+      "passed": true
+    },
+    {
+      "code": "INDIVIDUAL_CASE_APPROVAL_REQUIRED",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCE_EVIDENCE_REQUIRED",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "REVIEWED_SOURCES_CURRENT",
+      "passed": true
+    },
+    {
+      "code": "OWNED_RESUME_IDENTIFIED",
+      "passed": true
+    },
+    {
+      "code": "NO_FLOW_NULL_ZERO_DIFFERENCE_VERIFIED",
+      "passed": true
+    },
+    {
+      "code": "PRODUCER_FUNCTIONAL_CHECKS_PASSED",
+      "passed": true
+    },
+    {
+      "code": "PRODUCER_REGISTRATION_PASSED",
+      "passed": true
+    },
+    {
+      "code": "PRODUCER_FIXTURE_IDENTIFIED",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "INITIAL_DA_ACTIVE",
+      "passed": true
+    },
+    {
+      "code": "OWNED_FIRST_SELECTED_STATE",
+      "passed": true
+    },
+    {
+      "code": "OWNED_API_STILL_RUNNING",
+      "passed": true
+    },
+    {
+      "code": "OWNED_API_STILL_RUNNING",
+      "passed": true
+    },
+    {
+      "code": "OWNED_API_STILL_RUNNING",
+      "passed": true
+    },
+    {
+      "code": "REAL_ACTOR_MATCHES_FIXTURE",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "MANUAL_POLICY",
+      "passed": true
+    },
+    {
+      "code": "POLICY_POINTS_TO_OWNED_TASK_AND_STATE",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "LIVE_PREVIEW",
+      "passed": true
+    },
+    {
+      "code": "PREVIEW_POINTS_TO_OWNED_TASK_STATE_AND_ROUTE",
+      "passed": true
+    },
+    {
+      "code": "AUTHORIZED_NORMAL_ROUTE_WITHOUT_DOCUMENTARY_REQUIREMENTS",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "MANUAL_COMPLETION_COMMITTED",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "DA_SENT_2",
+      "passed": true
+    },
+    {
+      "code": "SAME_TASK_ONE_NEW_STATE_MARKERS_ZERO",
+      "passed": true
+    },
+    {
+      "code": "SOURCE_CLOSED_SUCCESSOR_UNSELECTED",
+      "passed": true
+    },
+    {
+      "code": "ONE_AUDIT_AND_INTENTION",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "CANONICAL_REPLAY",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "POSITIVE_OWNED_ID",
+      "passed": true
+    },
+    {
+      "code": "REPLAY_HAS_NO_EXTRA_EFFECTS",
+      "passed": true
+    }
+  ],
+  "sources": [
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "1df275fb48ca05aa923f2a31d48f6fe3607ffa31af0f762b2d1dacef158fe6ed",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "sha256": "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+      "sha256": "1db3e28395311449aa6267c365582d6788ee88a2eef972fab51884486db2e1c4",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+      "sha256": "aae1b72ac995a13a8c53ee3ed1f8eefbc840da8d504b16e47752f97c458ea5dc",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+      "sha256": "1f8af421c78250f437f72772d318df37a164e72883346018dad2ef42bcf3c43f",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+      "sha256": "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+      "sha256": "ff823f9a9d0b778220fd6dcdcf397931e7510ce6b72bd715019e7bddf6b954fd",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+      "sha256": "2c362df0503563dac6fcfe48c64d2d594d9ad49bd184fca9b7958fa4ee9dc837",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+      "sha256": "81ef234ef56e49f905b2ada6551c95dd02371f14f0f0b976a03a2909b3ccdb5b",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "cc956665005172a3c5f2d64c5a049d456b3b819886495a37bb6c616a337b12b9",
+      "baseCommit": "e4966c48ac128829115641b125c008ce0600d237",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+      "sha256": "66ce88fcc472624072301f304d64a839021ff6cd0f47a9ab78e7b5f2179dd146",
+      "baseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "sha256": "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe",
+      "baseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "reviewedState": "Uncommitted isolated worktree, reviewed against this base."
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "886bbf5ee879b1b8e09387f4d3be884883d2c91fa891ada490661b991b83cde7"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "84d461bceda1b5aecd9dc1da702beaf9543a68b761da124be85e49a9b903c68a"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "fee0cf7818a460edecd3c7d54d27500132d13611554edb8b681a3d764087557a"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "9a4410e3b937bca4e218c44416a7ec5db77d61d47d09606ffbab39541e6463fe"
+    }
+  ],
+  "harnessSha256": "8c3ed217e3bfba1be27df618efba808135d3f704ac60a6a024f9d7357e75e4af",
+  "limitations": [
+    "API E2E with real login/JWT and current local MySQL; not a browser test.",
+    "Registration is produced by the separately reviewed SCRUM-485 checkout; termination uses SCRUM-487.",
+    "Only case ruta-normal-1 is enabled; other business cases require separate approval.",
+    "The configured Normal connector enables email. This owned host disables dispatch: a non-blocking notification warning is expected; email delivery is not certified."
+  ],
+  "runtimeReport": ".tmp\\scrum487-case1-1793804791663-46027e\\result.json",
+  "producerReport": ".tmp\\scrum485-1793803978073-1d2bbc\\ruta-comparacion-sanitizado.json",
+  "documentRecordsAfterReplay": {
+    "capturedAtUtc": "2026-11-04T15:09:47.692Z",
+    "unchangedFromRegistration": true,
+    "records": {
+      "RAD_GESTION": [
+        {
+          "id_Radicado": 1019,
+          "Consecutivo_Rad": "2600466700126",
+          "Descripcion_Documento": "FACTURA SERVICIOS PUBLICOS",
+          "Fecha_Documento": "2023-04-25",
+          "FECHALIMITERESPUESTA": "2026-11-06",
+          "Numero_Folios": 2,
+          "id_tipo_flujo_workflow": null,
+          "IdTipoRadicado": 2
+        }
+      ],
+      "ra_registro_general_radicacion": [
+        {
+          "id_registro_general_radicado": 1192,
+          "Consecutivo_Rad": "2600466700126",
+          "id_Radicado_plantilla": 1019
+        }
+      ],
+      "ra_respuesta_radicado": {
+        "count": 0
+      },
+      "ra_log_respuesta_radicado": {
+        "count": 0
+      },
+      "DAT_ADIC_TARCONTABILIDADCCV": [
+        {
+          "ID_DAT": 893,
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1112,
+          "RADICADO": "2600466700126",
+          "FLUJO_TRABAJO_WF": 0
+        }
+      ]
+    }
+  },
+  "destinationConfiguration": {
+    "groups": [
+      {
+        "Id_Grupo": 45,
+        "Rutas_Workflow_id_Ruta": 9,
+        "id_Actividad": 92,
+        "Estado_Grupo": 1
+      }
+    ],
+    "workflowUserIdInSuccessor": null,
+    "implementation": "WorkflowSuccessorDestinationResolver.ResolveOrdinaryAsync resolves one group when no explicit user; state remains unselected. Inbox/UI visibility not certified."
+  }
+}

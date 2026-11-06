@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "status": "passed_with_explicit_differences",
+  "capturedAtUtc": "2026-11-04T11:36:53.075Z",
+  "legacy": "2600456700100",
+  "baselineType": "Historical initial legacy snapshot; not its current lifecycle state",
+  "modern": "2600456700125",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 41,
+      "equal": 30,
+      "differences": [
+        {
+          "field": "id_Radicado",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "Fecha_Radicado",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        },
+        {
+          "field": "Fecha_Documento",
+          "explanation": "Fecha documental actual autorizada para la prueba7, distinta de la fecha histórica0100."
+        },
+        {
+          "field": "Asunto",
+          "explanation": "Asunto único de esta ejecución para identificar la única alta; diferencia controlada frente al legacy."
+        },
+        {
+          "field": "FECHALIMITERESPUESTA",
+          "explanation": "Vencimiento resuelto por la API para el día actual, diferencia de entrada expresamente autorizada."
+        },
+        {
+          "field": "id_tipo_flujo_workflow",
+          "explanation": "Ausencia de flujo0/NULL previamente documentada; Workflow conserva ruta sin flujo."
+        },
+        {
+          "field": "PLACA",
+          "explanation": "PLACA moderna obligatoria del fixture previo; independiente de interna/externa y previamente declarada."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "TipoRadicado moderno explícito previamente declarado, independiente del tipo documental nuevo1."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "Identidad del TipoRadicado moderno del fixture."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 7,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_registro_general_radicado",
+          "explanation": "Identidad autogenerada posterior a la referencia legacy0100."
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo registro."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 59,
+      "equal": 48,
+      "differences": [
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Identidad autogenerada posterior a la referencia legacy0100."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "ID_RUTA_WF",
+          "explanation": "Vínculo moderno de la solicitud con ruta9, confirmado en el alta."
+        },
+        {
+          "field": "ID_TAREA_WF",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "FECHA_REGISTRO",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        },
+        {
+          "field": "FECHA_VENCE",
+          "explanation": "Vencimiento resuelto por la API para el día actual, diferencia de entrada expresamente autorizada."
+        },
+        {
+          "field": "id_usuario_gestion_propietario",
+          "explanation": "Actor Gestión autenticado explícito, mejora moderna previamente documentada."
+        },
+        {
+          "field": "ASUNTO",
+          "explanation": "Asunto único de esta ejecución para identificar la única alta; diferencia controlada frente al legacy."
+        },
+        {
+          "field": "USUARIO_RESPONSABLE",
+          "explanation": "Mismo texto tras recorte de espacios o cambio de mayúsculas, contraste limitado a este campo de presentación."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "TipoRadicado moderno explícito previamente declarado, independiente del tipo documental nuevo1."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "Identidad del TipoRadicado moderno del fixture."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 5,
+      "differences": [
+        {
+          "field": "id_estado_radicado",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "id_radicado",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "consecutivo_radicado",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "fecha_registro",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        },
+        {
+          "field": "estado",
+          "explanation": "Referencia histórica ya pendiente frente a la nueva alta asignada para revisión."
+        },
+        {
+          "field": "id_tarea_workflow",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "log_error_wf_asing",
+          "explanation": "Ausencia de error representada por NULL/cadena vacía."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 6,
+      "differences": [
+        {
+          "field": "id_tran",
+          "explanation": "Identidad autogenerada posterior a la referencia legacy0100."
+        },
+        {
+          "field": "DATE_TRANS",
+          "explanation": "Fecha operativa de auditoría de esta ejecución, columna de fecha independiente de la hora completa."
+        },
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "CAMPOS",
+          "explanation": "Auditoría generada para su propio consecutivo y evento."
+        },
+        {
+          "field": "IP_TRANS",
+          "explanation": "Origen HTTP local de la E2E frente al cliente legacy; valores privados omitidos."
+        },
+        {
+          "field": "HORA_REGISTRO",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 5,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_Tarea",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 18,
+      "equal": 13,
+      "differences": [
+        {
+          "field": "id_Estado",
+          "explanation": "Identidad autogenerada posterior a la referencia legacy0100."
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "Fecha_Inicio",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "explanation": "Selección inicial moderna modalidad2 ya aprobada, ligada a la fecha operativa."
+        },
+        {
+          "field": "Duracion_Inicio_Seleccion",
+          "explanation": "Duración inicial moderna0 de selección inmediata."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columns": 17,
+      "equal": 11,
+      "differences": [
+        {
+          "field": "ID_DAT",
+          "explanation": "Identidad autogenerada posterior a la referencia legacy0100."
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "explanation": "Identidad o vínculo propio de esta nueva alta, contrastado con documento, respuesta, estado y tarea creados."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo del nuevo registro."
+        },
+        {
+          "field": "FECHARADICADO",
+          "explanation": "Instante operativo de esta nueva alta, coherente entre escrituras y con fecha/hora completas."
+        },
+        {
+          "field": "FECHAVENCIMIENTO",
+          "explanation": "Vencimiento resuelto por la API para el día actual, diferencia de entrada expresamente autorizada."
+        },
+        {
+          "field": "ASUNTO",
+          "explanation": "Asunto único de esta ejecución para identificar la única alta; diferencia controlada frente al legacy."
+        }
+      ],
+      "cardinalityMatches": true
+    }
+  ],
+  "totalColumns": 171,
+  "equalColumns": 119,
+  "differentColumns": 52,
+  "unexplainedDifferences": [],
+  "baselineSnapshotSha256": "e02d412a08c1fcf777d03aee8aad85b02a0e8b202e02a4c1c32013b1d0eba2ed",
+  "modernSnapshotSha256": "4127256a94073f6f21b572771401e4db41aa593909bd73c030f80c7fd4bf7799",
+  "businessWritesPerformed": false,
+  "limits": [
+    "Fecha documental actual y vencimiento API autorizados; entradas de las dos altas no son idénticas.",
+    "Asunto sintético único y PLACA/TipoRadicado modernos declarados; otras diferencias deben quedar justificadas por campo.",
+    "Comparación de persistencia, sin UI, carga documental, pendiente o terminación."
+  ]
+}

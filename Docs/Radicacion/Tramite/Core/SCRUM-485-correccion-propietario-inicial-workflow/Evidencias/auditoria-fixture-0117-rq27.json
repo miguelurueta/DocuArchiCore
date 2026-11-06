@@ -1,0 +1,28 @@
+{
+  "status": "relationship_verified_comparison_input_incorrect",
+  "capturedAtUtc": "2026-11-03T22:02:23.053Z",
+  "radicado": "2600496700117",
+  "radicadoId": 1010,
+  "taskId": 1104,
+  "relationId": 2,
+  "stateId": 290,
+  "checks": {
+    "referenceSnapshotsUnchanged": true,
+    "oneRelation": true,
+    "parentFull": true,
+    "childResolved": true,
+    "assignedState": true,
+    "replyBound": true,
+    "workflow": true,
+    "oneCounterIncrement": true
+  },
+  "inputError": {
+    "responsible": "Harness reconstruction by agent, not the application",
+    "submittedRecipientId": 190,
+    "expectedRecipientId": 195,
+    "submittedExternalSenderId": 195,
+    "expectedExternalSenderId": 190
+  },
+  "businessWritesPerformed": false,
+  "next": "Await user authorization to send only owned erroneous fixture0117 to pending or user action; do not retry registration while it remains active."
+}

@@ -47,7 +47,7 @@ public sealed class TomarRadicadoPendienteMySqlTests
             new RegistroRadicadoTareaWorkflowRepository(factory));
         var capture=new CloseRadicationHttpTests.CaptureProvider("TomarRadicadoPendienteService");
         using var loggerFactory=LoggerFactory.Create(b=>b.ClearProviders().AddProvider(capture));
-        var service=new TomarRadicadoPendienteService(users,new SystemPlantillaRadicadoR(engine),new TomarRadicadoPendienteRepository(engine),provisioner,
+        var service=new TomarRadicadoPendienteService(users,new SystemPlantillaRadicadoR(engine),new TomarRadicadoPendienteRepository(engine,factory),provisioner,
             loggerFactory.CreateLogger<TomarRadicadoPendienteService>());
         var(app,client)=await TomarRadicadoPendienteHostingTests.Start(service,capture);
         await using var lifetime=app;using var http=client;

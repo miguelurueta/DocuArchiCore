@@ -1,0 +1,62 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..');process.chdir(root);
+const ws=path.resolve('.tmp/s485int-1793966973998'),out=path.join(ws,'traspaso-versionado');
+if(!out.startsWith(path.join(root,'.tmp')+path.sep)||fs.existsSync(out))throw Error('Se requiere destino nuevo dentro del workspace temporal');
+const a485='Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow',a487='Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual';
+const ev=a485+'/Evidencias';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const ref=p=>({path:p.replaceAll('\\','/'),sha256:hash(p)});
+const write=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+'\n');
+const git=(cwd,args)=>cp.execFileSync('git',args,{cwd,windowsHide:true,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const verified=read(ev+'/rq28-integracion-compatible.json'),heads=Object.fromEntries(verified.repositories.map(r=>[r.repo,r.head]));
+for(const s of verified.sourceHashes)if(hash(path.join(ws,s.repo,s.path))!==s.sha256)throw Error('Fuente candidata alterada '+s.repo+'/'+s.path);
+const plan=[
+ ['MiApp.Models','e4cc4bc67790b2ffdcf56565e24dad64b10a78cf'],
+ ['MiApp.Repository','4976ad4b255550b42249c58f4b270d1a0724e281'],
+ ['MiApp.Services','2577b9804b4b98140b6755c5a15ddb87eb3660d5'],
+ ['DocuArchi.Api','e4966c48ac128829115641b125c008ce0600d237'],
+ ['DocuArchiCore','73799db70a1b85a2ea342975cd805649dbbb47ef']
+];
+fs.mkdirSync(out,{recursive:true});fs.mkdirSync(path.join(out,'bundles'));
+const manifest={schemaVersion:1,createdAtUtc:new Date().toISOString(),status:'local_transport_prepared_not_published',issues:['SCRUM-485','SCRUM-487'],sourceWorkspace:path.relative(root,ws),repositories:[],unchangedRepositories:['MiApp.DTOs','DocuArchiCore.Abstractions'].map(repo=>({repo,requiredHead:heads[repo]})),
+ sourceValidation:ref(ev+'/rq28-integracion-compatible.json'),consumerFollowup:ref(ev+'/politica-302-diagnostico-y-pruebas-get.json'),
+ documentSnapshot:'coordinacion/ contains current own-SCRUM documentation and OpenSpec separately from the Core test commits; review and commit explicitly before final publication. Local reports require context-specific revalidation.',
+ exclusions:['Private appsettings and environment files','React repository files and fixes','Runtime business data and credentials','Shared checkout branches and indices','Automatic adoption, push, merge, Jira or IIS deployment'],files:[]};
+for(const [repo,base] of plan){
+ const cwd=path.join(ws,repo),head=git(cwd,['rev-parse','HEAD']);if(head!==heads[repo])throw Error('HEAD candidato alterado '+repo);
+ const relative='bundles/'+repo+'.bundle',bundle=path.join(out,relative);git(cwd,['bundle','create',bundle,'HEAD','^'+base]);
+ const verify=git(cwd,['bundle','verify',bundle]),refs=git(cwd,['bundle','list-heads',bundle]);
+ if(!refs.startsWith(head+' HEAD'))throw Error('Referencia bundle inesperada');
+ const proof=path.join(out,'verificacion-git',repo+'.git');fs.mkdirSync(proof,{recursive:true});git(proof,['init','--bare','--quiet']);
+ git(proof,['fetch','--quiet','--no-tags','--depth=1',cwd,base]);
+ git(proof,['fetch','--quiet','--no-tags',bundle,'HEAD:refs/heads/revision-scrum485-487']);
+ const restored=git(proof,['rev-parse','refs/heads/revision-scrum485-487']),tree=git(proof,['rev-parse',restored+'^{tree}']);
+ if(restored!==head||tree!==git(cwd,['rev-parse','HEAD^{tree}']))throw Error('Reconstruccion Git distinta');
+ const commits=git(cwd,['log','--reverse','--format=%H%x09%s',base+'..'+head]).split('\n').map(l=>({sha:l.slice(0,40),subject:l.slice(41)}));
+ manifest.repositories.push({repo,requiredBase:base,head,tree,commits,bundle:{path:relative,sha256:hash(bundle)},verification:{bundleVerified:true,importedIntoNewBareRepository:true,restoredHead:restored,restoredTree:tree,proofPath:path.relative(root,proof),summary:verify},changedFiles:git(cwd,['diff','--name-only',base,head]).split('\n').filter(Boolean)});
+ console.log(JSON.stringify({repo,commits:commits.length,imported:true,head}));
+}
+for(const relative of [a485,a487,'openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo','openspec/changes/scrum-487-envio-inicial-radicacion-manual']){
+ const dest=path.join(out,'coordinacion',relative);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.cpSync(relative,dest,{recursive:true});
+}
+fs.copyFileSync(path.join(ws,'Directory.Build.props'),path.join(out,'Directory.Build.props'));
+const guide=['# Transporte local SCRUM-485 + consumidor SCRUM-487','',
+ 'Este paquete transporta commits revisados; no aprueba publicacion ni constituye un paquete IIS. Leer manifest.json, bases, HEAD, arboles y atribucion de commits.',
+ '', 'En un clon de revision que ya contenga requiredBase:', '```powershell',
+ 'git -C <clon-revision> bundle verify <ruta-bundle>',
+ 'git -C <clon-revision> fetch <ruta-bundle> HEAD:refs/heads/revision-scrum485-487',
+ 'git -C <clon-revision> log --oneline <requiredBase>..revision-scrum485-487',
+ '```', '',
+ 'Verificar bases disponibles antes de importar. No sobreescribir checkouts compartidos ni asumir que las bases existen en una rama remota. No se importaron cambios en los repos originales.',
+ 'Orden orientativo: Models, Repository, Services, API, Core. DTOs y Abstractions requieren los HEAD fijados en manifest.json. Mantener la estructura de repos hermanos y propiedades comunes.',
+ 'coordinacion/ contiene la documentacion y OpenSpec de cada SCRUM, aparte de los commits Core de pruebas. Sus cambios deben incorporarse expresamente y validarse en el contexto final. Las referencias de DLL/documentacion son locales, no certificados portables.',
+ 'verificacion-git/ contiene repositorios bare temporales donde se importaron base y bundle y se compararon HEAD/arboles. No es una reconstruccion binaria ni una nueva ejecucion funcional.',
+ 'El paquete no incluye configuraciones privadas, React ni datos de negocio. No ejecutar nuevas altas, envios o cierres para comprobar el transporte.',
+ 'React sigue pendiente de correccion externa del parser y aceptacion funcional. No inferir eligibility del GET200. Estado 156/159, tareas20.5/10.5/10.6 pendientes. No hubo push, merge, Jira ni despliegue.',
+ '', 'Guia de coordinacion: coordinacion/'+a485+'/51-Traspaso-Versionado-De-Commits.md',''];
+fs.writeFileSync(path.join(out,'LEEME.md'),guide.join('\n'));
+function inventory(dir){for(const d of fs.readdirSync(dir,{withFileTypes:true})){if(dir===out&&d.name==='verificacion-git')continue;const p=path.join(dir,d.name);if(d.isDirectory())inventory(p);else manifest.files.push({path:path.relative(out,p).replaceAll('\\','/'),bytes:fs.statSync(p).size,sha256:hash(p)});}}
+inventory(out);manifest.files.sort((a,b)=>a.path.localeCompare(b.path));write(path.join(out,'manifest.json'),manifest);
+const evidence={status:'local_git_transport_verified_adoption_pending',recordedAtUtc:new Date().toISOString(),packagePath:path.relative(root,out),manifest:ref(path.relative(root,path.join(out,'manifest.json'))),repositories:manifest.repositories.map(r=>({repo:r.repo,base:r.requiredBase,head:r.head,tree:r.tree,bundle:r.bundle,commits:r.commits.length,importedIntoNewBareRepository:true})),documentsCopiedSeparately:true,reactModified:false,originalBranchesOrIndicesChanged:false,published:false,progress:'156/159',acceptance:'blocked_external_consumer_fix_and_final_integration'};
+const evidencePath=ev+'/traspaso-versionado-commits.json';write(evidencePath,evidence);console.log(JSON.stringify({manifest:path.relative(root,path.join(out,'manifest.json')),files:manifest.files.length,evidence:evidencePath}));

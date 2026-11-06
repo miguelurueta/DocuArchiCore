@@ -1,3 +1,6 @@
+using MiApp.Models.Models.Workflow.Terminar;
+using MiApp.Repository.Repositorio.Workflow.Terminar;
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Radicacion.Configuracion;
 using MiApp.DTOs.DTOs.Radicacion.Tramite;
@@ -29,7 +32,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class RegistrarRadicacionEntranteServiceTests
+public sealed partial class RegistrarRadicacionEntranteServiceTests
 {
     [Fact]
     public async Task RegistrarRadicacionEntranteAsync_CuandoRequestEsNull_RetornaValidacionControlada()
@@ -56,7 +59,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
 
         Assert.True(result.success);
         fx.SolicitaEstructuraRutaWorkflowService.Verify(r => r.SolicitaEstructuraRutaWorkflowAsync("WF"), Times.Once);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DatabaseOperationDiagnostics>()), Times.Never);
         fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
             It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), 1, "RADICACION",
             It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
@@ -103,17 +106,17 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
 
         Assert.True(result.success);
-        fx.GruposWorkflowRepository.Verify(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"), Times.Once);
+        fx.GruposWorkflowRepository.Verify(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()), Times.Once);
     }
 
     [Fact]
@@ -125,7 +128,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
 
         Assert.True(result.success);
         fx.ValidaPreRegistroWorkflowService.Verify(r => r.ValidaPreRegistroWorkflowAsync(It.IsAny<RegistrarRadicacionEntranteRequestDto>(), It.IsAny<string>(), It.IsAny<TipoDocEntrante>()), Times.Never);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DatabaseOperationDiagnostics>()), Times.Never);
         fx.SolicitaEstructuraRutaWorkflowService.Verify(r => r.SolicitaEstructuraRutaWorkflowAsync("WF"), Times.Once);
         fx.SolicitaExistenciaRadicadoRutaWorkflowService.Verify(r => r.SolicitaExistenciaRadicadoRutaWorkflowAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
@@ -147,18 +150,18 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 2);
 
         Assert.True(result.success);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"), Times.Once);
-        fx.GruposWorkflowRepository.Verify(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"), Times.Once);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()), Times.Once);
+        fx.GruposWorkflowRepository.Verify(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()), Times.Once);
         fx.SolicitaExistenciaRadicadoRutaWorkflowService.Verify(r => r.SolicitaExistenciaRadicadoRutaWorkflowAsync("RAD-TEST-1", "RUTA-1", "WF"), Times.Once);
     }
 
@@ -179,11 +182,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaExistenciaRadicadoRutaWorkflowService.Setup(r => r.SolicitaExistenciaRadicadoRutaWorkflowAsync("RAD-TEST-1", "RUTA-1", "WF"))
             .ReturnsAsync(new AppResponses<SolicitaExistenciaRadicadoRutaWorkflowDto>
@@ -218,11 +221,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaExistenciaRadicadoRutaWorkflowService.Setup(r => r.SolicitaExistenciaRadicadoRutaWorkflowAsync("RAD-TEST-1", "RUTA-1", "WF"))
             .ReturnsAsync(new AppResponses<SolicitaExistenciaRadicadoRutaWorkflowDto>
@@ -287,12 +290,12 @@ public sealed class RegistrarRadicacionEntranteServiceTests
                 errors = []
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
-            .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+            .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 902) });
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -319,14 +322,14 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             18,
             901,
             99,
-            77,
-            88,
+            66,
             0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -348,11 +351,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2, idWfFlujosTrabajo: 77) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(77, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -379,14 +382,14 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             18,
             901,
             77,
-            77,
-            88,
+            66,
             0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -408,11 +411,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2, idWfFlujosTrabajo: null) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaExistenciaRadicadoRutaWorkflowService.Setup(r => r.SolicitaExistenciaRadicadoRutaWorkflowAsync("RAD-TEST-1", "RUTA-1", "WF"))
             .ReturnsAsync(new AppResponses<SolicitaExistenciaRadicadoRutaWorkflowDto>
@@ -440,12 +443,12 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             0,
             0,
             0,
-            0,
+            1,
             1,
             0,
             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
             It.IsAny<DateTime>(),
-            "WF"), Times.Once);
+            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
     }
 
@@ -460,7 +463,8 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.RaRadEstadosModuloRadicacionRepository.Object, fx.CurrentUserService.Object,
             fx.SolicitaEstructuraRutaWorkflowService.Object, fx.SolicitaExistenciaRadicadoRutaWorkflowService.Object,
             null,
-            fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object);
+            fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object,
+            identidadWorkflowRepository: fx.IdentityRepo.Object);
         fx.ValidaPreRegistroWorkflowService.Setup(s => s.ValidaPreRegistroWorkflowAsync(It.IsAny<RegistrarRadicacionEntranteRequestDto>(), "DA", It.IsAny<TipoDocEntrante>()))
             .ReturnsAsync(new AppResponses<ValidaPreRegistroWorkflowResultDto>
             {
@@ -475,11 +479,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -519,11 +523,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -571,11 +575,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -605,7 +609,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
+            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -626,11 +630,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -652,7 +656,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
+            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -673,11 +677,11 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(18) });
         fx.SolicitaDatosActividadInicioFlujoRepository.Setup(r => r.SolicitaDatosActividadInicioFlujoAsync(99, "WF"))
             .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo> { success = true, data = BuildActividadInicioFlujo(), errors = [] });
@@ -692,7 +696,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
+                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
             {
                 success = false,
@@ -707,7 +711,8 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
 
         Assert.False(result.success);
-        Assert.Equal("registro tarea workflow failed", result.message);
+        Assert.Equal("RADICACION_REGISTRO_WORKFLOW_FALLIDO", result.errors.OfType<AppError>().Single().Code);
+        Assert.DoesNotContain("registro tarea workflow failed", System.Text.Json.JsonSerializer.Serialize(result));
     }
 
     [Fact]
@@ -772,7 +777,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
 
         Assert.False(result.success);
         Assert.Equal("Claim defaulaliaswf requerido para consultar ruta workflow", result.message);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DatabaseOperationDiagnostics>()), Times.Never);
         fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
             It.IsAny<RegistrarRadicacionEntranteRequestDto>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
             It.IsAny<string>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<SystemPlantillaRadicado>(),
@@ -796,7 +801,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
 
         Assert.False(result.success);
         Assert.Equal("No existe estructura workflow activa valida", result.message);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -809,7 +814,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
 
         Assert.True(result.success);
-        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        fx.UsuarioWorkflowRepository.Verify(r => r.SolicitaEstructuraIdUsuarioWorkflowId(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -831,13 +836,13 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = false, Message = "workflow lookup failed", ErrorMessage = "workflow lookup failed" });
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
 
         Assert.False(result.success);
-        Assert.Equal("workflow lookup failed", result.message);
+        Assert.Equal("RADICACION_PROPIETARIO_INICIAL_CONSULTA_FALLIDA", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
     }
 
     [Fact]
@@ -857,17 +862,17 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901, 7) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(7, "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(7, 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(0) });
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
 
         Assert.False(result.success);
-        Assert.Equal("El usuario workflow no tiene relacionada una actividad workflow", result.message);
+        Assert.Equal("RADICACION_PROPIETARIO_INICIAL_GRUPO_ACTIVIDAD_INVALIDOS", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
         fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
             It.IsAny<RegistrarRadicacionEntranteRequestDto>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
             It.IsAny<string>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<SystemPlantillaRadicado>(),
@@ -893,14 +898,15 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
             .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(utilTipoModuloEnvio: 2) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ThrowsAsync(new InvalidOperationException("workflow exploded"));
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
 
         Assert.False(result.success);
-        Assert.Equal("Error al validar usuario workflow interno", result.message);
-        Assert.Contains(result.errors.Cast<AppError>(), error => error.Field == "ValidarUsuarioWorkflowInternoAsync" && error.Message.Contains("workflow exploded"));
+        Assert.Equal("RADICACION_PROPIETARIO_INICIAL_CONSULTA_FALLIDA", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
+        Assert.Equal("PropietarioInicialWorkflow", Assert.IsType<AppError>(Assert.Single(result.errors!)).Field);
+        Assert.DoesNotContain("workflow exploded", System.Text.Json.JsonSerializer.Serialize(result));
         fx.RegistrarRepo.Verify(r => r.RegistrarRadicacionEntranteAsync(
             It.IsAny<RegistrarRadicacionEntranteRequestDto>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(),
             It.IsAny<string>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<SystemPlantillaRadicado>(),
@@ -917,7 +923,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(33, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF"))
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Message = "YES", Data = BuildUsuarioWorkflow(901) });
 
         var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
@@ -931,8 +937,13 @@ public sealed class RegistrarRadicacionEntranteServiceTests
     private static Fixture BuildFixture(RegistrarRadicacionEntranteResponseDto? response = null, string moduloRegistro = "RADICACION")
     {
         var fx = new Fixture();
+        fx.CurrentUserService.SetupGet(s => s.UsuarioIdInt).Returns(10);
+        fx.IdentityRepo.Setup(r => r.FindByManagementUserAsync(10, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new[] { new WorkflowPreviewIdentityRow { WorkflowUserId = 901, WorkflowGroupId = 7, WorkflowRouteId = 1 } });
+        fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
+            .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Data = BuildUsuarioWorkflow(901, 7) });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
-            .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55) });
+            .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
         fx.PlantillaRepo.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true, data = BuildPlantilla(), errors = [] });
         fx.DetalleRepo.Setup(r => r.SolicitaCamposDnamicos(100, "DA"))
@@ -945,6 +956,10 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             .ReturnsAsync(new AppResponses<List<ValidationError>?> { success = true, data = null });
         fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 1, "DA"))
             .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = moduloRegistro }, errors = [] });
+        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 2, "DA"))
+            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION SIMPLIFICADA" }, errors = [] });
+        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 3, "DA"))
+            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION INTERNA" }, errors = [] });
         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulaliaswf")).Returns("WF");
         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulalias")).Returns("DA");
         fx.SolicitaEstructuraRutaWorkflowService.Setup(r => r.SolicitaEstructuraRutaWorkflowAsync("WF"))
@@ -966,7 +981,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
+                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
             {
                 success = true,
@@ -982,7 +997,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
                 errors = [],
                 data = true
             });
-        fx.GruposWorkflowRepository.Setup(r => r.SolicitaIdActividadRelacionadaGrupo(It.IsAny<int>(), "WF"))
+        fx.GruposWorkflowRepository.Setup(r => r.ConsultarGrupoConActividadEnRutaHabilitadaAsync(It.IsAny<int>(), 1, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponse<GruposWorkflow> { Success = true, Message = "YES", Data = BuildGrupoWorkflow(11) });
         fx.RegistrarRepo.Setup(r => r.RegistrarRadicacionEntranteAsync(
                 It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), It.IsAny<int>(), "RADICACION",
@@ -1008,7 +1023,8 @@ public sealed class RegistrarRadicacionEntranteServiceTests
             fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.RaRadEstadosModuloRadicacionRepository.Object, fx.CurrentUserService.Object,
             fx.SolicitaEstructuraRutaWorkflowService.Object, fx.SolicitaExistenciaRadicadoRutaWorkflowService.Object,
             fx.RegistroTareaWorkflowRepository.Object,
-            fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object);
+            fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object,
+            identidadWorkflowRepository: fx.IdentityRepo.Object);
         return fx;
     }
 
@@ -1043,7 +1059,8 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         util_default_radicado = 1
     };
 
-    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 1, int? idWfFlujosTrabajo = null) => new()
+    // Los casos que no ejercen Workflow usan soporte3. Modalidad1 ahora tiene su suite de continuidad propia.
+    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 3, int? idWfFlujosTrabajo = null) => new()
     {
         id_Tipo_Doc_Entrante = 302,
         Descripcion_Doc = "TRAMITE",
@@ -1119,7 +1136,7 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         numerodias_pasw = 1,
         Grupos_Workflow_Rutas_Workflow_id_Ruta = 1,
         Grupos_Workflow_Id_Grupo = idGrupoWorkflow,
-        Relacion_Gestion = 1,
+        Relacion_Gestion = 10,
         Relacion_Gestion_Login = string.Empty,
         ESTADO_USUARIO = 1,
         Permiso_precausar = 0,
@@ -1144,12 +1161,32 @@ public sealed class RegistrarRadicacionEntranteServiceTests
     private static SolicitaDatosActividadInicioFlujo BuildActividadInicioFlujo() => new()
     {
         IdRegistroActividadFlujoTrabajo = 66,
-        IdActividadFlujoTrabajo = 77,
-        IdUsuarioWorkflowFlujoTrabajo = 88
+        IdActividadFlujoTrabajo = 18,
+        IdUsuarioWorkflowFlujoTrabajo = 0
     };
 
     private sealed class Fixture
     {
+        public Fixture()
+        {
+            RegistrarRepo.As<IConsultaRadicadosRelacionados>();
+            RaRadEstadosModuloRadicacionRepository.As<ITraspasoAutomaticoWorkflowRadicacion>()
+                .Setup(r => r.ConfirmarTraspasoAutomaticoWorkflowAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>>>(), It.IsAny<DatabaseOperationDiagnostics>()))
+                .Returns((string alias, int plantilla, int radicado, int tramite, string tabla, string consecutivo, int actor,
+                    int ruta, Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>> crear, DatabaseOperationDiagnostics diagnostico) => crear(0));
+            RegistroTareaWorkflowRepository.As<IRegistroWorkflowSinSeleccion>()
+                .Setup(r => r.RegistrarTareaWorkflowSinSeleccionAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(),
+                    It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+                    It.IsAny<int>(), It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(),
+                    It.IsAny<DatabaseOperationDiagnostics>(), It.IsAny<long>()))
+                .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto> { success = true, data = new() { idTareaWorkflow = 321 }, errors = [] });
+        }
+
+        public IRegistrarRadicacionEntranteRepository? RepositorioConDiagnostico { get; set; }
+        public IRaRadEstadosModuloRadicacionR? ConfirmacionVinculoConDiagnostico { get; set; }
+        public MiApp.Services.Service.DateHelper.IDateHelper? RelojOperativo { get; set; }
         public Mock<IDetallePlantillaRadicadoR> DetalleRepo { get; } = new();
         public Mock<IRemitDestInternoR> RemitRepo { get; } = new();
         public Mock<ISystemPlantillaRadicadoR> PlantillaRepo { get; } = new();
@@ -1161,10 +1198,12 @@ public sealed class RegistrarRadicacionEntranteServiceTests
         public Mock<IValidaPreRegistroWorkflowService> ValidaPreRegistroWorkflowService { get; } = new();
         public Mock<ISolicitaDatosActividadInicioFlujoRepository> SolicitaDatosActividadInicioFlujoRepository { get; } = new();
         public Mock<IRaRadEstadosModuloRadicacionR> RaRadEstadosModuloRadicacionRepository { get; } = new();
+        public MiApp.Repository.Repositorio.GestorDocumental.Expedientes.IExpedienteRepository? RepositorioExpediente { get; set; }
         public Mock<ICurrentUserService> CurrentUserService { get; } = new();
         public Mock<ISolicitaEstructuraRutaWorkflowService> SolicitaEstructuraRutaWorkflowService { get; } = new();
         public Mock<ISolicitaExistenciaRadicadoRutaWorkflowService> SolicitaExistenciaRadicadoRutaWorkflowService { get; } = new();
         public Mock<IRegistroRadicadoTareaWorkflowRepository> RegistroTareaWorkflowRepository { get; } = new();
+        public Mock<IWorkflowPreviewIdentityRepository> IdentityRepo { get; } = new();
         public Mock<IUsuarioWorkflowR> UsuarioWorkflowRepository { get; } = new();
         public Mock<IGruposWorkflowR> GruposWorkflowRepository { get; } = new();
         public RegistrarRadicacionEntranteService Service { get; set; } = null!;

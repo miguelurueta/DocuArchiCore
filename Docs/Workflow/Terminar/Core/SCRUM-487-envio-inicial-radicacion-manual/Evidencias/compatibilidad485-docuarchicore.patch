@@ -1,0 +1,1243 @@
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualContinuidadWorkflowTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualContinuidadWorkflowTests.cs
+new file mode 100644
+index 00000000..96434bc8
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualContinuidadWorkflowTests.cs
+@@ -0,0 +1,189 @@
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
++using MiApp.Services.Service.Workflow.Terminar;
++using Moq;
++using Xunit;
++using AutoMapper;
++using Microsoft.AspNetCore.Hosting;
++using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.DependencyInjection.Extensions;
++using Microsoft.Extensions.Logging.Abstractions;
++using MiApp.Services.Service.Mapping;
++using System.Text.Json;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed class ActividadVirtualContinuidadWorkflowTests
++{
++    [Theory]
++    [InlineData(false, 200)]
++    [InlineData(true, 409)]
++    public async Task GetProductionConservaContratoYCorrelacionParaOrigenVirtual(bool grupoInvalido, int http)
++    {
++        var h = Crear(WorkflowNormalDestinationPolicy.ResponsibleUser);
++        if (grupoInvalido)
++            h.Destinos.Setup(x => x.ResolveAsync(It.IsAny<WorkflowVirtualDestinationKind>(), 1114, 9, "WF", "DA", It.IsAny<CancellationToken>()))
++                .ReturnsAsync(new WorkflowVirtualDestinationResult(WorkflowVirtualDestinationStatus.Ready, 179, 86, 128));
++        var mapper = new MapperConfiguration(x => x.AddProfile<AutoMapperProfile>(), NullLoggerFactory.Instance).CreateMapper();
++        var service = new ConsultarTransicionesDisponiblesService(h.Autorizacion.Object, h.Tareas.Object, h.Resolver,
++            mapper, NullLogger<ConsultarTransicionesDisponiblesService>.Instance);
++        using var original = new Scrum428HttpFactory(WorkflowFailureCause.Unsatisfied);
++        using var factory = original.WithWebHostBuilder(b => b.ConfigureServices(s =>
++        {
++            s.RemoveAll<IConsultarTransicionesDisponiblesService>();
++            s.AddSingleton<IConsultarTransicionesDisponiblesService>(service);
++        }));
++        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
++        client.DefaultRequestHeaders.Add("X-Correlation-ID", "scrum487-virtual-http");
++        using var response = await client.GetAsync("/api/workflow/tareas/1114/transiciones");
++        var body = await response.Content.ReadAsStringAsync();
++        Assert.Equal(http, (int)response.StatusCode);
++        using var parsed = JsonDocument.Parse(body);
++        var json = parsed.RootElement;
++        Assert.Equal(!grupoInvalido, json.GetProperty("success").GetBoolean());
++        Assert.False(string.IsNullOrWhiteSpace(json.GetProperty("meta").GetProperty("RequestId").GetString()));
++        Assert.DoesNotContain("private-sentinel", body);
++        if (grupoInvalido)
++            Assert.Equal("WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE", json.GetProperty("errors")[0].GetProperty("Code").GetString());
++        else
++        {
++            Assert.Equal(128, json.GetProperty("data").GetProperty("RutaEfectiva").GetProperty("IdActividadActual").GetInt32());
++            Assert.Equal(259, json.GetProperty("data").GetProperty("Transiciones")[0].GetProperty("IdConector").GetInt64());
++        }
++    }
++    [Theory]
++    [InlineData(WorkflowNormalDestinationPolicy.ResponsibleUser, WorkflowVirtualDestinationKind.ResponsibleUser)]
++    [InlineData(WorkflowNormalDestinationPolicy.FilingResponsibleUser, WorkflowVirtualDestinationKind.FilingResponsibleUser)]
++    public async Task ActividadEfectivaDistintaContinuaPorNodoVirtualAcreditado(
++        WorkflowNormalDestinationPolicy politica, WorkflowVirtualDestinationKind tipo)
++    {
++        var h = Crear(politica);
++        var result = await h.Resolver.ResolveSelectionAsync(h.Contexto, CancellationToken.None);
++        Assert.Equal(TransitionConnectorSelectionStatus.Success, result.Status);
++        var connector = Assert.Single(result.Connectors);
++        Assert.Equal(130, connector.SourceActivityId);
++        Assert.Equal(179, connector.SourceFlowActivityId);
++        Assert.Equal(128, h.Contexto.SourceActivityId);
++        h.Destinos.Verify(x => x.ResolveAsync(tipo, 1114, 9, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
++        h.Conectores.Verify(x => x.GetFlowConnectorsAsync(22, 179, 179, "WF", It.IsAny<CancellationToken>()), Times.Once);
++        h.Conectores.VerifyNoOtherCalls();
++    }
++
++    [Theory]
++    [InlineData("ordinary")]
++    [InlineData("missing_policy")]
++    [InlineData("user")]
++    [InlineData("group")]
++    [InlineData("activity")]
++    [InlineData("missing")]
++    [InlineData("ambiguous")]
++    [InlineData("alias")]
++    [InlineData("route")]
++    [InlineData("owner")]
++    [InlineData("flow_owner")]
++    [InlineData("node_flow")]
++    [InlineData("node_id")]
++    public async Task DiferenciaNoAcreditadaRechazaAntesDeConsultarConectores(string inconsistencia)
++    {
++        var h = Crear(inconsistencia == "ordinary" ? WorkflowNormalDestinationPolicy.Ordinary : WorkflowNormalDestinationPolicy.ResponsibleUser);
++        if (inconsistencia == "missing_policy")
++            h.Politicas.Setup(x => x.ResolveAsync(130, "WF", It.IsAny<CancellationToken>())).ReturnsAsync((ResolvedWorkflowActivityPolicy?)null);
++        var destino = new WorkflowVirtualDestinationResult(WorkflowVirtualDestinationStatus.Ready, 179, 85, 128);
++        destino = inconsistencia switch
++        {
++            "user" => destino with { WorkflowUserId = 180 },
++            "group" => destino with { WorkflowGroupId = 86 },
++            "activity" => destino with { ActivityId = 129 },
++            "missing" => destino with { Status = WorkflowVirtualDestinationStatus.Missing },
++            "ambiguous" => destino with { Status = WorkflowVirtualDestinationStatus.Ambiguous },
++            _ => destino
++        };
++        h.Destinos.Setup(x => x.ResolveAsync(It.IsAny<WorkflowVirtualDestinationKind>(), 1114, 9, "WF", "DA", It.IsAny<CancellationToken>())).ReturnsAsync(destino);
++        if (inconsistencia == "alias") h.Usuario.Setup(x => x.GetClaimValue("defaulalias")).Returns((string?)null);
++        if (inconsistencia == "route") h.Identidad = h.Identidad with { WorkflowRouteId = 10 };
++        if (inconsistencia == "owner") h.Tarea.WorkflowUserId = 180;
++        if (inconsistencia == "flow_owner") h.Tarea.FlowWorkflowUserId = 180;
++        if (inconsistencia == "node_flow") h.Nodo.FlowId = 23;
++        if (inconsistencia == "node_id") h.Nodo.FlowActivityId = 180;
++        h.Autorizacion.Setup(x => x.ResolveAsync(It.IsAny<CancellationToken>())).ReturnsAsync(
++            new WorkflowPreviewAuthorizationResult(WorkflowPreviewAuthorizationStatus.Authorized, h.Identidad));
++
++        var result = await h.Resolver.ResolveSelectionAsync(h.Contexto, CancellationToken.None);
++        Assert.NotEqual(TransitionConnectorSelectionStatus.Success, result.Status);
++        Assert.Empty(result.Connectors);
++        h.Conectores.Verify(x => x.GetFlowConnectorsAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
++    }
++
++    [Fact]
++    public async Task ConectorDebePertenecerAlOrigenConfiguradoAunqueElVirtualSeaValido()
++    {
++        var h = Crear(WorkflowNormalDestinationPolicy.ResponsibleUser);
++        h.Conector.ID_ACTIVIDAD_FUENTE = 128;
++        var result = await h.Resolver.ResolveSelectionAsync(h.Contexto, CancellationToken.None);
++        Assert.Equal(TransitionConnectorSelectionStatus.ConfigurationIncomplete, result.Status);
++        Assert.Empty(result.Connectors);
++    }
++
++    [Fact]
++    public async Task FalloDeConsultaVirtualConservaRechazoYDiagnosticoSinDevolverConectores()
++    {
++        var h = Crear(WorkflowNormalDestinationPolicy.ResponsibleUser);
++        h.Destinos.Setup(x => x.ResolveAsync(It.IsAny<WorkflowVirtualDestinationKind>(), 1114, 9, "WF", "DA", It.IsAny<CancellationToken>()))
++            .ThrowsAsync(new InvalidOperationException("private-sentinel"));
++        var result = await h.Resolver.ResolveSelectionAsync(h.Contexto, CancellationToken.None);
++        Assert.Equal(TransitionConnectorSelectionStatus.UnexpectedFailure, result.Status);
++        Assert.NotNull(result.Diagnostic);
++        Assert.Empty(result.Connectors);
++        h.Conectores.Verify(x => x.GetFlowConnectorsAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
++    }
++
++    [Fact]
++    public async Task CancelacionNoSeConvierteEnConfiguracionIncompleta()
++    {
++        var h = Crear(WorkflowNormalDestinationPolicy.ResponsibleUser);
++        using var cts = new CancellationTokenSource();
++        cts.Cancel();
++        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => h.Resolver.ResolveSelectionAsync(h.Contexto, cts.Token));
++        h.Destinos.VerifyNoOtherCalls();
++    }
++
++    private static Escenario Crear(WorkflowNormalDestinationPolicy politica)
++    {
++        var h = new Escenario();
++        h.Usuario.Setup(x => x.GetClaimValue("defaulalias")).Returns("DA");
++        h.Politicas.Setup(x => x.ResolveAsync(130, "WF", It.IsAny<CancellationToken>())).ReturnsAsync(
++            new ResolvedWorkflowActivityPolicy(new WorkflowActivityMetadata(130, 5, "SUPERVISOR", "USUARIORESPONSABLE", 0, false), politica));
++        h.Destinos.Setup(x => x.ResolveAsync(It.IsAny<WorkflowVirtualDestinationKind>(), 1114, 9, "WF", "DA", It.IsAny<CancellationToken>()))
++            .ReturnsAsync(new WorkflowVirtualDestinationResult(WorkflowVirtualDestinationStatus.Ready, 179, 85, 128));
++        h.Autorizacion.Setup(x => x.ResolveAsync(It.IsAny<CancellationToken>())).ReturnsAsync(
++            new WorkflowPreviewAuthorizationResult(WorkflowPreviewAuthorizationStatus.Authorized, h.Identidad));
++        h.Tareas.Setup(x => x.FindSelectedActiveAsync(1114, "WF", It.IsAny<CancellationToken>())).ReturnsAsync(new[] { h.Tarea });
++        h.Tareas.Setup(x => x.ResolveConnectorSourceAsync(1114, "CONTABILIDADCCV", "WF", It.IsAny<CancellationToken>()))
++            .ReturnsAsync(new[] { new WorkflowPreviewSourceRow { FlowId = 22 } });
++        h.Tareas.Setup(x => x.FindFlowActivityAsync(179, "WF", It.IsAny<CancellationToken>())).ReturnsAsync(new[] { h.Nodo });
++        h.Conectores.Setup(x => x.GetFlowConnectorsAsync(22, 179, 179, "WF", It.IsAny<CancellationToken>())).ReturnsAsync(new[] { h.Conector });
++        h.Resolver = new(h.Conectores.Object, h.Autorizacion.Object, h.Tareas.Object,
++            new ValidadorActividadVirtualOrigenWorkflow(h.Politicas.Object, h.Destinos.Object, h.Usuario.Object));
++        return h;
++    }
++
++    private sealed class Escenario
++    {
++        public TransitionResolutionContext Contexto { get; } = new(1114, 179, 9, 128, 179, 22, null, "WF") { StateId = 2797 };
++        public WorkflowPreviewIdentity Identidad { get; set; } = new(700, 179, 85, 9, "WF");
++        public WorkflowPreviewTaskRow Tarea { get; } = new() { TaskId = 1114, StateId = 2797, RouteId = 9, ActivityId = 128, ActivityName = "AUXILIAR DE CONTRATACION",
++            RouteName = "CONTABILIDADCCV", WorkflowUserId = 179, FlowId = 22, FlowActivityId = 179, FlowWorkflowUserId = 179 };
++        public WorkflowFlowActivityRow Nodo { get; } = new() { FlowId = 22, FlowActivityId = 179, ActivityId = 130 };
++        public FlowTransitionConnectorRecord Conector { get; } = new() { ID_REGISTRO_ACTIVIDAD_ENVIO = 259,
++            wf_flujos_trabajo_ID_WF_FLUJOS_TRABAJO = 22, ID_ACTIVIDAD_FUENTE = 130, ID_ACTIVIDAD_DESTINO = 131,
++            IDENT_ACTIVIDAD_FLUJO_TRAB_FUENTE = 179, IDENT_ACTIVIDAD_FLUJO_TRAB_DESTINO = 180, DestinationActivityName = "SIGUIENTE" };
++        public Mock<ICurrentUserService> Usuario { get; } = new(MockBehavior.Strict);
++        public Mock<IWorkflowActivityDestinationPolicyResolver> Politicas { get; } = new(MockBehavior.Strict);
++        public Mock<IWorkflowVirtualDestinationRepository> Destinos { get; } = new(MockBehavior.Strict);
++        public Mock<IWorkflowPreviewAuthorizationService> Autorizacion { get; } = new(MockBehavior.Strict);
++        public Mock<IWorkflowTaskPreviewRepository> Tareas { get; } = new(MockBehavior.Strict);
++        public Mock<ITransitionConnectorRepository> Conectores { get; } = new(MockBehavior.Strict);
++        public TransitionConnectorResolver Resolver { get; set; } = null!;
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualMotorWorkflowTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualMotorWorkflowTests.cs
+new file mode 100644
+index 00000000..31ff8474
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualMotorWorkflowTests.cs
+@@ -0,0 +1,44 @@
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MiApp.Services.Service.Workflow.Terminar;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed partial class CompleteWorkflowTaskServiceTests
++{
++    [Theory]
++    [InlineData(true, CompleteWorkflowTaskServiceStatus.Completed)]
++    [InlineData(false, CompleteWorkflowTaskServiceStatus.InvalidRequest)]
++    public async Task MotorSoloAdmiteActividadEfectivaDistintaConPlanVirtualConfiable(
++        bool virtualAcreditado, CompleteWorkflowTaskServiceStatus esperado)
++    {
++        var plan = CreatePreparation(WorkflowTerminationPreparationStatus.Ready);
++        var sucesor = plan.Successor! with { ActivityId = 55 };
++        plan = plan with { Successor = sucesor, StateInstruction = sucesor.ToStateInstruction(),
++            UsesVirtualDestinationPolicy = virtualAcreditado };
++        var h = CreateReadyHarness(preparationOverride: plan);
++        h.Session.Setup(x => x.CommitAsync(It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
++        h.Idempotency.Setup(x => x.ReserveAsync(It.IsAny<WorkflowIdempotencyKey>(), It.IsAny<WorkflowPayloadHash>(),
++            It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
++            .ReturnsAsync(new WorkflowIdempotencyReservation(WorkflowIdempotencyResolution.Proceed, 41, null));
++        h.Tasks.Setup(x => x.LockActiveAsync(501, 901, It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
++            .ReturnsAsync(new WorkflowTaskLockResult(WorkflowTaskLockResolution.Acquired, CreateActiveTask()));
++        h.Tasks.Setup(x => x.CloseAsync(It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
++            .ReturnsAsync(WorkflowTaskCloseResolution.Closed);
++        h.Successor.Setup(x => x.CreateAsync(It.IsAny<long>(), It.Is<TrustedWorkflowSuccessorInstruction>(s => s.ActivityId == 55),
++            It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>())).ReturnsAsync(777);
++        h.Radicacion.Setup(x => x.UpdateIfRequiredAsync(It.IsAny<WorkflowAtomicTopology>(), It.IsAny<TrustedRadicacionStateTransition>(),
++            It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>())).ReturnsAsync(WorkflowRadicacionUpdateResolution.NotRequired);
++        h.Audit.Setup(x => x.CreateAsync(It.IsAny<TrustedWorkflowTerminationAudit>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>())).ReturnsAsync(111);
++        h.Idempotency.Setup(x => x.CompleteAsync(It.IsAny<WorkflowIdempotencyReservation>(), It.IsAny<WorkflowPayloadHash>(), 901,
++            It.IsAny<CompleteWorkflowTaskResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
++
++        var result = await h.Service.CompleteAsync(CreateCommand(), CancellationToken.None);
++        Assert.Equal(esperado, result.Status);
++        h.Tasks.Verify(x => x.CloseAsync(It.IsAny<WorkflowTaskLockResult>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()),
++            virtualAcreditado ? Times.Once() : Times.Never());
++        h.Session.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), virtualAcreditado ? Times.Once() : Times.Never());
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs
+index f5227622..506ce7f4 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs
+@@ -13,6 +13,7 @@ public sealed class WorkflowErrorCatalogDocumentationTests
+         Assert.NotNull(directory);
+         var root = directory!.FullName;
+         var docs = File.ReadAllText(Path.Combine(root, "Docs/Workflow/Terminar/Core/SCRUM-428-propagacion-diagnostico-errores/05-Contratos-Api.md"));
++        docs += File.ReadAllText(Path.Combine(root, "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/05-Contratos-Api.md"));
+         foreach (var file in new[] { "WorkflowTerminationErrors.cs", "WorkflowTerminationDiagnostics.cs" })
+         {
+             var source = File.ReadAllText(Path.GetFullPath(Path.Combine(root, "../MiApp.Services/Service/Workflow/Terminar/Errors", file)));
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualCompositionTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualCompositionTests.cs
+new file mode 100644
+index 00000000..b74470d9
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualCompositionTests.cs
+@@ -0,0 +1,34 @@
++using DocuArchi.Api.Infrastructure.DependencyInjection;
++using Microsoft.Extensions.Configuration;
++using Microsoft.Extensions.DependencyInjection;
++using MiApp.Repository.DataAccess;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed class WorkflowRadicacionManualCompositionTests
++{
++    [Theory]
++    [InlineData("mysql")]
++    [InlineData("sqlserver")]
++    public void ComposicionRegistraContextoManualYStoreSinConsultarLaBase(string motor)
++    {
++        var crud = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        crud.As<IDapperCrudTransactionalEngine>();
++        var services = new ServiceCollection();
++        services.AddSingleton(crud.Object);
++        services.AddSingleton(new Mock<MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService>().Object);
++        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
++        { ["DbEngine"] = motor }).Build();
++        services.AddWorkflowTerminar(config);
++        using var provider = services.BuildServiceProvider();
++        using var scope = provider.CreateScope();
++        Assert.IsType<WorkflowRadicacionManualContextRepository>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionManualContextRepository>());
++        Assert.IsType<DapperCrudWorkflowRadicacionTransitionStore>(scope.ServiceProvider.GetRequiredService<IWorkflowRadicacionTransitionStore>());
++        Assert.IsType<MiApp.Services.Service.Workflow.Terminar.ValidadorActividadVirtualOrigenWorkflow>(
++            scope.ServiceProvider.GetRequiredService<MiApp.Services.Service.Workflow.Terminar.IValidadorActividadVirtualOrigenWorkflow>());
++        crud.VerifyNoOtherCalls();
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs
+new file mode 100644
+index 00000000..58ba3bef
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs
+@@ -0,0 +1,107 @@
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.DataAccess;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed class WorkflowRadicacionManualContextRepositoryTests
++{
++    [Fact]
++    public async Task ExcepcionDeLecturaConservaOperacionYCausaInternaSinMensajeCrudo()
++    {
++        var cause = new TimeoutException("private-sentinel");
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        engine.Setup(x => x.GetAllAsync<ContextoRadicacionManual>(It.IsAny<QueryOptions>())).ThrowsAsync(cause);
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
++        var exception = await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() =>
++            repository.ConsultarVinculosBasicosRadicacionAsync(100, "DA", CancellationToken.None));
++        Assert.Equal(WorkflowFailureOperation.ReadRadicacion, exception.Operation);
++        Assert.Same(cause, exception.InnerException);
++        Assert.DoesNotContain("private-sentinel", exception.Message);
++    }
++
++    [Fact]
++    public async Task CancelacionDeLecturaNoSeTransformaEnFalloDePersistencia()
++    {
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
++        using var cancellation = new CancellationTokenSource();cancellation.Cancel();
++        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
++            repository.ConsultarVinculosBasicosRadicacionAsync(100, "DA", cancellation.Token));
++        engine.VerifyNoOtherCalls();
++    }
++
++    [Fact]
++    public async Task LecturaBasicaNoConsultaConfiguracionYNoFiltraEstado()
++    {
++        QueryOptions? captured = null;
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        engine.Setup(x => x.GetAllAsync<ContextoRadicacionManual>(It.IsAny<QueryOptions>()))
++            .Callback<QueryOptions>(options => captured = options)
++            .ReturnsAsync(new QueryResult<ContextoRadicacionManual> { Success = true, Data = [] });
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
++        Assert.Empty(await repository.ConsultarVinculosBasicosRadicacionAsync(100, "DA", CancellationToken.None));
++        Assert.True(captured!.Joins is null || captured.Joins.Count == 0);
++        Assert.Single(captured.Filters);
++        Assert.Equal(100L, captured.Filters["id_tarea_workflow"]);
++        Assert.Equal(2, captured.Limit);
++        Assert.DoesNotContain("tipo_doc_entrante", captured.RawSelect);
++    }
++
++    [Fact]
++    public async Task ConsultarVinculosNoFiltraEstadoNiOcultaRelacionesIncompletas()
++    {
++        QueryOptions? captured = null;
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        var rows = new[] { new ContextoRadicacionManual { IdEstadoRadicado = 6, Estado = 1 }, new() { IdEstadoRadicado = 7, Estado = 2 } };
++        engine.Setup(x => x.GetAllAsync<ContextoRadicacionManual>(It.IsAny<QueryOptions>()))
++            .Callback<QueryOptions>(options => captured = options)
++            .ReturnsAsync(new QueryResult<ContextoRadicacionManual> { Success = true, Data = rows });
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
++        var actual = await repository.ConsultarVinculosRadicacionAsync(100, 71, "DA", CancellationToken.None);
++        Assert.Equal(rows, actual);
++        Assert.Equal("DA", captured!.DefaultAlias);
++        Assert.Equal(2, captured.Limit);
++        Assert.Equal(100L, captured.RawParameters["IdTarea"]);
++        Assert.Equal(71, captured.RawParameters["IdUsuarioGestion"]);
++        Assert.Equal("WHERE e.id_tarea_workflow = @IdTarea", Assert.Single(captured.RawConditions));
++        Assert.DoesNotContain(captured.RawConditions, condition => condition.Contains("estado =", StringComparison.OrdinalIgnoreCase));
++        Assert.All(captured.Joins, join => Assert.StartsWith("LEFT JOIN", join));
++        Assert.Contains("PermisoRadicar", captured.RawSelect);
++        Assert.Contains("IdRadicadorDelActor", captured.RawSelect);
++    }
++
++    [Fact]
++    public async Task ConsultarVinculosResultadoFallidoNoSeConvierteEnAusencia()
++    {
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        engine.Setup(x => x.GetAllAsync<ContextoRadicacionManual>(It.IsAny<QueryOptions>()))
++            .ReturnsAsync(new QueryResult<ContextoRadicacionManual> { Success = false, Data = [], Message = "private-sentinel" });
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new MySqlWorkflowDatabaseDialect());
++        var exception = await Assert.ThrowsAsync<WorkflowPersistenceFailureException>(() =>
++            repository.ConsultarVinculosRadicacionAsync(100, 71, "DA", CancellationToken.None));
++        Assert.Equal(WorkflowFailureOperation.ReadRadicacion, exception.Operation);
++        Assert.DoesNotContain("private-sentinel", exception.Message);
++    }
++
++    [Fact]
++    public async Task ConsultarEstadosUsaHistorialAscendenteSinFiltroDeActivoOSeleccion()
++    {
++        QueryOptions? captured = null;
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        engine.Setup(x => x.GetAllAsync<WorkflowRadicacionManualContextRepository.IdentificadorEstadoWorkflow>(It.IsAny<QueryOptions>()))
++            .Callback<QueryOptions>(options => captured = options)
++            .ReturnsAsync(new QueryResult<WorkflowRadicacionManualContextRepository.IdentificadorEstadoWorkflow>
++            { Success = true, Data = [new() { IdEstado = 9 }, new() { IdEstado = 10 }] });
++        var repository = new WorkflowRadicacionManualContextRepository(engine.Object, new SqlServerWorkflowDatabaseDialect());
++        var result = await repository.ConsultarPrimerosEstadosWorkflowAsync(100, "WF", CancellationToken.None);
++        Assert.Equal(new long[] { 9, 10 }, result);
++        Assert.Equal("wf.estados_tarea_workflow", captured!.TableName);
++        Assert.Equal("WF", captured.DefaultAlias);
++        Assert.Single(captured.Filters);
++        Assert.Equal("ASC", Assert.Single(captured.OrderByFields).Direction);
++        Assert.Equal(2, captured.Limit);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs
+new file mode 100644
+index 00000000..8b10144c
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs
+@@ -0,0 +1,129 @@
++using System.Net.Http.Json;
++using System.Text.Json;
++using Microsoft.Extensions.Logging;
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MiApp.Services.Service.Workflow.Terminar;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed class WorkflowRadicacionManualErrorHostingTests
++{
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task ProductionPost_ConflictoDAConservaCausaPrincipalYSecundaria(bool falloRollback)
++    {
++        var (service, assertNoCommit, logs) = CompleteWorkflowTaskServiceTests.CrearServicioConConflictoRadicacion(falloRollback);
++        await using var factory = new Scrum428HttpFactory(service, assertNoCommit, logs);
++        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
++        const string requestId = "scrum487.context-changed";
++        client.DefaultRequestHeaders.Add("X-Correlation-ID", requestId);
++        client.DefaultRequestHeaders.Add("Idempotency-Key", "private-idempotency-key");
++        using var response = await client.PostAsJsonAsync("/api/workflow/tareas/501/terminaciones", new { tokenVersion = 901, idConector = 44 });
++        var body = await response.Content.ReadAsStringAsync();
++        Assert.Equal(409, (int)response.StatusCode);
++        using var document = JsonDocument.Parse(body);
++        var root = document.RootElement;
++        Assert.Equal("WORKFLOW_TASK_CONCURRENCY_CONFLICT", root.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.Equal(requestId, root.GetProperty("meta").GetProperty("RequestId").GetString());
++        var metadata = root.GetProperty("meta").GetProperty("Metadata");
++        Assert.Equal("WORKFLOW_RADICACION_CONTEXT_CHANGED", metadata.GetProperty("TechnicalCode").GetString());
++        Assert.Equal("transaction", metadata.GetProperty("Stage").GetString());
++        Assert.Equal("update-radicacion", metadata.GetProperty("Operation").GetString());
++        if (falloRollback)
++        {
++            Assert.True(metadata.GetProperty("RollbackFailed").GetBoolean());
++            Assert.Equal("WORKFLOW_ROLLBACK_FAILED", metadata.GetProperty("SecondaryTechnicalCode").GetString());
++        }
++        Assert.DoesNotContain("private-sentinel", body + logs());
++        Assert.DoesNotContain(new string('x', 64), body + logs());
++        Assert.DoesNotContain("private-idempotency-key", body + logs());
++        Assert.Contains(requestId, logs());
++        Assert.Contains("WORKFLOW_RADICACION_CONTEXT_CHANGED", logs());
++        factory.AssertNoWrites();
++    }
++
++    [Theory]
++    [InlineData(WorkflowFailureCause.RadicacionLinkMissing, 409, "WORKFLOW_RADICACION_LINK_MISSING", "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE")]
++    [InlineData(WorkflowFailureCause.RadicacionPending, 409, "WORKFLOW_RADICACION_PENDING", "WORKFLOW_TRANSITION_CONFIGURATION_INCOMPLETE")]
++    [InlineData(WorkflowFailureCause.RadicacionOwnerMismatch, 403, "WORKFLOW_RADICACION_OWNER_MISMATCH", "WORKFLOW_TASK_ACCESS_DENIED")]
++    public async Task ProductionPost_ContextoInicialPublicaMotivoSeguroYCorrelacion(WorkflowFailureCause causa,
++        int estado, string codigoTecnico, string codigoFuncional)
++    {
++        var (service, noWrites, logs) = CompleteWorkflowTaskServiceTests.CrearServicioConFalloRadicacion(causa);
++        await using var factory = new Scrum428HttpFactory(service, noWrites, logs);
++        using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
++        var requestId = "scrum487." + causa;
++        client.DefaultRequestHeaders.Add("X-Correlation-ID", requestId);
++        client.DefaultRequestHeaders.Add("Idempotency-Key", "private-idempotency-key");
++        using var response = await client.PostAsJsonAsync("/api/workflow/tareas/100/terminaciones", new { tokenVersion = 9, idConector = 7 });
++        var body = await response.Content.ReadAsStringAsync();
++        Assert.Equal(estado, (int)response.StatusCode);
++        using var document = JsonDocument.Parse(body);
++        var root = document.RootElement;
++        Assert.False(root.GetProperty("success").GetBoolean());
++        Assert.Equal(codigoFuncional, root.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.False(string.IsNullOrWhiteSpace(root.GetProperty("message").GetString()));
++        Assert.False(string.IsNullOrWhiteSpace(root.GetProperty("errors")[0].GetProperty("UserMessage").GetString()));
++        var meta = root.GetProperty("meta");
++        Assert.Equal(requestId, meta.GetProperty("RequestId").GetString());
++        Assert.Equal(requestId, response.Headers.GetValues("X-Correlation-ID").Single());
++        Assert.Equal(codigoTecnico, meta.GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
++        Assert.Equal("preparation", meta.GetProperty("Metadata").GetProperty("Stage").GetString());
++        Assert.Equal("read-radicacion-state", meta.GetProperty("Metadata").GetProperty("Operation").GetString());
++        Assert.False(string.IsNullOrWhiteSpace(meta.GetProperty("Metadata").GetProperty("TechnicalDetail").GetString()));
++        Assert.DoesNotContain("private-idempotency-key", body + logs());
++        Assert.DoesNotContain("private-sentinel", body + logs());
++        Assert.Contains(requestId, logs());
++        Assert.Contains(codigoTecnico, logs());
++        factory.AssertNoWrites();
++    }
++}
++
++public sealed partial class CompleteWorkflowTaskServiceTests
++{
++    internal static (ICompleteWorkflowTaskService Service, Action NoCommit, Func<string> Logs)
++        CrearServicioConConflictoRadicacion(bool falloRollback)
++    {
++        var harness = CreateReadyHarness(preparationOverride: CreateFinalPreparation());
++        ConfigureSuccessfulFinalTransaction(harness);
++        harness.Radicacion.Setup(x => x.UpdateIfRequiredAsync(It.IsAny<WorkflowAtomicTopology>(),
++            It.IsAny<TrustedRadicacionStateTransition>(), It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()))
++            .ThrowsAsync(new WorkflowTransitionConcurrencyException(new WorkflowPersistenceFailureException(
++                WorkflowFailureOperation.UpdateRadicacion, new InvalidOperationException(new string('x', 400) + " private-sentinel password=test-secret SELECT secret"), WorkflowFailureCause.RadicacionContextChanged)));
++        if (falloRollback) harness.Session.Setup(x => x.RollbackAsync(CancellationToken.None)).ThrowsAsync(new InvalidOperationException("private-sentinel-rollback"));
++        else harness.Session.Setup(x => x.RollbackAsync(CancellationToken.None)).Returns(Task.CompletedTask);
++        return (harness.Service, () =>
++        {
++            harness.Session.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
++            harness.Session.Verify(x => x.RollbackAsync(CancellationToken.None), Times.Once);
++            harness.Audit.VerifyNoOtherCalls();
++            harness.Outbox.VerifyNoOtherCalls();
++            harness.Idempotency.Verify(x => x.CompleteAsync(It.IsAny<WorkflowIdempotencyReservation>(),
++                It.IsAny<WorkflowPayloadHash>(), It.IsAny<long>(), It.IsAny<CompleteWorkflowTaskResult>(),
++                It.IsAny<WorkflowTransitionScope>(), It.IsAny<CancellationToken>()), Times.Never);
++        }, () => string.Join(Environment.NewLine, harness.Logger.Invocations
++            .Where(x => x.Method.Name == nameof(ILogger.Log)).Select(x => x.Arguments[2]?.ToString())));
++    }
++
++    internal static (ICompleteWorkflowTaskService Service, Action NoWrites, Func<string> Logs)
++        CrearServicioConFalloRadicacion(WorkflowFailureCause causa)
++    {
++        var harness = CreateReadyHarness(preparationResolverOverride:
++            WorkflowTerminationPreparationResolverTests.CrearPreparacionConFalloRadicacion(causa));
++        return (harness.Service, () =>
++        {
++            harness.Tasks.VerifyNoOtherCalls();
++            harness.Successor.VerifyNoOtherCalls();
++            harness.Radicacion.VerifyNoOtherCalls();
++            harness.Audit.VerifyNoOtherCalls();
++            harness.Outbox.VerifyNoOtherCalls();
++            harness.Idempotency.VerifyNoOtherCalls();
++            harness.Session.Verify(x => x.CommitAsync(It.IsAny<CancellationToken>()), Times.Never);
++        }, () => string.Join(Environment.NewLine, harness.Logger.Invocations
++            .Where(x => x.Method.Name == nameof(ILogger.Log)).Select(x => x.Arguments[2]?.ToString())));
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualMySqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualMySqlTests.cs
+new file mode 100644
+index 00000000..bfa39e71
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualMySqlTests.cs
+@@ -0,0 +1,300 @@
++using System.Data;
++using Dapper;
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.DataAccess;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MySql.Data.MySqlClient;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++/// <summary>Solo usa MySQL explícitamente configurado; no inicia Docker ni escribe bases de negocio.</summary>
++public sealed class MySqlLocalConfiguradoTheoryAttribute : TheoryAttribute
++{
++    public MySqlLocalConfiguradoTheoryAttribute()
++    {
++        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SCRUM379_MYSQL_ADMIN_CONNECTION_STRING")))
++            Skip = "Requiere MySQL local configurado explícitamente; no se inicia Docker para SCRUM-487.";
++    }
++}
++
++public sealed partial class WorkflowTerminationMySqlIntegrationTests
++{
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(0)]
++    [InlineData(1)]
++    [InlineData(2)]
++    public async Task Scrum487_MySqlConsultaContextoExcluyeRadicadosDeOtrasTareas(int cantidadVinculosPropios)
++    {
++        await PrepararTablasContextoManualAsync();
++        await using var connection = new MySqlConnection(_radicacionConnectionString);
++        await connection.OpenAsync();
++        await connection.ExecuteAsync("""
++            INSERT INTO ra_rad_estados_modulo_radicacion (id_estado_radicado,id_tarea_workflow,estado)
++            VALUES (@EstadoAjenoA,@TareaAjenaA,1),(@EstadoAjenoB,@TareaAjenaB,2)
++            """, new { EstadoAjenoA = RadicacionStateId + 100, EstadoAjenoB = RadicacionStateId + 101,
++                TareaAjenaA = OriginalTaskId + 100, TareaAjenaB = OriginalTaskId + 101 });
++        if (cantidadVinculosPropios == 0)
++            await connection.ExecuteAsync("DELETE FROM ra_rad_estados_modulo_radicacion WHERE id_tarea_workflow=@Id",
++                new { Id = OriginalTaskId });
++        if (cantidadVinculosPropios == 2)
++            await connection.ExecuteAsync("INSERT INTO ra_rad_estados_modulo_radicacion (id_estado_radicado,id_tarea_workflow,estado) VALUES (@Estado,@Tarea,0)",
++                new { Estado = RadicacionStateId + 1, Tarea = OriginalTaskId });
++
++        var vinculos = await CrearRepositorioContextoManual().ConsultarVinculosRadicacionAsync(
++            OriginalTaskId, 61, "DA", CancellationToken.None);
++
++        Assert.Equal(cantidadVinculosPropios, vinculos.Count);
++        Assert.All(vinculos, vinculo => Assert.Equal(OriginalTaskId, vinculo.IdTareaWorkflow));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task Scrum487_MySqlDosIntencionesManualesConfirmanUnSoloEnvio(bool final)
++    {
++        await PrepararTablasContextoManualAsync();
++        var contexto = await ConsultarContextoManualAsync();
++        var acquired = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
++        var operation = final ? WorkflowTransitionOperation.Final : WorkflowTransitionOperation.Normal;
++        var first = ExecuteNormalTransitionAsync("scrum487-manual-race-first", firstLockAcquired: acquired,
++            delayAfterLock: TimeSpan.FromMilliseconds(250), operation: operation, contextoManual: contexto);
++        await acquired.Task.WaitAsync(TimeSpan.FromSeconds(5));
++        var second = ExecuteNormalTransitionAsync("scrum487-manual-race-second", operation: operation, contextoManual: contexto);
++        Assert.True((await first).RadicacionUpdated);
++        await Assert.ThrowsAsync<WorkflowTransitionConcurrencyException>(() => second);
++        await using var connection = new MySqlConnection(_workflowConnectionString);
++        await connection.OpenAsync();
++        Assert.Equal(2, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow"));
++        Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM wf_log_workflow"));
++        Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM workflow_terminaciones_idempotencia WHERE estado='COMPLETED'"));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(100)]
++    public async Task Scrum487_MySqlDeadlockDeContextoConservaConcurrenciaYCausaDA(int filasCompetidor)
++    {
++        await PrepararTablasContextoManualAsync();
++        var contexto = await ConsultarContextoManualAsync();
++        await using var competitor = new MySqlConnection(_radicacionConnectionString);
++        await competitor.OpenAsync();
++        await using var transaction = await competitor.BeginTransactionAsync(IsolationLevel.ReadCommitted);
++        // El competidor mantiene más cambios propios para que InnoDB elija como víctima
++        // la terminación, y bloquea el tipo que su revalidación necesitará.
++        var values = string.Join(',', Enumerable.Range(100, filasCompetidor).Select(id => $"({id},5,2,0,1,1,41)"));
++        await competitor.ExecuteAsync("INSERT INTO tipo_doc_entrante VALUES " + values, transaction: transaction);
++        await competitor.QueryAsync<int>("SELECT id_Tipo_Doc_Entrante FROM tipo_doc_entrante WHERE id_Tipo_Doc_Entrante=6 FOR UPDATE", transaction: transaction);
++        var locked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
++        var transition = ExecuteNormalTransitionAsync("scrum487-deadlock", firstLockAcquired: locked, contextoManual: contexto);
++        await locked.Task.WaitAsync(TimeSpan.FromSeconds(5));
++        // La terminación retiene origen Workflow y espera tipo; el competidor invierte el orden.
++        await competitor.QueryAsync<long>(new CommandDefinition(
++            $"SELECT id_Estado FROM `{_workflowSchema}`.estados_tarea_workflow WHERE id_Estado=@Id FOR UPDATE",
++            new { Id = OriginalStateId }, transaction, commandTimeout: 10));
++        await transaction.RollbackAsync();
++        var exception = await Assert.ThrowsAsync<WorkflowTransitionConcurrencyException>(() => transition);
++        var failure = Assert.IsType<WorkflowPersistenceFailureException>(exception.InnerException);
++        Assert.Equal(WorkflowFailureCause.Concurrency, failure.FailureCause);
++        Assert.Equal(WorkflowFailureOperation.UpdateRadicacion, failure.Operation);
++        await using var wf = new MySqlConnection(_workflowConnectionString);
++        await wf.OpenAsync();
++        Assert.Equal(1, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow"));
++        Assert.Equal(0, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow WHERE FECHA_FIN IS NOT NULL"));
++        Assert.Equal(0, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM workflow_terminaciones_idempotencia"));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task Scrum487_MySqlLecturaMinimaNoExigeTablasDeConfiguracion(bool sinVinculo)
++    {
++        // La fixture base solo contiene la tabla de estados DA y sus tres columnas.
++        var repository = CrearRepositorioContextoManual();
++        var rows = await repository.ConsultarVinculosBasicosRadicacionAsync(
++            sinVinculo ? OriginalTaskId + 1 : OriginalTaskId, "DA", CancellationToken.None);
++        if (sinVinculo) Assert.Empty(rows);
++        else
++        {
++            var row = Assert.Single(rows);
++            Assert.Equal(RadicacionStateId, row.IdEstadoRadicado);
++            Assert.Equal(OriginalRadicacionState, row.Estado);
++            Assert.Equal(0, row.IdPlantillaDelTipo);
++        }
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task Scrum487_MySqlBloqueaVinculoFantasmaHastaCommitORollback(bool rollback)
++    {
++        await PrepararTablasContextoManualAsync();
++        var contexto = await ConsultarContextoManualAsync();
++        await using var otro = new MySqlConnection(_radicacionConnectionString);
++        await otro.OpenAsync();
++        var otraConexionId = await otro.ExecuteScalarAsync<int>("SELECT CONNECTION_ID()");
++        Task<int>? escrituraConcurrente = null;
++        async Task ComprobarRangoBloqueado(WorkflowTransitionScope scope, CancellationToken token)
++        {
++            Assert.Equal(IsolationLevel.Serializable, scope.Transaction.IsolationLevel);
++            // La conexión competidora se dispone después de liberar la transacción.
++            // No se cancela/dispone un comando bloqueado mientras el mismo callback retiene sus locks.
++            escrituraConcurrente = otro.ExecuteAsync(new CommandDefinition(
++                "INSERT INTO ra_rad_estados_modulo_radicacion (id_estado_radicado,id_tarea_workflow,estado) VALUES (@Id,@Tarea,0)",
++                new { Id = RadicacionStateId + 1, Tarea = OriginalTaskId }, commandTimeout: 10));
++            await Task.Delay(200, token);
++            Assert.False(escrituraConcurrente.IsCompleted);
++            Assert.Equal("Query", await scope.Connection.ExecuteScalarAsync<string>(new CommandDefinition(
++                "SELECT COMMAND FROM information_schema.PROCESSLIST WHERE ID=@Id", new { Id = otraConexionId }, scope.Transaction)));
++            if (rollback) throw new InvalidOperationException("scrum487-owned-rollback");
++        }
++        var operation = ExecuteNormalTransitionAsync("scrum487-phantom", contextoManual: contexto,
++            despuesDeValidarContexto: ComprobarRangoBloqueado);
++        if (rollback) await Assert.ThrowsAsync<InvalidOperationException>(() => operation);
++        else Assert.True((await operation).RadicacionUpdated);
++        Assert.NotNull(escrituraConcurrente);
++        Assert.Equal(1, await escrituraConcurrente.WaitAsync(TimeSpan.FromSeconds(5)));
++        await using var da = new MySqlConnection(_radicacionConnectionString);
++        await da.OpenAsync();
++        Assert.Equal(2, await da.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(rollback ? 0 : 2, await da.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado=@Id", new { Id = RadicacionStateId }));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData("tipo_doc_entrante")]
++    [InlineData("permisos_plantilla")]
++    public async Task Scrum487_MySqlGateExigeContextoTransaccionalSoloParaEnvioInicial(string tabla)
++    {
++        await PrepararTablasContextoManualAsync();
++        Assert.True((await ResolveTopologyAsync(true)).RequiresManualRadicacionContext);
++        await using var da = new MySqlConnection(_radicacionConnectionString);
++        await da.OpenAsync();
++        // tabla proviene exclusivamente de las dos constantes de InlineData.
++        await da.ExecuteAsync($"ALTER TABLE `{tabla}` ENGINE=MyISAM");
++        await Assert.ThrowsAsync<InvalidOperationException>(() => ResolveTopologyAsync(true));
++        Assert.True((await ResolveTopologyAsync(false)).IsSingleConnectionEligible);
++        Assert.Equal(0, await da.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion"));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData(false, false, 0)]
++    [InlineData(false, false, 1)]
++    [InlineData(false, true, 0)]
++    [InlineData(false, true, 1)]
++    [InlineData(true, false, 0)]
++    [InlineData(true, false, 1)]
++    [InlineData(true, true, 0)]
++    [InlineData(true, true, 1)]
++    public async Task Scrum487_MySqlInicialConfirmaYRepiteSinEfectosDuplicados(bool flujo, bool final, int marcador)
++    {
++        await PrepararTablasContextoManualAsync();
++        await using (var wf = new MySqlConnection(_workflowConnectionString))
++        {
++            await wf.OpenAsync();
++            await wf.ExecuteAsync("UPDATE estados_tarea_workflow SET ESTADO_ACTIVIDA_MODULO_RAD=@Marcador, ID_FLUJO_TRABAJO=@Flujo, ID_ACTIVIDAD_FLUJO_TRABAJO=@Nodo WHERE id_Estado=@Id",
++                new { Marcador = marcador, Flujo = flujo ? 39 : 0, Nodo = flujo ? 177 : 0, Id = OriginalStateId });
++        }
++        var contexto = await ConsultarContextoManualAsync();
++        var operation = final ? WorkflowTransitionOperation.Final : WorkflowTransitionOperation.Normal;
++        var result = await ExecuteNormalTransitionAsync("scrum487-manual", operation: operation,
++            contextoManual: contexto, flujoManual: flujo);
++        Assert.True(result.RadicacionUpdated);
++        Assert.Equal(operation, result.Operation);
++        Assert.Equal(OriginalTaskId, result.ClosedTaskId);
++        var replay = await ExecuteNormalTransitionAsync("scrum487-manual", operation: operation,
++            contextoManual: contexto, flujoManual: flujo);
++        Assert.Equal(result, replay);
++        await using var da = new MySqlConnection(_radicacionConnectionString);
++        await da.OpenAsync();
++        Assert.Equal(2, await da.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion"));
++        await using var workflow = new MySqlConnection(_workflowConnectionString);
++        await workflow.OpenAsync();
++        Assert.Equal(2, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow"));
++        Assert.Equal(1, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM wf_log_workflow"));
++        Assert.Equal(1, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM workflow_terminaciones_idempotencia WHERE estado='COMPLETED'"));
++        Assert.Equal(0, await workflow.ExecuteScalarAsync<int>("SELECT SUM(ESTADO_ACTIVIDA_MODULO_RAD) FROM estados_tarea_workflow"));
++        Assert.Equal(1, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow WHERE FECHA_FIN IS NOT NULL"));
++        Assert.Equal(1, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow WHERE id_Estado<>@Origen AND FECHA_SELECCION IS NULL", new { Origen = OriginalStateId }));
++        Assert.Equal(final ? 0 : flujo ? 39 : 0, await workflow.ExecuteScalarAsync<int>("SELECT ID_FLUJO_TRABAJO FROM estados_tarea_workflow WHERE id_Estado<>@Origen", new { Origen = OriginalStateId }));
++        if (final) Assert.Equal(1, await workflow.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow WHERE Id_Actividad=99 AND Id_Usuario IS NULL"));
++    }
++
++    [MySqlLocalConfiguradoTheory]
++    [InlineData("propietario")]
++    [InlineData("permiso")]
++    [InlineData("modalidad")]
++    [InlineData("pendiente")]
++    [InlineData("duplicado")]
++    public async Task Scrum487_MySqlCambioDeContextoRevierteOrigenSucesorEIdempotencia(string cambio)
++    {
++        await PrepararTablasContextoManualAsync();
++        var contexto = await ConsultarContextoManualAsync();
++        await using (var da = new MySqlConnection(_radicacionConnectionString))
++        {
++            await da.OpenAsync();
++            var sql = cambio switch
++            {
++                "propietario" => "UPDATE ra_rad_estados_modulo_radicacion SET id_usuario_radicado=28",
++                "permiso" => "UPDATE permisos_plantilla SET Permiso_Radicado=0",
++                "modalidad" => "UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=3",
++                "pendiente" => "UPDATE ra_rad_estados_modulo_radicacion SET estado=1",
++                _ => "INSERT INTO ra_rad_estados_modulo_radicacion (id_estado_radicado,id_tarea_workflow,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla,tipo_doc_entrante_id_Tipo_Doc_Entrante) SELECT id_estado_radicado+1,id_tarea_workflow,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla,tipo_doc_entrante_id_Tipo_Doc_Entrante FROM ra_rad_estados_modulo_radicacion"
++            };
++            await da.ExecuteAsync(sql);
++        }
++        var exception = await Assert.ThrowsAsync<WorkflowTransitionConcurrencyException>(() =>
++            ExecuteNormalTransitionAsync("scrum487-context-change", contextoManual: contexto));
++        var failure = Assert.IsType<WorkflowPersistenceFailureException>(exception.InnerException);
++        Assert.Equal(WorkflowFailureCause.RadicacionContextChanged, failure.FailureCause);
++        await using var wf = new MySqlConnection(_workflowConnectionString);
++        await wf.OpenAsync();
++        Assert.Equal(1, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow"));
++        Assert.Equal(0, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM estados_tarea_workflow WHERE FECHA_FIN IS NOT NULL"));
++        Assert.Equal(0, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM wf_log_workflow"));
++        Assert.Equal(0, await wf.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM workflow_terminaciones_idempotencia"));
++        Assert.Equal(1, await wf.ExecuteScalarAsync<int>("SELECT ESTADO_ACTIVIDA_MODULO_RAD FROM estados_tarea_workflow"));
++    }
++
++    private WorkflowRadicacionManualContextRepository CrearRepositorioContextoManual() =>
++        new(new DapperCrudEngine(new ConexionDualContextoManual(_workflowConnectionString, _radicacionConnectionString)),
++            new MySqlWorkflowDatabaseDialect());
++
++    private async Task<ContextoConfiableEnvioInicialRadicacion> ConsultarContextoManualAsync()
++    {
++        var repo = CrearRepositorioContextoManual();
++        var vinculo = Assert.Single(await repo.ConsultarVinculosRadicacionAsync(OriginalTaskId, 61, "DA", CancellationToken.None));
++        Assert.Equal(27, vinculo.IdRadicadorDelActor);
++        Assert.Equal(61, vinculo.IdGestionDelRadicador);
++        Assert.Equal(1, vinculo.PermisoRadicar);
++        Assert.Equal(new[] { OriginalStateId }, await repo.ConsultarPrimerosEstadosWorkflowAsync(OriginalTaskId, "WF", CancellationToken.None));
++        return new() { Vinculo = vinculo, IdEstadoWorkflowInicial = OriginalStateId, IdUsuarioGestion = 61 };
++    }
++
++    private Task PrepararTablasContextoManualAsync() => ExecuteBatchesAsync(_radicacionConnectionString, """
++        ALTER TABLE ra_rad_estados_modulo_radicacion
++          ADD id_usuario_radicado INT NOT NULL DEFAULT 27,
++          ADD system_plantilla_radicado_id_Plantilla INT NOT NULL DEFAULT 5,
++          ADD tipo_doc_entrante_id_Tipo_Doc_Entrante INT NOT NULL DEFAULT 6;
++        UPDATE ra_rad_estados_modulo_radicacion SET estado=0;
++        CREATE TABLE tipo_doc_entrante (id_Tipo_Doc_Entrante INT PRIMARY KEY,system_plantilla_radicado_id_plantilla INT,util_tipo_modulo_envio INT,requiere_respuesta INT,estado_tipo_documento INT,tipo_tramite INT,id_ruta INT) ENGINE=InnoDB;
++        INSERT INTO tipo_doc_entrante VALUES (6,5,2,0,1,1,41);
++        CREATE TABLE system_plantilla_radicado (id_plantilla INT PRIMARY KEY) ENGINE=InnoDB;
++        INSERT INTO system_plantilla_radicado VALUES (5);
++        CREATE TABLE remit_dest_interno (id_Remit_Dest_Int INT PRIMARY KEY,Relacion_Id_Usuario_Radicacion INT) ENGINE=InnoDB;
++        INSERT INTO remit_dest_interno VALUES (61,27);
++        CREATE TABLE usuario_radicador (id_usuario INT PRIMARY KEY,Relacion_Gestion INT) ENGINE=InnoDB;
++        INSERT INTO usuario_radicador VALUES (27,61);
++        CREATE TABLE permisos_plantilla (Usuario_Radicador_id_usuario INT,System_Plantilla_Radicado_id_Plantilla INT,Permiso_Radicado INT,PRIMARY KEY(Usuario_Radicador_id_usuario,System_Plantilla_Radicado_id_Plantilla)) ENGINE=InnoDB;
++        INSERT INTO permisos_plantilla VALUES (27,5,1);
++        """);
++
++    private sealed class ConexionDualContextoManual(string workflow, string radicacion) : IDbConnectionFactory
++    {
++        public IDbConnection GetOpenConnection(string? dbAlias = null)
++        { var connection = new MySqlConnection(dbAlias == "DA" ? radicacion : workflow); connection.Open(); return connection; }
++        public async Task<IDbConnection> GetOpenConnectionAsync(string? dbAlias = null)
++        { var connection = new MySqlConnection(dbAlias == "DA" ? radicacion : workflow); await connection.OpenAsync(); return connection; }
++        public string ProviderBsd() => "mysql";
++        public IEnumerable<string> GetAvailableAliases() => ["WF", "DA"];
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualPreparationTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualPreparationTests.cs
+new file mode 100644
+index 00000000..1dccecea
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualPreparationTests.cs
+@@ -0,0 +1,197 @@
++using MiApp.Models.Models.Workflow.Terminar;
++using MiApp.Repository.Repositorio.Workflow.Terminar;
++using MiApp.Services.Service.Workflow.Terminar;
++using MiApp.Services.Service.Workflow.Terminar.Errors;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests.Workflow.Terminar;
++
++public sealed partial class WorkflowTerminationPreparationResolverTests
++{
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task Scrum487_RutaDelActorIncompatibleSoloRechazaEnvioInicialDA(bool inicialDA)
++    {
++        var repository = CrearRepositorioManual(inicialDA ? [CrearVinculoManual()] : [], [9]);
++        var actual = await CreateHarness(CreateTask(), manualContextRepository: repository.Object, actorRouteId: 99)
++            .Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++        Assert.Equal(inicialDA ? WorkflowTerminationPreparationStatus.ConfigurationIncomplete
++            : WorkflowTerminationPreparationStatus.Ready, actual.Status);
++        Assert.Null(actual.RadicacionTransition);
++        if (inicialDA) Assert.Equal(WorkflowFailureCause.RadicacionConfigurationInvalid, actual.Diagnostic!.Cause);
++    }
++
++    [Theory]
++    [InlineData(1, false)]
++    [InlineData(2, false)]
++    [InlineData(0, true)]
++    public async Task Scrum487_CambioEntreVinculoBasicoYAutorizacionNoPreparaEnvio(int nuevoEstado, bool otraFila)
++    {
++        var vinculo = CrearVinculoManual();
++        var repository = CrearRepositorioManual([vinculo], [9]);
++        repository.Setup(x => x.ConsultarVinculosRadicacionAsync(100, 71, "DA", It.IsAny<CancellationToken>()))
++            .ReturnsAsync([vinculo with { Estado = nuevoEstado, IdEstadoRadicado = otraFila ? 802 : 801 }]);
++        var actual = await CreateHarness(CreateTask() with { RadicacionActivityState = 1 },
++            manualContextRepository: repository.Object).Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++        Assert.Equal(WorkflowTerminationPreparationStatus.ConcurrencyConflict, actual.Status);
++        Assert.Equal(WorkflowFailureCause.RadicacionContextChanged, actual.Diagnostic!.Cause);
++        Assert.Null(actual.RadicacionTransition);
++        Assert.Null(actual.StateInstruction);
++    }
++
++    [Theory]
++    [InlineData(false, false, 0)]
++    [InlineData(false, false, 1)]
++    [InlineData(false, true, 0)]
++    [InlineData(false, true, 1)]
++    [InlineData(true, false, 0)]
++    [InlineData(true, false, 1)]
++    [InlineData(true, true, 0)]
++    [InlineData(true, true, 1)]
++    public async Task Scrum487_InicialRutaOFlujoNormalOFinalPreparaDA(bool flujo, bool final, int marcador)
++    {
++        var task = CreateTask() with { RadicacionActivityState = marcador,
++            FlowId = flujo ? 39 : 0, FlowActivityId = flujo ? 177 : 0 };
++        var connector = flujo ? CreateFlowConnector() : CreateConnector();
++        var repository = CrearRepositorioManual([CrearVinculoManual()], [task.StateId]);
++        var harness = CreateHarness(task, connector: connector,
++            finalActivityId: final ? connector.DestinationActivityId : 99, manualContextRepository: repository.Object);
++
++        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++
++        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, actual.Status);
++        Assert.Equal(WorkflowTerminationPreparationKind.ManualConnector, actual.Kind);
++        Assert.Equal(final ? WorkflowTransitionOperation.Final : WorkflowTransitionOperation.Normal, actual.Operation);
++        Assert.True(actual.RequiresRadicacionUpdate);
++        Assert.Equal("DA", actual.RadicacionAlias);
++        var transicion = actual.RadicacionTransition!;
++        Assert.Equal(801, transicion.RadicacionStateId);
++        Assert.Equal(task.TaskId, transicion.WorkflowTaskId);
++        Assert.Equal(0, transicion.ExpectedState);
++        Assert.Equal(2, transicion.TargetState);
++        Assert.False(transicion.BindLegacyResponse);
++        Assert.Equal(task.StateId, transicion.ContextoInicialManual!.IdEstadoWorkflowInicial);
++        Assert.Equal(71, transicion.ContextoInicialManual.IdUsuarioGestion);
++        Assert.Equal(CrearVinculoManual(), transicion.ContextoInicialManual.Vinculo);
++        Assert.Equal(0, actual.StateInstruction!.RadicacionActivityState);
++        Assert.Equal(connector.DestinationActivityId, actual.StateInstruction.ActivityId);
++        if (final)
++        {
++            Assert.Null(actual.Successor);
++            Assert.Null(actual.StateInstruction.WorkflowUserId);
++            Assert.Equal(0, actual.StateInstruction.FlowId);
++        }
++        else Assert.Equal(task.FlowId, actual.Successor!.FlowId);
++        repository.Verify(x => x.ConsultarVinculosRadicacionAsync(100, 71, "DA", It.IsAny<CancellationToken>()), Times.Once);
++    }
++
++    [Theory]
++    [InlineData("pendiente", WorkflowFailureCause.RadicacionPending)]
++    [InlineData("enviado-inicial", WorkflowFailureCause.RadicacionInitialContextInvalid)]
++    [InlineData("duplicado", WorkflowFailureCause.RadicacionLinkAmbiguous)]
++    [InlineData("sin-vinculo", WorkflowFailureCause.RadicacionLinkMissing)]
++    [InlineData("otro-radicador", WorkflowFailureCause.RadicacionOwnerMismatch)]
++    [InlineData("relacion-inversa", WorkflowFailureCause.RadicacionOwnerMismatch)]
++    [InlineData("sin-permiso", WorkflowFailureCause.RadicacionOwnerMismatch)]
++    [InlineData("plantilla-cruzada", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("plantilla-ausente", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("tipo-inhabilitado", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("ruta-cruzada", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("modulo3", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("gestionado", WorkflowFailureCause.RadicacionConfigurationInvalid)]
++    [InlineData("historial-ambiguo", WorkflowFailureCause.RadicacionInitialContextInvalid)]
++    [InlineData("historial-ausente", WorkflowFailureCause.RadicacionInitialContextInvalid)]
++    public async Task Scrum487_ContextoInvalidoRechazaConMotivoSinPlan(string escenario, WorkflowFailureCause causa)
++    {
++        var vinculo = escenario switch
++        {
++            "pendiente" => CrearVinculoManual() with { Estado = 1 },
++            "enviado-inicial" => CrearVinculoManual() with { Estado = 2 },
++            "otro-radicador" => CrearVinculoManual() with { IdRadicadorDelActor = 28 },
++            "relacion-inversa" => CrearVinculoManual() with { IdGestionDelRadicador = 72 },
++            "sin-permiso" => CrearVinculoManual() with { PermisoRadicar = 0 },
++            "plantilla-cruzada" => CrearVinculoManual() with { IdPlantillaDelTipo = 8 },
++            "plantilla-ausente" => CrearVinculoManual() with { IdPlantillaExistente = 0 },
++            "tipo-inhabilitado" => CrearVinculoManual() with { TipoDocumentoHabilitado = 0 },
++            "ruta-cruzada" => CrearVinculoManual() with { RutaConfigurada = 98 },
++            "modulo3" => CrearVinculoManual() with { ModuloEnvio = 3 },
++            "gestionado" => CrearVinculoManual() with { RequiereRespuesta = 1 },
++            _ => CrearVinculoManual()
++        };
++        IReadOnlyList<ContextoRadicacionManual> filas = escenario == "duplicado" ? [vinculo, vinculo with { IdEstadoRadicado = 802 }]
++            : escenario == "sin-vinculo" ? [] : [vinculo];
++        IReadOnlyList<long> estados = escenario == "historial-ausente" ? [] : escenario == "historial-ambiguo" ? [8, 9] : [9];
++        var repository = CrearRepositorioManual(filas, estados);
++        var harness = CreateHarness(CreateTask() with { RadicacionActivityState = 1 }, manualContextRepository: repository.Object);
++
++        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++
++        Assert.Equal(causa == WorkflowFailureCause.RadicacionOwnerMismatch ? WorkflowTerminationPreparationStatus.AccessDenied
++            : WorkflowTerminationPreparationStatus.ConfigurationIncomplete, actual.Status);
++        Assert.Equal(causa, actual.Diagnostic!.Cause);
++        Assert.Null(actual.RadicacionTransition);
++        Assert.Null(actual.StateInstruction);
++        Assert.False(actual.RequiresRadicacionUpdate);
++        Assert.StartsWith("WORKFLOW_RADICACION_", (string)WorkflowTerminationDiagnostics.ToMetadata(actual.Diagnostic)["TechnicalCode"]!);
++    }
++
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task Scrum487_WorkflowPuroOActividadPosteriorNoActualizaDA(bool posterior)
++    {
++        var repository = CrearRepositorioManual(posterior ? [CrearVinculoManual() with { Estado = 2, IdRadicadorDelActor = 0 } ] : [], [7, 8]);
++        var harness = CreateHarness(CreateTask(), manualContextRepository: repository.Object);
++        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++        Assert.Equal(WorkflowTerminationPreparationStatus.Ready, actual.Status);
++        Assert.False(actual.RequiresRadicacionUpdate);
++        Assert.Null(actual.RadicacionAlias);
++        Assert.Null(actual.RadicacionTransition);
++        repository.Verify(x => x.ConsultarVinculosRadicacionAsync(It.IsAny<long>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
++        if (!posterior) repository.Verify(x => x.ConsultarPrimerosEstadosWorkflowAsync(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
++    }
++
++    [Theory]
++    [InlineData(0, WorkflowTerminationPreparationStatus.Ready)]
++    [InlineData(1, WorkflowTerminationPreparationStatus.ConfigurationIncomplete)]
++    public async Task Scrum487_SinAliasDAPreservaWorkflowPeroNoAutorizaMarcador(int marcador, WorkflowTerminationPreparationStatus estado)
++    {
++        var repository = new Mock<IWorkflowRadicacionManualContextRepository>(MockBehavior.Strict);
++        var harness = CreateHarness(CreateTask() with { RadicacionActivityState = marcador },
++            manualContextRepository: repository.Object, hasRadicacionAlias: false);
++        var actual = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
++        Assert.Equal(estado, actual.Status);
++        Assert.Null(actual.RadicacionTransition);
++        repository.VerifyNoOtherCalls();
++    }
++
++    internal static IWorkflowTerminationPreparationResolver CrearPreparacionConFalloRadicacion(WorkflowFailureCause causa)
++    {
++        var filas = causa == WorkflowFailureCause.RadicacionLinkMissing ? Array.Empty<ContextoRadicacionManual>()
++            : new[] { CrearVinculoManual() with { Estado = causa == WorkflowFailureCause.RadicacionPending ? 1 : 0,
++                IdRadicadorDelActor = causa == WorkflowFailureCause.RadicacionOwnerMismatch ? 0 : 27 } };
++        var repository = CrearRepositorioManual(filas, [9]);
++        return CreateHarness(CreateTask() with { RadicacionActivityState = 1 }, manualContextRepository: repository.Object).Resolver;
++    }
++
++    internal static ContextoRadicacionManual CrearVinculoManual() => new()
++    {
++        IdEstadoRadicado = 801, IdTareaWorkflow = 100, Estado = 0, IdRadicador = 27,
++        IdPlantilla = 5, IdTipoDocumento = 6, IdPlantillaDelTipo = 5, ModuloEnvio = 2,
++        RequiereRespuesta = 0, TipoDocumentoHabilitado = 1, TipoTramite = 1,
++        IdPlantillaExistente = 5, IdRadicadorDelActor = 27, IdGestionDelRadicador = 71,
++        PermisoRadicar = 1, RutaConfigurada = 22
++    };
++
++    private static Mock<IWorkflowRadicacionManualContextRepository> CrearRepositorioManual(
++        IReadOnlyList<ContextoRadicacionManual> filas, IReadOnlyList<long> estados)
++    {
++        var repository = new Mock<IWorkflowRadicacionManualContextRepository>(MockBehavior.Strict);
++        repository.Setup(x => x.ConsultarVinculosBasicosRadicacionAsync(100, "DA", It.IsAny<CancellationToken>())).ReturnsAsync(filas);
++        repository.Setup(x => x.ConsultarVinculosRadicacionAsync(100, 71, "DA", It.IsAny<CancellationToken>())).ReturnsAsync(filas);
++        repository.Setup(x => x.ConsultarPrimerosEstadosWorkflowAsync(100, "WF", It.IsAny<CancellationToken>())).ReturnsAsync(estados);
++        return repository;
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs
+index ee490b50..002cbb5c 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs
+@@ -101,6 +101,13 @@ public sealed class Scrum428HttpFactory : WebApplicationFactory<DocuArchiApi::Pr
+         Logs = logs;
+     }
+ 
++    public Scrum428HttpFactory(ICompleteWorkflowTaskService customService, Action assertNoWrites, Func<string> logs)
++    {
++        service = customService;
++        AssertNoWrites = assertNoWrites;
++        Logs = logs;
++    }
++
+     protected override void ConfigureWebHost(IWebHostBuilder builder)
+     {
+         builder.UseEnvironment(Environments.Production);
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs
+index a4d5467e..f9331c8d 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs
+@@ -83,7 +83,7 @@ public sealed class DockerRequiredFactAttribute : FactAttribute
+ /// Testcontainers instance or explicitly supplied admin connection, always with
+ /// disposable WF and DA schemas. It never writes a business database.
+ /// </summary>
+-public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
++public sealed partial class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+ {
+     private const long OriginalTaskId = 9001;
+     private const long OriginalStateId = 9101;
+@@ -331,9 +331,12 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+         TaskCompletionSource? firstLockAcquired = null,
+         TimeSpan? delayAfterLock = null,
+         bool failAfterRadicacionUpdate = false,
+-        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal)
++        WorkflowTransitionOperation operation = WorkflowTransitionOperation.Normal,
++        ContextoConfiableEnvioInicialRadicacion? contextoManual = null,
++        bool flujoManual = false,
++        Func<WorkflowTransitionScope, CancellationToken, Task>? despuesDeValidarContexto = null)
+     {
+-        var topology = await ResolveTopologyAsync();
++        var topology = await ResolveTopologyAsync(contextoManual is not null);
+         var dialect = new MySqlWorkflowDatabaseDialect();
+         var crud = new DapperCrudEngine(new DisposableMySqlConnectionFactory(_workflowConnectionString));
+         var idempotency = new WorkflowIdempotencyRepository(
+@@ -341,7 +344,8 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+         var tasks = new WorkflowTaskTransitionRepository(
+             new DapperCrudWorkflowTaskTransitionStore(crud, dialect, new MySqlWorkflowTaskLockReader()));
+         var successors = new WorkflowSuccessorTaskRepository(new DapperCrudWorkflowSuccessorTaskStore(crud, dialect));
+-        var radicacion = new WorkflowRadicacionTransitionRepository(new DapperCrudWorkflowRadicacionTransitionStore(crud, dialect));
++        var contextRepository = contextoManual is null ? null : CrearRepositorioContextoManual();
++        var radicacion = new WorkflowRadicacionTransitionRepository(new DapperCrudWorkflowRadicacionTransitionStore(crud, dialect, contextRepository));
+         var audit = new WorkflowTerminationAuditRepository(new DapperCrudWorkflowTerminationAuditStore(crud, dialect));
+         var key = CreateIdempotencyKey(clientRequestId, operation);
+         var payloadHash = CreatePayloadHash();
+@@ -394,7 +398,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+                     : await successors.CreateAsync(
+                         OriginalTaskId,
+                         new TrustedWorkflowSuccessorInstruction(
+-                            41, 51, 61, 0, 0, 0, 0, 0, 0, 0),
++                            41, 51, 61, flujoManual ? 39 : 0, flujoManual ? 178 : 0, flujoManual ? 61 : 0, 0, 0, 0, 0),
+                         scope,
+                         cancellationToken);
+ 
+@@ -403,8 +407,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+                     new TrustedRadicacionStateTransition(
+                         RadicacionStateId,
+                         OriginalTaskId,
+-                        OriginalRadicacionState,
+-                        TargetRadicacionState),
++                        contextoManual is null ? OriginalRadicacionState : 0,
++                        contextoManual is null ? TargetRadicacionState : 2)
++                    { ContextoInicialManual = contextoManual },
+                     scope,
+                     cancellationToken);
+ 
+@@ -414,6 +419,9 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+                         "Induced failure after the conditional Radicacion update.");
+                 }
+ 
++                if (despuesDeValidarContexto is not null)
++                    await despuesDeValidarContexto(scope, cancellationToken);
++
+                 var auditLogId = await audit.CreateAsync(
+                     new TrustedWorkflowTerminationAudit(
+                         WorkflowUserId: 61,
+@@ -469,7 +477,7 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+             CancellationToken.None);
+     }
+ 
+-    private async Task<WorkflowAtomicTopology> ResolveTopologyAsync()
++    private async Task<WorkflowAtomicTopology> ResolveTopologyAsync(bool contextoManual = false)
+     {
+         var settings = new Dictionary<string, string?>
+         {
+@@ -486,11 +494,12 @@ public sealed class WorkflowTerminationMySqlIntegrationTests : IAsyncLifetime
+             new MySqlWorkflowDatabaseDialect());
+ 
+         var result = await gate.ResolveAsync(
+-            new TrustedWorkflowTopologyRequest("WF", "DA", RequiresRadicacionUpdate: true),
++            new TrustedWorkflowTopologyRequest("WF", "DA", RequiresRadicacionUpdate: true)
++            { RequiresManualRadicacionContext = contextoManual },
+             CancellationToken.None);
+ 
+-        return result.Topology
+-            ?? throw new InvalidOperationException($"The disposable MySQL topology was rejected: {result.Failure}.");
++        return result.IsEligible ? result.Topology!
++            : throw new InvalidOperationException($"The disposable MySQL topology was rejected: {result.Failure}.");
+     }
+ 
+     private IWorkflowTransitionUnitOfWork CreateUnitOfWork() =>
+diff --git a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs
+index 1aa78510..29eefa73 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs
+@@ -141,7 +141,8 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
+ 
+         var result = await harness.Resolver.ResolveAsync(CreateCommand(), CancellationToken.None);
+ 
+-        Assert.Equal(WorkflowTerminationPreparationStatus.PreparationUnavailable, result.Status);
++        Assert.Equal(WorkflowTerminationPreparationStatus.ConfigurationIncomplete, result.Status);
++        Assert.Equal(WorkflowFailureCause.RadicacionConfigurationInvalid, result.Diagnostic!.Cause);
+     }
+ 
+     [Theory]
+@@ -196,12 +197,16 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
+ 
+         Assert.Equal(WorkflowTerminationPreparationStatus.Ready, result.Status);
+         Assert.True(result.UsesVirtualDestinationPolicy);
+-        Assert.Equal(130, result.Successor!.ActivityId);
++        Assert.Equal(55, result.Successor!.ActivityId);
+         Assert.Equal(20, result.Successor.FlowId);
+         Assert.Equal(177, result.Successor.FlowActivityId);
+         Assert.Equal(91, result.Successor.FlowWorkflowUserId);
+         Assert.Equal(91, result.Successor.WorkflowUserId);
+         Assert.Null(result.Successor.WorkflowGroupId);
++        harness.Requirements.Verify(value => value.EvaluateAsync(
++            It.Is<ResolvedTransitionConnector>(c => c.DestinationActivityId == 130 && c.DestinationFlowActivityId == 177),
++            It.Is<WorkflowDocumentRequirementContext>(c => c.DestinationActivityId == 130),
++            It.IsAny<CancellationToken>()), Times.Once);
+         harness.VirtualDestination.Verify(value => value.ResolveAsync(
+             kind,
+             100, 22, "WF", "DA", It.IsAny<CancellationToken>()), Times.Once);
+@@ -391,13 +396,16 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
+         int finalActivityId = 99,
+         WorkflowFinalActivityResolutionStatus finalResolutionStatus = WorkflowFinalActivityResolutionStatus.Found,
+         bool taskFound = true,
+-        IWorkflowDocumentRequirementEvaluator? evaluatorOverride = null)
++        IWorkflowDocumentRequirementEvaluator? evaluatorOverride = null,
++        IWorkflowRadicacionManualContextRepository? manualContextRepository = null,
++        bool hasRadicacionAlias = true,
++        int actorRouteId = 22)
+     {
+         connector ??= CreateConnector();
+         var currentUser = new Mock<ICurrentUserService>(MockBehavior.Strict);
+         currentUser.Setup(value => value.GetClaimValue("defaulaliaswf")).Returns("WF");
+-        if (virtualPolicy != WorkflowNormalDestinationPolicy.Ordinary)
+-            currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns("DA");
++        if (virtualPolicy != WorkflowNormalDestinationPolicy.Ordinary || manualContextRepository is not null)
++            currentUser.Setup(value => value.GetClaimValue("defaulalias")).Returns(hasRadicacionAlias ? "DA" : null);
+         var tasks = new Mock<IWorkflowTerminationPreparationTaskRepository>(MockBehavior.Strict);
+         tasks.Setup(value => value.FindSelectedActiveAsync(100, "WF", It.IsAny<CancellationToken>()))
+             .ReturnsAsync(taskFound ? [task] : []);
+@@ -466,7 +474,8 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
+         return new Harness(
+             new WorkflowTerminationPreparationResolver(
+                 currentUser.Object, tasks.Object, connectors.Object, activityMetadata.Object, activityPolicy.Object,
+-                destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization()),
++                destination.Object, virtualDestination.Object, evaluatorOverride ?? requirements.Object, ManualAuthorization(actorRouteId),
++                radicacionManualContextRepository: manualContextRepository),
+             connectors,
+             virtualDestination,
+             destination,
+@@ -481,12 +490,12 @@ public sealed partial class WorkflowTerminationPreparationResolverTests
+         new WorkflowIdempotencyKey(100, 71, WorkflowTransitionOperation.Normal, "key"),
+         new WorkflowPayloadHash(new string('A', 64)));
+ 
+-    private static IWorkflowPreviewAuthorizationService ManualAuthorization()
++    private static IWorkflowPreviewAuthorizationService ManualAuthorization(int routeId = 22)
+     {
+         var authorization = new Mock<IWorkflowPreviewAuthorizationService>();
+         authorization.Setup(x => x.ResolveAsync(It.IsAny<CancellationToken>()))
+             .ReturnsAsync(new WorkflowPreviewAuthorizationResult(WorkflowPreviewAuthorizationStatus.Authorized,
+-                new WorkflowPreviewIdentity(71, 71, 4, 22, "WF")));
++                new WorkflowPreviewIdentity(71, 71, 4, routeId, "WF")));
+         return authorization.Object;
+     }
+     private static ResolvedTransitionConnector CreateConnector(

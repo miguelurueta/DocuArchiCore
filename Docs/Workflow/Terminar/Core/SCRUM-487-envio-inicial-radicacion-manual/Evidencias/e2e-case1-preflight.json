@@ -1,0 +1,56 @@
+{
+  "issueKey": "SCRUM-487",
+  "case": "ruta-normal-1",
+  "status": "preflight_passed",
+  "checks": [
+    {
+      "code": "TYPE296_CURRENT_MANUAL_CONFIGURATION",
+      "passed": true
+    },
+    {
+      "code": "NO_OTHER_ACTIVE_RADICADO",
+      "passed": true
+    },
+    {
+      "code": "RADICACION_CONTEXT_TABLES_TRANSACTIONAL",
+      "passed": true
+    },
+    {
+      "code": "NORMAL_ROUTE_CANDIDATE_EXISTS",
+      "passed": true
+    },
+    {
+      "code": "IDEMPOTENCY_TABLE_EXISTS",
+      "passed": true
+    }
+  ],
+  "http": [],
+  "created": [],
+  "businessWritesPerformed": false,
+  "environment": "Production",
+  "limitations": [
+    "API E2E with real login/JWT and current local MySQL; not a browser test.",
+    "Registration is produced by the separately reviewed SCRUM-485 checkout; termination uses SCRUM-487.",
+    "Only case ruta-normal-1 is enabled; other business cases require separate approval.",
+    "The configured Normal connector enables email. This owned host disables dispatch: a non-blocking notification warning is expected; email delivery is not certified."
+  ],
+  "plan": {
+    "actor": "luz.aguilera",
+    "typeId": 296,
+    "templateId": 67,
+    "routeId": 9,
+    "initialMarker": 1,
+    "operation": "Normal",
+    "referenceRadicado": "2600466700108",
+    "newRegistration": true,
+    "directRegistrationPost": true,
+    "utilRadicacionSimple": 1,
+    "candidateConnectorIds": [
+      1
+    ],
+    "effects": "One new registration from SCRUM-485, then one manual transition with DA 0→2 and one replay. No historical/reference task is terminated."
+  },
+  "capturedAtUtc": "2026-11-04T14:15:46.090Z",
+  "sourceReport": ".tmp/scrum487-case1-1793801723971-707a10/result.json",
+  "sourceReportSha256": "65b5c57cddccc59eb0fc33cb4fceff88e13eddd259188c59f73ebfe3947219ac"
+}

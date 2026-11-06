@@ -1,0 +1,95 @@
+{
+  "verifiedAtUtc": "2026-11-05T13:50:02.980Z",
+  "mode": "Read-only worktree/code/binary/evidence comparison; no HTTP or POST",
+  "historical": {
+    "evidence": ".tmp/scrum487-workspaces/DocuArchiCore/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-ruta-normal-1.json",
+    "status": "passed",
+    "userAcceptance": "pending",
+    "case": "ruta-normal-1",
+    "result": {
+      "radicado": "2600466700126",
+      "taskId": 1112,
+      "stateId": 298,
+      "newWorkflowStateId": 2793,
+      "connectorId": 1,
+      "radicacionState": 2
+    },
+    "http": [
+      {
+        "operation": "policy",
+        "status": 200,
+        "success": true
+      },
+      {
+        "operation": "preview",
+        "status": 200,
+        "success": true
+      },
+      {
+        "operation": "complete",
+        "status": 200,
+        "success": true
+      },
+      {
+        "operation": "replay",
+        "status": 200,
+        "success": true
+      }
+    ]
+  },
+  "latest": {
+    "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/terminacion-2600496700128-tarea-1114-e2e-real.json",
+    "status": "rejected_without_target_mutation",
+    "radicado": "2600496700128",
+    "taskId": 1114,
+    "http": 503
+  },
+  "binaryComparison": [
+    {
+      "name": "DocuArchi.Api",
+      "historical487Sha256": "886bbf5ee879b1b8e09387f4d3be884883d2c91fa891ada490661b991b83cde7",
+      "current487Sha256": "886bbf5ee879b1b8e09387f4d3be884883d2c91fa891ada490661b991b83cde7",
+      "currentPrincipalSha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3",
+      "latestPostSha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3",
+      "historicalMatches487": true,
+      "latestPostMatchesPrincipal": true,
+      "versionsDiffer": true
+    },
+    {
+      "name": "MiApp.Services",
+      "historical487Sha256": "84d461bceda1b5aecd9dc1da702beaf9543a68b761da124be85e49a9b903c68a",
+      "current487Sha256": "84d461bceda1b5aecd9dc1da702beaf9543a68b761da124be85e49a9b903c68a",
+      "currentPrincipalSha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c",
+      "latestPostSha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c",
+      "historicalMatches487": true,
+      "latestPostMatchesPrincipal": true,
+      "versionsDiffer": true
+    },
+    {
+      "name": "MiApp.Repository",
+      "historical487Sha256": "fee0cf7818a460edecd3c7d54d27500132d13611554edb8b681a3d764087557a",
+      "current487Sha256": "fee0cf7818a460edecd3c7d54d27500132d13611554edb8b681a3d764087557a",
+      "currentPrincipalSha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3",
+      "latestPostSha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3",
+      "historicalMatches487": true,
+      "latestPostMatchesPrincipal": true,
+      "versionsDiffer": true
+    },
+    {
+      "name": "MiApp.Models",
+      "historical487Sha256": "9a4410e3b937bca4e218c44416a7ec5db77d61d47d09606ffbab39541e6463fe",
+      "current487Sha256": "9a4410e3b937bca4e218c44416a7ec5db77d61d47d09606ffbab39541e6463fe",
+      "currentPrincipalSha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240",
+      "latestPostSha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240",
+      "historicalMatches487": true,
+      "latestPostMatchesPrincipal": true,
+      "versionsDiffer": true
+    }
+  ],
+  "correctedResolver": {
+    "path": ".tmp/scrum487-workspaces/MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+    "sha256": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7",
+    "historicalEvidenceSha256": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7"
+  },
+  "conclusion": "La corrección SCRUM-487 existe y tiene una E2E Ruta Normal pasada. El POST0128 usó la API principal de SCRUM-485, no esos binarios. Flujo0128 no fue probado con SCRUM-487 en esta revisión."
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "status": "planned_not_implemented",
+  "recordedAtUtc": "2026-11-03T21:14:38.884Z",
+  "userRequest": "Registrar tareas de radicación relacionada en SCRUM para implementarlas después y dejar prueba E2E real.",
+  "change": "openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo",
+  "requirement": "RQ-27",
+  "decision": "D-27",
+  "tasks": {
+    "first": "29.1",
+    "last": "29.15",
+    "total": 15,
+    "pending": 15,
+    "complexity": {
+      "S": 1,
+      "M": 14,
+      "L": 0
+    }
+  },
+  "plan": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/30-Plan-Radicacion-Relacionada-Y-E2E-Real.md",
+    "sha256": "d244f6f1e8ddb4a87ef47057c2ec98116ec569583b4a0eca89764e90a6f3b533"
+  },
+  "inspection": {
+    "source": "Exploración anterior de esta conversación; no nueva prueba de persistencia.",
+    "schema": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/esquema-relaciones-inspeccion-previa-rq27.json",
+      "sha256": "46921a97121b67c46d6d402fd8f09c68c73d83ad454da8b15ba01f4853ecff43",
+      "sourceFileUpdatedAtUtc": "2026-11-03T20:56:59.821Z"
+    },
+    "rowsAtInspection": 0,
+    "existingCommitRollbackTestsPassed": 2,
+    "existingTestsProveRelatedPersistence": false
+  },
+  "e2e": {
+    "status": "pending_not_executed",
+    "realAuthentication": true,
+    "realApi": true,
+    "currentTestDatabase": true,
+    "docker": false,
+    "negativeNoWritesRequired": true,
+    "singlePositiveRegistrationRequired": true,
+    "legacyRelatedReference": "pending_not_supplied",
+    "tableByTableComparisonRequired": true,
+    "manualConfirmationRequired": true
+  },
+  "applicationLogicModified": false,
+  "businessWritesPerformed": false,
+  "jiraSubtasksCreated": false,
+  "sourceChecks": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "0008b4d66ff84ca0bbcb2c247944caa4758c17cd61a6eac0079dcf6540ac91e2",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "8428b1717cdf63617dcaafeb5a7f381ca2cc0c9060db7e92e98cb00a6f58a18c",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c",
+      "sameAsReviewed": true
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910",
+      "sameAsReviewed": true
+    }
+  ],
+  "limits": [
+    "Planificación local OpenSpec de SCRUM-485; no se han creado nuevas subtareas remotas Jira.",
+    "No PASS de implementación ni E2E nueva; anteriores evidencias permanecen históricas.",
+    "No promesa de ausencia universal de regresiones; pruebas/omisiones deberán registrarse."
+  ],
+  "planningValidation": {
+    "openSpec": {
+      "command": "openspec.cmd validate scrum-485-radicacion-coreecion-propietario-workflo --strict",
+      "status": "passed"
+    },
+    "documentation": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-plan-relacionados-rq27.json",
+      "sha256": "ba4fdd629650138ece578d1bd0d430c47465818af405ed2618d868351155f327",
+      "status": "passed",
+      "scope": "Implementación existente y plan futuro explícito; no acredita implementación ni E2E de RQ-27."
+    },
+    "atomicTasks": {
+      "status": "passed",
+      "count": 15,
+      "areaOriginVerificationPresent": true
+    },
+    "productionSourcesUnchanged": true
+  }
+}

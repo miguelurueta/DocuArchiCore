@@ -95,14 +95,14 @@ public sealed class TomarRadicadoPendienteDiagnosticTests
     [Fact]
     public async Task Module3UpdateOmitsTaskFromValuesAndAllRules()
     {
-        var engine=new Mock<IDapperCrudEngine>();QueryOptions? captured=null;
-        engine.Setup(x=>x.UpdateDynamicWithValidationAsync(It.IsAny<QueryOptions>(),"TomaPendiente"))
-            .Callback<QueryOptions,string>((q,_)=>captured=q).ReturnsAsync(new QueryResult<bool>{Success=true,TotalRecords=1});
-        var result=await new TomarRadicadoPendienteRepository(engine.Object).TomaPendiente(99,100,55,null,"DA");
-        Assert.True(result.success);Assert.NotNull(captured);
-        Assert.False(captured.UpdateValues.ContainsKey("id_tarea_workflow"));
-        Assert.False(captured.ReglasValidacionCampo.ContainsKey("id_tarea_workflow"));
-        Assert.DoesNotContain(captured.CampoParameterRegla,x=>x.Nombre=="id_tarea_workflow");Assert.Equal(4,captured.Filters.Count);
+        var engine=new Mock<IDapperCrudEngine>(MockBehavior.Strict);
+        var factory=new FabricaPendientesTransaccionPrueba();
+        var result=await new TomarRadicadoPendienteRepository(engine.Object,factory).TomaPendiente(99,100,55,null,"DA");
+        Assert.True(result.success);
+        Assert.True(factory.Connection.Committed);
+        Assert.DoesNotContain("id_tarea_workflow",factory.Connection.UpdateSql,StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("idTareaWorkflow",factory.Connection.UpdateParameters.Keys);
+        engine.VerifyNoOtherCalls();
     }
 
     [Theory] [InlineData(0)] [InlineData(-1)]

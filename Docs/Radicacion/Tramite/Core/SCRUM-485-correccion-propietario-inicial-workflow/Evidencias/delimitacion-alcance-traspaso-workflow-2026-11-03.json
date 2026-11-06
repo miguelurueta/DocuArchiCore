@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "scope_clarified_implementation_pending",
+  "recordedAtUtc": "2026-11-03T19:43:57.408Z",
+  "userClarification": "La carga documental no pertenece a este SCRUM.",
+  "inScope": [
+    "Radicación modalidad1",
+    "Elegibilidad y traspaso automático a Workflow",
+    "Creación o recuperación única de tarea, propietario/actividad/nodo/ruta y gabinete asociado",
+    "Marcador0 y selección inicial nula sin alterar modalidades2/3",
+    "Recuperación DA/WF, errores y pruebas del alta/traspaso"
+  ],
+  "outOfScope": [
+    "Carga de archivos y APIs de almacenamiento",
+    "Inventario documental",
+    "Primera imagen asignada por una carga",
+    "Corrección del vínculo de expediente del documento10054",
+    "Cambios React"
+  ],
+  "acceptance": "Alta y traspaso automático comprobados hasta disponibilidad de la tarea Workflow; sin subir documentos, enviar a pendiente ni terminar.",
+  "productionChangesApplied": false,
+  "businessRecordsMutated": false,
+  "newJiraTicketCreated": false,
+  "priorReview": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-regresion-continuidad-workflow-modalidad1-2026-11-03.json",
+    "sha256": "37fea15ec53e4ee614eeea10e1e6bcde00d1aa85267cff1b3fc5af62ec2da2cb",
+    "role": "Antecedente conservado; los hallazgos de carga no amplían el alcance vigente."
+  }
+}

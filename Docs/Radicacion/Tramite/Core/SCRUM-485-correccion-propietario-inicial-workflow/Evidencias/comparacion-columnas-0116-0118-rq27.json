@@ -1,0 +1,306 @@
+{
+  "status": "passed_with_explicit_differences",
+  "capturedAtUtc": "2026-11-03T22:31:43.705Z",
+  "legacy": "2600576700116",
+  "modern": "2600576700118",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 41,
+      "equalColumns": 33,
+      "differences": [
+        {
+          "field": "id_Radicado",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "Fecha_Radicado",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        },
+        {
+          "field": "id_tipo_flujo_workflow",
+          "explanation": "Ausencia de flujo0/NULL ya documentada; valores efectivos iguales."
+        },
+        {
+          "field": "PLACA",
+          "explanation": "Valor del fixture moderno necesario por obligatoriedad, declarado antes de la ejecución."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "TipoRadicado moderno explícito del fixture, independiente de relacionado3."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "Identidad del TipoRadicado moderno explícito del fixture."
+        }
+      ]
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 7,
+      "equalColumns": 3,
+      "differences": [
+        {
+          "field": "id_registro_general_radicado",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo del nuevo padre."
+        }
+      ]
+    },
+    {
+      "table": "ra_entr_relacion_radicados",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 7,
+      "equalColumns": 3,
+      "differences": [
+        {
+          "field": "ID_RELACION",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "ID_RADICADO_PLANTILLA_PADRE",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "ID_RADICADO_GENERAL_PADRE",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "ID_RADICADO_PLANTILLA_HIJO",
+          "explanation": "Identidad canónica del hijo existente, resuelta por backend."
+        }
+      ]
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 59,
+      "equalColumns": 50,
+      "differences": [
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "ID_RUTA_WF",
+          "explanation": "Vínculo Workflow confirmado del nuevo registro."
+        },
+        {
+          "field": "ID_TAREA_WF",
+          "explanation": "Tarea Workflow creada y vinculada por el backend moderno."
+        },
+        {
+          "field": "FECHA_REGISTRO",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        },
+        {
+          "field": "id_usuario_gestion_propietario",
+          "explanation": "Actor Gestión autenticado explícito; mejora moderna previamente documentada."
+        },
+        {
+          "field": "USUARIO_RESPONSABLE",
+          "explanation": "Solo recorte de espacios; texto normalizado equivalente."
+        },
+        {
+          "field": "TipoRadicado",
+          "explanation": "TipoRadicado moderno explícito del fixture, independiente de relacionado3."
+        },
+        {
+          "field": "IdTipoRadicado",
+          "explanation": "Identidad del TipoRadicado moderno explícito del fixture."
+        }
+      ]
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 12,
+      "equalColumns": 5,
+      "differences": [
+        {
+          "field": "id_estado_radicado",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "id_radicado",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "consecutivo_radicado",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "fecha_registro",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        },
+        {
+          "field": "estado",
+          "explanation": "Legacy ya estaba pendiente; nuevo registro se conserva asignado para revisión."
+        },
+        {
+          "field": "id_tarea_workflow",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "log_error_wf_asing",
+          "explanation": "Ausencia de error representada por NULL/cadena vacía."
+        }
+      ]
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 12,
+      "equalColumns": 7,
+      "differences": [
+        {
+          "field": "id_tran",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "CAMPOS",
+          "explanation": "Texto de auditoría corresponde a su propio consecutivo."
+        },
+        {
+          "field": "IP_TRANS",
+          "explanation": "Origen HTTP de la prueba local frente al cliente legacy; valores privados omitidos."
+        },
+        {
+          "field": "HORA_REGISTRO",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        }
+      ]
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 5,
+      "equalColumns": 3,
+      "differences": [
+        {
+          "field": "id_Tarea",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        }
+      ]
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 18,
+      "equalColumns": 13,
+      "differences": [
+        {
+          "field": "id_Estado",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "Fecha_Inicio",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "explanation": "Selección inicial tipada de modalidad2, conservada por la corrección."
+        },
+        {
+          "field": "Duracion_Inicio_Seleccion",
+          "explanation": "Duración inicial moderna0 asociada a selección inmediata."
+        }
+      ]
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "legacyRows": 1,
+      "modernRows": 1,
+      "columnsCompared": 17,
+      "equalColumns": 13,
+      "differences": [
+        {
+          "field": "ID_DAT",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "explanation": "Identidad nueva o vínculo con nueva identidad; no se reutiliza el registro legacy."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo del nuevo padre."
+        },
+        {
+          "field": "FECHARADICADO",
+          "explanation": "Instante operativo de la nueva alta coherente entre escrituras."
+        }
+      ]
+    }
+  ],
+  "totalColumns": 178,
+  "equalColumns": 130,
+  "differentColumns": 48,
+  "unexplainedDifferences": [],
+  "identities": [
+    {
+      "field": "Destinatario_Externo_id_Dest_Ext",
+      "equal": true
+    },
+    {
+      "field": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "equal": true
+    },
+    {
+      "field": "Id_area_remit_dest_interno",
+      "equal": true
+    },
+    {
+      "field": "Tipo_radicado_plantilla",
+      "equal": true
+    }
+  ],
+  "scope": "Comparación de las nueve filas persistidas y clasificación explícita de todas las diferencias; no prueba todos los consumidores ni configuraciones.",
+  "privateSnapshotsSha256": "0e1cfc948255882aef41fbf22efe764cea42259bfbb046fd72c7ef6e4ebb7653",
+  "businessWritesPerformed": false
+}

@@ -1,0 +1,2815 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-11-06T13:52:40.500Z",
+  "status": "local_transport_prepared_not_published",
+  "issues": [
+    "SCRUM-485",
+    "SCRUM-487"
+  ],
+  "sourceWorkspace": ".tmp\\s485int-1793966973998",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "requiredBase": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "tree": "ec999016676da7718916766407977cd71ba16a16",
+      "commits": [
+        {
+          "sha": "eee0650a541f57a3604080aa9bb057eb12630a84",
+          "subject": "fix(scrum-487): fijar consumidor compatible de radicacion"
+        }
+      ],
+      "bundle": {
+        "path": "bundles/MiApp.Models.bundle",
+        "sha256": "65001a5214364adca22dda39d4b9183a10eb9da24f2eb823fcab4599218fc50c"
+      },
+      "verification": {
+        "bundleVerified": true,
+        "importedIntoNewBareRepository": true,
+        "restoredHead": "eee0650a541f57a3604080aa9bb057eb12630a84",
+        "restoredTree": "ec999016676da7718916766407977cd71ba16a16",
+        "proofPath": ".tmp\\s485int-1793966973998\\traspaso-versionado\\verificacion-git\\MiApp.Models.git",
+        "summary": "The bundle contains this ref:\neee0650a541f57a3604080aa9bb057eb12630a84 HEAD\nThe bundle requires this ref:\ne4cc4bc67790b2ffdcf56565e24dad64b10a78cf \nThe bundle uses this hash algorithm: sha1"
+      },
+      "changedFiles": [
+        "Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+        "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "requiredBase": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "tree": "aa8987c6ef40509f6570cac20182235bd3b36f14",
+      "commits": [
+        {
+          "sha": "afa21edae0d92f4720dfa5f9962f7c1ff4516209",
+          "subject": "fix(scrum-485): preservar coherencia transaccional del alta"
+        },
+        {
+          "sha": "060a241f7e77debe51193ec74377040dfc73a59c",
+          "subject": "fix(scrum-487): fijar consumidor compatible de radicacion"
+        }
+      ],
+      "bundle": {
+        "path": "bundles/MiApp.Repository.bundle",
+        "sha256": "a82707803428e8ad10df756bf1390fa8ab9fb01052fad7ac1263e5b5d00f8b60"
+      },
+      "verification": {
+        "bundleVerified": true,
+        "importedIntoNewBareRepository": true,
+        "restoredHead": "060a241f7e77debe51193ec74377040dfc73a59c",
+        "restoredTree": "aa8987c6ef40509f6570cac20182235bd3b36f14",
+        "proofPath": ".tmp\\s485int-1793966973998\\traspaso-versionado\\verificacion-git\\MiApp.Repository.git",
+        "summary": "The bundle contains this ref:\n060a241f7e77debe51193ec74377040dfc73a59c HEAD\nThe bundle requires this ref:\n4976ad4b255550b42249c58f4b270d1a0724e281 \nThe bundle uses this hash algorithm: sha1"
+      },
+      "changedFiles": [
+        "Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+        "Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+        "Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+        "Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+        "Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+        "Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+        "Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+        "Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+        "Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "requiredBase": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "tree": "5042b2f19f4063fda41745fca67c0ee66c2e626e",
+      "commits": [
+        {
+          "sha": "e93e8e0b630556d54ab650d37e7fee67c8e73fbc",
+          "subject": "fix(scrum-485): corregir alta y modalidad documental"
+        },
+        {
+          "sha": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+          "subject": "fix(scrum-487): fijar consumidor compatible de radicacion"
+        }
+      ],
+      "bundle": {
+        "path": "bundles/MiApp.Services.bundle",
+        "sha256": "e60a712e0d42c2b9e606c874280bc0a47ade61b63efcfeeb0ba98495b1c3745c"
+      },
+      "verification": {
+        "bundleVerified": true,
+        "importedIntoNewBareRepository": true,
+        "restoredHead": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+        "restoredTree": "5042b2f19f4063fda41745fca67c0ee66c2e626e",
+        "proofPath": ".tmp\\s485int-1793966973998\\traspaso-versionado\\verificacion-git\\MiApp.Services.git",
+        "summary": "The bundle contains this ref:\naeca41ffa75c3c13eb49e2669a4a946d1d029269 HEAD\nThe bundle requires this ref:\n2577b9804b4b98140b6755c5a15ddb87eb3660d5 \nThe bundle uses this hash algorithm: sha1"
+      },
+      "changedFiles": [
+        "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+        "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+        "Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+        "Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+        "Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "requiredBase": "e4966c48ac128829115641b125c008ce0600d237",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "tree": "7d22b3dbfde1ffa75b1605bef544e0b43e405c1b",
+      "commits": [
+        {
+          "sha": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+          "subject": "fix(scrum-487): fijar consumidor compatible de radicacion"
+        }
+      ],
+      "bundle": {
+        "path": "bundles/DocuArchi.Api.bundle",
+        "sha256": "2de7f9958110a187af042546034e14392259b68ba4789fa464cca610ceaff8dc"
+      },
+      "verification": {
+        "bundleVerified": true,
+        "importedIntoNewBareRepository": true,
+        "restoredHead": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+        "restoredTree": "7d22b3dbfde1ffa75b1605bef544e0b43e405c1b",
+        "proofPath": ".tmp\\s485int-1793966973998\\traspaso-versionado\\verificacion-git\\DocuArchi.Api.git",
+        "summary": "The bundle contains this ref:\nb6b7be2f209a8e4f0aa0294f85235b2720cd18fd HEAD\nThe bundle requires this ref:\ne4966c48ac128829115641b125c008ce0600d237 \nThe bundle uses this hash algorithm: sha1"
+      },
+      "changedFiles": [
+        "Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchiCore",
+      "requiredBase": "73799db70a1b85a2ea342975cd805649dbbb47ef",
+      "head": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+      "tree": "205f6b53a24dec664c0fc2a841496059bdc52a7b",
+      "commits": [
+        {
+          "sha": "0cf02699fc0d5bf6474fd2ffe0abbd0376ee840c",
+          "subject": "test(scrum-485): validar alta y modalidad documental"
+        },
+        {
+          "sha": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+          "subject": "test(scrum-487): fijar pruebas del consumidor compatible"
+        }
+      ],
+      "bundle": {
+        "path": "bundles/DocuArchiCore.bundle",
+        "sha256": "7d419130cf1177299238ff0044a16c95ffd93131d031c7a8944a7b05a13ff3c1"
+      },
+      "verification": {
+        "bundleVerified": true,
+        "importedIntoNewBareRepository": true,
+        "restoredHead": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+        "restoredTree": "205f6b53a24dec664c0fc2a841496059bdc52a7b",
+        "proofPath": ".tmp\\s485int-1793966973998\\traspaso-versionado\\verificacion-git\\DocuArchiCore.git",
+        "summary": "The bundle contains this ref:\na248a898bc514653c5c0e6563e628612adfd5f6c HEAD\nThe bundle requires this ref:\n73799db70a1b85a2ea342975cd805649dbbb47ef \nThe bundle uses this hash algorithm: sha1"
+      },
+      "changedFiles": [
+        "tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualContinuidadWorkflowTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualMotorWorkflowTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualCompositionTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualMySqlTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualPreparationTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs",
+        "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs"
+      ]
+    }
+  ],
+  "unchangedRepositories": [
+    {
+      "repo": "MiApp.DTOs",
+      "requiredHead": "373868c8d92629c67238296a0bacb7cfc364f2a6"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "requiredHead": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ],
+  "sourceValidation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-compatible.json",
+    "sha256": "93b15133068213d19a9d1b8d0ba8cb5602054b2403ef5159562d44eb5678e966"
+  },
+  "consumerFollowup": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-diagnostico-y-pruebas-get.json",
+    "sha256": "12d2b46eb566151a3e710a8163bdba3c49051c0bfa0763061bf019be87569fcc"
+  },
+  "documentSnapshot": "coordinacion/ contains current own-SCRUM documentation and OpenSpec separately from the Core test commits; review and commit explicitly before final publication. Local reports require context-specific revalidation.",
+  "exclusions": [
+    "Private appsettings and environment files",
+    "React repository files and fixes",
+    "Runtime business data and credentials",
+    "Shared checkout branches and indices",
+    "Automatic adoption, push, merge, Jira or IIS deployment"
+  ],
+  "files": [
+    {
+      "path": "bundles/DocuArchi.Api.bundle",
+      "bytes": 1008,
+      "sha256": "2de7f9958110a187af042546034e14392259b68ba4789fa464cca610ceaff8dc"
+    },
+    {
+      "path": "bundles/DocuArchiCore.bundle",
+      "bytes": 69048,
+      "sha256": "7d419130cf1177299238ff0044a16c95ffd93131d031c7a8944a7b05a13ff3c1"
+    },
+    {
+      "path": "bundles/MiApp.Models.bundle",
+      "bytes": 842,
+      "sha256": "65001a5214364adca22dda39d4b9183a10eb9da24f2eb823fcab4599218fc50c"
+    },
+    {
+      "path": "bundles/MiApp.Repository.bundle",
+      "bytes": 44304,
+      "sha256": "a82707803428e8ad10df756bf1390fa8ab9fb01052fad7ac1263e5b5d00f8b60"
+    },
+    {
+      "path": "bundles/MiApp.Services.bundle",
+      "bytes": 31552,
+      "sha256": "e60a712e0d42c2b9e606c874280bc0a47ade61b63efcfeeb0ba98495b1c3745c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/01-Resumen.md",
+      "bytes": 14611,
+      "sha256": "3873ee55d1d33ec03b27164510891c6c2693dbc2b68f7017085c43291994bdd6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/02-Modelo-De-Requerimientos.md",
+      "bytes": 31157,
+      "sha256": "0c2f2d5cc1447084fa26205fef6287924406a98d01b7487c0492d2a5c89ed3bc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/03-Cambios-Tecnicos.md",
+      "bytes": 9039,
+      "sha256": "e92f2715f4eaf2ed225a736b8430eee1e86210fbace154ebf272133931244de2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/04-Funciones.md",
+      "bytes": 267511,
+      "sha256": "0fccf167d101d9f6fe34451772175d3b1f7dd7abcefa243d938dec043d3a413c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/05-Contratos-Api.md",
+      "bytes": 8368,
+      "sha256": "1cbe1384b82d68d2702e67d5bff90006b9f771321ce0dbc26994d33d4c69cbc6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/06-Documento-Tecnico-Frontend.md",
+      "bytes": 1519,
+      "sha256": "a52ba0a09d0c26b0036e8bb878d5fe5cd0810a4c0b2348c1dbfa19c6b4c857db"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/07-Pruebas.md",
+      "bytes": 17259,
+      "sha256": "9cb25d0b89f6da37465c1ba91415c61164d38952168d65c4bdb9a432a5db0ab1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/08-Observabilidad.md",
+      "bytes": 4266,
+      "sha256": "c8cc1cda8f5122c4f9950032946549072d708c5572c358b67a769caf4b2ed0bf"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/09-Riesgos-Y-Compatibilidad.md",
+      "bytes": 7578,
+      "sha256": "7c972593ed4f41a53ee520258f676c6d83b98caca960cc4e6376521519cb34b6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/10-Ampliacion-Correcciones-Alta-Radicacion.md",
+      "bytes": 17070,
+      "sha256": "ce57a061c8ec744d79d77c7bd6f6e57a37c804772686243d10430d6a83e4b8ec"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/11-Auditoria-Regresion-Ampliacion.md",
+      "bytes": 13901,
+      "sha256": "64909b08685be849d1a3dd76838357c87518cf6355cb5861eccfbed18363bdf2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/12-Matriz-Marcadores-Y-Preparacion-E2E.md",
+      "bytes": 6038,
+      "sha256": "995dc0d9566b9cf2914e1cfd8a66120c1e88cd80d4c413566ecfd15a9cedd12a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/13-E2E-Real-Comparacion-Legacy.md",
+      "bytes": 8579,
+      "sha256": "780f229a74169f4cd684af977d30252f71162ecd9235cb6f2646a0ce62d997a7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/14-Auditoria-Tablas-Legacy-Vs-Moderno.md",
+      "bytes": 9308,
+      "sha256": "56f8a5791cab514da95eefdf135f475fa93b5e1d7acc74b493f7fcc77a30b4d4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/15-Correccion-Fecha-Auditoria-Legacy.md",
+      "bytes": 7004,
+      "sha256": "1a5fb00ffe109fd1debb86416a689b6e9af92f3351bfdbc5755e14adf0a92432"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/16-Dependencia-Marcador-Con-Terminacion.md",
+      "bytes": 7172,
+      "sha256": "d40a3c30c82e2a6190858a764014b067776845ea9c7cabcff606086814d6a129"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/17-E2E-Flujo-22-Factura-Contratacion-Servicio.md",
+      "bytes": 9266,
+      "sha256": "34a6decd53dfca4b50eff8637b28db2931153e18c6c226391f700e3d6f1b2e19"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/18-Comparacion-Confirmada-Legacy-0106-Vs-E2E-0105.md",
+      "bytes": 8674,
+      "sha256": "064257a7f98747cd4fc6a5d0e46f5e2ca5006cf897d812a74d6437486ccea0f1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/19-Revision-Regresion-Correcciones-Flujo-Y-Respuesta.md",
+      "bytes": 8325,
+      "sha256": "f60825771390b4adda43601206ec690c49f6f0ffc3aa187745de10eec8dfaa44"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/20-Correcciones-Nodo-Respuesta-Y-Marcador.md",
+      "bytes": 8043,
+      "sha256": "5590c9a97e65afc7a1c49fc8bbe367391795fb4fcf4b981b636f5445ea452299"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/21-E2E-Ruta-Sin-Flujo-Legacy-0108.md",
+      "bytes": 5955,
+      "sha256": "9cae42ecd70f0cc1ac6f702d070bd656d7f59726546a3db9f30ba7dfcc5a23fc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/22-E2E-Soporte-Documental-Legacy-0110.md",
+      "bytes": 12588,
+      "sha256": "fe81417e30a82af37e420a27f1987cfecd59292af35114bf3767a1b62594d736"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/23-Revision-Regresion-Politica-Soporte-Sin-Respuesta.md",
+      "bytes": 10527,
+      "sha256": "26833c83cb078876fb4f44597bcb8cd26bbfdbf3555adc0299a02f3f7d06b6cb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/24-Implementacion-Soporte-Sin-Solicitud-Respuesta.md",
+      "bytes": 9994,
+      "sha256": "549195162aee506c8d79fe110834d57930a5615bec0192cb8a326baaf0100803"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/25-Punto-Revision-Documental-Sin-Cierre-Automatico.md",
+      "bytes": 5114,
+      "sha256": "dd431d3e118fbd8acb0a7b7f573482e74d84286aad70dad20bb5896f3c2025eb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/26-Expediente-Relacionado-Obligatorio-Y-Validado.md",
+      "bytes": 9393,
+      "sha256": "03f08c5764e77eecf1c1d287969f96230b54eec063651716b07173ee1e8264ee"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/27-E2E-Real-Expediente-Obligatorio-295.md",
+      "bytes": 7151,
+      "sha256": "5edebccead13541494628370840423880b9d2f3c2f31097bcdced0183067127c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/28-Revision-Regresion-Continuidad-Workflow-Modalidad1.md",
+      "bytes": 9359,
+      "sha256": "84b0c5260b97de42f46525db27ae6fc27da4a78cbb5cf577dbd1c73040ac7dcb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/29-Implementacion-Traspaso-Automatico-Workflow.md",
+      "bytes": 9859,
+      "sha256": "d93d0effdf4e1dc2f18c280867ac43e00364dad4b7ca219adbded630f1fd0585"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/30-Plan-Radicacion-Relacionada-Y-E2E-Real.md",
+      "bytes": 11906,
+      "sha256": "d9edccaf30e0d54fc6b84c630549e00f0210966050cf47ad878332c5c15c9fff"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/31-Referencia-Legacy-Relacionado-0116.md",
+      "bytes": 4892,
+      "sha256": "6736320cf3233111d09bb544180c47af5f062477d59520332947f0a9a282be95"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/32-Implementacion-Y-E2E-Radicacion-Relacionada.md",
+      "bytes": 14765,
+      "sha256": "797d66dfc31e6c7db3d9e6ffd20735372359d359c74046ebca09dc6a217a9b9b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/33-Regresion-Final-E2E-Una-A-Una.md",
+      "bytes": 32260,
+      "sha256": "c60013d53b8b86e60609411d356d36c9365552ae1112d5addb7f9c62e1e9062b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/34-Revision-Integral-Y-Pendientes-De-Publicacion.md",
+      "bytes": 9919,
+      "sha256": "0bf1cb2a29f1642c7529def2ccac1f6e53faeae61dfd35d1609cae2ab4b3777c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md",
+      "bytes": 8674,
+      "sha256": "1d4ff268974c7828a1b1d29d7b1f94bd7d3b655ec41079208d5ab32032b06ea7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/36-E2E-Politica-Terminacion-Front-0128.md",
+      "bytes": 8855,
+      "sha256": "ceb479dd58e272cdf1e8c1b87fd35be5f77525c7f8e99ab91f8b85bbf886f9b0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/37-E2E-Transiciones-Front-0128-Tarea-1114.md",
+      "bytes": 7544,
+      "sha256": "c5c7238c4c56e1108d8adf27ec27c9ab64eb3d77a43e97ddb6e74acfdb1f4e46"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/38-E2E-Terminacion-Front-0128-Rechazo-Preparacion.md",
+      "bytes": 11078,
+      "sha256": "32060e7a9c4b86a9dbac89347d55528019f1c87cb025a8fa53cf73d5197f9f2b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/39-Rectificacion-Version-Probada-SCRUM487.md",
+      "bytes": 4548,
+      "sha256": "2ad09839323d4879ba02c6db10d152a488579b571754d84d60fe4f23c1f8b767"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/40-Viabilidad-Traspaso-SCRUM487-NET10.md",
+      "bytes": 5647,
+      "sha256": "bd8d321387b394ce7601852b5c4a6f51991984e7352866ffe3054dbaa5ea57c8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/41-Implementacion-Modalidad-Documental-Y-E2E-Nuevo.md",
+      "bytes": 12895,
+      "sha256": "c21ae35b25d3c40f5d57dcb81e270cb732164fe6ecd164db9a51077c208e0fb1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/42-E2E-Anexo-Expediente-647.md",
+      "bytes": 7909,
+      "sha256": "57d5f91692d1e1d36cc9d9b146c0adf4fdc562060030a4e551dc64c0b0079775"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/43-E2E-Relacionado-Radicado-0082.md",
+      "bytes": 8689,
+      "sha256": "2b358b6be42a4b2445de01eefdfcd9fc50aeef0271ac6e0e6ea70cf2398a7111"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/44-E2E-Ambos-Vinculos-Y-Matriz-Backend.md",
+      "bytes": 10157,
+      "sha256": "5231d281a807b639215f06ef71b18d69c1c14e777ce0c944233bf4b412808158"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/45-Revision-Final-Backend-RQ28.md",
+      "bytes": 7008,
+      "sha256": "e2e5db844f31d6d8db8a424b2fcb63547bcb9b2d5aa79850127a5d0c5ea8f2cc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/46-E2E-Negativa-Expediente-Obligatorio-RQ28.md",
+      "bytes": 5813,
+      "sha256": "eab055aa078890ee5c5ca3120f4c08c679d65a1f83e434ad7a6c628428bba028"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/47-Matriz-Negativa-Backend-RQ28.md",
+      "bytes": 10144,
+      "sha256": "34fba6608ecaf36c382ed0b4de50d2bd390dbe4e5c6cf0bc1619f558339f4d6e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/48-Revision-Incremental-Y-Preparacion-Publicacion.md",
+      "bytes": 5891,
+      "sha256": "43ccbb13910ed1e235ca2581006549cf64da42619d90b70afaab2634a28d4d0b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/49-Integracion-Compatible-Y-Paquete-QA.md",
+      "bytes": 6359,
+      "sha256": "8a3d97a3bffea7e2785bf1b633724c979d683be7e633117e0476b5fc64924871"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/50-Captura-302-Y-Bloqueo-Consumidor-React.md",
+      "bytes": 4617,
+      "sha256": "f541a46baa79573aaea16b2faea318ca9945db52a07cc4e7b47e80f0ad1b80da"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/51-Traspaso-Versionado-De-Commits.md",
+      "bytes": 4020,
+      "sha256": "1be49def431598dba7ff153a6ff9b5f61fb73f00a40c0274598414224c6a4bee"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/diagram-contract.json",
+      "bytes": 1035799,
+      "sha256": "b641a243fbebba54f7ab883eb5334914c202a0163c844cc6b5951be440266d64"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Diagramas/01-Casos-De-Uso.md",
+      "bytes": 1734,
+      "sha256": "70b9fb666d570a1b4023883c118eae057c4aea9d3d6d3ac96f9923afb795d56c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Diagramas/02-Secuencia.md",
+      "bytes": 18506,
+      "sha256": "a0aad1547f64c4b3a61e2f60a4861baba67a8145430ab10f02c8414e5b90d29e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Diagramas/03-Estados.md",
+      "bytes": 2780,
+      "sha256": "893622a07b7768890dd9f876b06f40954f862774cd392fa2fcbe422ca0cde185"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Diagramas/04-Clases.md",
+      "bytes": 4790,
+      "sha256": "5069e704f0e73ac02b502babba30e2dc6e86cd6d938804f2127cdd32d694bc2a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json",
+      "bytes": 6344,
+      "sha256": "46aa2503279a6524b53dbd8dfe0a9eb2f189727c5ecc55497976bb1b4026c376"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/aceptacion-manual-workflow-tarea-1102.json",
+      "bytes": 699,
+      "sha256": "18de58f1e4a248fe1f9d63a444352faca0d66c6f94b511b0556aee2fd9a2c90e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/aceptacion-usuario-relacionado-0118-rq27.json",
+      "bytes": 658,
+      "sha256": "b261aec3d5aaee7699daf4e08c714c031ce0e679c6ce4cb3658585ea3088a876"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/aclaracion-origen-referencia-flujo-22-2026-11-02.json",
+      "bytes": 977,
+      "sha256": "b872c26beb31a594b8107fcf17fe9a7c5eb5c6c1a3aee6d9b832d7178b9d6949"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ampliacion-alta-2026-11-01.json",
+      "bytes": 4784,
+      "sha256": "e95e1bb677912769b0c0722ebac1d8343f9d44ac9127b654c1fe725db8d811f0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/analisis-comparacion-positiva-2026-11-02.json",
+      "bytes": 8151,
+      "sha256": "0b93a771f148cc80fc3b926b35f0b254cc506e083228c0033771affdd3dc7d6c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/analisis-ruta-0108-vs-0109-2026-11-03.json",
+      "bytes": 5620,
+      "sha256": "002ba82bcb2825e6ffbd85af7b711cb1886458467b3369e8cfcef7c90e095b60"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/analisis-soporte-0110-vs-0111-2026-11-03.json",
+      "bytes": 9329,
+      "sha256": "63ce7f15a84a67b8cc8dba2f352584a97b1f25a4b3f14a89dee1fe59c1105a7f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/api-error-review-anterior-traspaso-2026-11-03.json",
+      "bytes": 16461,
+      "sha256": "4a6c731d55ddb7458404416106387fd0b14fbbfa4fea99637daa79558e425f4a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/architecture-review-alcance-original-2026-11-01.json",
+      "bytes": 26207,
+      "sha256": "70b2bab65308bcfd5028b27059c916a4703d22c672cf9c958a4a8b3bd18e6de2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/architecture-review-anterior-implementacion-rq27.json",
+      "bytes": 129908,
+      "sha256": "23e626894d3bcfac408c2b6e4a99cce91b1b416994e776cd44ecf04791d14443"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/architecture-review-antes-cierre-local-rq28.json",
+      "bytes": 150251,
+      "sha256": "e7702e98990c2fdf35b845b75b7012dd2492ef2ba54da2c6dd5042e9561eddd9"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/architecture-review-antes-retoma-rq28.json",
+      "bytes": 145641,
+      "sha256": "cebc979d53fb724ef5e3400aa580d517184cc3f731a88f9e9ee03488ef16f272"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-expediente-295-negativo-positivo-2026-11-03.cjs.txt",
+      "bytes": 15620,
+      "sha256": "c466c404e6debe8723f90546f2a751472611a8ed70a87c5febd36bb52cc03671"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-expediente-295-ruta-404-2026-11-03.cjs.txt",
+      "bytes": 15623,
+      "sha256": "ae682e681fb363559eee1b8dc54b3f5c9635b4a7066e93efc588b88026d67675"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-expediente-validacion-2026-11-03.cjs.txt",
+      "bytes": 7274,
+      "sha256": "159d841432d4c7e679a40b5d0607de8fbd387457228f8fc90cade266ddad89b6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-flujo-corregido-2026-11-03.cjs.txt",
+      "bytes": 18325,
+      "sha256": "9dd1b5cb5800b5eb5c6c9a221b24958a4f51402b3c7014c48049bdc7ac290e4f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-relacionados-corregido-rq27.cjs.txt",
+      "bytes": 18212,
+      "sha256": "6149bc8bc9b6bb7a21cfaf8de8075048f109c97ea5cd3322d73ee659c2438419"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-ruta-2026-11-03.cjs.txt",
+      "bytes": 19461,
+      "sha256": "2538264bfeecffb7cd6525f795573ee7e41f78b348c76b282d054e9d886261e0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-soporte-2026-11-03.cjs.txt",
+      "bytes": 19903,
+      "sha256": "0657a4db117f9336cfb46369fbf11afe61b3d920ba72db75e78e52ecbcb9cbe8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-soporte-ciclo-2026-11-03.cjs.txt",
+      "bytes": 9408,
+      "sha256": "0eb2743df052045f9755e224da1d3ce9d92d52eb3703dc12d72124be49881b4a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-soporte-pendiente-revision-2026-11-03.cjs.txt",
+      "bytes": 23404,
+      "sha256": "e6737aee4d2b4d90c365d49dddc0082cd167aab9b453ccb97e78e0e355ff3e7b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-soporte-sin-respuesta-2026-11-03.cjs.txt",
+      "bytes": 22158,
+      "sha256": "d256eb8c26abfc5cc583c09d9d6f03ab25ff9595e93993a65fcb25ac9dcb10d6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-e2e-traspaso-workflow-2026-11-03.cjs.txt",
+      "bytes": 10569,
+      "sha256": "4177280b5320696707a2ca625ec500f5b8b9c1f0ca40611b29fc2dff54f41669"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-liberacion-autorizada-0117-rq27.cjs.txt",
+      "bytes": 5263,
+      "sha256": "df1d85871c131b48fbcaadb41567ec09dfcab383ccc7d8af24a571508128bee1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-negativo-expediente-version-original.cjs.txt",
+      "bytes": 15144,
+      "sha256": "0b4f1ada9e33068352e46da289e708a5efea6a1abf32fe7259ba43777875b89d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/arnes-verificar-asignado-0113-2026-11-03.cjs.txt",
+      "bytes": 5774,
+      "sha256": "18af3b2cc0d7a90647180007a5c73c932d234794e88dc5822f8eeda7842a06f4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-fixture-0117-rq27.json",
+      "bytes": 893,
+      "sha256": "030f7ffbea8adb79bdd66db3c88ebf8b9d5791d0d248afc766b6c12153c55828"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion-borrador-2026-11-01-correccion-regresiones.json",
+      "bytes": 9380,
+      "sha256": "4cb4febf3e15891a7cec9861846f5352e5558b30febaf8ef8e7838e99ab1b4d5"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion-borrador-2026-11-01.json",
+      "bytes": 17686,
+      "sha256": "08f806a7498d007bb15469b4f2765ab5d7ce17809adc892e0474dcf8aff8abd3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/ejecutar.cjs.txt",
+      "bytes": 3978,
+      "sha256": "319a6ad615f1b541c51a95f5cfc5daac301c7bc5fc13999260a1411e2b0c7909"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/Modulo3PreservacionTests.cs.txt",
+      "bytes": 6951,
+      "sha256": "258a9d1eb9f781314a790a2d00cd76b1f147c5f922e0c353f54175f311ba30b5"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/preparar-auditoria-regresion.cjs.txt",
+      "bytes": 4500,
+      "sha256": "7d19c9ba340e1c7a0ca86f8d1d755709a2dfc98b62a2c5f8e2ee5111e113dc7d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion/Program.cs.txt",
+      "bytes": 1400,
+      "sha256": "225b74dcf30a524de35ce0f806f487ffe78a7a5a277ddef5a6de48293e68d77e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-tablas-legacy-vs-moderno-2026-11-02.json",
+      "bytes": 86725,
+      "sha256": "b3fb0d8649743a28ca2abe13115ac3daf2766d6b9fdb57f941219db8f408b277"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/autorizacion-liberacion-0117-rq27.json",
+      "bytes": 574,
+      "sha256": "b64381b67f45f7549d10db21ee8800d9c628ad3380738f27bd8ce109f381e0dc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/busqueda-consecutivo-real-2026-11-02.cs.txt",
+      "bytes": 1794,
+      "sha256": "ea6a801e1dc738f4dcdda23f124788190a1f73d25fa6626a78c3a4e5e38d60d2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/busqueda-consecutivo-real-2026-11-02.json",
+      "bytes": 598,
+      "sha256": "17e36def7eb5b17b26c322520b52b5a832ca97440a948ead8df158037e9aab94"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/candidato-compatible-diagram-contract.json",
+      "bytes": 736351,
+      "sha256": "ec49748ae615898aa41a29734f26a53084e43ce3f443459f56873b55164a88bb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/candidato-compatible-documentation-local.json",
+      "bytes": 6227,
+      "sha256": "c43aefd554b445b4764dc50ed32f4ed7d0400f043f0a13e9dccb419bafc82c06"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/candidato-compatible-revision-contexto.json",
+      "bytes": 2725,
+      "sha256": "5789a6a9516e92d6de92fa7acc217b8a1f876aafa214bde0dbfe2f073351ca09"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/clarificacion-tutelas-rq27.json",
+      "bytes": 335,
+      "sha256": "1ed39ed7ca397f14db138948dff30975df986fa91ae54083849ccc10cf8f8e34"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-columnas-0116-0118-rq27.json",
+      "bytes": 10001,
+      "sha256": "8e1e57a3bf00cfa2aefec4f511bcf7b117a0ce6a0d82244946e5f96122baa7cd"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-confirmada-0106-vs-0105-2026-11-02.json",
+      "bytes": 46372,
+      "sha256": "b1153fb97f68b0da61f4b025a13cf4a3bc5cd8d1b98ba42779e03207f7ed5ade"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/comparacion-runtime487-vs-post0128.json",
+      "bytes": 4009,
+      "sha256": "00bf8d054182656e1fbc7759c6da2446e116f87130fc3d49a7b1d464233363ee"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/compatibilidad-workflow-radicacion-version-fijada.log",
+      "bytes": 190899,
+      "sha256": "007e3e658161fc036bfa7fa3f0cb054f86d584ec491a4ad0a2c4ba6621c8cb04"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/compatibilidad-workflow-radicacion-version-fijada.trx",
+      "bytes": 1470066,
+      "sha256": "3c0ebdb656576425a086a1d43fe8ac3c4cd545611f7a8a513854dfa2410c152c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/configuracion-obligatoriedad-expediente-2026-11-03.json",
+      "bytes": 941,
+      "sha256": "2a0cbb3976815a54ff902dcb567290372cdf819b777aa7847dff396bd4468cd6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/contexto-comparable-retoma-2026-11-02.json",
+      "bytes": 2926,
+      "sha256": "dafb853432ece5c9e45149f75f05910c14084e4d729abdc6bd905ef018182451"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/contraste-solicitud-vs-respuesta-final-2026-11-03.json",
+      "bytes": 1606,
+      "sha256": "4907b3d31bab50c7538b47d27328987fc58d1814adbd1f1feeece08d3776d226"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/contraste-soporte-sin-respuesta-2026-11-03.json",
+      "bytes": 1117,
+      "sha256": "47f667c00d8da018eae2da8ef74e5318a970df05cb4c61df42c8611f36a6beb4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/correccion-fecha-auditoria-2026-11-02.json",
+      "bytes": 3836,
+      "sha256": "cd76beed70cef062ea6174b2cb4a04687dec1b87c8e72093389afd33c0b05811"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/correcciones-nodo-respuesta-marcador-2026-11-03.json",
+      "bytes": 95035,
+      "sha256": "0ddfd8323bbad448f3729522b01a605cc7296c18fb0225ee04f3e3a5874e844f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/delimitacion-alcance-traspaso-workflow-2026-11-03.json",
+      "bytes": 1402,
+      "sha256": "af1c1f8c5427b26b2766fb63ac2dcc8dec73882e2bfa5e42dadc91d2115c69db"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-e2e-flujo-22-2026-11-02.json",
+      "bytes": 8546,
+      "sha256": "be1e6586432362cb65a6d5aad33ae4d6fae2db7222c8978e3407fd554006e2a4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/diagnostico-preparacion-tarea-1114-solo-lectura.json",
+      "bytes": 1952,
+      "sha256": "1bb05f39952df4fc4f9981d6f885720be9cfc4718c800616fbf1e8fdc63044ea"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-arranque-eventlog-bloqueado-2026-11-03.json",
+      "bytes": 4732,
+      "sha256": "dbbf6b5a242284ad58fe812e0f7c1634480e07425409414820a265e2bb340170"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-base-local-actual.json",
+      "bytes": 3238,
+      "sha256": "caeb3d0ed2045146cdc9e7273a94c9047763ee76df7e3411c9320c8b575e0ef2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-comparable-negativos-2026-11-02.json",
+      "bytes": 6239,
+      "sha256": "037e32702b8b88d5012be6dbb4e27a2b6c73e43ffd1f021a25d826b640089796"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-expediente-295-preparacion-ruta-404-2026-11-03.json",
+      "bytes": 4828,
+      "sha256": "a6d4821f2344d1eb4896ad682790a979ac4af1a33c1f9d58dc88a1052fc2971d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-fecha-auditoria-completa-2026-11-02.json",
+      "bytes": 16586,
+      "sha256": "b08d480b24b4a11033a3c54875363cb4742fa21f52fc9b2465cdca82eb2f9c8d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-fecha-auditoria-intento-sandbox-2026-11-02.json",
+      "bytes": 5512,
+      "sha256": "4f308b44f518f7a04c579cbbfbe4fc39504d540842e297706f5ff058d6221c4e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-flujo-22-alta-fallida-2026-11-02.json",
+      "bytes": 4661,
+      "sha256": "50bbd015d1a48ddfe1ba71fa60b2bb1da4e4d4e86fb8682207fe987e41d67714"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-flujo-22-inspeccion-2026-11-02.json",
+      "bytes": 15454,
+      "sha256": "2b924658315740ff37ffb97e0735f4161d442a682a2fb9adbf550311c856b2dd"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-positivo-comparacion-2026-11-02.json",
+      "bytes": 18044,
+      "sha256": "f9fd21715a4ccd2f4186401ee3b3957811c70b8a736c4aa622c07081bb5fadb3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-precondiciones.json",
+      "bytes": 845,
+      "sha256": "fb7edd2e2bdec1960a03adf880898fa0eaea44610b79765a001c6c66597e0742"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-expediente-295-negativo-positivo-2026-11-03.json",
+      "bytes": 8232,
+      "sha256": "1a72e789dc0b7dd3325f4fd8975d0f63327ed160784e251b1effcbb70781b840"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-expediente-validacion-2026-11-03.json",
+      "bytes": 6240,
+      "sha256": "2f13b0db37734d1f37872d498aa2f122f433c1a1cb3269a9bc505d5b74d2124c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-flujo-corregido-2026-11-03.json",
+      "bytes": 16103,
+      "sha256": "4de03aaa16778a79de120f83808bd88ad226332deb4b52d86b5670e3cf6d48fe"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-relacionados-0118-rq27.json",
+      "bytes": 10254,
+      "sha256": "bc093d8bdc79830e726304161e1c29b914f18f4e70b5f016789f32552b79f43b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-ruta-0108-vs-0109-2026-11-03.json",
+      "bytes": 16692,
+      "sha256": "eea1904bf9d129e2ab79605e7faec666d7fc4a62bd3a74bbd7f27874506e523a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-soporte-0110-vs-0111-2026-11-03.json",
+      "bytes": 17551,
+      "sha256": "ab6147eb355aaabe0172e618f06b0e58c09539a78b0fbda9eedf1261a2314948"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-traspaso-workflow-0115-2026-11-03.json",
+      "bytes": 4089,
+      "sha256": "e846f933e3e1bd2cc3256f3433111dc0779c2ab12d9cf3bb035e796e8dee64a9"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-relacionados-0117-entrada-incorrecta-rq27.json",
+      "bytes": 7718,
+      "sha256": "3a2422c1d2dbda5304e1aab0c992a179d83757a1cca490684b2e8768b9ee47c7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-relacionados-rechazo-placa-rq27.json",
+      "bytes": 3957,
+      "sha256": "f9a8500ca203bf2846971c2aa9c968e4e8942a77a73033b351efae3a1b7c0f36"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-pendiente-revision-2026-11-03.json",
+      "bytes": 14415,
+      "sha256": "631bccbf678a3700adc5ae9a32748cf2788ff05af1e57ca9a0808d25648bf9e1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-sin-respuesta-alta-2026-11-03.json",
+      "bytes": 14364,
+      "sha256": "f04ad8587f0132fc2e13a27fa08e67fea7b2143271501d0d8e6385cc92a8d889"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-soporte-sin-respuesta-ciclo-2026-11-03.json",
+      "bytes": 6042,
+      "sha256": "9fb59a0bba04ebc6ab8b048a5e0f713a9da58973a0f0c6d9d7f5b9c96bcc2348"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ejecutar-mysql-correcciones-2026-11-03.cjs.txt",
+      "bytes": 1686,
+      "sha256": "dd5dc27a8f3970af01f93b3670b43303210bd607605be9198d0ede918fbc1d32"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ejecutar-mysql-expediente-2026-11-03.cjs.txt",
+      "bytes": 1769,
+      "sha256": "dc35724b824036a1d43acd3a5d106737df1260cf70eb260aec5027e3cab44b56"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ejecutar-mysql-soporte-sin-respuesta-2026-11-03.cjs.txt",
+      "bytes": 1690,
+      "sha256": "746237be6f86542a9a10a6a89c766f2bce412bd75b1def58238c8f30745855fe"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ejecutar-simulacion-politica-soporte-2026-11-03.cjs.txt",
+      "bytes": 1423,
+      "sha256": "3dd934503cf23c171d6d3ef583fed147eefdc97e180a74ddb43d4c4a6c664342"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/esquema-relaciones-inspeccion-previa-rq27.json",
+      "bytes": 2065,
+      "sha256": "46921a97121b67c46d6d402fd8f09c68c73d83ad454da8b15ba01f4853ecff43"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/estados-finales-0117-0118-rq27.json",
+      "bytes": 414,
+      "sha256": "34d53922e9a7bba7f4ade2c7ad97394119ae718801772fea58369b467c8b5ab2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/expediente-obligatorio-implementado-2026-11-03.json",
+      "bytes": 92450,
+      "sha256": "70a6c22c71272367351a885d47824647257b66a5d99a29be81980e6613318644"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/ExpedienteRelacionadoRadicacionMySqlTests-inactivo-http.cs.txt",
+      "bytes": 8691,
+      "sha256": "aa1d341273f530e354f9da164bde9a118437309c75943c9d6045e8e62e1680f6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/flujo-primera-ejecucion-2026-11-02.cjs.txt",
+      "bytes": 14508,
+      "sha256": "c4a52ff1816e9ee6774d9f83ec2f69218371dd35e87551adaae252a13c7e6da2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/implementacion-relacionados-rq27.json",
+      "bytes": 16005,
+      "sha256": "c083358416c73dcb5757dd724a3bc6d9ac4054b845e88726b200b1268f6f6f10"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/implementacion-soporte-sin-respuesta-2026-11-03.json",
+      "bytes": 82626,
+      "sha256": "421a5cec6c8fb322bd94e5f916aff11296f13a5780907e0b5af63e0c09b44003"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/implementacion-traspaso-workflow-2026-11-03.json",
+      "bytes": 10319,
+      "sha256": "37d02cc2beb4421a876706d9d17d4e4844005fe622889a17ae30640e94050a6d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legado-y-procedencia.md",
+      "bytes": 2275,
+      "sha256": "b6740ae3ade0b624577af2d235e5cbf12c3383a17d10fd0c9d1b3f8d8a448f42"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-ampliacion-2026-11-02.json",
+      "bytes": 27202,
+      "sha256": "f2ab51bf8e8cdcdc00539b409cc5c170bec3ef0e5f572ca5b09606ef440ef33a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-correcciones-flujo-2026-11-03.json",
+      "bytes": 28594,
+      "sha256": "5a45ef8f539793ed1c59ee6518a3dce528907b9e8da77d500c5b70be9500d02f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-expediente-2026-11-03.json",
+      "bytes": 32070,
+      "sha256": "5e1cec361051f6b25c4b4b611c64f1afb329c34befc3c993ad6c0ac463deae31"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-fecha-auditoria-2026-11-02.json",
+      "bytes": 27202,
+      "sha256": "2210bf4f2aeaf716774178702ae11a6937c51c1618582c0c1bb628c02a649369"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-relacionados-rq27.json",
+      "bytes": 43832,
+      "sha256": "ba75ac2cc8b4f30ac879fdd943051b08c0f21902a244570a81954badf0b6e31d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-soporte-sin-respuesta-2026-11-03.json",
+      "bytes": 29807,
+      "sha256": "cabddd52936076f118085188ac49dbc733e1be39a18672c5ff0916476fa37e5a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/legibilidad-traspaso-workflow-2026-11-03.json",
+      "bytes": 39452,
+      "sha256": "bbc0814f2fb26bcf6f0a5f56e21f61a66160eb1887e5f5298943877632fcae79"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/liberacion-autorizada-0117-rq27.json",
+      "bytes": 596,
+      "sha256": "b7d14993b4dc370c14d87fc151b1f95e67c4b5e072aa434bd977290b4149108c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/matriz-marcadores-retoma-2026-11-02.json",
+      "bytes": 3304,
+      "sha256": "8c9f0eb2d4cc5e5c97f6bd187b0a21e65e9a27bb28a05522f9c0ce7feecc05ac"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/multi-repo-context-anterior.md",
+      "bytes": 51210,
+      "sha256": "649b92bf4fc689fe8c90211b54822b4b6674db8afc79a33059e68bf144a7cf0d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/multi-repo-context-preimplementacion.md",
+      "bytes": 51624,
+      "sha256": "baddfc04804b4cbca866dcd79d554a3650e62f34356a9cfbe4934c0fb57f35ed"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/nuevo-soporte-pendiente-revision-2026-11-03.json",
+      "bytes": 2070,
+      "sha256": "cb9bc475f96c2abf8aeae89176a96e01154402c084329d7f7252916b584f7df1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/plan-modalidad-rq28-validacion-local.json",
+      "bytes": 7384,
+      "sha256": "f50432a3374585cfb51a1ea697b559af222c1bd57043537d2714ac67bd0db699"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/plan-radicacion-relacionada-inicial-rq27.json",
+      "bytes": 7680,
+      "sha256": "112795d23509748afe950da3a3596b10e5e6fee5f0cee49a3c59a2c1e53921b6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/plan-radicacion-relacionada-rq27.json",
+      "bytes": 8152,
+      "sha256": "0e08e40fd9d987b02902adea577d72d110c3d58bfbb2025e6a3a8d0e9129df8f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-continuacion-flujo.json",
+      "bytes": 1348,
+      "sha256": "6e013011b3bd8d3ea0f0abb502d839694d10ad67154d874840526be01ed6fc99"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-diagnostico-arnes.cjs.txt",
+      "bytes": 5322,
+      "sha256": "e342d7c77c773a3b46b4375c9df8204adf79f09a819e702cda6ce8d31589f1ca"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-diagnostico-y-pruebas-get.json",
+      "bytes": 3952,
+      "sha256": "12d2b46eb566151a3e710a8163bdba3c49051c0bfa0763061bf019be87569fcc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-documentacion-local-final.json",
+      "bytes": 33020,
+      "sha256": "62fb462887030f64109d4a42a72b2b25be02edbead7dec6bdbd8ad29cafed115"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-respuesta-aportada-usuario.json",
+      "bytes": 1313,
+      "sha256": "0601e82561ce4ab91ea2172d05f65512c5cd1f9909761983fca280fed258919b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-get-verificacion-focal.log",
+      "bytes": 1228,
+      "sha256": "81a7600c7748a637e8b301087b9ef28e62d082bb25fea015ded397c23b532e54"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-get-verificacion-focal.trx",
+      "bytes": 22967,
+      "sha256": "6e815cce90b1a4cd48f858fd3eba48b1192f241e59fd9dd89405dedb2dd054ee"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-terminacion-2600496700128-e2e-real.json",
+      "bytes": 6958,
+      "sha256": "2589ba2020465de4d05e034045d8a65bae945ab5f10c4d3349a8f712efec90e1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-terminacion-2600496700128-intento-arranque.json",
+      "bytes": 2041,
+      "sha256": "f762f50b2705ab8d022dc4b4a0ab1d02efe19683a1d1a0e0a91db10f2e2f024d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/preparacion-entrada-positiva-2026-11-02.cjs.txt",
+      "bytes": 2072,
+      "sha256": "c04c737c072c8d60265bb9b36740c47abf4bc9f545dcfd26fc93083beb5919eb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/Preparar-Referencias-Documentales.ps1",
+      "bytes": 1838,
+      "sha256": "3b37ac6471c8c77e87ba12e43b71bd4d9f4f99a9c1725192ee2440093f196864"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/pruebas-finales-sanitizadas.json",
+      "bytes": 38455,
+      "sha256": "f5f2c948f9e2ceae09344c3e759d357b92044e95eeefeec10eb2951b86816b9d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rechazo-cierre-sin-confirmacion-2026-11-03.json",
+      "bytes": 544,
+      "sha256": "23117401222c1d6ce16aa76b3b9a44380aa9c543187067c4bcd472f132b6cd02"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rectificacion-placa-2026-11-02.json",
+      "bytes": 3015,
+      "sha256": "74bb2eb7f65cbb31f671f432bcec1fc00c0c5fd235b7274c0a326fff13a08326"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/referencia-legacy-relacionado-0116.json",
+      "bytes": 3724,
+      "sha256": "6014779203faff0e20f3a663dc891b67f3404ef66f9d833b0df64689fae92735"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regla-soporte-sin-solicitud-confirmada-2026-11-03.json",
+      "bytes": 1567,
+      "sha256": "6d2c54dee744cbb81c7c2240fad2ee1540e28541e7c774ca70ee2e7229c4a3f4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-aceptacion-usuario.json",
+      "bytes": 979,
+      "sha256": "f5df9b4fd1054dc048c592539626aa756d4c1ddff26534777f2e948e9c648cfe"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-comparacion-columnas.json",
+      "bytes": 6518,
+      "sha256": "efe8e1947c9d96ac95c22f23303bfd784cb7ca3e29388edac8a91ce004267661"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-flujo-e2e-real.json",
+      "bytes": 12004,
+      "sha256": "43190412f327e01dd87c1132718affd6c16bd61262bbbf668dd315d844752857"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-01-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "e183bf5e751c3e1fa404842ef0bbddc82b38ba70b899e2ff3ee7bf29dbba126b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-aceptacion-usuario.json",
+      "bytes": 986,
+      "sha256": "d05db3464ace35a43d38552be70e8559ca6f78624cec716af2c60545a84a5225"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-aceptacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "00020a53560d7c1f131e4b10eb1ad38b0fd7a71cff4db03e425899fabc7669d0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-ruta-comparacion-columnas.json",
+      "bytes": 6754,
+      "sha256": "371a1b2c42169b94aab4849fd016d75cc0fb1c688111a8aa3d6142ee6e0c9f44"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-ruta-e2e-real.json",
+      "bytes": 11842,
+      "sha256": "5a3a92b67ebd8b442159c4d62415ccc1401556fa6659a222fcc668361606f7a7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-02-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "1a53855587971c448a089abaa08b8b64ebe081d8d23a39e535a0e16eea296f8f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-aceptacion-usuario.json",
+      "bytes": 623,
+      "sha256": "c83384bb5ada03f9cf153994a78075ffa34f1629008063c7c5b9470caf9ea2bb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-aceptacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "a09e450e328e888d73b5eee05b62ebe8b12d3dd17192f16e23bfb7bd619ce294"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "2c4c927b22c06c8e52b3703add2b95f99c530d8e9dd94f062549d61298274385"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-workflow-comparacion-columnas.json",
+      "bytes": 11693,
+      "sha256": "b27aa32059d51a3cbe6df0688e06ff2a8a756b20121118fb7f8453b2eb551407"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-03-workflow-e2e-real.json",
+      "bytes": 11221,
+      "sha256": "53d57a6c7c646e585307e4a4014f558a2bde221a73f0a5c620eb45f403adfdfd"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-aceptacion-usuario.json",
+      "bytes": 624,
+      "sha256": "4de017d00aba0400d3f4b8babcae32585b0254d019e34b3b9d5468aa555e9828"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-aceptacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "75a77d0070b13cad696482316b4d79058c1ab5a48854d4c53b1bab8ede252753"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-soporte-comparacion-columnas.json",
+      "bytes": 5734,
+      "sha256": "a8a9e017ee2e9167fcec1baf86a46462d135f0fedd2d1a2c3d0111ff3a4fcf9a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-soporte-e2e-real.json",
+      "bytes": 11672,
+      "sha256": "2ade3ed3c761d3e4d95cdadccdc78bebf4404bceb339ee9a3b209bdb70b5121b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-04-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "9f9f0575bc9d7beb132cfbbc1b92023097c02e71001cc0ea9329c220c831fee3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-aceptacion-usuario.json",
+      "bytes": 1116,
+      "sha256": "7b774f1622e0d3e4ade1c33505b292def7e20222099603313d77a2680824de39"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-aceptacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "f72681f33ff48855bd0a41062e40498903076c800ac973ef161019708b3c980f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-expediente-comparacion-columnas.json",
+      "bytes": 8237,
+      "sha256": "649c21cbe1456d134ec676f5fe4491f28a76bf7a7daba0a8ef7aa73a95a1b757"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-expediente-e2e-real.json",
+      "bytes": 12763,
+      "sha256": "ad9c4768e8dde9382d6ea161e6b8b4d23db11d5f92051a52a02d11984220d293"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "1db3bbb726439e64d4bdd3f9f45bf9ebb3c1eb2165552a9b34258f50774c37d3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-aceptacion-usuario.json",
+      "bytes": 1064,
+      "sha256": "d75ce2ff3c2270600f5c4bf399e114900abffe5072d703b3331927fa61bfddf8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-aceptacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "6abfee1bcaa40dbcab9f5351a7c1cba391d27c22ae384a62612de3bef67cb82a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-relacionado-comparacion-columnas.json",
+      "bytes": 15618,
+      "sha256": "73ffd196f103d30d32b6b7c9342eab5dc6ef0533dc52d0e94bec9111333cf20f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-relacionado-e2e-real.json",
+      "bytes": 14748,
+      "sha256": "e21050dd94d8defddbc4e5ebffde6be88c415f97dd9f7cab6ba40d162d32c42c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "5eb7d7582f8318c7f425319fc156f74118486f6cdd2ecaa7f58fb4b5139bee8e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-verificacion-delegada.json",
+      "bytes": 3321,
+      "sha256": "dd867454f0190297d7669dab746ac5fa46504a3f859b53e29b6e458fe94d9738"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-06-verificacion-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "fb4e043564d663618a0f4a1641dc97c8a4d2d083bbddd054aae5c46f4a3e0fa9"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-arnes-normal.cjs.txt",
+      "bytes": 17375,
+      "sha256": "7cedf6862568fd027a8618bb9fe2f40974c8cae918afd84521b27960a16de9c7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-continuidad-autorizada.json",
+      "bytes": 573,
+      "sha256": "d418459bb852e099761c89a4c6c7ac1b4e5a0d6b33b4a35847152dfdf2772668"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-normal-comparacion-columnas.json",
+      "bytes": 11353,
+      "sha256": "f6dd8fa0722c499fb7f57d19d22548f84a156e4e3b565d6a5464b5200e50cf73"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-normal-e2e-real.json",
+      "bytes": 11486,
+      "sha256": "b668071a91d71f90eb4044c3d0e822d9dcb8c4c5a9eae5aa528307e0b5893804"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-07-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "c20ad1000801cd4719a3b182c28986fd5879531a3f6c7664680a315d7613ad98"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-aceptacion-usuario.json",
+      "bytes": 814,
+      "sha256": "48918e5b87a941f0826c040170c7baff6871da06fb9ef32b53daf3fa39775212"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-arnes-pendiente-retoma.cjs.txt",
+      "bytes": 14099,
+      "sha256": "788974e2295041ad23b67c2eb20d53c6e519e0f953228cd25416d2b4d29c4897"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-pendiente-retoma-comparacion.json",
+      "bytes": 4303,
+      "sha256": "80ff3314de1345b6ba333e296e2504ff601f8a3ebfd16d9d231881b76d699ebd"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-pendiente-retoma-e2e-real.json",
+      "bytes": 10565,
+      "sha256": "877c50d763774a13c33270270905e2f8534cfc33afec9c8740f5057e2743deaf"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-08-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "c10f42b40d2cb466a70f12b70912816e7fc2519f677041fa72c7da2df04632cc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-revision-integral-validacion-documental.json",
+      "bytes": 27189,
+      "sha256": "5c7a46f642bddba0757298a99dd9f43a4c8dafe8c68ecba348a13ab7d8345328"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-ronda-aprobada-validacion-documental.json",
+      "bytes": 26876,
+      "sha256": "11281e96eb029d1c48cc37b56a871aa3a58727947a55508be23ce4c86f4aa0c3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-ronda-aprobada.json",
+      "bytes": 5112,
+      "sha256": "b0f7c9486c1a89019a34ea49db86a2681906231f3bd09c1fcb4e81112c3041c4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-focal-rq27.trx",
+      "bytes": 63752,
+      "sha256": "bffe23b2088373e6898a14889b39fa9c8f1a967c29e76e6b461612fdb29eb098"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-mysql-rq27.trx",
+      "bytes": 11134,
+      "sha256": "a9532beaddb2e3a339209738e576aff80e6fd6e3fc82310379a29b2c276965cf"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-rechazo-placa-sin-escrituras-rq27.json",
+      "bytes": 404,
+      "sha256": "4bc6ee25db03cc9800b54d3f03be6bb2075578b5fac1bb86c523920713aa90c6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-regresion-mysql-anterior-rq27.trx",
+      "bytes": 43840,
+      "sha256": "b487b3e5fa27429dcc3ea564a20f1ed1fa2631480b9371da692bc0d88d3ae138"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-regresion-rq27.trx",
+      "bytes": 525749,
+      "sha256": "cfe233a4eff89b23a64e9a3b75a3f9a6526a611b32a9e76f7d55d7a6eab30a9b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/relacionados-rojo-mysql-rq27.trx",
+      "bytes": 9134,
+      "sha256": "31f6b664beb2b1c57d9f8ca736580ecdf752eaccdece44d9842947e1e4db8a22"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-marcador-verificado-2026-11-05.json",
+      "bytes": 19988,
+      "sha256": "22eaea0a856275377e142f67219dea38e0e78cc98f36b18a3b0f71483393ed19"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-22-4-preparacion-2026-11-05.trx",
+      "bytes": 103944,
+      "sha256": "2a35132231392e977b35219b56b0c03f813842d222e768c0627da0586c6e955e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-30-1-configuracion-2026-11-05.json",
+      "bytes": 2876,
+      "sha256": "f0ffcb2b8af90f3ab2b6de165cbc6963b944f4c5af9ec103f75998556697d532"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/retoma-e2e-intentos-2026-11-02.json",
+      "bytes": 1132,
+      "sha256": "61a1ebf34fc3f9138749875146233387688efe7623fa52ef95192f4a3dd6d2fa"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-estado-global-anterior.json",
+      "bytes": 5692,
+      "sha256": "d1e9bd2d59ad3f55c8cba96db394678fa7f9828b89f2c5e33d54b990610f002e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-jira-scrum487.json",
+      "bytes": 417,
+      "sha256": "08e3f6a0a889bb9db2317d2dc29b8cce90b1f196d59377ed8334ba62eeba9540"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-legibilidad-verificada.json",
+      "bytes": 43832,
+      "sha256": "ba75ac2cc8b4f30ac879fdd943051b08c0f21902a244570a81954badf0b6e31d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-matriz-tipo-tramite1.json",
+      "bytes": 35157,
+      "sha256": "547329f01a1f8c57e74a3b9ddd01a9a960d5ba55042832f921900f293268cfeb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-posterior-ronda-e2e.json",
+      "bytes": 49534,
+      "sha256": "2816e66a2d562a0d08fe996c57f860f2b7e0fac6d7407d688f88a5760e88edce"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-integral-pruebas-focales.json",
+      "bytes": 11103,
+      "sha256": "2c8bb4ca7038782e608d5de7c859e585a1bacc9f4ccf13bde9fe253819884f20"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-regresion-continuidad-workflow-modalidad1-2026-11-03.json",
+      "bytes": 8131,
+      "sha256": "37fea15ec53e4ee614eeea10e1e6bcde00d1aa85267cff1b3fc5af62ec2da2cb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-regresion-politica-soporte-2026-11-03.json",
+      "bytes": 7577,
+      "sha256": "979098823c76e8f3aca24b7cb67150d28d71523b8b0cf9e506c14b9aa6914daf"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-riesgo-regresion-correcciones-flujo-2026-11-02.json",
+      "bytes": 60761,
+      "sha256": "c8af0ec280ad30dbf6cb5ec66ccf0a734aa474ca52aaab5f9a45d5dd678442ca"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-semantica-ampliacion-2026-11-02.json",
+      "bytes": 41889,
+      "sha256": "eb6cd1b3aa5f0d8b2460f7d862d81b25e93c462ac4352f8efcf30c20fce6525d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/revision-semantica-legibilidad.json",
+      "bytes": 6113,
+      "sha256": "589f3f6cc6080d07b8861daf0f03c0bce07b980ad3ba7c2f47ffe310329cae40"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-api-error-review-anterior-aislado.json",
+      "bytes": 14524,
+      "sha256": "4228b1f419dd99b28a87da9ccfdf439be4dc457413cd88648755ad00a3775da3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-campos-dinamicos-placa-corregida.trx",
+      "bytes": 46124,
+      "sha256": "93db466f2f96d663a36db4ff49534c8cfa1ce07479e1c7c41bc30ba00b2b1241"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-campos-dinamicos-placa.trx",
+      "bytes": 47951,
+      "sha256": "b894b07d9968f548d24dfead66c6406a3773e04124fbe0ed85bfd8f7b1f1fa70"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-checkpoints-aislados.json",
+      "bytes": 6895,
+      "sha256": "b0ee4e717e96c2e0fd626bed9c7ba291ff5a3331a7760dff83b9c6b1c34a717d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-revision-incremental.json",
+      "bytes": 2995,
+      "sha256": "bdaea21169d7794945e69f2436b008ed290a660004560a306e719de7c642db10"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-cierre-tecnico-matriz.json",
+      "bytes": 7344,
+      "sha256": "a8f1d98d02c11b58f869dbff5a9ec4c785d71d2e7476aed7ffcb41d1576ddffa"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-correccion-failure.json",
+      "bytes": 4110,
+      "sha256": "4e7402bdb9e075491a697a235190c13bc1ea82b1b5a08451e87b1d2de2dc4130"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-candidato-compatible.json",
+      "bytes": 37058,
+      "sha256": "b227305dc1a434cc98f77ab2b2389cd6ab49e26d1fc0f29acd2d96fd4db6ded2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-candidato-repo-map.json",
+      "bytes": 932,
+      "sha256": "d4aa4a10013e8020c233a7bce5f347ad9f3615740cd29fd05f90a29d8e0e70d3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-cierre-frontend-externo.json",
+      "bytes": 31777,
+      "sha256": "335c4440483d81255c79ca75f2498988493c0d9b5d9c2720825fd2f7c10841a3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-compatible-contextos.json",
+      "bytes": 1776,
+      "sha256": "94dbcc543b833669dc83c412b10572a6ea4faef3d081f595217fd16aa5c4e3e3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-correccion-failure-intento-inicial.json",
+      "bytes": 465,
+      "sha256": "3d42b0cbc8d47e01e85249ce8ca37bc82807a9947337ae72e1e22d2f0d960cfb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-fallo-mermaid-corregido.json",
+      "bytes": 1124,
+      "sha256": "f59b6d4bcacff18dc129dc936c6a7c02440be9ffe13ce4ff18b5b2b9c63f1719"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-inactivo-sql.json",
+      "bytes": 31777,
+      "sha256": "2ed8edb18f5521da5aa0e723239d3547f4f2c58d96a84cbfae6a09eb3440035e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-integracion-aislada-final.json",
+      "bytes": 32091,
+      "sha256": "a35f52c21d107ebd61251e840aa0806955b59f0d2ed634038f1024dcffaeb61e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-integracion-aislada.json",
+      "bytes": 32091,
+      "sha256": "a93136d6cbfdaa36a7c32f96eb5ed2d26f0769716c7a0c23cafc2829c482aab4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-local-final.json",
+      "bytes": 31173,
+      "sha256": "0a3b46ec34ad29dcad0c7471c95446c1994f03eab7297204c01d55cbae212cb4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-matriz-negativa.json",
+      "bytes": 31777,
+      "sha256": "72b7c44f1e2e855e036863d62c85c001ca98b4444de5ef2532bf5e307a7a902e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-primaria-compatible-final.json",
+      "bytes": 32394,
+      "sha256": "e83d157e7ccb275daa25f462f775ca2769390760542f4582be8d8475e4a90926"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-retoma-negativa.json",
+      "bytes": 31481,
+      "sha256": "f35842cdce6e09bc9fad3049a7f90fbdb77c3baabd9b37468cae1c261c8f8a5e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-tras-corregir-failure.json",
+      "bytes": 31481,
+      "sha256": "ef42c754403e2c1f1acb6981277b12ae0f02a6e76750d4d426f2b402e872441b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-intencion-completada.json",
+      "bytes": 692,
+      "sha256": "5c9b294e685ee588b49b37fa5f0a2fee2d503391980cc561852eec38fec96e06"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-nuevo.json",
+      "bytes": 7431,
+      "sha256": "fbaeb42765cf49f9357deeae76f732b0528b3a656ed26855202b5044ffbfbd78"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-pendiente-verificado.json",
+      "bytes": 1390,
+      "sha256": "1b8282fa4b8e183b75a27de1cb1d07279888a505c5a28c4521a2c89f27f359e2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-reenvio-bloqueado.json",
+      "bytes": 436,
+      "sha256": "a47c24dcec71e9bd60df0b12b80324b0c4d4fa30f7da41b41d0330867d26dda1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-anexo.json",
+      "bytes": 7504,
+      "sha256": "68950904698fd7d8adfd8cb40c1201bb2be3ff351471a8c9a5be94c4db500bfd"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-autorizacion.json",
+      "bytes": 566,
+      "sha256": "cfd74c93d77e79b536e06398ab42b399f471ef6f280a0db498a9f304f6a59b31"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-contraste-entrada-persistencia.json",
+      "bytes": 1655,
+      "sha256": "64b11e0b90c17d7f921f19e633b29a660c8caee19dbb5fdbe18723287c7b0cd0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-intencion-completada.json",
+      "bytes": 692,
+      "sha256": "fc9fdb7df2f5a8807337a722c0e1c05206532a2a20378983663320a11fe14287"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-pendiente-verificado.json",
+      "bytes": 1466,
+      "sha256": "d8d2797cc515a32f2e16db681cedfc83d87a5ee2462f81db3e14b07df6fe9fea"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-preflight-anexo.json",
+      "bytes": 2953,
+      "sha256": "e1b1e582a7da9431f2640c07ad71abda10f19919e9d2eedb267c5c0850ef174e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-reenvio-bloqueado.json",
+      "bytes": 436,
+      "sha256": "cdd95677b9a80e6e1f0d2b59aec6c57f9fe37bbb4faf09d229ab539432150ed9"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-resumen.json",
+      "bytes": 3145,
+      "sha256": "7b77a2e56b897a7aea76cb13bee1f4e56a7d0afb7c30a2d0584771d359276b2a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-autorizacion.json",
+      "bytes": 617,
+      "sha256": "e89fa66b24a188290d0e9cb6ef8f582d17edf5b09b67940f110b7584cf1018ea"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-contraste-entrada-persistencia.json",
+      "bytes": 2516,
+      "sha256": "c43d2df4cba26334842c0beb231813b484324c35fed600650c190aeb02b35930"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-intencion-completada.json",
+      "bytes": 704,
+      "sha256": "18900fa28cd2b3157c83b7d58546b9ce5c790a77a3afbd5d75da087a4cbce2f0"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-pendiente-verificado.json",
+      "bytes": 1541,
+      "sha256": "cc3d70da91c0b72e54fac67bc8325207ef001e127864b44c20d772089473f3a7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-preflight-relacionado.json",
+      "bytes": 2954,
+      "sha256": "6e40047e514d32c418866b0dec0f21072f6ce241202e1cbac3e0a5221d2f895a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-reenvio-bloqueado.json",
+      "bytes": 442,
+      "sha256": "cb13a49cd8ef2857e5571d09f08736c6c5a0f4bcb93726efcb6ea26267d2bb97"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-relacionado.json",
+      "bytes": 7585,
+      "sha256": "6db912614a04c2884de80c26645334b23cd38757c405688ef98715a0d9f048d5"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-resumen.json",
+      "bytes": 3274,
+      "sha256": "2b2e0ffb5072b1e626a9c15f14c621e8252c1f04ed2ff6d22686d00de6c939ec"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-ambos.json",
+      "bytes": 7652,
+      "sha256": "b0ac6ff2b58653f574d366a16a8412794abc0f575beaa641d0fba36a212a1e7f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-autorizacion.json",
+      "bytes": 683,
+      "sha256": "3fcaa2a981872d6b252c7dd61e0a7e5f7d3bc0b4b790fec913ab47315581fb2f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-contraste-entrada-persistencia.json",
+      "bytes": 2577,
+      "sha256": "b8edd71a4a32b7dbb6ea1f9a76495d8331d45dd08ea5a467d18d39b1d3416607"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-intencion-completada.json",
+      "bytes": 692,
+      "sha256": "ee0156e5ba152feb5565bfcedc15257982bdf584092df402cdf6cea2e0a99f2f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-pendiente-verificado.json",
+      "bytes": 2280,
+      "sha256": "8fa90bf9d9a239f21d022f1cb244348a145ff289adc7bf07040a5b2a3114b153"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-preflight-ambos.json",
+      "bytes": 3022,
+      "sha256": "f380a575a0dd8f7ce8880c8b9aabadaa8dc9b48c550f676982e0f8ce341f49b5"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-reenvio-bloqueado.json",
+      "bytes": 436,
+      "sha256": "948d8a8f2d455d7110c959ca912f4fdccf646bbf822e7dafa0ba73ef6d956b13"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-resumen.json",
+      "bytes": 3273,
+      "sha256": "8f89dd7e0e2f02b89356b7417d78ddac263808b761a558f1bce33a0859a2b753"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-harness-ejecutado.cjs.txt",
+      "bytes": 22481,
+      "sha256": "f8a6f1062b9ba64368ccb49b5179075692cd739efb2b23f547ab0db1ff794b15"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-matriz-cuatro-casos.json",
+      "bytes": 11463,
+      "sha256": "118c0d64405e7d2432927648e2842a9a3b6643789fb98de5cfbad699636716cc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-live.json",
+      "bytes": 5384,
+      "sha256": "1920571dfe6b5273191e7161e9cb92a66d02dea1b9df9db8c74fd5bba3de1be2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-preflight.json",
+      "bytes": 3062,
+      "sha256": "969096481ffec5d700f1de7069bdcc2b62f718792dc7b21bb7c7f06acf16926c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-replayGuard.json",
+      "bytes": 461,
+      "sha256": "cb281b47234ae0fd8b5e0c9c4487a4c1fbd8f58b1eb1fce809bd1449e7d6b8fb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-resumen.json",
+      "bytes": 16262,
+      "sha256": "04085f7c765a10a1ac897f3aa5656fc463797b513c80fa1c495ba179e2aa3cdc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-sandboxAttempt.json",
+      "bytes": 3170,
+      "sha256": "9bbf57a143d71b138f3e27bc923cf33b9dcd864c407668251948a5a65b8a5a0e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-estado-flujo-compatible.log",
+      "bytes": 4886,
+      "sha256": "dd6469e31815f938425e20b7c492d57b8f1e25a6afabc091d6fa6ce4db578fa1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-expediente-inactivo-http-sql.json",
+      "bytes": 4757,
+      "sha256": "1c232d21fc60bf2d8122b518ce1af0274fa02d518c08dd9f48ed651f9f729278"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-frontend-cierre-externo-usuario.json",
+      "bytes": 1193,
+      "sha256": "2b35a863c284828d8307bf3556e9007376614cec6022a73a25429b852d0c3587"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-github-readiness.json",
+      "bytes": 1583,
+      "sha256": "35db347b36b697c9356e83b5f9ce2443e59872a99b50221e69476935067c098d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-hallazgos-antes-revision-incremental.json",
+      "bytes": 5220,
+      "sha256": "85caeec63163fe7c6cca11f4da93d79036d0aa8494acc321e2d10acba4cfbb78"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-http-y-regresion-final-corregida.trx",
+      "bytes": 330537,
+      "sha256": "6fba6b01d32a617be791ce80731ed4e5d16591cbe5276ecc5e11085b742f770b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-http-y-regresion-final.trx",
+      "bytes": 357942,
+      "sha256": "ed670fe265277e6f6e0c060fffbbb1cc3c4489bc2964edfaf3f1f9039ae85bb8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-aislada.json",
+      "bytes": 7864,
+      "sha256": "69b7e79051951cd525f607cab6156952a69f8b871f3102e498d5a594038eb0ec"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-aislada.trx",
+      "bytes": 545766,
+      "sha256": "f8e0c0b7f1966355b9ff2d7c5b3f459575061c5429b062d1848ac6f11281a1a6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integracion-compatible.json",
+      "bytes": 56001,
+      "sha256": "93b15133068213d19a9d1b8d0ba8cb5602054b2403ef5159562d44eb5678e966"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-integridad-final.json",
+      "bytes": 561,
+      "sha256": "5bc17917c9d8d824e6de646e9f29a029870becf8ddcaba4dd7f36bcab84d364e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-aislada.json",
+      "bytes": 44261,
+      "sha256": "e7ab26e973c4839f69c4654084d07e413a37a8666898e7aeec858cfad497b851"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-final.json",
+      "bytes": 61545,
+      "sha256": "56711b100817db6efdd2c9a1a188a5548d459796fd856a42b1c8aaeabe435d10"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-retoma-negativa.json",
+      "bytes": 62469,
+      "sha256": "77eae65718b32af5746587ae78ae585f43181ac72c0688b3be66c69909e2382d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-solicitud-final.json",
+      "bytes": 97312,
+      "sha256": "7b6282363054034f52690eb85e59a7a1731a7dca172ff49929d80e2a43a064a9"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-tras-corregir-failure.json",
+      "bytes": 61545,
+      "sha256": "56711b100817db6efdd2c9a1a188a5548d459796fd856a42b1c8aaeabe435d10"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-version-compatible.json",
+      "bytes": 62451,
+      "sha256": "757c97c52a378d040b7669d2796e2f9e0c10f58af109814bb883c31884d9005b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-matriz-backend-17-casos.trx",
+      "bytes": 31716,
+      "sha256": "d4a57e185dc3d8242ce5163df846660cc41f19d7563f5071e9a7da23a681b79b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-mysql-local-30.trx",
+      "bytes": 48491,
+      "sha256": "48ebe01bcce10bd4d69b5de8a9f03b474427731084e4d476b168e52643180e31"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-identidad-invalida.json",
+      "bytes": 6214,
+      "sha256": "4a8197fcb424e2392a6619c4e6791ea466262b47a6176593b8c7cab94f4f5445"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-inexistente.json",
+      "bytes": 6168,
+      "sha256": "c01a7bfc34a4d843813f38661f5bedbe3aaa50610d15b94aaa94ba4259ab7879"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-no-disponible.json",
+      "bytes": 1145,
+      "sha256": "eb208128c976ddfc5c9244e913be833ef7877b138dcd39ca15febe839e9bde63"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-expediente-sin-identidad.json",
+      "bytes": 6208,
+      "sha256": "b2f15936d639d491c68c4b895e7ffb07c7cb6f445fd5bab71e860849235a8b4f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-identidad-cruzada.json",
+      "bytes": 6262,
+      "sha256": "9d971516a7742ad9d31ad3b5e97f16e27c30c6c35ec38930e31d59c2ea4fa987"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-identidad-invalida.json",
+      "bytes": 6236,
+      "sha256": "2ca0893fbb33f5c77bb2dc16667966a315055c184f7576b10b1b2248ca60d401"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-inexistente.json",
+      "bytes": 6165,
+      "sha256": "5723a1a20fdf8e08be0cb76bb4cff8b05c12ec44a528f6042a1833a04be4c16b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativo-relacionado-sin-referencias.json",
+      "bytes": 6212,
+      "sha256": "d31e3899de9162e9faec467dbd9afb99d3824144b54e23e4adba8b2bb09b562e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-ejecucion-matriz.json",
+      "bytes": 5960,
+      "sha256": "ada4795cd5e366d041f137cb701ee3e33a10fc30bb5cc6b31c9f8aa8fdc2c633"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-reenvio-bloqueado.json",
+      "bytes": 260,
+      "sha256": "eaa9743e34c98ec40b207904f1406a51fc836eb6189b9dbb4a05e5c5aa0b0724"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-resumen.json",
+      "bytes": 7300,
+      "sha256": "52f29475f03256cd97062058d672785177675a34e8ad4cde315c611722042926"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-preflight-matriz.json",
+      "bytes": 2615,
+      "sha256": "eeb4245635106e7902f46485cd231cf321251a8ba55a81ef3c0f940c14ec99b4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-paquete-qa-doctor.log",
+      "bytes": 2666,
+      "sha256": "cffa7682cedc5c4a7f064be830cc7b347fabc8b366a27f40e546988ccefe8964"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-paquete-qa-manifest.json",
+      "bytes": 27579,
+      "sha256": "14cd5f2d13fcf63840011cf452578d5f0dae0e4673d99531f2c7c93f1f566973"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-preparacion-compatible-verificada.json",
+      "bytes": 1397,
+      "sha256": "f5dc042e7cb478f5f42cd984e507a3a9d5452806262d615fe01958bdb6074bfa"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-prompt-frontend-revision-actualizada.json",
+      "bytes": 770,
+      "sha256": "c54a31b6e514698874d91e88e7a85a8249158d49a5af436cfb1f023db319a5c1"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-regresion-alta-168.trx",
+      "bytes": 310438,
+      "sha256": "3e7c5bb54fca9503b55d99b7c35e6c14d2a3f99d9c92e9dafef866d005ada450"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-regresion-componentes.trx",
+      "bytes": 164173,
+      "sha256": "52c3c56238d2331813fc3d8553fbe39675d51888f9ae5d83ccd9dedacc829f90"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-retoma-backend-resumen.json",
+      "bytes": 5049,
+      "sha256": "a7856a192fdc5770dabb858341d2fe554890a9c69fad25b8ff3be1626e7d1a71"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+      "bytes": 28801,
+      "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-matriz-negativa.json",
+      "bytes": 4940,
+      "sha256": "6030bd60a2cd1aa930063c1d0c1f64ccd095dc0a915162e9ebf19f7590eced92"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-retoma-negativa.json",
+      "bytes": 3901,
+      "sha256": "05f7ef9de278ce7f306f010bcc3b42fe0c26182b12e6fd710af593975f6e6b03"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-verificacion-local-retoma.json",
+      "bytes": 1144,
+      "sha256": "84bd1e1b27fe8499a8ed6029ee258682ba28bec329525170f4096ac7d45d139a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-workspace-aislado.json",
+      "bytes": 79688,
+      "sha256": "701bd9a745cfe4380c7a315fff7b1bc63608107feda23659c1e018f0ae338ca4"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/run-scrum485-modalidad-negative-matrix.cjs.txt",
+      "bytes": 3332,
+      "sha256": "930dd6114ce8a332f93c8e9e60e171f3de38f14bd68af822eb23ebb790533ba8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/run-scrum485-modalidad-negatives.cjs.txt",
+      "bytes": 20194,
+      "sha256": "42b9d174b2eff0e14b129772e06af7ddea28bcb22d8d5df74e7ab828482b45f2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-docuarchicore-aislado.patch",
+      "bytes": 191850,
+      "sha256": "5616da4ff33e04ed375742a99f6d208c595d4f3f4e2c14b6cc7093f8941197ac"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-miapp-repository-aislado.patch",
+      "bytes": 157175,
+      "sha256": "95c9647603e663d2217d8942319aa89e9d4ea30107e95fc8789463967f877a8b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/scrum485-miapp-services-aislado.patch",
+      "bytes": 92071,
+      "sha256": "cbddb14d0e326a92d96f8eece1fe4ff73a87117ba7a569b9ebc602807b1b9cfb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/simulacion-politica-soporte-2026-11-03.cs.txt",
+      "bytes": 9232,
+      "sha256": "c05655f3f71e47a045bbc61811ec1dc6feea01cf9ea96ccec0c1496eac602758"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/simulacion-politica-soporte-2026-11-03.csproj.txt",
+      "bytes": 904,
+      "sha256": "0bf61f3963b4bb929f8752873a50d5209a4e12e60fc93e7c632bef864f60f8a6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/simulacion-politica-soporte-sin-respuesta-2026-11-03.json",
+      "bytes": 43035,
+      "sha256": "4b1f9b1f2bad7b3158bd58380572f64aa7ec74b0024210d5d5bd33ee6a9f7142"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/soporte-0113-asignado-confirmado-2026-11-03.json",
+      "bytes": 1056,
+      "sha256": "9dd554bae4c310d0de74e8d985e474c27dd36ee753f866ff39cc2864dc7448ab"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/terminacion-2600496700128-tarea-1114-e2e-real.json",
+      "bytes": 5523,
+      "sha256": "b1bf60018955904461563b7bcbe1459d004714c114c3ec07874aedb6b78d9b32"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/transiciones-2600496700128-tarea-1114-e2e-real.json",
+      "bytes": 6947,
+      "sha256": "1ab3cfc999884c46ab419f503be0eebbee11fd5835a39bb9dcb1446f6d225754"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-http-compatibilidad-final-2026-11-03.trx",
+      "bytes": 108465,
+      "sha256": "afc97405a4387126f1d20022e67171aaae1a48254188e88ba0c1e0f7c86a2bfc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-regresion-final-2026-11-03.trx",
+      "bytes": 409924,
+      "sha256": "8e138e97abaa626ac225c89230ba2018ebf1a675f741ddde3c73662a706e5a2a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/traspaso-workflow-verde-mysql-2026-11-03.trx",
+      "bytes": 43840,
+      "sha256": "ba30428c7f8c5061a8df3f4c4b4cccbb74446c36244f7ff60e28933960191c98"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-aceptacion-relacionados-0118-rq27.json",
+      "bytes": 26579,
+      "sha256": "4e49ec466715bad7cb158464564ede157d2167dce516916c6a12658ce12043e7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-aceptacion-workflow-1102.json",
+      "bytes": 24666,
+      "sha256": "2d6fd3f372fe9fdec567e083b5b6015a9e2b44bd86d23148be997b7fb3e42348"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-aclaracion-respuesta-2026-11-03.json",
+      "bytes": 20140,
+      "sha256": "db658051d90d4ea4f78a7878f1b4ce12a54a9235d10e3c03d5cd0be5d4ede501"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-ampliacion-2026-11-02.json",
+      "bytes": 16788,
+      "sha256": "a7bd2b16d004211e3860ec7baa43982bc65687a3a3a5e97bdd3a6dbd0305c9df"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-asignado-0113-2026-11-03.json",
+      "bytes": 21410,
+      "sha256": "2418e1cc4dbaa04aa58b1d1b2da03e5efe102c55a00633a512fa7ca3f0b2b7af"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-auditoria-tablas-2026-11-02.json",
+      "bytes": 17688,
+      "sha256": "3b5d4c43854aaad3ccfe3c5306dc647c1cc920f9b4f4162975de2dbe7526fcd2"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-base-actual.json",
+      "bytes": 10895,
+      "sha256": "3a460b058997885e41baaa0f84cc9d2decc324c0a59d4e15625c491ada8efc6d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-caso-flujo-22-2026-11-02.json",
+      "bytes": 18603,
+      "sha256": "e17e0ba827455e791cee391079cad4a0a8cea02fdb0baca370ebb4bb69115e9c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-comparacion-confirmada-106-2026-11-02.json",
+      "bytes": 18917,
+      "sha256": "3dca62dedceb67028cedbfa71bfa83c0eeb7e6c4d99f55d637126d08aa7f4850"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-correcciones-flujo-2026-11-03.json",
+      "bytes": 19540,
+      "sha256": "c05b64e39517948a002dab44ff8897e6a6a54f3504f5d97bf0aa8ba2f1feb4d7"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-e2e-expediente-295-2026-11-03.json",
+      "bytes": 22693,
+      "sha256": "ec32aa72895717fcd67d0d6fa02968a2a59a06475630f67a3a6bc90d69bdc26e"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-e2e-positivo-2026-11-02.json",
+      "bytes": 17386,
+      "sha256": "5219e2803b2bbe52f002a260c199f0fe2404fc21a396fbe0633d720a127ee31c"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-expediente-2026-11-03.json",
+      "bytes": 22390,
+      "sha256": "e7632a164f311920dcf585a81fc44f57b968bb18fae09b7868664c238bbc506f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-fecha-auditoria-2026-11-02.json",
+      "bytes": 18293,
+      "sha256": "9de81bc67f1dc54c5ddfe47e8b57e8ab87ab918c91544e6ef8dd518b6aaa6e85"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-local.json",
+      "bytes": 10895,
+      "sha256": "e3ae96b9055f9642965a297443989eaf43bbdc2e89a8b9397543f0bd50d1ed0b"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-nuevo-pendiente-2026-11-03.json",
+      "bytes": 21410,
+      "sha256": "2b1d47d71360ad2b9c85208ed3335f59bb046a809bc3cae880bb4e96044145d8"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-plan-relacionados-rq27.json",
+      "bytes": 24972,
+      "sha256": "ba4fdd629650138ece578d1bd0d430c47465818af405ed2618d868351155f327"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-punto-revision-2026-11-03.json",
+      "bytes": 21410,
+      "sha256": "8f8587e41da39020c2063f35e2514dc9f9981d675dd42ffe7b825360ced5fa44"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-rectificacion-placa-2026-11-02.json",
+      "bytes": 16788,
+      "sha256": "226b702393c4b58b5d56a9fee63f4fcd80cf36140aa5db9f168054dd86e7c50a"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-referencia-0116.json",
+      "bytes": 25274,
+      "sha256": "a56e4884ce8b72db21ffd140671f0a02090cf11bb674d8d69675d2b6b1fc0f0f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-referencia-flujo-pendiente-2026-11-02.json",
+      "bytes": 18603,
+      "sha256": "3e3fdc1f867e929fc1fe67ef0affc229b487c37b5465a979d5782f8eae4be723"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-regla-confirmada-2026-11-03.json",
+      "bytes": 20140,
+      "sha256": "a80f6bf297368679b2f3636bdc0c16890098d24a429269d5c073dc8465b5bb40"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-regresion-politica-soporte-2026-11-03.json",
+      "bytes": 20457,
+      "sha256": "72330e2c05653c2f37f0591093a3e1ebe4b33cfd335d67de578e6e5f217da14f"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-relacionados-0118-rq27.json",
+      "bytes": 26579,
+      "sha256": "ea32b34bfdf7192d3786eb5e128de2f4662adb17b5b354401bc065a7f5f8d311"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-relacionados-rq27.json",
+      "bytes": 26579,
+      "sha256": "7829b035d6e3024a3571afe7d392c785615d6f99dbb649a35f5dde587facb542"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-retoma-e2e-2026-11-02.json",
+      "bytes": 17091,
+      "sha256": "c67ec0ae9a8eef07f7f165233872ac7cd85c5c1a343dff79303af83ad7b7f0ba"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-revision-modalidad1-2026-11-03.json",
+      "bytes": 23011,
+      "sha256": "098ec21e32ac68103e189c7ed98b9fa7ed0ff65254d3213ef2d976a682c32cdc"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-revision-regresion-flujo-2026-11-02.json",
+      "bytes": 19234,
+      "sha256": "405fd4fb54adf6c7e5c36d93e6cc5b60d0f036c36d89531e9ca26a0ed4774931"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-ruta-2026-11-03.json",
+      "bytes": 19838,
+      "sha256": "16117d069ab153b85db06f93cb8b3d36ca75a8c96a34e95c58617d455f8a7536"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-soporte-2026-11-03.json",
+      "bytes": 20140,
+      "sha256": "106c462ec73a76c0c655965e455429cdb7c9a1774d2046b6e670097aa55d8a94"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-soporte-sin-respuesta-2026-11-03.json",
+      "bytes": 21095,
+      "sha256": "275bd1ce923f174c988e5faf2e0ac99a7a2e5f7cef575df8a2d607f4e91d88ed"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-documental-traspaso-workflow-2026-11-03.json",
+      "bytes": 24666,
+      "sha256": "2a533541f7271f15fc7340827c33ecf7741989cb6cfb1019bb0548e943926bd6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-legibilidad-base-actual.json",
+      "bytes": 5015,
+      "sha256": "bddf00fd44628d76177f776c2fd56de808209551f25c6997802397141aec2623"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/validacion-legibilidad-final.json",
+      "bytes": 5015,
+      "sha256": "bddf00fd44628d76177f776c2fd56de808209551f25c6997802397141aec2623"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/verificacion-ampliacion-focal-2026-11-01.json",
+      "bytes": 56315,
+      "sha256": "6f1e9296b89c3883fcb2318f04d0959fe81aa1828bdb9f77b44c9c13ef619ab6"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/verificacion-fuentes-finales-2026-11-02.json",
+      "bytes": 56558,
+      "sha256": "67aa28c33bdecc87524a17b366a6a38098e9c4833779d6b8259c117294c2c3cb"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/verificar-referencia-soporte-2026-11-03.cjs.txt",
+      "bytes": 3438,
+      "sha256": "0b6586fae48353dce9555b3932abce47effc8fc49e72859757fbde7894fa00c3"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/viabilidad-integracion-local487.json",
+      "bytes": 5408,
+      "sha256": "c2b6a47d205f26cae7a30303bef40520f241584e6c9133cc2b6bbf9a8a1b7f6d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md",
+      "bytes": 21468,
+      "sha256": "d9da8c634882851b647030a5c59ab0b5a2a70e4cb7ed7e52a9a6deff612e9c8d"
+    },
+    {
+      "path": "coordinacion/Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/PromptFront/02-adaptar-politica-terminacion-pascalcase.md",
+      "bytes": 4718,
+      "sha256": "0d18ec2cfc4dbfd18d2ead63154a6381b49a8011342648e01a159b29291209dc"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/01-Resumen.md",
+      "bytes": 4118,
+      "sha256": "1f5a09976bb3c6ddcb6ce04a404beb34ca752d57a3553e07fd6bf45a708d776a"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/02-Modelo-De-Requerimientos.md",
+      "bytes": 14617,
+      "sha256": "ef623177d5dfa8b10a8912fe0f45b81f23034fe8595073aadd50f85976186ecd"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/03-Cambios-Tecnicos.md",
+      "bytes": 16172,
+      "sha256": "1122ea82fa2eeab92d370da6af1dd9c7fe50b23efcdfc38dec2c195c40cca025"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/04-Funciones.md",
+      "bytes": 318065,
+      "sha256": "d94ca48f02a8e219e02a99c22c403a70274bc7d957a12435a3792b0a3e4111c9"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/05-Contratos-Api.md",
+      "bytes": 3414,
+      "sha256": "3ac689b3f5af4f75827e06cedc036e2c06ba7bc14f413b00058077eee714751c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/06-Decisiones-Y-Regresion.md",
+      "bytes": 2305,
+      "sha256": "0291fc33007d44d1e7a6a186bc4ad750db71c80e2050f32f047c03560300e8df"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/07-Pruebas.md",
+      "bytes": 6421,
+      "sha256": "2dce0b8f6bce72338510f1d5b3a3906710c611997ed7a824b1a840929daf879b"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/08-Traspaso-Repos-Hermanos.md",
+      "bytes": 2458,
+      "sha256": "9277d0218b165ef700d99d7cae97e40240c78a759dbb2f93846654ce16527569"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/09-Pendientes-Y-E2E.md",
+      "bytes": 6029,
+      "sha256": "663a43210bed89e90c064f4b45e66dd7408505f43c11f51682318356ea54d06e"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/10-E2E-Real-Ruta-Normal-1.md",
+      "bytes": 5102,
+      "sha256": "0181982cb7873013c2955d286888ffd6db618524709ee534da732cdbb5c2cf1d"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/11-Integracion-Principal-Y-Flujo-0128.md",
+      "bytes": 5972,
+      "sha256": "aef6c718eef2e1c8ea6154aa31dcbf04fd794b709d8f413cf2afada4e6be6816"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/12-Revision-Local-Integracion.md",
+      "bytes": 5420,
+      "sha256": "de7fc79283357fa6ad2cad1f37c10516c36f8a27653dccdf6ea31541d390f7d8"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/13-Correccion-Actividad-Virtual-Y-Bandeja.md",
+      "bytes": 4294,
+      "sha256": "0c53b65156ad41a5467206bae46628c21b1cff923fef9d5f88985dcc2a9457f3"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/14-E2E-Actividad-Virtual-Y-Continuidad.md",
+      "bytes": 7834,
+      "sha256": "460eef1012b1b2b4aa73e7d6f246fea9dc9f0501fa9ef8ad0492280cb79856c2"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/15-E2E-Front-0131-Flujo-25-Y-Asignacion.md",
+      "bytes": 6658,
+      "sha256": "d9d3dbd4c6dc10ec724ae45eb3e864f19befd734aadb169c394fa8715a3aea0c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/16-E2E-Front-0132-Ruta-Y-Asignacion.md",
+      "bytes": 6222,
+      "sha256": "6e164c8e8b307977d36267845bd1b2cc5ca0b6d2ff9e17818129e38fdb5322a2"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/17-E2E-Front-0133-Tutelas-Destino-Gestionado.md",
+      "bytes": 6435,
+      "sha256": "90cebec75a2f920149cdfbc922552de68c3b8e4316477de8f75afed01e244f36"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/18-E2E-Front-0134-Cierre-Solo-Soporte.md",
+      "bytes": 5138,
+      "sha256": "36784a0ad0ec7081b860fbd2366e1eac4c3f94b3bda80a517372988ee08dd4a9"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/19-Version-Compatible-Con-SCRUM-485.md",
+      "bytes": 2259,
+      "sha256": "14a547d6034b8bdc92d3308873c3eef95f8c46ad2dacf4ea52e3baf34306e38a"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/diagram-contract.json",
+      "bytes": 771928,
+      "sha256": "aebe7216ef1193c81e4eb6b57c8454dbfc5f0a567307c453fd855ed6070067a8"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Diagramas/01-Casos-De-Uso.md",
+      "bytes": 1141,
+      "sha256": "5a951c3403ede39b6661d4753a5b907d63590b01750960e7ead2eb317f950f06"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Diagramas/02-Secuencia.md",
+      "bytes": 4895,
+      "sha256": "30aea59d76ebe0e206faa6dd712cffdcf6d2bb2e8b3f4b376dd1e851a52e5a69"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Diagramas/03-Estados.md",
+      "bytes": 1003,
+      "sha256": "ee90306fe19bb1bff497b078112535781bda2c20b13a7240d781670d09c10c49"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Diagramas/04-Clases.md",
+      "bytes": 1460,
+      "sha256": "97ac60b5ec62ce6f9f6e1359fcb882c2053d614e16accd2d5716c8db36f2456a"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Diagramas/05-Secuencia-Actividad-Virtual.md",
+      "bytes": 1737,
+      "sha256": "98fd527cfbae792bf52539da39584d53bb945cf9ee221a02395891d32708938c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/documentation-local.json",
+      "bytes": 64052,
+      "sha256": "cb1f313aa7991f313b0454befa7394cd705e710171924179ae050a07c0b0e15c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/0128-receptor-y-confirmacion.json",
+      "bytes": 1242,
+      "sha256": "95ec4699deb800562346e1b2a71b42ca36aa500e46e1d4a7b51b5a69f0ba3aa3"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/aceptacion-usuario-front0133.json",
+      "bytes": 618,
+      "sha256": "3f58360a5896f07813f9e1660d72c86bd7b8b22ff33f9cc0bfb85ab234556efd"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/architecture-review-antes-D07.json",
+      "bytes": 62074,
+      "sha256": "06ae923ebcf507ca11fd6d1738828dc7b98368a662f4af8bbea49d64c3b8681c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/architecture-review-worktree-antes-integracion.json",
+      "bytes": 45347,
+      "sha256": "161670aa48e8912d2a2a15d450c683ddd6070825041e9ec3fffad3848cd4b706"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/candidato-compatible-diagram-contract.json",
+      "bytes": 758441,
+      "sha256": "ae001868b9ba76a607ea087dd1707e71a6a6ec2ce0b6df12087de2bd0aea766a"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/candidato-compatible-documentation-local.json",
+      "bytes": 64052,
+      "sha256": "cb1f313aa7991f313b0454befa7394cd705e710171924179ae050a07c0b0e15c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/candidato-compatible-revision-contexto.json",
+      "bytes": 2638,
+      "sha256": "ba1d5fcd9bc01e3119bfd90e106a108e0578dec49f92dfe3dccebda7638a9e3d"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/cleanup-owned-fixture.json",
+      "bytes": 468,
+      "sha256": "f1037b92261ff3deb6e4d66900ca912c3ad7323cfa77c60a7bccba5deb9d5963"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/code-readability.json",
+      "bytes": 17445,
+      "sha256": "fe4b5d06a02e1dc2b437fb635d6823abc648ed4e87e2bc536348c2d79d6af842"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.log",
+      "bytes": 610,
+      "sha256": "b00e426d106dec3c269b7c02f13d3984271d60fd9724aff00d7d96f29781c0b7"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.trx",
+      "bytes": 56230,
+      "sha256": "f418038255e11f94cafe40f569793ba2e3bd09aacf1c88859d4c7df2b0a7e54f"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-commits-locales.json",
+      "bytes": 5438,
+      "sha256": "30683e58a50141360d25a72b7fe21ee70fc93659b90ab6745c58ee1baed585e9"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-docuarchi-api.patch",
+      "bytes": 2631,
+      "sha256": "3fd9efafed2eab450a0bc08748834224a499b43b634e639107ecf0d2ee0bdcaf"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-docuarchicore.patch",
+      "bytes": 80809,
+      "sha256": "04e4b1bc3fc8ec91216f1cf25e6b4c2e2e509cc3ed8ca8ea6743e324ea0861de"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-documentacion-candidato.json",
+      "bytes": 236267,
+      "sha256": "d0b33fa557cbffc55d7865ab0de758ac374284b5276d9881a35158c787ed123d"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-miapp-models.patch",
+      "bytes": 1711,
+      "sha256": "1899298cdfd1e094cd113fe0f21199d7825bc52140efc935f8a2886ca3c76179"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-miapp-repository.patch",
+      "bytes": 46598,
+      "sha256": "e5be5498c521ff0fefc169ea515f950061c6766c036df092bf1c17add8ec28be"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-miapp-services.patch",
+      "bytes": 34255,
+      "sha256": "00fcf691f71a17488913d1b38930f9f6e7f23bb271244993b348c9cd55d3df52"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-validacion-local.json",
+      "bytes": 1768,
+      "sha256": "45ebeb290b52a75a2d862a43edf3b37c841da252edfc86192664b8b06a9fa781"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/current-environment-topology.json",
+      "bytes": 235,
+      "sha256": "ebc1355d17465db7b851abf234996c73e333bcbe3e85189d9b545211b9643fff"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/diagnostico-filtro-contexto.json",
+      "bytes": 1516,
+      "sha256": "0f51f082a2eea95d8a324732d0d7a3f45f8a7c46271076533f10c40598e51090"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/documentation-local-report.json",
+      "bytes": 230809,
+      "sha256": "b1baa6439310afa9f66a5ca66130931282aae49936673b656570bb067d3c16e3"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-actividad-virtual-continuidad.json",
+      "bytes": 7513,
+      "sha256": "c40c58693fcb74b6d2ed0d5bfd8c2170f762dbe6ed6b420c8dd97e1d78540ea3"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-actividad-virtual-intento1-409.json",
+      "bytes": 1990,
+      "sha256": "4b3ad691fd9e3cb210badee351fd39ad13875d2a83268468298678537152b108"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-case1-preflight.json",
+      "bytes": 1797,
+      "sha256": "37fa658bc049776fc34e893a909e93c8bd1549a1f70c741807b0f06eb9c25934"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-flujo-normal-1-0128.json",
+      "bytes": 6575,
+      "sha256": "868aa6a15e3a310319ab694b0250155fd1f46b478ae7f50c720b861664b06e14"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0131-terminacion-asignacion.json",
+      "bytes": 7026,
+      "sha256": "8803a9095c7fb8082c0dbdf7e98a4ae11c00ceaee0607cc0a6e66ccb5dd4ae72"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0132-terminacion-asignacion.json",
+      "bytes": 7028,
+      "sha256": "1f94819cb8e70ea60ea279d4ea311b23fee704870787ca97d3ea2edf66f2cbc1"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0133-terminacion-asignacion.json",
+      "bytes": 7748,
+      "sha256": "b8780d2443f11df137fad8e059490e9db0df10e9eaa20f221c6428df1ada0561"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-front0134-cierre-soporte.json",
+      "bytes": 5184,
+      "sha256": "ebc7962e851128375dde78d6f799dabb1b147b589d64e7be20fcacd4198c32ff"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-ruta-normal-1.json",
+      "bytes": 21585,
+      "sha256": "a2c1de567acbb3134d900f392db9a43474f1d7f17167158b917333ce209cdd8f"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0131-bloqueo-repeticion.json",
+      "bytes": 514,
+      "sha256": "3cf04231991f03657d89107d1b46f38e6c5ac54712d141a7ab26bd3ae0e4cfdd"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0131-harness-ejecutado.cjs.txt",
+      "bytes": 17164,
+      "sha256": "e9c62f8efb44c03d1096e9fa19b221e3226f3a54ef5ec5b32a360ba45e5a71d9"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0132-bloqueo-repeticion.json",
+      "bytes": 514,
+      "sha256": "6f7d65a14aa969948302b5d3bed1378d66b139a4ead18a52057014e5ef5b7a35"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0132-harness-ejecutado.cjs.txt",
+      "bytes": 17676,
+      "sha256": "045c5c792293221ef2468f88d160973e57e30db19355b751719cb6be99b4b2e0"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0133-bloqueo-repeticion.json",
+      "bytes": 514,
+      "sha256": "84306a499d72fa947bf3c11f7b0f785913e0fa5369c00d50248e3e4a755fff97"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0133-harness-ejecutado.cjs.txt",
+      "bytes": 19168,
+      "sha256": "07089805f99bb78c4e22486897345ad79f4b3facfe4dba26ddffe4ad254a4074"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0134-bloqueo-repeticion.json",
+      "bytes": 506,
+      "sha256": "eec8d2fc6a16f1bb8de6dc4ff20a5153c95afcd3948dd59b14f23e1a75279d5f"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/front0134-harness-ejecutado.cjs.txt",
+      "bytes": 14835,
+      "sha256": "965c2adf34adab7ed7da066a3ee1b76fb9b52d854f006246917a9f5596b84e7a"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-archivos-aplicados.json",
+      "bytes": 542,
+      "sha256": "36048ec3a443e081d81b91488569b7dacaf708ff41968e47c48e26626b787dae"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-documentacion-local.json",
+      "bytes": 249638,
+      "sha256": "c11861a2d8fe8400b5ba1d69ed3d23326d2674041ab5495e46cdb74e8448841c"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-documentacion-snapshot.json",
+      "bytes": 4578,
+      "sha256": "e7a91c80b2623fff8423e8370de331f1a7ba6256621c7cff8f1281e6caef94f5"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-legibilidad-alcance487.json",
+      "bytes": 15354,
+      "sha256": "1aad871059ee6718934c141e0ffb8f8490dd732a7b62685c5d28b12eb22be156"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-legibilidad-global-con-pendientes.json",
+      "bytes": 64082,
+      "sha256": "551c363457ebb516d5555f4c434f38d57bd3043123f6d3f7e9344d7671352091"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-mysql.json",
+      "bytes": 7900,
+      "sha256": "f8d73d6655aa0d50e243d9047340b73b0e2fbe7325401cb20804df96a6bed209"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-radicacion-sql.json",
+      "bytes": 2886,
+      "sha256": "95693f2ba766861d4d7643c64c639a9a497cc4f1cafae10e660253d092657082"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-radicacion.json",
+      "bytes": 57824,
+      "sha256": "955479a1b502673c29d07d90c411e63742ba4ec3769514c1eae8ccb4afb0ea78"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-resumen.json",
+      "bytes": 11574,
+      "sha256": "2555c954aaf7ce856ae31eca589a037b7eb69a6c20c391084a1c9aee884357e6"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-workflow.json",
+      "bytes": 116392,
+      "sha256": "45939951a6218b3c3971019d5b5f0ebc9e123fa870e35980dc35522a0a98e78d"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/local-readiness.json",
+      "bytes": 1218,
+      "sha256": "291c3d6455db6a11cbd57ca2d3afe553dd571005bedc903bf5f717b021b53f14"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/mysql-results.json",
+      "bytes": 8014,
+      "sha256": "10817357be00505804ccd4f153eddd516af89546905d1f97e7b096ab298c5745"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/source-and-bases.json",
+      "bytes": 7716,
+      "sha256": "d0bcf76515334cd2d2aabe9ca1c8d0b8e6e55ba630ca283d0184edc096d93411"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/unit-results.json",
+      "bytes": 115410,
+      "sha256": "cb41510dca0773561d0d83671523c317acdcbfb0fb6412a622caffe0e0dcd1e6"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-bandeja-y-grupo-final.json",
+      "bytes": 721,
+      "sha256": "eb310fa955199ac4b6dacadadebd77e8e46c663c9556aff44ad2d2628b411e14"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-correccion-resumen.json",
+      "bytes": 11034,
+      "sha256": "e9bd5c77aa78a3b60b78f971e2131073d6e836746d663fe774151efe502a578b"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-documentacion-local.json",
+      "bytes": 251296,
+      "sha256": "91e69fb29a5b1174cbce19c99d21cf3f650d4258c3c25ea09667275a9c13bd35"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-documentacion-snapshot.json",
+      "bytes": 5096,
+      "sha256": "b325d576567da92fd6b4c20bc6f6d8d8b9ed32bce51ce3c413f37442b98e0634"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-harness-ejecutado.cjs.txt",
+      "bytes": 17772,
+      "sha256": "58ffb483e52ec8e4efd1305acff9553cf1e6b4e873a5ece70caa170ce3f444a5"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-legibilidad-alcance487.json",
+      "bytes": 28229,
+      "sha256": "531fd7e533fb7c9feabb86bc511e94e75b5a7513023cfbc973523f1e4570f341"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-legibilidad-global-pendiente.json",
+      "bytes": 70565,
+      "sha256": "85c35226a438c862b822912f7780492be8e5bf7c3fc3ce7b6004d41c1c6f2bf2"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-preflight-bloqueado-entorno.json",
+      "bytes": 1094,
+      "sha256": "b8a5168ac0ac9e9e1191b912f65b9b39f5e69607b51268f74a2555f8ef753010"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-mysql.json",
+      "bytes": 6274,
+      "sha256": "9e472fda380ec660cd34979d07e61970bfd21575a1763238375a041f0141af12"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-radicacion.json",
+      "bytes": 44133,
+      "sha256": "f638c9ae06b659e4ce659da28c95d52cef7391936abbc6527df149bdbcdb017b"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+      "bytes": 94054,
+      "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4"
+    },
+    {
+      "path": "coordinacion/Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-reconciliacion-409.json",
+      "bytes": 278,
+      "sha256": "349b1516c645eaa20e3ac66a572ed2277b59c8301bcbcc16b14319254e82dbda"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/.openspec.yaml",
+      "bytes": 39,
+      "sha256": "d77cd0227199a094a9c082bce2075929a8d3b623b5f1c5cffed7e76900469510"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/architecture-review.json",
+      "bytes": 199992,
+      "sha256": "9adca14925c111e167754880af02a460ea0b60fe6028bee97dd790bd4c554caf"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/design.md",
+      "bytes": 54631,
+      "sha256": "49bfb3c88a949c795f19be4a4ba2c72d33d1daeefc17a2d37f08a073ceffd4c9"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/local-documentation.json",
+      "bytes": 137,
+      "sha256": "5394cb3b9252d3771e5f3392154cafc2ff246168e8b88a2503d7f60f99fedc7f"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/orchestration-state.json",
+      "bytes": 49745,
+      "sha256": "55162470ac3494f2f6df9093d45981a9385bfe76eb0540387498840a46fdf2c9"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/proposal.md",
+      "bytes": 6106,
+      "sha256": "22b2153ddbefda69dc36e8e635512132c93675a1e3e6aa222ef77775a0d5d605"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/refinement.md",
+      "bytes": 28798,
+      "sha256": "a5daeabb281e1de723c43ec38b617dfca149c9a2e60895b4c11680cadd18d42b"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/specs/jira-scrum-485/spec.md",
+      "bytes": 29953,
+      "sha256": "46bf6ba1e1a8a60e82332e8a374d6efd052b870598577cd2cfb22feb7cb06afc"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/sync.md",
+      "bytes": 30745,
+      "sha256": "b9faf7647ded9ec8a5b457394ece5b5034680747bb7fb033c42e2f7386249af8"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo/tasks.md",
+      "bytes": 105441,
+      "sha256": "4dfe8b2fdcf2d46f8ac7b4a2780ea41f79d514348a1ca599f3a063ee3e8a47a3"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "a08047dcdac0dd253523541df7ae20de4903ab5e6894afe95ed1ff269079bd22"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/architecture-review.json",
+      "bytes": 76393,
+      "sha256": "83c260fe24b60803135eaec59d8c9c145b52a93b2a3ff724d50965b6905c70fd"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/design.md",
+      "bytes": 11596,
+      "sha256": "2ddd20eb286d5c26a4c0fc65890fbe13537be4e03692d4aeae6021d4c73c9f70"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/local-documentation.json",
+      "bytes": 145,
+      "sha256": "a84acc69dfc3778cfc213f0bc89e8bc035c4b8c505ac056cc1772f4de75c36a5"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/proposal.md",
+      "bytes": 2309,
+      "sha256": "661e9141c525e66cf230c40fad099293efd4e4de4a756293a84345867186e92f"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/specs/envio-inicial-radicacion-manual/spec.md",
+      "bytes": 5080,
+      "sha256": "a50441ac2e15604a45e744ce5a647ad5c4d9bdd6107918d398b2fa552388a354"
+    },
+    {
+      "path": "coordinacion/openspec/changes/scrum-487-envio-inicial-radicacion-manual/tasks.md",
+      "bytes": 13899,
+      "sha256": "94619f5b1f62c4ae1ccbbeb0fd630a4022f866d550c7f68d3198baa32b9b45c2"
+    },
+    {
+      "path": "Directory.Build.props",
+      "bytes": 368,
+      "sha256": "bea86c2d19bb32549844e8349f3e95d1024436002a72201a1a146356cf97959a"
+    },
+    {
+      "path": "LEEME.md",
+      "bytes": 1823,
+      "sha256": "e8abd47be955317e22f8cacc1b3438244e8a067a1fb67c0c1823d36d1716380e"
+    }
+  ]
+}

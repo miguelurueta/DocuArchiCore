@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const home=__dirname;
+const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const outcomes={};
+for(const mode of ['baseline','draft']) {
+ const dll=path.join(home,mode,'bin/Debug/net10.0/Scrum485.Regression.'+mode+'.dll');
+ const raw=cp.execFileSync('dotnet',[dll],{encoding:'utf8',windowsHide:true,timeout:45000});
+ const results=JSON.parse(raw);
+ fs.writeFileSync(path.join(home,mode+'-results-utf8.json'),JSON.stringify(results,null,2)+'\n');
+ outcomes[mode]={total:results.length,passed:results.filter(r=>r.outcome==='passed').length,failed:results.filter(r=>r.outcome==='failed').length,results,assemblySha256:hash(dll),repositorySha256:hash(path.join(home,mode+'-repository/bin/Debug/net10.0/MiApp.Repository.dll'))};
+}
+const baseline=new Map(outcomes.baseline.results.map(r=>[r.test,r]));
+const intentional=['RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract','RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract'];
+const differences=outcomes.draft.results.filter(r=>baseline.get(r.test)?.outcome==='passed'&&r.outcome==='failed').map(r=>({test:r.test,classification:intentional.some(n=>r.test.endsWith(n))?'expected_behavior_change_requiring_updated_expectations':r.test.endsWith('CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08')?'test_fixture_needs_new_transaction_queries':r.test.endsWith('TomaPendiente_ConfiguraUpdateEstrictoEstadoUno')?'construction_dependency_compatibility_change':'blocking_behavior_regression',exceptionType:r.exceptionType,message:r.message}));
+const state=JSON.parse(fs.readFileSync(path.join(home,'estado-fuentes.json'),'utf8'));
+const actualHash=p=>fs.existsSync(p)?hash(p):null;
+if(!state.states.every(x=>actualHash(path.resolve('..',x.file))===x.base))throw Error('Sibling sources changed during audit');
+const report={schemaVersion:1,issueKey:'SCRUM-485',reviewedAtUtc:new Date().toISOString(),status:'changes_required',scope:'Isolated Repository builds plus 14 existing Fact tests and one added module-3 preservation test. Source overlay only; no production/test databases, sibling sources, live API, CI, Docker or publication modified.',runner:'Invokes the unmodified existing Fact methods and their Xunit assertions from a local console runner; this is not a full dotnet test or HTTP/E2E acceptance.',baseline:outcomes.baseline,draft:outcomes.draft,differences,sourceState:{allSiblingFilesUnchanged:true,manifest:path.relative(process.cwd(),path.join(home,'estado-fuentes.json')).replaceAll('\\','/')},limitations:['No real MySQL concurrency test executed','Services draft not compiled by this Repository-focused audit','No serialized HTTP Production or E2E execution','Expected mapping corrections are not classified as regressions solely because old tests expect old values'],testSourceHashes:[...['RegistrarRadicacionEntranteRepositoryTransactionTests.cs','TomarRadicadoPendienteRepositoryTests.cs'].map(n=>({path:'tests/TramiteDiasVencimiento.Tests/'+n,sha256:hash(path.resolve('tests/TramiteDiasVencimiento.Tests',n))})),{path:'.tmp/scrum485-implementation/auditoria-regresion/Modulo3PreservacionTests.cs',sha256:hash(path.join(home,'Modulo3PreservacionTests.cs'))}]};
+const evidence='Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/auditoria-regresion-borrador-2026-11-01.json';
+fs.writeFileSync(evidence,JSON.stringify(report,null,2)+'\n');
+fs.writeFileSync(path.join(home,'resultado-revision.json'),JSON.stringify({status:'changes_required',evidence},null,2)+'\n');
+console.log(JSON.stringify({status:report.status,baseline:{total:outcomes.baseline.total,passed:outcomes.baseline.passed,failed:outcomes.baseline.failed},draft:{total:outcomes.draft.total,passed:outcomes.draft.passed,failed:outcomes.draft.failed},differences,evidence,allSiblingFilesUnchanged:true},null,2));

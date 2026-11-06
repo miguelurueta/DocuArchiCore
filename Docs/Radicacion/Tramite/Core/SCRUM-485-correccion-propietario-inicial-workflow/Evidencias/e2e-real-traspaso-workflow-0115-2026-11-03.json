@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "environment": "Production",
+  "checks": [
+    {
+      "code": "CONFIGURACION_MODALIDAD1",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_0114_EXISTE",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_MiApp.Services",
+      "passed": true
+    },
+    {
+      "code": "ACTOR_REAL_141",
+      "passed": true
+    },
+    {
+      "code": "FECHA_LIMITE_API",
+      "passed": true
+    },
+    {
+      "code": "ALTA_HTTP_200",
+      "passed": true
+    },
+    {
+      "code": "ALTA_UNICA",
+      "passed": true
+    },
+    {
+      "code": "IDENTIDAD_WORKFLOW_DEVUELTA",
+      "passed": true
+    },
+    {
+      "code": "CARDINALIDAD_SIN_ESTADO_DA",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_PLANTILLA_CONFIRMADO",
+      "passed": true
+    },
+    {
+      "code": "RESPUESTA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "AUDITORIA_RESPUESTA",
+      "passed": true
+    },
+    {
+      "code": "PROPIETARIO_Y_ACTIVIDAD_AUTENTICADOS",
+      "passed": true
+    },
+    {
+      "code": "MARCADOR_WORKFLOW_CERO",
+      "passed": true
+    },
+    {
+      "code": "SELECCION_NULA",
+      "passed": true
+    },
+    {
+      "code": "RUTA_SIN_FLUJO",
+      "passed": true
+    },
+    {
+      "code": "DINAMICA_VINCULADA",
+      "passed": true
+    },
+    {
+      "code": "SIN_CARGA_DOCUMENTAL",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA_0114_INTACTA",
+      "passed": true
+    },
+    {
+      "code": "UN_SOLO_CONSECUTIVO",
+      "passed": true
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700115",
+      "radicadoId": 1008,
+      "taskId": 1102,
+      "retained": true
+    }
+  ],
+  "scope": "Una alta modalidad1, autenticacion real y persistencia DA/WF; sin carga documental ni cierre",
+  "referenceStateBefore": 2,
+  "referenceBefore": "470be7b44f05bc56695b31077d55216e35682665a817e9060eec2c00c5cd2711",
+  "sourceFiles": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "8428b1717cdf63617dcaafeb5a7f381ca2cc0c9060db7e92e98cb00a6f58a18c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "36ca533ff1e5b752e38e40ddcff3808fa985d2a11a3a4c47b88084b17a49ebcb"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "67b243d4fd4128349e064c6272eb2fe1c9d06363416a075430716cd217266c9e"
+    }
+  ],
+  "phase": "retained-for-user-review",
+  "http": {
+    "status": 200,
+    "success": true,
+    "codes": []
+  },
+  "cardinality": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "referenceAfter": "470be7b44f05bc56695b31077d55216e35682665a817e9060eec2c00c5cd2711",
+  "harnessSha256": "4177280b5320696707a2ca625ec500f5b8b9c1f0ca40611b29fc2dff54f41669",
+  "capturedAtUtc": "2026-11-03T20:32:01.551Z"
+}

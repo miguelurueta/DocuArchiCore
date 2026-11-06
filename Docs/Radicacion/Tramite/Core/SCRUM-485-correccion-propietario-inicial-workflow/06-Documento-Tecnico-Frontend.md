@@ -1,0 +1,7 @@
+# Consumidor React — SCRUM-485
+
+Fuente de contexto: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts`. El frontend conserva la construcción del request de Radicación y la selección del destinatario del trámite. No se añaden campos de usuario propietario, grupo, actividad ni alias autoritativos.
+
+El backend mantiene el destinatario del request canónico y resuelve al propietario desde la autenticación. Cambiar de destinatario no debe cambiar al propietario inicial. El frontend sigue recibiendo AppResponses y sus errores; los campos diagnósticos son aditivos en las ramas nuevas y visibles en Network también en Production. No se promete un mensaje de Console ni un componente de visualización que no se haya implementado.
+
+El alcance original no implementó cambios React. La ampliación D-28/RQ-28 aprobada el 2026-11-05 incorpora implementación futura focal: separar clasificación/modalidad, eliminar casillas y conservar ambos vínculos como Relacionado3. Véanse [la decisión35](35-Politica-Nuevo-Anexo-Relacionado.md) y [el prompt React](PromptFront/01-separar-clasificacion-y-modalidad-radicacion.md); tareas30.1..30.16 pendientes, sin código React modificado por esta planificación. Las pruebas HTTP anteriores verifican serialización y estabilidad de las ramas de su alcance; no son pruebas del navegador ni acreditan RQ-28. El E2E real de cada combinación debe registrar autorización, precondiciones y resultado por separado.
