@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-485",
+  "reviewedAtUtc": "2026-11-01T18:33:05.363Z",
+  "status": "changes_required",
+  "scope": "Isolated Repository builds plus 14 existing Fact tests and one added module-3 preservation test. Source overlay only; no production/test databases, sibling sources, live API, CI, Docker or publication modified.",
+  "runner": "Invokes the unmodified existing Fact methods and their Xunit assertions from a local console runner; this is not a full dotnet test or HTTP/E2E acceptance.",
+  "baseline": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "results": [
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaRegistro_ConfiguraConsultaParametrizadaPorId",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaActivoExistente_ExcluyeRegistroObjetivo",
+        "outcome": "passed"
+      },
+      {
+        "test": "Modulo3PreservacionTests.TomarModulo3SinTarea_NoEscribeElVinculoWorkflow",
+        "outcome": "passed"
+      }
+    ],
+    "assemblySha256": "fe7d39e2d5ec109e108d9fc9b2050027a064d85e3a241bab16c5cc8151ea9a40",
+    "repositorySha256": "6fd398f8e92407a40fd429809f495cef5cc6e34548e0469e32695620dc7cc252"
+  },
+  "draft": {
+    "total": 15,
+    "passed": 12,
+    "failed": 3,
+    "results": [
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.EqualException",
+        "message": "Assert.Equal() Failure: Values differ\r\nExpected: 1\r\nActual:   0"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+        "outcome": "failed",
+        "exceptionType": "Xunit.Sdk.EqualException",
+        "message": "Assert.Equal() Failure: Values differ\r\nExpected: DESTINATARIO BACKEND\r\nActual:   Remitente"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+        "outcome": "passed"
+      },
+      {
+        "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaRegistro_ConfiguraConsultaParametrizadaPorId",
+        "outcome": "passed"
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+        "outcome": "failed",
+        "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+        "message": "Controlled audit capture: exception type only; provider content omitted."
+      },
+      {
+        "test": "TomarRadicadoPendienteRepositoryTests.SolicitaActivoExistente_ExcluyeRegistroObjetivo",
+        "outcome": "passed"
+      },
+      {
+        "test": "Modulo3PreservacionTests.TomarModulo3SinTarea_NoEscribeElVinculoWorkflow",
+        "outcome": "passed"
+      }
+    ],
+    "assemblySha256": "0e736cf7d84e76fa20cfe739463eeb08974eb6855a3d24511c62fa1c1ba00bd3",
+    "repositorySha256": "6bbc3ab76cb8c54a07bb04b946dcdd9ea72c69864c1890b698be637d3ab49589"
+  },
+  "differences": [
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+      "classification": "expected_behavior_change_requiring_updated_expectations",
+      "exceptionType": "Xunit.Sdk.EqualException",
+      "message": "Assert.Equal() Failure: Values differ\r\nExpected: 1\r\nActual:   0"
+    },
+    {
+      "test": "RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+      "classification": "expected_behavior_change_requiring_updated_expectations",
+      "exceptionType": "Xunit.Sdk.EqualException",
+      "message": "Assert.Equal() Failure: Values differ\r\nExpected: DESTINATARIO BACKEND\r\nActual:   Remitente"
+    },
+    {
+      "test": "TomarRadicadoPendienteRepositoryTests.TomaPendiente_ConfiguraUpdateEstrictoEstadoUno",
+      "classification": "construction_dependency_compatibility_change",
+      "exceptionType": "MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnosticException",
+      "message": "Controlled audit capture: exception type only; provider content omitted."
+    }
+  ],
+  "sourceState": {
+    "allSiblingFilesUnchanged": true,
+    "manifest": ".tmp/scrum485-implementation/auditoria-regresion/estado-fuentes.json"
+  },
+  "limitations": [
+    "No real MySQL concurrency test executed",
+    "Services draft not compiled by this Repository-focused audit",
+    "No serialized HTTP Production or E2E execution",
+    "Expected mapping corrections are not classified as regressions solely because old tests expect old values"
+  ],
+  "testSourceHashes": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "865e2551a9f2c1ede321ca63e5dc0c024b05ff9e79354e382ff3c7d65f59da4e"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+      "sha256": "618927ca2b10a42588418852bc87ac0cc005735969ed42c780f887257c9a6ad0"
+    },
+    {
+      "path": ".tmp/scrum485-implementation/auditoria-regresion/Modulo3PreservacionTests.cs",
+      "sha256": "258a9d1eb9f781314a790a2d00cd76b1f147c5f922e0c353f54175f311ba30b5"
+    }
+  ]
+}

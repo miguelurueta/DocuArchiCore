@@ -1,0 +1,167 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "status": "incomplete_preconditions",
+  "live": true,
+  "startedAtUtc": "2026-11-06T10:37:30.226Z",
+  "cases": [
+    {
+      "status": "passed",
+      "case": "expediente-identidad-invalida",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_EXPEDIENTE_INVALID",
+        "userMessage": "Seleccione un expediente relacionado con una identidad válida.",
+        "requestId": "0HNPRU7UBUKPJ:00000001",
+        "stage": "validation",
+        "operation": "validar-expediente-radicacion",
+        "technicalCode": "RADICACION_EXPEDIENTE_INVALID",
+        "technicalDetail": "Seleccione un expediente relacionado con una identidad válida."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961450366-66df70\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "expediente-sin-identidad",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_EXPEDIENTE_INVALID",
+        "userMessage": "Seleccione un expediente relacionado con una identidad válida.",
+        "requestId": "0HNPRU8K6L439:00000001",
+        "stage": "validation",
+        "operation": "validar-expediente-radicacion",
+        "technicalCode": "RADICACION_EXPEDIENTE_INVALID",
+        "technicalDetail": "Seleccione un expediente relacionado con una identidad válida."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961524101-e4bc1f\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "expediente-inexistente",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_EXPEDIENTE_NOT_FOUND",
+        "userMessage": "El expediente relacionado no existe.",
+        "requestId": "0HNPRU99K2MU4:00000001",
+        "stage": "validation",
+        "operation": "validar-expediente-radicacion",
+        "technicalCode": "RADICACION_EXPEDIENTE_NOT_FOUND",
+        "technicalDetail": "El expediente relacionado no existe."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961595955-ec4f41\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "precondition_unavailable_no_post",
+      "case": "expediente-no-disponible",
+      "postAttempts": 0,
+      "created": [],
+      "checksPassed": 7,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961667825-428109\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "relacionado-inexistente",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_RELACION_NOT_FOUND",
+        "userMessage": "Uno de los radicados relacionados no existe.",
+        "requestId": "0HNPRUA2A9TEJ:00000001",
+        "stage": "validation",
+        "operation": "validar-radicados-relacionados",
+        "technicalCode": "RADICACION_RELACION_NOT_FOUND",
+        "technicalDetail": "Uno de los radicados relacionados no existe."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961678845-9d7a48\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "relacionado-identidad-cruzada",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_RELACION_INCONSISTENT",
+        "userMessage": "Los datos del radicado relacionado no corresponden al mismo documento.",
+        "requestId": "0HNPRUANPBDAC:00000001",
+        "stage": "validation",
+        "operation": "validar-radicados-relacionados",
+        "technicalCode": "RADICACION_RELACION_INCONSISTENT",
+        "technicalDetail": "Los datos del radicado relacionado no corresponden al mismo documento."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961750845-57551c\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "relacionado-identidad-invalida",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_RELACION_INVALID",
+        "userMessage": "Seleccione radicados relacionados con un consecutivo e identidades válidos.",
+        "requestId": "0HNPRUBD78PIO:00000001",
+        "stage": "validation",
+        "operation": "validar-radicados-relacionados",
+        "technicalCode": "RADICACION_RELACION_INVALID",
+        "technicalDetail": "Seleccione radicados relacionados con un consecutivo e identidades válidos."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961822854-8656b5\\resultado-negativo.json",
+      "exitCode": 0
+    },
+    {
+      "status": "passed",
+      "case": "relacionado-sin-referencias",
+      "postAttempts": 1,
+      "created": [],
+      "http": {
+        "status": 400,
+        "success": false,
+        "errorCode": "RADICACION_RELACION_REQUIRED",
+        "userMessage": "Seleccione al menos un radicado para registrar como relacionado.",
+        "requestId": "0HNPRUC2L4L9J:00000001",
+        "stage": "validation",
+        "operation": "validar-radicados-relacionados",
+        "technicalCode": "RADICACION_RELACION_REQUIRED",
+        "technicalDetail": "Seleccione al menos un radicado para registrar como relacionado."
+      },
+      "checksPassed": 18,
+      "failedChecks": [],
+      "report": ".tmp\\scrum485-1793961894704-0b4751\\resultado-negativo.json",
+      "exitCode": 0
+    }
+  ],
+  "finishedAtUtc": "2026-11-06T10:46:06.612Z"
+}

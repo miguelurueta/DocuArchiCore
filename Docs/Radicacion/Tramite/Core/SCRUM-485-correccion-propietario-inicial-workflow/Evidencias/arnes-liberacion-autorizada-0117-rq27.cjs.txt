@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {readBatch,configString,startApi,detenerApisPropias,owned}=require('../../Tools/e2e-agent/run-scrum485-real.cjs');
+const {loadConfig,configForAuthProfile}=require('../../Tools/e2e-agent/src/config'),{createHttpClient}=require('../../Tools/e2e-agent/src/httpClient'),{login}=require('../../Tools/e2e-agent/src/auth');
+const root=process.cwd(),api=path.resolve('../DocuArchi.Api'),agent=path.resolve('Tools/e2e-agent');
+const result={status:'pending',authorization:'Usuario respondió autorizado a enviar únicamente fixture0117 a pendiente y crear caso correcto.',radicado:'2600496700117',stateId:290,documentId:1010,taskId:1104,httpExecuted:false};
+const get=(o,k)=>o?.[Object.keys(o||{}).find(n=>n.toLowerCase()===k.toLowerCase())];
+const hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const requireState=(ok,c)=>{if(!ok)throw Error('RELRELEASE_'+c);};
+async function run(){
+ requireState(process.argv.includes('--live')&&process.argv.includes('--release-only-owned-0117'),'HABILITACION');
+ process.env.SCRUM307_MYSQL_DATA_DLL=path.join(process.env.USERPROFILE,'.nuget/packages/mysql.data/6.9.12/lib/net45/MySql.Data.dll');
+ const conns={},jwt={};for(const n of ['appsettings.json','appsettings.Development.json']){const t=fs.readFileSync(path.join(api,n),'utf8');for(const a of ['DA','WF'])conns[a]=configString(t,'MySqlConnection_'+a)||conns[a];const j=t.match(/"Jwt"\s*:\s*\{([^}]+)\}/);if(j)for(const k of ['Key','Issuer','Audience'])jwt[k]=configString(j[1],k)||jwt[k];}
+ const snapshot=()=>readBatch(conns.DA,["SELECT * FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado=290 AND consecutivo_radicado='2600496700117'","SELECT * FROM RAD_GESTION WHERE id_Radicado=1010 AND Consecutivo_Rad='2600496700117'","SELECT * FROM ra_entr_relacion_radicados WHERE ID_RELACION=2","SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado"]);
+ const before=snapshot();requireState(before[0].length===1&&before[1].length===1&&before[2].length===1,'IDENTIDAD_NO_UNICA');
+ const s=before[0][0];requireState(Number(get(s,'id_usuario_radicado'))===27&&Number(get(s,'system_plantilla_radicado_id_Plantilla'))===67&&Number(get(s,'id_tarea_workflow'))===1104&&Number(get(before[2][0],'ID_RADICADO_PLANTILLA_PADRE'))===1010&&String(get(before[2][0],'ID_RADICADO_GENERAL_PADRE'))==='2600496700117','FIXTURE_NO_COINCIDE');
+ if(Number(get(s,'estado'))===1){result.status='already_pending';return;}
+ requireState(Number(get(s,'estado'))===0,'ESTADO_NO_ASIGNADO');
+ fs.mkdirSync(owned,{recursive:true});fs.writeFileSync(path.join(owned,'estado-antes-privado.json'),JSON.stringify(before,null,2),{mode:0o600});
+ result.phase='load-test-environment';require(require.resolve('dotenv',{paths:[agent]})).config({path:path.join(agent,'.env'),quiet:true});for(const p of ['E2E_INSTRUMENTOS_MANAGER','E2E_INSTRUMENTOS_ORGANIGRAMA'])for(const k of ['USER','PASSWORD'])process.env[p+'_'+k]=process.env['E2E_'+k];
+ const overrides={ConnectionStrings__MySqlConnection_DA:conns.DA,ConnectionStrings__MySqlConnection_WF:conns.WF,DbEngine:'mysql'};for(const[k,v]of Object.entries(jwt))overrides['Jwt__'+k]=v;
+ result.phase='start-api';const server=await startApi('release-owned-0117','Production',overrides),cfg=configForAuthProfile(loadConfig(path.join(agent,'config.scrum402.local.json')),'instrumentosManager');cfg.baseUrl=server.baseUrl;result.phase='real-login';const client=createHttpClient(cfg),auth=await login(cfg,client),claims=JSON.parse(Buffer.from(auth.token.split('.')[1],'base64url').toString('utf8'));requireState(Number(claims.usuarioid)===141&&claims.defaulalias==='DA','ACTOR_NO_COINCIDE');
+ const response=await client.request({method:'POST',url:server.baseUrl+'/api/radicacion/pendientes/290/enviar-pendiente',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json'},data:{}});result.httpExecuted=true;result.http={status:response.statusCode,success:response.data?.success,requestId:response.data?.meta?.RequestId};requireState(response.statusCode===200&&response.data?.success===true,'API_NO_CONFIRMADA');
+ const after=snapshot();requireState(after[0].length===1&&Number(get(after[0][0],'estado'))===1,'ESTADO_NO_PENDIENTE');
+ const expected=structuredClone(before);expected[0][0][Object.keys(expected[0][0]).find(k=>k.toLowerCase()==='estado')]=1;
+ result.checks={onlyExpectedStateChanged:hash(expected)===hash(after),sameWorkflowTask:Number(get(after[0][0],'id_tarea_workflow'))===1104,documentRelationCountersUnchanged:hash(before.slice(1))===hash(after.slice(1))};requireState(Object.values(result.checks).every(Boolean),'CAMBIO_NO_ESPERADO');
+ result.oldState=0;result.newState=1;result.status='passed';
+}
+run().catch(e=>{result.status='failed';result.failure=/^RELRELEASE_[A-Z_]+$/.test(e.message)?e.message:'RELRELEASE_EJECUCION_FALLIDA';process.exitCode=1;}).finally(async()=>{await detenerApisPropias();fs.mkdirSync(owned,{recursive:true});result.capturedAtUtc=new Date().toISOString();const file=path.join(owned,'liberacion-0117-sanitizada.json');fs.writeFileSync(file,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,report:path.relative(root,file)}));});

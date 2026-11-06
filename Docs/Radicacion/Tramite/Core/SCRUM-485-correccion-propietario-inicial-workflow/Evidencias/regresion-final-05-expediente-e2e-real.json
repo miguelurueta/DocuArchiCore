@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "status": "automatic_passed_user_acceptance_pending",
+  "capturedAtUtc": "2026-11-04T00:09:49.647Z",
+  "requirement": "RQ-15",
+  "existingTask": "19.4",
+  "case": 5,
+  "executionApproval": {
+    "statement": "autorizado",
+    "source": "Usuario en esta conversación después de presentar ambos casos y el expediente647 abierto",
+    "scope": "Una solicitud negativa sin expediente y una sola alta positiva con expediente647; conservar asignado0. No incluye caso6, carga documental, pendiente ni terminación."
+  },
+  "environment": "Production",
+  "checks": [
+    {
+      "code": "MISSING_EXPEDIENTE_RETURNS_REQUIRED",
+      "status": "passed"
+    },
+    {
+      "code": "NEGATIVE_PRESERVES_COUNTER_RECORDS_AND_REFERENCES",
+      "status": "passed"
+    },
+    {
+      "code": "ONE_ROW_IN_EACH_EXPECTED_TABLE",
+      "status": "passed"
+    },
+    {
+      "code": "EXPEDIENTE_ID_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "EXPEDIENTE_BACKEND_CODE_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "TYPE_295_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "NEW_RECORD_RETAINED_ASSIGNED",
+      "status": "passed"
+    },
+    {
+      "code": "LEGACY_ASSIGNED_FILTER_MATCHES",
+      "status": "passed"
+    },
+    {
+      "code": "WORKFLOW_LINKS",
+      "status": "passed"
+    },
+    {
+      "code": "ACTOR_WORKFLOW_OWNER_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "ACTOR_ACTIVITY_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "ROUTE9_WITHOUT_FLOW",
+      "status": "passed"
+    },
+    {
+      "code": "INITIAL_RADICATION_MARKER_1",
+      "status": "passed"
+    },
+    {
+      "code": "WORKFLOW_SELECTED_NOT_CLOSED",
+      "status": "passed"
+    },
+    {
+      "code": "RESPONSE_AUDIT_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENT_GENERAL_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "DYNAMIC_CONSECUTIVE_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "FLAGS_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENTARY_AND_DUE_DATES",
+      "status": "passed"
+    },
+    {
+      "code": "NO_CLOSURE_AUDIT",
+      "status": "passed"
+    },
+    {
+      "code": "PRIOR_0113_REMAINS_PENDING",
+      "status": "passed"
+    },
+    {
+      "code": "EXPEDIENTE_MASTER_UNCHANGED",
+      "status": "passed"
+    }
+  ],
+  "http": [
+    {
+      "operation": "resolve-due-date",
+      "status": 200,
+      "success": true,
+      "codes": []
+    },
+    {
+      "operation": "reject-missing-expediente",
+      "status": 400,
+      "success": false,
+      "codes": [
+        "RADICACION_EXPEDIENTE_REQUIRED"
+      ],
+      "requestId": "0HNPQ0UU263EF:00000004"
+    },
+    {
+      "operation": "register-with-expediente",
+      "status": 200,
+      "success": true,
+      "codes": []
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700123",
+      "radicadoId": 1016,
+      "stateId": 295,
+      "taskId": 1109,
+      "finalState": 0,
+      "retained": true
+    }
+  ],
+  "dates": {
+    "documentaryDate": "2026-11-03",
+    "dueDate": "2026-11-12",
+    "source": "Existing deadline API, type295"
+  },
+  "configuration": {
+    "tramiteId": 295,
+    "description": "TUTELAS CAMARA",
+    "templateId": 67,
+    "modality": 2,
+    "requiresResponse": true,
+    "requiresExpediente": true,
+    "expedienteId": 647,
+    "expedienteState": 1,
+    "routeId": 9,
+    "flowId": 0
+  },
+  "negative": {
+    "beforeSha256": "efdac18fbbd905238e5259aa7e47ca22d5c5c3eb4ea4e2416a6988bfc1ccf5f8",
+    "afterSha256": "efdac18fbbd905238e5259aa7e47ca22d5c5c3eb4ea4e2416a6988bfc1ccf5f8",
+    "digestScope": [
+      "MAX(id_Radicado)",
+      "Consecutivo_Rad y Consecutivo_CodBarra",
+      "EstadoDA287 de la referencia0113",
+      "ID/código/estado del expediente647"
+    ],
+    "identical": true,
+    "sourceReview": {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534",
+      "validationLine": 303,
+      "persistenceLine": 536,
+      "explanation": "La validación devuelve REQUIRED con expediente ausente antes de la llamada al repositorio de alta. El snapshot no es auditoría de todas las columnas de todas las tablas."
+    }
+  },
+  "persistence": {
+    "tables": [
+      {
+        "table": "RAD_GESTION",
+        "rows": 1
+      },
+      {
+        "table": "ra_registro_general_radicacion",
+        "rows": 1
+      },
+      {
+        "table": "ra_respuesta_radicado",
+        "rows": 1
+      },
+      {
+        "table": "ra_rad_estados_modulo_radicacion",
+        "rows": 1
+      },
+      {
+        "table": "ra_log_respuesta_radicado",
+        "rows": 1
+      },
+      {
+        "table": "INICIO_TAREAS_WORKFLOW",
+        "rows": 1
+      },
+      {
+        "table": "ESTADOS_TAREA_WORKFLOW",
+        "rows": 1
+      },
+      {
+        "table": "DAT_ADIC_TARCONTABILIDADCCV",
+        "rows": 1
+      }
+    ],
+    "expedienteId": 647,
+    "backendCodeVerified": true,
+    "radicationState": 0,
+    "workflowOwner": 137,
+    "activityId": 91,
+    "initialMarker": 1,
+    "selectionPresent": true,
+    "responseBoundToTask": true,
+    "closureAuditCount": 0
+  },
+  "baseline": {
+    "type": "Previously approved modern initial snapshot",
+    "radicado": "2600456700114",
+    "taskId": 1101,
+    "legacyComparison": false
+  },
+  "columnComparison": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/regresion-final-05-expediente-comparacion-columnas.json",
+    "sha256": "649c21cbe1456d134ec676f5fe4491f28a76bf7a7daba0a8ef7aa73a95a1b757",
+    "columns": 171,
+    "equal": 137,
+    "differences": 34,
+    "unexplained": 0
+  },
+  "references": {
+    "previous0113": {
+      "stateBefore": 1,
+      "changedByThisRun": false,
+      "stateAfter": 1
+    },
+    "stateBeforeSha256": "f2f2d9e355410e211b480ad8c868cc899c232aad7759132226791d2a4d7fed46",
+    "stateAfterSha256": "f2f2d9e355410e211b480ad8c868cc899c232aad7759132226791d2a4d7fed46",
+    "expedienteMasterBeforeSha256": "52360ba15e177f6782989f44e93fdc68e75c46cbd0f4d80d4c025b5c5dd5e8a9",
+    "expedienteMasterAfterSha256": "52360ba15e177f6782989f44e93fdc68e75c46cbd0f4d80d4c025b5c5dd5e8a9"
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Repository",
+      "sha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c"
+    }
+  ],
+  "harness": {
+    "path": "Tools/e2e-agent/run-scrum485-expediente-required-registration.cjs",
+    "sha256": "c466c404e6debe8723f90546f2a751472611a8ed70a87c5febd36bb52cc03671"
+  },
+  "command": "node Tools/e2e-agent/run-scrum485-expediente-required-registration.cjs --live --current-test-db",
+  "positiveInputSha256": "f798957ca1e5517be88e885df93b6fdc4809c6d0e566ec886d649188403a11f8",
+  "privateRunDirectory": ".tmp/scrum485-1793750877192-4bd8da/",
+  "originalReportSha256": "6508d28af1fceab4b1a1b081230a0bf2965c216d0a09f94d58302799cd297b58",
+  "userAcceptance": {
+    "status": "pending",
+    "automatedUiTest": false
+  },
+  "pendingExecuted": false,
+  "closureExecuted": false,
+  "limits": [
+    "Valida asociación del radicado al expediente y persistencia inicial; no prueba propagación a un documento cargado posteriormente. El hallazgo de documento27 sigue separado y no se declara corregido.",
+    "Comparación contra captura inicial moderna0114, no una nueva referencia legacy ni su estado posterior a carga documental.",
+    "El rechazo conserva el snapshot descrito y retorna antes de persistencia según código vigente; no se presenta ese digest como auditoría de todas las tablas.",
+    "Solo se probó expediente abierto y expediente omitido; esta ejecución no añadió caso de expediente cerrado.",
+    "No se alteraron lógica productiva, configuración ni registros anteriores. Caso6 no autorizado."
+  ]
+}

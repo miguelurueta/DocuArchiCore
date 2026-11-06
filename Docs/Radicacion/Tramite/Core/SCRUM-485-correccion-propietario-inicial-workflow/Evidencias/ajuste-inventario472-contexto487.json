@@ -1,0 +1,183 @@
+{
+    "recordedAtUtc":  "2026-11-06T18:55:16.098Z",
+    "ownerImplementation":  "SCRUM-487",
+    "integration":  "SCRUM-485",
+    "maintainedPriorDocumentation":  "SCRUM-472",
+    "scope":  "seven enum values only; all existing symbols unchanged",
+    "generation":  {
+                       "command":  "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests.Inventory_is_complete --logger trx;LogFileName=export472-contexto487.trx --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet",
+                       "exitCode":  1,
+                       "expectedFailure":  "INVENTORY_EXPORTED_FOR_REVIEW",
+                       "validationPass":  false,
+                       "log":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\export472-contexto487.log"
+                   },
+    "added":  [
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionConfigurationInvalid: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionConfigurationInvalid",
+                      "signature":  "RadicacionConfigurationInvalid: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionContextChanged: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionContextChanged",
+                      "signature":  "RadicacionContextChanged: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionInitialContextInvalid: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionInitialContextInvalid",
+                      "signature":  "RadicacionInitialContextInvalid: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkAmbiguous: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionLinkAmbiguous",
+                      "signature":  "RadicacionLinkAmbiguous: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkMissing: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionLinkMissing",
+                      "signature":  "RadicacionLinkMissing: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionOwnerMismatch: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionOwnerMismatch",
+                      "signature":  "RadicacionOwnerMismatch: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  },
+                  {
+                      "id":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionPending: WorkflowFailureCause",
+                      "repo":  "MiApp.Models",
+                      "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                      "type":  "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+                      "kind":  "field",
+                      "name":  "RadicacionPending",
+                      "signature":  "RadicacionPending: WorkflowFailureCause",
+                      "parameters":  "No aplica",
+                      "return":  "WorkflowFailureCause",
+                      "access":  "Public",
+                      "required":  false,
+                      "jsonName":  "No aplica",
+                      "attributes":  "",
+                      "interfaces":  [
+
+                                     ],
+                      "dependencies":  [
+
+                                       ]
+                  }
+              ],
+    "removed":  [
+
+                ],
+    "changed":  [
+
+                ],
+    "previous":  {
+                     "contract":  "66b6270de39cc16548de3edc56617670e12a6b7691f86b068d662bf812b7bc9e",
+                     "inventory":  "029efc7fa5eba7d4046ea3fcc1fdffb4fe4ae2c1cd5f152d2eb29408b7eebfef"
+                 },
+    "current":  {
+                    "contract":  "3c4732c32b82fcce60e2b1454af113cce5bcebc3f509668e416f880cf92e98ae",
+                    "inventory":  "be5cfa6b458a0decb565d1c37888f8ff6c2b34efa16863b9099d48508718983f"
+                },
+    "source":  {
+                   "repo":  "MiApp.Models",
+                   "file":  "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+                   "sha256":  "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe"
+               },
+    "validationRequired":  true
+}

@@ -1,0 +1,29 @@
+{
+  "recordedAtUtc": "2026-11-06T13:58:54.712Z",
+  "source": "user_instruction",
+  "literal": "react no",
+  "interpretation": "Continue backend SCRUM-485 workflow; React remains external and does not block backend closure.",
+  "backendScope": [
+    "Backend producer485",
+    "Compatible backend consumer487 version and provenance",
+    "Backend E2E and DOC/LEG/ERR evidence",
+    "Canonical branch/PR adoption and final review"
+  ],
+  "frontend": {
+    "modified": false,
+    "accepted": false,
+    "issueResolved": false,
+    "blocksBackendClosure": false,
+    "followup": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-diagnostico-y-pruebas-get.json",
+      "sha256": "12d2b46eb566151a3e710a8163bdba3c49051c0bfa0763061bf019be87569fcc"
+    }
+  },
+  "doesNotApprove": [
+    "Unperformed backend checks",
+    "Missing canonical PR/commit adoption",
+    "Global SCRUM487 tasks",
+    "Automatic merge or release"
+  ],
+  "progress": "156/159"
+}

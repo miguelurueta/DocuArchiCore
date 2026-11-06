@@ -1,0 +1,223 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "passed_api_rejected_by_react_parser",
+  "executedAtUtc": "2026-11-05T12:36:12.671Z",
+  "scope": "HTTP real sobre un radicado existente; solo login y GET de política. Sin crear fixtures ni ejecutar comandos de terminación.",
+  "checks": [
+    {
+      "code": "SIN_TOKEN_HTTP_401",
+      "status": "passed"
+    },
+    {
+      "code": "HTTP_200",
+      "status": "passed"
+    },
+    {
+      "code": "RESPUESTA_EXITOSA",
+      "status": "passed"
+    },
+    {
+      "code": "MODO_COINCIDE_CON_REGLA_IMPLEMENTADA",
+      "status": "passed"
+    },
+    {
+      "code": "REQUEST_ID_PRESENTE",
+      "status": "passed"
+    },
+    {
+      "code": "TAREA_CORRECTA",
+      "status": "passed"
+    },
+    {
+      "code": "TOKEN_VERSION_ES_ESTADO_ABIERTO",
+      "status": "passed"
+    },
+    {
+      "code": "URI_PREVIEW_CORRECTA",
+      "status": "passed"
+    },
+    {
+      "code": "REGISTROS_DA_SIN_CAMBIOS",
+      "status": "passed"
+    },
+    {
+      "code": "REGISTROS_WF_SIN_CAMBIOS",
+      "status": "passed"
+    }
+  ],
+  "references": [
+    "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js"
+  ],
+  "environment": "Production",
+  "configurationOverride": {
+    "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+    "Logging__EventLog__LogLevel__Default": "None",
+    "reason": "Solo proceso efímero para probar la funcionalidad; Development habilita la política y Production base la deshabilita. EventLog de Windows se excluye del arnés y se conserva Console para correlación. No modifica archivos."
+  },
+  "fixture": {
+    "radicado": "2600496700128",
+    "stateId": 300,
+    "taskId": 1114,
+    "typeId": 298,
+    "typeDescription": "FACTURA CONTRATACION SERVICIO",
+    "radicador": 27,
+    "templateId": 67,
+    "state": 0,
+    "utilTipoModuloEnvio": 2,
+    "requiereRespuesta": 0,
+    "documentalMode": 2,
+    "openWorkflowStates": [
+      {
+        "stateId": 2796,
+        "owner": 137,
+        "activityId": 91,
+        "routeId": 9,
+        "flowId": 22,
+        "flowNodeId": 170,
+        "selected": true,
+        "radicationMarker": 1
+      }
+    ]
+  },
+  "expectedModeFromImplementedRules": "WorkflowConnectorSelection",
+  "provenance": [
+    {
+      "name": "DocuArchi.Api",
+      "apiAssemblySha256": "a72df1742e637d6185e76d469644fcff9779523c51b336a8964abcbd168aaff3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Services",
+      "apiAssemblySha256": "fb51646d00d9b139bc05906d354e7f15b9ec7a56c6973a583909e4db3c74b53c",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Repository",
+      "apiAssemblySha256": "63999aa08119b00634b4e9ca5237d02564861ae62492ddc12108f71c051340c3",
+      "matchesSiblingOutput": true
+    },
+    {
+      "name": "MiApp.Models",
+      "apiAssemblySha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240",
+      "matchesSiblingOutput": true
+    }
+  ],
+  "authentication": {
+    "http": 200,
+    "managementUserId": 141,
+    "aliasesMatch": true,
+    "tokenRecorded": false
+  },
+  "endpoint": "/api/radicacion/estados/300/politica-terminacion",
+  "http": {
+    "status": 200,
+    "success": true,
+    "durationMs": 81,
+    "mode": "WorkflowConnectorSelection",
+    "policyVersion": "1.0",
+    "action": {
+      "key": "select-workflow-transition",
+      "label": "Enviar a flujo",
+      "requiresConfirmation": false
+    },
+    "workflow": {
+      "taskId": "1114",
+      "tokenVersion": 2796,
+      "transitionsPreviewUri": "/api/workflow/tareas/1114/transiciones",
+      "hasManagedDestination": false,
+      "hasDestinationLabel": false,
+      "hasPreviewToken": false
+    },
+    "nextAction": null,
+    "requestId": "0HNPR75Q6DQE7:00000004",
+    "metaKeys": [
+      "Total",
+      "Page",
+      "PageSize",
+      "Status",
+      "RequestId",
+      "ResponseVersion",
+      "RetryAfterMs",
+      "Metadata"
+    ],
+    "diagnosticKeys": [],
+    "errors": []
+  },
+  "reactParser": {
+    "status": "rejected",
+    "errorType": "RadicationCompletionPolicyContractError",
+    "sourceSha256": "8ddb371d0e07443893762bb046796ed6105fece850beac204ce649fa5cd2a3f9",
+    "responseMetaKeys": [
+      "Total",
+      "Page",
+      "PageSize",
+      "Status",
+      "RequestId",
+      "ResponseVersion",
+      "RetryAfterMs",
+      "Metadata"
+    ],
+    "responseDataKeys": [
+      "PolicyVersion",
+      "Mode",
+      "Action",
+      "Workflow",
+      "NextAction"
+    ]
+  },
+  "invariants": {
+    "daTables": [
+      "RAD_GESTION",
+      "ra_rad_estados_modulo_radicacion",
+      "ra_registro_general_radicacion",
+      "ra_respuesta_radicado"
+    ],
+    "wfTables": [
+      "INICIO_TAREAS_WORKFLOW",
+      "ESTADOS_TAREA_WORKFLOW"
+    ],
+    "beforeDaSha256": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "afterDaSha256": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "beforeWfSha256": "6505a1e0d253b72e9af19482650cb8378b2487acd8c4d5c9c0ccf9ad158485bf",
+    "afterWfSha256": "6505a1e0d253b72e9af19482650cb8378b2487acd8c4d5c9c0ccf9ad158485bf"
+  },
+  "logCorrelationObserved": true,
+  "limits": [
+    "No browser executed",
+    "No transition preview, connector resolution or termination called",
+    "Snapshots cover only the listed target business records, not every database table",
+    "Assembly hashes identify executed binaries; equality with sibling output alone does not prove source-to-binary identity",
+    "Other procedure types not executed by this run"
+  ],
+  "command": "node Tools/e2e-agent/run-radicacion-policy-existing.cjs --live --current-test-db --radicado 2600496700128",
+  "sourceEvidence": [
+    {
+      "path": "Tools/e2e-agent/run-radicacion-policy-existing.cjs",
+      "sha256": "c59ca982a911ef90ce75309adec2af79b1b42134d6cedee806e43b69f0775198"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum417RadicationWorkflowPolicy.live.e2e.test.js",
+      "sha256": "b5fb6a512e199f10c9a0a501a159be836824b3d18b3c9c5331de4a698deb85a0"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "sha256": "1ce7e9898882f9202e2b940f1d206562e0083e0e4d1a4c50014f9f07ba5d3e26"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+      "sha256": "aa6f0d52e7d649bab3f4c4be8fe82b0520092b73176379be6d1cb36f1423754d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/WorkflowTerminationPolicyGateway.cs",
+      "sha256": "1c84f2de3aeff42c2871e94b8d9536488c2a2798f11d4714deffdc416b127af2"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/Terminar/CloseRadicationModels.cs",
+      "sha256": "f18b8176000bdf4d1bb80f022f7368c0e0973f0bde0839765bb13926e81480df"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicacion/Terminar/RadicationCompletionPolicyRepository.cs",
+      "sha256": "6096f0f777ff0ee75ed42379009af3a4beafcc66d6d32722e244a83bec9f7f70"
+    }
+  ]
+}

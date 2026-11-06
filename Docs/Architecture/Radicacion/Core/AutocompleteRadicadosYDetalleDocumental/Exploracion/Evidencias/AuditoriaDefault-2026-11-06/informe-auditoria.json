@@ -1,0 +1,789 @@
+{
+  "reviewedAtUtc": "2026-11-06T20:57:09.993560+00:00",
+  "status": "auditoria_estatica_completada_sin_correcciones_runtime",
+  "scope": "Checkouts locales actuales; código C# de producción. Worktrees alternos, documentos, tooling, pruebas, dependencias y código generado excluidos.",
+  "sourceFileCountScanned": 1254,
+  "method": "Barrido léxico de producción y revisión manual de candidatos: controller -> servicio/fachada/proveedor -> repositorio -> consulta/escritura; contraste con DI, DTO y escritores. No se afirma revisión semántica exhaustiva de cada uno de los 1254 archivos.",
+  "summary": {
+    "fixedTableEndpoints": 6,
+    "defaultConsumersServices": 10,
+    "defaultConsumersHttpMethodRoutePairs": 11,
+    "defaultCoupledHttpPairsExcludingExplicitDefaultEndpoint": 10,
+    "defaultCoupledOperationsExcludingExplicitDefaultEndpointAndGetPostDuplicate": 9
+  },
+  "fixedTableEndpoints": [
+    {
+      "id": "F-01",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "critica_por_integridad_condicionada_al_esquema",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "behavior": "Valida origen/destino solo en rad_gestion y escribe UPDATE rad_gestion por Consecutivo_Rad. No identifica la tabla configurada ni el ID documental. Acepta cualquier número positivo de filas afectadas; la posibilidad de múltiples filas depende de constraints/datos no inspeccionados en BD.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 399,
+          "text": "[HttpPost(\"anexar-expediente\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 73,
+          "text": "TableName = \"rad_gestion AS r\",",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 211,
+          "text": "@\"UPDATE rad_gestion",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 223,
+          "text": "if (rowsRadicado == 0)",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+          "line": 210,
+          "text": "var origen = await _actionRepository.GetRadicadoAsync(command.RadicadoOrigen, defaultDbAlias, requestId, cancellationToken);",
+          "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+          "line": 251,
+          "text": "var result = await _actionRepository.AnexarExpedienteAsync(command, defaultDbAlias, requestId, cancellationToken);",
+          "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+        }
+      ]
+    },
+    {
+      "id": "F-02",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "alta_escritura_de_vinculos",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "behavior": "Obtiene ambos extremos exclusivamente desde rad_gestion por consecutivo y Limit=1; usa sus IDs para persistir vínculos. No detecta duplicados documentales durante la resolución. Esas lecturas se realizan antes de la transacción de escritura. No es una escritura directa en rad_gestion.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 457,
+          "text": "[HttpPost(\"relacionar\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 73,
+          "text": "TableName = \"rad_gestion AS r\",",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 84,
+          "text": "SubQuery = \"WHERE r.Consecutivo_Rad = @radicado\",",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 288,
+          "text": "var origen = await GetRadicadoAsync(command.RadicadoOrigen, defaultDbAlias, requestId, cancellationToken)",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 329,
+          "text": "BuildRelacionParams(origen, destino),",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+          "line": 345,
+          "text": "var result = await _actionRepository.RelacionarRadicadosAsync(command, defaultDbAlias, requestId, cancellationToken);",
+          "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+        }
+      ]
+    },
+    {
+      "id": "F-03",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "alta_lectura",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "behavior": "La consulta de datos y COUNT fijan rad_gestion AS r; idPlantilla únicamente filtra filas dentro de esa tabla. No cambia la fuente física.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 102,
+          "text": "[HttpPost(\"query\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "line": 23,
+          "text": "private const string TableName = \"rad_gestion AS r\";",
+          "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "line": 66,
+          "text": "var countOptions = new QueryOptions",
+          "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs",
+          "line": 89,
+          "text": "var result = await _repository.QueryRadicadosAsync(query, defaultDbAlias, requestId, cancellationToken);",
+          "sha256": "f5bd4c72444c90c12f2106c33a06721d2c2c682e79fdccd6d15492fe47854b19"
+        }
+      ]
+    },
+    {
+      "id": "F-04",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "alta_lectura",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/{radicado}/detalle",
+      "behavior": "Lee rad_gestion AS r con plantilla/consecutivo/tipo. Un documento alojado en otra tabla resulta ausente aunque exista en el registro general.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 253,
+          "text": "[HttpGet(\"{radicado}/detalle\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "line": 23,
+          "text": "private const string TableName = \"rad_gestion AS r\";",
+          "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "line": 101,
+          "text": "SubQuery = \"WHERE r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla AND r.Tipo_radicado_plantilla = @tipoCodigo AND r.Consecutivo_Rad = @radicado\",",
+          "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+          "line": 130,
+          "text": "var result = await _repository.GetDetalleRadicadoAsync(query, defaultDbAlias, requestId, cancellationToken);",
+          "sha256": "1e4c39d4df11b4d684d2583855eb3105193971e3fad849a0b1460a0a9a21e1ab"
+        }
+      ]
+    },
+    {
+      "id": "F-05",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "alta_lectura",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/plantillas/{idPlantilla:long}/campos/{nombreCanonico}/autocomplete",
+      "behavior": "Todos los proveedores de valores, consecutivo, remitente y destinatario terminan en el repositorio DISTINCT con rad_gestion fija. Es el autocomplete de filtros existente, distinto del endpoint de autocomplete documental nuevo que solo está proyectado.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 177,
+          "text": "[HttpPost(\"plantillas/{idPlantilla:long}/campos/{nombreCanonico}/autocomplete\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+          "line": 19,
+          "text": "private const string TableName = \"rad_gestion AS r\";",
+          "sha256": "1ce2e5a9aa13bf6bfdde0f7fb21400ab619f05e31fdabd172c4274c86cc21959"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+          "line": 60,
+          "text": "TableName = TableName,",
+          "sha256": "1ce2e5a9aa13bf6bfdde0f7fb21400ab619f05e31fdabd172c4274c86cc21959"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteProviders.cs",
+          "line": 24,
+          "text": "return _repository.GetDistinctValuesAsync(",
+          "sha256": "c5c0179b29ec9acf9a84e811df0ddb0b407c5cc86a2e67f497be38eec39270ea"
+        }
+      ]
+    },
+    {
+      "id": "F-06",
+      "classification": "defecto_confirmado_tabla_fija",
+      "severity": "alta_datos_para_formulario",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/copiar-datos",
+      "behavior": "Hereda el detalle sobre rad_gestion y vuelve a leer IDs especiales directamente desde esa tabla. Corregir solo el detalle no corrige esta segunda lectura. La API prepara datos; no persiste por sí misma la copia.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "line": 325,
+          "text": "[HttpPost(\"copiar-datos\")]",
+          "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+          "line": 575,
+          "text": "return _detalleService.GetDetalleAsync(command.RadicadoOrigen, command.IdPlantillaOrigen, command.TipoDestino, defaultDbAlias, usuarioId, requestId, cancellationToken);",
+          "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+          "line": 661,
+          "text": "var referencias = await _actionRepository.GetReferenciasEspecialesOrigenAsync(",
+          "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 123,
+          "text": "TableName = \"rad_gestion AS r\",",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        }
+      ]
+    }
+  ],
+  "defaultEndpoints": [
+    {
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Busca en la tabla de la predeterminada. El request no tiene IdPlantilla; tbl_control y name_campo no eligen la fuente. Contrato/documentación de código expresamente limitado a default; incompatible con selección de otra plantilla sin una capacidad nueva o cambio acordado.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs",
+          "line": 368,
+          "text": "[HttpPost(\"solicitaAutoCompleteTokenRadicado\")]",
+          "sha256": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs",
+          "line": 52,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "6318452decfcd9dcddf766a3bf3751dc1927ff13a41783df2c3ad23b6d89d2eb"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Construye la estructura y los parámetros de controles de la plantilla default. No recibe selección de plantilla en HTTP.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs",
+          "line": 57,
+          "text": "[HttpGet(\"listaPlantilla\")]",
+          "sha256": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs",
+          "line": 76,
+          "text": "var Rest = await _ISystemPlantillaRadicadoR.SolicitaEstructuraPlantillaRadicacionDefault(",
+          "sha256": "0d22e3832e200783fb94c644842ff716f5560addf289ce64b45544e0b2a2c213"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Asigna la plantilla predeterminada en el servidor y la entrega al repositorio de alta. IdPlantilla lleva JsonIgnore: no es prueba de que se ignore una selección válida del contrato HTTP. La escritura dinámica respeta la estructura entregada, pero el flujo completo es de plantilla default.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/RadicacionController.cs",
+          "line": 43,
+          "text": "[HttpPost(\"registrar-entrante\")]",
+          "sha256": "eacb91c3d4ab14e70df54c4a41aacd70e25af510aa33261373900b5561d9d81e"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "line": 351,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Combina idTipoTramite solicitado con idPlantilla default para consultar días. Si el trámite pertenece a otra plantilla, puede devolver sin resultados. No recibe plantilla ni obtiene la del trámite para este cálculo.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/TramiteController.cs",
+          "line": 113,
+          "text": "[HttpGet(\"tramites/solicitaFechaLimiteRespuesta\")]",
+          "sha256": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+          "line": 108,
+          "text": "var plantillaResult = await _plantillaRepository.SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Consulta estado activo filtrando por plantilla default y usuario. Omite activos válidos de otras plantillas.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+          "line": 46,
+          "text": "[HttpGet(\"pendientes/estado-activo\")]",
+          "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+          "line": 85,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "0c83bb335934f25e8de8c98556e2581cbe81300d0a16ca609b87f6d3a1259461"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Cuenta únicamente pendientes de la plantilla default y usuario.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+          "line": 108,
+          "text": "[HttpGet(\"pendientes/contador\")]",
+          "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs",
+          "line": 72,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "29581296054e759304d20ada9dd7d47396e2757ccd1aaec125a970982353ba6f"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Lista solo la plantilla default; el GET y el POST llegan al mismo servicio. El conteo paginado conserva ese filtro.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/TramiteController.cs",
+          "line": 140,
+          "text": "[HttpGet(\"tramites/apListaRadicadosPendientes\")]",
+          "sha256": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+          "line": 107,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "d99c93e74aa734ef00b1659312b24576afef867d27a631e15955383aab64fdaf"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Mismo acoplamiento que GET; el body de paginación no sustituye la plantilla resuelta en servidor.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/TramiteController.cs",
+          "line": 152,
+          "text": "[HttpPost(\"tramites/apListaRadicadosPendientes\")]",
+          "sha256": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+          "line": 107,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "d99c93e74aa734ef00b1659312b24576afef867d27a631e15955383aab64fdaf"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/{idEstadoRadicado:long}/enviar-pendiente",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Lee la plantilla real del estado pero exige que coincida con la default; si difiere, rechaza con FORBIDDEN. La actualización conserva identidad/plantilla/usuario/estado: no se constató actualización de otra tabla.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+          "line": 168,
+          "text": "[HttpPost(\"pendientes/{idEstadoRadicado:long}/enviar-pendiente\")]",
+          "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs",
+          "line": 73,
+          "text": "var plantilla = await _plantillaRepository.SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "f14113e686f569f7e921d20498d5b59ad52817daa56692ddf622c350ffb6a733"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/{idEstadoRadicado:long}/tomar",
+      "classification": "acoplamiento_default_confirmado_requiere_decision_funcional_para_multiplantilla",
+      "behavior": "Rechaza si la plantilla real difiere de default; control de activo y escritura usan default. Puede dejar pendientes históricos inaccesibles al cambiar la configuración. No se constató escritura en tabla documental errónea.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+          "line": 232,
+          "text": "[HttpPost(\"pendientes/{idEstadoRadicado:long}/tomar\")]",
+          "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+          "line": 153,
+          "text": "var plantilla = await TomarDatabaseCall.Run(diagnostic => _plantillaRepository.SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias, diagnostic));",
+          "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "classification": "uso_default_explicito_correcto",
+      "behavior": "Uso de default correcto por propósito explícito. Comparte las debilidades del selector común; no corresponde convertirlo en consulta de plantilla seleccionada.",
+      "evidence": [
+        {
+          "repo": "DocuArchi.Api",
+          "path": "Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs",
+          "line": 99,
+          "text": "[HttpGet(\"plantilla-default\")]",
+          "sha256": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs",
+          "line": 44,
+          "text": ".SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);",
+          "sha256": "662ef3f373a97286da83869dc03cac4d18649881ca632c674de39f39ce2482d9"
+        }
+      ]
+    }
+  ],
+  "crossCuttingFindings": [
+    {
+      "id": "C-01",
+      "severity": "alta",
+      "classification": "selector_default_ambiguo",
+      "finding": "El selector filtra solo util_default_radicado=1, ordena id_Plantilla DESC y Limit=1. No rechaza múltiples candidatos ni filtra Estado_Plantilla. No contiene criterio de módulo/usuario/empresa en esta consulta. No se comprobó que existan defaults múltiples o inactivos en una BD real.",
+      "impact": "Afecta los 10 servicios y 11 combinaciones HTTP enumeradas como consumidores de default. Un cambio en el default cambia estructura, alta, sugerencias, fechas y alcance de pendientes.",
+      "evidence": [
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+          "line": 152,
+          "text": "{ \"util_default_radicado\", 1 }",
+          "sha256": "738628b31b258b295aa042b03fc3e6f6099aea79c61a05d8cfa7ffd087f04f35"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+          "line": 158,
+          "text": "Column = \"id_Plantilla\",",
+          "sha256": "738628b31b258b295aa042b03fc3e6f6099aea79c61a05d8cfa7ffd087f04f35"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+          "line": 162,
+          "text": "Limit = 1,",
+          "sha256": "738628b31b258b295aa042b03fc3e6f6099aea79c61a05d8cfa7ffd087f04f35"
+        }
+      ]
+    },
+    {
+      "id": "C-02",
+      "severity": "alta",
+      "classification": "error_convertido_en_vacio",
+      "finding": "Autocomplete token, lista de pendientes y fecha límite convierten success=false o data=null del selector en success=true sin resultados. El selector puede fallar por ausencia o por error técnico; los consumidores no distinguen esos casos.",
+      "evidence": [
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs",
+          "line": 54,
+          "text": "if (!plantillaDefaultResult.success || plantillaDefaultResult.data == null)",
+          "sha256": "6318452decfcd9dcddf766a3bf3751dc1927ff13a41783df2c3ad23b6d89d2eb"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+          "line": 95,
+          "text": "return SuccessNoResults();",
+          "sha256": "d99c93e74aa734ef00b1659312b24576afef867d27a631e15955383aab64fdaf"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+          "line": 109,
+          "text": "if (!plantillaResult.success || plantillaResult.data == null)",
+          "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+        }
+      ]
+    },
+    {
+      "id": "C-03",
+      "severity": "alta",
+      "classification": "inconsistencia_independiente_modalidad_direccion",
+      "finding": "Query, detalle, autocomplete de filtros y referencias especiales traducen entrante/saliente a 1/2 en Tipo_radicado_plantilla. El alta escribe en esa columna Nuevo=1, Anexo=2, Relacionado=3. Arreglar la tabla sin este predicado seguirá excluyendo documentos o incluyendo modalidades equivocadas.",
+      "evidence": [
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "line": 105,
+          "text": "[\"tipoCodigo\"] = query.Tipo.Equals(\"saliente\", StringComparison.OrdinalIgnoreCase) ? 2 : 1,",
+          "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+          "line": 42,
+          "text": "[\"tipoCodigo\"] = query.Tipo.Equals(\"saliente\", StringComparison.OrdinalIgnoreCase) ? 2 : 1",
+          "sha256": "1ce2e5a9aa13bf6bfdde0f7fb21400ab619f05e31fdabd172c4274c86cc21959"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 133,
+          "text": "[\"tipoCodigo\"] = tipo.Equals(\"saliente\", StringComparison.OrdinalIgnoreCase) ? 2 : 1,",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+          "line": 172,
+          "text": "AddColumn(\"Tipo_radicado_plantilla\", values.IdTipoPlantillaRdicado);",
+          "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+          "line": 17,
+          "text": "var idModalidad = tieneRadicadosRelacionadosValidados ? 3 : idExpedienteValidado > 0 ? 2 : 1;",
+          "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+        }
+      ]
+    },
+    {
+      "id": "C-04",
+      "severity": "alta",
+      "classification": "inconsistencia_independiente_ids_copia",
+      "finding": "La lectura de IDs especiales atribuye el destinatario interno a la columna contraria a la utilizada por el escritor histórico. Puede devolver un nombre correcto con identidad distinta; la existencia de un ID en otro catálogo no acredita correspondencia con ese nombre. Conservar la compatibilidad física histórica al corregir.",
+      "evidence": [
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+          "line": 127,
+          "text": "\"NULLIF(r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) AS IdRemitenteInterno\"",
+          "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+        },
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+          "line": 142,
+          "text": "AddColumn(\"Destinatario_Externo_id_Dest_Ext\", values.RemitDestInternoId);",
+          "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/CamposRadicacionRequestMap.cs",
+          "line": 22,
+          "text": "SetIfHasValue(map, \"Destinatario_Externo_id_Dest_Ext\", request.Destinatario?.id_Remit_Dest_Int);",
+          "sha256": "b4d82a0c70551914666a7c5ba9827a14aef445d46e2027fe9831ffa27dcce5f0"
+        }
+      ]
+    },
+    {
+      "id": "C-05",
+      "severity": "alta_condicionada",
+      "classification": "alta_tramite_plantilla_no_contrastados",
+      "finding": "El alta obtiene el trámite por ID y su plantilla está disponible en ParametrosRadicadosDto. Posteriormente resuelve default. No se encontró comparación de la plantilla del trámite contra la plantilla del alta en la cadena revisada. La persistencia efectiva o rechazo ante divergencia depende de constraints/configuración no comprobados. Esto no demuestra que el alta actual ignore una selección HTTP: IdPlantilla está excluido del JSON.",
+      "evidence": [
+        {
+          "repo": "MiApp.Repository",
+          "path": "Repositorio/Radicador/Tramite/TipoDocEntranteR.cs",
+          "line": 46,
+          "text": "{ \"id_Tipo_Doc_Entrante\", idTipoDocEntrante }",
+          "sha256": "2eb2d87a9c1754a1c075064b0402fe921ae72a5591ad16c2e834491c08021547"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/PlantillaRadicado/SolicitaParametrosRadicadosService.cs",
+          "line": 134,
+          "text": "SystemPlantillaRadicadoIdPlantilla = tipoDocResult.data.system_plantilla_radicado_id_plantilla,",
+          "sha256": "c4242f43edd722a02cc02e9ba2af207ee85bb1bac27a6410d60adf35a00c0e35"
+        },
+        {
+          "repo": "MiApp.Services",
+          "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "line": 364,
+          "text": "requestCanonico.IdPlantilla = estructuraPlantilla.data.id_Plantilla;",
+          "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "path": "DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs",
+          "line": 63,
+          "text": "[JsonIgnore]",
+          "sha256": "271423fdd99c4620ba764d08cb45d014cab95bcff947de42c2d02519677e7e51"
+        }
+      ]
+    }
+  ],
+  "compositionEvidence": [
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "line": 116,
+      "text": "builder.Services.AddConsultaPreviaRadicado(builder.Configuration);",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "line": 26,
+      "text": "services.AddScoped<IConsultaPreviaRadicadoRepository, ConsultaPreviaRadicadoRepository>();",
+      "sha256": "30b28a1cec147fddc784171a1220d3d7057a58bff944224bfed3cc9dc66bdb9a"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "line": 389,
+      "text": "builder.Services.AddScoped<ISolicitaAutoCompleteTokenRadicadoService, SolicitaAutoCompleteTokenRadicadoService>();",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/RadicacionPendientesServiceCollectionExtensions.cs",
+      "line": 26,
+      "text": "services.AddScoped<IEnviarRadicadoPendienteService, EnviarRadicadoPendienteService>();",
+      "sha256": "9dd9496690408b97d62e6c54e1c28d81bcba0baf4d6d5ab88b1e22ccd51bd2b4"
+    }
+  ],
+  "distinctionsAndExclusions": [
+    "No se encontró un fallback general a rad_gestion: las cinco menciones exactas en producción pertenecen a tres repositorios de Consulta Previa y son fuente fija, no una rama de respaldo.",
+    "defaultDbAlias/defaulalias identifica la base autenticada, no una selección de plantilla. No se propone sustituir ni eliminar ese contexto.",
+    "RAD_GESTION_RESPUESTA es un código de contexto del editor en PreparacionRespuestaRepository; no es el nombre de una tabla documental.",
+    "GET consulta-previa/plantillas/{id}/estructura consulta metadata por el ID recibido; no comparte la tabla documental fija. Esto no certifica sus otras propiedades.",
+    "ConfiguracionPlantillaRepository recibe idPlantilla y tipo; TotalDiasVencimientoTramiteRepository recibe idPlantilla y trámite. No sustituyen esos IDs por default.",
+    "El repositorio de alta utiliza el nombre de tabla de la estructura que recibe y rechaza un identificador vacío/inválido. El acoplamiento default está en el servicio que elige esa estructura.",
+    "Resolver de radicados relacionados usa registro general y contrasta documento/plantilla/consecutivo; no es un default. No compara la tabla contra el catálogo de plantillas: no se certifica como resolver general completo.",
+    "Rótulos, índices de almacenamiento y destinos Workflow tienen lecturas por catálogo/registro general/estado; no se encontró sustitución por default o rad_gestion. Persisten LIMIT 1 y posibles ambigüedades en rótulos e índices: no se certifica unicidad ni autorización por esta revisión.",
+    "Preparación de respuesta resuelve la tabla por IdPlantilla del contexto persistido y catálogo. No comparte la fuente fija.",
+    "POST validar-entrante solo valida campos: no resuelve tablas ni prueba que el alta vaya a respetar una selección de plantilla.",
+    "El nuevo POST /api/radicacion/radicados/autocomplete de los prompts no se contó como API implementada.",
+    "Las acciones persistentes de Consulta Previa no equivalen al selector de expediente ni a los vínculos del borrador de React. No se constató que React invoque todas las APIs catalogadas."
+  ],
+  "testsInspected": {
+    "execution": "no_ejecutadas",
+    "observation": "Hay pruebas que exigen explícitamente rad_gestion y el vacío exitoso ante fallo de default; un PASS de esas pruebas no probaría soporte multiplantilla. Se inspeccionaron pruebas de servicio/repositorio y la integración existente de autocomplete con fixture default.",
+    "evidence": [
+      {
+        "repo": "DocuArchiCore",
+        "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+        "line": 1351,
+        "text": "Assert.Equal(\"rad_gestion AS r\", dataQuery.TableName);",
+        "sha256": "09f2d9391617db427b4d363e7fbd7b11e12a9d626c3f308c3ed869d832034eb8"
+      },
+      {
+        "repo": "DocuArchiCore",
+        "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+        "line": 1672,
+        "text": "Assert.Equal(\"rad_gestion AS r\", dataQuery.TableName);",
+        "sha256": "09f2d9391617db427b4d363e7fbd7b11e12a9d626c3f308c3ed869d832034eb8"
+      },
+      {
+        "repo": "DocuArchiCore",
+        "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+        "line": 1460,
+        "text": "Assert.Equal(\"rad_gestion AS r\", query.TableName);",
+        "sha256": "09f2d9391617db427b4d363e7fbd7b11e12a9d626c3f308c3ed869d832034eb8"
+      },
+      {
+        "repo": "DocuArchiCore",
+        "path": "tests/TramiteDiasVencimiento.Tests/SolicitaAutoCompleteTokenRadicadoServiceTests.cs",
+        "line": 60,
+        "text": "public async Task ServiceSolicitaAutoCompleteTokenRadicadoAsync_CuandoNoHayPlantillaDefault_RetornaSinResultados()",
+        "sha256": "40d48e4f0cd3a20592ef5cba7de669bab593a61c7e7ce4d1adeb6c7f26e959a9"
+      }
+    ]
+  },
+  "requiredVerificationForCorrections": [
+    "Dos plantillas en tablas distintas y dos plantillas compartiendo tabla; seleccionada distinta del default.",
+    "Cambio de default con pendientes históricos; definir contrato de ámbito y autorización antes de ampliar visibilidad.",
+    "Cero, una y múltiples plantillas default, incluyendo marcada pero inactiva; distinguir ausencia de fallo técnico.",
+    "Registro general huérfano/ambiguo, tabla inexistente/incompatible y discrepancia con configuración.",
+    "Anexar y relacionar ambos extremos en tablas diferentes; preview sin escritura; filas afectadas exactas, rollback y concurrencia dentro de la transacción.",
+    "Nuevo/Anexo/Relacionado independientes de entrante/saliente; copia conserva nombre e ID de la misma entidad.",
+    "Contrato HTTP y compatibilidad antes/después. Al modificar errores aplicar ERR-01..08 con evidencias observables, no solamente compilación o prompt-review."
+  ],
+  "integrity": {
+    "productionFilesUnchangedSinceInventory": 1254,
+    "productionFilesDrifted": [],
+    "meaning": "Comparación SHA256 al cerrar la revisión, sin modificar código C#."
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Auditoría estática; no se construyeron APIs ni se cambiaron contratos/manejo de errores. No acredita ERR-01..08 del runtime existente."
+  },
+  "limitations": [
+    "Coincidencias léxicas son candidatos, no hallazgos por sí solas.",
+    "Los hashes identifican archivos locales, incluidos cambios sin commit; HEAD no equivale a código desplegado.",
+    "No se ejecutaron APIs, SQL, pruebas de integración ni cambios de datos.",
+    "No se inspeccionaron datos/constraints de una BD real ni se validó el despliegue; los escenarios de daño que dependen de ellos se expresan condicionalmente.",
+    "No se ejecutaron pruebas .NET ni se atribuyen resultados históricos a este checkout.",
+    "Rastreo limitado a los ocho checkouts actuales enumerados; excluye copias fechadas, ramas y worktrees alternos."
+  ]
+}

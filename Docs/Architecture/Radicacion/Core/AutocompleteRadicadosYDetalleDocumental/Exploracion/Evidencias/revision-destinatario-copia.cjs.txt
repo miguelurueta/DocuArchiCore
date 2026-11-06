@@ -1,0 +1,101 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+
+// Diagnóstico local con datos sintéticos: no llama APIs ni bases de datos.
+const reactRoot = 'D:/imagenesda/React/DocuArchiCore.react';
+const ts = require(path.join(reactRoot, 'node_modules/typescript/lib/typescript.js'));
+const cache = new Map();
+function cargarTypeScript(archivo) {
+  if (cache.has(archivo)) return cache.get(archivo).exports;
+  const instancia = { exports: {} };
+  cache.set(archivo, instancia);
+  const salida = ts.transpileModule(fs.readFileSync(archivo, 'utf8'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
+    fileName: archivo,
+  }).outputText;
+  const requerirExterno = Module.createRequire(archivo);
+  const requerir = (nombre) => {
+    if (!nombre.startsWith('.')) return requerirExterno(nombre);
+    const base = path.resolve(path.dirname(archivo), nombre);
+    const resuelto = [base + '.ts', base + '.js', path.join(base, 'index.ts')].find((ruta) => fs.existsSync(ruta));
+    if (!resuelto) throw new Error('Import relativo no resuelto: ' + nombre);
+    return resuelto.endsWith('.ts') ? cargarTypeScript(resuelto) : requerirExterno(resuelto);
+  };
+  new Function('require', 'module', 'exports', salida)(requerir, instancia, instancia.exports);
+  return instancia.exports;
+}
+
+const archivoAdapter = path.join(reactRoot, 'src/modules/radicacion/consulta/adapters/RadicacionFormCopyAdapter.ts');
+const archivoMapper = path.join(reactRoot, 'src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts');
+const archivoRepository = path.resolve(__dirname, '../../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs');
+const textoRepository = fs.readFileSync(archivoRepository, 'utf8');
+const columnaInternaLeida = textoRepository.match(/NULLIF\(r\.(\w+), 0\) AS IdRemitenteInterno/)[1];
+const columnaExternaLeida = textoRepository.match(/NULLIF\(r\.(\w+), 0\) AS IdTerceroExterno/)[1];
+const { applyCopiarDatosRadicadoPreview } = cargarTypeScript(archivoAdapter);
+const { buildRegistrarRadicacionEntranteRequest } = cargarTypeScript(archivoMapper);
+const camposPlantilla = ['ASUNTO', 'REMITENTE_COR', 'DESTINATARIO_COR'].map((name_campo) => ({ name_campo }));
+const plantilla = {
+  IdPlantillaRadicado: 67,
+  NombrePlantilla: 'Plantilla sintética de diagnóstico',
+  DetallePlantillaRadicadoDTO: [],
+  CamposPlantillaValidacionDTO: [],
+  RelCamposValRadicDTO: [],
+};
+const internoEsperado = 7001;
+const externoEsperado = 8002;
+const filaSintetica = {
+  Destinatario_Externo_id_Dest_Ext: internoEsperado,
+  Remit_Dest_Interno_id_Remit_Dest_Int: externoEsperado,
+};
+
+function evaluar(idDestinatario, conReferencia = true) {
+  const campo = {
+    nombreCampoOrigen: 'DESTINATARIO', nombreCampoDestino: 'DESTINATARIO',
+    nombreCanonico: 'destinatario', etiqueta: 'Destinatario',
+    valor: 'Destinatario original de prueba', estrategia: 'copiar', sobrescribeValorExistente: false,
+    ...(conReferencia ? { referencia: {
+      rol: 'destinatario', tipo: 'remitente_interno', id: idDestinatario,
+      nombreCampoIdDestino: 'Remit_Dest_Interno_id_Remit_Dest_Int',
+    } } : {}),
+  };
+  const preview = {
+    radicadoOrigen: 'DIAGNOSTICO-SINTETICO', idPlantillaOrigen: 67, idPlantillaDestino: 67,
+    tipoDestino: 'entrante', modo: 'remplaza', campos: [campo], camposNoMapeados: [],
+    requiereConfirmacionSobrescritura: false, requestId: 'diagnostico-local',
+  };
+  const resultado = applyCopiarDatosRadicadoPreview({ preview, currentValues: {}, camposPlantilla, expectedSnapshot: {} });
+  try {
+    const request = buildRegistrarRadicacionEntranteRequest({ values: resultado.values, camposPlantilla, plantilla });
+    return { token: resultado.values.destinatario, destinatarioRequest: request.Destinatario, rechazo: null };
+  } catch (error) {
+    return { token: resultado.values.destinatario, destinatarioRequest: null, rechazo: error.message };
+  }
+}
+
+// El caso con ID cruzado supone que el número también existe como interno activo;
+// esa condición permite que la validación de existencia backend lo acepte.
+const cruzado = evaluar(filaSintetica[columnaInternaLeida]);
+assert.equal(cruzado.destinatarioRequest.id_Remit_Dest_Int, externoEsperado);
+assert.equal(cruzado.destinatarioRequest.Destinatario, 'Destinatario original de prueba');
+assert.notEqual(cruzado.destinatarioRequest.id_Remit_Dest_Int, internoEsperado);
+const correcto = evaluar(internoEsperado);
+assert.equal(correcto.destinatarioRequest.id_Remit_Dest_Int, internoEsperado);
+const sinReferencia = evaluar(null, false);
+assert.equal(sinReferencia.destinatarioRequest, null);
+assert.match(sinReferencia.rechazo, /identificador valido/);
+
+const resultado = {
+  alcance: 'Ejecución en memoria de dos módulos React originales, transpilar sin editar; proyección SQL leída del código backend, sin ejecutar SQL ni servicio C#.',
+  columnasActuales: { interno: columnaInternaLeida, externo: columnaExternaLeida },
+  casoSintetico: { destinatarioInternoEsperado: internoEsperado, remitenteExterno: externoEsperado },
+  idCruzado: cruzado,
+  controlIdCorrecto: correcto,
+  controlSinReferencia: sinReferencia,
+  aserciones: 'Tres casos diagnósticos y seis aserciones aprobadas; reproduce propagación de nombre correcto con ID cruzado.',
+  fuentes: [archivoRepository, archivoAdapter, archivoMapper].map((archivo) => ({ archivo, sha256: crypto.createHash('sha256').update(fs.readFileSync(archivo)).digest('hex') })),
+};
+fs.writeFileSync(path.join(__dirname, 'revision-destinatario-copia.resultado.json'), JSON.stringify(resultado, null, 2) + '\n');
+console.log(JSON.stringify(resultado, null, 2));

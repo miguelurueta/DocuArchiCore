@@ -1,8 +1,14 @@
 # Refinamiento propuesto de SCRUM-485 — BE-12
 
+## Ampliación aprobada 2026-11-05: D-28 / RQ-28
+
+La modalidad depende de relaciones validadas: sin vínculos Nuevo1; solo expediente Anexo2; uno o varios radicados Relacionado3; expediente y radicados simultáneos Relacionado3 conservando ambos. Interna/Externa sigue independiente. Retirar casillas React y mostrar modalidad derivada; backend autoritativo y contrato público existente conservado. No descartar identidades inválidas ni eludir obliga_exp_radicado. Conservar rechazo compatible de relacionado3 explícito sin referencias; el formulario nuevo envía1 cuando se limpian ambas relaciones.
+
+Plan30.1..30.16: auditar configuración y consumidores antes de cambiar su clave; resolver modalidad canónica después de validar identidades; preservar expediente/Q04 y rollback; separar mapper/UI; verificar unitarias, SQL, contrato HTTP Production, errores y regresión; preparar y ejecutar E2E real una a una autorizada. El caso combinado es decisión nueva aprobada, no compatibilidad legacy ya demostrada. No hay implementación ni nuevas altas por esta planificación. Véase [documento35](../../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md).
+
 Fuente: [BE-12 completo](../../../Docs/Architecture/Radicacion/Core/PROMPT-12-BE-CORRECCION-PROPIETARIO-INICIAL-TAREA-WORKFLOW.md), incorporado en Jira y design.md. Aplican [OPSXJ_BACKEND_RULES](../../context/OPSXJ_BACKEND_RULES.md), [AGENTS del coordinador](../../../AGENTS.md), [ERR-01..08](../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Contexto: [multi-repo](../../context/multi-repo-context.md).
 
-Estado: refinamiento aplicado a las 53 tareas concretas de tasks.md. El usuario autorizó continuar el flujo. Los borradores previos de `.tmp/scrum485/stage` se revisan antes de aplicarse y no son evidencia de pruebas. El mapa de 21 tareas que se conserva abajo es un antecedente; tasks.md es la fuente vigente.
+Estado: refinamiento original aplicado a las 53 tareas iniciales de tasks.md. Ampliación autorizada el 2026-11-01: ocho correcciones de alta, D-08..D-15/RQ-08..RQ-15 y aceptación E2E posterior a la corrección. Las tareas completadas originales se conservan; la revisión global vuelve a pendiente. Los borradores de `.tmp/scrum485/stage` y el mapa preliminar de 21 tareas son antecedentes; tasks.md es la fuente vigente.
 
 ## Problema y resultado esperado
 
@@ -46,7 +52,24 @@ Estas observaciones describen los checkouts revisados; no certifican qué binari
 - D-06 / RQ-06: demostrar parámetros exactos actor A/destinatario B, diferencias de grupo/actividad, rechazos previos a escritura, compatibilidad y autorización posterior; HTTP real en host de prueba Production. Inspeccionar y ejecutar integración aislada y E2E focal cuando las precondiciones estén disponibles. Un bloqueo deja aceptación pendiente.
 - D-07 / RQ-07: documentos propios de SCRUM-485 con antecedentes y evidencia real. Inventario y diagramas contra fuentes, control local DOC, revisión semántica LEG y evidencia ERR por requisito. Ninguna tarea nueva en CI.
 
+## Decisiones ampliadas D-08..D-15
+
+Autorización: el 2026-11-01 el usuario pidió agregar las correcciones exploradas como tareas de SCRUM-485 y continuar con E2E después. Se enlaza el detalle y las fuentes en [10-Ampliacion-Correcciones-Alta-Radicacion.md](../../../Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/10-Ampliacion-Correcciones-Alta-Radicacion.md).
+
+- D-08 / RQ-08: un estado 0 por alias/radicador/plantilla en las modalidades de alta que lo crean (hoy módulos de envío 2 y 3). Proteger alta y toma con el mismo mecanismo de exclusión respaldado por la base; definirlo contra las filas y motores reales en 11.1 antes de implementar. El rechazo no genera nuevo radicado ni consume consecutivo. No confundir actor Gestión con id_usuario_radicado. Si ya existen varios activos, rechazar la creación y diagnosticar la inconsistencia sin elegir uno ni corregir históricos.
+- D-09 / RQ-09: generar RADICADO dinámico desde el consecutivo backend definitivo. La comprobación previa de relaciones no reemplaza su preparación posterior. Mantener relaciones/configuración, reutilización y autoría; impedir que un hint del request sustituya el consecutivo.
+- D-10 / RQ-10: separar el remitente externo de DESTINATARIO de respuesta, el responsable interno y el propietario inicial. Usar requiere_respuesta para TIPO_RESPUESTA_ELAB_USUARIO, conforme a la lectura legacy comprobada; no sustituirla por obliga_respuesta_radicado_tramite.
+- D-11 / RQ-11: retirar asignaciones constantes erróneas de Flag_Flow solo con matriz de etapas/modalidades/consumidores. Para el caso módulo 2 comparado, plantilla 2 antes del vínculo y 7 después de confirmarlo; general 0 al alta. Sin aplicar 7 al fallo, a todos los módulos ni al GET de política; no confundir Flag_Flow con estado DA ni marcadores Workflow.
+- D-12 / RQ-12: una fecha operativa local tipada por alta mediante IDateHelper existente, transmitida internamente a las escrituras que representan ese mismo evento. Conservar fecha documental, vencimiento y tiempos técnicos UTC separados; no sustituir selección histórica por Now ni migrar reloj del sistema completo.
+- D-13 / RQ-13: resolver la incompatibilidad de vencimiento reproduciendo la regla de días laborales contrastada con el legado para Radicación y sus feriados configurados. Probar otros consumidores antes de modificar el servicio compartido. No forzar el resultado con constantes ni recalcular silenciosamente el vencimiento recibido en el POST.
+- D-14 / RQ-14: completar desc_op/CAMPOS de la auditoría de dominio usando campos y formato reales, dentro del límite DA actual. No copiar SQL concatenado legacy ni publicar el contenido documental en logs técnicos/respuestas/evidencias.
+- D-15 / RQ-15: nuevo E2E después de correcciones y pruebas focales sobre las bases actuales del equipo, sin Docker y con procedencia del binario. Entradas equivalentes salvo TipoRadicado moderno válido declarado; no inventar PLACA ni fechas para superar validación. Comparar tablas, distinguir diferencias esperadas de defectos y mantener la matriz de configuraciones pendiente hasta ejecutar cada caso con el usuario. Preservar evidencia original y reabrir aceptación/revisión global.
+
+La conservación original de todos los marcadores/fechas de D-04 se limita por D-11/D-12 para las nuevas altas autorizadas. BE-13 y Prompt 18 siguen separados. No se autoriza reparar registros previos ni se declara aprobada una implementación aún pendiente. ERR-01..08 aplica a los rechazos nuevos y al manejo de fallos afectado; conservar contratos HTTP existentes y demostrar compatibilidad, causa, sanitización y correlación Production.
+
 ## Impacto propuesto por repositorio
+
+Esta matriz conserva el impacto del alcance original. Para la ampliación prevalecen la sección siguiente de decisiones ampliadas y sync.md; Services/Repository también cambiarán preparación/persistencia de alta, no solo identidad/grupo.
 
 | Repositorio | Cambio previsto | Archivos o límites |
 |---|---|---|
@@ -124,3 +147,23 @@ Revisión inicial: Services ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3; Repository
 El alta DA confirma su transacción antes de crear Workflow: esta corrección adelanta validaciones, pero no crea atomicidad distribuida. No implementar compensaciones nuevas. Las tareas 968, 1070 y 1071 son exclusivamente diagnóstico.
 
 En legado, Asignar_radicado entrega actividad/usuario de sesión a Registra_flujo_documento. Contrastar el origen de sesión y documentar evidencia; no copiar Session ni SQL concatenado.
+
+
+### Entrada positiva y resultado posterior — 2026-11-02
+
+Para ejecutar la E2E solicitada se reutilizó la entrada legacy 0100 y se declararon dos diferencias modernas: TipoRadicado INTERNA (2) y PLACA del fixture existente 0098. No se inventaron valores ni se cambió metadata; PLACA es independiente de interna/externa. La elección del fixture es del agente, no una selección atribuida al usuario. Resultado: 0101/0102 creados y retenidos, 37 comprobaciones aprobadas y dos búsquedas reales por consecutivo; contraste de ocho grupos/171 columnas con siete diferencias residuales documentadas en 13-E2E-Real-Comparacion-Legacy.md. La matriz de configuraciones y revisión integral siguen abiertas; no se declara paridad completa ni se reanuda publicación.
+
+
+## Ampliación planificada de radicación relacionada — D-27 / RQ-27
+
+Solicitud del usuario: registrar tareas de implementación futura y E2E real. Se agregan29.1..29.15, todas pendientes (14M/1S), conservando123 tareas completadas y los cinco pendientes globales anteriores. El diagnóstico del legado/backend/esquema y los criterios de comparación están en Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/30-Plan-Radicacion-Relacionada-Y-E2E-Real.md.
+
+Primera dependencia: fijar contrato canónico relacionado3 y configuración efectiva sin mezclar interna/externa ni modalidades de envío. La referencia legacy relacionada real ya está disponible:2600576700116 →2600576700082, verificada por lectura SQL y documentada en31. La confirmación manual del futuro resultado moderno sigue siendo dependencia de aceptación; no se considera satisfecha por0115 u otras pruebas anteriores. No se ejecuta ahora una nueva alta ni se modifica lógica productiva. Backend y arnés siguen pendientes de implementar; la comparación debe usar la referencia0116 y sus parámetros persistidos, declarando las diferencias de trámite/vencimiento frente a la captura.
+
+
+RQ-27 en implementación: usuario confirma TUTELAS después de captura. Backend/SQL/HTTP/regresión verificados; fixture0117 creado con relación correcta, comparación de entrada pendiente por error del arnés. IDs correctos remitente190/destinatario195 según convención física histórica. No dar por aprobado el E2E completo ni mover el activo sin autorización.
+
+
+RQ-27 retoma autorizada:0117 queda pendiente1; E2E corregida0118/documento1011/estado291/tarea1105/relación3 conservada asignada0. Comparación9tablas/178columnas sin diferencias sin explicar. Las diferencias PLACA/TipoRadicado son de fixture, no relación con interna/externa ni autorización para cambiar validaciones.29.14 y cinco pendientes globales se conservan.
+
+RQ-27 aceptación del usuario: mensaje literal «aprobado», posterior al resultado corregido2600576700118 relacionado con2600576700082, tarea1105/relación3.29.14 cerrada por aceptación del resultado presentado; no se especificó módulo ni observación UI, carga o terminación. Evidencia: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/aceptacion-usuario-relacionado-0118-rq27.json. Las29.1..29.15 quedan completas; se conservan10.5,10.6,19.4,20.5 y22.4. Sin escrituras de negocio ni publicación en este cierre de aceptación.

@@ -1,0 +1,154 @@
+{
+  "kind": "revision_documental_del_prompt_sin_runtime",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
+  "sha256": "b875a39927a3fa3a029cb6ae0e1c8d4ffed39074ca07a24d3304bff3c55aa759",
+  "automaticReview": {
+    "status": "pass",
+    "blockers": 0,
+    "major": 0,
+    "reviewedAtUtc": "2026-11-06T22:31:54.0923427Z"
+  },
+  "checks": {
+    "currentPromptHashes": 11,
+    "frontendPromptsUnchanged": 5,
+    "serviceRows": 10,
+    "httpMethodRoutePairs": 11,
+    "requiredScenarios": [
+      "PD-01",
+      "PD-02",
+      "PD-03",
+      "PD-04",
+      "PD-05",
+      "PD-06",
+      "PD-07",
+      "PD-08",
+      "PD-09",
+      "PD-10"
+    ],
+    "e2eServiceCases": [
+      "E2E-PD-01",
+      "E2E-PD-02",
+      "E2E-PD-03",
+      "E2E-PD-04",
+      "E2E-PD-05",
+      "E2E-PD-06",
+      "E2E-PD-07",
+      "E2E-PD-08",
+      "E2E-PD-09",
+      "E2E-PD-10"
+    ],
+    "e2eCrossCuttingCases": [
+      "E2E-PD-11",
+      "E2E-PD-12",
+      "E2E-PD-13",
+      "E2E-PD-14"
+    ],
+    "e2eHttpMethodRoutePairs": 11,
+    "existingLinkTargets": [
+      "../README.md",
+      "../../Exploracion/01-Exploracion-Consolidada.md#71-política-aprobada-de-plantilla-activa-por-dirección",
+      "../../Exploracion/Evidencias/AuditoriaDefault-2026-11-06/informe-auditoria.json",
+      "BE-01-resolucion-documental-compartida.md",
+      "../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "../../../../../../../AGENTS.md",
+      "../../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "../../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md"
+    ]
+  },
+  "e2eInventoryExecuted": [
+    {
+      "scope": "radicacion",
+      "command": "npm.cmd --silent --prefix Tools/e2e-agent run e2e:inventory -- --scope \"radicacion\" --format json",
+      "exitCode": 0,
+      "summary": {
+        "findings": 1270,
+        "byType": {
+          "documentation": 1226,
+          "live_e2e": 44
+        },
+        "specificCoverageFound": true
+      },
+      "sha256": "ffa8ca9aa0884562ddf08e9335653feba8db5a17f7a64a5f8df842ecb052ed51",
+      "executesApis": false
+    },
+    {
+      "scope": "fecha limite",
+      "command": "npm.cmd --silent --prefix Tools/e2e-agent run e2e:inventory -- --scope \"fecha limite\" --format json",
+      "exitCode": 0,
+      "summary": {
+        "findings": 11,
+        "byType": {
+          "documentation": 10,
+          "live_e2e": 1
+        },
+        "specificCoverageFound": true
+      },
+      "sha256": "8b5a469968f27fe67cf0e565ac64931506679c58eb046a4f6d5d3bba6650c2e4",
+      "executesApis": false
+    }
+  ],
+  "e2eRunnerPrecedents": [
+    {
+      "source": "Tools/e2e-agent/test/scrum318PendientesRadicacion.live.e2e.test.js",
+      "sha256": "79835f3f6de755b58a2c6da9f0c157f312e3b73ecafde078ce35688f1bb41a20",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+      "sha256": "42eadfa10c14091e3b29039fa92754a2d3dd5611196fe22145fe74913af19dc4",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum320ContadorPendientesRadicacion.live.e2e.test.js",
+      "sha256": "ff708d366a3f1308338a03fde0f007e7367b4120b8f685d22699186a9cc461a7",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum321EnviarPendienteRadicacion.live.e2e.test.js",
+      "sha256": "7d3ab88afd5424c1ed5ae8c9eaa0965f5ae7f237df5d79dbcafb2cbfbc452c02",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+      "sha256": "b72af0b52d595a428f1dc7bda5b22ea113b5f17dbe1acc6301454a50b1ef6be1",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum326ModuloRegistroRadicacion.live.e2e.test.js",
+      "sha256": "6ec69521c78342ef6a593303c852522dbbcacbd2bfff5638ee7c673dc8d3445b",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js",
+      "sha256": "3b5a010a4f44d007e781e81232a27564487b7833dffdf834fd617a21f7dccc55",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum340FechaLimiteFechaBase.live.e2e.test.js",
+      "sha256": "6435bee7d0119554c89f0db7925adad1d6f32fc6a058ea3623e0badc2d283bd6",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum341ValidacionDinamicaRadicacion.live.e2e.test.js",
+      "sha256": "1423dad376c16d80ecfb89b3db9372d3c89d4833ea93ca4bb077b0f376d2a6a5",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js",
+      "sha256": "635b9d619e5a7caa211e363391f638b459d41cc8f894070dc339acab3ed2d00a",
+      "status": "precedente_local_no_ejecutado"
+    },
+    {
+      "source": "Tools/e2e-agent/test/scrum485PropietarioInicialRadicacion.live.e2e.test.js",
+      "sha256": "eca35c195dd95a88b0aa427a9417c0e8a1e183d66b7869aa28b83bfdc56146cc",
+      "status": "precedente_local_no_ejecutado"
+    }
+  ],
+  "scope": "Selector default y diez consumidores backend del flujo entrante actual. Dirección interna; contratos HTTP existentes. Sin desarrollo saliente, activación administrativa ni corrección de tabla fija de Consulta Previa.",
+  "limitations": [
+    "Revisión textual e inventarios locales; no se implementaron funciones ni ejecutaron pruebas .NET/HTTP/E2E.",
+    "Los cinco prompts frontend conservaron sus hashes; esto no certifica compatibilidad de sus implementaciones.",
+    "Los escenarios PD y E2E-PD son requisitos futuros, no resultados de ejecución."
+  ]
+}

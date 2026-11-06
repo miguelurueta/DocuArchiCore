@@ -1,0 +1,7 @@
+# Contexto canónico de DTOs y revalidación de CI
+
+El manifiesto anterior fijaba DTOs373868c desde la instantánea local. El main remoto incorpora6a38c2d, merge de la PR203 de SCRUM-245. La versión anterior carece de los atributos Required, EmailAddress y MaxLength de CorreoDestinatarioDto que los contratos documentales244/245 ya exigen. El CI42250933168 reconstruyó y compiló correctamente, pero falló esas dos comprobaciones. No se cambia el contrato documental para ocultarlo.
+
+Se adopta6a38c2d como base ya mergeada. El diff se limita a atributos de correo, XML y packages.lock.json; no cambia las fuentes productivas485/487. No se crea otra PR DTOs ni se cambia su visibilidad. La nueva combinación se reconstruye y valida de nuevo: ver [resultados y comandos](Evidencias/revalidacion-dto-canonical.json), [dependencia](Evidencias/dependencia-dto-canonical.json) y [revisión previa](52-Revision-Backend-Y-Secuencia-Publicacion.md). Los resultados anteriores conservan sus versiones y límites.
+
+El perfil documental472 detectó además siete valores Radicacion* del enum compartido WorkflowFailureCause añadidos por487. Se actualizan únicamente su contrato de inventario y sus filas, conservando todos los símbolos previos. La generación falla deliberadamente y no cuenta como validación; la suite sin exportación valida el resultado. [Evidencia del ajuste](Evidencias/ajuste-inventario472-contexto487.json). La implementación conserva su atribución487 y este mantenimiento no afirma que la API472 emita esos casos.

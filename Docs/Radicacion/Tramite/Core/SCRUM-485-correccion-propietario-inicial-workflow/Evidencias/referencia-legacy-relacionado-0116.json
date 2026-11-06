@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "status": "legacy_reference_verified",
+  "capturedAtUtc": "2026-11-03T21:26:31.208Z",
+  "origin": "Usuario aportó captura del módulo legado y consecutivo2600576700116; lectura SQL de comprobación.",
+  "radicado": "2600576700116",
+  "sourceRadicado": "2600576700082",
+  "parent": {
+    "id": 1009,
+    "template": 67,
+    "mode": 3,
+    "type": 3,
+    "radicador": 27,
+    "flow": 0,
+    "expediente": 0,
+    "flag": 7,
+    "documentDate": "2026-10-29",
+    "dueDate": "2026-11-04",
+    "folios": 1
+  },
+  "relations": [
+    {
+      "ID_RELACION": 1,
+      "ID_PLANTILLA_RADICACION_PADRE": 67,
+      "ID_RADICADO_PLANTILLA_PADRE": 1009,
+      "ID_RADICADO_GENERAL_PADRE": "2600576700116",
+      "ID_PLANTILLA_RADICACION_HIJO": 67,
+      "ID_RADICADO_PLANTILLA_HIJO": 0,
+      "ID_RADICADO_GENERAL_HIJO": "2600576700082"
+    }
+  ],
+  "child": {
+    "id": 975,
+    "template": 67
+  },
+  "configuration": {
+    "module": 2,
+    "requiresReply": 1,
+    "requiresExpediente": 0,
+    "route": 9,
+    "cabinet": 15,
+    "description": "TUTELAS",
+    "tipoTramite": 1,
+    "enabled": 1,
+    "businessDays": 1
+  },
+  "daStates": [
+    {
+      "id": 289,
+      "state": 1,
+      "task": 1103
+    }
+  ],
+  "replies": [
+    {
+      "id": 746,
+      "task": 0,
+      "route": 0
+    }
+  ],
+  "cardinality": {
+    "parent": 1,
+    "general": 1,
+    "relations": 1,
+    "replies": 1,
+    "states": 1,
+    "audits": 1,
+    "child": 1
+  },
+  "checks": {
+    "oneParent": true,
+    "oneGeneral": true,
+    "relatedMode": true,
+    "oneRelation": true,
+    "fullParentConsecutive": true,
+    "expectedExistingChild": true,
+    "oneExistingChild": true,
+    "parentIdentityMatches": true
+  },
+  "privateSnapshotSha256": "65b9c63220c327e943980260d0b844805c0ec1cb3173530242dca438ec2242cd",
+  "referenceChildSnapshotSha256": "13e52873f37702354eeab6c51669ee5dcf884cd8edce0094feb46b562279dd7a",
+  "newApiRegistrationExecuted": false,
+  "businessWritesPerformed": false,
+  "workflow": {
+    "task": 1103,
+    "route": 9,
+    "routeName": "CONTABILIDADCCV",
+    "cardinality": [
+      1,
+      1,
+      1
+    ],
+    "owner": 137,
+    "activity": 91,
+    "marker": 1,
+    "selectedAt": null,
+    "flow": 0,
+    "node": 0,
+    "dynamicConsecutive": "2600576700116"
+  },
+  "screenshot": {
+    "providedByUser": true,
+    "sha256": "d9e3bd0d574705825af654c0934428b3886520a4ff9fdefe9b6b60302d9f3b49",
+    "displayedDueDate": "2026-11-17",
+    "persistedDueDate": "2026-11-04",
+    "dueDateMatches": false,
+    "reasonForDifference": "not_verified",
+    "displayedType": "DERECHOS DE PETECION",
+    "persistedType": "TUTELAS",
+    "persistedTypeId": 3,
+    "typeMatches": false
+  },
+  "persistedInputPrivateSha256": "eb156d7a655c27e4ce3eb51dd964406fc78d3e490f2d916e75d5c887ff22d759",
+  "nextE2E": {
+    "legacyReferenceAvailable": true,
+    "currentApiCorrectionImplemented": false,
+    "currentApiPositiveNotExecuted": true,
+    "activeDaAtRead": 0,
+    "referenceMustRemainUnchanged": true,
+    "comparisonInput": "Usar valores persistidos; captura previa no demuestra valor enviado al confirmar."
+  },
+  "workflowPrivateSha256": "7ac930564c58be505e4ebe88d4af7cd70c6fa8421d148c3a06b0432bdf26ef1e",
+  "notes": [
+    "ID_RADICADO_PLANTILLA_HIJO=0 histórico; documento hijo real975 en plantilla67.",
+    "Solicitud de respuesta746 conserva ID_TAREA_WF=0/ID_RUTA_WF=0, mientras estado DA289 referencia tarea1103; diferencia observada sin reparar.",
+    "Estado DA289 pendiente1 en la lectura; no fue modificado por estas consultas.",
+    "Vencimiento de captura11-17 difiere del valor persistido11-04; motivo no comprobado.",
+    "Trámite mostrado DERECHOS DE PETECION difiere de TUTELAS3 persistido; motivo no comprobado."
+  ]
+}

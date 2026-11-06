@@ -1,0 +1,87 @@
+{
+  "issueKey": "SCRUM-485",
+  "recordedAtUtc": "2026-11-06T13:20:16.498Z",
+  "status": "confirmed_consumer_wire_mismatch_functional_acceptance_blocked",
+  "capture": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-302-respuesta-aportada-usuario.json",
+    "sha256": "0601e82561ce4ab91ea2172d05f65512c5cd1f9909761983fca280fed258919b"
+  },
+  "parser": {
+    "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/types/radicationCompletionPolicy.parser.ts",
+    "sha256": "8ddb371d0e07443893762bb046796ed6105fece850beac204ce649fa5cd2a3f9"
+  },
+  "observations": [
+    {
+      "name": "Exact user-supplied response body",
+      "status": "rejected",
+      "errorType": "RadicationCompletionPolicyContractError",
+      "message": "No fue posible validar las acciones disponibles para este radicado."
+    },
+    {
+      "name": "Synthetic camelCase control, transformation only in memory",
+      "status": "accepted",
+      "mode": "WorkflowConnectorSelection",
+      "taskId": 1116
+    }
+  ],
+  "firstMismatch": {
+    "expected": "meta.status",
+    "received": "meta.Status",
+    "expectedValue": "ok",
+    "actualLookup": "undefined"
+  },
+  "secondMismatch": "Nested data.PolicyVersion/Mode/Action/Workflow also use PascalCase; changing only meta is insufficient.",
+  "getTests": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-build --no-restore --filter FullyQualifiedName~RadicationCompletionPolicyTests --logger trx;LogFileName=politica-get-verificacion-focal.trx --results-directory ../test-results --verbosity quiet -m:1",
+    "workspace": ".tmp/s485int-1793966973998",
+    "head": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+    "result": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "trx": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-get-verificacion-focal.trx",
+      "sha256": "6e815cce90b1a4cd48f858fd3eba48b1192f241e59fd9dd89405dedb2dd054ee"
+    },
+    "log": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/politica-get-verificacion-focal.log",
+      "sha256": "81a7600c7748a637e8b301087b9ef28e62d082bb25fea015ded397c23b532e54"
+    },
+    "scope": "Existing direct controller/service/DI tests. No production HTTP serializer, real React UI or live GET302 execution in this test run."
+  },
+  "previous873SuiteCoverage": [
+    {
+      "run": "compatibilidad-workflow-radicacion",
+      "containsRadicationCompletionPolicyTests": false
+    },
+    {
+      "run": "compatibilidad-workflow-mysql",
+      "containsRadicationCompletionPolicyTests": false
+    }
+  ],
+  "eligibility": {
+    "status": "missing_at_page_boundary",
+    "page": {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/pages/RadicacionPage.tsx",
+      "sha256": "287376c97166731583aea7d2e9916276e0d4d9ac06c2e4044922ec4518b30feb"
+    },
+    "coordinator": {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/terminarTarea/hooks/useRadicationCompletionCoordinator.ts",
+      "sha256": "b65b5d8763eb372ef846ffb830f9ba9e497c08e54d7ad007ccaca0890d4a8f97"
+    },
+    "note": "Page passes completion.session without eligibility; preserve explicit guard, do not infer eligibility from GET200."
+  },
+  "limits": [
+    "No conclusion about an unobserved GET199 response",
+    "The user capture does not identify the running backend commit",
+    "No live browser UI test or command POST performed",
+    "13 direct tests do not resolve the parser mismatch or prove serialized HTTP consumer compatibility"
+  ],
+  "reactFilesModified": false,
+  "backendFilesModified": false,
+  "businessWritesPerformed": false,
+  "tasks30_8To30_11Reopened": false,
+  "task20_5": "pending",
+  "publication": "held"
+}

@@ -1,0 +1,537 @@
+{
+  "status": "passed_pending_document_review",
+  "scenario": "Canonical backend support: no response request/audit or Workflow task, atomic template flag 7, legacy reference 2600456700110",
+  "referenceRadicado": "2600456700110",
+  "environment": "Production",
+  "checks": [
+    {
+      "code": "REFERENCE_PREPARATION_ONLY_CHANGES_DOCUMENTED_STATE",
+      "status": "passed"
+    },
+    {
+      "code": "CARDINALITIES_MATCH_APPROVED_SUPPORT_POLICY",
+      "status": "passed"
+    },
+    {
+      "code": "NO_RESPONSE_REQUEST_OR_REQUEST_AUDIT",
+      "status": "passed"
+    },
+    {
+      "code": "NO_WORKFLOW_ROWS_FOR_DOCUMENT",
+      "status": "passed"
+    },
+    {
+      "code": "NO_WORKFLOW_INSERTS_DURING_SUPPORT_REGISTRATION",
+      "status": "passed"
+    },
+    {
+      "code": "DA_WITHOUT_WORKFLOW_LINK",
+      "status": "passed"
+    },
+    {
+      "code": "CONSECUTIVE_LINKS",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENT_LINKS",
+      "status": "passed"
+    },
+    {
+      "code": "RADICADOR_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "INITIAL_STATE_ACTIVE",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENTARY_DATE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "DUE_DATE_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "DOCUMENTARY_FIELDS_MATCH_REFERENCE",
+      "status": "passed"
+    },
+    {
+      "code": "CONSECUTIVE_CONTEXT_PREFIX",
+      "status": "passed"
+    },
+    {
+      "code": "TEMPLATE_PREPARED_FLAG_MATCHES_LEGACY",
+      "status": "passed"
+    },
+    {
+      "code": "GENERAL_FLAG_PRESERVED",
+      "status": "passed"
+    },
+    {
+      "code": "MODERN_RADICATION_TYPE_PERSISTED",
+      "status": "passed"
+    },
+    {
+      "code": "BACKEND_CONFIGURATION_UNCHANGED",
+      "status": "passed"
+    },
+    {
+      "code": "ONE_CORRELATED_NONBLOCKING_WARNING",
+      "status": "passed"
+    },
+    {
+      "code": "OWN_DOCUMENT_PENDING_WITHOUT_WORKFLOW",
+      "status": "passed"
+    },
+    {
+      "code": "RETAINED_PENDING_FOR_DOCUMENT_REVIEW",
+      "status": "passed"
+    },
+    {
+      "code": "WORKFLOW_TOTALS_UNCHANGED_AT_REVIEW_POINT",
+      "status": "passed"
+    },
+    {
+      "code": "REFERENCE_UNCHANGED_AT_REVIEW_POINT",
+      "status": "passed"
+    }
+  ],
+  "http": [
+    {
+      "operation": "register",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {}
+    },
+    {
+      "operation": "own-document-to-pending",
+      "status": 200,
+      "success": true,
+      "codes": [],
+      "diagnostic": {},
+      "requestId": "0HNPPNKM1P8OD:00000004"
+    }
+  ],
+  "created": [
+    {
+      "radicado": "2600456700113",
+      "radicadoId": 1006,
+      "stateId": 287,
+      "taskId": 0,
+      "retained": true,
+      "finalState": 1
+    }
+  ],
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "reason": "Campo obligatorio moderno: se conserva INTERNA/2 del fixture E2E anterior; el legado no lo usa."
+    },
+    {
+      "field": "PLACA",
+      "reason": "Campo dinámico obligatorio de la plantilla actual; valor existente reutilizado del fixture anterior, independiente de interna/externa."
+    }
+  ],
+  "differences": [
+    {
+      "table": "RAD_GESTION",
+      "field": "id_Radicado",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "Consecutivo_Rad",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true,
+        "length": 13
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "Consecutivo_CodBarra",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true,
+        "length": 13
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "Fecha_Radicado",
+      "category": "new_event_or_preserved_modern_selection",
+      "reference": {
+        "valueOmitted": true,
+        "length": 26
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 26
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "id_tipo_flujo_workflow",
+      "category": "reviewed_literal_zero_vs_null_flow_no_workflow",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": null
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "PLACA",
+      "category": "declared_input_difference",
+      "reference": null,
+      "modern": {
+        "valueOmitted": true,
+        "length": 3
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "TipoRadicado",
+      "category": "declared_input_difference",
+      "reference": {
+        "valueOmitted": true,
+        "length": 11
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 7
+      }
+    },
+    {
+      "table": "RAD_GESTION",
+      "field": "IdTipoRadicado",
+      "category": "declared_input_difference",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "field": "id_registro_general_radicado",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "field": "id_Radicado_plantilla",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "field": "Consecutivo_Rad",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true,
+        "length": 13
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "field": "Consecutivo_CodBarra",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true,
+        "length": 13
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "id_estado_radicado",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "id_radicado",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "consecutivo_radicado",
+      "category": "new_identifier",
+      "reference": {
+        "valueOmitted": true,
+        "length": 13
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 13
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "fecha_registro",
+      "category": "new_event_or_preserved_modern_selection",
+      "reference": {
+        "valueOmitted": true,
+        "length": 26
+      },
+      "modern": {
+        "valueOmitted": true,
+        "length": 26
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "estado",
+      "category": "pending_reference_vs_new_active",
+      "reference": {
+        "valueOmitted": true
+      },
+      "modern": {
+        "valueOmitted": true
+      }
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "field": "log_error_wf_asing",
+      "category": "null_vs_empty_no_error",
+      "reference": null,
+      "modern": {
+        "valueOmitted": true,
+        "length": 0
+      }
+    }
+  ],
+  "screenshotAgreement": {
+    "status": "matched_visible_values",
+    "fields": [
+      "Descripcion_Documento",
+      "Fecha_Documento",
+      "FECHALIMITERESPUESTA",
+      "Numero_Folios",
+      "Anexos_Cor",
+      "GRUPOSOCIAL",
+      "MEDIORECEPCION"
+    ],
+    "subject": "Read complete subject from database; screenshot truncates it."
+  },
+  "inputSha256": "b267290f0b81a3b1183b138a36cb78b5677703490a41a825926db114ebc17320",
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "274afcb2deb89a352514d1aa509ae1e677e9de7e192fb2cf3259c6ddcdd76104"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "0008b4d66ff84ca0bbcb2c247944caa4758c17cd61a6eac0079dcf6540ac91e2"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "c9421809b845d09f22d06322acfad37f8d0255175810d214a0d097659886479f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "586e8c0aa22a6f154f333ac487fb0ad4e2af862b6a80720e247014c7c86d84dc"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    }
+  ],
+  "harnessSha256": "e6737aee4d2b4d90c365d49dddc0082cd167aab9b453ccb97e78e0e355ff3e7b",
+  "assemblies": [
+    {
+      "repository": "MiApp.Repository",
+      "sha256": "b4bdfc271be1627a7d5bf9572658c0a8b686de3c8f46c20b4fd6bb8264e92c84",
+      "sourceState": "Current working-tree corrections, identified by source hashes."
+    },
+    {
+      "repository": "MiApp.Services",
+      "sha256": "36c11781b1a025f8960775d7c2e2db536decd6e32a608737632a113890c77b54",
+      "sourceState": "Current working-tree corrections, identified by source hashes."
+    }
+  ],
+  "initialReferenceSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+  "phase": "awaiting-joint-document-review",
+  "referenceBeforeSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 41
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 7
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "referenceRows": 1,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 12
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "referenceRows": 1,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    }
+  ],
+  "intentionalLegacyDifferences": {
+    "responseRequest": {
+      "legacy": 1,
+      "modern": 0
+    },
+    "responseRequestAudit": {
+      "legacy": 1,
+      "modern": 0
+    },
+    "rule": "User-approved RQ-20, no response request without Workflow in backend module 3. Historical response rows remain unchanged."
+  },
+  "workflowGlobalCounts": {
+    "before": [
+      819,
+      2595,
+      803
+    ],
+    "after": [
+      819,
+      2595,
+      803
+    ]
+  },
+  "warning": [
+    {
+      "RequestId": "0HNPPNKM1P8OD:00000003",
+      "Stage": "policy",
+      "Operation": "resolver-respuesta-soporte",
+      "ErrorCode": "RADICACION_SOPORTE_RESPUESTA_OMITIDA",
+      "MetaStatus": "WARNING",
+      "DurationMs": 122,
+      "UsuarioId": 141,
+      "IdPlantilla": 67,
+      "IdTipoTramite": 6,
+      "ConfiguredRequiresResponse": true,
+      "EffectiveRequiresResponse": false
+    }
+  ],
+  "closeStatus": "not_requested",
+  "reviewPoint": {
+    "state": 1,
+    "reason": "Pending for joint inspection and subsequent document attachment; closure is a separate explicitly requested exercise.",
+    "closureExecuted": false
+  },
+  "referenceAfterSha256": "8af45f2a44634937a95a03e82d9a1f695911038ba91102fbfe5b2ee51c637ab1",
+  "capturedAtUtc": "2026-11-03T15:16:48.577Z"
+}

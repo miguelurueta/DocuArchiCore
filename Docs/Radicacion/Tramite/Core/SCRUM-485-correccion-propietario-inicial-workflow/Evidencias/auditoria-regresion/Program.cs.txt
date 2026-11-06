@@ -1,0 +1,25 @@
+using System.Reflection;
+using System.Text.Json;
+using TramiteDiasVencimiento.Tests;
+
+var results = new List<object>();
+foreach (var type in new[] { typeof(RegistrarRadicacionEntranteRepositoryTransactionTests), typeof(TomarRadicadoPendienteRepositoryTests), typeof(Modulo3PreservacionTests) })
+{
+    foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+        .Where(m => m.GetParameters().Length == 0 && m.GetCustomAttributes().Any(a => a.GetType().Name == "FactAttribute")))
+    {
+        try
+        {
+            var value = method.Invoke(Activator.CreateInstance(type), null);
+            if (value is Task task) await task;
+            results.Add(new { test = type.Name + "." + method.Name, outcome = "passed" });
+        }
+        catch (Exception exception)
+        {
+            var cause = exception is TargetInvocationException ? exception.InnerException ?? exception : exception;
+            results.Add(new { test = type.Name + "." + method.Name, outcome = "failed", exceptionType = cause.GetType().FullName,
+                message = cause.GetType().Assembly.GetName().Name?.StartsWith("xunit") == true ? cause.Message : "Controlled audit capture: exception type only; provider content omitted." });
+        }
+    }
+}
+Console.WriteLine(JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true }));

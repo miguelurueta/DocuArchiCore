@@ -1,0 +1,28 @@
+diff --git a/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs b/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs
+index 5551fe3..ad81abe 100644
+--- a/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs
++++ b/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs
+@@ -168,6 +168,7 @@ public sealed record WorkflowAtomicTopology(
+     bool HasCrossSchemaWritePrivilege,
+     bool IdempotencySchemaContractSatisfied)
+ {
++    public bool RequiresManualRadicacionContext { get; init; }
+     public bool IsSingleConnectionEligible => WorkflowTableIsInnoDb
+         && IdempotencySchemaContractSatisfied
+         && (!RequiresRadicacionUpdate || (
+diff --git a/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs b/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs
+index dca9362..8a08ebc 100644
+--- a/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs
++++ b/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs
+@@ -17,7 +17,10 @@ public enum WorkflowFailureCause
+     InvalidEvaluation, Timeout, MissingSchemaObject, AccessDenied,
+     ConnectionUnavailable, ForeignKey, DuplicateKey, Concurrency, PersistenceContract,
+     NotificationContextUnavailable, NotificationNoRecipient, NotificationDispatchRejected,
+-    NotificationNotConfigured, NotificationPartialSuccess, NotificationPersistedWarning
++    NotificationNotConfigured, NotificationPartialSuccess, NotificationPersistedWarning,
++    RadicacionLinkMissing, RadicacionLinkAmbiguous, RadicacionOwnerMismatch,
++    RadicacionPending, RadicacionInitialContextInvalid, RadicacionConfigurationInvalid,
++    RadicacionContextChanged
+ }
+ 
+ /// <summary>Only typed, non-sensitive context crosses application layers.</summary>

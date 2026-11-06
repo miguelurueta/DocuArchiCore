@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-485",
+  "recordedAtUtc": "2026-11-01T16:45:54.910Z",
+  "kind": "exploration_and_authorized_plan_not_implementation_acceptance",
+  "authorization": "User requested adding the eight explored corrections to SCRUM-485 and resuming E2E after corrections.",
+  "observations": [
+    {
+      "id": "D-08",
+      "requirement": "RQ-08",
+      "finding": "Registration lacks the active-state check present in pending recovery; atomic coordination still needs implementation.",
+      "basis": "Source inspection; no new concurrency execution claimed."
+    },
+    {
+      "id": "D-09",
+      "requirement": "RQ-09",
+      "table": "dat_adic_tarcontabilidadccv",
+      "field": "RADICADO",
+      "modern": "",
+      "legacy": "generated consecutive",
+      "basis": "Observed comparison plus mapping source inspection."
+    },
+    {
+      "id": "D-10",
+      "requirement": "RQ-10",
+      "findings": [
+        {
+          "field": "DESTINATARIO",
+          "modernSource": "internal destination",
+          "legacySource": "external sender"
+        },
+        {
+          "field": "TIPO_RESPUESTA_ELAB_USUARIO",
+          "modern": 0,
+          "legacy": 1,
+          "configurationSource": "requiere_respuesta"
+        }
+      ]
+    },
+    {
+      "id": "D-11",
+      "requirement": "RQ-11",
+      "findings": [
+        {
+          "table": "RAD_GESTION",
+          "field": "Flag_Flow",
+          "modern": 1,
+          "legacyAfterWorkflowBinding": 7,
+          "legacyBeforeBindingFromSource": 2
+        },
+        {
+          "table": "ra_registro_general_radicacion",
+          "field": "Flag_Flow",
+          "modern": 1,
+          "legacy": 0
+        }
+      ],
+      "scope": "Observed module 2 only; other modalities require their own matrix."
+    },
+    {
+      "id": "D-12",
+      "requirement": "RQ-12",
+      "finding": "DA builders use UtcNow while Workflow creation uses local Now; plan reuses existing typed DateHelper."
+    },
+    {
+      "id": "D-13",
+      "requirement": "RQ-13",
+      "endpointObservation": {
+        "httpStatus": 200,
+        "success": true,
+        "fechaBase": "2026-11-01",
+        "legacyValue": "2026-11-03",
+        "modernValue": "2026-11-02",
+        "days": 1
+      }
+    },
+    {
+      "id": "D-14",
+      "requirement": "RQ-14",
+      "findings": [
+        {
+          "field": "desc_op",
+          "modern": "empty",
+          "legacy": "present"
+        },
+        {
+          "field": "CAMPOS",
+          "modern": "null",
+          "legacy": "present"
+        }
+      ]
+    },
+    {
+      "id": "D-15",
+      "requirement": "RQ-15",
+      "newPositiveReplay": "not_executed",
+      "originalE2EScope": "Owner/activity/responsible assertions only; not complete registration parity."
+    }
+  ],
+  "attemptedReplay": {
+    "legacyRadicado": "2600456700100",
+    "startedAtUtc": "2026-11-01T16:03:39.839Z",
+    "completedAtUtc": "2026-11-01T16:04:03.054Z",
+    "runtimeEnvironment": "Production",
+    "provenance": {
+      "MiApp.Services": {
+        "commit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+        "assemblySha256": "5e19aa12f149e8b9c5cbc950c28ea1339cb2416441b458b0d76e5851a3a46939"
+      },
+      "MiApp.Repository": {
+        "commit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+        "assemblySha256": "d83ad9f2f715abc1ded9b076cd0bfb62633b3cac9eaf046ec8d149676aeb1e9c"
+      }
+    },
+    "httpStatus": 400,
+    "success": false,
+    "errorFields": [
+      "IdTipoRadicado"
+    ],
+    "newMatchingRecords": 0
+  },
+  "retainedDecisions": {
+    "modernTipoRadicado": "TipoRadicado is retained and recorded by the modern system.",
+    "initialSelection": "preserved",
+    "initialOwner": "authenticated actor",
+    "historicalRepair": "not_authorized",
+    "database": "current local DA/WF as requested; no Docker"
+  },
+  "pending": [
+    "Eight corrections and focal tests",
+    "Valid modern TipoRadicado selection for comparable positive replay",
+    "PLACA applicability",
+    "New full-table E2E comparison",
+    "Remaining configuration cases with user",
+    "Renewed DOC/LEG/ERR and architecture acceptance"
+  ],
+  "localSources": [
+    {
+      "path": ".tmp/comparacion-radicado-0100/resultado-reproduccion-exacta.json",
+      "sha256": "714a9a67c6ed367ad196fe7cc4cc68d53acce7ecc53ff5f8e33b621301a4d007"
+    },
+    {
+      "path": ".tmp/comparacion-radicados-0098-0099/comparacion-campos.csv",
+      "sha256": "528702d19d950dad1c0b82bd4e3e92ebd25e61f3ee2f740bc4b8f97fae7541de"
+    }
+  ],
+  "limits": "No application code, configuration, database records, Jira subtasks, publication or merge changed by this planning update. Original legacy JWT/binary provenance was not captured. Dates and other differing initial inputs are not by themselves proof of a mapping defect."
+}

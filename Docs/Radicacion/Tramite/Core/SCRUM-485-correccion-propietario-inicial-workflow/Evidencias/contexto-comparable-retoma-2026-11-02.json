@@ -1,0 +1,122 @@
+{
+  "capturedAtUtc": "2026-11-02T22:28:53.464Z",
+  "types": [
+    {
+      "IdTipoRadicado": 0,
+      "TipoRadicado": "NO DEFINIDO"
+    },
+    {
+      "IdTipoRadicado": 1,
+      "TipoRadicado": "EXTERNA"
+    },
+    {
+      "IdTipoRadicado": 2,
+      "TipoRadicado": "INTERNA"
+    }
+  ],
+  "dynamicFields": [
+    {
+      "id_detalle_plantilla_radicado": 3,
+      "Campo_Plantilla": "IDENTIFICACION_REMITENTE",
+      "Campo_Obligatorio": 1,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 1,
+      "Campo_Plantilla": "CITARADICADO",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 2,
+      "Campo_Plantilla": "FECHALIMITERESPUESTA",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "DATE"
+    },
+    {
+      "id_detalle_plantilla_radicado": 7,
+      "Campo_Plantilla": "GRUPOSOCIAL",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 8,
+      "Campo_Plantilla": "GRUPOETNICO",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 0,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 9,
+      "Campo_Plantilla": "MEDIORECEPCION",
+      "Campo_Obligatorio": 1,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 12,
+      "Campo_Plantilla": "NOMBREPETICIONA",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 0,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 22,
+      "Campo_Plantilla": "CODIGOCLIENTE",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 23,
+      "Campo_Plantilla": "PERIODOFACTURA",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 0,
+      "Tipo_Campo": "DATE"
+    },
+    {
+      "id_detalle_plantilla_radicado": 27,
+      "Campo_Plantilla": "PLACA",
+      "Campo_Obligatorio": 1,
+      "Estado_Campo": 1,
+      "Tipo_Campo": "VARCHAR"
+    },
+    {
+      "id_detalle_plantilla_radicado": 28,
+      "Campo_Plantilla": "Remitente_Cor",
+      "Campo_Obligatorio": 0,
+      "Estado_Campo": 0,
+      "Tipo_Campo": "VARCHAR"
+    }
+  ],
+  "procedure": [
+    {
+      "id_Tipo_Doc_Entrante": 3,
+      "id_ruta": 9,
+      "ID_WF_FLUJOS_TRABAJO": null,
+      "flow_tipo": 1,
+      "requiere_respuesta": 1,
+      "util_tipo_modulo_envio": 2
+    }
+  ],
+  "activeRoutes": [
+    {
+      "id_Ruta": 9,
+      "Nombre_Ruta": "CONTABILIDADCCV",
+      "Estado_Ruta": 1
+    }
+  ],
+  "actorWorkflow": [
+    {
+      "idU_suario": 137,
+      "Grupos_Workflow_Id_Grupo": 44,
+      "Grupos_Workflow_Rutas_Workflow_id_Ruta": 9,
+      "id_Actividad": 91
+    }
+  ],
+  "scope": "Read-only current template 67 / procedure 3 / management actor 141; metadata only."
+}

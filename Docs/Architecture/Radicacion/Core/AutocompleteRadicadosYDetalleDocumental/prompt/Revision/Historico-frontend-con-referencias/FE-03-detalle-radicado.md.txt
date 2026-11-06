@@ -1,0 +1,80 @@
+# Prompt FE-03 — Consulta y presentación del detalle existente
+
+Fecha: 2026-11-06. Estado: prompt de implementación preparado, sin SCRUM asignado y con dependencias/verificaciones indicadas. Su redacción no acredita implementación ni pruebas de aceptación. Leer el [índice y reglas de coordinación](../README.md) y las fuentes obligatorias de este archivo.
+
+## ROL ESPERADO
+
+Actúa como arquitecto frontend y desarrollador senior React/TypeScript. El repositorio objetivo es DocuArchiCore.react; D:/imagenesda/React/DocuArchiCore.react es la ruta usada durante la exploración, pero dejó de estar disponible en la validación final. Confirmar el checkout React activo antes de editar o ejecutar comandos; no elegir una copia fechada solo por su nombre. Registrar la ruta real y commits utilizados. El coordinador documental es D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore; los hermanos backend son contexto de lectura e integración. Leer instrucciones y estado del checkout confirmado, conservar trabajo ajeno y aplicar patrones/tipos existentes.
+
+## OBJETIVO
+
+Permitir Ver detalle del radicado seleccionado y corregir su normalización/presentación, conservando contrato backend, metadatos y prioridad del detalle vigente.
+
+## ALCANCE
+
+Modificar funciones React/TypeScript del servicio/adaptador y consumidores activos del detalle. No crear una API de detalle nueva ni convertir este GET en búsqueda o confirmación obligatoria de la relación.
+
+## FUENTES Y DEPENDENCIAS
+
+Depende del detalle corregido y evidencia de [BE-02](../Backend/BE-02-consultas-consulta-previa.md). Coordinar la selección con [FE-02](FE-02-presentacion-y-relaciones.md) y protección de concurrencia con [FE-05](FE-05-concurrencia-y-accesibilidad.md).
+
+Leer la [exploración, secciones 4.1 y 5](../../Exploracion/01-Exploracion-Consolidada.md) y la [guía frontend](../../Exploracion/03-Guia-Integracion-Frontend.md). Inspeccionar consultaPreviaRadicado.service.ts, types y mapper; ConsultaPreviaRadicadoDetalleOverlay.tsx; Workbench; hook useConsultaPreviaRadicadoActions y sus usos reales. Contrastar DTOs/Program.cs backend en lectura.
+
+## CONTRATO EXISTENTE OBLIGATORIO
+
+GET /api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=... recibe el consecutivo e identidad/contexto de la selección. No necesita ejecutar query de Consulta Previa previamente.
+
+Dentro de data se mantienen Radicado, IdRadicado, IdPlantilla, Tipo, NombrePlantilla, Campos, AccionesDisponibles y RequestId. Campos es una lista con NombreCampo, NombreCanonico, Etiqueta, Valor, TipoDato, Orden, Destacado y Visible. Backend conserva esos nombres; no pedirle camelCase para compensar el tipo frontend actual.
+
+El asunto aparece como campo fijo visible en la estructura inspeccionada. No justificar una exposición nueva de campos ocultos ni afirmar que se ocultaba sin evidencia.
+
+## TAREAS
+
+1. Obtener cuerpos HTTP reales sanitizados de BE-02. Definir un tipo de transporte fiel y normalizar una vez en la frontera del módulo, conservando todos los metadatos y valores incluidos null.
+2. Separar el contrato de detalle del contrato nuevo de autocomplete y del preview de copia; no usar un normalizador genérico que pierda la semántica de cada DTO.
+3. Corregir mergeDetailSources/mapConsultaPreviaRadicadoDetail y consumidores activos para no expandir Campos como diccionario ni mostrar índices como nombres.
+4. Dar prioridad a los valores del detalle confirmado para la misma identidad frente a los del listado. Mientras carga puede haber representación provisional; null explícito confirmado no recupera un dato anterior. No revelar campos omitidos/ocultos usando row.raw como respaldo.
+5. Respetar Etiqueta, Orden, TipoDato, Visible y Destacado; mantener valores no textuales y tratamiento seguro de fechas según contrato existente. No ordenar todos los campos alfabéticamente ni interpretar contenido como HTML.
+6. Incorporar Ver detalle desde la selección/relación de FE-02, reutilizando servicio y componente donde sean adecuados. Conservar contexto de la relación; si el componente requiere una fila más rica, crear un adaptador tipado sin fabricar IDs o valores.
+7. Manejar loading/error/reintento/cierre del detalle de forma independiente. Un fallo no elimina la relación ni impide radicar por una nueva obligación. Cancelar/descartar respuestas al cambiar documento o cerrar.
+8. Contrastar usos del mapper anterior consultaPreviaRadicacionForm.mapper.ts: su función antigua de copia solo mostró usos de tests. Modificar consumidores vigentes y no atribuir a esa función la copia activa, que corresponde a FE-04.
+
+## PRUEBAS OBLIGATORIAS Y CRITERIOS DE ACEPTACIÓN
+
+Pruebas FE-11, FE-12, FE-16, FE-17 y FE-20: cuerpo PascalCase/lista real, etiquetas dinámicas, orden, tipos, null, visible/destacado, lista vacía compatible y errores de contrato. Ejemplo de prioridad: listado Solicitud de certificación frente a detalle Solicitud de certificación laboral para trámite bancario; debe mostrarse el segundo valor confirmado.
+
+Probar identidad A→B con respuestas invertidas, cierre/reset en vuelo, reintento, fallo sin pérdida de relación y asunto completo tras el recorte visual de sugerencia. Observar que escribir no invoca este GET y que abrirlo no requiere query previo.
+
+Ejecutar tests focales del mapper/overlay/workbench y recorrido de navegador integrado con BE-02. Conservar controles/acciones compatibles de Consulta Previa; no declarar solucionado el ID cruzado de copiar datos desde pruebas del renderer.
+
+## RESTRICCIONES CRÍTICAS
+
+Trabajar solo en funciones React/TypeScript y documentación de este prompt, con tipos estrictos y mecanismos existentes. Conservar estado canónico y APIs backend consumidas; no crear mocks de producción ni modificar C#, SQL, DI o serialización global desde React. Coordinar extensiones de control sin alterar sus consumidores ajenos. Mantener selección explícita, identidad completa y cancelación desde las primeras tareas, no solo en la revisión final.
+
+## DOCUMENTACIÓN TÉCNICA
+
+Ubicar documentación existente y actualizar documentación existente del frontend con enlaces y contrato de consumo vigentes, conservando las evidencias históricas. En la carpeta propia por SCRUM real entregar 01-Resumen.md, 02-Cambios-Tecnicos.md, inventario de funciones con parámetros, retorno y errores, 05-Pruebas.md, 05-Contratos-Api.md y 06-Documento-Tecnico-Frontend.md, o correspondencias explícitas con los nombres establecidos del módulo. Escribir contratos consumidos, no una API backend nueva.
+
+Actualizar Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md según el comportamiento frontend real y las fronteras externas, sin inventar clases/métodos de C# para validar TypeScript.
+
+## ENTREGABLE FINAL
+
+Presentar alcance implementado, pruebas unitarias y focales, build, evidencia de navegador/integración cuando aplique, compatibilidad y pendientes. Revisar inventario local E2E en Tools/e2e-agent y herramientas de navegador React; registrar qué recorrido se ejecutó y cuál quedó fuera con justificación. No interpretar exclusiones por filtro como pruebas aprobadas ni mocks como aceptación backend.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. Este prompt implementa funciones React/TypeScript de consumo y presentación; no crea ni modifica APIs backend, contratos servidor ni manejo de errores servidor. Si se requiere uno de esos cambios, trasladarlo al prompt backend responsable con evidencia y ERR-01..08, sin ampliarlo implícitamente desde React.
+
+Usar los helpers existentes de AppResponses para mostrar errors[].UserMessage funcional, interpretar errors[].Code estable y conservar meta.RequestId para soporte. No decidir por coincidencia textual de message. Sanitización: no mostrar ex.Message crudo ni TechnicalDetail como mensaje principal. Prohibir logs de contenido documental, SQL sensible, stack traces, rutas, JWT, tokens, passwords y connection strings. Consumir success=false y HTTP 4xx/5xx como fallo, mantener cancelación separada y conservar el flujo central de 401/403 incluso con cuerpo vacío. No prometer diagnóstico automático en Console; verificar cualquier comportamiento requerido del helper existente.
+
+La revisión del delta exclusivamente React declarará architecture-review.json.apiErrorReview.scope=not_applicable, con motivo concreto y referencia a las evidencias backend efectivamente integradas. Los mocks de React no certifican el comportamiento HTTP ni la conformidad ERR del servidor.
+
+## DOCUMENTACIÓN, PRUEBAS Y ENTREGA
+
+Leer AGENTS y convenciones del repositorio React. Se transportan explícitamente [AGENTS del coordinador](../../../../../../../AGENTS.md), [ERR-01..08](../../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). No se heredan automáticamente en repos hermanos. LEG regula C# de producción, fuera de este delta React: no ordenar renombrado general de TypeScript ni editar C# desde este prompt.
+
+Cada implementación tendrá carpeta propia por SCRUM real en el área correspondiente de Docs y enlazará exploración, contrato, guía y documentación previa. El patrón general es Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto, sustituyendo el marcador por ticket asignado. Conservar trazabilidad histórica; no acumular documentación de SCRUM distintos en la carpeta de la implementación original. Aplicar DOC según alcance y soporte real del validador, sin inventar cobertura Roslyn para TypeScript ni añadir CI.
+
+Ejecutar pruebas focales de los archivos afectados y build con los scripts vigentes. Comando de referencia de pruebas locales: node node_modules/vitest/vitest.mjs run <archivos-afectados> --configLoader runner --cache=false. Es una plantilla de ejecución futura, no evidencia. Usar npm.cmd run build para la compilación del frontend y pruebas de navegador del recorrido cuando estén disponibles con fixtures autorizados. Registrar comandos exactos, resultados, omisiones y bloqueos reales.
+
+Entregar archivos afectados, decisiones y compatibilidad, pruebas/evidencia, versiones y commits backend/frontend usados, límites y pendientes. No declarar aceptada la integración por fixtures, build o prompt-review. No publicar ni modificar Jira como efecto de este prompt sin autorización correspondiente. Mantener contratos públicos del detalle y alta.

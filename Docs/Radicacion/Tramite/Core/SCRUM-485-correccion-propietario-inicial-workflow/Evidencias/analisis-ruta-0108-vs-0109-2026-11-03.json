@@ -1,0 +1,167 @@
+{
+  "capturedAtUtc": "2026-11-03T12:22:03.382Z",
+  "scope": "SCRUM-485 task 19.4, route configuration 296 without flow; no production code changes.",
+  "status": "functional_checks_passed_with_reviewed_storage_difference",
+  "rawEvidence": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/e2e-real-ruta-0108-vs-0109-2026-11-03.json",
+    "sha256": "eea1904bf9d129e2ab79605e7faec666d7fc4a62bd3a74bbd7f27874506e523a",
+    "status": "passed_checks_with_differences"
+  },
+  "command": "node Tools/e2e-agent/run-scrum485-route.cjs --live --current-test-db",
+  "checksPassed": 23,
+  "checksFailed": 0,
+  "created": [
+    {
+      "radicado": "2600466700109",
+      "radicadoId": 1002,
+      "stateId": 283,
+      "taskId": 1100,
+      "retained": true,
+      "finalState": 0
+    }
+  ],
+  "reference": {
+    "radicado": "2600466700108",
+    "unchanged": true
+  },
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 41
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 7
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 12
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "referenceRows": 0,
+      "newRows": 0,
+      "comparedColumns": 0
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 5
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 18
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "referenceRows": 1,
+      "newRows": 1,
+      "comparedColumns": 17
+    }
+  ],
+  "route": {
+    "routeId": 9,
+    "flowId": 0,
+    "nodeId": 0,
+    "activityId": 91,
+    "ownerId": 137
+  },
+  "storageDifferences": [
+    {
+      "table": "RAD_GESTION",
+      "field": "id_tipo_flujo_workflow",
+      "legacy": 0,
+      "modern": null,
+      "classification": "representation_difference_no_failure_demonstrated_in_reviewed_paths",
+      "observation": "Both workflow flow/node fields are zero and route connector GET succeeded. Reviewed legacy getters normalize NULL to zero. Literal parity is not established and the record was not repaired."
+    }
+  ],
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "reason": "Campo obligatorio moderno: se conserva INTERNA/2 del fixture E2E anterior; el legado no lo usa."
+    },
+    {
+      "field": "PLACA",
+      "reason": "Campo dinámico obligatorio de la plantilla actual; valor existente reutilizado del fixture anterior, independiente de interna/externa."
+    }
+  ],
+  "screenshotAgreement": {
+    "status": "matched",
+    "fields": [
+      "Descripcion_Documento",
+      "Fecha_Documento",
+      "FECHALIMITERESPUESTA",
+      "Numero_Folios",
+      "Anexos_Cor",
+      "Asunto",
+      "GRUPOSOCIAL",
+      "MEDIORECEPCION"
+    ]
+  },
+  "codeEvidence": [
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "method": "ResolveQ03Values",
+      "finding": "Flow value >0 preserved; otherwise nullable with dynamic field fallback. Absent fallback leads to NULL insert.",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "repository": "MiApp.Services",
+      "root": "../MiApp.Services",
+      "file": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "method": "RegistrarTareaWorkflowInternaAsync",
+      "finding": "Missing flow consumed as zero, state registered by route; no change applied in this case.",
+      "sha256": "c5c9752e3b8efb3c8acf9650d397c4cd256b52df250ce6721722f6d7194561d2"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "root": "../MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "method": "SolicitaRegistro",
+      "finding": "Reads configured flow with COALESCE(tde.ID_WF_FLUJOS_TRABAJO,0).",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "repository": "DocuArchiNet",
+      "root": "D:/imagenesda/DocuachiNet/DocuArchiNet",
+      "file": "radicador/Class_plantillas_radicacion.vb",
+      "method": "Retorna_id_flujo_trabajo_radicado",
+      "finding": "IsNull branch returns flow zero; inspected source only, no legacy UI execution against new record.",
+      "sha256": "b19d04d29ed2b45e0e7241708b48d88c3f9a516ed5677f8cf6980ba945efdbe4"
+    },
+    {
+      "repository": "DocuArchiNet",
+      "root": "D:/imagenesda/DocuachiNet/DocuArchiNet",
+      "file": "radicador/ClassRadicador.vb",
+      "method": "Solicita_id_flujo_plantilla_radicado",
+      "finding": "IsNull branch returns zero; inspected source only, not a certification of all legacy readers.",
+      "sha256": "3ab0fe4e048bb44ce2b270d948820f9e47ac1e2d5271298244fc1ffa97e3f0fc"
+    }
+  ],
+  "noHistoricalRowsModified": true,
+  "terminationPostExecuted": false,
+  "productionSourcesChanged": false,
+  "pending": [
+    "Decide whether literal zero rather than NULL is required in RAD_GESTION; no functional failure demonstrated in reviewed readers.",
+    "SCRUM-487 initial termination POST with marker 1.",
+    "Remaining procedure matrix; no complete coverage claim."
+  ]
+}

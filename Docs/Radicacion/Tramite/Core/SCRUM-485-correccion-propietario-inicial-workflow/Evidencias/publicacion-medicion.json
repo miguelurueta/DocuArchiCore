@@ -1,0 +1,148 @@
+{
+    "schemaVersion":  1,
+    "issueKey":  "SCRUM-485",
+    "sessionId":  "20261106T153656527Z-c4e8f457e24f49228aa7d40ca53e5ee0",
+    "mode":  "publish",
+    "startedAtUtc":  "2026-11-06T15:36:56.5275096Z",
+    "endedAtUtc":  "2026-11-06T15:37:26.2367269Z",
+    "baselineHead":  "b0916d057196f9593f284f648a305f59fe1bda1d",
+    "invocationOutcome":  "returned",
+    "workflowErrorCode":  null,
+    "elapsedMs":  29600,
+    "publishBodyElapsedMs":  29359,
+    "observerSetupMs":  241,
+    "additionalRemoteRequests":  0,
+    "coverage":  {
+                     "truncatedChecks":  0,
+                     "captureErrors":  0,
+                     "interval":  "publish call including observer setup; dispatcher preflight, lock and report finalization excluded",
+                     "droppedEvents":  0
+                 },
+    "unavailable":  [
+                        "ciQueueTimeMs",
+                        "humanWaitTimeMs",
+                        "billingCost",
+                        "completeCommitCount",
+                        "completeWorkflowRetryCount",
+                        "measuredSavingsPercent",
+                        "validationUnitId",
+                        "runAttempt",
+                        "checkDurationMs"
+                    ],
+    "events":  [
+                   {
+                       "kind":  "native_log",
+                       "step":  "workspace_guard_result",
+                       "elapsedMs":  5047,
+                       "repository":  null,
+                       "status":  "ok",
+                       "eventId":  1
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "tasks_validation",
+                       "elapsedMs":  5079,
+                       "repository":  null,
+                       "status":  "ok",
+                       "eventId":  2
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "architecture_review_gate",
+                       "elapsedMs":  14358,
+                       "repository":  null,
+                       "status":  "ok",
+                       "eventId":  3
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "pr_composition_strategy",
+                       "elapsedMs":  14409,
+                       "repository":  null,
+                       "status":  "ok",
+                       "eventId":  4
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "pr_dependency_gate",
+                       "elapsedMs":  14541,
+                       "repository":  null,
+                       "status":  "warning",
+                       "eventId":  5
+                   },
+                   {
+                       "eventId":  6,
+                       "description":  "A functional pull request was created.",
+                       "kind":  "decision",
+                       "elapsedMs":  18837,
+                       "repository":  "MiApp.Repository",
+                       "action":  "pr_created"
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "orchestrate_publish_repo_pr",
+                       "prNumber":  219,
+                       "elapsedMs":  18845,
+                       "repository":  "MiApp.Repository",
+                       "status":  "ok",
+                       "eventId":  7
+                   },
+                   {
+                       "eventId":  8,
+                       "description":  "A functional pull request was created.",
+                       "kind":  "decision",
+                       "elapsedMs":  22332,
+                       "repository":  "DocuArchi.Api",
+                       "action":  "pr_created"
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "orchestrate_publish_repo_pr",
+                       "prNumber":  257,
+                       "elapsedMs":  22333,
+                       "repository":  "DocuArchi.Api",
+                       "status":  "ok",
+                       "eventId":  9
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "orchestrate_publish_traceability_skip",
+                       "elapsedMs":  22337,
+                       "repository":  "MiApp.DTOs",
+                       "status":  "ok",
+                       "eventId":  10
+                   },
+                   {
+                       "eventId":  11,
+                       "description":  "A functional pull request was created.",
+                       "kind":  "decision",
+                       "elapsedMs":  25998,
+                       "repository":  "MiApp.Models",
+                       "action":  "pr_created"
+                   },
+                   {
+                       "kind":  "native_log",
+                       "step":  "orchestrate_publish_repo_pr",
+                       "prNumber":  140,
+                       "elapsedMs":  26000,
+                       "repository":  "MiApp.Models",
+                       "status":  "ok",
+                       "eventId":  12
+                   },
+                   {
+                       "phasesMs":  {
+                                        "publishMs":  15028,
+                                        "impactDetectionMs":  112,
+                                        "preflightMs":  14131,
+                                        "totalMs":  29289
+                                    },
+                       "kind":  "native_log",
+                       "step":  "timing_summary",
+                       "elapsedMs":  29593,
+                       "repository":  null,
+                       "status":  "ok",
+                       "eventId":  13
+                   }
+               ],
+    "observerFinalizeMsBeforeJsonWrite":  132
+}

@@ -1,0 +1,75 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "reviewedAtUtc": "2026-11-06T10:18:36.555Z",
+  "status": "negative_passed_global_review_blocked",
+  "negative": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-resumen.json",
+    "sha256": "04085f7c765a10a1ac897f3aa5656fc463797b513c80fa1c495ba179e2aa3cdc",
+    "checksPassed": 16,
+    "registrationsCreated": 0
+  },
+  "documentation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-retoma-negativa.json",
+    "sha256": "f35842cdce6e09bc9fad3049a7f90fbdb77c3baabd9b37468cae1c261c8f8a5e",
+    "status": "passed",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-rq28-negatives/documentacion-retoma-final.json",
+    "exitCode": 0,
+    "symbols": 517,
+    "files": 27,
+    "diagrams": 4,
+    "useCases": 11,
+    "sourceDigest": "d3074b4f1f6b988714ca78e110f492c351626f288637d832088588d8a0732504",
+    "fingerprint": "f5c289f955095ecc4e814a184aff2f0012d8c6e5a775863831eee7fbb3b47959",
+    "cached": false,
+    "limits": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ]
+  },
+  "readability": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-retoma-negativa.json",
+    "sha256": "77eae65718b32af5746587ae78ae585f43181ac72c0688b3be66c69909e2382d",
+    "status": "failed",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-solicitud-final.json -Verify",
+    "exitCode": 1,
+    "members": 133,
+    "findings": [
+      "XML_REQUIRED: MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.Fail93ure`0(:string,:string,:string?): documentar directamente encima del miembro.",
+      "SEMANTIC_REVIEW: MiApp.Services:Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs:MiApp.Services.Service.Radicacion.Terminar.RadicationCompletionPolicyService.Fail93ure`0(:string,:string,:string?): falta aceptación única, justificada y vigente para nombre, XML y comportamiento."
+    ],
+    "previousMembersWithoutFindings": 132,
+    "changedFile": {
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+      "sha256": "07706763577aea172aafd8694c50973b321fde6cbdfeb63e10a89be1e6af06ee",
+      "observedLocalDiff": "Declaracion Failure renombrada a Fail93ure; trece llamadas conservan Failure.",
+      "modifiedByThisSession": false
+    },
+    "previousPassNotReusedAsGlobalApproval": true
+  },
+  "openspec": {
+    "command": "openspec.cmd validate scrum-485-radicacion-coreecion-propietario-workflo",
+    "exitCode": 0,
+    "status": "valid"
+  },
+  "taskProgress": {
+    "complete": 150,
+    "total": 159,
+    "remaining": [
+      "10.5",
+      "10.6",
+      "20.5",
+      "30.8",
+      "30.9",
+      "30.10",
+      "30.11",
+      "30.13",
+      "30.16"
+    ]
+  },
+  "limits": [
+    "La E2E utiliza DLL existentes; no hubo compilacion del arbol de aplicacion actual.",
+    "El control LEG amplia su diff a un archivo ajeno al alta; se conserva el cambio local sin reescribirlo.",
+    "React solo consulta y traspaso; otros negativos y aceptacion/interfaz siguen pendientes.",
+    "No nuevas altas validas, movimientos de estados, publicacion, merge ni escrituras Jira."
+  ]
+}

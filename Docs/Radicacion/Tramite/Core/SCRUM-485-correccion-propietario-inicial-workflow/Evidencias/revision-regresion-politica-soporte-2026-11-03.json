@@ -1,0 +1,146 @@
+{
+  "recordedAtUtc": "2026-11-03T13:29:44.142Z",
+  "scope": "Regression analysis only, support mode 3 skips response Q06/Q07; current application unchanged.",
+  "status": "bounded_simulation_passed_actual_patch_not_applied",
+  "productionChanges": false,
+  "businessRowsModified": false,
+  "baseline": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"(FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteModuleTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RadicationCompletionPolicyServiceTests|FullyQualifiedName~CloseRadicationServiceTests|FullyQualifiedName~CloseRadicationHttpTests|FullyQualifiedName~CloseRadicationHostingTests)\" --logger \"trx;LogFileName=baseline-politica-soporte.trx\" --results-directory .tmp/scrum485-regresion-politica-soporte/resultados",
+    "counters": {
+      "total": 59,
+      "executed": 59,
+      "passed": 58,
+      "failed": 1,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "failedTests": [
+      "TramiteDiasVencimiento.Tests.CloseRadicationHostingTests.ActualApiProgram_ResolvesCloseGraphAndPublishesCanonicalOpenApi"
+    ],
+    "reason": "ActualApiProgram host/DI validation cannot load Azure.Communication.Email 1.1.0.0. Observed before proposed policy is applied; not attributed to the policy.",
+    "trxSha256": "ecc3aa61efda26b8761c60f07cd30d05abb7a6884463aebf6bd3ce5ae78c5ee8",
+    "result": "failed_baseline"
+  },
+  "simulation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/simulacion-politica-soporte-sin-respuesta-2026-11-03.json",
+    "sha256": "4b1f9b1f2bad7b3158bd58380572f64aa7ec74b0024210d5d5bd33ee6a9f7142",
+    "command": "node .tmp/scrum485-regresion-politica-soporte/ejecutar-simulacion.cjs",
+    "buildCommand": "dotnet build .tmp/scrum485-regresion-politica-soporte/simulacion/Checks.csproj --ignore-failed-sources -v:q",
+    "passed": 214,
+    "failed": 0,
+    "policyCombinations": 144,
+    "mysqlScenarios": 9,
+    "decisionChanges": 6,
+    "kind": "Proposed adapter injected into actual Repository through its existing constructor. Existing compiled fixture uses owned ephemeral schemas on current MySQL; no Docker or business-row writes."
+  },
+  "codeEvidence": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "274afcb2deb89a352514d1aa509ae1e677e9de7e192fb2cf3259c6ddcdd76104"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "a976806eeec229018a2fb97500478af5a9536695529ffa2681414497accedcaa"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "c5c9752e3b8efb3c8acf9650d397c4cd256b52df250ce6721722f6d7194561d2"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "7e03abbd002cffbfd6dd90fad004ec5ffa256a8a0656e9c246197ab2c394ae67"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/Terminar/CloseRadicationModels.cs",
+      "sha256": "f18b8176000bdf4d1bb80f022f7368c0e0973f0bde0839765bb13926e81480df"
+    }
+  ],
+  "runtimeAssemblies": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Repository.dll",
+      "sha256": "005d45baf87ea97a685e0a9316943a354da8cce40c66c0ab557e0b7f71c32a9d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.Models.dll",
+      "sha256": "ab11020332f7ed91388e0f568098a1f891feb77bafb7a69395570fb3eb550240"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/MiApp.DTOs.dll",
+      "sha256": "f087643fb91fb127f2eaf6bb947f1a2c2f20189357021d95b0d4c3413bf5eae5"
+    }
+  ],
+  "fixture": {
+    "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+    "sha256": "c3e846d24e4ebcd0090f99c61d22bdf8d558abdbd6d72ee51fb9778c8e849c10",
+    "assemblySha256": "add1de41e3710c95ad75c8dfd0903522336a62584882fcce004158f538811fa2"
+  },
+  "implementationConditions": [
+    "Apply exception only for canonical backend module 3, not request fallback.",
+    "Disable Q06 and Q07 together; preserve Q08/Q09 and transaction/identity/state.",
+    "Do not gate by task zero, change mode 1/2, or alter shared raw config flags.",
+    "Keep warning nonblocking, safe and correlated without breaking DI/constructors.",
+    "Do not remove existing response rows or change Workflow/Gestion queries to force support access."
+  ],
+  "requiredBeforeApproval": [
+    "Actual patch and updated domain oracle tests.",
+    "Concurrency and end-to-end register/pending/close under new policy.",
+    "Warning logging failure and constructor/DI compatibility tests.",
+    "Resolve baseline host dependency failure for global validation.",
+    "Review mixed legacy producers and external reports not certified here.",
+    "Treat existing Flag_Flow mismatch separately."
+  ]
+}

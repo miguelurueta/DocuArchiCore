@@ -1,0 +1,60 @@
+{
+  "capturedAtUtc": "2026-11-02T22:38:15.475Z",
+  "status": "reviewed_for_normal_incoming_registration",
+  "sources": [
+    {
+      "repo": "legacy",
+      "path": "D:/imagenesda/DocuachiNet/DocuArchiNet/radicador/Class_tipo_doc_entrante.vb",
+      "sha256": "d29c720928a65c18410192e444f18a01b17f3ec5e02962cd9c860388f8067e2d",
+      "observation": "Determina_Suberadicado_Tipo_Tramite, línea 1102: obtiene flow_tipo por plantilla/trámite."
+    },
+    {
+      "repo": "legacy",
+      "path": "D:/imagenesda/DocuachiNet/DocuArchiNet/radicador/ClassRadicador.vb",
+      "sha256": "3ab0fe4e048bb44ce2b270d948820f9e47ac1e2d5271298244fc1ffa97e3f0fc",
+      "observation": "Registra_Radicacion_entrante, líneas 1484..1493: conserva flow_tipo y fuerza 2 en modalidades 2/3; línea 1737: registro general 0; consulta PRODUCCION líneas 7966/7969: Flag_Flow=2."
+    },
+    {
+      "repo": "legacy",
+      "path": "D:/imagenesda/DocuachiNet/DocuArchiNet/radicador/Class_ra_rad_estados_modulo_radicacion.vb",
+      "sha256": "7c1ce00a9c6eedcef462c049f189a96c0a4bafb53473b2c5e0f6cb32970b18ca",
+      "observation": "Asignar_radicado, líneas 1499..1513: conserva estado DA 0, vincula tarea y confirma marcador 7 después del éxito."
+    },
+    {
+      "repo": "legacy",
+      "path": "D:/imagenesda/DocuachiNet/DocuArchiNet/workflow/ClassAlmacenamiento.vb",
+      "sha256": "77d96def65f27c95817524dc2be25e2a0bcaf3e3a3035ff0be3828e818347a8c",
+      "observation": "UploadSaveFile, línea 6109: distingue Flag_Flow=1 antes de resolver contexto Workflow."
+    },
+    {
+      "repo": "modern",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52",
+      "observation": "ObtenerMarcadorInicialPlantilla: módulos 2/3 usan 2 y módulo 1 conserva flow_tipo."
+    },
+    {
+      "repo": "modern",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e",
+      "observation": "ConstruirRegistroPlantilla: incorpora marcador según la modalidad canónica."
+    },
+    {
+      "repo": "modern",
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495",
+      "observation": "ConstruirRegistroGeneral: general inicial 0."
+    },
+    {
+      "repo": "modern",
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1",
+      "observation": "ConfirmarMarcadorPlantillaVinculadaAsync: confirma 2 a 7 solo en modalidad 2 y dentro de DA."
+    }
+  ],
+  "limits": [
+    "Alcance: alta entrante normal y confirmación de vínculo; no migración de todos los estados legacy.",
+    "Otros recorridos legacy, como Registra_Radicacion_entrante_interna con marcador 5 o correspondencia con 777, no se equiparan al endpoint entrante normal.",
+    "El significado de Flag_Flow no se aplica a estado DA, ESTADO_TAREA ni marcadores de actividad Workflow.",
+    "La matriz de código no acredita todos los perfiles mediante E2E."
+  ]
+}

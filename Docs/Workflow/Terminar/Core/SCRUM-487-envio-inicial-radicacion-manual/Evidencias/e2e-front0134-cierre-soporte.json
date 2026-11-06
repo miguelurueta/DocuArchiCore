@@ -1,0 +1,194 @@
+{
+  "issueKey": "SCRUM-487",
+  "requirement": "RQ-05/control-sin-Workflow",
+  "status": "completed_and_close_verified",
+  "startedAtUtc": "2026-11-05T21:45:27.884Z",
+  "environment": "Production",
+  "objetivo": {
+    "radicado": "2600456700134",
+    "documento": 1027,
+    "estadoDA": 306,
+    "tramite": 6
+  },
+  "postAttempts": 1,
+  "authorization": "Usuario solicita crear y ejecutar E2E para terminar2600456700134 y comprobar su funcionamiento.",
+  "scope": "Politica y un unico POST de cierre confirmado del estado306; sin alta, Workflow, documentos, reasignacion SQL ni replay.",
+  "http": [
+    {
+      "operation": "close-policy",
+      "status": 200,
+      "success": true,
+      "durationMs": 61,
+      "requestId": "0HNPRGONPE3PK:00000001",
+      "errors": []
+    },
+    {
+      "operation": "close",
+      "status": 200,
+      "success": true,
+      "durationMs": 154,
+      "requestId": "0HNPRGONPE3PL:00000001",
+      "errors": []
+    }
+  ],
+  "checks": [
+    {
+      "code": "ACTIVE_TARGET_UNIQUE_AND_OWNED",
+      "passed": true
+    },
+    {
+      "code": "NO_WORKFLOW_OR_RESPONSE_BEFORE",
+      "passed": true
+    },
+    {
+      "code": "NO_PREVIOUS_CLOSE_INTENT_OR_AUDIT",
+      "passed": true
+    },
+    {
+      "code": "BACKEND_SUPPORT_MODE",
+      "passed": true
+    },
+    {
+      "code": "RUNTIME_MATCHES_MiApp_Services",
+      "passed": true
+    },
+    {
+      "code": "RUNTIME_MATCHES_MiApp_Repository",
+      "passed": true
+    },
+    {
+      "code": "REAL_AUTHENTICATED_ACTOR",
+      "passed": true
+    },
+    {
+      "code": "POLICY_CLOSE_RADICATION_COMPLETE",
+      "passed": true
+    },
+    {
+      "code": "TARGET_UNCHANGED_BEFORE_POST",
+      "passed": true
+    },
+    {
+      "code": "HTTP_200_CLOSE",
+      "passed": true
+    },
+    {
+      "code": "CANONICAL_CLOSE_RESULT",
+      "passed": true
+    },
+    {
+      "code": "RADICATION_CHANGED_ONLY_TO_CLOSED",
+      "passed": true
+    },
+    {
+      "code": "ONE_COMPLETED_INTENT_AND_AUDIT",
+      "passed": true
+    },
+    {
+      "code": "AUDIT_CORRELATES_ACTOR_AND_TRANSITION",
+      "passed": true
+    },
+    {
+      "code": "NO_WORKFLOW_OR_RESPONSE_CREATED",
+      "passed": true
+    },
+    {
+      "code": "DOCUMENT_GENERAL_RELATIONS_AND_ATTACHMENTS_PRESERVED",
+      "passed": true
+    },
+    {
+      "code": "TEMPLATE_STILL_PREPARED",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Sin navegador ni aceptacion visual.",
+    "Politica documental SCRUM-489 fuera de aceptacion.",
+    "Correo externo desactivado solo para el proceso propio; sin certificar entrega externa.",
+    "Matriz global487 permanece abierta."
+  ],
+  "before": {
+    "state": 0,
+    "documentCount": 0,
+    "workflowTaskId": 0,
+    "closeAuditCount": 0
+  },
+  "snapshots": {
+    "beforeDA": "869bcf8afac518f57f5f60935024f585fdc1398e9e574c95703cf7bf95db4df0",
+    "beforeWF": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2",
+    "afterDA": "d1cd3721ded4e46616f414f26eecef94ad865ce58381fd3528bfae0acf98ee31",
+    "afterWF": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2"
+  },
+  "harnessSha256": "965c2adf34adab7ed7da066a3ee1b76fb9b52d854f006246917a9f5596b84e7a",
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "5059148aa65de1a39ae66577969b19f8fd99f6073b419dbed61b0c29b6f23713"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "ecb525a6eb7b61df3fc388a855323ee27f2d8933d94514f6ad5017a4a02d1b63"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Terminar/CloseRadicationService.cs",
+      "sha256": "2373e43a69162eaf7b6e3812ca3edc3b1bd99c9683313d0e997b482ac5193f49"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicacion/Terminar/CloseRadicationRepository.cs",
+      "sha256": "946fb8f448649bb6ec132f9f9ab99de8ed407952610e50bf6b4f07f3ec613e50"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/Terminar/CloseRadicationModels.cs",
+      "sha256": "f18b8176000bdf4d1bb80f022f7368c0e0973f0bde0839765bb13926e81480df"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Terminar/CloseRadicationController.cs",
+      "sha256": "f01b61d2e9a04da74ce05dae905626c36c97de257e26e7c1ae6abb383b73d8da"
+    }
+  ],
+  "policy": {
+    "mode": "CloseRadication",
+    "policyVersion": "1.0",
+    "commandUri": "/api/radicacion/estados/306/cierre"
+  },
+  "after": {
+    "state": 2,
+    "workflowTaskId": 0,
+    "closeIntents": [
+      {
+        "id": 3,
+        "status": "COMPLETED",
+        "auditId": 3
+      }
+    ],
+    "closeAudits": [
+      {
+        "id": 3,
+        "previous": 0,
+        "current": 2,
+        "actor": 141,
+        "radicator": 27,
+        "operation": "CLOSE_RADICATION",
+        "requestId": "0HNPRGONPE3PL:00000001"
+      }
+    ],
+    "documentCount": 0,
+    "responseCount": 0,
+    "workflowRows": [
+      0,
+      0,
+      0
+    ]
+  },
+  "finishedAtUtc": "2026-11-05T21:46:46.954Z"
+}

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "status": "passed_with_explicit_differences",
+  "capturedAtUtc": "2026-11-04T00:10:13.723Z",
+  "baselineType": "Previously approved modern initial snapshot; not legacy",
+  "baselineRadicado": "2600456700114",
+  "baselineTaskId": 1101,
+  "modern": "2600456700123",
+  "tables": [
+    {
+      "table": "RAD_GESTION",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 41,
+      "equal": 36,
+      "differences": [
+        {
+          "field": "id_Radicado",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "Fecha_Radicado",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        },
+        {
+          "field": "Asunto",
+          "explanation": "Asunto único de cada ejecución, coincidente con su entrada privada."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 7,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_registro_general_radicado",
+          "explanation": "Nueva identidad autogenerada posterior a la captura inicial0114."
+        },
+        {
+          "field": "id_Radicado_plantilla",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "Consecutivo_Rad",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "Consecutivo_CodBarra",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_respuesta_radicado",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 59,
+      "equal": 54,
+      "differences": [
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Nueva identidad autogenerada posterior a la captura inicial0114."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "ID_TAREA_WF",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "FECHA_REGISTRO",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        },
+        {
+          "field": "ASUNTO",
+          "explanation": "Asunto único de cada ejecución, coincidente con su entrada privada."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_rad_estados_modulo_radicacion",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 7,
+      "differences": [
+        {
+          "field": "id_estado_radicado",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "id_radicado",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "consecutivo_radicado",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "fecha_registro",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        },
+        {
+          "field": "id_tarea_workflow",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ra_log_respuesta_radicado",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 12,
+      "equal": 8,
+      "differences": [
+        {
+          "field": "id_tran",
+          "explanation": "Nueva identidad autogenerada posterior a la captura inicial0114."
+        },
+        {
+          "field": "ID_RESPUESTA_RADICADO",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "CAMPOS",
+          "explanation": "Texto de auditoría con el consecutivo propio de cada ejecución."
+        },
+        {
+          "field": "HORA_REGISTRO",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "INICIO_TAREAS_WORKFLOW",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 5,
+      "equal": 3,
+      "differences": [
+        {
+          "field": "id_Tarea",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "Fecha_Ini_Workflow",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "ESTADOS_TAREA_WORKFLOW",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 18,
+      "equal": 14,
+      "differences": [
+        {
+          "field": "id_Estado",
+          "explanation": "Nueva identidad autogenerada posterior a la captura inicial0114."
+        },
+        {
+          "field": "Inicio_Tareas_Workflow_id_Tarea",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "Fecha_Inicio",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        },
+        {
+          "field": "Fecha_Seleccion",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        }
+      ],
+      "cardinalityMatches": true
+    },
+    {
+      "table": "DAT_ADIC_TARCONTABILIDADCCV",
+      "baselineRows": 1,
+      "modernRows": 1,
+      "columns": 17,
+      "equal": 12,
+      "differences": [
+        {
+          "field": "ID_DAT",
+          "explanation": "Nueva identidad autogenerada posterior a la captura inicial0114."
+        },
+        {
+          "field": "INICIO_TAREAS_WORKFLOW_ID_TAREA",
+          "explanation": "Identidad o vínculo propio de la nueva alta, contrastado con documento, estado, solicitud y tarea creados."
+        },
+        {
+          "field": "RADICADO",
+          "explanation": "Consecutivo completo propio del nuevo radicado."
+        },
+        {
+          "field": "FECHARADICADO",
+          "explanation": "Instante operativo o selección inicial de esta alta; todas coinciden con su fecha operativa."
+        },
+        {
+          "field": "ASUNTO",
+          "explanation": "Asunto único de cada ejecución, coincidente con su entrada privada."
+        }
+      ],
+      "cardinalityMatches": true
+    }
+  ],
+  "totalColumns": 171,
+  "equalColumns": 137,
+  "differentColumns": 34,
+  "unexplainedDifferences": [],
+  "baselineSnapshotSha256": "0fd40dc7a0bdd7a5ba6ea0a487ebc8cd28a0bff61f69a4f47d7c8f03362b6219",
+  "currentSnapshotSha256": "350fca7f470fe8bd77e11f966b5c8cf3307ddd69ba98154dbc6558db9c993fa4",
+  "businessWritesPerformed": false,
+  "limits": [
+    "Capturas iniciales de dos altas modernas, no comparación con nuevo legacy ni con el estado actual de0114.",
+    "No valida la propagación del expediente durante una carga documental posterior; hallazgo de documento27 permanece separado."
+  ]
+}

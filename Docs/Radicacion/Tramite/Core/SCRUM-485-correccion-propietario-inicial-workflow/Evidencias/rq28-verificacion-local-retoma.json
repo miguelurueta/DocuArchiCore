@@ -1,0 +1,23 @@
+{
+    "atUtc":  "2026-11-05T23:05:45.9394302Z",
+    "scope":  "Verificación local de artefactos de esta retoma",
+    "checks":  {
+                   "diffWhitespace":  "passed",
+                   "openspecStrict":  "passed",
+                   "markdownLinks":  9,
+                   "nodeSyntax":  "passed",
+                   "artifactHashes":  9
+               },
+    "commands":  [
+                     "node --check Tools/e2e-agent/run-scrum485-modalidad-documental.cjs",
+                     "openspec.cmd validate scrum-485-radicacion-coreecion-propietario-workflo --strict --json",
+                     "git diff --check -- openspec/changes/scrum-485-radicacion-coreecion-propietario-workflo Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/35-Politica-Nuevo-Anexo-Relacionado.md"
+                 ],
+    "notClaimed":  [
+                       "Validación DOC integral",
+                       "Revisión ERR/LEG final",
+                       "Aceptación del usuario",
+                       "Interfaz React",
+                       "Otros tres casos E2E"
+                   ]
+}

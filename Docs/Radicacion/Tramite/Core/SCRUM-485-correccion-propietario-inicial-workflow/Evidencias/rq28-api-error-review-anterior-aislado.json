@@ -1,0 +1,209 @@
+{
+  "scope": "existing_api_errors",
+  "reason": "Errores afectados de propietario, expediente, relacionados y diagnósticos del alta ya implementados; RQ-28 conserva esos contratos. No es una certificación de todas las ramas históricas del controller/servicio. Revisión RQ-28 sobre checkout sin commits nuevos; fuentes/consumidores y límites detallados en45 y en el reporte, con cuatro E2E positivas anteriores preservadas.",
+  "requirements": [
+    {
+      "id": "ERR-01",
+      "status": "passed",
+      "explanation": "RQ-28 observa ocho respuestas200 y dos400 combinadas; AppResponses mantiene success/message/data/errors/meta, Code/UserMessage y RequestId. El servicio deriva modalidad tras validar vínculos y conserva Interna/Externa.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+        "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-02",
+      "status": "passed",
+      "explanation": "Los rechazos de vínculos exponen Stage/Operation/TechnicalCode/TechnicalDetail controlados. HTTP Production vuelve a distinguir datos inválidos, consulta fallida y causa no disponible sin inventarla.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-03",
+      "status": "passed",
+      "explanation": "RelacionadosHttpProduction conserva el mismo objeto de causa disponible y distingue SecondaryErrors del fallo principal; incluye resultado fallido sin causa. Se conservan resultados SQL locales previos identificados en el reporte, sin atribuir una reejecución física.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-04",
+      "status": "passed",
+      "explanation": "Las causas conocidas y desconocidas con sentinelas/SQL/rutas/token después de1400 caracteres no aparecen en respuesta ni logs. La factory clasifica a descripciones permitidas antes de publicar; no trunca para pretender limpiar.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-05",
+      "status": "passed",
+      "explanation": "HTTP Production compara RequestId de respuesta/log y campos Stage/Operation/ErrorCode/DurationMs/UsuarioId; no se registra la excepción cruda ni el contenido de las referencias.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-06",
+      "status": "passed",
+      "explanation": "Host Kestrel confirma Environment Production y cliente TCP observa errores serializados y metadatos sin depender de Development/stdout. Los dobles se declaran y se separan de E2E reales.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+        "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-07",
+      "status": "passed",
+      "explanation": "Se inspeccionaron controller, PropertyNamingPolicy=null y servicio/mapper/hook React en consulta. La matriz conserva200/400, forma del éxito, mensaje/código de rechazo y ausencia de campos nuevos. No se modificó frontend ni se declara corregida su UX.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+        "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    },
+    {
+      "id": "ERR-08",
+      "status": "passed",
+      "explanation": "Pruebas serializadas, propagación/correlación, sanitización, resultados sin excepción y secundarios se ejecutaron dentro de178 casos aprobados; diez casos HTTP de modalidad y26/100 de regresión tienen artefactos independientes. Se explicitan12 omisiones y límites globales.",
+      "code": {
+        "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+      },
+      "test": {
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+        "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-revision-final-backend.json",
+        "sha256": "d1c6e664382d52132ff3fac79fb935da6105b0348124dcf2d3aad23544f41fc4"
+      },
+      "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+      "testOutcome": "passed"
+    }
+  ],
+  "supplementalEvidence": [
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-resumen.json",
+      "sha256": "04085f7c765a10a1ac897f3aa5656fc463797b513c80fa1c495ba179e2aa3cdc",
+      "status": "individual_negative_passed_matrix_pending",
+      "case": "expediente-obligatorio-ausente",
+      "checksPassed": 16,
+      "postAttempts": 1,
+      "createdCount": 0,
+      "publicationAuthorized": false,
+      "requirements": [
+        "ERR-01",
+        "ERR-02",
+        "ERR-04",
+        "ERR-05",
+        "ERR-06",
+        "ERR-07",
+        "ERR-08"
+      ],
+      "explanation": "Rechazo real Production con login y DA/WF existentes; mensaje/codigo/HTTP400 compatibles, metadata controlada, correlacion y ausencia de escrituras. No sustituye propagacion de causa/secundarios ni las otras ramas."
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-resumen.json",
+      "sha256": "52f29475f03256cd97062058d672785177675a34e8ad4cde315c611722042926",
+      "requirements": [
+        "ERR-01",
+        "ERR-02",
+        "ERR-04",
+        "ERR-05",
+        "ERR-06",
+        "ERR-07",
+        "ERR-08"
+      ],
+      "status": "seven_negatives_passed_one_fixture_unavailable",
+      "explanation": "Rechazos de expediente/relacionados con HTTP400, diagnostico controlado, correlacion y ausencia de altas/cambios capturados. No sustituye pruebas de causa de proveedor o rollback secundario; expediente no activo no ejecutado."
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-expediente-inactivo-http-sql.json",
+      "sha256": "1c232d21fc60bf2d8122b518ce1af0274fa02d518c08dd9f48ed651f9f729278",
+      "requirements": [
+        "ERR-01",
+        "ERR-02",
+        "ERR-05",
+        "ERR-06",
+        "ERR-07",
+        "ERR-08"
+      ],
+      "status": "passed_explicit_http_sql_isolated_scope",
+      "explanation": "Expediente inactivo y ausente rechazados por HTTP Production usando lector SQL real en esquemas propios; codigo/mensaje/datos nulos, correlacion y ausencia de escrituras/counters. No es E2E de JWT o datos de negocio ni prueba nueva de causas de proveedor."
+    }
+  ]
+}

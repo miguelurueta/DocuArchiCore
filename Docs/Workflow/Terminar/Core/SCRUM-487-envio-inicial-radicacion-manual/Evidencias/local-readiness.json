@@ -1,0 +1,29 @@
+{
+  "status": "passed_with_integral_pending",
+  "issue": "SCRUM-487",
+  "unitPassed": 508,
+  "mysqlPassed": 31,
+  "failed": 0,
+  "skipped": 0,
+  "codeReadabilityMembers": 34,
+  "documentationSymbols": 610,
+  "realBusinessE2E": "case1_passed_pending_user_acceptance",
+  "published": false,
+  "merged": false,
+  "businessWritesPerformed": true,
+  "fixture": {
+    "radicado": "2600466700126",
+    "taskId": 1112,
+    "stateId": 298,
+    "newWorkflowStateId": 2793,
+    "connectorId": 1,
+    "radicacionState": 2
+  },
+  "sourceDigest": "ad1ba2b3fb960eab9218cfe355d272159c3636d00975f1e0e93be2f653b6abe9",
+  "pending": [
+    "Ruta Normal marcador 1 ejecutada: radicado 2600466700126/tarea 1112; aceptación del usuario pendiente. Siete variantes iniciales E2E y casos restantes pendientes de aprobación y ejecución individual.",
+    "SQL Server físico no ejecutado; conservar revisión parcial y no publicar una certificación de ese proveedor.",
+    "Evaluar contención del rango serializable: la tabla DA compartida carece de índice por id_tarea_workflow; no se ejecutó DDL de negocio.",
+    "Revisión integral de entrega y commits finales pendiente; los checkouts originales SCRUM-485 permanecen intactos."
+  ]
+}

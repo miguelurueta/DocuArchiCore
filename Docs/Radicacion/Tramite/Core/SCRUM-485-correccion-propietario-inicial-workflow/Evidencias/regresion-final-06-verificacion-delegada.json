@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "status": "verified_by_agent_read_only",
+  "capturedAtUtc": "2026-11-04T00:30:34.344Z",
+  "userInstruction": "confirma por mi",
+  "source": "Usuario en esta conversación",
+  "case": 6,
+  "scope": "Comprobación independiente de la relación persistida, documentos, índice general y vínculo de estado/tarea. No es una confirmación visual de la interfaz ni una aprobación humana inventada.",
+  "radicado": "2600576700124",
+  "relatedRadicado": "2600576700082",
+  "relationId": 4,
+  "checks": [
+    {
+      "code": "UNA_RELACION_SIN_DUPLICADOS",
+      "passed": true
+    },
+    {
+      "code": "PADRE_CANONICO",
+      "passed": true
+    },
+    {
+      "code": "HIJO_CANONICO",
+      "passed": true
+    },
+    {
+      "code": "DOCUMENTO_UNICO_1017",
+      "passed": true
+    },
+    {
+      "code": "INDICE_GENERAL_UNICO_1017",
+      "passed": true
+    },
+    {
+      "code": "DOCUMENTO_UNICO_975",
+      "passed": true
+    },
+    {
+      "code": "INDICE_GENERAL_UNICO_975",
+      "passed": true
+    },
+    {
+      "code": "PADRE_MODO_RELACIONADO3",
+      "passed": true
+    },
+    {
+      "code": "VINCULO_ESTADO_DA",
+      "passed": true
+    },
+    {
+      "code": "CABECERA_WORKFLOW_EN_RUTA9",
+      "passed": true
+    },
+    {
+      "code": "ESTADO_WORKFLOW_EXISTE",
+      "passed": true
+    }
+  ],
+  "observations": {
+    "relations": [
+      {
+        "ID_RELACION": 4,
+        "ID_PLANTILLA_RADICACION_PADRE": 67,
+        "ID_RADICADO_PLANTILLA_PADRE": 1017,
+        "ID_RADICADO_GENERAL_PADRE": "2600576700124",
+        "ID_PLANTILLA_RADICACION_HIJO": 67,
+        "ID_RADICADO_PLANTILLA_HIJO": 975,
+        "ID_RADICADO_GENERAL_HIJO": "2600576700082"
+      }
+    ],
+    "documents": [
+      {
+        "id_Radicado": 975,
+        "Consecutivo_Rad": "2600576700082",
+        "System_Plantilla_Radicado_id_Plantilla": 67,
+        "Tipo_radicado_plantilla": 1
+      },
+      {
+        "id_Radicado": 1017,
+        "Consecutivo_Rad": "2600576700124",
+        "System_Plantilla_Radicado_id_Plantilla": 67,
+        "Tipo_radicado_plantilla": 3
+      }
+    ],
+    "general": [
+      {
+        "id_Radicado_plantilla": 975,
+        "Consecutivo_Rad": "2600576700082",
+        "System_Plantilla_Radicado_id_Plantilla": 67
+      },
+      {
+        "id_Radicado_plantilla": 1017,
+        "Consecutivo_Rad": "2600576700124",
+        "System_Plantilla_Radicado_id_Plantilla": 67
+      }
+    ],
+    "radicationState": [
+      {
+        "id_estado_radicado": 296,
+        "consecutivo_radicado": "2600576700124",
+        "id_radicado": 1017,
+        "estado": 0,
+        "id_tarea_workflow": 1110,
+        "id_usuario_radicado": 27,
+        "system_plantilla_radicado_id_Plantilla": 67
+      }
+    ],
+    "workflowHeader": [
+      {
+        "id_Tarea": 1110,
+        "Rutas_Workflow_id_Ruta": 9
+      }
+    ],
+    "workflowStates": [
+      {
+        "id_Estado": 2788,
+        "Inicio_Tareas_Workflow_id_Tarea": 1110,
+        "Id_Usuario": 137,
+        "Id_Actividad": 91,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 1,
+        "Estado_Tarea": 0,
+        "Fecha_Seleccion": "2026-11-03 19:23:44.000000",
+        "Fecha_Fin": null
+      }
+    ]
+  },
+  "businessWritesPerformed": false,
+  "uiVerified": false,
+  "automatedUiTest": false,
+  "userApprovedResultExplicitly": false,
+  "nextCaseAuthorized": false
+}

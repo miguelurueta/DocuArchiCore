@@ -1,0 +1,208 @@
+{
+  "status": "passed_with_explicit_interpretation",
+  "capturedAtUtc": "2026-11-04T12:39:08.157Z",
+  "resolver": {
+    "status": "passed",
+    "counters": {
+      "total": 28,
+      "executed": 28,
+      "passed": 28,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "tests": [
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.Scrum428_MixedOrInconsistentEvaluationStaysBlockedByConfiguration",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_Managed_RecalculatesFingerprintWithoutReadingConnectors(invalidToken: False, changedFingerprint: True, expectedStatus: PreviewTokenInvalid)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsFlowWhenPersistedUsersContradict",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.Scrum428_NormalAndFinalPreserveDocumentaryFailure(final: False, configuration: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_SelectsFourthAuthorizedConnectorAndRejectsUnknownConnector",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.Scrum428_NormalAndFinalPreserveDocumentaryFailure(final: True, configuration: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.Scrum428_NormalAndFinalPreserveDocumentaryFailure(final: True, configuration: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_FlowVirtualDestinationCreatesSuccessorWithResponsibleFlowContext(policy: ResponsibleUser, kind: ResponsibleUser)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsDifferentPersistentOwnerBeforeConnectorRead",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_Managed_RecalculatesFingerprintWithoutReadingConnectors(invalidToken: True, changedFingerprint: False, expectedStatus: PreviewTokenInvalid)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_Managed_RecalculatesFingerprintWithoutReadingConnectors(invalidToken: False, changedFingerprint: False, expectedStatus: Ready)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_FlowVirtualDestinationCreatesSuccessorWithResponsibleFlowContext(policy: FilingResponsibleUser, kind: FilingResponsibleUser)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsMissingOrAmbiguousFinalActivityBeforeDestinationResolution(resolutionStatus: Ambiguous, expectedStatus: FinalActivityAmbiguous)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_UsesTrustedVirtualDestinationAcrossWfAndDa(policy: FilingResponsibleUser, kind: FilingResponsibleUser)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_PreparesOrdinaryManualNormalFromServerFacts",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_PropagatesEffectiveEmailFlagForNormalAndFinal(final: True, emailEnabled: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_PropagatesEffectiveEmailFlagForNormalAndFinal(final: False, emailEnabled: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RemainsFailClosedWhenDaPolicyIsPresentWithoutStatePlan",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_UsesTrustedVirtualDestinationAcrossWfAndDa(policy: ResponsibleUser, kind: ResponsibleUser)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_AcceptsPreviewStateIdWithoutTransformation",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_PropagatesEffectiveEmailFlagForNormalAndFinal(final: False, emailEnabled: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsVirtualDestinationWhenAnyPersistedRelationIsMissing",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsTaskClosedAfterPreviewBeforeConnectorRead",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsMissingOrAmbiguousFinalActivityBeforeDestinationResolution(resolutionStatus: Missing, expectedStatus: FinalActivityMissing)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_ClassifiesFinalOnlyWhenConnectorTargetsUniqueRouteFinalActivity",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_PropagatesEffectiveEmailFlagForNormalAndFinal(final: True, emailEnabled: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.Scrum428_NormalAndFinalPreserveDocumentaryFailure(final: False, configuration: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.Workflow.Terminar.WorkflowTerminationPreparationResolverTests.ResolveAsync_RejectsObsoleteStateIdBeforeConnectorRead",
+        "outcome": "Passed"
+      }
+    ],
+    "privateTrx": {
+      "path": ".tmp\\scrum485-integral-review\\resolver\\maum__WORKFLOW_2026-11-04_07_29_40_net10.0.trx",
+      "sha256": "249a496eb3784bf9f03f7bd8b1fb8218172f03ac48eeaaa0449a0ab16b9d4142"
+    }
+  },
+  "provisioner": {
+    "status": "passed",
+    "counters": {
+      "total": 8,
+      "executed": 8,
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "tests": [
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 0, nodo: 170, marcador: 1, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.AvailableProviderCauseSurvivesFailedResponseWithoutThrow",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.HintCannotAvoidRequiredWorkflowConfiguration",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 0, nodo: 0, marcador: 1, esperado: False)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 2, respuesta: 1, nodo: 170, marcador: 1, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(modulo: 1, respuesta: 1, nodo: 170, marcador: 0, esperado: True)",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.PersistedTaskWinsOverClientHintAndNeedsNoWorkflowAlias",
+        "outcome": "Passed"
+      },
+      {
+        "name": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteWorkflowProvisionerTests.HintCannotSkipServerUserResolutionOrExposeDelegatedDescription",
+        "outcome": "Passed"
+      }
+    ],
+    "privateTrx": {
+      "path": ".tmp\\scrum485-integral-review\\provisioner\\maum__WORKFLOW_2026-11-04_07_35_50_net10.0.trx",
+      "sha256": "8487bdf2ed77166b1dfc97a228e8f5917a2445928721bc98e38c186ea636f488"
+    }
+  },
+  "commands": [
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter FullyQualifiedName~WorkflowTerminationPreparationResolverTests --logger trx --results-directory .tmp/scrum485-integral-review/resolver",
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests --logger trx --results-directory .tmp/scrum485-integral-review/provisioner"
+  ],
+  "interpretation": "28 pruebas confirman el comportamiento actual: manual con marcador1 sigue rechazado; no son PASS de aceptación del Prompt18. Ocho pruebas de provisioner corroboran creación/reutilización/mapeos. No se suman como cobertura única a regresiones previas.",
+  "businessWritesPerformed": false
+}

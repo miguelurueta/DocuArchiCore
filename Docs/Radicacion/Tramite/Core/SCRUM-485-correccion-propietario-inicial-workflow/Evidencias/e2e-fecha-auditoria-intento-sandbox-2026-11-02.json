@@ -1,0 +1,118 @@
+{
+  "status": "failed",
+  "scenario": "Real registration with full audit date projected by legacy consumer; initial-marker dependency remains open",
+  "referenceRadicado": "2600456700100",
+  "positiveE2E": true,
+  "runtimeEnvironment": "Production",
+  "authentication": "Real login and JWT; complete API/original DI",
+  "knownOpenFindings": [
+    "RADICATION_INITIAL_MARKER_ALLOWS_ENLACE_INBOX"
+  ],
+  "checks": [],
+  "created": [],
+  "unexpectedDifferences": [],
+  "expectedDifferences": [],
+  "inputDifferences": [
+    {
+      "field": "TipoRadicado",
+      "reason": "Modern required field, reused from earlier successful modern E2E 2600456700098; legacy does not use this field."
+    },
+    {
+      "field": "PLACA",
+      "reason": "Required dynamic field in current template; existing value reused from earlier successful modern E2E 2600456700098. Missing in legacy reference, so equality is not claimed for this field."
+    }
+  ],
+  "inputProvenance": {
+    "referenceRadicado": "2600456700100",
+    "reusedModernFixture": "2600456700098",
+    "payloadSha256": "c75ff5482ecc9cd4bbc211177f27e1e36bc87d84ef6604df432c2018758807be",
+    "inputFileSha256": "4a4cffc0e574436e1ea5642394c26d23127ba93c4b24885fabbc7ad390a68472",
+    "selection": "Reuses TipoRadicado and existing PLACA from the earlier successful modern E2E under the request for a real positive comparison; not a claim of user-selected values."
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "df43a4910e405e9ecf52be7f2762d9a3140e6722ab6a970a5fe20ba73573ebd1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "a976806eeec229018a2fb97500478af5a9536695529ffa2681414497accedcaa"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "21fc38172eddf1feaa791fd289eb88d0d978ad5c7bc5a7c96c306a2ee2127a52"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "b1f061355213b7f33f7d277913e4d42c6669abcf1f8c957ed7e939918b2b5460"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "9763bae0b1cbefb1194a5780303abafe8783ac200a88bd9cb760581c10089820"
+    }
+  ],
+  "provenance": [
+    {
+      "repository": "MiApp.Repository",
+      "baseCommit": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "workingTree": "uncommitted expansion checked by source hashes",
+      "assemblySha256": "0ee305c96b1a61d29db9241e52474a1ff152702b01fab8ebca822c2cd8b6d3f1"
+    },
+    {
+      "repository": "MiApp.Services",
+      "baseCommit": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "workingTree": "uncommitted expansion checked by source hashes",
+      "assemblySha256": "c26c01dbf4de3f19427f55af5334bfb5e69928488186ca7f0056b696975dc0cc"
+    }
+  ],
+  "harnessSha256": "743e3dc8d0a8e58bc41b0030888f96a0cfaf6fdee628808f9c0735d47b1beea6",
+  "apiAssemblySha256": "78fcdfb5d9d02531997d4dfd73f391675941b9e5e7e53d3b487969ca0fe6d5ed",
+  "routeName": "CONTABILIDADCCV",
+  "legacySnapshot": {
+    "daCapturedAtUtc": "2026-11-01T15:54:48.156Z",
+    "wfCapturedAtUtc": "2026-11-01T15:57:02.728Z",
+    "daSha256": "e959bd7f87fbbfadfa38d0b223ef2a089a8fce4a6069e9c9b9f4ce219232bd67",
+    "wfSha256": "e32648afbc3a2fb4b2f94da990e302d5cf141bd3316999f0850159495a176092"
+  },
+  "legacyLiveBeforeSha256": "c7ab3dea5e82713322538e14d183adbdfb65c62e8b01ba295736368c2e5ab947",
+  "phase": "start-production-api",
+  "failure": "SCRUM485_POSITIVE_EJECUCION_FALLIDA",
+  "failureType": "Error",
+  "capturedAtUtc": "2026-11-02T23:34:09.503Z"
+}

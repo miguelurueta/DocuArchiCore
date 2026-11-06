@@ -1,0 +1,147 @@
+﻿{
+    "status":  "fail",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\AutocompleteRadicadosYDetalleDocumental\\prompt\\Frontend\\FE-01-integracion-autocomplete.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-11-06T20:28:57.2537938Z",
+    "summary":  {
+                    "blockers":  15,
+                    "major":  4,
+                    "minor":  0,
+                    "info":  0
+                },
+    "findings":  [
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_ROUTE_REQUIRED",
+                         "message":  "API/controller debe exigir ruta fisica canonica.",
+                         "expected":  "DocuArchi.Api/Controllers/\u003cDominio\u003e/\u003cComponente\u003e/",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_CONTRACT_REQUIRED",
+                         "message":  "Controller debe exigir [ApiController].",
+                         "expected":  "[ApiController]",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_CONTRACT_REQUIRED",
+                         "message":  "Controller debe exigir [Authorize].",
+                         "expected":  "[Authorize]",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_CONTRACT_REQUIRED",
+                         "message":  "Controller debe exigir AppResponses\u003cT\u003e.",
+                         "expected":  "AppResponses\u003cT\u003e",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_BASE_ERROR_SANITIZATION_REQUIRED",
+                         "message":  "API debe exigir sanitizacion de errores tecnicos.",
+                         "expected":  "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_BOUNDARY_REQUIRED",
+                         "message":  "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+                         "expected":  "No SQL, no repository directo, delegar a service/use case.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "SWAGGER_REQUIRED",
+                         "message":  "API nueva debe exigir Swagger/OpenAPI.",
+                         "expected":  "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses\u003cT\u003e.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorCatalog.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorDescriptor.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: ErrorResponseFactory.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_ERROR_PATTERN_REQUIRED",
+                         "message":  "API critica debe exigir patron de errores: Sanitizacion.",
+                         "expected":  "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "REPOSITORY_DAPPERCRUD_REQUIRED",
+                         "message":  "Repository debe exigir DapperCrudEngine.",
+                         "expected":  "DapperCrudEngine + QueryOptions.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "REPOSITORY_QUERYOPTIONS_REQUIRED",
+                         "message":  "Repository debe exigir QueryOptions.",
+                         "expected":  "DapperCrudEngine + QueryOptions.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DI_EXTENSION_REQUIRED",
+                         "message":  "DI debe exigir extension method modular.",
+                         "expected":  "DocuArchi.Api/Infrastructure/DependencyInjection/\u003cModulo\u003eServiceCollectionExtensions.cs",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DI_PROGRAM_HIGH_LEVEL_ONLY",
+                         "message":  "DI debe limitar Program.cs a llamada de alto nivel.",
+                         "expected":  "builder.Services.Add\u003cModulo\u003e(builder.Configuration)",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "OBSERVABILITY_REQUIRED",
+                         "message":  "Falta observabilidad requerida: usuarioId.",
+                         "expected":  "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "OBSERVABILITY_REQUIRED",
+                         "message":  "Falta observabilidad requerida: durationMs.",
+                         "expected":  "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "OBSERVABILITY_REQUIRED",
+                         "message":  "Falta observabilidad requerida: errorCode.",
+                         "expected":  "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "OBSERVABILITY_REQUIRED",
+                         "message":  "Falta observabilidad requerida: metaStatus.",
+                         "expected":  "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+                         "evidence":  ""
+                     }
+                 ]
+}

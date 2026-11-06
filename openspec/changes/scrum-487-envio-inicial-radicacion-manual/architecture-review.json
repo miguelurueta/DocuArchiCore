@@ -1,0 +1,1127 @@
+{
+  "issueKey": "SCRUM-487",
+  "status": "pending",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-05T16:29:54.713484+00:00",
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-05T16:24:26.222932+00:00",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/CompleteWorkflowTaskService.cs:MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.CompleteAsync`0(:CompleteWorkflowTaskCommand,:CancellationToken)",
+        "sourceHash": "476314b65ea8e96bd62d69835407f16f7d6d052d79c42966161dd6e23e374df7",
+        "status": "passed",
+        "explanation": "Mantiene el contrato ICompleteWorkflowTaskService, normaliza RequestId y conserva el log tipado sin mensajes del proveedor; la llamada privada renombrada no cambia su resultado público.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "ICompleteWorkflowTaskService.CompleteAsync es consumido por WorkflowTaskTerminationsController y sus pruebas de contrato."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/CompleteWorkflowTaskService.cs:MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.CompletarTerminacionWorkflowAsync`0(:CompleteWorkflowTaskCommand,:ExecutionProgress,:CancellationToken)",
+        "sourceHash": "de6f9c8a3a4753e0be63bb45e56b3e4ec14b83f7acd43c46e4fea46fd9032854",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/CompleteWorkflowTaskService.cs:MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.EjecutarTerminacionEnTransaccionAsync`0(:CompleteWorkflowTaskCommand,:TrustedWorkflowTerminationPreparation,:ResolvedTransitionConnector?,:WorkflowAtomicTopology,:WorkflowTransitionScope,:CancellationToken)",
+        "sourceHash": "1ab2129fa9507dc37b109b2d09042869ea07a3720964a82ef54e3ccc07465f6e",
+        "status": "passed",
+        "explanation": "Nombre español y XML completo. Conserva reserva, bloqueo, propietario, versión y rollback; reutiliza MatchesTrustedSuccessorPlan bajo bloqueo para aceptar solo la diferencia virtual acreditada. E2E0129 confirma los dos commits y DA enviado una sola vez."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs:MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.ToMetadata`0(:WorkflowTerminationDiagnostic)",
+        "sourceHash": "20f7b2c97d97f9ff35dfb784079c6f75151a37339413065309aecee413105658",
+        "status": "passed",
+        "explanation": "Proyecta las siete causas DA mediante allowlist antes del truncado y conserva Stage/Operation, causa principal y banderas secundarias sin textos arbitrarios.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "WorkflowTerminationDiagnostics.ToMetadata es usado por factories y logs existentes; se conserva el helper público compatible."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs:MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.DescribirFalloContextoRadicacion`0(:WorkflowFailureCause)",
+        "sourceHash": "2b7aa2cb699f6b5a2557367a80c1c6eeeb391817d6b8bce8c22d65f640e9f3fc",
+        "status": "passed",
+        "explanation": "Mapea explícitamente siete causas comprobadas a código y detalle seguros; los descriptores no incluyen identificadores/documentos ni texto del proveedor."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/TransitionConnectorResolver.cs:MiApp.Services.Service.Workflow.Terminar.TransitionConnectorResolver.primary(:ITransitionConnectorRepository,:IWorkflowPreviewAuthorizationService,:IWorkflowTaskPreviewRepository,:IValidadorActividadVirtualOrigenWorkflow?)",
+        "sourceHash": "985415421dcd1641a7270300299296a8722c95cc9d8344e1474ecc0c5aeb7cf8",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/TransitionConnectorResolver.cs:MiApp.Services.Service.Workflow.Terminar.TransitionConnectorResolver.ResolveSelectionAsync`0(:TransitionResolutionContext,:CancellationToken)",
+        "sourceHash": "577f55950c1ba4af8cc7efdb86a4d687edd45b951612f813b7b7a5957319b00b",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa ITransitionConnectorResolver.ResolveSelectionAsync, consumido por ConsultarTransicionesDisponiblesService y preparación; no se renombra el contrato existente."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs:MiApp.Services.Service.Workflow.Terminar.IValidadorActividadVirtualOrigenWorkflow.ValidarOrigenVirtualAsync`0(:WorkflowPreviewTaskRow,:WorkflowFlowActivityRow,:WorkflowPreviewIdentity,:CancellationToken)",
+        "sourceHash": "df04307e4f218ce5ade3afad47cc1dce4cc009ed18f876d2e0c3cd4512e669b4",
+        "status": "passed",
+        "explanation": "Nombre español y XML útiles: acredita tipo virtual, propietario, ruta, grupo y actividad por repositorios existentes; no escribe ni convierte fallos de lectura en aprobación. Las pruebas incluyen relaciones inválidas, excepción y cancelación."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs:MiApp.Services.Service.Workflow.Terminar.ValidadorActividadVirtualOrigenWorkflow.primary(:IWorkflowActivityDestinationPolicyResolver,:IWorkflowVirtualDestinationRepository,:ICurrentUserService)",
+        "sourceHash": "70242dcd5b0c2861e104d7fba8d9acc0ed154df8c79a4354b8f944874e51a9ff",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs:MiApp.Services.Service.Workflow.Terminar.ValidadorActividadVirtualOrigenWorkflow.ValidarOrigenVirtualAsync`0(:WorkflowPreviewTaskRow,:WorkflowFlowActivityRow,:WorkflowPreviewIdentity,:CancellationToken)",
+        "sourceHash": "82e54893555a4e50ef17879e3c2ea01f16d08ecbbc1b94b9d9f2a034f91786ce",
+        "status": "passed",
+        "explanation": "Nombre español y XML útiles: acredita tipo virtual, propietario, ruta, grupo y actividad por repositorios existentes; no escribe ni convierte fallos de lectura en aprobación. Las pruebas incluyen relaciones inválidas, excepción y cancelación."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.primary(:ICurrentUserService,:IWorkflowTerminationPreparationTaskRepository,:ITransitionConnectorResolver,:IWorkflowActivityMetadataRepository,:IWorkflowActivityDestinationPolicyResolver,:IWorkflowSuccessorDestinationResolver,:IWorkflowVirtualDestinationRepository,:IWorkflowDocumentRequirementEvaluator,:IWorkflowPreviewAuthorizationService,:IWorkflowManagedDestinationResolver?,:IManagedDestinationPreviewTokenService?,:IWorkflowRadicacionPreparationRepository?,:IWorkflowRadicacionManualContextRepository?)",
+        "sourceHash": "d81c5fa41087c22b112abb8fab324548608e9338be57084ce5ebfab3b7db0d41",
+        "status": "passed",
+        "explanation": "Constructor/contrato tipado revisado: XML en español describe dependencias o parámetros reales; mantiene identidad de tipo y recibe únicamente contexto del servidor."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.ResolveAsync`0(:CompleteWorkflowTaskCommand,:CancellationToken)",
+        "sourceHash": "8ea80439bcdf6422bb08216760d442ce8e7fe2b12d27eb8e56f5ff352b2f8903",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IWorkflowTerminationPreparationResolver.ResolveAsync, consumido por CompleteWorkflowTaskService y sus pruebas; se conserva contrato existente."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.PrepararEnvioInicialRadicacionAsync`0(:WorkflowTerminationPreparationTask,:WorkflowPreviewIdentity,:string,:CancellationToken)",
+        "sourceHash": "0ae2ce757892b6c43b15a17151bedbcc41d1d734bf45c888c31dd8dc3a6b6940",
+        "status": "passed",
+        "explanation": "Clasifica vínculo sin filtrar estado, acredita primer estado único y actor/permiso/plantilla/tipo/ruta mediante política canónica; comparte DA 0→2 con Normal/Final y excluye Workflow puro/posterior válido."
+      },
+      {
+        "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.CrearFalloContextoRadicacion`0(:WorkflowFailureCause,:string)",
+        "sourceHash": "4dd7127d79f8053c80600af4a6fe263358317edb07b1df9efb19e86f1e37f0d2",
+        "status": "passed",
+        "explanation": "Conserva motivo tipado ReadRadicacion; propietario/permiso se clasifica acceso y las demás condiciones comprobadas como configuración."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs:MiApp.Repository.Repositorio.Workflow.Terminar.DapperCrudWorkflowRadicacionTransitionStore.primary(:IDapperCrudTransactionalEngine,:IWorkflowDatabaseDialect,:IWorkflowRadicacionManualContextRepository?)",
+        "sourceHash": "d9b774238d24833e42c331f332e71f83adcbb6da5f11d9cf921430aba13e6103",
+        "status": "passed",
+        "explanation": "Constructor/contrato tipado revisado: XML en español describe dependencias o parámetros reales; mantiene identidad de tipo y recibe únicamente contexto del servidor."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs:MiApp.Repository.Repositorio.Workflow.Terminar.DapperCrudWorkflowRadicacionTransitionStore.UpdateAsync`0(:WorkflowAtomicTopology,:TrustedRadicacionStateTransition,:WorkflowTransitionScope,:CancellationToken)",
+        "sourceHash": "4fc69c3d2b91ac156866a5cc7e55d6851c903a1701ff6bd0c7f67af62a33a833",
+        "status": "passed",
+        "explanation": "Revalida snapshot manual antes del UPDATE DA en la misma sesión y conserva enlace de respuesta gestionada; la capa superior exige exactamente una fila afectada.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowRadicacionTransitionStore.UpdateAsync; se conserva el contrato común y sus consumidores gestionados."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowDatabaseDialect.ReadMetadataAsync`0(:IDbConnection,:WorkflowAtomicTopology,:CancellationToken)",
+        "sourceHash": "8452cda30aeadfdd43bcfd5e6836f29779a16f564317ca31c40f222034fc7121",
+        "status": "passed",
+        "explanation": "Conserva IWorkflowDatabaseDialect y la calificación del proveedor; añade exigencia de tablas DA de contexto solamente para el plan manual, sin habilitar otro proveedor.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowDatabaseDialect.ReadMetadataAsync compartida por infraestructura de topología."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs:MiApp.Repository.Repositorio.Workflow.Terminar.SqlServerWorkflowDatabaseDialect.ReadMetadataAsync`0(:IDbConnection,:WorkflowAtomicTopology,:CancellationToken)",
+        "sourceHash": "7204ffa549404f9692335c385b9d17bed0ae8a7dc117189ca6588ffc0489a30f",
+        "status": "passed",
+        "explanation": "Conserva IWorkflowDatabaseDialect y la calificación del proveedor; añade exigencia de tablas DA de contexto solamente para el plan manual, sin habilitar otro proveedor.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowDatabaseDialect.ReadMetadataAsync compartida por infraestructura de topología."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs:MiApp.Repository.Repositorio.Workflow.Terminar.SqlServerWorkflowTopologyMetadataReader.ReadAsync`0(:string,:WorkflowAtomicTopology,:CancellationToken)",
+        "sourceHash": "a58da7ec4fc6d9090a913dd32d6960bd0b2cbd27cc17dc7315dc5ee442d41064",
+        "status": "passed",
+        "explanation": "Conserva el contrato IWorkflowTopologyMetadataReader y añade tablas de contexto transaccionales únicamente cuando la topología manual lo requiere; mantiene comprobaciones previas de idempotencia y permisos.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowTopologyMetadataReader.ReadAsync consumida por el gate y fixtures existentes."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.TrustedWorkflowTopologyRequest.primary(:string,:string?,:bool)",
+        "sourceHash": "edb03720fb06df357e4c4fb3113a58e6fe9e4ab5a3850812216d1297e85962ad",
+        "status": "passed",
+        "explanation": "Constructor/contrato tipado revisado: XML en español describe dependencias o parámetros reales; mantiene identidad de tipo y recibe únicamente contexto del servidor."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowAtomicTopologyGate.ResolveAsync`0(:TrustedWorkflowTopologyRequest,:CancellationToken)",
+        "sourceHash": "24901d93eb51d201e5ddd5382bc1482bc33122eca5039e5beca633f24c3d2505",
+        "status": "passed",
+        "explanation": "Conserva el contrato de interfaz y amplía exclusivamente la preparación manual o el gate correspondiente; mantiene selección/identidad, requisitos y rechazo antes de escrituras.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de interfaz existente IWorkflowTerminationPreparationResolver/IWorkflowAtomicTopologyGate; consumidores y dobles mantienen la firma contractual."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTopologyMetadataReader.ReadAsync`0(:string,:WorkflowAtomicTopology,:CancellationToken)",
+        "sourceHash": "3bece5baff38bcfb27a7217c3e3105a021250cdc807cd162dc5c27bab22121fc",
+        "status": "passed",
+        "explanation": "Conserva el contrato IWorkflowTopologyMetadataReader y añade tablas de contexto transaccionales únicamente cuando la topología manual lo requiere; mantiene comprobaciones previas de idempotencia y permisos.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowTopologyMetadataReader.ReadAsync consumida por el gate y fixtures existentes."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarVinculosBasicosRadicacionAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "2bd48a65ba35f372587c6e11fbf07ad08e4f17f55f9ff967e8b523269f072c49",
+        "status": "passed",
+        "explanation": "Lee solamente ID, tarea y estado DA sin JOIN ni filtro de estado. Permite excluir tareas puras o históricas sin exigir tablas de configuración/identidad; un fallo de consulta conserva su causa y no se trata como ausencia."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarVinculosRadicacionAsync`0(:long,:int,:string,:CancellationToken)",
+        "sourceHash": "e08546428f5c13af7994a8b8da0520d322664011572daa3e72745845b0ebb406",
+        "status": "passed",
+        "explanation": "Consulta parametrizada acotada a dos filas con LEFT JOIN, alias del servidor y sin filtro de estado; propaga fallo CRUD en lugar de fingir ausencia."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarPrimerosEstadosWorkflowAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "e5c6339451c974181d413f39d047300fd47377a6cd5298c2b4d3a516c441cc09",
+        "status": "passed",
+        "explanation": "Lee dos primeros IDs ascendentes sin filtros de activo/selección para acreditar procedencia; conserva causa de consulta y cancelación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.RevalidarContextoInicialAsync`0(:WorkflowAtomicTopology,:ContextoConfiableEnvioInicialRadicacion,:WorkflowTransitionScope,:CancellationToken)",
+        "sourceHash": "2a4f64c14a940866e37b47e17b591aa0412e6040f54cf849ee6906f7fca0e3d6",
+        "status": "passed",
+        "explanation": "Usa la única conexión y transacción para bloquear contexto y rango; exige aislamiento MySQL apropiado, snapshot idéntico y origen más sucesor. El cambio propaga concurrencia con causa DA y revierte efectos."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.primary(:IDapperCrudEngine,:IWorkflowDatabaseDialect)",
+        "sourceHash": "5f979f95021a24608a3a030bf1d834f83ea87492b4b782b0da7d49fa6ab71cda",
+        "status": "passed",
+        "explanation": "Constructor/contrato tipado revisado: XML en español describe dependencias o parámetros reales; mantiene identidad de tipo y recibe únicamente contexto del servidor."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarVinculosBasicosRadicacionAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "6fd0d54c0e23a907de0555944bb65993426ef0aefc311f7e7cb46837458a794b",
+        "status": "passed",
+        "explanation": "Lee solamente ID, tarea y estado DA sin JOIN ni filtro de estado. Permite excluir tareas puras o históricas sin exigir tablas de configuración/identidad; un fallo de consulta conserva su causa y no se trata como ausencia."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarVinculosRadicacionAsync`0(:long,:int,:string,:CancellationToken)",
+        "sourceHash": "46025839e4e1dc404cfaf3bf6d8e949582ebeb8d7623d52c7ab7a42ebde52e43",
+        "status": "passed",
+        "explanation": "Consulta parametrizada acotada a dos filas con LEFT JOIN, alias del servidor y sin filtro de estado; propaga fallo CRUD en lugar de fingir ausencia."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarPrimerosEstadosWorkflowAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "8198fd99fe576e4926964e356a3cc54e9ef006ae574905db1d1bd9256679b84f",
+        "status": "passed",
+        "explanation": "Lee dos primeros IDs ascendentes sin filtros de activo/selección para acreditar procedencia; conserva causa de consulta y cancelación."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarContextoConDiagnosticoAsync`1(:QueryOptions,:CancellationToken)",
+        "sourceHash": "f59acddedd4401e878683e9d88e5e906ded599c59b594fe3bf1e5cf8e048b184",
+        "status": "passed",
+        "explanation": "Encapsula las lecturas CRUD con operación ReadRadicacion, preserva cadenas de excepción y resultados Success=false, y propaga cancelación sin convertirla en error de persistencia. No publica mensajes de proveedor."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.RevalidarContextoInicialAsync`0(:WorkflowAtomicTopology,:ContextoConfiableEnvioInicialRadicacion,:WorkflowTransitionScope,:CancellationToken)",
+        "sourceHash": "00d0a7fa74de641c8dfc6b04b577c7a37c27e90efe600203a518442a59b288ef",
+        "status": "passed",
+        "explanation": "Usa la única conexión y transacción para bloquear contexto y rango; exige aislamiento MySQL apropiado, snapshot idéntico y origen más sucesor. El cambio propaga concurrencia con causa DA y revierte efectos."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.CrearConflictoContextoInicial`0()",
+        "sourceHash": "f5436e7731dc6679d3bc8bcae86edd46639f21b2521d6c6bb209a576c8c89446",
+        "status": "passed",
+        "explanation": "Envuelve la causa DA ContextChanged en la señal común de concurrencia y conserva la cadena interna para el diagnóstico."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConstruirRelacionesContexto`0(:Func<string, string>,:bool)",
+        "sourceHash": "42755bb28635c888ddb4453aecdf1d051b5485e6feafdb15f2e460b270b5c23e",
+        "status": "passed",
+        "explanation": "Califica exclusivamente tablas estáticas y alias controlados; actor/tarea son parámetros. LEFT JOIN conserva evidencia ausente y HOLDLOCK protege SQL Server."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowMySqlInitialRadicacionSessionFactory.AbrirSesionEnvioInicialRadicacionAsync`0(:string,:CancellationToken)",
+        "sourceHash": "511eba219f4281ff07d829357d20c4b71693bd47f6aae0bdc8ec7a97091c4ada",
+        "status": "passed",
+        "explanation": "Capacidad específica que fija Serializable únicamente para el envío inicial manual; el UoW exige esta capacidad cuando la topología lo marca."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.OpenAsync`0(:string,:CancellationToken)",
+        "sourceHash": "ea7159af27dbaadf6ed87e4a65d7a88e8cec64faad967fa1778018625aa73096",
+        "status": "passed",
+        "explanation": "Conserva la sesión ReadCommitted del contrato existente para Workflow ordinario y gestionado, delegando a la apertura interna con aislamiento explícito.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación de IWorkflowMySqlTransactionSessionFactory.OpenAsync usada por sesiones ordinarias existentes."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.AbrirSesionEnvioInicialRadicacionAsync`0(:string,:CancellationToken)",
+        "sourceHash": "014aee7c901df0031a1b71803256083b951ffbe9e1b9227208961d3ef0d7d0b4",
+        "status": "passed",
+        "explanation": "Capacidad específica que fija Serializable únicamente para el envío inicial manual; el UoW exige esta capacidad cuando la topología lo marca."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.AbrirSesionWorkflowAsync`0(:string,:IsolationLevel,:CancellationToken)",
+        "sourceHash": "8679f63be30ec397ec93dd8e27df5b76fa8bbd9e0cc6abd8506dad3c7d620520",
+        "status": "passed",
+        "explanation": "Abre una conexión del alias autorizado y una transacción del aislamiento interno recibido; entrega recursos a la sesión y libera conexión si falla."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransitionUnitOfWork.ExecuteAsync`1(:WorkflowAtomicTopology,:Func<WorkflowTransitionScope, CancellationToken, Task<T>>,:CancellationToken)",
+        "sourceHash": "fe54f5dae02f50b877a115fe47bd6cd7e900a57211253a9f978e5d380908449e",
+        "status": "passed",
+        "explanation": "Selecciona Serializable solo para el plan manual acreditado; conserva commit, rollback, cleanup y causa principal. Rechaza capacidad ausente antes de ejecutar la operación.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementación genérica de IWorkflowTransitionUnitOfWork.ExecuteAsync, usada por el motor y otros recorridos existentes."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.WorkflowTerminarServiceCollectionExtensions.AddWorkflowTerminar`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "b5928bb675a3da9e69f34aab030b8975c28d10e83b3f49fb366c486d95373061",
+        "status": "passed",
+        "explanation": "Separación revisada entre actividad efectiva, nodo configurado y plan confiable. Se contrastaron parámetros/XML, lecturas y rechazos con la implementación; 530 pruebas Workflow y E2E0129 verifican recepción y continuidad, sin relajar nodos ordinarios.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Punto de composición AddWorkflowTerminar existente consumido por el host API y pruebas; registro aditivo, sin nueva composición paralela."
+        }
+      }
+    ]
+  },
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "POST existente manual Normal/Final: diagnóstico DA aditivo y propagación transaccional; se reutilizan catálogo/factory, contrato JSON y logs. Aprobación integral no emitida por pendientes E2E/proveedor/contención.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP Production mantiene errors[].Code y UserMessage funcionales, message y meta.RequestId. Las pruebas verifican configuración 409, acceso 403 y concurrencia 409 separadas de TechnicalCode DA. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+          "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Cinco casos HTTP nuevos observan Stage, Operation, TechnicalCode y detalle seguro: vínculo, pendiente, propietario y cambio transaccional DA. Se inspeccionó la allowlist de siete causas; no se inventan causas desconocidas. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+          "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "El resultado CRUD Success=false se propaga como fallo de consulta y no como ausencia. Pruebas HTTP y servicio complementarias conservan la cadena de ContextChanged y distinguen rollback secundario; la suite previa cubre excepción desconocida y timeout. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+          "sha256": "b9b90b209662cab967ca1408a2b7484363ac5c4d78b1e631dfa1718c38eca19a"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs",
+          "sha256": "a2c1e630fc9e4b55ba8b170ca0e04519f66ac31adc2148b21db676a13bdc6b28"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "La proyección usa exclusivamente enums y textos controlados antes de truncar. El HTTP de conflicto inyecta 400 caracteres y un secreto/SQL sintéticos: ni el prefijo ni el sufijo aparecen en respuesta o logs; rollback también se sanitiza. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+          "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Respuesta, cabecera y logs comparten RequestId; las aserciones observan código técnico y ausencia de clave de idempotencia y sentinels. Se inspeccionaron Stage/Operation/ErrorCode/MetaStatus/DurationMs/WorkflowUserId del log existente. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+          "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+          "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "WebApplicationFactory configura Production y ejecuta controller, serializador y servicio reales con repositorios controlados; el diagnóstico se observa en el cuerpo HTTP sin depender de stdout ni Development. No se atribuye login real a estas pruebas. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+          "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Conserva request/casing/ruta, catálogo/status existentes y mensaje funcional. Se inspeccionaron Program.cs PropertyNamingPolicy=null y consumidor React workflowTermination.service.ts: tokenVersion/idConector, Idempotency-Key y parsing de Code/UserMessage/RequestId. El 503 genérico de marcador sin dependencia pasa intencionalmente a configuración 409 diagnosticada, documentado en 05. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+          "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorResponseFactoryTests.cs",
+          "sha256": "ce2fa0f16d85854cf3de56117c8397df086f216d1e9f2cda01db899cd093a665"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Se ejecutaron 508 pruebas de regresión, incluidos 12 casos HTTP Production (5 nuevos y 7 anteriores), y 31 de MySQL físico. Se contrastaron aserciones de causa conocida/desconocida, fallo sin excepción, sanitización, correlación y rollback secundario. La E2E real de negocio Ruta Normal marcador 1 se ejecutó; las restantes variantes y SQL Server físico siguen pendientes. Revalidado en la combinación principal485+487: se inspeccionaron las aserciones de las pruebas serializadas Production y su nueva ejecución508/508; no se reutiliza como ejecución actual el resultado histórico del worktree. Revalidación D-07: suite530Workflow Production/contrato y error, más E2E0129; no se presenta el HTTP200 como prueba de todos los caminos de error.",
+        "code": {
+          "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+          "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+          "sha256": "8c3fde184e7a8c456ef60db401827d7924f9e50963cdfc928584b73c80edf071"
+        },
+        "result": {
+          "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+          "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+          "passed": 530
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:BuildProjectReferences=false --filter \"FullyQualifiedName~Workflow.Terminar&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=virtual487-workflow-final.trx\" --results-directory .tmp/correccion487-virtual/tests-workflow-final --verbosity quiet -m:1",
+        "testOutcome": "passed"
+      }
+    ],
+    "incrementalScopeNote": "The eight entries cover the existing POST diagnostic behavior, revalidated with530Workflow tests. D-07 GET preview tests verify compatible200/409 and safe contract; no claim of complete migration of its historical generic diagnostic contract. Overall publication review remains pending."
+  },
+  "pending": [
+    "Six global initial E2E variants, physical SQL Server and contention review",
+    "UI acceptance and individual data repair of0128/2797",
+    "Publication/merge and final satellite commits not performed",
+    "Global LEG review contains13out-of-scope findings; GET preview generic diagnosis is not fully migrated"
+  ],
+  "sourceEvidence": [
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "principalHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "principalHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "principalHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "sha256": "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+      "sha256": "1db3e28395311449aa6267c365582d6788ee88a2eef972fab51884486db2e1c4",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+      "sha256": "aae1b72ac995a13a8c53ee3ed1f8eefbc840da8d504b16e47752f97c458ea5dc",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+      "sha256": "1f8af421c78250f437f72772d318df37a164e72883346018dad2ef42bcf3c43f",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+      "sha256": "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+      "sha256": "ff823f9a9d0b778220fd6dcdcf397931e7510ce6b72bd715019e7bddf6b954fd",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+      "sha256": "2c362df0503563dac6fcfe48c64d2d594d9ad49bd184fca9b7958fa4ee9dc837",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "path": "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+      "sha256": "b9b90b209662cab967ca1408a2b7484363ac5c4d78b1e631dfa1718c38eca19a",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "principalHead": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f",
+      "baseCommit": "e4966c48ac128829115641b125c008ce0600d237",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "e4966c48ac128829115641b125c008ce0600d237",
+      "principalHead": "e4966c48ac128829115641b125c008ce0600d237",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+      "sha256": "66ce88fcc472624072301f304d64a839021ff6cd0f47a9ab78e7b5f2179dd146",
+      "baseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "principalHead": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Models",
+      "path": "../MiApp.Models/Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "sha256": "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe",
+      "baseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "originalWorktreeBaseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "principalHead": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "baseRef": "origin/main"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "principalHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "baseRef": "origin/main",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    },
+    {
+      "repository": "MiApp.Services",
+      "path": "../MiApp.Services/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+      "sha256": "c3ae4ff0b03474a6fce5661776d723e5680f6b8b072f8618a664dbe2ffd8eead",
+      "reviewedState": "Uncommitted principal checkout; SCRUM-487 D-07 reviewed locally, no final delivery commit.",
+      "principalHead": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "baseRef": "origin/main",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3"
+    }
+  ],
+  "reviewedRepositories": [
+    {
+      "repository": "DocuArchiCore",
+      "baseCommit": "a4bc74e19270de538dc36f83acc273579d4b95c6",
+      "head": "a4bc74e19270de538dc36f83acc273579d4b95c6",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "MiApp.Services",
+      "baseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "head": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "MiApp.Repository",
+      "baseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "head": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "baseCommit": "e4966c48ac128829115641b125c008ce0600d237",
+      "head": "e4966c48ac128829115641b125c008ce0600d237",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "baseCommit": "53bc203679225026e41a078ccf72617923d12952",
+      "head": "53bc203679225026e41a078ccf72617923d12952",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "MiApp.Models",
+      "baseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "head": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    },
+    {
+      "repository": "DocuArchiCore.Abstractions",
+      "baseCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "scrum-487-envio-inicial-radicacion-manual",
+      "sourceState": "Working tree review; no delivery commit, publication or merge."
+    }
+  ],
+  "localDocumentationReview": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-documentacion-local.json",
+    "sha256": "91e69fb29a5b1174cbce19c99d21cf3f650d4258c3c25ea09667275a9c13bd35",
+    "status": "passed",
+    "sourceDigest": "c59d03e212a20f72ad316a33f2979419eec2d9c754a00253212f389aa310d94c",
+    "symbols": 630,
+    "sourceFiles": 19,
+    "diagrams": 5,
+    "useCases": 8,
+    "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/documentation-local.json --repo-map .tmp/integracion487-local/documentation-repo-map.json --report .tmp/correccion487-virtual/documentation-local-final.json --refresh",
+    "limit": "Byte-identical principal source snapshots; references compiled locally. Snapshot currentHeads inherit coordinator git and do not certify satellite delivery commits."
+  },
+  "localValidation": {
+    "status": "passed_local_scope_global_pending",
+    "workflowPassed": 530,
+    "mysqlPassed": 31,
+    "radicacionPassed": 253,
+    "uniquePassed": 814,
+    "failed": 0,
+    "skipped": 0,
+    "codeReadabilityMembers": 40,
+    "documentationSymbols": 630,
+    "documentationDiagrams": 5,
+    "realBusinessE2E": "0129_same_task1115_received2799_and_continued2800; SQL inbox, no UI"
+  },
+  "businessE2EReview": {
+    "status": "partial",
+    "passedCases": [
+      "ruta-normal-1"
+    ],
+    "userAcceptance": "pending",
+    "result": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-ruta-normal-1.json",
+      "sha256": "a2c1de567acbb3134d900f392db9a43474f1d7f17167158b917333ce209cdd8f"
+    },
+    "D07": {
+      "status": "passed_api_and_sql_inbox_no_ui",
+      "radicado": "2600466700129",
+      "task": 1115,
+      "report": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-actividad-virtual-continuidad.json",
+        "sha256": "c40c58693fcb74b6d2ed0d5bfd8c2170f762dbe6ed6b420c8dd97e1d78540ea3"
+      },
+      "remainingGlobalVariants": 6
+    }
+  },
+  "integrationReview": {
+    "status": "passed_local_scope_with_global_pending",
+    "reviewedAtUtc": "2026-11-05T14:28:45.200363+00:00",
+    "tests": {
+      "workflow": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-workflow.json",
+        "sha256": "45939951a6218b3c3971019d5b5f0ebc9e123fa870e35980dc35522a0a98e78d",
+        "counters": {
+          "total": 508,
+          "executed": 508,
+          "passed": 508,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        }
+      },
+      "mysql": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-mysql.json",
+        "sha256": "f8d73d6655aa0d50e243d9047340b73b0e2fbe7325401cb20804df96a6bed209",
+        "counters": {
+          "total": 31,
+          "executed": 31,
+          "passed": 31,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        }
+      },
+      "radicacion": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-radicacion.json",
+        "sha256": "955479a1b502673c29d07d90c411e63742ba4ec3769514c1eae8ccb4afb0ea78",
+        "counters": {
+          "total": 253,
+          "executed": 242,
+          "passed": 242,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        }
+      },
+      "radicacion-sql": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-principal-radicacion-sql.json",
+        "sha256": "95693f2ba766861d4d7643c64c639a9a497cc4f1cafae10e660253d092657082",
+        "counters": {
+          "total": 11,
+          "executed": 11,
+          "passed": 11,
+          "failed": 0,
+          "error": 0,
+          "timeout": 0,
+          "aborted": 0,
+          "inconclusive": 0,
+          "passedButRunAborted": 0,
+          "notRunnable": 0,
+          "notExecuted": 0,
+          "disconnected": 0,
+          "warning": 0,
+          "completed": 0,
+          "inProgress": 0,
+          "pending": 0
+        }
+      }
+    },
+    "uniquePassedTestCases": 792,
+    "productionFiles": 14,
+    "unrelatedLocalFilesUnchanged": [
+      {
+        "repository": "DocuArchi.Api",
+        "path": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        "sha256": "1ce7e9898882f9202e2b940f1d206562e0083e0e4d1a4c50014f9f07ba5d3e26",
+        "unchanged": true
+      },
+      {
+        "repository": "DocuArchi.Api",
+        "path": "DocuArchi.Api.csproj.user",
+        "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+        "unchanged": true
+      },
+      {
+        "repository": "DocuArchi.Api",
+        "path": "appsettings.Development.json",
+        "sha256": "a52e32031aee3a2cd218158810e07d110455b48c65e65641d8274887daf6b5a1",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "sha256": "2b7e26c105d3888c58687f2aeaa88cde6404c347e8c97417943fa516e59fa534",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Services",
+        "path": "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "sha256": "ff489efc55f67bbd0734e62c05a337639218513da4705c1ab11ddc6ad5560d1d",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816",
+        "unchanged": true
+      },
+      {
+        "repository": "MiApp.Repository",
+        "path": "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+        "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c",
+        "unchanged": true
+      }
+    ],
+    "runtimeBinaries": [
+      {
+        "name": "DocuArchi.Api",
+        "sha256": "05b34d3fd2778d7790c675b0da76c4802cbaeacfe85076065a978e2980b7f838"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha256": "49ce4cc9407c3b1762623b36a0fb5af7d692aef7818b8f4d477b96c1373e44b6"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+      }
+    ],
+    "readability487": {
+      "status": "passed",
+      "members": 34,
+      "result": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/integracion-legibilidad-alcance487.json"
+    },
+    "readabilityGlobal": {
+      "status": "failed",
+      "findings": 7,
+      "scope": "Cambios locales previos del controller GET de política, fuera de los14archivos487; no se modifican para ocultar el pendiente."
+    },
+    "documentation": {
+      "status": "passed",
+      "symbols": 610,
+      "diagrams": 4,
+      "useCases": 7,
+      "mode": "Snapshot of17actual principal sources, each byte-identical by SHA256; Roslyn references use the current principal binaries when available; no statement of full business coverage."
+    },
+    "e2e": {
+      "case": "Flujo Normal marcador1",
+      "radicado": "2600496700128",
+      "taskId": 1114,
+      "http": 200,
+      "status": "completed_and_verified",
+      "result": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-flujo-normal-1-0128.json"
+    },
+    "published": false,
+    "merged": false,
+    "pending": [
+      "Seis variantes iniciales E2E restantes y demás escenarios no autorizados individualmente",
+      "SQLServer físico no ejecutado",
+      "Aceptación del usuario y revisión integral/publicación pendientes",
+      "Siete hallazgos globales LEG previos en el controller de política, fuera del delta487"
+    ],
+    "historical": true,
+    "supersededBy": "virtualOriginReview;0128 had a functional inbox defect, preserved without data repair"
+  },
+  "virtualOriginReview": {
+    "status": "passed_local_scope_global_pending",
+    "reviewedAtUtc": "2026-11-05T16:29:54.713484+00:00",
+    "productionFiles": [
+      {
+        "path": "MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+        "before": "0436e5e0f148361a54475b0fea2aff5a845f1f99b39b5e18e41d3892e066932c",
+        "after": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557"
+      },
+      {
+        "path": "MiApp.Services/Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+        "before": null,
+        "after": "c3ae4ff0b03474a6fce5661776d723e5680f6b8b072f8618a664dbe2ffd8eead"
+      },
+      {
+        "path": "MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+        "before": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7",
+        "after": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0"
+      },
+      {
+        "path": "DocuArchi.Api/Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+        "before": "cc956665005172a3c5f2d64c5a049d456b3b819886495a37bb6c616a337b12b9",
+        "after": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f"
+      },
+      {
+        "path": "MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+        "before": "1df275fb48ca05aa923f2a31d48f6fe3607ffa31af0f762b2d1dacef158fe6ed",
+        "after": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+      }
+    ],
+    "testResults": {
+      "workflow-final": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-workflow-final.json",
+        "sha256": "66c7287a4d70a9fe2fe9fd2b37fbf6ebb98a5ec5bab6014b2bd817aabf28acf4",
+        "passed": 530
+      },
+      "mysql": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-mysql.json",
+        "sha256": "9e472fda380ec660cd34979d07e61970bfd21575a1763238375a041f0141af12",
+        "passed": 31
+      },
+      "radicacion": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-pruebas-radicacion.json",
+        "sha256": "f638c9ae06b659e4ce659da28c95d52cef7391936abbc6527df149bdbcdb017b",
+        "passed": 253
+      }
+    },
+    "uniquePassedTests": 814,
+    "e2e": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/e2e-actividad-virtual-continuidad.json",
+      "sha256": "c40c58693fcb74b6d2ed0d5bfd8c2170f762dbe6ed6b420c8dd97e1d78540ea3",
+      "status": "completed_and_verified"
+    },
+    "protectedUnrelatedFiles": 27,
+    "pending": [
+      "Global E2E matrix, physical SQL Server and publication review remain pending",
+      "No UI/selection API tested; only explicit owned fixture selection",
+      "0128/2797 not repaired",
+      "GET transiciones keeps its existing generic diagnostic contract; this change does not certify a migration of that error contract"
+    ],
+    "documentation": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-documentacion-local.json",
+      "sha256": "91e69fb29a5b1174cbce19c99d21cf3f650d4258c3c25ea09667275a9c13bd35",
+      "status": "passed",
+      "sourceDigest": "c59d03e212a20f72ad316a33f2979419eec2d9c754a00253212f389aa310d94c",
+      "symbols": 630,
+      "sourceFiles": 19,
+      "diagrams": 5,
+      "useCases": 8,
+      "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/documentation-local.json --repo-map .tmp/integracion487-local/documentation-repo-map.json --report .tmp/correccion487-virtual/documentation-local-final.json --refresh",
+      "limit": "Byte-identical principal source snapshots; references compiled locally. Snapshot currentHeads inherit coordinator git and do not certify satellite delivery commits."
+    },
+    "readability": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/virtual-legibilidad-alcance487.json",
+      "sha256": "531fd7e533fb7c9feabb86bc511e94e75b5a7513023cfbc973523f1e4570f341",
+      "status": "passed",
+      "members": 40,
+      "globalFindings": 13
+    }
+  }
+}

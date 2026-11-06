@@ -1,0 +1,213 @@
+{
+  "status": "passed",
+  "scope": "14 archivos integrados de SCRUM-487; resultado global separado por cambios previos ajenos",
+  "affectedMembers": [
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/CompleteWorkflowTaskService.cs:MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.CompleteAsync`0(:CompleteWorkflowTaskCommand,:CancellationToken)",
+      "sourceHash": "476314b65ea8e96bd62d69835407f16f7d6d052d79c42966161dd6e23e374df7",
+      "nombre": "CompleteAsync",
+      "line": 183
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/CompleteWorkflowTaskService.cs:MiApp.Services.Service.Workflow.Terminar.CompleteWorkflowTaskService.CompletarTerminacionWorkflowAsync`0(:CompleteWorkflowTaskCommand,:ExecutionProgress,:CancellationToken)",
+      "sourceHash": "f2def41244b35ca7535d6ddec422367b728e8bad45db44c06e41bd12cd627069",
+      "nombre": "CompletarTerminacionWorkflowAsync",
+      "line": 229
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs:MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.ToMetadata`0(:WorkflowTerminationDiagnostic)",
+      "sourceHash": "20f7b2c97d97f9ff35dfb784079c6f75151a37339413065309aecee413105658",
+      "nombre": "ToMetadata",
+      "line": 58
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs:MiApp.Services.Service.Workflow.Terminar.Errors.WorkflowTerminationDiagnostics.DescribirFalloContextoRadicacion`0(:WorkflowFailureCause)",
+      "sourceHash": "2b7aa2cb699f6b5a2557367a80c1c6eeeb391817d6b8bce8c22d65f640e9f3fc",
+      "nombre": "DescribirFalloContextoRadicacion",
+      "line": 131
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.primary(:ICurrentUserService,:IWorkflowTerminationPreparationTaskRepository,:ITransitionConnectorResolver,:IWorkflowActivityMetadataRepository,:IWorkflowActivityDestinationPolicyResolver,:IWorkflowSuccessorDestinationResolver,:IWorkflowVirtualDestinationRepository,:IWorkflowDocumentRequirementEvaluator,:IWorkflowPreviewAuthorizationService,:IWorkflowManagedDestinationResolver?,:IManagedDestinationPreviewTokenService?,:IWorkflowRadicacionPreparationRepository?,:IWorkflowRadicacionManualContextRepository?)",
+      "sourceHash": "d81c5fa41087c22b112abb8fab324548608e9338be57084ce5ebfab3b7db0d41",
+      "nombre": "WorkflowTerminationPreparationResolver",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.ResolveAsync`0(:CompleteWorkflowTaskCommand,:CancellationToken)",
+      "sourceHash": "e1a4f5646db7a9304667a74ad867593be1c666106dcda1e527c0f1e516c1f246",
+      "nombre": "ResolveAsync",
+      "line": 44
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.PrepararEnvioInicialRadicacionAsync`0(:WorkflowTerminationPreparationTask,:WorkflowPreviewIdentity,:string,:CancellationToken)",
+      "sourceHash": "0ae2ce757892b6c43b15a17151bedbcc41d1d734bf45c888c31dd8dc3a6b6940",
+      "nombre": "PrepararEnvioInicialRadicacionAsync",
+      "line": 247
+    },
+    {
+      "id": "MiApp.Services:Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs:MiApp.Services.Service.Workflow.Terminar.WorkflowTerminationPreparationResolver.CrearFalloContextoRadicacion`0(:WorkflowFailureCause,:string)",
+      "sourceHash": "4dd7127d79f8053c80600af4a6fe263358317edb07b1df9efb19e86f1e37f0d2",
+      "nombre": "CrearFalloContextoRadicacion",
+      "line": 321
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs:MiApp.Repository.Repositorio.Workflow.Terminar.DapperCrudWorkflowRadicacionTransitionStore.primary(:IDapperCrudTransactionalEngine,:IWorkflowDatabaseDialect,:IWorkflowRadicacionManualContextRepository?)",
+      "sourceHash": "d9b774238d24833e42c331f332e71f83adcbb6da5f11d9cf921430aba13e6103",
+      "nombre": "DapperCrudWorkflowRadicacionTransitionStore",
+      "line": 66
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs:MiApp.Repository.Repositorio.Workflow.Terminar.DapperCrudWorkflowRadicacionTransitionStore.UpdateAsync`0(:WorkflowAtomicTopology,:TrustedRadicacionStateTransition,:WorkflowTransitionScope,:CancellationToken)",
+      "sourceHash": "4fc69c3d2b91ac156866a5cc7e55d6851c903a1701ff6bd0c7f67af62a33a833",
+      "nombre": "UpdateAsync",
+      "line": 77
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowDatabaseDialect.ReadMetadataAsync`0(:IDbConnection,:WorkflowAtomicTopology,:CancellationToken)",
+      "sourceHash": "8452cda30aeadfdd43bcfd5e6836f29779a16f564317ca31c40f222034fc7121",
+      "nombre": "ReadMetadataAsync",
+      "line": 64
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs:MiApp.Repository.Repositorio.Workflow.Terminar.SqlServerWorkflowDatabaseDialect.ReadMetadataAsync`0(:IDbConnection,:WorkflowAtomicTopology,:CancellationToken)",
+      "sourceHash": "7204ffa549404f9692335c385b9d17bed0ae8a7dc117189ca6588ffc0489a30f",
+      "nombre": "ReadMetadataAsync",
+      "line": 60
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs:MiApp.Repository.Repositorio.Workflow.Terminar.SqlServerWorkflowTopologyMetadataReader.ReadAsync`0(:string,:WorkflowAtomicTopology,:CancellationToken)",
+      "sourceHash": "a58da7ec4fc6d9090a913dd32d6960bd0b2cbd27cc17dc7315dc5ee442d41064",
+      "nombre": "ReadAsync",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.TrustedWorkflowTopologyRequest.primary(:string,:string?,:bool)",
+      "sourceHash": "edb03720fb06df357e4c4fb3113a58e6fe9e4ab5a3850812216d1297e85962ad",
+      "nombre": "TrustedWorkflowTopologyRequest",
+      "line": 24
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowAtomicTopologyGate.ResolveAsync`0(:TrustedWorkflowTopologyRequest,:CancellationToken)",
+      "sourceHash": "24901d93eb51d201e5ddd5382bc1482bc33122eca5039e5beca633f24c3d2505",
+      "nombre": "ResolveAsync",
+      "line": 86
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTopologyMetadataReader.ReadAsync`0(:string,:WorkflowAtomicTopology,:CancellationToken)",
+      "sourceHash": "3bece5baff38bcfb27a7217c3e3105a021250cdc807cd162dc5c27bab22121fc",
+      "nombre": "ReadAsync",
+      "line": 217
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarVinculosBasicosRadicacionAsync`0(:long,:string,:CancellationToken)",
+      "sourceHash": "2bd48a65ba35f372587c6e11fbf07ad08e4f17f55f9ff967e8b523269f072c49",
+      "nombre": "ConsultarVinculosBasicosRadicacionAsync",
+      "line": 46
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarVinculosRadicacionAsync`0(:long,:int,:string,:CancellationToken)",
+      "sourceHash": "e08546428f5c13af7994a8b8da0520d322664011572daa3e72745845b0ebb406",
+      "nombre": "ConsultarVinculosRadicacionAsync",
+      "line": 55
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.ConsultarPrimerosEstadosWorkflowAsync`0(:long,:string,:CancellationToken)",
+      "sourceHash": "e5c6339451c974181d413f39d047300fd47377a6cd5298c2b4d3a516c441cc09",
+      "nombre": "ConsultarPrimerosEstadosWorkflowAsync",
+      "line": 63
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowRadicacionManualContextRepository.RevalidarContextoInicialAsync`0(:WorkflowAtomicTopology,:ContextoConfiableEnvioInicialRadicacion,:WorkflowTransitionScope,:CancellationToken)",
+      "sourceHash": "2a4f64c14a940866e37b47e17b591aa0412e6040f54cf849ee6906f7fca0e3d6",
+      "nombre": "RevalidarContextoInicialAsync",
+      "line": 72
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.primary(:IDapperCrudEngine,:IWorkflowDatabaseDialect)",
+      "sourceHash": "5f979f95021a24608a3a030bf1d834f83ea87492b4b782b0da7d49fa6ab71cda",
+      "nombre": "WorkflowRadicacionManualContextRepository",
+      "line": 80
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarVinculosBasicosRadicacionAsync`0(:long,:string,:CancellationToken)",
+      "sourceHash": "6fd0d54c0e23a907de0555944bb65993426ef0aefc311f7e7cb46837458a794b",
+      "nombre": "ConsultarVinculosBasicosRadicacionAsync",
+      "line": 97
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarVinculosRadicacionAsync`0(:long,:int,:string,:CancellationToken)",
+      "sourceHash": "46025839e4e1dc404cfaf3bf6d8e949582ebeb8d7623d52c7ab7a42ebde52e43",
+      "nombre": "ConsultarVinculosRadicacionAsync",
+      "line": 120
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarPrimerosEstadosWorkflowAsync`0(:long,:string,:CancellationToken)",
+      "sourceHash": "8198fd99fe576e4926964e356a3cc54e9ef006ae574905db1d1bd9256679b84f",
+      "nombre": "ConsultarPrimerosEstadosWorkflowAsync",
+      "line": 145
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConsultarContextoConDiagnosticoAsync`1(:QueryOptions,:CancellationToken)",
+      "sourceHash": "f59acddedd4401e878683e9d88e5e906ded599c59b594fe3bf1e5cf8e048b184",
+      "nombre": "ConsultarContextoConDiagnosticoAsync",
+      "line": 168
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.RevalidarContextoInicialAsync`0(:WorkflowAtomicTopology,:ContextoConfiableEnvioInicialRadicacion,:WorkflowTransitionScope,:CancellationToken)",
+      "sourceHash": "00d0a7fa74de641c8dfc6b04b577c7a37c27e90efe600203a518442a59b288ef",
+      "nombre": "RevalidarContextoInicialAsync",
+      "line": 191
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.CrearConflictoContextoInicial`0()",
+      "sourceHash": "f5436e7731dc6679d3bc8bcae86edd46639f21b2521d6c6bb209a576c8c89446",
+      "nombre": "CrearConflictoContextoInicial",
+      "line": 251
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs:MiApp.Repository.Repositorio.Workflow.Terminar.WorkflowRadicacionManualContextRepository.ConstruirRelacionesContexto`0(:Func<string, string>,:bool)",
+      "sourceHash": "42755bb28635c888ddb4453aecdf1d051b5485e6feafdb15f2e460b270b5c23e",
+      "nombre": "ConstruirRelacionesContexto",
+      "line": 259
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowMySqlInitialRadicacionSessionFactory.AbrirSesionEnvioInicialRadicacionAsync`0(:string,:CancellationToken)",
+      "sourceHash": "511eba219f4281ff07d829357d20c4b71693bd47f6aae0bdc8ec7a97091c4ada",
+      "nombre": "AbrirSesionEnvioInicialRadicacionAsync",
+      "line": 75
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.OpenAsync`0(:string,:CancellationToken)",
+      "sourceHash": "ea7159af27dbaadf6ed87e4a65d7a88e8cec64faad967fa1778018625aa73096",
+      "nombre": "OpenAsync",
+      "line": 97
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.AbrirSesionEnvioInicialRadicacionAsync`0(:string,:CancellationToken)",
+      "sourceHash": "014aee7c901df0031a1b71803256083b951ffbe9e1b9227208961d3ef0d7d0b4",
+      "nombre": "AbrirSesionEnvioInicialRadicacionAsync",
+      "line": 104
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransactionSessionFactory.AbrirSesionWorkflowAsync`0(:string,:IsolationLevel,:CancellationToken)",
+      "sourceHash": "8679f63be30ec397ec93dd8e27df5b76fa8bbd9e0cc6abd8506dad3c7d620520",
+      "nombre": "AbrirSesionWorkflowAsync",
+      "line": 113
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs:MiApp.Repository.Repositorio.Workflow.Terminar.MySqlWorkflowTransitionUnitOfWork.ExecuteAsync`1(:WorkflowAtomicTopology,:Func<WorkflowTransitionScope, CancellationToken, Task<T>>,:CancellationToken)",
+      "sourceHash": "fe54f5dae02f50b877a115fe47bd6cd7e900a57211253a9f978e5d380908449e",
+      "nombre": "ExecuteAsync",
+      "line": 185
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.WorkflowTerminarServiceCollectionExtensions.AddWorkflowTerminar`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "f8f7e7fb2eea2e10c17f93144046f49c0a955a1296fceb091776419424937cbc",
+      "nombre": "AddWorkflowTerminar",
+      "line": 17
+    }
+  ],
+  "affectedFindings": [],
+  "globalStatus": "failed",
+  "globalFindingsCount": 7
+}

@@ -1,0 +1,198 @@
+{
+  "issueKey": "SCRUM-487",
+  "executedAtUtc": "2026-11-05T14:19:57.083Z",
+  "status": "completed_and_verified",
+  "authorization": "Usuario: ejecutala, después de presentar tarea1114 y conector258; autorización de una terminación real.",
+  "scope": "Una terminación por el POST existente con datos frescos; sin crear otro radicado, cambios SQL manuales, subida de documentos ni reintentos de mutación.",
+  "environment": "Production",
+  "postAttempts": 1,
+  "checks": [
+    {
+      "code": "POLITICA_Y_PREVIEW_FRESCOS",
+      "status": "passed"
+    },
+    {
+      "code": "HTTP_200_TERMINACION",
+      "status": "passed"
+    },
+    {
+      "code": "ESTADO_ORIGEN_CERRADO",
+      "status": "passed"
+    },
+    {
+      "code": "UN_ESTADO_SIGUIENTE",
+      "status": "passed"
+    },
+    {
+      "code": "DESTINO_ACTIVIDAD_130",
+      "status": "passed"
+    },
+    {
+      "code": "MISMA_TAREA_Y_NODO_179",
+      "status": "passed"
+    },
+    {
+      "code": "RADICACION_ESTADO_2",
+      "status": "passed"
+    }
+  ],
+  "processOverrides": {
+    "Logging__EventLog__LogLevel__Default": "None",
+    "FeatureFlags__RADICACION_TERMINATION_POLICY": "true",
+    "reason": "Solo proceso de pruebas completo con las bases DA/WF actuales. Sin modificar archivos/configuración persistida.",
+    "EmailDispatch__EnableDispatchService": "false"
+  },
+  "previousAttempt": {
+    "issueKey": "SCRUM-485",
+    "status": "rejected_without_target_mutation",
+    "http": 503,
+    "report": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/terminacion-2600496700128-tarea-1114-e2e-real.json",
+    "preserveIdempotencyKey": true
+  },
+  "before": {
+    "radicado": "2600496700128",
+    "radicationStateId": 300,
+    "radicationState": 0,
+    "taskId": 1114,
+    "currentWorkflowState": {
+      "id": 2796,
+      "activityId": 91,
+      "owner": 137,
+      "selected": true,
+      "closed": false,
+      "radicationMarker": 1,
+      "flowId": 22,
+      "flowNodeId": 170
+    },
+    "stateCount": 1,
+    "idempotencyCount": 0,
+    "auditCount": 0
+  },
+  "harnessSha256": "c04ce8fc20a6e8b24cc641f7c1d13c54cb4a6a0025d49191c0a6e6f69ba297ea",
+  "notificationScope": "Mismo aislamiento de correo que la E2E anterior487; se observa resultado de notificación, sin certificar envío externo.",
+  "request": {
+    "endpoint": "/api/workflow/tareas/1114/terminaciones",
+    "body": {
+      "tokenVersion": 2796,
+      "idConector": 258
+    },
+    "correlationId": "b923731f-712f-41ad-bbce-79d8d7c332dc",
+    "idempotencyKeySha256": "0c40afd70a3c14cb43c3cb0861d1600227375adcffea3aa6e37f8f324cb88a18"
+  },
+  "postStartedAtUtc": "2026-11-05T14:20:21.483Z",
+  "http": {
+    "status": 200,
+    "success": true,
+    "durationMs": 378,
+    "requestId": "b923731f-712f-41ad-bbce-79d8d7c332dc",
+    "metaStatus": "completed",
+    "errors": [],
+    "diagnostic": null,
+    "result": {
+      "idTareaCerrada": 1114,
+      "idTareaSucesora": 2797,
+      "radicacionActualizada": true,
+      "modoConsistencia": 1,
+      "idAuditoria": 163,
+      "idEstadoCreado": 2797,
+      "tipo": "Normal"
+    },
+    "notification": null
+  },
+  "after": {
+    "radicationStates": [
+      {
+        "id": 300,
+        "state": 2,
+        "taskId": 1114
+      }
+    ],
+    "sourceWorkflowState": {
+      "id": 2796,
+      "activityId": 91,
+      "owner": 137,
+      "selected": true,
+      "closed": true,
+      "radicationMarker": 0,
+      "flowId": 22,
+      "flowNodeId": 170
+    },
+    "newWorkflowStates": [
+      {
+        "id": 2797,
+        "activityId": 130,
+        "owner": 179,
+        "selected": false,
+        "closed": false,
+        "radicationMarker": 0,
+        "flowId": 22,
+        "flowNodeId": 179
+      }
+    ],
+    "stateCount": 2,
+    "idempotencyCount": 1,
+    "auditCount": 1
+  },
+  "snapshots": {
+    "beforeDa": "9b2e3c7a78124475d9b0a7d9ba4fdf9aa4f1fddb6d9cfa4ab70763358adea5c7",
+    "afterDa": "2b2020ced3641118f8123c10a6ca083a432db760fbf262c5448d5d4b64c030c5",
+    "beforeWf": "0581e82404785609cc94e18acd547455c2b47ddcec41e80721f60b6b953c22c9",
+    "afterWf": "4fbd4fe84453fc0eb8308d34c991f546a7fb3ff6423915e90de41e5e9b1f0c58",
+    "daTables": [
+      "RAD_GESTION",
+      "ra_rad_estados_modulo_radicacion",
+      "ra_registro_general_radicacion",
+      "ra_respuesta_radicado"
+    ],
+    "wfTables": [
+      "INICIO_TAREAS_WORKFLOW",
+      "ESTADOS_TAREA_WORKFLOW",
+      "workflow_terminaciones_idempotencia",
+      "wf_log_workflow"
+    ]
+  },
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "05b34d3fd2778d7790c675b0da76c4802cbaeacfe85076065a978e2980b7f838"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "49ce4cc9407c3b1762623b36a0fb5af7d692aef7818b8f4d477b96c1373e44b6"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "237dd611e4b1d6b3e4c330d487a95d4270603ab516bda833fb5e3e4ed6b374d7"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "1df275fb48ca05aa923f2a31d48f6fe3607ffa31af0f762b2d1dacef158fe6ed"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationErrors.cs",
+      "sha256": "81d50b1133f5c727ef32e6aaabc644e4fa555a6dd1b3903443677ca6f779e118"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "sha256": "e035e711e2306240390519f8b5584a875e9ca67518fc0517a072dc36bf49b796"
+    }
+  ],
+  "limits": [
+    "No application source or persisted configuration changed",
+    "No browser executed",
+    "Only the listed target records are compared; not all databases or external notification systems",
+    "Generic preparation rejection does not identify its specific internal guard by itself",
+    "No second POST or automatic repair; durable intent file prevents accidental replay from this launcher"
+  ],
+  "evidenceSanitization": "La clave real se conserva únicamente en la intención local; aquí se conserva su hash. JWT y conexiones no se registran."
+}

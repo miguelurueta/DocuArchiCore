@@ -1,0 +1,361 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "baseSha": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.ErroresAltaRadicacion.CrearFalloWorkflowRadicacion`1(:string,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "ad8b3f20ad3bee7e34ec03dabf12f6022ebbca2764da1fd91749fc0b1cba147d",
+      "nombre": "CrearFalloWorkflowRadicacion",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.ErroresAltaRadicacion.CrearFalloFechaOperativa`1(:string,:Exception?)",
+      "sourceHash": "0af8e8c36a7d96bd6def9bd5fc94cb2d9102ac7504a3732382270098743fb1cb",
+      "nombre": "CrearFalloFechaOperativa",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.ErroresAltaRadicacion.CrearFalloTransaccionRadicacion`1(:DatabaseOperationDiagnostics,:string)",
+      "sourceHash": "3f623e4e62678839fd4db07b67da44f952b3658891f561b4dd68877e2e2b457e",
+      "nombre": "CrearFalloTransaccionRadicacion",
+      "line": 68
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs:MiApp.Services.Service.Radicacion.Tramite.FechaLimiteRespuestaService.SolicitaFechaLimiteRespuesta`0(:int,:string,:DateTime?)",
+      "sourceHash": "ca17fcd32773d92bfcd0d16058586ec6b300bae93ea303038a8a2c5582b91204",
+      "nombre": "SolicitaFechaLimiteRespuesta",
+      "line": 63
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs:MiApp.Services.Service.Radicacion.Tramite.FechaLimiteRespuestaService.CalcularFechaVencimientoLaboral`0(:DateTime,:int,:HashSet<DateTime>)",
+      "sourceHash": "92109109f51c08d1e43c115b25d98b989786f1bde91f3e270afa10ce838f7903",
+      "nombre": "CalcularFechaVencimientoLaboral",
+      "line": 218
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteService.ctor(:IDetallePlantillaRadicadoR,:IRemitDestInternoR,:ISystemPlantillaRadicadoR,:IRegistrarRadicacionEntranteRepository,:IConfiguracionPlantillaService,:ISolicitaParametrosRadicadosService,:ITipoDocEntranteR,:IValidaCamposRadicacionService,:IValidaPreRegistroWorkflowService,:ISolicitaDatosActividadInicioFlujoRepository,:IRaRadEstadosModuloRadicacionR?,:ICurrentUserService,:ISolicitaEstructuraRutaWorkflowService?,:ISolicitaExistenciaRadicadoRutaWorkflowService?,:IRegistroRadicadoTareaWorkflowRepository?,:IUsuarioWorkflowR?,:IGruposWorkflowR?,:ILogger<RegistrarRadicacionEntranteService>?,:IConfiguration?,:IWorkflowPreviewIdentityRepository?,:IHttpContextAccessor?)",
+      "sourceHash": "e84f0929591669d780a28a728282d2b6897b024eaac95710142ae5b26633be59",
+      "nombre": "RegistrarRadicacionEntranteService",
+      "line": 107
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteService.ctor(:MiApp.Services.Service.DateHelper.IDateHelper,:IDetallePlantillaRadicadoR,:IRemitDestInternoR,:ISystemPlantillaRadicadoR,:IRegistrarRadicacionEntranteRepository,:IConfiguracionPlantillaService,:ISolicitaParametrosRadicadosService,:ITipoDocEntranteR,:IValidaCamposRadicacionService,:IValidaPreRegistroWorkflowService,:ISolicitaDatosActividadInicioFlujoRepository,:IRaRadEstadosModuloRadicacionR?,:ICurrentUserService,:ISolicitaEstructuraRutaWorkflowService?,:ISolicitaExistenciaRadicadoRutaWorkflowService?,:IRegistroRadicadoTareaWorkflowRepository?,:IUsuarioWorkflowR?,:IGruposWorkflowR?,:ILogger<RegistrarRadicacionEntranteService>?,:IConfiguration?,:IWorkflowPreviewIdentityRepository?,:IHttpContextAccessor?)",
+      "sourceHash": "386946b8228f1915440c5e016ea641b20b1c1bbcf1d6c9d156a7140c6eab5fe4",
+      "nombre": "RegistrarRadicacionEntranteService",
+      "line": 177
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+      "sourceHash": "0a79704004b7991d5d60f555e99ff40211f4933768f64aa24d3e65d06e86d5f7",
+      "nombre": "RegistrarRadicacionEntranteAsync",
+      "line": 214
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarEventoFalloAlta`0(:AppResponses<RegistrarRadicacionEntranteResponseDto>,:int)",
+      "sourceHash": "31886814ec661a7340b0be01c3515e45b83e46403e25e867ee4a5816a2434366",
+      "nombre": "RegistrarEventoFalloAlta",
+      "line": 714
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarTareaWorkflowInternaAsync`0(:RegistrarRadicacionEntranteRequestDto,:TipoDocEntrante,:ValidaPreRegistroWorkflowResultDto,:SolicitaDatosActividadInicioFlujo?,:UsuarioWorkflow,:GruposWorkflow,:string,:DateTime)",
+      "sourceHash": "0e5e6174c91890a7e2c84eff64a5addcc00c077e1ac7c72a4b737b1aadd9c235",
+      "nombre": "RegistrarTareaWorkflowInternaAsync",
+      "line": 1227
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.ConfirmarVinculoInicialRadicacionWorkflowAsync`0(:RegistrarRadicacionEntranteResponseDto,:RegistroTareaWorkflowResultDto,:ValidaPreRegistroWorkflowResultDto)",
+      "sourceHash": "cad69d686cd89216b2ca12707e8f7c227230107868670c9156acef80bef77ac5",
+      "nombre": "ConfirmarVinculoInicialRadicacionWorkflowAsync",
+      "line": 1368
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomaPendiente`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "76044950882a234d16816f465489fc9c0e69e604c22904384a281e15cda4d7c8",
+      "nombre": "TomaPendiente",
+      "line": 75
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomarRadicadoPendienteConValidacionesAsync`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "11dcbf1bf472b83d5f019af235a64ee2cf09bfafa4bd7c3f6b6dc13cc3fd137e",
+      "nombre": "TomarRadicadoPendienteConValidacionesAsync",
+      "line": 106
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.IConfirmacionVinculoRadicacionConDiagnostico.ConfirmarVinculoWorkflowRadicacionAsync`0(:string,:long,:string,:int,:int,:long,:DatabaseOperationDiagnostics)",
+      "sourceHash": "68ea4f901f397fa10c0dcbbf9e2222e1a44711e0ddae03361d8c0df96fbaca55",
+      "nombre": "ConfirmarVinculoWorkflowRadicacionAsync",
+      "line": 52
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.RaRadEstadosModuloRadicacionR.ActualizaVinculosWorkflowRadicacion`0(:string,:long,:string,:int,:int,:long)",
+      "sourceHash": "b59f91d2e929195dc1a277d274646fd8478c25a8a1156207a64c8cbc0da71dc6",
+      "nombre": "ActualizaVinculosWorkflowRadicacion",
+      "line": 77
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.RaRadEstadosModuloRadicacionR.ConfirmarVinculoWorkflowRadicacionAsync`0(:string,:long,:string,:int,:int,:long,:DatabaseOperationDiagnostics)",
+      "sourceHash": "18d9deead3188053e34081b8c10cb3d2e3295f654e4c3c17e73d96dbb612a8b3",
+      "nombre": "ConfirmarVinculoWorkflowRadicacionAsync",
+      "line": 99
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.RaRadEstadosModuloRadicacionR.CrearFalloConfirmacionVinculo`0()",
+      "sourceHash": "9242ef9a2fdde2bda400828e07b0779ec2171d2466362984e5a35154497e0919",
+      "nombre": "CrearFalloConfirmacionVinculo",
+      "line": 212
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.RaRadEstadosModuloRadicacionR.ConfirmarMarcadorPlantillaVinculadaAsync`0(:System.Data.IDbConnection,:System.Data.IDbTransaction,:long,:string)",
+      "sourceHash": "6ef5aa4306f0845035af2938b47e0ac6e1f7ba6e0b53d9a48d2f977ba8f4a404",
+      "nombre": "ConfirmarMarcadorPlantillaVinculadaAsync",
+      "line": 476
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ExclusionActivoRadicacion.BloquearPlantillaYConsultarActivoAsync`0(:IDbConnection,:IDbTransaction,:int,:int,:long)",
+      "sourceHash": "e3b5c47386a4a4528a555024b33c8482ff2642844ed20a920586814b1ce3a22a",
+      "nombre": "BloquearPlantillaYConsultarActivoAsync",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante)",
+      "sourceHash": "5806230cf378b98a187d6a0af3a80463003e740d3394a6ba3faf1d8f43769d0c",
+      "nombre": "RegistrarRadicacionEntranteAsync",
+      "line": 29
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistrarRadicacionEntranteConDiagnostico.RegistrarRadicacionEntranteConDiagnosticoAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante,:DatabaseOperationDiagnostics)",
+      "sourceHash": "af5e4bae5b89cb7e8940cd7c6b1ebc69b1297d252f64b6d6834ae1de20cb4f4a",
+      "nombre": "RegistrarRadicacionEntranteConDiagnosticoAsync",
+      "line": 60
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante)",
+      "sourceHash": "a534f8da92a4e6f0eb91475fe6f9cbd631d23b88be271e9567e9f9fbc6c84b11",
+      "nombre": "RegistrarRadicacionEntranteAsync",
+      "line": 121
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteConDiagnosticoAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante,:DatabaseOperationDiagnostics)",
+      "sourceHash": "a839740292f8cdfdcc3efa7f948e852f00b6d19b168ea4b982eda551d699f556",
+      "nombre": "RegistrarRadicacionEntranteConDiagnosticoAsync",
+      "line": 155
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.CrearRespuestaFalloPersistencia`0(:string)",
+      "sourceHash": "17ddbb000200c85458d07f9ccd0477d74a93d4e37ca30dab48ec9d879e7941fe",
+      "nombre": "CrearRespuestaFalloPersistencia",
+      "line": 399
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarRegistroPlantillaAsync`0(:IDbConnection,:IDbTransaction,:string,:RegistrarRadicacionEntranteRequestDto,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:int,:string,:string)",
+      "sourceHash": "8d71408026e57a0a06bc6c97f014f7ea13d40c612b64de38fd0eca00041fcfb2",
+      "nombre": "InsertarRegistroPlantillaAsync",
+      "line": 496
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarRegistroGeneralAsync`0(:IDbConnection,:IDbTransaction,:int,:int,:string,:string,:string)",
+      "sourceHash": "9aabbacb0baf11d8067b2908af0fe00a16debec34c7c3c2f4bad32ac7f0dcd20",
+      "nombre": "InsertarRegistroGeneralAsync",
+      "line": 611
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarSolicitudRespuestaAsync`0(:IDbConnection,:IDbTransaction,:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+      "sourceHash": "ce91a41a43f42d451afcd2cddaf1f8a5aa2b7bc85685f8301ce1fa5aa38b751a",
+      "nombre": "InsertarSolicitudRespuestaAsync",
+      "line": 673
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarAuditoriaInicialRespuestaAsync`0(:IDbConnection,:IDbTransaction,:int,:int,:int,:string,:string,:string,:DateTime,:string,:string)",
+      "sourceHash": "ed6fe4a88dcf05ec7dc74a0495c3bf577b85320c42262b5031957337dc503e3d",
+      "nombre": "InsertarAuditoriaInicialRespuestaAsync",
+      "line": 742
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarEstadoInicialRadicacionAsync`0(:IDbConnection,:IDbTransaction,:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "21bc27a950d727eab0ac7541217b28266969937f00083c0de57c9d420f886aba",
+      "nombre": "InsertarEstadoInicialRadicacionAsync",
+      "line": 812
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroEstadoIniciallBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "ad04e2d59a1fed8b36cf27bd75573e6e4c30b9d7aa64346fd2458033347357d9",
+      "nombre": "Build",
+      "line": 17
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroEstadoIniciallBuilder.ConstruirEstadoInicialRadicacion`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "65b21dd92391b27109cbd563f2f83bca5d170fed65064b15e3188e7edd7d2f1e",
+      "nombre": "ConstruirEstadoInicialRadicacion",
+      "line": 35
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroEstadoIniciallBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "9b34ed2d05ffd4c920d4d3f5ec6ff9cbf84ff8ed3d7f73d8cb81f49500126cba",
+      "nombre": "Build",
+      "line": 56
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroEstadoIniciallBuilder.ConstruirEstadoInicialRadicacion`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "eba5f9c088cebe767d40002344cd61a5c7fe39163667d411ebc34f8483e3702c",
+      "nombre": "ConstruirEstadoInicialRadicacion",
+      "line": 75
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroGeneralBuilder.Build`0(:int,:int,:string,:string,:string)",
+      "sourceHash": "9f16a254d7bee307c7ae7e2598718750dcc7eb5b9c39a78345808312f9898fc2",
+      "nombre": "Build",
+      "line": 12
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroGeneralBuilder.ConstruirRegistroGeneral`0(:int,:int,:string,:string,:string)",
+      "sourceHash": "8148b8695e9afc32dfd1d5739d088942e8fd81030a738ea2c7796924dc276701",
+      "nombre": "ConstruirRegistroGeneral",
+      "line": 26
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroGeneralBuilder.Build`0(:int,:int,:string,:string,:string)",
+      "sourceHash": "0b968cca2eaa96d474d00a19920e9bc23a539db8ceb90628c001a6cb6cb6fb42",
+      "nombre": "Build",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroGeneralBuilder.ConstruirRegistroGeneral`0(:int,:int,:string,:string,:string)",
+      "sourceHash": "551d05c7285256f8b1a6cbd2c69fe65a4241753071bd0327988df64a669311a9",
+      "nombre": "ConstruirRegistroGeneral",
+      "line": 58
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroLogRespuestalBuilder.Build`0(:int,:int,:int,:string,:string,:string)",
+      "sourceHash": "918001bf9df3592537614a87af4be010f59a012d6a758a41282f2c746a77b5bc",
+      "nombre": "Build",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroLogRespuestalBuilder.Build`0(:int,:int,:int,:string,:string,:string,:DateTime?,:string,:string)",
+      "sourceHash": "5534afd9a3c1ccec9f31a2ec1df8e473327fe8ca843401c60da4571601e75ac9",
+      "nombre": "Build",
+      "line": 27
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroLogRespuestalBuilder.ConstruirAuditoriaInicialRespuesta`0(:int,:int,:int,:string,:string,:string,:DateTime?,:string,:string)",
+      "sourceHash": "5f9d5ebab38a08c22d5c0892ec7e6bca09c4b345e7a5d857940aa6126a61947b",
+      "nombre": "ConstruirAuditoriaInicialRespuesta",
+      "line": 49
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroLogRespuestalBuilder.Build`0(:int,:int,:int,:string,:string,:string)",
+      "sourceHash": "cf10a2516b863a3134a2e1d940fc44e9c9571d17af5c6b62d83ebc0f7aef6229",
+      "nombre": "Build",
+      "line": 71
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroLogRespuestalBuilder.Build`0(:int,:int,:int,:string,:string,:string,:DateTime?,:string,:string)",
+      "sourceHash": "90aa11d38e66413593f2840dd402e312218617998f64fc636816736996521a08",
+      "nombre": "Build",
+      "line": 84
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroLogRespuestalBuilder.ConstruirAuditoriaInicialRespuesta`0(:int,:int,:int,:string,:string,:string,:DateTime?,:string,:string)",
+      "sourceHash": "094c32d9046962b37e792c610716f289cb103efc263ab615b7bff73b33ca2620",
+      "nombre": "ConstruirAuditoriaInicialRespuesta",
+      "line": 107
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroPlantillaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:int,:string,:string)",
+      "sourceHash": "5411217ca268db57918585af2c69641b1d59e19f3c567211f0c4d8f1dac09409",
+      "nombre": "Build",
+      "line": 18
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroPlantillaBuilder.ConstruirRegistroPlantilla`0(:RegistrarRadicacionEntranteRequestDto,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:int,:string,:string)",
+      "sourceHash": "5741442d28c024f39a218c8e87bc1d065f0d12264c5c3198e350e4c9ebb17bb3",
+      "nombre": "ConstruirRegistroPlantilla",
+      "line": 34
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroPlantillaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:int,:string,:string)",
+      "sourceHash": "4df234f8d91a34520378d72e36149063e9ccfb95052e7bd1d0ac7cbbf04837c4",
+      "nombre": "Build",
+      "line": 90
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroPlantillaBuilder.ConstruirRegistroPlantilla`0(:RegistrarRadicacionEntranteRequestDto,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:int,:string,:string)",
+      "sourceHash": "be50094154ba9b5b8ad0c3b0e2749287f9736a49c6579865f9e6f673af82f20e",
+      "nombre": "ConstruirRegistroPlantilla",
+      "line": 107
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+      "sourceHash": "95fa960d42315c6274d2e7bba4abdcec8579948abb9027e7a96bcc2131d40429",
+      "nombre": "Build",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+      "sourceHash": "9ffb56cd2cd215cad3fee88abbf18050330453b03796668e3ff4addb18a15fb1",
+      "nombre": "ConstruirSolicitudRespuesta",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+      "sourceHash": "19906d286a4342b88b39f2384c15eecd88d8dd6ee1083e3d5ce204729a06d329",
+      "nombre": "Build",
+      "line": 50
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+      "sourceHash": "640bdb69d1072de498aaf0165baa4ac6c821b63d74b52abfa0eaaa391fa71168",
+      "nombre": "ConstruirSolicitudRespuesta",
+      "line": 67
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ITomarRadicadoPendienteRepository.TomaPendiente`0(:long,:int,:int,:long?,:string)",
+      "sourceHash": "001029a3e3279f31d020c6649413eb27ca1b7804fdc4a174aadd4372063211d7",
+      "nombre": "TomaPendiente",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TomarRadicadoPendienteRepository.TomarRadicadoPendienteRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "5174eee6ad6dc69733571284f72add9461927fb99a389ac7205b1bedc33dd057",
+      "nombre": "TomarRadicadoPendienteRepository",
+      "line": 43
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TomarRadicadoPendienteRepository.TomarRadicadoPendienteRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory?)",
+      "sourceHash": "a2b71e837daa1809e6c9705c2167694b4ac1e9d6206f0ec2cf2b757d1105838d",
+      "nombre": "TomarRadicadoPendienteRepository",
+      "line": 48
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TomarRadicadoPendienteRepository.TomaPendiente`0(:long,:int,:int,:long?,:string)",
+      "sourceHash": "8efd57783077f02882a00dddb05aa19f7875023eb741d643e63818dfc91f2189",
+      "nombre": "TomaPendiente",
+      "line": 176
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ValoresInternosAltaRadicacion.ObtenerFechaOperativa`0(:ParametrosRadicadosDto)",
+      "sourceHash": "ce45430f2201b0c8b08e17a337bee4a39d6c0ab5f493000391991cff81a35276",
+      "nombre": "ObtenerFechaOperativa",
+      "line": 11
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ValoresInternosAltaRadicacion.ObtenerMarcadorInicialPlantilla`0(:ParametrosRadicadosDto)",
+      "sourceHash": "78d472651527fd92c9c348578d8ea8e102401477c020662a4b9faa964e1c6a7a",
+      "nombre": "ObtenerMarcadorInicialPlantilla",
+      "line": 18
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

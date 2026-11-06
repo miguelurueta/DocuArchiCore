@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d6ee10dc-bf11-4143-9e28-3e0e6f9d04b1" name="maum_@WORKFLOW 2026-11-03 17:07:33" runUser="workflow\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-03T17:07:33.9467483-05:00" queuing="2026-11-03T17:07:33.9467485-05:00" start="2026-11-03T17:07:32.0153183-05:00" finish="2026-11-03T17:07:34.5670738-05:00" />
+  <TestSettings name="default" id="7e39ec75-ab02-4ff8-88e5-b6a082227ca5">
+    <Deployment runDeploymentRoot="maum__WORKFLOW_2026-11-03_17_07_33" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6cec13c7-13ab-4ea0-93b0-66ec64197dcb" testId="bb65292e-4f78-7037-9f01-3ac6f8f95d15" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo" computerName="WORKFLOW" duration="00:00:00.1267909" startTime="2026-11-03T17:07:34.5026365-05:00" endTime="2026-11-03T17:07:34.5026369-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6cec13c7-13ab-4ea0-93b0-66ec64197dcb" />
+    <UnitTestResult executionId="e845237a-7c73-49bf-b40b-bb20f248a5ae" testId="7c56a16a-39a3-8337-3922-642392f9f3b1" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla" computerName="WORKFLOW" duration="00:00:00.1799170" startTime="2026-11-03T17:07:34.0289494-05:00" endTime="2026-11-03T17:07:34.0289498-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e845237a-7c73-49bf-b40b-bb20f248a5ae" />
+    <UnitTestResult executionId="9fc65cb4-0031-4e0a-9761-1c109581c2b1" testId="ca77ca73-d2a1-8784-c313-a3e1b54a3251" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar" computerName="WORKFLOW" duration="00:00:00.1695319" startTime="2026-11-03T17:07:34.3753462-05:00" endTime="2026-11-03T17:07:34.3753466-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9fc65cb4-0031-4e0a-9761-1c109581c2b1" />
+    <UnitTestResult executionId="c150245a-0429-462a-82dc-3288d54931ae" testId="1e60214b-8b53-f3f3-0be5-492ec312b221" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento" computerName="WORKFLOW" duration="00:00:00.6488912" startTime="2026-11-03T17:07:33.7036157-05:00" endTime="2026-11-03T17:07:33.7036483-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c150245a-0429-462a-82dc-3288d54931ae" />
+    <UnitTestResult executionId="c7eb9f16-31a4-4fbd-ba67-32547b19d8d5" testId="d68e4294-7681-696f-1ee7-d627cbf747c2" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta" computerName="WORKFLOW" duration="00:00:00.1440853" startTime="2026-11-03T17:07:33.8486946-05:00" endTime="2026-11-03T17:07:33.8486950-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c7eb9f16-31a4-4fbd-ba67-32547b19d8d5" />
+    <UnitTestResult executionId="251c8a82-0325-4ccc-8886-3eab0b26e06b" testId="a66e280a-9b7c-1fec-06bb-4de1c02e807f" testName="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia" computerName="WORKFLOW" duration="00:00:00.1760449" startTime="2026-11-03T17:07:34.2054091-05:00" endTime="2026-11-03T17:07:34.2054096-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="251c8a82-0325-4ccc-8886-3eab0b26e06b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="ca77ca73-d2a1-8784-c313-a3e1b54a3251">
+      <Execution id="9fc65cb4-0031-4e0a-9761-1c109581c2b1" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="a66e280a-9b7c-1fec-06bb-4de1c02e807f">
+      <Execution id="251c8a82-0325-4ccc-8886-3eab0b26e06b" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="1e60214b-8b53-f3f3-0be5-492ec312b221">
+      <Execution id="c150245a-0429-462a-82dc-3288d54931ae" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="7c56a16a-39a3-8337-3922-642392f9f3b1">
+      <Execution id="e845237a-7c73-49bf-b40b-bb20f248a5ae" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="d68e4294-7681-696f-1ee7-d627cbf747c2">
+      <Execution id="c7eb9f16-31a4-4fbd-ba67-32547b19d8d5" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta" />
+    </UnitTest>
+    <UnitTest name="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo" storage="d:\imagenesda\gestordocumental\docuarchicore\docuarchicore\tests\tramitediasvencimiento.tests\bin\debug\net10.0\tramitediasvencimiento.tests.dll" id="bb65292e-4f78-7037-9f01-3ac6f8f95d15">
+      <Execution id="6cec13c7-13ab-4ea0-93b0-66ec64197dcb" />
+      <TestMethod codeBase="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\tests\TramiteDiasVencimiento.Tests\bin\Debug\net10.0\TramiteDiasVencimiento.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests" name="RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="bb65292e-4f78-7037-9f01-3ac6f8f95d15" executionId="6cec13c7-13ab-4ea0-93b0-66ec64197dcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7c56a16a-39a3-8337-3922-642392f9f3b1" executionId="e845237a-7c73-49bf-b40b-bb20f248a5ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ca77ca73-d2a1-8784-c313-a3e1b54a3251" executionId="9fc65cb4-0031-4e0a-9761-1c109581c2b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e60214b-8b53-f3f3-0be5-492ec312b221" executionId="c150245a-0429-462a-82dc-3288d54931ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d68e4294-7681-696f-1ee7-d627cbf747c2" executionId="c7eb9f16-31a4-4fbd-ba67-32547b19d8d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a66e280a-9b7c-1fec-06bb-4de1c02e807f" executionId="251c8a82-0325-4ccc-8886-3eab0b26e06b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.23]   Discovering: TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.54]   Discovered:  TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:00.55]   Starting:    TramiteDiasVencimiento.Tests&#xD;
+[xUnit.net 00:00:02.04]   Finished:    TramiteDiasVencimiento.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

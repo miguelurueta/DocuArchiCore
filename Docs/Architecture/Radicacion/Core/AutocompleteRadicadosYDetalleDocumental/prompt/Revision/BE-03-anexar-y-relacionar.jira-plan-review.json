@@ -1,0 +1,22 @@
+{
+  "kind": "jira_batch_backend_prompt_review",
+  "status": "pass",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-03-anexar-y-relacionar.md",
+  "sourceSha256": "3e4ca512770e58a94dab17be4acd391698b0d20767b1258b99833bf6b21443e0",
+  "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
+  "planPath": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.plan.json",
+  "review": {
+    "passed": true,
+    "mode": "backend",
+    "at": "2026-11-06T22:49:15.2006176Z",
+    "reportHash": "7bf9ee59c4c570a8e09660189226e6d526ae36148519fff55f9b2796fef54a08",
+    "summary": {
+      "blockers": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 1
+    }
+  },
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- plan Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend --project SCRUM --issue-type 10003 --assignee-id 712020:732ab59e-d67e-4437-8550-baa2c88a2d97 --sprint-id 1892 --labels backend,radicacion --review backend",
+  "limitations": "Revisión textual congelada por jira-batch; no acredita implementación ni E2E."
+}

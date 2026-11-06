@@ -1,0 +1,11 @@
+# Versión local compatible con SCRUM-485
+
+Se fijó el código compatible del consumidor SCRUM-487 en una segunda copia aislada, para permitir reproducir su combinación con el productor de SCRUM-485. Complementa la [revisión de integración previa](12-Revision-Local-Integracion.md) y conserva la [corrección de actividad virtual](14-E2E-Actividad-Virtual-Y-Continuidad.md). No completa las tareas globales 4.3 y 4.5 ni declara aceptación funcional final.
+
+Los commits, padres, archivos y parches están en [compatibilidad485-commits-locales.json](Evidencias/compatibilidad485-commits-locales.json). Se atribuyen a SCRUM-487: ocho archivos Repository, cinco Services, un archivo de composición API, dos Models y once archivos de pruebas del coordinador. Los archivos inventariados sin diff efectivo no generaron commits adicionales.
+
+La validación conjunta aprobó 842 casos y omitió uno por Docker; la integración Workflow MySQL aprobó otros 31 con fixtures propios. LEG del diff combinado comprobó 133 miembros. Se excluyeron SQL Server físico e integración Docker antigua. Estos resultados no acreditan los ocho E2E globales, interfaz ni ausencia universal de regresiones. No se modificaron datos de negocio.
+
+El [informe propio](Evidencias/compatibilidad485-validacion-local.json) enlaza los commits y la evidencia conjunta de coordinación. El [registro de integración y entrega QA](../../../../Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/49-Integracion-Compatible-Y-Paquete-QA.md) documenta versiones, compilación, comandos, paquete y límites. Las implementaciones y parches de 487 permanecen en esta carpeta propia.
+
+No hubo push ni merge. Para una publicación conjunta se necesitan las versiones de API y Models además de Repository y Services: no basta el impacto `traceability_only` de esos dos repositorios en el plan exclusivo de 485. Mantener la revisión final pendiente hasta integrar las versiones reales y sus evidencias. En el traspaso aplicar [LEG-01 a LEG-08](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR-01 a ERR-08](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) y [DOC-01 a DOC-08](../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md).

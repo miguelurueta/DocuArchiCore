@@ -1,0 +1,140 @@
+﻿{
+    "status":  "fail",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\AutocompleteRadicadosYDetalleDocumental\\prompt\\Backend\\BE-06-correccion-plantilla-predeterminada.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-11-06T22:23:07.5839572Z",
+    "summary":  {
+                    "blockers":  10,
+                    "major":  8,
+                    "minor":  0,
+                    "info":  0
+                },
+    "findings":  [
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "ENTERPRISE_SECTION_RECOMMENDED",
+                         "message":  "Falta seccion recomendada: DOCUMENTACION TECNICA.",
+                         "expected":  "DOCUMENTACION TECNICA",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "ENTERPRISE_SECTION_RECOMMENDED",
+                         "message":  "Falta seccion recomendada: ENTREGABLE FINAL.",
+                         "expected":  "ENTREGABLE FINAL",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "ROUTES_REQUIRED",
+                         "message":  "El prompt pide crear componentes pero no define rutas canonicas esperadas.",
+                         "expected":  "Rutas por repo o ruta de tooling explicita.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DOCS_REQUIRED",
+                         "message":  "Falta ruta obligatoria de documentacion tecnica.",
+                         "expected":  "Docs/\u003cDominio\u003e/\u003cComponente\u003e[/\u003cSubcomponente\u003e]/Core/SCRUM-000-resumen-del-asunto/",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "DOCS_FILE_REQUIRED",
+                         "message":  "Falta documento tecnico esperado: 01-Resumen.md.",
+                         "expected":  "01-Resumen.md",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "DOCS_FILE_REQUIRED",
+                         "message":  "Falta documento tecnico esperado: 02-Cambios-Tecnicos.md.",
+                         "expected":  "02-Cambios-Tecnicos.md",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "DOCS_FILE_REQUIRED",
+                         "message":  "Falta documento tecnico esperado: 05-Pruebas.md.",
+                         "expected":  "05-Pruebas.md",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "FIX_DOC_UPDATE_REQUIRED",
+                         "message":  "FIX/actualizacion debe exigir ubicar y actualizar documentacion existente o solicitar ruta.",
+                         "expected":  "Ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_ROUTE_REQUIRED",
+                         "message":  "API/controller debe exigir ruta fisica canonica.",
+                         "expected":  "DocuArchi.Api/Controllers/\u003cDominio\u003e/\u003cComponente\u003e/",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_CONTRACT_REQUIRED",
+                         "message":  "Controller debe exigir [ApiController].",
+                         "expected":  "[ApiController]",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_CONTRACT_REQUIRED",
+                         "message":  "Controller debe exigir [Authorize].",
+                         "expected":  "[Authorize]",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "CONTROLLER_BOUNDARY_REQUIRED",
+                         "message":  "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+                         "expected":  "No SQL, no repository directo, delegar a service/use case.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_DOC_REQUIRED",
+                         "message":  "API/end-to-end debe exigir 05-Contratos-Api.md.",
+                         "expected":  "05-Contratos-Api.md",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "API_DOC_REQUIRED",
+                         "message":  "API/end-to-end debe exigir 06-Documento-Tecnico-Frontend.md.",
+                         "expected":  "06-Documento-Tecnico-Frontend.md",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "API_DIAGRAM_REQUIRED",
+                         "message":  "API/end-to-end debe exigir diagrama: Diagramas/02-Secuencia.md.",
+                         "expected":  "Diagramas/02-Secuencia.md con Mermaid o representacion renderizable.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "API_DIAGRAM_REQUIRED",
+                         "message":  "API/end-to-end debe exigir diagrama: Diagramas/03-Estados.md.",
+                         "expected":  "Diagramas/03-Estados.md con Mermaid o representacion renderizable.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "MAJOR",
+                         "code":  "API_DIAGRAM_REQUIRED",
+                         "message":  "API/end-to-end debe exigir diagrama: Diagramas/04-Clases.md.",
+                         "expected":  "Diagramas/04-Clases.md con Mermaid o representacion renderizable.",
+                         "evidence":  ""
+                     },
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "DI_EXTENSION_REQUIRED",
+                         "message":  "DI debe exigir extension method modular.",
+                         "expected":  "DocuArchi.Api/Infrastructure/DependencyInjection/\u003cModulo\u003eServiceCollectionExtensions.cs",
+                         "evidence":  ""
+                     }
+                 ]
+}

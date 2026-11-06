@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "source": "Actual SolicitaExistenciaRadicadoRutaWorkflowRepository with real MySQL connection and WF alias; read-only",
+  "records": [
+    {
+      "radicado": "2600456700101",
+      "expectedTaskId": 1092,
+      "actualTaskId": 1092,
+      "success": true,
+      "matched": true
+    },
+    {
+      "radicado": "2600456700102",
+      "expectedTaskId": 1093,
+      "actualTaskId": 1093,
+      "success": true,
+      "matched": true
+    }
+  ],
+  "repositorySource": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/SolicitaExistenciaRadicadoRutaWorkflowRepository.cs"
+}

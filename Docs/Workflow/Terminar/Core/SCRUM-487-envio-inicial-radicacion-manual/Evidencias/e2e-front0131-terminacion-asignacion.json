@@ -1,0 +1,253 @@
+{
+  "issueKey": "SCRUM-487",
+  "requirement": "RQ-01/RQ-03/RQ-05",
+  "status": "completed_and_assignment_verified",
+  "startedAtUtc": "2026-11-05T20:38:11.030Z",
+  "environment": "Production",
+  "objetivo": {
+    "radicado": "2600496700131",
+    "documento": 1024,
+    "estadoDA": 303,
+    "tarea": 1117,
+    "estadoWF": 2802,
+    "tramite": 307,
+    "flujo": 25,
+    "nodoOrigen": 197,
+    "conector": 302,
+    "nodoDestino": 198,
+    "actividadDestino": 92,
+    "grupoDestino": 45
+  },
+  "postAttempts": 1,
+  "authorization": "Usuario solicita crear y ejecutar E2E para terminar2600496700131 y comprobar su asignación.",
+  "scope": "Una política, un preview y como máximo un POST de terminación; sin alta, carga, selección SQL, reparación ni continuación.",
+  "http": [
+    {
+      "operation": "policy",
+      "status": 200,
+      "success": true,
+      "durationMs": 76,
+      "requestId": "0HNPRFJ4MQ09C:00000001",
+      "errors": []
+    },
+    {
+      "operation": "preview",
+      "status": 200,
+      "success": true,
+      "durationMs": 51,
+      "requestId": "d90c6bf637b58806379e18ab03058931",
+      "errors": []
+    },
+    {
+      "operation": "terminate",
+      "status": 200,
+      "success": true,
+      "durationMs": 306,
+      "requestId": "cccd97dc-2d6d-4083-a656-b1b4f1203651",
+      "errors": []
+    }
+  ],
+  "checks": [
+    {
+      "code": "TARGET_STILL_ACTIVE_AND_UNIQUE",
+      "passed": true
+    },
+    {
+      "code": "SOURCE_VERSION_OWNER_FLOW_AND_SELECTION",
+      "passed": true
+    },
+    {
+      "code": "CONNECTOR_AND_DESTINATION_GROUP_CONFIGURED",
+      "passed": true
+    },
+    {
+      "code": "RUNTIME_MATCHES_MiApp_Services",
+      "passed": true
+    },
+    {
+      "code": "RUNTIME_MATCHES_MiApp_Repository",
+      "passed": true
+    },
+    {
+      "code": "REAL_AUTHENTICATED_ACTOR",
+      "passed": true
+    },
+    {
+      "code": "POLICY_FLOW_SELECTION_FRESH",
+      "passed": true
+    },
+    {
+      "code": "PREVIEW_CONNECTOR_302_TO_ACTIVITY_92",
+      "passed": true
+    },
+    {
+      "code": "TARGET_UNCHANGED_BEFORE_POST",
+      "passed": true
+    },
+    {
+      "code": "HTTP_200_TERMINATION",
+      "passed": true
+    },
+    {
+      "code": "SOURCE_CLOSED_AND_EXACTLY_ONE_NEW_STATE",
+      "passed": true
+    },
+    {
+      "code": "SAME_TASK_FLOW_CORRECT_NODE_ACTIVITY",
+      "passed": true
+    },
+    {
+      "code": "GROUP_RECEPTION_WITHOUT_FICTITIOUS_OWNER",
+      "passed": true
+    },
+    {
+      "code": "RADICATION_SENT_AND_SAME_WORKFLOW_LINK",
+      "passed": true
+    },
+    {
+      "code": "ONE_COMPLETED_INTENT_AND_NEW_AUDIT",
+      "passed": true
+    },
+    {
+      "code": "DOCUMENT_AND_GENERAL_RECORDS_PRESERVED",
+      "passed": true
+    },
+    {
+      "code": "GROUP_INBOX_INCLUDES_RECEIVED_STATE",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Sin navegador ni aceptación visual del legado.",
+    "Correo externo desactivado solo para el proceso propio.",
+    "No certifica toda la matriz E2E487 ni corrige SCRUM-490."
+  ],
+  "before": {
+    "workflow": {
+      "id_Estado": 2802,
+      "Inicio_Tareas_Workflow_id_Tarea": 1117,
+      "Id_Actividad": 91,
+      "Id_Usuario": 137,
+      "Fecha_Inicio": "2026-11-05 15:25:05.000000",
+      "Fecha_Seleccion": "2026-11-05 15:25:05.000000",
+      "Fecha_Fin": null,
+      "Estado_Tarea": 0,
+      "ID_FLUJO_TRABAJO": 25,
+      "ID_ACTIVIDAD_FLUJO_TRABAJO": 197,
+      "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+      "ESTADO_ACTIVIDA_MODULO_RAD": 1
+    },
+    "documentCount": 0,
+    "destinationGroupId": 45,
+    "activeGroupUsers": [
+      {
+        "idU_suario": 63,
+        "login_Usuario": "melbaa",
+        "Grupos_Workflow_Id_Grupo": 45
+      }
+    ]
+  },
+  "snapshots": {
+    "beforeDA": "0316d4b9d6cbc916735d5cd4d98a10582d30cde5855b02ddcf29d5b35c0e67ef",
+    "beforeWF": "5eeac39ea0259333d24132858c57341f232ca29d8cfede3b3ef42867c59de41c",
+    "afterDA": "e0b0d0762aabca10d115d0858db76bf79d4dc3170d585e235c3204faed1631d3",
+    "afterWF": "0d5e7c383178ad386cbc828c86cbf2ed2199fef1bd951e9c83880bf9580f409e"
+  },
+  "binaryProvenance": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "5059148aa65de1a39ae66577969b19f8fd99f6073b419dbed61b0c29b6f23713"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "ecb525a6eb7b61df3fc388a855323ee27f2d8933d94514f6ad5017a4a02d1b63"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha256": "08fe8302e8cd792dfad70746cc9669c6f9782ff21b7a186334bb757f2edce056"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+    },
+    {
+      "path": "../MiApp.Services/Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557"
+    }
+  ],
+  "harnessSha256": "e9c62f8efb44c03d1096e9fa19b221e3226f3a54ef5ec5b32a360ba45e5a71d9",
+  "preview": {
+    "connectorId": 302,
+    "tokenVersion": 2802,
+    "destinationName": "AUXILIARCONTABLE"
+  },
+  "after": {
+    "radicationStates": [
+      {
+        "id": 303,
+        "state": 2,
+        "task": 1117
+      }
+    ],
+    "workflowStates": [
+      {
+        "id_Estado": 2802,
+        "Inicio_Tareas_Workflow_id_Tarea": 1117,
+        "Id_Actividad": 91,
+        "Id_Usuario": 137,
+        "Fecha_Inicio": "2026-11-05 15:25:05.000000",
+        "Fecha_Seleccion": "2026-11-05 15:25:05.000000",
+        "Fecha_Fin": "2026-11-05 15:39:08.000000",
+        "Estado_Tarea": 0,
+        "ID_FLUJO_TRABAJO": 25,
+        "ID_ACTIVIDAD_FLUJO_TRABAJO": 197,
+        "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 0
+      },
+      {
+        "id_Estado": 2803,
+        "Inicio_Tareas_Workflow_id_Tarea": 1117,
+        "Id_Actividad": 92,
+        "Id_Usuario": null,
+        "Fecha_Inicio": "2026-11-05 15:39:08.000000",
+        "Fecha_Seleccion": null,
+        "Fecha_Fin": null,
+        "Estado_Tarea": 0,
+        "ID_FLUJO_TRABAJO": 25,
+        "ID_ACTIVIDAD_FLUJO_TRABAJO": 198,
+        "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 0
+      }
+    ],
+    "idempotency": [
+      {
+        "state": "COMPLETED",
+        "radicationUpdated": true
+      }
+    ],
+    "auditCount": 1,
+    "documentCount": 0
+  },
+  "inbox": {
+    "kind": "Consulta SQL equivalente de condiciones de bandeja grupal; sin UI",
+    "stateIds": [
+      2803
+    ]
+  },
+  "documentaryFinding": {
+    "documentCountBefore": 0,
+    "documentCountAfter": 0,
+    "outcome": "API permitió envío sin documentos; no acredita cumplimiento de tipologías obligatorias."
+  },
+  "finishedAtUtc": "2026-11-05T20:39:41.171Z"
+}

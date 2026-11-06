@@ -1,0 +1,1131 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-485",
+  "dependency": "SCRUM-487",
+  "status": "combined_local_candidate_verified_acceptance_pending",
+  "recordedAtUtc": "2026-11-06T12:23:12.637Z",
+  "workspace": ".tmp\\s485int-1793966973998",
+  "producer": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-checkpoints-aislados.json",
+    "sha256": "b0ee4e717e96c2e0fd626bed9c7ba291ff5a3331a7760dff83b9c6b1c34a717d"
+  },
+  "consumer": {
+    "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-commits-locales.json",
+    "sha256": "30683e58a50141360d25a72b7fe21ee70fc93659b90ab6745c58ee1baed585e9"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "head": "a248a898bc514653c5c0e6563e628612adfd5f6c",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+      "sourceChanges": ""
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "sourceChanges": ""
+    }
+  ],
+  "sourcesVerified": 140,
+  "checkoutLineEndings": [
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "snapshotSha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a",
+      "testedSha256": "db36174797918357a0c902a2b20390156e59d710e12db27d75fd028805abd3f2",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+      "snapshotSha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d",
+      "testedSha256": "90da5b91f3a48d9b2cb810d55cef8edfde1d4b166558d7fd48e45b4c8c0daf23",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "snapshotSha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18",
+      "testedSha256": "35800b3f5fd1fb2f96f80c26d701f5aa2360200ce4deeeda64fc4da486a2151c",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "snapshotSha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1",
+      "testedSha256": "7e3a46c782efec3e8eaea03e9502149002ffbe7226a594dff3992112c3187b7e",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "snapshotSha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910",
+      "testedSha256": "44265fd4900590c19520b20eb3a457d67c69a16cdc677250e3813fd35d09f4ba",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "snapshotSha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e",
+      "testedSha256": "55c0982c2cbf01b1a3802e06a0cdbb22378418502904d17f043835389cbddb74",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "snapshotSha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1",
+      "testedSha256": "73afb923bab383cad7c614839c9cbeb062e8c2ae3e5ccd88791474d5cd4e2cec",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "snapshotSha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad",
+      "testedSha256": "0b3ef0f431b4cf956b632168f66c616b05f8b1e272b33f94dcd56dde9a33a35a",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "snapshotSha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42",
+      "testedSha256": "dc0ee89b33221ab3723bfd727e2c9046d0a8416d051923faf8f13bc6d7e53420",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "snapshotSha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc",
+      "testedSha256": "4830e1b34ff185c669eed82591b76033a5b6c122a6b7eacf7ef252301c488ac7",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "snapshotSha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22",
+      "testedSha256": "fcef3d9ff2b4146adfe5160841beb42852ebc2ee80380f42cf483edf726e523b",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "snapshotSha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495",
+      "testedSha256": "5293a63ff1f969dd98d06a0304642716c2d6138b7ad247e5b209d42a86cc0604",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "snapshotSha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331",
+      "testedSha256": "e244df202b40fa28de1091ad6c060e1ede162d77af741282b3a160455205d9b7",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "snapshotSha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e",
+      "testedSha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "snapshotSha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84",
+      "testedSha256": "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "snapshotSha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816",
+      "testedSha256": "347bd8fd48f0183de094ac1d7a11e7e410650455de1ba66ca952e3146c86a0f5",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "snapshotSha256": "56fc9d6ef4678507a5884af37925bc6c56581e09cbdeceb1a19a57d7f177675d",
+      "testedSha256": "0085276bd5da0ac0bb8db36c0bc0ac5f2645319526b327a01d56e67123f3f5ba",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "snapshotSha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc",
+      "testedSha256": "bb96ba805d54493998bddda25374621820e4e46788ff07e30c3a1e1ad8e5c8dd",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "snapshotSha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011",
+      "testedSha256": "2b804b59c5f46e9eb8d4a50f162f5d2ed5a3831694cf323993be69eeacad7c67",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "snapshotSha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c",
+      "testedSha256": "b675917f95b8efab89692919ec9e68c843dff944657a72dfd6b920b3a797fa86",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "snapshotSha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847",
+      "testedSha256": "d5f8f448c8dd5fa0f9b0271237fe678b7396d389fa50daeb9f25df098513024d",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+      "snapshotSha256": "0f4386d1ed8c795bacbf0f15c14e6c64a38a533cfda6faa98d7a066fadbc20a1",
+      "testedSha256": "99e63155c6fa19ba73a3d6aaeffcce51189fec0fd0e33ae537efe694fd60c17d",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs",
+      "snapshotSha256": "ea77c2d7299b4ddf75143651bb16617325b0de99135effaa96975f063b6c1fe6",
+      "testedSha256": "68530bc292a5410587970cc73c8f36df10166471752f57ea6322baaa2e20e3df",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs",
+      "snapshotSha256": "498b123047b58a85f35ec4bcfecfef023c2e26cf10bbcb28258abb79326e9202",
+      "testedSha256": "45c579b058d49ce908fd6b2e7d74c42ddc3842b0e8b3907f18087588830f557b",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs",
+      "snapshotSha256": "aad41e5a47aa48234a612887938374aa13238fc52ba5e19890cdf42a24e69b76",
+      "testedSha256": "ca1a33f2a69af8053fb5292064aa8f239b24965541d14c0f19388117a1897b33",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+      "snapshotSha256": "aa1d341273f530e354f9da164bde9a118437309c75943c9d6045e8e62e1680f6",
+      "testedSha256": "063e62ddf2d405b4cd63ea0d4950f9a6a9cc02d9f793b36de4c6de0730dcf2f4",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+      "snapshotSha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f",
+      "testedSha256": "75370c951cc715b5c19349fa3e39e4979ff74e30224db36d64b456770b4677b1",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs",
+      "snapshotSha256": "acf7cb6e2a3351e374ff6f19cdb78886864235b4b2715bd79e38afdd48b17bb8",
+      "testedSha256": "6eda23b2bab015fba17d266116b2823629e9c98754506585de600ff5808f2c59",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+      "snapshotSha256": "cafa2c015416fd4f618c140403fea47c468ad1489702efa4d778e2d3f8c161e6",
+      "testedSha256": "49d144369a6729ca03b56ef81e3d1763902d1ab1a6f925b52e7d80d191b540fe",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "snapshotSha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59",
+      "testedSha256": "bcf8233df5fecc95868bf6f0b2b664b61397e5d69f8642f1ad087cf05d193a1d",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "snapshotSha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2",
+      "testedSha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs",
+      "snapshotSha256": "43e8153718cc9ea044df66d0d0fd751635950a37c8dd9e2d764e9345dff0eca2",
+      "testedSha256": "933de806623307126c4bf267ba48b2ed1a96525526d725657369009e613e0765",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs",
+      "snapshotSha256": "753621f0652d09d374e1cbf54a4679032659c8cb734c1101aeb5e1c38fa1bbd0",
+      "testedSha256": "b75e15795fde12743022476daa0f934ee26d7e04808c27853c6972f6366c51dd",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs",
+      "snapshotSha256": "97d5a2569db6c6eee8864d9f13935a2d5579c08dbca7819a465be11a529b02da",
+      "testedSha256": "cbf122a0893a160428ce57061023d941cb04862ae022407fabe0f43d9996f030",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs",
+      "snapshotSha256": "ad89eee92cd7a8941d386cba30fcae90930c169baaa0208b959e38faf5fed10f",
+      "testedSha256": "668191c0c713b8e87afe5712799e6adf1a4aedb023112eaf29750310155a1557",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/PropietarioInicialRadicacionIntegrationTests.cs",
+      "snapshotSha256": "60583513dcc01b40085a7e343b44e59d11425c548972092498b6c40d2e6400c5",
+      "testedSha256": "2d0ceb4bf57c9b3cf55ad98f503c5af2325966f02f2b5af141fc134e8ce02855",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+      "snapshotSha256": "06268f3162c72e644c2f579009c8a5befc6b1ff8255590b0d7369d9999368f97",
+      "testedSha256": "3d40347819dbd8d98fb892d0850b639e4340c9f82c7f8fce391b25136fed8c63",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs",
+      "snapshotSha256": "c95244650f7d60a99489bee8ffed11a89f22e8f78fe87c8c82a049fb85349ff6",
+      "testedSha256": "7cb33324b73b758adbce00d7ce242140e3ad7023b28144f77c4c6294dd5828e3",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+      "snapshotSha256": "70088bc0bc546af4adb4662237c1388448ec229ef50093b98ab563a7c604ec2b",
+      "testedSha256": "65b23d6459153260fe32185ed69afa802e4cc001b09edf15495e95615d094736",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs",
+      "snapshotSha256": "1ffb88da6e58c705e7547960dcd827dde34eaddce669734b253b10b3fc02261a",
+      "testedSha256": "1be2fe6c3f612f79788b5dce47837989d79c0ae0dfa665b9e170bc375f157910",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs",
+      "snapshotSha256": "8dc8865cb8bf4514f1232bded2123c074755d92a72b18f4dc236f6df1bfaf7a0",
+      "testedSha256": "72c8ffd3500b51bbfbef72ab9159f6174d62fdf2a41e3c3b7cc33f09d99cb349",
+      "reason": "Second clone checkout changed CRLF/LF only; normalized text verified identical"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "db36174797918357a0c902a2b20390156e59d710e12db27d75fd028805abd3f2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+      "sha256": "90da5b91f3a48d9b2cb810d55cef8edfde1d4b166558d7fd48e45b4c8c0daf23"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "35800b3f5fd1fb2f96f80c26d701f5aa2360200ce4deeeda64fc4da486a2151c"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "7e3a46c782efec3e8eaea03e9502149002ffbe7226a594dff3992112c3187b7e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "44265fd4900590c19520b20eb3a457d67c69a16cdc677250e3813fd35d09f4ba"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "55c0982c2cbf01b1a3802e06a0cdbb22378418502904d17f043835389cbddb74"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "73afb923bab383cad7c614839c9cbeb062e8c2ae3e5ccd88791474d5cd4e2cec"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "0b3ef0f431b4cf956b632168f66c616b05f8b1e272b33f94dcd56dde9a33a35a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "dc0ee89b33221ab3723bfd727e2c9046d0a8416d051923faf8f13bc6d7e53420"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "4830e1b34ff185c669eed82591b76033a5b6c122a6b7eacf7ef252301c488ac7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "fcef3d9ff2b4146adfe5160841beb42852ebc2ee80380f42cf483edf726e523b"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "5293a63ff1f969dd98d06a0304642716c2d6138b7ad247e5b209d42a86cc0604"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "e244df202b40fa28de1091ad6c060e1ede162d77af741282b3a160455205d9b7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "347bd8fd48f0183de094ac1d7a11e7e410650455de1ba66ca952e3146c86a0f5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "0085276bd5da0ac0bb8db36c0bc0ac5f2645319526b327a01d56e67123f3f5ba"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "bb96ba805d54493998bddda25374621820e4e46788ff07e30c3a1e1ad8e5c8dd"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "2b804b59c5f46e9eb8d4a50f162f5d2ed5a3831694cf323993be69eeacad7c67"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "b675917f95b8efab89692919ec9e68c843dff944657a72dfd6b920b3a797fa86"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "d5f8f448c8dd5fa0f9b0271237fe678b7396d389fa50daeb9f25df098513024d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs",
+      "sha256": "008b76a67fd6e6eaf6bc6086bb649e1b2505344130117846b8ae2a97cae352f2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+      "sha256": "99e63155c6fa19ba73a3d6aaeffcce51189fec0fd0e33ae537efe694fd60c17d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs",
+      "sha256": "68530bc292a5410587970cc73c8f36df10166471752f57ea6322baaa2e20e3df"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs",
+      "sha256": "45c579b058d49ce908fd6b2e7d74c42ddc3842b0e8b3907f18087588830f557b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs",
+      "sha256": "ca1a33f2a69af8053fb5292064aa8f239b24965541d14c0f19388117a1897b33"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs",
+      "sha256": "063e62ddf2d405b4cd63ea0d4950f9a6a9cc02d9f793b36de4c6de0730dcf2f4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+      "sha256": "75370c951cc715b5c19349fa3e39e4979ff74e30224db36d64b456770b4677b1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs",
+      "sha256": "6eda23b2bab015fba17d266116b2823629e9c98754506585de600ff5808f2c59"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+      "sha256": "49d144369a6729ca03b56ef81e3d1763902d1ab1a6f925b52e7d80d191b540fe"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "sha256": "bcf8233df5fecc95868bf6f0b2b664b61397e5d69f8642f1ad087cf05d193a1d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "55534606e81257a9692988a7c351ea6eae6c182262073e1c0559fa943038187e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs",
+      "sha256": "933de806623307126c4bf267ba48b2ed1a96525526d725657369009e613e0765"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs",
+      "sha256": "b75e15795fde12743022476daa0f934ee26d7e04808c27853c6972f6366c51dd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs",
+      "sha256": "cbf122a0893a160428ce57061023d941cb04862ae022407fabe0f43d9996f030"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs",
+      "sha256": "668191c0c713b8e87afe5712799e6adf1a4aedb023112eaf29750310155a1557"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/PropietarioInicialRadicacionIntegrationTests.cs",
+      "sha256": "2d0ceb4bf57c9b3cf55ad98f503c5af2325966f02f2b5af141fc134e8ce02855"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+      "sha256": "3d40347819dbd8d98fb892d0850b639e4340c9f82c7f8fce391b25136fed8c63"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs",
+      "sha256": "6396ba84e04e53b61b09b510b720a0d05889ced9b9edd78e7828c8b17dd9d142"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs",
+      "sha256": "b805202a5bebff77a9dce4216630081719fdfeeed3babf371aff0f05627fcf86"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "427d3513bfcc53097f2121a11c3d1433e2249fb98fece181b837bd4b35d6ba68"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs",
+      "sha256": "6f3605492dd1d4aa2f32937f34e3a9dc7f371a1bccf98b7aab9c7c0a6ba17ac3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs",
+      "sha256": "7cb33324b73b758adbce00d7ce242140e3ad7023b28144f77c4c6294dd5828e3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs",
+      "sha256": "e483c4fe16f4939ed7e7bc41c25857b5e7f18980fc96065bcd6670801684ce96"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs",
+      "sha256": "44135ec4278a44f3954a7d90eb962a0fb118361fb23e854c6a153358ee74f660"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs",
+      "sha256": "65b23d6459153260fe32185ed69afa802e4cc001b09edf15495e95615d094736"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs",
+      "sha256": "1be2fe6c3f612f79788b5dce47837989d79c0ae0dfa665b9e170bc375f157910"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs",
+      "sha256": "72c8ffd3500b51bbfbef72ab9159f6174d62fdf2a41e3c3b7cc33f09d99cb349"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+      "sha256": "5c191f1897119120f416f3688376131f76641bbe348ab70c1f4f8b1fa5e140e0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+      "sha256": "a47b5b83def916f6536cb31d41bcfd6e3cd9b08e0d0e36d407cea34f7f8b75fe"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+      "sha256": "f8d912947f5f140f55d21b0197afe52b404e4b95e4fabaf02b9153c215728557"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs",
+      "sha256": "c3ae4ff0b03474a6fce5661776d723e5680f6b8b072f8618a664dbe2ffd8eead"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs",
+      "sha256": "b9b90b209662cab967ca1408a2b7484363ac5c4d78b1e631dfa1718c38eca19a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+      "sha256": "ff823f9a9d0b778220fd6dcdcf397931e7510ce6b72bd715019e7bddf6b954fd"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+      "sha256": "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+      "sha256": "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+      "sha256": "1db3e28395311449aa6267c365582d6788ee88a2eef972fab51884486db2e1c4"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+      "sha256": "aae1b72ac995a13a8c53ee3ed1f8eefbc840da8d504b16e47752f97c458ea5dc"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+      "sha256": "1f8af421c78250f437f72772d318df37a164e72883346018dad2ef42bcf3c43f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+      "sha256": "2c362df0503563dac6fcfe48c64d2d594d9ad49bd184fca9b7958fa4ee9dc837"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Workflow/Terminar/WorkflowTaskTerminationsController.cs",
+      "sha256": "e035e711e2306240390519f8b5584a875e9ca67518fc0517a072dc36bf49b796"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+      "sha256": "98b1292ff595c536c40ed230f734dc48dff425499199c0748342a499e9f5f54f"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Workflow/Terminar/CompleteWorkflowTaskDtos.cs",
+      "sha256": "1bfb677f3b96302a6e486354f285684fa861f5dca8108522af510eee472ed8f7"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "sha256": "73320e198e3604825434c609ec573b872fa3fa6bafe0979de3a1cf5b66f6cebe"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+      "sha256": "66ce88fcc472624072301f304d64a839021ff6cd0f47a9ab78e7b5f2179dd146"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/Terminar/CloseRadicationModels.cs",
+      "sha256": "f18b8176000bdf4d1bb80f022f7368c0e0973f0bde0839765bb13926e81480df"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualContinuidadWorkflowTests.cs",
+      "sha256": "6dd626e0b0f05e0f7e4acfbe25ea1f60b7fd02af31f34ec261ccd549e89e711a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ActividadVirtualMotorWorkflowTests.cs",
+      "sha256": "45da8a45760baf31adabdf7f7e4abac44fbc8777433f191398df45a0ec50a43a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualCompositionTests.cs",
+      "sha256": "15d7589a5713513ee29dfb9749719cfd9650afda3fae97c62775c641a6a83f0b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualContextRepositoryTests.cs",
+      "sha256": "a2c1e630fc9e4b55ba8b170ca0e04519f66ac31adc2148b21db676a13bdc6b28"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualErrorHostingTests.cs",
+      "sha256": "bc9b1d8a9f5af3b0b321319dfe63be3e0ac1e47556ccbce666b7d79baf6ff620"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualMySqlTests.cs",
+      "sha256": "884e5fa588ff6d7384ed0acef703b591e3cd182549357d2b8de71f635bcb7735"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionManualPreparationTests.cs",
+      "sha256": "a2baafafb4b50e2b28e62454cb63697fc8ab893593738281170236a49a070fbc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskDtoContractTests.cs",
+      "sha256": "b19fef055a00cf3340649f28c9ed131d7c5616946b06eeeb66f370575b947e5d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskMappingTests.cs",
+      "sha256": "292d6c8fdac82631b6e7d93dfb760b1cd553133847d0cd04531d4a64331d3211"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskModelsTests.cs",
+      "sha256": "3a55e53d2c29cc47dd3b864ed5432bcb4064c77fc81f0af2b58996618b3160c9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/CompleteWorkflowTaskServiceTests.cs",
+      "sha256": "647118b8017fab69135ebfe99d17755638e3f9e2430bd52745a91f78e8fd930a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ManagedDestinationModelsTests.cs",
+      "sha256": "2c5cc96944314b2b83f1ae0fc87c843bd6765a76fd5562629e8fa1b02e201e04"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/ManagedDestinationPreviewTokenServiceTests.cs",
+      "sha256": "bc30d56bcd1032d895b2933b5b7acaab395b3f9daa5b4c994855213d73a03f3b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/MySqlWorkflowDatabaseDialectTests.cs",
+      "sha256": "5994c5f49baae0fb47f470718bc6d3b5c14caf2cc5d313c23d4ad809f47a44a7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/PreviewCanonicalFixture.cs",
+      "sha256": "18cb6633cf0324f2c2938153064b517ba169ea7b7e56c5b4268576786ff6e305"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum380NotificationDocumentationTests.cs",
+      "sha256": "add8cebfa5306e47f6dd77bd29edcad777a746b448d9ccb7cdddd5ca878edb34"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum390DocumentationContractTests.cs",
+      "sha256": "1e73557a1df60390154e800a6df59e1e51ed77a3ae8299ede02bc783af64d719"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/Scrum418DocumentationContractTests.cs",
+      "sha256": "6b29aaee3dce367bba51c08c09164953a84b3491d75c85255838e8ffc50ee5fc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/SqlServerWorkflowDatabaseDialectTests.cs",
+      "sha256": "c3345f95cbba91e50fc7f07d79710a781aaa5b0f2774ace3431b6a044ab5ae7c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorCanonicalValidationTests.cs",
+      "sha256": "69a60473f6bc6c0f4a4d0ed146a4a6874869de64c46fdcc17172244b71bd6777"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorIdentityTests.cs",
+      "sha256": "041e667f712a10f46091577a37b045fd0e49d842453a7f171d9ff4067d754e34"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorRepositoryTests.cs",
+      "sha256": "55251e71d8fe1dd91f5c5c763a5c0e5bb1370a17734f3677759d57301813aa46"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorResolutionServiceTests.cs",
+      "sha256": "d3deb7fed7a99406dccbdca652f37a888dec16f2fb342412d6c7a644f8688f3e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/TransitionConnectorSelectionContractTests.cs",
+      "sha256": "57c8d9b2b132d9756871ca480d8402e2f4f2b6e06aa8074b1042c8dba3efebdf"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowActivityDestinationPolicyResolverTests.cs",
+      "sha256": "c1b6e9d039c092ae51bf348a11c2b83793bf8831398c75b4c4f1280400e01cc6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowActivityMetadataRepositoryTests.cs",
+      "sha256": "f4a10b4a3101ecf6db49741da2813e03a68178a38937d8955e118f105f24b54e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowAtomicTopologyGateTests.cs",
+      "sha256": "d412c4fe44867a5bc505d7aca6ea62f461cdd452f65ec4d42cb44f50ba8a3308"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowCanonicalParityTests.cs",
+      "sha256": "6fdc32125144b5392147cce5d8e2f4915672d2a76f94bac6c809ecd58a7cf523"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowDatabaseCauseTests.cs",
+      "sha256": "2abda37e1879ef1039fbea34d96190b259cbaba4c6c433a7d8f0de1de651295b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowDocumentRequirementEvaluatorTests.cs",
+      "sha256": "a48b68310c0d3985ab19136fb803d43f65ce82d24017c331929289574cdddbfa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowErrorCatalogDocumentationTests.cs",
+      "sha256": "0c6f2d723e61e2a138caff719341d30e498980923a4133aa31f54baa81ee0d87"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowEventModelsTests.cs",
+      "sha256": "db923d353c35be0e74c84330a7c6b955afe793368b701d8e6d769583e94a685d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowEventRepositoryContractsTests.cs",
+      "sha256": "0859cdfe5c6fc4ac47d5a32b37b6122190f424b19f6cf7b2ce4b432943d5e9c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowEventServicesTests.cs",
+      "sha256": "c77b4968551f57b91340e0961a18f3cc682bf1b248b8da6b7366edf108dbf047"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowIdempotencyRepositoryTests.cs",
+      "sha256": "35f46616cf0d8418465febb7fef743a1badd1865fc9740b53bdd40fffeb30906"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowManagedDestinationRepositoryTests.cs",
+      "sha256": "1d547dd40f6fc29f02ab8e394d23ff94fecbbfc1c002d3e4fea6a88c28fd6d5a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowManagedDestinationResolverTests.cs",
+      "sha256": "4d885c6431ad304ef357b8116c4d755c3ebdcd3b05cc1c4a6875fc403cc10212"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowManagedResponseEvaluatorTests.cs",
+      "sha256": "99e4eef5b49a6b0258520014a371403d1d8b85cede820c7d749163e49242802d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewContractTests.cs",
+      "sha256": "1ff85fc495420834e7111670aa03523f83e623a9aeb3cf2201242711572835ae"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewHostingTests.cs",
+      "sha256": "a332fde6cf38437c0a391f9ebb94862d3f6a7ae8318aa8dd42f9480b359108c2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewRepositoryTests.cs",
+      "sha256": "d3b14b35945684a32fbefc473cf7ce43bc095bad7b308c9a16d44305203361a9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowPreviewServiceTests.cs",
+      "sha256": "103a3e3902c27391b12eb319afcd36741c5c81a771a0f36da9c25d1081ba174f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionPreparationRepositoryTests.cs",
+      "sha256": "447147c23aafa704f78daad20578d1bbdb9b8c241f9b0624238cdacf6c93464a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowRadicacionTransitionRepositoryTests.cs",
+      "sha256": "f0ff131cd851aeffbf750721fa8444b26b7bb297224a6caa1864c23ea0425f4b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowSecondaryFailureTests.cs",
+      "sha256": "07c665f1faf5f46d173438065b9ffdf50e10e2d85c65e83969bab787de02c40b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowSelectedTaskParityTests.cs",
+      "sha256": "362e75e11762ea43b1d736c793ee526fde462935ec91677b89cacaee824b83a6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowSuccessorDestinationResolverTests.cs",
+      "sha256": "fdee7d3ae616de7f49a30591b94eca2932993459656d3ca4986b1bee0ae39255"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowSuccessorTaskRepositoryTests.cs",
+      "sha256": "8d84897722f4cc0120dde0db26fa400bdb110115a49e964d5093afa258cceddb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskEmailDispatchRequestFactoryTests.cs",
+      "sha256": "e27e3ae9ef349336bb5a644dfb81d42801141b3a97799aa827412670f99c7759"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskNotificationContextRepositoryTests.cs",
+      "sha256": "d777815afd6d2fd1b1bebbcfab5d067eb79b57bb245d02386e6423f7c1c945ee"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskNotificationDispatcherTests.cs",
+      "sha256": "fb160b39f9aa7e7a578384af59569514bd74f1b84a149739cb8d8eb111b8d8cb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskNotificationMessageComposerTests.cs",
+      "sha256": "3eb56d8cdc74d387c03e10544837b471cc14459756b0ee0d5955a143ba01a37e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskNotificationRecipientRepositoryTests.cs",
+      "sha256": "8e810b4260e0abe13d4978c80d822951b169c7c346ac5043f723c56849448535"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskTerminationsControllerTests.cs",
+      "sha256": "2a020f9287c75a81b2d0fa5d8a33717246ec35c556064b5b0e8efb033d558583"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTaskTransitionRepositoryTests.cs",
+      "sha256": "d513343a00d37cc083093e03a02461a1771e2831f3265cfe3f9e00a60465dac3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminarDependencyInjectionTests.cs",
+      "sha256": "e2d0b7673a999375193c391a5f93de435fe43fd7c98d137a84a0898a32a6810d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationAuditRepositoryTests.cs",
+      "sha256": "f67123d906d81e5a3b7e8f5af200ee6206c1f23fff5b977a43d32aa73e2174a7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationDocumentationDiagramsTests.cs",
+      "sha256": "38f0d7b4be0a747e0544025a84c36d22fee224a94954189bd5136e500b3b79f0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorHostingTests.cs",
+      "sha256": "8c3fde184e7a8c456ef60db401827d7924f9e50963cdfc928584b73c80edf071"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationErrorResponseFactoryTests.cs",
+      "sha256": "ce2fa0f16d85854cf3de56117c8397df086f216d1e9f2cda01db899cd093a665"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMigrationContractTests.cs",
+      "sha256": "e22cdb0a149281bd5111d6ba388133d76bf5c882a751ab124b4865cf68e0bbe7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationMySqlIntegrationTests.cs",
+      "sha256": "52fb31f8e40fdb99f50bcc9bde7034cad3ae6425feb65ba0e7cb580087d19310"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationPreparationResolverTests.cs",
+      "sha256": "3edda1c867a4ceaccc76faeaaa73a330437288bba60d6421cb4d000a4b5eab6d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationSqlServerIntegrationTests.cs",
+      "sha256": "57e123ade5e29348dc9bd8179cd7a4e5867ae7d61b5e0626679a695cb5c55740"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTerminationSqlServerSmokeTests.cs",
+      "sha256": "2bfab279686aea3294b8069e9ee43c96eb78481d1c02c89ed923311e64a704ed"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowTransitionUnitOfWorkTests.cs",
+      "sha256": "5604feeb1a37c853dbc7dbe7eb598edd9ba18e760de59b4c381a3750c1778fa0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/WorkflowVirtualDestinationRepositoryTests.cs",
+      "sha256": "2c839a901a0dc19309b937b9cdf1f6d224f741b647aa0f966e25c30497fe939d"
+    }
+  ],
+  "primarySnapshotMismatches": [],
+  "build": {
+    "restore": "solution and test project --locked-mode --configfile NuGet.config",
+    "configuration": "Release",
+    "solutionExitCode": 0,
+    "publishExitCode": 0,
+    "binariesBuiltAfterConsumerCommits": true
+  },
+  "runs": [
+    {
+      "name": "compatibilidad-workflow-radicacion",
+      "exitCode": 0,
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --filter \"(FullyQualifiedName~Workflow.Terminar|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests|FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests)&FullyQualifiedName!~IntegrationTests&FullyQualifiedName!~WorkflowTerminationSqlServerSmokeTests\" --logger \"trx;LogFileName=compatibilidad-workflow-radicacion.trx\" --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
+      "log": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/compatibilidad-workflow-radicacion-version-fijada.log",
+        "sha256": "007e3e658161fc036bfa7fa3f0cb054f86d584ec491a4ad0a2c4ba6621c8cb04"
+      },
+      "physicalMysql": false,
+      "result": {
+        "passed": 842,
+        "failed": 0,
+        "skipped": 1,
+        "total": 843
+      },
+      "omitted": [
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas"
+      ],
+      "trx": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/compatibilidad-workflow-radicacion-version-fijada.trx",
+        "sha256": "3c0ebdb656576425a086a1d43fe8ac3c4cd545611f7a8a513854dfa2410c152c"
+      }
+    },
+    {
+      "name": "compatibilidad-workflow-mysql",
+      "exitCode": 0,
+      "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore --no-build --filter FullyQualifiedName~WorkflowTerminationMySqlIntegrationTests --logger \"trx;LogFileName=compatibilidad-workflow-mysql.trx\" --results-directory D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\test-results --verbosity quiet -m:1",
+      "log": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.log",
+        "sha256": "b00e426d106dec3c269b7c02f13d3984271d60fd9724aff00d7d96f29781c0b7"
+      },
+      "physicalMysql": true,
+      "result": {
+        "passed": 31,
+        "failed": 0,
+        "skipped": 0,
+        "total": 31
+      },
+      "omitted": [],
+      "trx": {
+        "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad-workflow-mysql-version-fijada.trx",
+        "sha256": "f418038255e11f94cafe40f569793ba2e3bd09aacf1c88859d4c7df2b0a7e54f"
+      }
+    }
+  ],
+  "readability": {
+    "status": "passed",
+    "members": 133,
+    "evidence": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-version-compatible.json",
+      "sha256": "757c97c52a378d040b7669d2796e2f9e0c10f58af109814bb883c31884d9005b"
+    }
+  },
+  "package": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-paquete-qa-manifest.json",
+    "sha256": "14cd5f2d13fcf63840011cf452578d5f0dae0e4673d99531f2c7c93f1f566973"
+  },
+  "exclusions": [
+    "React: completed externally by user confirmation; not accessed",
+    "Temporary RadicationCompletionPolicyController diagnostics and local API settings excluded",
+    "Physical SQL Server and legacy Docker integration excluded; TRX omission retained",
+    "SCRUM-487 global tasks 4.3 and 4.5 remain open; no universal regression claim"
+  ],
+  "acceptance": {
+    "functionalQA": "pending_user_response",
+    "frontend": "external_user_confirmation_existing_evidence",
+    "task20_5": "pending"
+  },
+  "formalPublication": {
+    "pushed": false,
+    "merged": false,
+    "jiraWritten": false,
+    "task10_5": "pending",
+    "task10_6": "pending",
+    "remaining": "Adopt producer/consumer local commits into canonical branches and PRs, account for API/Models implementation impact from SCRUM-487, bind final review/evidence to actual publication context, and obtain functional acceptance"
+  },
+  "originalGitBranchesOrIndicesChanged": false
+}

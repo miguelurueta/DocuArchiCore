@@ -1,0 +1,16 @@
+{
+  "status": "legacy_comparison_pending_new_user_reference",
+  "source": "User clarification: will register a new record using the old repository; 0104 must not be used as a confirmed legacy reference.",
+  "unconfirmedReference": "2600496700104",
+  "modernFailedAttempt": "2600496700105",
+  "previousReportsPreserved": true,
+  "qualification": "Matching screenshot fields does not establish the originating application. Previous legacy labels must be read together with this correction.",
+  "stillObservedIndependently": [
+    "Registration HTTP 400 with RADICACION_VINCULO_WORKFLOW_FALLIDO",
+    "Committed partial DA/WF records for 0105 and task 1096",
+    "Flow configuration node 170 and persisted value 91",
+    "Binding requires a response row while configuration requires no response",
+    "Preview HTTP 409"
+  ],
+  "nextStep": "Capture the newly supplied old-repository record and compare equivalent inputs and persistence without assigning unconfirmed provenance."
+}

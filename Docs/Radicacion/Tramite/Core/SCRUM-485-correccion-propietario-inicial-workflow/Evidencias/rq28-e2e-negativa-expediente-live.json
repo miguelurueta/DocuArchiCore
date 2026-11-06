@@ -1,0 +1,201 @@
+{
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "case": "expediente-obligatorio-ausente",
+  "status": "passed",
+  "environment": "Production",
+  "scope": "API/login/base DA-WF reales; un rechazo, sin solicitud válida de alta ni cambios a React",
+  "startedAtUtc": "2026-11-06T10:11:43.383Z",
+  "checks": [
+    {
+      "code": "ENTRADA_POSITIVA_ANTERIOR_INTEGRA",
+      "passed": true
+    },
+    {
+      "code": "TRAMITE295_HABILITADO_Y_EXPEDIENTE_OBLIGATORIO",
+      "passed": true
+    },
+    {
+      "code": "EXPEDIENTE_DE_LA_ENTRADA_BASE_ABIERTO",
+      "passed": true
+    },
+    {
+      "code": "REFERENCIA0082_SIGUE_EXISTIENDO",
+      "passed": true
+    },
+    {
+      "code": "CUATRO_CASOS_SIGUEN_PENDIENTES",
+      "passed": true
+    },
+    {
+      "code": "SIN_ACTIVO_INCOMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_VIGENTE_MiApp_Services",
+      "passed": true
+    },
+    {
+      "code": "BINARIO_VIGENTE_MiApp_Repository",
+      "passed": true
+    },
+    {
+      "code": "LOGIN_REAL_LUZ141",
+      "passed": true
+    },
+    {
+      "code": "CERO_RADICADOS_CREADOS",
+      "passed": true
+    },
+    {
+      "code": "CONSECUTIVOS_Y_TABLAS_DA_WF_INTACTOS",
+      "passed": true
+    },
+    {
+      "code": "HTTP400_REQUIRED",
+      "passed": true
+    },
+    {
+      "code": "CONTRATO_COMPATIBLE",
+      "passed": true
+    },
+    {
+      "code": "DIAGNOSTICO_PRODUCTION",
+      "passed": true
+    },
+    {
+      "code": "DIAGNOSTICO_SIN_DATOS_FORMULARIO",
+      "passed": true
+    },
+    {
+      "code": "LOG_CORRELACIONADO",
+      "passed": true
+    }
+  ],
+  "postAttempts": 1,
+  "created": [],
+  "sources": [
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+      "sha256": "eacb91c3d4ab14e70df54c4a41aacd70e25af510aa33261373900b5561d9d81e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "MiApp.Services",
+      "sha256": "2e757c9e3b8c8dfd14403864c062d8f20f94f31b4ff2119a7a07282dc364d9b1"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "2df0cb5587e123ca6a3d9b10798709373f7259f32293086329f8d973eadf1694"
+    }
+  ],
+  "harnessSha256": "0b4f1ada9e33068352e46da289e708a5efea6a1abf32fe7259ba43777875b89d",
+  "scenario": {
+    "tramiteId": 295,
+    "plantillaId": 67,
+    "actorGestionId": 141,
+    "radicadorId": 27,
+    "relatedRadicado": "2600576700082",
+    "changedInput": "Se omite expediente647 de la entrada positiva Ambos; se conserva la referencia válida.",
+    "expectedHttp": 400,
+    "expectedErrorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "expectedNewRegistrations": 0
+  },
+  "inputSha256": "51e241d40d8562d6c7837270efcf949f40c33fba97afb865ff6493fde6cf4b5b",
+  "beforeSha256": "63dac6032255880d83a9a6bd07e8c3294dae3acfc4fdc1013b27bce98819ec38",
+  "afterSha256": "63dac6032255880d83a9a6bd07e8c3294dae3acfc4fdc1013b27bce98819ec38",
+  "persistence": {
+    "counterUnchanged": true,
+    "daRowCountsBefore": [
+      923,
+      1109,
+      6,
+      660,
+      3560,
+      290
+    ],
+    "daRowCountsAfter": [
+      923,
+      1109,
+      6,
+      660,
+      3560,
+      290
+    ],
+    "wfRowCountsBefore": [
+      842,
+      2633,
+      826
+    ],
+    "wfRowCountsAfter": [
+      842,
+      2633,
+      826
+    ],
+    "pending": [
+      {
+        "idEstado": 307,
+        "estado": 1,
+        "tarea": 1120
+      },
+      {
+        "idEstado": 308,
+        "estado": 1,
+        "tarea": 1121
+      },
+      {
+        "idEstado": 309,
+        "estado": 1,
+        "tarea": 1122
+      },
+      {
+        "idEstado": 310,
+        "estado": 1,
+        "tarea": 1123
+      }
+    ]
+  },
+  "http": {
+    "status": 400,
+    "success": false,
+    "errorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "userMessage": "El trámite exige seleccionar un expediente relacionado.",
+    "requestId": "0HNPRTPHJLVEQ:00000001",
+    "stage": "validation",
+    "operation": "validar-expediente-radicacion",
+    "technicalCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "technicalDetail": "El trámite exige seleccionar un expediente relacionado."
+  },
+  "logEvidence": {
+    "requestId": "0HNPRTPHJLVEQ:00000001",
+    "stage": "validation",
+    "operation": "validar-expediente-radicacion",
+    "errorCode": "RADICACION_EXPEDIENTE_REQUIRED",
+    "metaStatus": "ERROR",
+    "durationMs": 56,
+    "usuarioId": 141,
+    "rawLogPublished": false
+  },
+  "finishedAtUtc": "2026-11-06T10:12:53.040Z"
+}

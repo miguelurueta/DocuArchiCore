@@ -1,0 +1,46 @@
+{
+  "kind": "revision_documental_del_prompt_sin_runtime",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
+  "sha256": "5e37cbfa13f84bb6a57f439e5983afc521914ff1f6c39761d0d0256dc97bc262",
+  "automaticReview": {
+    "status": "pass",
+    "blockers": 0,
+    "major": 0,
+    "reviewedAtUtc": "2026-11-06T22:23:54.8372018Z"
+  },
+  "checks": {
+    "currentPromptHashes": 11,
+    "frontendPromptsUnchanged": 5,
+    "serviceRows": 10,
+    "httpMethodRoutePairs": 11,
+    "requiredScenarios": [
+      "PD-01",
+      "PD-02",
+      "PD-03",
+      "PD-04",
+      "PD-05",
+      "PD-06",
+      "PD-07",
+      "PD-08",
+      "PD-09",
+      "PD-10"
+    ],
+    "existingLinkTargets": [
+      "../README.md",
+      "../../Exploracion/01-Exploracion-Consolidada.md#71-política-aprobada-de-plantilla-activa-por-dirección",
+      "../../Exploracion/Evidencias/AuditoriaDefault-2026-11-06/informe-auditoria.json",
+      "BE-01-resolucion-documental-compartida.md",
+      "../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "../../../../../../../AGENTS.md",
+      "../../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "../../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md"
+    ]
+  },
+  "scope": "Selector default y diez consumidores backend del flujo entrante actual. Dirección interna; contratos HTTP existentes. Sin desarrollo saliente, activación administrativa ni corrección de tabla fija de Consulta Previa.",
+  "limitations": [
+    "Revisión textual; no se implementaron funciones ni ejecutaron pruebas .NET/HTTP.",
+    "Los cinco prompts frontend conservaron sus hashes; esto no certifica compatibilidad de sus implementaciones.",
+    "Los escenarios PD son requisitos futuros, no resultados de ejecución."
+  ]
+}

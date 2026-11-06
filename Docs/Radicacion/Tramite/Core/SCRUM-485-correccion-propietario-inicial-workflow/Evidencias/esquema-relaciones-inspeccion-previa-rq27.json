@@ -1,0 +1,69 @@
+[
+  [
+    {
+      "Table": "ra_entr_relacion_radicados",
+      "Create Table": "CREATE TABLE `ra_entr_relacion_radicados` (\n  `ID_RELACION` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `ID_PLANTILLA_RADICACION_PADRE` int(10) unsigned NOT NULL,\n  `ID_RADICADO_PLANTILLA_PADRE` int(10) unsigned NOT NULL,\n  `ID_RADICADO_GENERAL_PADRE` varchar(120) NOT NULL,\n  `ID_PLANTILLA_RADICACION_HIJO` int(10) unsigned NOT NULL,\n  `ID_RADICADO_PLANTILLA_HIJO` int(10) unsigned NOT NULL,\n  `ID_RADICADO_GENERAL_HIJO` varchar(120) NOT NULL,\n  PRIMARY KEY (`ID_RELACION`),\n  UNIQUE KEY `ID_PLANTILLA_RADICACION_PADRE` (`ID_PLANTILLA_RADICACION_PADRE`,`ID_RADICADO_GENERAL_PADRE`,`ID_PLANTILLA_RADICACION_HIJO`,`ID_RADICADO_GENERAL_HIJO`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1"
+    }
+  ],
+  [
+    {
+      "Total": 0
+    }
+  ],
+  [],
+  [
+    {
+      "COLUMN_NAME": "ID_RELACION",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "int(10) unsigned"
+    },
+    {
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "int(10) unsigned"
+    },
+    {
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_PADRE",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "int(10) unsigned"
+    },
+    {
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "varchar(120)"
+    },
+    {
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "int(10) unsigned"
+    },
+    {
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_HIJO",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "int(10) unsigned"
+    },
+    {
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_TYPE": "varchar(120)"
+    }
+  ],
+  [
+    {
+      "Total": 0,
+      "PadreCoincide": null
+    }
+  ],
+  [
+    {
+      "RelacionesCasosSCRUM485": 0
+    }
+  ]
+]

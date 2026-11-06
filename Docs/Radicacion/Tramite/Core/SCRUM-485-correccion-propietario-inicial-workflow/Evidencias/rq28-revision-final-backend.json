@@ -1,0 +1,438 @@
+{
+  "status": "backend_local_verified_global_review_pending",
+  "reviewedAtUtc": "2026-11-06T00:14:39.711Z",
+  "issueKey": "SCRUM-485",
+  "requirement": "RQ-28",
+  "scope": "Revisión final incremental backend y documentación local; frontend en consulta y sin operaciones sobre radicados de negocio.",
+  "commands": {
+    "httpAndServiceRegression": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteServiceTests&FullyQualifiedName!~PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas\" --logger \"trx;LogFileName=rq28-http-y-regresion-final-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+    "componentRegression": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter \"FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~RegistroRadicacionPolicyServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~RegistroRadicadoTareaWorkflowRepositoryTests\" --logger \"trx;LogFileName=rq28-regresion-componentes.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+    "placaRegression": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~ModalidadDocumental_DerivaVinculosValidadosSinUsarlosComoClaveDeConfiguracion|FullyQualifiedName~AltaRadicacionDatosInicialesTests\" --logger \"trx;LogFileName=rq28-campos-dinamicos-placa-corregida.trx\" --results-directory .tmp/scrum485-final-review/test-results --verbosity quiet",
+    "readability": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum485-final-review/readability-request.json -Verify",
+    "documentation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/documentation-local-command.ps1 -ConfigPath Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/documentation-local.json -ReportPath .tmp/scrum485-final-review/docs-final.json -Refresh"
+  },
+  "tests": [
+    {
+      "file": "rq28-campos-dinamicos-placa-corregida.trx",
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "notExecuted": 0,
+      "failures": [],
+      "omitted": [],
+      "artifact": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-campos-dinamicos-placa-corregida.trx",
+        "sha256": "93db466f2f96d663a36db4ff49534c8cfa1ce07479e1c7c41bc30ba00b2b1241"
+      },
+      "outcome": "passed_with_explicit_omissions"
+    },
+    {
+      "file": "rq28-campos-dinamicos-placa.trx",
+      "total": 26,
+      "passed": 25,
+      "failed": 1,
+      "notExecuted": 0,
+      "failures": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.AltaRadicacionDatosInicialesTests.MarcadorInicialDistingueModalidadDeEstadoWorkflow",
+          "reason": "Assert.Equal() Failure: Values differ\r\nExpected: 0\r\nActual:   4"
+        }
+      ],
+      "omitted": [],
+      "artifact": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-campos-dinamicos-placa.trx",
+        "sha256": "b894b07d9968f548d24dfead66c6406a3773e04124fbe0ed85bfd8f7b1f1fa70"
+      },
+      "outcome": "failed_attempt_superseded"
+    },
+    {
+      "file": "rq28-http-y-regresion-final-corregida.trx",
+      "total": 190,
+      "passed": 178,
+      "failed": 0,
+      "notExecuted": 12,
+      "failures": [],
+      "omitted": [
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_ConcurrenciaRecuperaUnaTareaSinEstadoDaNiSeleccion",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_SinRespuestaNoLaInventaYRechazaPropietarioAjeno",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadCombinadaSql_ConservaExpedienteYReferenciasYRevierteFalloQ04",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteSqlRealExigePoliticaBackendYConservaPersistenciaCanonica",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_FalloDaDespuesDelCommitWorkflowRecuperaLaMismaTarea"
+      ],
+      "artifact": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-http-y-regresion-final-corregida.trx",
+        "sha256": "6fba6b01d32a617be791ce80731ed4e5d16591cbe5276ecc5e11085b742f770b"
+      },
+      "outcome": "passed_with_explicit_omissions"
+    },
+    {
+      "file": "rq28-http-y-regresion-final.trx",
+      "total": 190,
+      "passed": 170,
+      "failed": 8,
+      "notExecuted": 12,
+      "failures": [
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: True, relacionados: True, moduloFuncional: 2, modalidadEsperada: 3)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3N:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 5 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: False, relacionados: True, moduloFuncional: 1, modalidadEsperada: 3)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3O:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 3 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: True, relacionados: True, moduloFuncional: 1, modalidadEsperada: 3)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3Q:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 3 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: True, relacionados: False, moduloFuncional: 2, modalidadEsperada: 2)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3M:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 2 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: False, relacionados: False, moduloFuncional: 1, modalidadEsperada: 1)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3L:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 3 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: True, relacionados: False, moduloFuncional: 1, modalidadEsperada: 2)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3K:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 5 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: False, relacionados: True, moduloFuncional: 2, modalidadEsperada: 3)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3P:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 2 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        },
+        {
+          "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(expediente: False, relacionados: False, moduloFuncional: 2, modalidadEsperada: 1)",
+          "reason": "Assert.Empty() Failure: Collection was not empty\r\nCollection: [LogEntry { Message = Radicacion RequestId 0HNPRJ5133I3J:00000001 Stage policy Operation resolver-respuesta-soporte ErrorCode RADICACION_SOPORTE_RESPUESTA_OMITIDA MetaStatus WARNING DurationMs 3 UsuarioId 10 IdPlantilla 100 IdTipoTramite 302 ConfiguredRequiresResponse True EffectiveRequiresResponse False, Exception = , Fields = System.Collections.Generic.Dictionary`2[System.String,System.Object] }]"
+        }
+      ],
+      "omitted": [
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteSqlRealExigePoliticaBackendYConservaPersistenciaCanonica",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ModalidadCombinadaSql_ConservaExpedienteYReferenciasYRevierteFalloQ04",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_SinRespuestaNoLaInventaYRechazaPropietarioAjeno",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_ConcurrenciaRecuperaUnaTareaSinEstadoDaNiSeleccion",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.TraspasoWorkflowSql_FalloDaDespuesDelCommitWorkflowRecuperaLaMismaTarea",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo",
+        "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento"
+      ],
+      "artifact": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-http-y-regresion-final.trx",
+        "sha256": "ed670fe265277e6f6e0c060fffbbb1cc3c4489bc2964edfaf3f1f9039ae85bb8"
+      },
+      "outcome": "failed_attempt_superseded"
+    },
+    {
+      "file": "rq28-regresion-componentes.trx",
+      "total": 100,
+      "passed": 100,
+      "failed": 0,
+      "notExecuted": 0,
+      "failures": [],
+      "omitted": [],
+      "artifact": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-regresion-componentes.trx",
+        "sha256": "52c3c56238d2331813fc3d8553fbe39675d51888f9ae5d83ccd9dedacc829f90"
+      },
+      "outcome": "passed_with_explicit_omissions"
+    }
+  ],
+  "counting": "Ejecuciones independientes: 178 aprobadas/12 omitidas, 100/0 y26/0. La matriz16 se solapa entre ejecuciones: no sumar como casos únicos. Los intentos fallidos se conservan y fueron reemplazados por las ejecuciones corregidas.",
+  "correctedExpectations": [
+    {
+      "case": "HTTP positivo",
+      "reason": "Soporte documental con requiere_respuesta1 emite la advertencia esperada; se exige su código/metaStatus en lugar de silencio."
+    },
+    {
+      "case": "MarcadorInicialDistingueModalidadDeEstadoWorkflow",
+      "reason": "La prueba antigua esperaba0; el flujo de traspaso ya implementado reserva Flag_Flow4 hasta confirmarlo en1. No se cambia producción."
+    },
+    {
+      "case": "Mermaid",
+      "reason": "Se reemplazó un punto y coma dentro de una nota por coma; parser y resolución estructural pasan."
+    }
+  ],
+  "contract": {
+    "successHttp": 200,
+    "serviceFailureHttp": 400,
+    "envelope": "success/message/data/errors/meta con serialización PropertyNamingPolicy=null",
+    "positiveMatrix": 8,
+    "combinedNegativeCases": 2,
+    "newPublicFields": false,
+    "requestShapeChanged": false,
+    "reactImplementation": false
+  },
+  "apiErrorScope": "Errores afectados de propietario, expediente, relacionados y diagnósticos del alta ya implementados; RQ-28 conserva esos contratos. No es una certificación de todas las ramas históricas del controller/servicio.",
+  "readability": {
+    "status": "passed",
+    "members": 132,
+    "findings": [],
+    "reusedReviews": 129,
+    "incrementalSemanticReviews": 3,
+    "workflowCompatibilityExceptionsSource": "openspec/changes/scrum-487-envio-inicial-radicacion-manual/architecture-review.json",
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-final.json",
+      "sha256": "56711b100817db6efdd2c9a1a188a5548d459796fd856a42b1c8aaeabe435d10"
+    },
+    "request": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-legibilidad-solicitud-final.json",
+      "sha256": "7b6282363054034f52690eb85e59a7a1731a7dca172ff49929d80e2a43a064a9"
+    }
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 517,
+    "files": 27,
+    "diagrams": 4,
+    "useCases": 11,
+    "fingerprint": "e697a759ba696a63ecc166753de246b9fe80ad080843205a6ab1cdde8b8cf3f7",
+    "sourceDigest": "d3074b4f1f6b988714ca78e110f492c351626f288637d832088588d8a0732504",
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-local-final.json",
+      "sha256": "0a3b46ec34ad29dcad0c7471c95446c1994f03eab7297204c01d55cbae212cb4"
+    },
+    "limits": [
+      "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+    ],
+    "reportPolicy": "El runner exige reporte/cache fuera de Docs; se ejecutó en .tmp y se archivó una copia del resultado, sin usarla como cache."
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "36704f47e65d2d70c337935728ebe59f6ce51af4a9692b52ba31f2b04936a63a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+      "sha256": "7dd3ed21b54e07cc0fb9337ee3184582d1e01921cd39ae85303d635d16b7ab82"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/PropietarioInicialRadicacionErrors.cs",
+      "sha256": "97930cc88540d33b5e524aee139093d12ba0af925bf7a61c6728b44daeb0627d"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+      "sha256": "dd5d10b868ed9765bab2792a6fe138592559380235adfe3e7e788d9bb25d65f1"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "b6b2bd1994482c7cc0ca1a68d70672c9877912da62d7eae0074ec5c442655a18"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+      "sha256": "9a6f2c01bf1a89d6d4be931abe58046ab4d1a26b26596e7fcb413e79ed59a5ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "e4550f8a96a60be67ae0b28ff351021b936113c062fed591658c491f6bac5ba1"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "41ce582075d55d96121301a72042bf66fe0e1c15064b1d4d6c1bd575d04bcf23"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+      "sha256": "cdb51cc5db309010aa49e29fea7d09648b40108bee1b048337331e56fad81910"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+      "sha256": "fd4ed0295add169ff870f4185a9cace00197584f66f81748c99522fc09fc0b9e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+      "sha256": "d21c38ea81a8d118281769e185621e44cbc2afc9c56415cc95fb8349548ad7f1"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+      "sha256": "ff84d6b365672d98d3eaf23e5fd1c8e19b43f21f09eb4c2d343b1100626f7f42"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+      "sha256": "d97ac196026743e224d1bc95050b12d41ede89be9f1f9dd1188cfff830db3adc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+      "sha256": "ce97ddd30cc21076fb7003b026f5fd446d87a22d81111ac399c820d9f5cef847"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+      "sha256": "d3453ae58eebbad9079fa511b4a9053ce565b9bc606452eae5b3b90d58706acc"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "712dbf1dda90116c95564683a76600675c2668f584d74803afa9419355059a7f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+      "sha256": "0144a7af6a0a9476389e810686650efb00f8ffd5ef9bdfbb90e35b50486eca22"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+      "sha256": "b9e7be8f0ee616aaa1f7d7e6b2f9382bea05bd52e0a02c00b1831a81950bb495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+      "sha256": "f6e4d4fc66544cb3263c8c4cca7ab0a62a40e6b9d7713a0fa335bb6e5405d331"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "1288883b8832f60a2766db4c409f004d8570c71b9d8d0a236ee4e3e7bae2aa1e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+      "sha256": "d9cb7e2408e481ca25680548c04b27e4e2ea788465d6a8ddad306cae060bcaf2"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "61915255b41e7189443f82b2225add7c160299e6dfef495b650deff10f26aa84"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+      "sha256": "9163b16c144c48022ba61c6e6bfd080cfa4ca3b50eabab64406fe80780ad9aee"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+      "sha256": "8d85485cdc966b5ce694203286a73b4d594fc82c1826903c669a997d12d24816"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/Grupo/GruposWorkflowR.cs",
+      "sha256": "56fc9d6ef4678507a5884af37925bc6c56581e09cbdeceb1a19a57d7f177675d"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+      "sha256": "60e7d2070c16efaeb2c737618f006c6eca415955bd6d37bdb88b3f0492963011"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+      "sha256": "d2adbea6c54050b7d1c0f7a0d225d1e9420589befa8ace8dad5ee2682e5eea3c"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+      "sha256": "eacb91c3d4ab14e70df54c4a41aacd70e25af510aa33261373900b5561d9d81e"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Configuracion/ConfiguracionPlantillaService.cs",
+      "sha256": "b6a27846f6e34a787a2456750a4fc5c7fb2301d6113ac0a49c11cf25b9b2050e"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Configuracion/ConfiguracionPlantillaRepository.cs",
+      "sha256": "bdc32aa512ad2e1f780e49d0f3b0af240b699811e0fe20d17ca9772228b495dd"
+    }
+  ],
+  "testsReviewed": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs",
+      "sha256": "6197537c8c41538006b18c90067f12556a3527ec6cb1f3c9a8d76e685940bb59"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs",
+      "sha256": "cafa2c015416fd4f618c140403fea47c468ad1489702efa4d778e2d3f8c161e6"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs",
+      "sha256": "0f4386d1ed8c795bacbf0f15c14e6c64a38a533cfda6faa98d7a066fadbc20a1"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs",
+      "sha256": "67b58bd5a11b487b61c09ed8b9021c0928fae120a3a285a3cfe4d37e696ae4a2"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs",
+      "sha256": "4c1aa0b6a50c55cd18d2d62f8a1cdd16d5a348b2684a22d0c1251d7d7ec0e37f"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs",
+      "sha256": "06268f3162c72e644c2f579009c8a5befc6b1ff8255590b0d7369d9999368f97"
+    }
+  ],
+  "consumerReadOnly": [
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/services/radicacionRegistro.service.ts",
+      "sha256": "67b5be730160aef33650d59553d8121d57013d78f28f6c485c67a5d0e076c418"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts",
+      "sha256": "ecc784c135e3df38197e15f4c83c972964aa0254791d928fed13f00eeac752ab"
+    },
+    {
+      "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/hooks/useRegistrarRadicacion.ts",
+      "sha256": "b09e0fde8b066593110c91d8c95f37fb6e50f5f43ebba14329089c07bd663190"
+    }
+  ],
+  "physicalTestsPreviouslyExecuted": {
+    "rerunDuringFinalReview": false,
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-retoma-backend-resumen.json",
+      "sha256": "a7856a192fdc5770dabb858341d2fe554890a9c69fad25b8ff3be1626e7d1a71"
+    },
+    "trx": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-mysql-local-30.trx",
+      "sha256": "48ebe01bcce10bd4d69b5de8a9f03b474427731084e4d476b168e52643180e31"
+    },
+    "note": "30 pruebas MySQL locales de la retoma, con esquemas propios. Se conserva su ejecución histórica; no se presenta como repetida hoy."
+  },
+  "businessE2E": {
+    "rerun": false,
+    "newRegistrations": 0,
+    "newBusinessCommands": 0,
+    "matrix": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-matriz-cuatro-casos.json",
+      "sha256": "118c0d64405e7d2432927648e2842a9a3b6643789fb98de5cfbad699636716cc"
+    },
+    "numbers": [
+      "2600456700135",
+      "2600456700136",
+      "2600456700137",
+      "2600456700138"
+    ],
+    "lastVerifiedState": 1,
+    "stateChangedBy": "usuario, verificado en SELECT en evidencias de cada caso"
+  },
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281"
+    }
+  ],
+  "committedImplementation": false,
+  "published": false,
+  "merged": false,
+  "jiraUpdated": false,
+  "remaining": [
+    "Negativos E2E de negocio específicos de RQ-28 y aceptación manual restante.",
+    "React30.8–30.11 sin autorización para implementación local.",
+    "Revisión global20.5/30.16 y commits por repositorio antes de publicación10.5/entrega10.6."
+  ],
+  "legacyFindingsOutsideErrorScope": [
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "reason": "La propagación antigua de configuración pierde meta y la captura genérica usa ex.Message."
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Configuracion/ConfiguracionPlantillaService.cs",
+      "reason": "El adaptador antiguo no preserva meta y utiliza mensajes de excepción sin una clasificación controlada."
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Configuracion/ConfiguracionPlantillaRepository.cs",
+      "reason": "Errores del proveedor/motor pueden llegar como texto libre. No fue migrado por el cambio de clave funcional."
+    }
+  ],
+  "limits": [
+    "HTTP con dobles no sustituye E2E con autenticación y tablas reales.",
+    "DOC y LEG no prueban exhaustividad conductual ni cero regresión universal.",
+    "Las omisiones de entorno y las dependencias/documentación de otros SCRUM no se declaran resueltas por estos resultados."
+  ]
+}

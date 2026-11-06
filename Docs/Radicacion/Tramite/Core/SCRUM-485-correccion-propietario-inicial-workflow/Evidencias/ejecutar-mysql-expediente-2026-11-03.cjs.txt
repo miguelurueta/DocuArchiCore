@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const home=path.resolve('.tmp/scrum485-expediente');
+const fase=process.argv.includes('--rojo')?'rojo':'verde';
+let connection;
+for(const name of ['appsettings.json','appsettings.Development.json']){
+ const text=fs.readFileSync(path.resolve('../DocuArchi.Api',name),'utf8');
+ const match=text.match(/"MySqlConnection_DA"\s*:\s*("(?:\\.|[^"\\])*")/);
+ if(match)connection=JSON.parse(match[1]);
+}
+if(!connection)throw Error('Configuracion privada no disponible');
+const resultName=fase+'-mysql.trx';
+const args=['test','tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj','--no-build','--no-restore','--filter','FullyQualifiedName~AltaRadicacionActivoUnicoMySqlTests|FullyQualifiedName~ExpedienteSqlReal|FullyQualifiedName~ExpedienteHttpProductionConSqlReal','--logger','trx;LogFileName='+resultName,'--results-directory',path.join(home,'resultados')];
+const out=cp.spawnSync('dotnet',args,{encoding:'utf8',windowsHide:true,timeout:180000,env:{...process.env,SCRUM485_LOCAL_MYSQL_CONNECTION_STRING:connection}});
+fs.writeFileSync(path.join(home,fase+'-mysql.log'),String(out.stdout||'')+'\n'+String(out.stderr||''));
+const trx=path.join(home,'resultados',resultName);
+let counters=null;
+if(fs.existsSync(trx)){const text=fs.readFileSync(trx,'utf8');const match=text.match(/<Counters\s+([^>]+)\/>/);if(match)counters=Object.fromEntries([...match[1].matchAll(/(\w+)="(\d+)"/g)].map(m=>[m[1],Number(m[2])]));}
+console.log(JSON.stringify({exitCode:out.status,timedOut:out.error?.code==='ETIMEDOUT',counters,scope:'MySQL actual, esquemas efimeros propios; sin Docker ni modificaciones de filas de negocio existentes.'}));
+process.exitCode=out.status??1;

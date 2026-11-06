@@ -1,0 +1,139 @@
+{
+  "issueKey": "SCRUM-485",
+  "task": "30.13",
+  "status": "technical_execution_complete_manual_acceptance_separate",
+  "recordedAtUtc": "2026-11-06T11:35:18.843Z",
+  "matrix": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-matriz-cuatro-casos.json",
+    "sha256": "118c0d64405e7d2432927648e2842a9a3b6643789fb98de5cfbad699636716cc"
+  },
+  "cases": [
+    {
+      "case": "nuevo",
+      "radicado": "2600456700135",
+      "documento": 1028,
+      "workflowTask": 1120,
+      "modality": 1,
+      "execution": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-nuevo.json",
+        "sha256": "fbaeb42765cf49f9357deeae76f732b0528b3a656ed26855202b5044ffbfbd78"
+      },
+      "guard": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-intencion-completada.json",
+        "sha256": "5c9b294e685ee588b49b37fa5f0a2fee2d503391980cc561852eec38fec96e06"
+      },
+      "authorization": {
+        "source": "Autorizacion de continuidad documentada en la intencion del primer caso"
+      },
+      "subsequentState": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-01-pendiente-verificado.json",
+        "sha256": "1b8282fa4b8e183b75a27de1cb1d07279888a505c5a28c4521a2c89f27f359e2"
+      },
+      "observedUserStatement": "enviada a pendiente",
+      "originalAcceptanceStatus": "automatic_passed_user_acceptance_pending",
+      "manualFinalApprovalInferred": false
+    },
+    {
+      "case": "anexo",
+      "radicado": "2600456700136",
+      "documento": 1029,
+      "workflowTask": 1121,
+      "modality": 2,
+      "execution": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-anexo.json",
+        "sha256": "68950904698fd7d8adfd8cb40c1201bb2be3ff351471a8c9a5be94c4db500bfd"
+      },
+      "guard": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-intencion-completada.json",
+        "sha256": "fc9fdb7df2f5a8807337a722c0e1c05206532a2a20378983663320a11fe14287"
+      },
+      "authorization": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-autorizacion.json",
+        "sha256": "cfd74c93d77e79b536e06398ab42b399f471ef6f280a0db498a9f304f6a59b31"
+      },
+      "subsequentState": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-02-pendiente-verificado.json",
+        "sha256": "d8d2797cc515a32f2e16db681cedfc83d87a5ee2462f81db3e14b07df6fe9fea"
+      },
+      "observedUserStatement": "enviado a pendiente",
+      "originalAcceptanceStatus": "automatic_passed_user_acceptance_pending",
+      "manualFinalApprovalInferred": false
+    },
+    {
+      "case": "relacionado",
+      "radicado": "2600456700137",
+      "documento": 1030,
+      "workflowTask": 1122,
+      "modality": 3,
+      "execution": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-relacionado.json",
+        "sha256": "6db912614a04c2884de80c26645334b23cd38757c405688ef98715a0d9f048d5"
+      },
+      "guard": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-intencion-completada.json",
+        "sha256": "18900fa28cd2b3157c83b7d58546b9ce5c790a77a3afbd5d75da087a4cbce2f0"
+      },
+      "authorization": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-autorizacion.json",
+        "sha256": "e89fa66b24a188290d0e9cb6ef8f582d17edf5b09b67940f110b7584cf1018ea"
+      },
+      "subsequentState": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-03-pendiente-verificado.json",
+        "sha256": "cc3d70da91c0b72e54fac67bc8325207ef001e127864b44c20d772089473f3a7"
+      },
+      "observedUserStatement": "lo envie a pendiente",
+      "originalAcceptanceStatus": "automatic_passed_user_acceptance_pending",
+      "manualFinalApprovalInferred": false
+    },
+    {
+      "case": "ambos",
+      "radicado": "2600456700138",
+      "documento": 1031,
+      "workflowTask": 1123,
+      "modality": 3,
+      "execution": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-ambos.json",
+        "sha256": "b0ac6ff2b58653f574d366a16a8412794abc0f575beaa641d0fba36a212a1e7f"
+      },
+      "guard": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-intencion-completada.json",
+        "sha256": "ee0156e5ba152feb5565bfcedc15257982bdf584092df402cdf6cea2e0a99f2f"
+      },
+      "authorization": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-autorizacion.json",
+        "sha256": "3fcaa2a981872d6b252c7dd61e0a7e5f7d3bc0b4b790fec913ab47315581fb2f"
+      },
+      "subsequentState": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-04-pendiente-verificado.json",
+        "sha256": "8fa90bf9d9a239f21d022f1cb244348a145ff289adc7bf07040a5b2a3114b153"
+      },
+      "observedUserStatement": "enviado a pendiente",
+      "originalAcceptanceStatus": "automatic_passed_user_acceptance_pending",
+      "manualFinalApprovalInferred": false
+    }
+  ],
+  "negativeMatrix": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-negativos-matriz-resumen.json",
+    "sha256": "52f29475f03256cd97062058d672785177675a34e8ad4cde315c611722042926"
+  },
+  "previousRequiredRejection": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-e2e-negativa-expediente-resumen.json",
+    "sha256": "04085f7c765a10a1ac897f3aa5656fc463797b513c80fa1c495ba179e2aa3cdc"
+  },
+  "inactiveHttpSql": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-expediente-inactivo-http-sql.json",
+    "sha256": "1c232d21fc60bf2d8122b518ce1af0274fa02d518c08dd9f48ed651f9f729278"
+  },
+  "externalFrontendConfirmation": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-frontend-cierre-externo-usuario.json",
+    "sha256": "2b35a863c284828d8307bf3556e9007376614cec6022a73a25429b852d0c3587"
+  },
+  "completionReason": "Ejecutar y registrar las cuatro combinaciones autorizadas y negativos con contadores/referencias conservados satisface el paso tecnico30.13. La aceptacion manual se registra aparte; el cierre funcional integrado permanece en20.5. No se reescriben informes originales ni se infiere aprobacion humana o UI.",
+  "unexecuted": [
+    "E2E inactivo con datos de negocio actuales: sin fixture; comprobacion HTTP/SQL aislada separada.",
+    "Navegador/UI no ejecutados por este coordinador."
+  ],
+  "newBusinessWrites": 0,
+  "repeatedRegistrations": 0,
+  "publicationApproved": false
+}

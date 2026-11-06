@@ -1,0 +1,32 @@
+{
+  "status": "passed_explicit_candidate_scopes",
+  "reports": {
+    "485": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-candidato-compatible.json",
+      "sha256": "b227305dc1a434cc98f77ab2b2389cd6ab49e26d1fc0f29acd2d96fd4db6ded2"
+    },
+    "487": {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-487-envio-inicial-radicacion-manual/Evidencias/compatibilidad485-documentacion-candidato.json",
+      "sha256": "d0b33fa557cbffc55d7865ab0de758ac374284b5276d9881a35158c787ed123d"
+    }
+  },
+  "repoMap": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-candidato-repo-map.json",
+    "sha256": "d4aa4a10013e8020c233a7bce5f347ad9f3615740cd29fd05f90a29d8e0e70d3"
+  },
+  "primary487Attempt": {
+    "status": "failed",
+    "reviewedAtUtc": "2026-11-06T12:25:52.713Z",
+    "cached": false,
+    "findings": [
+      "DOC_PATH: .tmp/scrum487-doc-references/aspnetcorev2_inprocess.dll: archivo/directorio ausente"
+    ],
+    "reportPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\documentacion-compatible487.json"
+  },
+  "context": "Primary contracts preserved. Candidate-specific review digests bind rebuilt references and exact clone sources. Exports are not validation passes. Primary487 missing-reference attempt retained; no writes to sibling primary repositories.",
+  "primary485ReportPendingRefresh": false,
+  "primary485": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/rq28-documentacion-primaria-compatible-final.json",
+    "sha256": "e83d157e7ccb275daa25f462f775ca2769390760542f4582be8d8475e4a90926"
+  }
+}

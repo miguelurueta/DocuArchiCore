@@ -1,0 +1,2771 @@
+diff --git a/tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs b/tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs
+index a5bc9b4f..f4c99da7 100644
+--- a/tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/FechaLimiteRespuestaServiceTests.cs
+@@ -44,7 +44,7 @@ public class FechaLimiteRespuestaServiceTests
+                 errors = []
+             });
+ 
+-        var holiday = NextWeekday(DateTime.Today.AddDays(1));
++        var holiday = new DateTime(2026, 11, 2);
+         feriadosRepo
+             .Setup(r => r.SolicitaListaDiasFeriados("DA"))
+             .ReturnsAsync(new AppResponses<List<string>>
+@@ -62,7 +62,7 @@ public class FechaLimiteRespuestaServiceTests
+             feriadosRepo.Object,
+             mapper.Object);
+ 
+-        var result = await service.SolicitaFechaLimiteRespuesta(200, "DA");
++        var result = await service.SolicitaFechaLimiteRespuesta(200, "DA", new DateTime(2026, 11, 1));
+ 
+         Assert.True(result.success);
+         Assert.Equal("OK", result.message);
+@@ -71,8 +71,7 @@ public class FechaLimiteRespuestaServiceTests
+         Assert.Equal(100, result.data.IdPlantilla);
+         Assert.Equal(3, result.data.DiasVencimiento);
+ 
+-        var expected = CalculateBusinessDueDate(DateTime.Today, 3, [holiday]);
+-        Assert.Equal(expected.ToString("yyyy-MM-dd"), result.data.FechaLimiteRespuesta);
++        Assert.Equal("2026-11-06", result.data.FechaLimiteRespuesta);
+     }
+ 
+     [Fact]
+@@ -245,6 +244,29 @@ public class FechaLimiteRespuestaServiceTests
+             e => e.Message.Contains("fallo simulado", StringComparison.OrdinalIgnoreCase));
+     }
+ 
++    [Theory]
++    [InlineData("2026-11-01", 1, null, "2026-11-03")]
++    [InlineData("2026-10-31", 1, null, "2026-11-03")]
++    [InlineData("2026-07-16", 1, null, "2026-07-17")]
++    [InlineData("2026-07-17", 1, null, "2026-07-20")]
++    [InlineData("2026-07-17", 1, "2026-07-20", "2026-07-21")]
++    [InlineData("2026-11-02", 1, "2026-11-02", "2026-11-04")]
++    [InlineData("2026-12-31", 1, "2027-01-01", "2027-01-04")]
++    public async Task VencimientoUsaReglaLaboralConEntradasExplicitas(string inicio,int dias,string? feriado,string esperado)
++    {
++        var plantilla=new Mock<ISystemPlantillaRadicadoR>();
++        plantilla.Setup(r=>r.SolicitaEstructuraPlantillaRadicacionDefault("DA")).ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
++        {success=true,data=new(){id_Plantilla=100,Nombre_Plantilla_Radicado="PRUEBA",Tipo_Plantilla="PRUEBA"}});
++        var vencimiento=new Mock<ITotalDiasVencimientoTramiteRepository>();
++        vencimiento.Setup(r=>r.SolicitaTotalDiasVencimientoTramite(100,200,"DA")).ReturnsAsync(new AppResponses<int>{success=true,data=dias});
++        var feriados=new Mock<IListaDiasFeriadosTramiteRepository>();
++        feriados.Setup(r=>r.SolicitaListaDiasFeriados("DA")).ReturnsAsync(new AppResponses<List<string>>{success=true,data=feriado==null?[]:[feriado]});
++        var servicio=new FechaLimiteRespuestaService(plantilla.Object,vencimiento.Object,feriados.Object,BuildMapper().Object);
++        var resultado=await servicio.SolicitaFechaLimiteRespuesta(200,"DA",DateTime.Parse(inicio));
++        Assert.True(resultado.success);
++        Assert.Equal(esperado,resultado.data.FechaLimiteRespuesta);
++    }
++
+     private static Mock<AutoMapper.IMapper> BuildMapper()
+     {
+         var mapper = new Mock<AutoMapper.IMapper>();
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs
+new file mode 100644
+index 00000000..4a3f8618
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionActivoUnicoMySqlTests.cs
+@@ -0,0 +1,427 @@
++﻿using System.Data;
++using Dapper;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Models.Models.Radicacion.TipoTramite;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
++using Moq;
++using MySql.Data.MySqlClient;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed class BaseLocalRadicacionFactAttribute : FactAttribute
++{
++    public BaseLocalRadicacionFactAttribute()
++    {
++        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SCRUM485_LOCAL_MYSQL_CONNECTION_STRING")))
++            Skip = "Requiere conexión local privada configurada explícitamente para el fixture aislado SCRUM-485; no utiliza Docker.";
++    }
++}
++
++public sealed class AltaRadicacionActivoUnicoMySqlTests
++{
++    [BaseLocalRadicacionFact]
++    public async Task DosAltasConcurrentesDelMismoContextoCreanUnSoloActivoYConsecutivo()
++    {
++        await using var fixture = await Fixture.CrearAsync();
++        var resultados = await Task.WhenAll(fixture.RadicarAsync(55, 100), fixture.RadicarAsync(55, 100));
++        Assert.Single(resultados.Where(r => r.success));
++        var rechazo = Assert.Single(resultados.Where(r => !r.success));
++        Assert.Equal("RADICACION_REGISTRO_ACTIVE_EXISTS", rechazo.errors.OfType<AppError>().Single().Code);
++        Assert.Equal(1, await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++        Assert.Equal(1, await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++        Assert.Equal(1, await fixture.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task AltaYTomaConcurrentesNoActivanDosEstadosDelMismoRadicador()
++    {
++        await using var fixture = await Fixture.CrearAsync();
++        await fixture.InsertarPendienteAsync(1,55,100);
++        var alta = fixture.RadicarAsync(55,100);
++        var toma = fixture.TomarAsync(1,55,100);
++        await Task.WhenAll(alta,toma);
++        Assert.Equal(1,(alta.Result.success?1:0)+(toma.Result.success&&toma.Result.data==1?1:0));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task DosTomasConcurrentesConservanUnActivoYElOtroPendiente()
++    {
++        await using var fixture = await Fixture.CrearAsync();
++        await fixture.InsertarPendienteAsync(1,55,100);
++        await fixture.InsertarPendienteAsync(2,55,100);
++        var resultados=await Task.WhenAll(fixture.TomarAsync(1,55,100),fixture.TomarAsync(2,55,100));
++        Assert.Single(resultados.Where(r=>r.success&&r.data==1));
++        Assert.Single(resultados.Where(r=>!r.success));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=1"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task ContextosDistintosNoSeRechazanPorUnActivoAjeno()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        Assert.True((await fixture.RadicarAsync(55,100)).success);
++        Assert.True((await fixture.RadicarAsync(56,100)).success);
++        Assert.True((await fixture.RadicarAsync(55,200)).success);
++        Assert.Equal(3,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task AltasConcurrentesEnPlantillasDistintasConservanAmbosContextos()
++    {
++        for(var intento=0;intento<4;intento++)
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            var resultados=await Task.WhenAll(fixture.RadicarAsync(55,100),fixture.RadicarAsync(55,200));
++            Assert.All(resultados,r=>Assert.True(r.success,string.Join(",",r.errors.OfType<AppError>().Select(e=>e.Code))+" "+string.Join(",",fixture.Diagnosticos)));
++            Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task TomasConcurrentesDeContextosDistintosNoSeRechazanEntreSi()
++    {
++        for(var intento=0;intento<4;intento++)
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            await fixture.InsertarPendienteAsync(1,55,100);await fixture.InsertarPendienteAsync(2,56,200);
++            var resultados=await Task.WhenAll(fixture.TomarAsync(1,55,100),fixture.TomarAsync(2,56,200));
++            Assert.All(resultados,r=>Assert.True(r.success&&r.data==1));
++            Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoConfirmadoActualizaMarcadorUnaVezSinTerminarRadicacion()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);
++        Assert.True(alta.success);
++        await fixture.PrepararVinculoAsync(alta.data.ConsecutivoRadicado);
++        Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        var vinculo=await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999);
++        Assert.True(vinculo.success);
++        Assert.Equal(7,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(9999,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++        Assert.True((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task MarcadorIncompatibleRevierteVinculosDaYRespuesta()
++    {
++        await using var fixture=await Fixture.CrearAsync();var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++        await fixture.PrepararVinculoAsync(alta.data.ConsecutivoRadicado);
++        await fixture.Db.ExecuteAsync("UPDATE plantilla_prueba SET Flag_Flow=5");
++        var vinculo=await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999);
++        Assert.False(vinculo.success);
++        Assert.Equal(5,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COALESCE(ID_TAREA_WF,0) FROM ra_respuesta_radicado"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoSinRespuestaOpcionalConfirmaEstadoYPlantillaYAdmiteReintento()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++        await fixture.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2,requiere_respuesta=0");
++        var estado=alta.data.ReturnRegistraRadicacion.IdEstadoRadicado;
++        for(var intento=0;intento<2;intento++)
++            Assert.True((await fixture.VincularAsync(estado,alta.data.ConsecutivoRadicado,9999)).success);
++        Assert.Equal(9999,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(7,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoSinRespuestaRechazaObligatoriaNulaYValoresDesconocidos()
++    {
++        foreach(int? requiere in new int?[]{1,null,-1,2})
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++            await fixture.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2,requiere_respuesta=@requiere",new{requiere});
++            Assert.False((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++            Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoSinRespuestaRechazaConfiguracionAusenteODeOtraPlantilla()
++    {
++        foreach(var operacion in new[]{"DELETE FROM tipo_doc_entrante","UPDATE tipo_doc_entrante SET system_plantilla_radicado_id_plantilla=200"})
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++            await fixture.Db.ExecuteAsync(operacion);
++            Assert.False((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++            Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoOpcionalConRespuestaExistenteConservaValidacionesDeDuplicidadYCruce()
++    {
++        foreach(var caso in new[]{"duplicada","otra-tarea","otra-ruta"})
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++            await fixture.PrepararVinculoAsync(alta.data.ConsecutivoRadicado);
++            if(caso=="duplicada")await fixture.Db.ExecuteAsync("INSERT INTO ra_respuesta_radicado(RADICADO) VALUES(@radicado)",new{radicado=alta.data.ConsecutivoRadicado});
++            else await fixture.Db.ExecuteAsync(caso=="otra-tarea"?"UPDATE ra_respuesta_radicado SET ID_TAREA_WF=8888":"UPDATE ra_respuesta_radicado SET ID_RUTA_WF=8");
++            Assert.False((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++            Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoConRespuestaValidaNoConsultaObligatoriedadAdicional()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++        await fixture.PrepararVinculoAsync(alta.data.ConsecutivoRadicado);
++        await fixture.Db.ExecuteAsync("ALTER TABLE tipo_doc_entrante DROP COLUMN requiere_respuesta");
++        Assert.True((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++        Assert.Equal(9999,await fixture.Db.ExecuteScalarAsync<int>("SELECT ID_TAREA_WF FROM ra_respuesta_radicado"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task VinculoSinRespuestaRevierteCuandoElMarcadorDePlantillaEsIncompatible()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++        await fixture.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2; UPDATE plantilla_prueba SET Flag_Flow=5");
++        Assert.False((await fixture.VincularAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999)).success);
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(5,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task FalloConsultaObligatoriedadConservaCausaYRevierteVinculoSinRespuesta()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var alta=await fixture.RadicarAsync(55,100,moduloEnvio:2);Assert.True(alta.success);
++        await fixture.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2; ALTER TABLE tipo_doc_entrante DROP COLUMN requiere_respuesta");
++        var diagnostico=new DatabaseOperationDiagnostics();
++        var respuesta=await fixture.VincularConDiagnosticoAsync(alta.data.ReturnRegistraRadicacion.IdEstadoRadicado,alta.data.ConsecutivoRadicado,9999,diagnostico);
++        Assert.False(respuesta.success);
++        Assert.True(diagnostico.Failed);
++        Assert.IsType<MySqlException>(diagnostico.Cause);
++        Assert.DoesNotContain("requiere_respuesta",System.Text.Json.JsonSerializer.Serialize(respuesta));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT id_tarea_workflow FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(2,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task AuditoriaCompletaPersisteDestinatarioExternoIndicadorYDescripcion()
++    {
++        await using var fixture=await Fixture.CrearAsync();var alta=await fixture.RadicarAsync(55,100,true,moduloEnvio:2);Assert.True(alta.success);
++        Assert.Equal("PRUEBA",await fixture.Db.ExecuteScalarAsync<string>("SELECT DESTINATARIO FROM ra_respuesta_radicado"));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT TIPO_RESPUESTA_ELAB_USUARIO FROM ra_respuesta_radicado"));
++        Assert.Equal("RADICA SOLICITUD DE RESPUESTA",await fixture.Db.ExecuteScalarAsync<string>("SELECT desc_op FROM ra_log_respuesta_radicado"));
++        var campos=await fixture.Db.ExecuteScalarAsync<string>("SELECT CAMPOS FROM ra_log_respuesta_radicado");Assert.Contains(alta.data.ConsecutivoRadicado,campos);
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task AuditoriaNoDisponibleRevierteTodasLasEscriturasDa()
++    {
++        await using var fixture=await Fixture.CrearAsync();await fixture.Db.ExecuteAsync("DROP TABLE ra_log_respuesta_radicado");
++        var alta=await fixture.RadicarAsync(55,100,true,moduloEnvio:2);Assert.False(alta.success);
++        Assert.Equal("RAD_TXN_Q07",alta.errors.OfType<AppError>().Single().Code);
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        foreach(var tabla in new[]{"plantilla_prueba","ra_registro_general_radicacion","ra_respuesta_radicado","ra_rad_estados_modulo_radicacion"})
++            Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM `{tabla}`"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task FalloQ03RevierteConsecutivoYLiberaLaExclusion()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        await fixture.Db.ExecuteAsync("ALTER TABLE plantilla_prueba RENAME TO plantilla_retenida");
++        var resultado=await fixture.RadicarAsync(55,100);
++        Assert.False(resultado.success);
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++        await fixture.Db.ExecuteAsync("ALTER TABLE plantilla_retenida RENAME TO plantilla_prueba");
++        Assert.True((await fixture.RadicarAsync(55,100)).success);
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task PoliticaRealConservaModalidadesYFallbackYPreparaSoporteSinRespuesta()
++    {
++        foreach(var caso in new[]{(Modulo:1,Requiere:true,Respuestas:1,Estados:0,Marcador:4),(1,false,0,0,4),(2,true,1,1,2),(2,false,0,1,2),(3,true,0,1,7),(3,false,0,1,7),(0,true,1,1,2)})
++        {
++            await using var fixture=await Fixture.CrearAsync();
++            await fixture.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=@modulo,requiere_respuesta=@requiere",new{modulo=caso.Item1,requiere=caso.Item2?1:0});
++            var alta=await fixture.RadicarAsync(55,100,caso.Item2,caso.Item1);Assert.True(alta.success);
++            Assert.Equal(caso.Item3,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++            Assert.Equal(caso.Item3,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++            Assert.Equal(caso.Item4,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(caso.Item5,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++            Assert.Equal(caso.Item4>0,alta.data.ReturnRegistraRadicacion.IdEstadoRadicado>0);
++            Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task SoporteNoConsultaTablasDeSolicitudNiAuditoriaAunqueRequieraRespuesta()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        await fixture.Db.ExecuteAsync("DROP TABLE ra_respuesta_radicado; DROP TABLE ra_log_respuesta_radicado");
++        var alta=await fixture.RadicarAsync(55,100,true);Assert.True(alta.success);
++        Assert.Equal(7,await fixture.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task FalloQ08DeSoporteRevierteMarcadorConsecutivoYPreparacionCompleta()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        await fixture.Db.ExecuteAsync("INSERT INTO ra_rad_estados_modulo_radicacion(id_estado_radicado,system_plantilla_radicado_id_Plantilla,id_usuario_radicado,estado,id_tarea_workflow) VALUES(900,100,55,1,0); ALTER TABLE ra_rad_estados_modulo_radicacion ADD UNIQUE KEY fixture_actor(id_usuario_radicado)");
++        var alta=await fixture.RadicarAsync(55,100,true);Assert.False(alta.success);
++        Assert.Equal("RAD_TXN_Q08",alta.errors.OfType<AppError>().Single().Code);
++        foreach(var tabla in new[]{"plantilla_prueba","ra_registro_general_radicacion","ra_respuesta_radicado","ra_log_respuesta_radicado"})
++            Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM "+tabla));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task SoportesConcurrentesSinRespuestaConservanExclusionDeActivo()
++    {
++        await using var fixture=await Fixture.CrearAsync();
++        var resultados=await Task.WhenAll(fixture.RadicarAsync(55,100,true),fixture.RadicarAsync(55,100,true));
++        Assert.Single(resultados.Where(r=>r.success));
++        Assert.Equal("RADICACION_REGISTRO_ACTIVE_EXISTS",resultados.Single(r=>!r.success).errors.OfType<AppError>().Single().Code);
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++        Assert.Equal(1,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion WHERE estado=0"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++        Assert.Equal(0,await fixture.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++    }
++
++    internal sealed class Fixture : IAsyncDisposable
++    {
++        private readonly string nombre;
++        private readonly string administracion;
++        private readonly FabricaLocal factory;
++        internal readonly System.Collections.Concurrent.ConcurrentQueue<string> Diagnosticos=new();
++        internal IDbConnectionFactory Fabrica => factory;
++        internal MySqlConnection Db {get;}
++        private Fixture(string nombre,string administracion,FabricaLocal factory,MySqlConnection db)
++        {this.nombre=nombre;this.administracion=administracion;this.factory=factory;Db=db;}
++
++        internal static async Task<Fixture> CrearAsync()
++        {
++            var original=Environment.GetEnvironmentVariable("SCRUM485_LOCAL_MYSQL_CONNECTION_STRING")
++                ??throw new InvalidOperationException("Conexión privada no configurada para esta prueba local.");
++            var nombre="scrum485_activos_"+Guid.NewGuid().ToString("N");
++            var admin=new MySqlConnectionStringBuilder(original){Pooling=false,Database=""}.ConnectionString;
++            await using(var conexion=new MySqlConnection(admin))
++            {await conexion.OpenAsync();await conexion.ExecuteAsync($"CREATE DATABASE `{nombre}` CHARACTER SET latin1");}
++            var datos=new MySqlConnectionStringBuilder(original){Pooling=false,Database=nombre}.ConnectionString;
++            var db=new MySqlConnection(datos);await db.OpenAsync();
++            var fixture=new Fixture(nombre,admin,new FabricaLocal(datos),db);
++            try
++            {
++                await db.ExecuteAsync("""
++                    CREATE TABLE system_plantilla_radicado(id_Plantilla INT PRIMARY KEY,Consecutivo_Rad INT DEFAULT 0,Consecutivo_CodBarra INT DEFAULT 0,Nombre_Plantilla_Radicado VARCHAR(100)) ENGINE=InnoDB;
++                    INSERT INTO system_plantilla_radicado(id_Plantilla,Nombre_Plantilla_Radicado) VALUES(100,'plantilla_prueba'),(200,'plantilla_prueba');
++                    CREATE TABLE tipo_doc_entrante(id_Tipo_Doc_Entrante INT PRIMARY KEY,system_plantilla_radicado_id_plantilla INT,util_tipo_modulo_envio INT,requiere_respuesta INT NULL) ENGINE=InnoDB;
++                    INSERT INTO tipo_doc_entrante VALUES(302,100,3,0);
++                    CREATE TABLE system_plantilla_consecutivo_radicado(Consecutivo_Rad INT,Consecutivo_CodBarra INT) ENGINE=InnoDB;
++                    INSERT INTO system_plantilla_consecutivo_radicado VALUES(0,0);
++                    """);
++                var parametros=Parametros();var solicitud=Solicitud(100);
++                var plantilla=new RegistroPlantillaBuilder().ConstruirRegistroPlantilla(solicitud,[],parametros,55,"RAD-1","COD-1");
++                await CrearTablaAsync(db,"plantilla_prueba","id_Radicado",plantilla.Columns.Select(c=>(c,plantilla.Parameters.Get<object>(c))));
++                await CrearTablaAsync(db,"ra_registro_general_radicacion","fixture_id",new RegistroGeneralBuilder().ConstruirRegistroGeneral(100,1,"plantilla_prueba","RAD-1","COD-1").Campos.Select(c=>(c.Candidatos[0],c.Valor)));
++                await CrearTablaAsync(db,"ra_respuesta_radicado","ID_RESPUESTA_RADICADO",new RegistroSolicitudRespuestaBuilder().ConstruirSolicitudRespuesta(solicitud,parametros,55,10,1,"RAD-1").Campos.Select(c=>(c.Candidatos[0],c.Valor)).Concat(new[]{("ID_TAREA_WF",(object?)0),("ID_RUTA_WF",(object?)0)}));
++                await CrearTablaAsync(db,"ra_log_respuesta_radicado","fixture_id",new RegistroLogRespuestalBuilder().ConstruirAuditoriaInicialRespuesta(1,55,10,"127.0.0.1","RADICACION","prueba").Campos.Select(c=>(c.Candidatos[0],c.Valor)));
++                await CrearTablaAsync(db,"ra_rad_estados_modulo_radicacion","id_estado_radicado",new RegistroEstadoIniciallBuilder().ConstruirEstadoInicialRadicacion(solicitud,parametros,new(){Nombre_Plantilla_Radicado="plantilla_prueba",Tipo_Plantilla="PRUEBA"},55,1,1,"RAD-1").Campos.Select(c=>(c.Candidatos[0],c.Valor)));
++                return fixture;
++            }
++            catch {await fixture.DisposeAsync();throw;}
++        }
++
++        internal async Task<AppResponses<RegistrarRadicacionEntranteResponseDto>> RadicarAsync(int radicador,int plantilla,bool requiereRespuesta=false,int moduloEnvio=3)
++        {
++            var diagnostico=new DatabaseOperationDiagnostics();
++            var resultado=await new RegistrarRadicacionEntranteRepository(factory).RegistrarRadicacionEntranteConDiagnosticoAsync(Solicitud(plantilla),radicador,10,"DA","127.0.0.1",3,"RADICACION",
++                new SystemPlantillaRadicado{id_Plantilla=plantilla,Nombre_Plantilla_Radicado="plantilla_prueba",Tipo_Plantilla="PRUEBA"},[],Parametros(),
++                new TipoDocEntrante{id_Tipo_Doc_Entrante=302,Descripcion_Doc="PRUEBA",system_plantilla_radicado_id_plantilla=plantilla,util_tipo_modulo_envio=moduloEnvio,requiere_respuesta=requiereRespuesta?1:0,flow_tipo=0},diagnostico);
++            for(var causa=diagnostico.Cause;causa!=null;causa=causa.InnerException)
++                if(causa is MySqlException mysql)
++                {
++                    Diagnosticos.Enqueue(diagnostico.Operation+":"+mysql.Number);
++                    if(mysql.Number==1213)
++                    {
++                        try
++                        {
++                            var informacion=(IDictionary<string,object>)await Db.QuerySingleAsync("SHOW ENGINE INNODB STATUS");
++                            var texto=(string)informacion["Status"];
++                            var seccion=System.Text.RegularExpressions.Regex.Match(texto,"LATEST DETECTED DEADLOCK([\\s\\S]*?)TRANSACTIONS").Value;
++                            if(seccion.Contains(nombre,StringComparison.Ordinal))
++                            {
++                                var recursos=System.Text.RegularExpressions.Regex.Matches(seccion,@"index `([^`]+)` of table `[^`]+`\.`([^`]+)`[^\r\n]*lock_mode ([^\r\n]+)")
++                                    .Select(m=>m.Groups[2].Value+":"+m.Groups[1].Value+":"+m.Groups[3].Value);
++                                Diagnosticos.Enqueue("recursos="+string.Join("/",recursos));
++                                var consultas=seccion.Split('\n').Where(l=>l.TrimStart().StartsWith("SELECT",StringComparison.Ordinal)||l.TrimStart().StartsWith("UPDATE",StringComparison.Ordinal)||l.TrimStart().StartsWith("INSERT",StringComparison.Ordinal))
++                                    .Select(l=>System.Text.RegularExpressions.Regex.Replace(l,"'[^']*'","?"));
++                                Diagnosticos.Enqueue("operaciones="+string.Join("/",consultas));
++                            }
++                        }
++                        catch {Diagnosticos.Enqueue("reporte-de-bloqueo-no-disponible");}
++                    }
++                }
++            return resultado;
++        }
++        internal Task PrepararVinculoAsync(string radicado)=>Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2; INSERT INTO ra_respuesta_radicado(RADICADO) VALUES(@radicado)",new{radicado});
++        internal Task<AppResponses<bool>> VincularAsync(long estado,string radicado,long tarea)=>new RaRadEstadosModuloRadicacionR(Mock.Of<MiApp.Repository.DataAccess.IDapperCrudEngine>(),factory).ActualizaVinculosWorkflowRadicacion("DA",estado,radicado,0,9,tarea);
++        internal Task<AppResponses<bool>> VincularConDiagnosticoAsync(long estado,string radicado,long tarea,DatabaseOperationDiagnostics diagnostico)=>new RaRadEstadosModuloRadicacionR(Mock.Of<MiApp.Repository.DataAccess.IDapperCrudEngine>(),factory).ConfirmarVinculoWorkflowRadicacionAsync("DA",estado,radicado,0,9,tarea,diagnostico);
++        internal Task<AppResponses<int>> TomarAsync(long estado,int radicador,int plantilla)
++            =>new TomarRadicadoPendienteRepository(Mock.Of<MiApp.Repository.DataAccess.IDapperCrudEngine>(),factory).TomaPendiente(estado,plantilla,radicador,null,"DA");
++        internal Task InsertarPendienteAsync(long estado,int radicador,int plantilla)=>Db.ExecuteAsync("""
++            INSERT INTO ra_rad_estados_modulo_radicacion(id_estado_radicado,system_plantilla_radicado_id_Plantilla,id_usuario_radicado,estado,id_tarea_workflow)
++            VALUES(@estado,@plantilla,@radicador,1,777)
++            """,new{estado,plantilla,radicador});
++
++        private static RegistrarRadicacionEntranteRequestDto Solicitud(int plantilla)=>new()
++        {IdPlantilla=plantilla,TipoRadicado=new(){IdTipoRadicado=1,TipoRadicacion="EXTERNA"},TipoPlantillaRadicado=new(){IdTipoPlantillaRdicado=1},Tipo_tramite=new(){tipo_doc_entrante=302},Remitente=new(){Nombre="PRUEBA"},Destinatario=new(){id_Remit_Dest_Int=33}};
++        private static ParametrosRadicadosDto Parametros()=>new(){TipoDocEntrante=new(){IdTipoDocEntrante=302,RequiereRespuesta=0,FlowTipo=0},RemitDestInterno=new(){Login_Usuario="prueba"}};
++        private static async Task CrearTablaAsync(MySqlConnection db,string tabla,string identidad,IEnumerable<(string Campo,object? Valor)> campos)
++        {
++            var columnas=campos.GroupBy(c=>c.Campo,StringComparer.OrdinalIgnoreCase).Select(g=>g.First()).Where(c=>!string.Equals(c.Campo,identidad,StringComparison.OrdinalIgnoreCase));
++            var definiciones=columnas.Select(c=>$"`{c.Campo}` "+(c.Valor is DateTime?"DATETIME NULL":c.Valor is int or long or uint?"BIGINT NULL":"TEXT NULL"));
++            await db.ExecuteAsync($"CREATE TABLE `{tabla}` (`{identidad}` BIGINT PRIMARY KEY AUTO_INCREMENT,"+string.Join(",",definiciones)+") ENGINE=InnoDB");
++        }
++        public async ValueTask DisposeAsync()
++        {
++            await Db.DisposeAsync();
++            if(!System.Text.RegularExpressions.Regex.IsMatch(nombre,"^scrum485_activos_[a-f0-9]{32}$"))throw new InvalidOperationException("Limpieza fuera del fixture propio rechazada.");
++            await using var conexion=new MySqlConnection(administracion);await conexion.OpenAsync();await conexion.ExecuteAsync($"DROP DATABASE `{nombre}`");
++        }
++    }
++
++    private sealed class FabricaLocal(string conexion) : IDbConnectionFactory
++    {
++        public IDbConnection GetOpenConnection(string? alias=null){var db=new MySqlConnection(conexion);db.Open();return db;}
++        public async Task<IDbConnection> GetOpenConnectionAsync(string? alias=null){var db=new MySqlConnection(conexion);await db.OpenAsync();return db;}
++        public string ProviderBsd()=>"MySQL";
++        public IEnumerable<string> GetAvailableAliases()=>["DA"];
++    }
++}
++
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs
+new file mode 100644
+index 00000000..c8b9b25d
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionDatosInicialesTests.cs
+@@ -0,0 +1,158 @@
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed class AltaRadicacionDatosInicialesTests
++{
++    [Theory]
++    [InlineData(1)]
++    [InlineData(2)]
++    public void CampoPlacaConfiguradoConservaValorSinDependerDeClasificacionNiModalidad(int internaExterna)
++    {
++        foreach (var modalidadDocumental in new[] { 1, 2, 3 })
++        foreach (var moduloEnvio in new[] { 1, 2, 3 })
++        {
++            var solicitud = Solicitud();
++            solicitud.TipoRadicado.IdTipoRadicado = internaExterna;
++            solicitud.TipoRadicado.TipoRadicacion = internaExterna == 1 ? "EXTERNA" : "INTERNA";
++            solicitud.TipoPlantillaRadicado.IdTipoPlantillaRdicado = modalidadDocumental;
++            solicitud.Campos.Add(new() { NombreCampo = "PLACA", Valor = "ABC123" });
++            var parametros = Parametros(1);
++            parametros.TipoDocEntrante.ExtraParametros["TipoModuloEnvioCanonico"] = moduloEnvio;
++            parametros.TipoDocEntrante.ExtraParametros["TipoModuloEnvioBackend"] = moduloEnvio;
++            var campo = new DetallePlantillaRadicado
++            {
++                Campo_Plantilla = "PLACA", Tipo_Campo = "varchar(20)", Comportamiento_Campo = "DIGITACION",
++                Alias_Campo = "placa", Descripcion_Campo = "Placa", TagSesion = "PLACA",
++                Campo_rad_interno = 0, Campo_rad_externo = 0
++            };
++
++            var registro = new RegistroPlantillaBuilder().ConstruirRegistroPlantilla(
++                solicitud, [campo], parametros, 55, "RAD-901", "COD-901");
++
++            Assert.Equal("ABC123", registro.Parameters.Get<string>("PLACA"));
++            Assert.Equal(internaExterna, registro.Parameters.Get<int>("IdtipoRadicado"));
++            Assert.Equal(modalidadDocumental, registro.Parameters.Get<int>("Tipo_radicado_plantilla"));
++        }
++    }
++
++    [Fact]
++    public void RespuestaSeparaRemitenteResponsableActorEIndicadorConfigurado()
++    {
++        foreach(var requiere in new[] { 0, 1 })
++        {
++            var solicitud = Solicitud();
++            var parametros = Parametros(requiere);
++            var campos = new RegistroSolicitudRespuestaBuilder().ConstruirSolicitudRespuesta(solicitud, parametros, 55, 10, 901, "RAD-901").Campos;
++            object? Campo(string nombre) => campos.Single(c => c.Candidatos.Contains(nombre)).Valor;
++            Assert.Equal("REMITENTE EXTERNO", Campo("DESTINATARIO"));
++            Assert.Equal("RESPONSABLE INTERNO", Campo("USUARIO_RESPONSABLE"));
++            Assert.Equal(33L, Campo("ID_REMIT_DEST_INT"));
++            Assert.Equal(10, Campo("ID_USER"));
++            Assert.Equal(55, Campo("id_usuario_radicador"));
++            Assert.Equal(requiere, Campo("TIPO_RESPUESTA_ELAB_USUARIO"));
++        }
++    }
++
++    [Fact]
++    public void MarcadorInicialDistingueModalidadDeEstadoWorkflow()
++    {
++        foreach(var modulo in new[] { 1, 2, 3 })
++        {
++            var parametros = Parametros(1);
++            parametros.TipoDocEntrante.FlowTipo = 0;
++            parametros.TipoDocEntrante.ExtraParametros["TipoModuloEnvioCanonico"] = modulo;
++            parametros.TipoDocEntrante.ExtraParametros["TipoModuloEnvioBackend"] = modulo;
++            var registro = new RegistroPlantillaBuilder().ConstruirRegistroPlantilla(Solicitud(), [], parametros, 55, "RAD-901", "COD-901");
++            // Modalidad1 reserva el alta con4; el traspaso confirmado la cambia a1, no el builder.
++            Assert.Equal(modulo == 1 ? 4 : modulo == 3 ? 7 : 2, registro.Parameters.Get<int>("Flag_Flow"));
++            var general = new RegistroGeneralBuilder().ConstruirRegistroGeneral(100, 901, "PLANTILLA", "RAD-901", "COD-901");
++            Assert.Equal(0, general.Campos.Single(c => c.Candidatos.Contains("flag_flow")).Valor);
++        }
++    }
++
++    [Fact]
++    public void FechaDocumentalRecibidaNoSeSustituyePorElDiaDeAlta()
++    {
++        var solicitud = Solicitud();
++        solicitud.Campos.Add(new() { NombreCampo = "Fecha_Documento", Valor = "2025-12-29" });
++        var parametros = Parametros(1);
++        var instante = new DateTime(2026, 11, 1, 23, 59, 59, DateTimeKind.Local);
++        parametros.TipoDocEntrante.ExtraParametros["FechaOperativaRadicacion"] = instante;
++        var registro = new RegistroPlantillaBuilder().ConstruirRegistroPlantilla(solicitud, [], parametros, 55, "RAD-901", "COD-901");
++        Assert.Equal(new DateTime(2025, 12, 29), registro.Parameters.Get<DateTime>("Fecha_Documento"));
++        Assert.Equal(instante, registro.Parameters.Get<DateTime>("Fecha_Radicado"));
++        Assert.Equal(new DateTime(2026, 11, 3), registro.Parameters.Get<DateTime>("FECHALIMITERESPUESTA"));
++    }
++
++    [Fact]
++    public void ColumnasLocalesYUtcRepresentanElMismoInstanteCapturado()
++    {
++        var parametros = Parametros(1);
++        var instante = new DateTime(2026, 11, 1, 23, 59, 59, DateTimeKind.Local);
++        parametros.TipoDocEntrante.ExtraParametros["FechaOperativaRadicacion"] = instante;
++        var respuesta = new RegistroSolicitudRespuestaBuilder().ConstruirSolicitudRespuesta(Solicitud(), parametros, 55, 10, 901, "RAD-901");
++        var estado = new RegistroEstadoIniciallBuilder().ConstruirEstadoInicialRadicacion(Solicitud(), parametros, new SystemPlantillaRadicado { Nombre_Plantilla_Radicado="PLANTILLA",Tipo_Plantilla="PRUEBA" }, 55, 901, 901, "RAD-901");
++        var auditoria = new RegistroLogRespuestalBuilder().ConstruirAuditoriaInicialRespuesta(1, 55, 10, "127.0.0.1", "RADICACION", "operador", instante, "RAD-901", "PLANTILLA");
++        Assert.Equal(instante, respuesta.Campos.Single(c => c.Candidatos.Contains("fecha_registro")).Valor);
++        Assert.Equal(instante.ToUniversalTime(), respuesta.Campos.Single(c => c.Candidatos.Contains("fecha_registro_utc")).Valor);
++        Assert.Equal(instante, estado.Campos.Single(c => c.Candidatos.Contains("fecha_registro")).Valor);
++        Assert.Equal(instante.ToUniversalTime(), estado.Campos.Single(c => c.Candidatos.Contains("fecha_registro_utc")).Valor);
++        Assert.Equal(instante, auditoria.Campos.Single(c => c.Candidatos.Contains("DATE_TRANS")).Valor);
++        Assert.Equal(instante.ToUniversalTime(), auditoria.Campos.Single(c => c.Candidatos.Contains("fecha_operacion_utc")).Valor);
++    }
++
++    [Fact]
++    public void AuditoriaDescribeElRadicadoSinConfundirloConElIdentificadorDeRespuesta()
++    {
++        var instante = new DateTime(2026, 11, 1, 12, 30, 0, DateTimeKind.Local);
++        var auditoria = new RegistroLogRespuestalBuilder().ConstruirAuditoriaInicialRespuesta(721, 55, 10, "127.0.0.1", "RADICACION", "operador", instante, "RAD-901", "PLANTILLA");
++        Assert.Equal("RADICA SOLICITUD DE RESPUESTA", auditoria.Campos.Single(c => c.Candidatos.Contains("desc_op")).Valor);
++        var campos = Assert.IsType<string>(auditoria.Campos.Single(c => c.Candidatos.Contains("CAMPOS")).Valor);
++        Assert.Contains("RAD-901", campos);
++        Assert.Contains("PLANTILLA", campos);
++        Assert.Contains("2026-11-01 12:30:00", campos);
++        Assert.Equal(721, auditoria.Campos.Single(c => c.Candidatos.Contains("id_respuesta")).Valor);
++    }
++
++    [Theory]
++    [InlineData(2026, 11, 1, 23, 59, 59)]
++    [InlineData(2026, 11, 2, 0, 0, 0)]
++    [InlineData(2027, 1, 1, 0, 0, 1)]
++    public void AuditoriaConservaFechaCompletaEnLaColumnaQueElLegadoProyectaComoFecha(
++        int anio, int mes, int dia, int hora, int minuto, int segundo)
++    {
++        var instante = new DateTime(anio, mes, dia, hora, minuto, segundo, DateTimeKind.Local);
++        var auditoria = new RegistroLogRespuestalBuilder().ConstruirAuditoriaInicialRespuesta(
++            721, 55, 10, "127.0.0.1", "RADICACION", "operador", instante, "RAD-901", "PLANTILLA");
++
++        // El consumidor legacy selecciona HORA_REGISTRO AS FECHA_REGISTRO sin combinar DATE_TRANS.
++        var fechaDelListado = Assert.IsType<string>(auditoria.Campos.Single(
++            campo => campo.Candidatos.Contains("HORA_REGISTRO")).Valor);
++        var fechaInterpretada = DateTime.ParseExact(fechaDelListado, "yyyy-MM-dd HH:mm:ss",
++            System.Globalization.CultureInfo.InvariantCulture);
++
++        Assert.Equal(instante, fechaInterpretada);
++        Assert.Equal(instante, auditoria.Campos.Single(campo => campo.Candidatos.Contains("DATE_TRANS")).Valor);
++    }
++
++    private static RegistrarRadicacionEntranteRequestDto Solicitud() => new()
++    {
++        IdPlantilla = 100, ASUNTO = "CASO PRUEBA", FECHALIMITERESPUESTA = "2026-11-03", numeroFolios = 2,
++        Remitente = new() { Nombre = "REMITENTE EXTERNO", id_Dest_Ext = 7 },
++        Destinatario = new() { Destinatario = "RESPONSABLE CLIENTE", id_Remit_Dest_Int = 33 },
++        Tipo_tramite = new() { tipo_doc_entrante = 302, Descripcion = "TRAMITE" },
++        TipoRadicado = new() { IdTipoRadicado = 1, TipoRadicacion = "EXTERNA" },
++        TipoPlantillaRadicado = new() { IdTipoPlantillaRdicado = 1 }
++    };
++
++    private static ParametrosRadicadosDto Parametros(int requiere) => new()
++    {
++        NombreAreaRemitdest = new() { IdArea = 12, NombreArea = "AREA", NombreRemitente = "RESPONSABLE INTERNO", CargoRemite = "CARGO" },
++        RemitDestInterno = new() { Login_Usuario = "operador" },
++        TipoDocEntrante = new() { IdTipoDocEntrante = 302, RequiereRespuesta = requiere, FlowTipo = 1 }
++    };
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs
+new file mode 100644
+index 00000000..00d25c7b
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionPreparacionYErroresTests.cs
+@@ -0,0 +1,160 @@
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using Microsoft.AspNetCore.Http;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Models.Models.Radicacion.TipoTramite;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
++using MiApp.Services.Service.DateHelper;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [Theory]
++    [InlineData(false,false)]
++    [InlineData(false,true)]
++    [InlineData(true,false)]
++    [InlineData(true,true)]
++    public async Task AltaHttpProductionConservaCausaWorkflowYVinculoSinExponerProveedor(bool vinculo,bool conCausa)
++    {
++        var fx=PrepararFixtureWorkflow();
++        if(vinculo)
++        {
++            var repo=new Mock<IRaRadEstadosModuloRadicacionR>();var capacidad=repo.As<IConfirmacionVinculoRadicacionConDiagnostico>();
++            capacidad.Setup(r=>r.ConfirmarVinculoWorkflowRadicacionAsync("DA",444,"RAD-TEST-1",0,1,It.IsAny<long>(),It.IsAny<DatabaseOperationDiagnostics>()))
++                .Callback(new InvocationAction(i=>((DatabaseOperationDiagnostics)i.Arguments[6]).Capture("bind-radicacion-workflow",conCausa?new TimeoutException("wf-private-sentinel"):null)))
++                .ReturnsAsync(new AppResponses<bool>{success=false,message="wf-private-sentinel"});
++            fx.ConfirmacionVinculoConDiagnostico=repo.Object;
++        }
++        else
++        {
++            fx.RegistroTareaWorkflowRepository.Setup(r=>r.RegistrarTareaWorkflowAsync(It.IsAny<int>(),It.IsAny<string>(),It.IsAny<int>(),It.IsAny<int?>(),It.IsAny<int>(),It.IsAny<int>(),
++                It.IsAny<int>(),It.IsAny<int>(),It.IsAny<int>(),It.IsAny<int>(),It.IsAny<int>(),It.IsAny<int>(),It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),It.IsAny<DateTime>(),It.IsAny<string>(),It.IsAny<DatabaseOperationDiagnostics>()))
++                .Callback(new InvocationAction(i=>{if(conCausa)((DatabaseOperationDiagnostics)i.Arguments[15]).Capture("register-wf-task:Q03",new TimeoutException("wf-private-sentinel"));}))
++                .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>{success=false,message="wf-private-sentinel"});
++        }
++        var (app,client,logs)=await IniciarHostPropietario(fx);await using var lifetime=app;using var http=client;
++        var respuesta=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",BuildRequest());
++        Assert.Equal(HttpStatusCode.BadRequest,respuesta.StatusCode);
++        var json=await respuesta.Content.ReadAsStringAsync();using var documento=JsonDocument.Parse(json);var raiz=documento.RootElement;
++        Assert.Equal(vinculo?"RADICACION_VINCULO_WORKFLOW_FALLIDO":"RADICACION_REGISTRO_WORKFLOW_FALLIDO",raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
++        var metadata=raiz.GetProperty("meta").GetProperty("Metadata");Assert.True(metadata.GetProperty("AltaRadicacionConfirmada").GetBoolean());
++        Assert.Equal(vinculo?"confirmar-vinculo-radicacion":"registrar-tarea-workflow",metadata.GetProperty("Operation").GetString());
++        Assert.Equal(raiz.GetProperty("meta").GetProperty("RequestId").GetString(),Assert.Single(logs.Entries).Fields["RequestId"]);
++        Assert.DoesNotContain("private-sentinel",json);
++    }
++
++    [Fact]
++    public async Task AltaHttpProductionRechazaActivoSinCrearTareaYConservaCorrelacion()
++    {
++        var fx=PrepararFixtureWorkflow();
++        fx.RegistrarRepo.Setup(r=>r.RegistrarRadicacionEntranteAsync(It.IsAny<RegistrarRadicacionEntranteRequestDto>(),55,10,"DA",It.IsAny<string>(),1,"RADICACION",
++            It.IsAny<SystemPlantillaRadicado>(),It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),It.IsAny<ParametrosRadicadosDto>(),It.IsAny<TipoDocEntrante>()))
++            .ReturnsAsync(new AppResponses<RegistrarRadicacionEntranteResponseDto>{success=false,message="Existe un radicado activo.",
++                errors=[new AppError{Code="RADICACION_REGISTRO_ACTIVE_EXISTS",UserMessage="Existe un radicado activo.",Message="Existe un radicado activo."}],
++                meta=new AppMeta{Status="ERROR",Metadata=new(){["Stage"]="validation",["Operation"]="validar-activo-radicacion",["TechnicalCode"]="RADICACION_ACTIVO_EXISTENTE",["TechnicalDetail"]="Existe un activo del mismo contexto."}}});
++        var (app,client,logs)=await IniciarHostPropietario(fx);await using var lifetime=app;using var http=client;
++        var respuesta=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",BuildRequest());
++        Assert.Equal(HttpStatusCode.BadRequest,respuesta.StatusCode);
++        var json=await respuesta.Content.ReadAsStringAsync();using var documento=JsonDocument.Parse(json);var raiz=documento.RootElement;
++        Assert.Equal("RADICACION_REGISTRO_ACTIVE_EXISTS",raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.Equal(raiz.GetProperty("meta").GetProperty("RequestId").GetString(),Assert.Single(logs.Entries).Fields["RequestId"]);
++        Assert.Empty(fx.RegistroTareaWorkflowRepository.Invocations);
++    }
++
++    [Fact]
++    public async Task DatosGeneradosDeWorkflowUsanConsecutivoBackendYUnInstanteOperativo()
++    {
++        var fx=PrepararFixtureWorkflow();
++        var fecha=new DateTime(2026,11,1,23,59,59,DateTimeKind.Local);
++        var reloj=new Mock<IDateHelper>();
++        reloj.Setup(r=>r.FormateaFechaAsync()).ReturnsAsync(new FechaResultado{Estado="YES",FechaDateTIME=fecha});
++        fx.RelojOperativo=reloj.Object;
++        fx.ValidaPreRegistroWorkflowService.Setup(r=>r.ValidaPreRegistroWorkflowAsync(It.IsAny<RegistrarRadicacionEntranteRequestDto>(),"DA",It.IsAny<TipoDocEntrante>()))
++            .ReturnsAsync(new AppResponses<ValidaPreRegistroWorkflowResultDto>{success=true,data=new(){NombreRuta="RUTA-1",RutaWorkflow=BuildRutaWorkflow(),Relaciones=
++            [new(){NombreCampoPlantilla="Consecutivo_Rad",NombreCampoRuta="RADICADO",DatoCampoPlantilla="HINT NO AUTORITATIVO"},
++             new(){NombreCampoPlantilla="Fecha_Radicado",NombreCampoRuta="FECHARADICADO",DatoCampoPlantilla="1999-01-01"}]}});
++        var servicio=CrearServicioConContexto(fx);
++        var respuesta=await servicio.RegistrarRadicacionEntranteAsync(BuildRequest(),10,"DA","127.0.0.1",1);
++        Assert.True(respuesta.success);
++        var tarea=Assert.Single(fx.RegistroTareaWorkflowRepository.Invocations);
++        var relaciones=Assert.IsAssignableFrom<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(tarea.Arguments[12]);
++        Assert.Equal("RAD-TEST-1",relaciones.Single(r=>r.NombreCampoRuta=="RADICADO").DatoCampoPlantilla);
++        Assert.Equal("2026-11-01 23:59:59",relaciones.Single(r=>r.NombreCampoRuta=="FECHARADICADO").DatoCampoPlantilla);
++        Assert.Equal(fecha,tarea.Arguments[13]);
++        var parametros=Assert.IsType<ParametrosRadicadosDto>(Assert.Single(fx.RegistrarRepo.Invocations).Arguments[9]);
++        Assert.Equal(fecha,parametros.TipoDocEntrante.ExtraParametros["FechaOperativaRadicacion"]);
++        reloj.Verify(r=>r.FormateaFechaAsync(),Times.Once);
++    }
++
++    [Theory]
++    [InlineData("timeout")]
++    [InlineData("desconocida")]
++    [InlineData("resultado-fallido")]
++    [InlineData("rollback")]
++    [InlineData("commit-indeterminado")]
++    public async Task AltaHttpProductionConservaDiagnosticoDePersistenciaYSanitiza(string caso)
++    {
++        var fx=PrepararFixtureWorkflow();
++        var repo=new Mock<IRegistrarRadicacionEntranteConDiagnostico>(MockBehavior.Strict);
++        repo.Setup(r=>r.RegistrarRadicacionEntranteConDiagnosticoAsync(It.IsAny<RegistrarRadicacionEntranteRequestDto>(),55,10,"DA",It.IsAny<string>(),1,"RADICACION",
++            It.IsAny<SystemPlantillaRadicado>(),It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),It.IsAny<ParametrosRadicadosDto>(),It.IsAny<TipoDocEntrante>(),It.IsAny<DatabaseOperationDiagnostics>()))
++            .Callback(new InvocationAction(i=>
++            {
++                var d=(DatabaseOperationDiagnostics)i.Arguments[11];
++                Exception? causa=caso=="resultado-fallido"?null:caso=="desconocida"?new InvalidOperationException("raw-provider-private-sentinel"):new TimeoutException("SQL password=private-sentinel token=private-sentinel");
++                d.Capture("Q04",causa);
++                if(caso=="rollback")d.CaptureSecondary("rollback-radicacion",new InvalidOperationException("secondary-private-sentinel"));
++                if(caso=="commit-indeterminado")d.AttemptCommit();
++            })).ReturnsAsync(new AppResponses<RegistrarRadicacionEntranteResponseDto>{success=false,message="raw-result-private-sentinel"});
++        fx.RepositorioConDiagnostico=repo.Object;
++        var (app,client,logs)=await IniciarHostPropietario(fx);
++        await using var lifetime=app;using var http=client;
++        var respuesta=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",BuildRequest());
++        Assert.Equal(HttpStatusCode.BadRequest,respuesta.StatusCode);
++        var json=await respuesta.Content.ReadAsStringAsync();using var documento=JsonDocument.Parse(json);var raiz=documento.RootElement;
++        Assert.False(raiz.GetProperty("success").GetBoolean());
++        Assert.Equal("RAD_TXN_Q04",raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.False(string.IsNullOrWhiteSpace(raiz.GetProperty("errors")[0].GetProperty("UserMessage").GetString()));
++        var meta=raiz.GetProperty("meta");var metadata=meta.GetProperty("Metadata");
++        Assert.Equal("transaction",metadata.GetProperty("Stage").GetString());
++        Assert.Equal("registrar-radicacion-Q04",metadata.GetProperty("Operation").GetString());
++        var evento=Assert.Single(logs.Entries);
++        Assert.Equal(meta.GetProperty("RequestId").GetString(),evento.Fields["RequestId"]);
++        Assert.Null(evento.Exception);
++        Assert.DoesNotContain("private-sentinel",json);Assert.DoesNotContain("private-sentinel",evento.Message);
++        Assert.DoesNotContain("password=",json);Assert.DoesNotContain("SQL ",json);
++        if(caso=="rollback")Assert.Equal(1,metadata.GetProperty("SecondaryErrors").GetArrayLength());
++        if(caso=="commit-indeterminado")Assert.Equal("RADICACION_COMMIT_OUTCOME_UNKNOWN",metadata.GetProperty("TechnicalCode").GetString());
++        if(caso is "desconocida" or "resultado-fallido")Assert.Contains("causa",metadata.GetProperty("TechnicalDetail").GetString());
++    }
++
++    [Theory]
++    [InlineData(false)]
++    [InlineData(true)]
++    public async Task AltaHttpProductionRechazaFechaNoDisponibleAntesDeEscribir(bool lanza)
++    {
++        var fx=PrepararFixtureWorkflow();var reloj=new Mock<IDateHelper>();
++        if(lanza)reloj.Setup(r=>r.FormateaFechaAsync()).ThrowsAsync(new TimeoutException("clock-private-sentinel"));
++        else reloj.Setup(r=>r.FormateaFechaAsync()).ReturnsAsync(new FechaResultado{Estado="raw-clock-private-sentinel"});
++        fx.RelojOperativo=reloj.Object;
++        var (app,client,logs)=await IniciarHostPropietario(fx);await using var lifetime=app;using var http=client;
++        var respuesta=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",BuildRequest());
++        Assert.Equal(HttpStatusCode.BadRequest,respuesta.StatusCode);
++        var json=await respuesta.Content.ReadAsStringAsync();using var documento=JsonDocument.Parse(json);var raiz=documento.RootElement;
++        Assert.Equal("RADICACION_FECHA_OPERATIVA_NO_DISPONIBLE",raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.Equal("obtener-fecha-operativa-radicacion",raiz.GetProperty("meta").GetProperty("Metadata").GetProperty("Operation").GetString());
++        Assert.Equal(raiz.GetProperty("meta").GetProperty("RequestId").GetString(),Assert.Single(logs.Entries).Fields["RequestId"]);
++        Assert.DoesNotContain("private-sentinel",json);
++        ComprobarSinEscrituras(fx);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs
+new file mode 100644
+index 00000000..2264353a
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/AltaRadicacionVencimientoHttpTests.cs
+@@ -0,0 +1,65 @@
++using System.Net;
++using System.Text.Json;
++using AutoMapper;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using MiApp.Services.Service.Radicacion.Tramite;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [Theory]
++    [InlineData("2026-11-01", 1, null, "2026-11-03")]
++    [InlineData("2026-11-01", 1, "2026-11-02", "2026-11-04")]
++    [InlineData("2026-11-02", 1, null, "2026-11-03")]
++    [InlineData("2026-12-31", 1, "2027-01-01", "2027-01-04")]
++    [InlineData("2026-11-01", 0, null, null)]
++    public async Task VencimientoHttpProductionConservaContratoYCalculaCalendarioExplicito(
++        string fechaBase, int dias, string? feriado, string? vencimientoEsperado)
++    {
++        // Servicio y controlador reales; configuración de calendario doblada, sin Docker.
++        var plantilla = new Mock<ISystemPlantillaRadicadoR>();
++        plantilla.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
++            .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true,
++                data = new() { id_Plantilla = 67, Nombre_Plantilla_Radicado = "PRUEBA", Tipo_Plantilla = "GEN" } });
++        var configuracion = new Mock<ITotalDiasVencimientoTramiteRepository>();
++        configuracion.Setup(r => r.SolicitaTotalDiasVencimientoTramite(67, 3, "DA"))
++            .ReturnsAsync(new AppResponses<int> { success = true, data = dias });
++        var feriados = new Mock<IListaDiasFeriadosTramiteRepository>();
++        feriados.Setup(r => r.SolicitaListaDiasFeriados("DA"))
++            .ReturnsAsync(new AppResponses<List<string>> { success = true, data = feriado is null ? [] : [feriado] });
++        var mapper = new Mock<IMapper>();
++        mapper.Setup(m => m.Map<FechaLimiteRespuestaDto>(It.IsAny<object>())).Returns((object origen) =>
++        {
++            var modelo = (FechaLimiteRespuestaModel)origen;
++            return new FechaLimiteRespuestaDto { IdPlantilla = modelo.IdPlantilla, IdTipoTramite = modelo.IdTipoTramite,
++                DiasVencimiento = modelo.DiasVencimiento, FechaLimiteRespuesta = modelo.FechaLimiteRespuesta };
++        });
++        var servicio = new FechaLimiteRespuestaService(plantilla.Object, configuracion.Object, feriados.Object, mapper.Object);
++        var (app, cliente, _) = await IniciarHostPropietario(PrepararFixtureWorkflow(), servicio);
++        await using var servidor = app;
++        using var http = cliente;
++        using var respuesta = await http.GetAsync("/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=3&fechaBase=" + fechaBase);
++        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
++        using var json = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
++        var raiz = json.RootElement;
++        Assert.True(raiz.GetProperty("success").GetBoolean());
++        Assert.Equal(vencimientoEsperado is null ? "Sin resultados" : "OK", raiz.GetProperty("message").GetString());
++        if (vencimientoEsperado is null)
++            Assert.Equal(JsonValueKind.Null, raiz.GetProperty("data").ValueKind);
++        else
++        {
++            var datos = raiz.GetProperty("data");
++            Assert.Equal(vencimientoEsperado, datos.GetProperty("FechaLimiteRespuesta").GetString());
++            Assert.Equal(3, datos.GetProperty("IdTipoTramite").GetInt32());
++            Assert.Equal(67, datos.GetProperty("IdPlantilla").GetInt32());
++            Assert.Equal(dias, datos.GetProperty("DiasVencimiento").GetInt32());
++        }
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs
+new file mode 100644
+index 00000000..3ea36184
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ConsultaExpedienteRadicacionRepositoryTests.cs
+@@ -0,0 +1,55 @@
++using MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
++using MiApp.Repository.DataAccess;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed class ConsultaExpedienteRadicacionRepositoryTests
++{
++    [Theory]
++    [InlineData(0)] [InlineData(1)] [InlineData(2)]
++    public async Task ConsultaMinimaConservaIdentidadCodigoYEstadoSinLeerDatosPersonales(int estado)
++    {
++        QueryOptions? consulta = null; var engine = new Mock<IDapperCrudEngine>();
++        engine.Setup(r => r.GetAllAsync<ExpedienteDetalleDto>(It.IsAny<QueryOptions>())).Callback<QueryOptions>(q => consulta = q)
++            .ReturnsAsync(new QueryResult<ExpedienteDetalleDto> { Success = true, Data = [new() { IdExpediente = 90, CodigoUnico = "EXP-90", EstadoExpediente = estado }] });
++        var diagnostico = new DatabaseOperationDiagnostics();
++        var respuesta = await new ExpedienteRepository(engine.Object).ConsultarExpedienteParaRadicacionAsync(90, "alias-autenticado", diagnostico);
++        Assert.True(respuesta.success); Assert.False(diagnostico.Failed); Assert.Equal(estado, respuesta.data!.EstadoExpediente);
++        Assert.Equal("alias-autenticado", consulta!.DefaultAlias); Assert.Equal("expediente_archivo", consulta.TableName);
++        Assert.Equal(90, consulta.Filters["ID_EXPEDIENTE"]); Assert.Equal(2, consulta.Limit);
++        Assert.Equal(new[] { "ID_EXPEDIENTE AS IdExpediente", "CODIGO_UNICO AS CodigoUnico", "ESTADO_EXPEDIENTE AS EstadoExpediente" }, consulta.Columns);
++        engine.Verify(r => r.GetAllAsync<ExpedienteDetalleDto>(It.IsAny<QueryOptions>()), Times.Once); engine.VerifyNoOtherCalls();
++    }
++
++    [Fact]
++    public async Task ConsultaMinimaDistingueAusenciaDeFallo()
++    {
++        var engine = new Mock<IDapperCrudEngine>(); engine.Setup(r => r.GetAllAsync<ExpedienteDetalleDto>(It.IsAny<QueryOptions>())).ReturnsAsync(new QueryResult<ExpedienteDetalleDto> { Success = true });
++        var d = new DatabaseOperationDiagnostics(); var r = await new ExpedienteRepository(engine.Object).ConsultarExpedienteParaRadicacionAsync(90, "DA", d);
++        Assert.True(r.success); Assert.Null(r.data); Assert.False(d.Failed);
++    }
++
++    [Theory]
++    [InlineData("exception")] [InlineData("cause")] [InlineData("no-cause")] [InlineData("ambiguous")]
++    public async Task ConsultaMinimaConservaFalloRealSinPublicarlo(string caso)
++    {
++        var engine = new Mock<IDapperCrudEngine>(); var causa = new TimeoutException("password=private-sql-expediente SELECT private");
++        var setup = engine.Setup(r => r.GetAllAsync<ExpedienteDetalleDto>(It.IsAny<QueryOptions>()));
++        if (caso == "exception") setup.ThrowsAsync(causa);
++        else
++        {
++            var resultado = new QueryResult<ExpedienteDetalleDto>
++            { Success = caso == "ambiguous", ErrorMessage = "private-sql-expediente", Data = caso == "ambiguous" ? [new(), new()] : [] };
++            if (caso == "cause") typeof(QueryResult<ExpedienteDetalleDto>).GetProperty("Cause", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(resultado, causa);
++            setup.ReturnsAsync(resultado);
++        }
++        var d = new DatabaseOperationDiagnostics(); var r = await new ExpedienteRepository(engine.Object).ConsultarExpedienteParaRadicacionAsync(90, "DA", d);
++        Assert.False(r.success); Assert.True(d.Failed); Assert.Equal("read-expediente-radicacion", d.Operation);
++        Assert.Same(caso is "exception" or "cause" ? causa : null, d.Cause);
++        Assert.DoesNotContain("private-sql-expediente", System.Text.Json.JsonSerializer.Serialize(r));
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs
+new file mode 100644
+index 00000000..a17c8386
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionMySqlTests.cs
+@@ -0,0 +1,114 @@
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using Dapper;
++using Microsoft.AspNetCore.Http;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Repository.DataAccess;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using Moq;
++using MySql.Data.MySqlClient;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [BaseLocalRadicacionFact]
++    public async Task ExpedienteSqlRealExigePoliticaBackendYConservaPersistenciaCanonica()
++    {
++        var casos = new[] { ("required", 1, 0, false, "REQUIRED"), ("optional-empty", 0, 0, true, ""),
++            ("valid-required", 1, 90, true, ""), ("valid-optional", 0, 90, true, ""),
++            ("inactive", 0, 91, false, "NOT_AVAILABLE"), ("missing", 0, 9999, false, "NOT_FOUND"),
++            ("invalid", 0, -1, false, "INVALID"), ("query-failed", 1, 90, false, "QUERY_FAILED") };
++        foreach (var (caso, obligatorio, id, exito, motivo) in casos)
++        {
++            await using var sql = await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++            var fx = await PrepararFixtureConSqlExpedienteAsync(sql, obligatorio);
++            if (caso == "query-failed") await sql.Db.ExecuteAsync("ALTER TABLE expediente_archivo DROP COLUMN CODIGO_UNICO");
++            var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = id, Expediente = id > 0 ? "codigo-cliente-manipulado" : "" };
++            var accessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { TraceIdentifier = "expediente-sql-" + caso } };
++            var respuesta = await CrearServicioConContexto(fx, accessor: accessor).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++            Assert.Equal(exito, respuesta.success);
++            Assert.Equal(exito ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++            Assert.Equal(exito ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++            Assert.Equal(exito ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_registro_general_radicacion"));
++            Assert.Equal(exito ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++            if (exito)
++            {
++                Assert.Equal(id, await sql.Db.ExecuteScalarAsync<int>("SELECT id_Expediente FROM plantilla_prueba"));
++                if (id > 0) Assert.Equal("EXP-90", await sql.Db.ExecuteScalarAsync<string>("SELECT Expediente FROM plantilla_prueba"));
++                Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT estado FROM ra_rad_estados_modulo_radicacion"));
++                Assert.Equal(7, await sql.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++            }
++            else Assert.Equal("RADICACION_EXPEDIENTE_" + motivo, Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++            if (caso == "query-failed")
++            {
++                var d = Assert.IsType<DatabaseOperationDiagnostics>(accessor.HttpContext.Items["RadicacionExpedienteDiagnostico"]);
++                Assert.Equal(1054, Assert.IsType<MySqlException>(d.Cause).Number);
++                Assert.DoesNotContain("CODIGO_UNICO", JsonSerializer.Serialize(respuesta));
++            }
++        }
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task ExpedienteHttpProductionConSqlRealRechazaSinAltaYPersisteSeleccionValida()
++    {
++        foreach (var id in new[] { 0, 90, 91 })
++        {
++            await using var sql = await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++            var fx = await PrepararFixtureConSqlExpedienteAsync(sql, 1);
++            var (app, cliente, logs) = await IniciarHostPropietario(fx); await using var lifetime = app; using var http = cliente;
++            var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = id, Expediente = id > 0 ? "cliente-no-canonico" : "" };
++            using var response = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", request);
++            var expedienteActivo = id == 90;
++            Assert.Equal(expedienteActivo ? HttpStatusCode.OK : HttpStatusCode.BadRequest, response.StatusCode);
++            foreach (var tabla in new[] { "plantilla_prueba", "ra_registro_general_radicacion", "ra_rad_estados_modulo_radicacion" })
++                Assert.Equal(expedienteActivo ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM {tabla}"));
++            Assert.Equal(expedienteActivo ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++            Assert.Equal(expedienteActivo ? 1 : 0, await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT ESTADO_EXPEDIENTE FROM expediente_archivo WHERE ID_EXPEDIENTE=91"));
++            Assert.Equal("EXP-91", await sql.Db.ExecuteScalarAsync<string>("SELECT CODIGO_UNICO FROM expediente_archivo WHERE ID_EXPEDIENTE=91"));
++            if (!expedienteActivo)
++            {
++                using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
++                var raiz = body.RootElement;
++                var codigoEsperado = id == 0 ? "RADICACION_EXPEDIENTE_REQUIRED" : "RADICACION_EXPEDIENTE_NOT_AVAILABLE";
++                Assert.False(raiz.GetProperty("success").GetBoolean());
++                Assert.Equal(JsonValueKind.Null, raiz.GetProperty("data").ValueKind);
++                Assert.Equal(codigoEsperado, raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
++                Assert.Equal(raiz.GetProperty("message").GetString(), raiz.GetProperty("errors")[0].GetProperty("UserMessage").GetString());
++                var evento = Assert.Single(logs.Entries);
++                Assert.Equal(raiz.GetProperty("meta").GetProperty("RequestId").GetString(), evento.Fields["RequestId"]);
++                Assert.Equal(codigoEsperado, evento.Fields["ErrorCode"]);
++                Assert.Equal("validation", raiz.GetProperty("meta").GetProperty("Metadata").GetProperty("Stage").GetString());
++                Assert.DoesNotContain("cliente-no-canonico", body.RootElement.GetRawText());
++            }
++            else Assert.Equal("EXP-90", await sql.Db.ExecuteScalarAsync<string>("SELECT Expediente FROM plantilla_prueba"));
++        }
++    }
++
++    private static async Task<Fixture> PrepararFixtureConSqlExpedienteAsync(AltaRadicacionActivoUnicoMySqlTests.Fixture sql, int obligatorio)
++    {
++        await sql.Db.ExecuteAsync("ALTER TABLE tipo_doc_entrante ADD COLUMN obliga_exp_radicado INT NOT NULL DEFAULT 0");
++        await sql.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET obliga_exp_radicado=@obligatorio", new { obligatorio });
++        await sql.Db.ExecuteAsync("CREATE TABLE expediente_archivo(ID_EXPEDIENTE INT PRIMARY KEY,CODIGO_UNICO VARCHAR(100),ESTADO_EXPEDIENTE INT) ENGINE=InnoDB; INSERT INTO expediente_archivo VALUES(90,'EXP-90',1),(91,'EXP-91',0)");
++        var fx = PrepararFixtureExpediente(obligatorio, 3); var engine = new DapperCrudEngine(sql.Fabrica);
++        var tipos = new TipoDocEntranteR(engine);
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA")).Returns(() => tipos.SolicitaEstructuraTipoDoEntrante(302, "DA"));
++        fx.PlantillaRepo.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
++            .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true, data = new() { id_Plantilla = 100, Nombre_Plantilla_Radicado = "plantilla_prueba", Tipo_Plantilla = "PRUEBA" } });
++        fx.RepositorioConDiagnostico = new RegistrarRadicacionEntranteRepository(sql.Fabrica);
++        fx.RepositorioExpediente = new ExpedienteRepository(engine);
++        return fx;
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs
+new file mode 100644
+index 00000000..3f3de4ef
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ExpedienteRelacionadoRadicacionTests.cs
+@@ -0,0 +1,234 @@
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.TipoTramite;
++using Moq;
++using Xunit;
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using Microsoft.AspNetCore.Http;
++using Microsoft.Extensions.Logging;
++using MiApp.DTOs.DTOs.GestorDocumental.Expedientes;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
++using MiApp.Services.Service.Radicacion.Tramite;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [Fact]
++    public async Task ExpedienteObligatorioAusenteRechazaAntesDePersistir()
++    {
++        var fx = BuildFixture(RespuestaAltaPrueba());
++        var tipo = BuildTipoDocEntrante(3); tipo.obliga_exp_radicado = 1;
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = tipo });
++        var result = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.False(result.success);
++        Assert.Equal("RADICACION_EXPEDIENTE_REQUIRED", Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData(1, 3)] [InlineData(2, 1)] [InlineData(3, 2)]
++    public async Task ExpedienteObligatorioUsaConfiguracionBackendEnTodasLasModalidades(int moduloBackend, int moduloCliente)
++    {
++        var fx = PrepararFixtureExpediente(1, moduloBackend);
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", moduloCliente);
++        Assert.Equal("RADICACION_EXPEDIENTE_REQUIRED", Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++        Assert.Empty(fx.ParametrosService.Invocations);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData(1)] [InlineData(2)] [InlineData(3)]
++    public async Task ExpedienteOpcionalAusenteConservaAltaSinLector(int modulo)
++    {
++        var fx = PrepararFixtureExpediente(0, modulo);
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.True(respuesta.success);
++    }
++
++    [Theory]
++    [InlineData(0, 1)] [InlineData(0, 2)] [InlineData(0, 3)]
++    [InlineData(1, 1)] [InlineData(1, 2)] [InlineData(1, 3)]
++    public async Task ExpedienteValidoUsaCodigoBackendYSoloModificaSolicitudCanonica(int obligatorio, int modulo)
++    {
++        var fx = PrepararFixtureExpediente(obligatorio, modulo);
++        var lector = new Mock<IExpedienteRepository>();
++        lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(ExpedienteDePrueba());
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = 90, Expediente = "texto-cliente-no-confiable" };
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        Assert.True(respuesta.success);
++        var invocacion = Assert.Single(fx.RegistrarRepo.Invocations);
++        var canonico = Assert.IsType<RegistrarRadicacionEntranteRequestDto>(invocacion.Arguments[0]);
++        Assert.Equal(90, canonico.expedienteRelacionado.idExpediente);
++        Assert.Equal("EXP-90", canonico.expedienteRelacionado.Expediente);
++        Assert.Equal("texto-cliente-no-confiable", request.expedienteRelacionado.Expediente);
++        lector.Verify(r => r.GetByIdAsync(90, "DA"), Times.Once);
++    }
++
++    [Fact]
++    public async Task ExpedienteOpcionalConCampoDinamicoCeroSigueSinSeleccion()
++    {
++        var fx = PrepararFixtureExpediente(0, 3); var request = BuildRequest();
++        request.Campos.Add(new() { NombreCampo = "id_Expediente", Valor = "0" });
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        Assert.True(respuesta.success);
++    }
++
++    [Theory]
++    [InlineData(-1, "", false)] [InlineData(0, "EXP-90", false)] [InlineData(0, "", true)]
++    public async Task ExpedienteSinIdentidadValidaNoSeAceptaAunqueSeaOpcional(int id, string texto, bool dinamico)
++    {
++        var fx = PrepararFixtureExpediente(0, 3);
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = id, Expediente = texto };
++        if (dinamico) request.Campos.Add(new() { NombreCampo = "Expediente", Valor = "EXP-90" });
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        Assert.Equal("RADICACION_EXPEDIENTE_INVALID", Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData("ausente", "NOT_FOUND")]
++    [InlineData("inactivo", "NOT_AVAILABLE")]
++    [InlineData("otro-id", "INCONSISTENT")]
++    [InlineData("sin-codigo", "INCONSISTENT")]
++    public async Task ExpedienteInformadoDebeExistirEstarActivoYSerCoherente(string caso, string motivo)
++    {
++        var fx = PrepararFixtureExpediente(0, 3);
++        var lector = new Mock<IExpedienteRepository>();
++        lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(caso switch
++        {
++            "ausente" => null,
++            "inactivo" => ExpedienteDePrueba(estado: 0),
++            "otro-id" => ExpedienteDePrueba(id: 91),
++            _ => ExpedienteDePrueba(codigo: " ")
++        });
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = 90 };
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        Assert.Equal("RADICACION_EXPEDIENTE_" + motivo, Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Fact]
++    public async Task ExpedienteInformadoSinLectorRechazaDeFormaControlada()
++    {
++        var fx = PrepararFixtureExpediente(0, 3);
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = 90 };
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        Assert.Equal("RADICACION_EXPEDIENTE_DEPENDENCY_UNAVAILABLE", Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData(true)] [InlineData(false)]
++    public async Task ExpedienteConCapacidadDiagnosticaConservaCausaDisponibleOSuAusencia(bool conCausa)
++    {
++        var fx = PrepararFixtureExpediente(1, 3);
++        var lector = new Mock<IExpedienteRepository>();
++        var causa = conCausa ? new TimeoutException("password=private-expediente-sentinel") : null;
++        lector.As<IConsultaExpedienteRadicacionConDiagnostico>()
++            .Setup(r => r.ConsultarExpedienteParaRadicacionAsync(90, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
++            .Callback<int, string, DatabaseOperationDiagnostics>((_, _, d) => d.Capture("read-expediente-radicacion", causa))
++            .ReturnsAsync(new AppResponses<ExpedienteDetalleDto?> { success = false, message = "raw-private-expediente-sentinel" });
++        fx.RepositorioExpediente = lector.Object;
++        var accessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { TraceIdentifier = "expediente-causa" } };
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = 90 };
++        var respuesta = await CrearServicioConContexto(fx, accessor: accessor).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++        var diagnostico = Assert.IsType<DatabaseOperationDiagnostics>(accessor.HttpContext.Items["RadicacionExpedienteDiagnostico"]);
++        Assert.True(diagnostico.Failed); Assert.Same(causa, diagnostico.Cause);
++        Assert.Equal("expediente-causa", respuesta.meta!.RequestId);
++        Assert.DoesNotContain("private-expediente-sentinel", JsonSerializer.Serialize(respuesta));
++        if (conCausa) Assert.Contains("tiempo", respuesta.meta.Metadata!["TechnicalDetail"]!.ToString());
++        else Assert.Equal("EXPEDIENTE_LOOKUP_CAUSE_UNAVAILABLE", respuesta.meta.Metadata!["TechnicalCode"]);
++        lector.Verify(r => r.GetByIdAsync(It.IsAny<int>(), It.IsAny<string>()), Times.Never);
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Fact]
++    public async Task FalloDeLoggerNoReemplazaLaCausaDeValidacionDelExpediente()
++    {
++        var fx = PrepararFixtureExpediente(1, 3);
++        var causa = new InvalidOperationException("private-logger-expediente-sentinel");
++        var logger = new LoggerSoporteFallido(causa);
++        var accessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { TraceIdentifier = "expediente-log-fail" } };
++        var respuesta = await CrearServicioConContexto(fx, logger: logger, accessor: accessor).RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.Equal("RADICACION_EXPEDIENTE_REQUIRED", Assert.IsType<AppError>(Assert.Single(respuesta.errors!)).Code);
++        Assert.Same(causa, accessor.HttpContext.Items["RadicacionExpedienteLoggingFailure"]);
++        Assert.DoesNotContain("private-logger-expediente-sentinel", JsonSerializer.Serialize(respuesta));
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData("required", "REQUIRED")]
++    [InlineData("invalid", "INVALID")]
++    [InlineData("missing", "NOT_FOUND")]
++    [InlineData("inactive", "NOT_AVAILABLE")]
++    [InlineData("timeout", "QUERY_FAILED")]
++    [InlineData("unknown", "QUERY_FAILED")]
++    [InlineData("result-without-cause", "QUERY_FAILED")]
++    public async Task ExpedienteHttpProductionDevuelveErrorSeguroCorrelacionadoSinPersistir(string caso, string motivo)
++    {
++        var fx = PrepararFixtureExpediente(1, 3);
++        const string secreto = "private-expediente-secret SELECT password C:\\secret\\file.txt token=secret";
++        var lector = new Mock<IExpedienteRepository>();
++        if (caso == "timeout") lector.Setup(r => r.GetByIdAsync(90, "DA")).ThrowsAsync(new InvalidOperationException(secreto, new TimeoutException(secreto)));
++        else if (caso == "unknown") lector.Setup(r => r.GetByIdAsync(90, "DA")).ThrowsAsync(new InvalidOperationException(secreto + new string('x', 600)));
++        else if (caso == "result-without-cause") lector.As<IConsultaExpedienteRadicacionConDiagnostico>()
++            .Setup(r => r.ConsultarExpedienteParaRadicacionAsync(90, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<ExpedienteDetalleDto?> { success = false, message = secreto });
++        else lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(caso == "inactive" ? ExpedienteDePrueba(estado: 2) : null);
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest();
++        if (caso != "required") request.expedienteRelacionado = new() { idExpediente = caso == "invalid" ? -1 : 90, Expediente = secreto };
++        var (app, client, logs) = await IniciarHostPropietario(fx); await using var lifetime = app; using var http = client;
++        using var respuesta = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", request);
++        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
++        var body = await respuesta.Content.ReadAsStringAsync(); using var documento = JsonDocument.Parse(body); var raiz = documento.RootElement;
++        Assert.False(raiz.GetProperty("success").GetBoolean()); Assert.Equal(JsonValueKind.Null, raiz.GetProperty("data").ValueKind);
++        var error = raiz.GetProperty("errors")[0];
++        Assert.Equal("RADICACION_EXPEDIENTE_" + motivo, error.GetProperty("Code").GetString());
++        Assert.False(string.IsNullOrWhiteSpace(error.GetProperty("UserMessage").GetString()));
++        Assert.Equal(raiz.GetProperty("message").GetString(), error.GetProperty("UserMessage").GetString());
++        Assert.Equal("expedienteRelacionado", error.GetProperty("Field").GetString());
++        var meta = raiz.GetProperty("meta"); var metadata = meta.GetProperty("Metadata");
++        foreach (var campo in new[] { "Stage", "Operation", "TechnicalCode", "TechnicalDetail" }) Assert.False(string.IsNullOrWhiteSpace(metadata.GetProperty(campo).GetString()));
++        var evento = Assert.Single(logs.Entries);
++        Assert.Equal(meta.GetProperty("RequestId").GetString(), evento.Fields["RequestId"]);
++        Assert.Equal("RADICACION_EXPEDIENTE_" + motivo, evento.Fields["ErrorCode"]);
++        Assert.True(Convert.ToInt64(evento.Fields["DurationMs"]) >= 0);
++        foreach (var prohibido in new[] { "private-expediente", "SELECT password", "secret", "System.TimeoutException" })
++        { Assert.DoesNotContain(prohibido, body); Assert.DoesNotContain(prohibido, evento.Message); }
++        if (caso == "timeout") Assert.Contains("tiempo", metadata.GetProperty("TechnicalDetail").GetString());
++        ComprobarSinEscrituras(fx);
++    }
++
++    [Fact]
++    public async Task ExpedienteValidoHttpProductionConservaContratoExitoso()
++    {
++        var fx = PrepararFixtureExpediente(1, 3);
++        var lector = new Mock<IExpedienteRepository>(); lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(ExpedienteDePrueba()); fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest(); request.expedienteRelacionado = new() { idExpediente = 90 };
++        var (app, client, _) = await IniciarHostPropietario(fx); await using var lifetime = app; using var http = client;
++        using var respuesta = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", request);
++        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
++        using var json = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
++        Assert.True(json.RootElement.GetProperty("success").GetBoolean());
++        Assert.Equal("RAD-TEST-1", json.RootElement.GetProperty("data").GetProperty("ConsecutivoRadicado").GetString());
++    }
++
++    private static Fixture PrepararFixtureExpediente(int obligatorio, int modulo)
++    {
++        var fx = PrepararFixtureWorkflow(); var tipo = BuildTipoDocEntrante(modulo); tipo.obliga_exp_radicado = obligatorio;
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA")).ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = tipo });
++        return fx;
++    }
++
++    private static ExpedienteDetalleDto ExpedienteDePrueba(int id = 90, int estado = 1, string codigo = "EXP-90")
++        => new() { IdExpediente = id, EstadoExpediente = estado, CodigoUnico = codigo };
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs
+new file mode 100644
+index 00000000..b01a68a5
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalCombinadaMySqlTests.cs
+@@ -0,0 +1,40 @@
++using Dapper;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [BaseLocalRadicacionFact]
++    public async Task ModalidadCombinadaSql_ConservaExpedienteYReferenciasYRevierteFalloQ04()
++    {
++        foreach (var provocarFallo in new[] { false, true })
++        {
++            await using var sql = await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++            var primero = await sql.RadicarAsync(99, 100);
++            var segundo = await sql.RadicarAsync(98, 100);
++            Assert.True(primero.success); Assert.True(segundo.success);
++            var fx = await PrepararServicioRelacionadoSqlAsync(sql);
++            if (provocarFallo)
++                await sql.Db.ExecuteAsync("ALTER TABLE ra_entr_relacion_radicados ADD UNIQUE KEY solo_un_hijo(ID_RADICADO_PLANTILLA_PADRE)");
++            var request = BuildRequest();
++            request.expedienteRelacionado = new() { idExpediente = 90 };
++            request.radicadoRelacionados = [new() { consecutivoRelacionadohijo = primero.data.ConsecutivoRadicado },
++                new() { consecutivoRelacionadohijo = segundo.data.ConsecutivoRadicado },
++                new() { consecutivoRelacionadohijo = primero.data.ConsecutivoRadicado }];
++
++            var resultado = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++
++            Assert.Equal(!provocarFallo, resultado.success);
++            var cantidadEsperada = provocarFallo ? 2 : 3;
++            Assert.Equal(cantidadEsperada, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++            Assert.Equal(cantidadEsperada, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_registro_general_radicacion"));
++            Assert.Equal(cantidadEsperada, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++            Assert.Equal(cantidadEsperada, await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++            Assert.Equal(provocarFallo ? 0 : 2, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_entr_relacion_radicados"));
++            Assert.Equal(provocarFallo ? 0 : 1, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba WHERE id_Expediente=90 AND Expediente='EXP-90' AND Tipo_radicado_plantilla=3"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++            Assert.Equal(0, await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_log_respuesta_radicado"));
++        }
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs
+new file mode 100644
+index 00000000..500c552f
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalDesdeRelacionesTests.cs
+@@ -0,0 +1,73 @@
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [Fact]
++    public async Task ModalidadDocumental_ConfiguracionSigueModuloFuncionalAunqueRelacionadoSeaTres()
++    {
++        var fx = await PrepararFixtureRelacionadoAsync();
++        fx.ConfiguracionPlantillaService.Invocations.Clear();
++        var request = BuildRequest();
++        request.radicadoRelacionados = [new() { consecutivoRelacionadohijo = "REF-1" }];
++        var respuesta = await fx.Service.RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 2);
++        Assert.True(respuesta.success, respuesta.message);
++        fx.ConfiguracionPlantillaService.Verify(r => r.SolicitaConfiguracionPlantillaAsync(100, 2, "DA"), Times.Once);
++        fx.ConfiguracionPlantillaService.Verify(r => r.SolicitaConfiguracionPlantillaAsync(100, 3, "DA"), Times.Never);
++    }
++
++    public static IEnumerable<object[]> CombinacionesModalidadDocumental()
++    {
++        foreach (var expediente in new[] { false, true })
++        foreach (var relacionados in new[] { false, true })
++        foreach (var internaExterna in new[] { 1, 2 })
++        foreach (var modalidadRecibida in new[] { 1, 2 })
++            yield return [expediente, relacionados, internaExterna, modalidadRecibida];
++    }
++
++    [Theory]
++    [MemberData(nameof(CombinacionesModalidadDocumental))]
++    public async Task ModalidadDocumental_DerivaVinculosValidadosSinUsarlosComoClaveDeConfiguracion(
++        bool expediente, bool relacionados, int internaExterna, int modalidadRecibida)
++    {
++        var fx = await PrepararFixtureRelacionadoAsync();
++        fx.ConfiguracionPlantillaService.Invocations.Clear();
++        var lector = new Mock<IExpedienteRepository>();
++        lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(ExpedienteDePrueba());
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest();
++        request.TipoRadicado.IdTipoRadicado = internaExterna;
++        request.TipoRadicado.TipoRadicacion = internaExterna == 1 ? "EXTERNA" : "INTERNA";
++        request.TipoPlantillaRadicado.IdTipoPlantillaRdicado = modalidadRecibida;
++        request.TipoPlantillaRadicado.TipoPlantillaRadicado = "VALOR-CLIENTE";
++        request.Campos.Add(new() { NombreCampo = "PLACA", Valor = "ABC123" });
++        if (expediente) request.expedienteRelacionado = new() { idExpediente = 90 };
++        if (relacionados) request.radicadoRelacionados = [new() { consecutivoRelacionadohijo = "REF-1" }];
++
++        var respuesta = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
++
++        Assert.True(respuesta.success, respuesta.message);
++        var llamada = Assert.Single(fx.RegistrarRepo.Invocations.Where(i => i.Method.Name == "RegistrarRadicacionEntranteAsync"));
++        var canonica = Assert.IsType<RegistrarRadicacionEntranteRequestDto>(llamada.Arguments[0]);
++        var modalidad = relacionados ? 3 : expediente ? 2 : 1;
++        Assert.Equal(modalidad, canonica.TipoPlantillaRadicado.IdTipoPlantillaRdicado);
++        Assert.Equal(modalidad == 3 ? "RELACIONADO" : modalidad == 2 ? "ANEXO" : "NUEVO", canonica.TipoPlantillaRadicado.TipoPlantillaRadicado);
++        Assert.Equal(internaExterna, canonica.TipoRadicado.IdTipoRadicado);
++        Assert.Equal(request.TipoRadicado.TipoRadicacion, canonica.TipoRadicado.TipoRadicacion);
++        Assert.Equal(expediente ? 90 : 0, canonica.expedienteRelacionado.idExpediente);
++        Assert.Equal(relacionados ? 1 : 0, canonica.radicadoRelacionados.Count);
++        if (expediente) Assert.Equal("EXP-90", canonica.expedienteRelacionado.Expediente);
++        if (relacionados) Assert.Equal(200, canonica.radicadoRelacionados[0].idregistroradicadohijo);
++        Assert.Equal(modalidadRecibida, request.TipoPlantillaRadicado.IdTipoPlantillaRdicado);
++        Assert.Equal("VALOR-CLIENTE", request.TipoPlantillaRadicado.TipoPlantillaRadicado);
++        Assert.Equal("ABC123", Assert.Single(canonica.Campos.Where(c => c.NombreCampo == "PLACA")).Valor);
++        Assert.Equal("ABC123", Assert.Single(request.Campos.Where(c => c.NombreCampo == "PLACA")).Valor);
++        fx.ConfiguracionPlantillaService.Verify(r => r.SolicitaConfiguracionPlantillaAsync(100, 1, "DA"), Times.Once);
++        Assert.Single(fx.ConfiguracionPlantillaService.Invocations);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs
+new file mode 100644
+index 00000000..c6448770
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ModalidadDocumentalHttpProductionTests.cs
+@@ -0,0 +1,106 @@
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.Repository.Repositorio.GestorDocumental.Expedientes;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    // HTTP serializado en Production con repositorios dobles; no crea radicados en la base de negocio.
++    [Theory]
++    [InlineData(false, false, 1, 1)]
++    [InlineData(true, false, 1, 2)]
++    [InlineData(false, true, 1, 3)]
++    [InlineData(true, true, 1, 3)]
++    [InlineData(false, false, 2, 1)]
++    [InlineData(true, false, 2, 2)]
++    [InlineData(false, true, 2, 3)]
++    [InlineData(true, true, 2, 3)]
++    public async Task ModalidadHttpProduction_ConservaContratoYSeparaVinculosDeConfiguracion(
++        bool expediente, bool relacionados, int moduloFuncional, int modalidadEsperada)
++    {
++        var fx = await PrepararFixtureRelacionadoAsync();
++        var lector = new Mock<IExpedienteRepository>();
++        lector.Setup(r => r.GetByIdAsync(90, "DA")).ReturnsAsync(ExpedienteDePrueba());
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest();
++        request.TipoRadicado.IdTipoRadicado = 2;
++        request.TipoRadicado.TipoRadicacion = "INTERNA";
++        request.TipoPlantillaRadicado.IdTipoPlantillaRdicado = modalidadEsperada == 1 ? 2 : 1;
++        var modalidadCliente = request.TipoPlantillaRadicado.IdTipoPlantillaRdicado;
++        if (expediente) request.expedienteRelacionado = new() { idExpediente = 90 };
++        if (relacionados) request.radicadoRelacionados = [new() { consecutivoRelacionadohijo = "REF-1" }];
++        var (app, cliente, logs) = await IniciarHostPropietario(fx);
++        await using var servidor = app;
++        using var http = cliente;
++
++        using var respuesta = await http.PostAsJsonAsync(
++            $"/api/radicacion/registrar-entrante?tipoModuloRadicacion={moduloFuncional}", request);
++
++        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
++        using var json = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
++        var raiz = json.RootElement;
++        Assert.True(raiz.GetProperty("success").GetBoolean());
++        Assert.Equal("RAD-TEST-1", raiz.GetProperty("data").GetProperty("ConsecutivoRadicado").GetString());
++        Assert.True(raiz.TryGetProperty("message", out _));
++        Assert.True(raiz.TryGetProperty("errors", out _));
++        var alta = Assert.Single(fx.RegistrarRepo.Invocations.Where(i => i.Method.Name == "RegistrarRadicacionEntranteAsync"));
++        var canonica = Assert.IsType<RegistrarRadicacionEntranteRequestDto>(alta.Arguments[0]);
++        Assert.Equal(modalidadEsperada, canonica.TipoPlantillaRadicado.IdTipoPlantillaRdicado);
++        Assert.Equal(2, canonica.TipoRadicado.IdTipoRadicado);
++        Assert.Equal("INTERNA", canonica.TipoRadicado.TipoRadicacion);
++        Assert.Equal(moduloFuncional, canonica.tipoModuloRadicacion);
++        Assert.Equal(expediente ? 90 : 0, canonica.expedienteRelacionado.idExpediente);
++        Assert.Equal(relacionados ? 1 : 0, canonica.radicadoRelacionados.Count);
++        fx.ConfiguracionPlantillaService.Verify(r => r.SolicitaConfiguracionPlantillaAsync(100, moduloFuncional, "DA"), Times.Once);
++        Assert.Single(fx.ConfiguracionPlantillaService.Invocations);
++        Assert.Equal(modalidadCliente, request.TipoPlantillaRadicado.IdTipoPlantillaRdicado);
++        // El fixture usa soporte documental con requiere_respuesta=1: su aviso preexistente debe conservarse.
++        var aviso = Assert.Single(logs.Entries);
++        Assert.Equal("RADICACION_SOPORTE_RESPUESTA_OMITIDA", aviso.Fields["ErrorCode"]);
++        Assert.Equal("WARNING", aviso.Fields["MetaStatus"]);
++        Assert.Null(aviso.Exception);
++    }
++
++    [Theory]
++    [InlineData(true, "RADICACION_EXPEDIENTE_NOT_FOUND")]
++    [InlineData(false, "RADICACION_RELACION_INCONSISTENT")]
++    public async Task ModalidadHttpProduction_AmbosVinculosInvalidosNoPermiteAltaParcial(
++        bool expedienteInexistente, string codigoEsperado)
++    {
++        var fx = await PrepararFixtureRelacionadoAsync();
++        var lector = new Mock<IExpedienteRepository>();
++        lector.Setup(r => r.GetByIdAsync(90, "DA"))
++            .ReturnsAsync(expedienteInexistente ? null : ExpedienteDePrueba());
++        fx.RepositorioExpediente = lector.Object;
++        var request = BuildRequest();
++        request.expedienteRelacionado = new() { idExpediente = 90 };
++        request.radicadoRelacionados = [new() { consecutivoRelacionadohijo = "REF-1", idregistroradicadohijo = 999 }];
++        var (app, cliente, logs) = await IniciarHostPropietario(fx);
++        await using var servidor = app;
++        using var http = cliente;
++
++        using var respuesta = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", request);
++
++        Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
++        using var json = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
++        var raiz = json.RootElement;
++        Assert.False(raiz.GetProperty("success").GetBoolean());
++        Assert.Equal(JsonValueKind.Null, raiz.GetProperty("data").ValueKind);
++        var error = raiz.GetProperty("errors")[0];
++        Assert.Equal(codigoEsperado, error.GetProperty("Code").GetString());
++        Assert.Equal(raiz.GetProperty("message").GetString(), error.GetProperty("UserMessage").GetString());
++        var meta = raiz.GetProperty("meta");
++        var evento = Assert.Single(logs.Entries);
++        Assert.Equal(meta.GetProperty("RequestId").GetString(), evento.Fields["RequestId"]);
++        foreach (var campo in new[] { "Stage", "Operation", "TechnicalCode", "TechnicalDetail" })
++            Assert.False(string.IsNullOrWhiteSpace(meta.GetProperty("Metadata").GetProperty(campo).GetString()));
++        Assert.Empty(fx.ParametrosService.Invocations);
++        Assert.Empty(fx.ConfiguracionPlantillaService.Invocations);
++        ComprobarSinEscrituras(fx);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs
+new file mode 100644
+index 00000000..4f067f00
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosServiceTests.cs
+@@ -0,0 +1,97 @@
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using Microsoft.AspNetCore.Http;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Radicador.Tramite;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    private static async Task<Fixture> PrepararFixtureRelacionadoAsync()
++    {
++        var fx=BuildFixture(RespuestaAltaPrueba());
++        var config=await fx.ConfiguracionPlantillaService.Object.SolicitaConfiguracionPlantillaAsync(100,1,"DA");
++        fx.ConfiguracionPlantillaService.Setup(r=>r.SolicitaConfiguracionPlantillaAsync(100,3,"DA")).ReturnsAsync(config);
++        fx.ConfiguracionPlantillaService.Invocations.Clear();
++        fx.RegistrarRepo.As<IConsultaRadicadosRelacionados>().Setup(r=>r.ConsultarIdentidadRadicadoRelacionadoAsync("REF-1","DA",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<RadicadoRelacionadoDto?>{success=true,data=new(){consecutivoRelacionadohijo="REF-1",idplantillahijo=100,idregistroradicadohijo=200}});
++        return fx;
++    }
++
++    [Theory]
++    [InlineData(1)] [InlineData(2)] [InlineData(3)]
++    public async Task RelacionadosServicio_ListaValidaFijaTresSinCambiarInternaExternaNiSolicitudOriginal(int tipoRecibido)
++    {
++        var fx=await PrepararFixtureRelacionadoAsync();var request=BuildRequest();
++        request.TipoPlantillaRadicado.IdTipoPlantillaRdicado=tipoRecibido;
++        var tipoRadicado=request.TipoRadicado.IdTipoRadicado;
++        request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=" REF-1 "},new(){consecutivoRelacionadohijo="REF-1",idregistroradicadohijo=200,idplantillahijo=100}];
++        var result=await fx.Service.RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.True(result.success,result.message);
++        var alta=Assert.Single(fx.RegistrarRepo.Invocations.Where(i=>i.Method.Name=="RegistrarRadicacionEntranteAsync"));
++        var canonico=Assert.IsType<RegistrarRadicacionEntranteRequestDto>(alta.Arguments[0]);
++        Assert.Equal(3,canonico.TipoPlantillaRadicado.IdTipoPlantillaRdicado);Assert.Equal(tipoRadicado,canonico.TipoRadicado.IdTipoRadicado);
++        Assert.Equal(200,Assert.Single(canonico.radicadoRelacionados).idregistroradicadohijo);
++        Assert.Equal(tipoRecibido,request.TipoPlantillaRadicado.IdTipoPlantillaRdicado);Assert.Equal(0,request.radicadoRelacionados[0].idregistroradicadohijo);
++        fx.ConfiguracionPlantillaService.Verify(r=>r.SolicitaConfiguracionPlantillaAsync(100,1,"DA"),Times.Once);
++        fx.RegistrarRepo.As<IConsultaRadicadosRelacionados>().Verify(r=>r.ConsultarIdentidadRadicadoRelacionadoAsync("REF-1","DA",It.IsAny<DatabaseOperationDiagnostics>()),Times.Once);
++    }
++
++    [Theory]
++    [InlineData("vacio","REQUIRED")]
++    [InlineData("negativo","INVALID")]
++    [InlineData("sin-consecutivo","INVALID")]
++    [InlineData("plantilla-cruzada","INCONSISTENT")]
++    [InlineData("documento-cruzado","INCONSISTENT")]
++    [InlineData("inexistente","NOT_FOUND")]
++    [InlineData("ambiguo","AMBIGUOUS")]
++    public async Task RelacionadosServicio_RechazaAntesDePersistir(string caso,string motivo)
++    {
++        var fx=await PrepararFixtureRelacionadoAsync();var request=BuildRequest();
++        request.radicadoRelacionados=[new(){consecutivoRelacionadohijo="REF-1"}];
++        if(caso=="vacio"){request.radicadoRelacionados=[];request.TipoPlantillaRadicado.IdTipoPlantillaRdicado=3;}
++        if(caso=="negativo")request.radicadoRelacionados[0].idplantillahijo=-1;
++        if(caso=="sin-consecutivo"){request.radicadoRelacionados[0].consecutivoRelacionadohijo="";request.radicadoRelacionados[0].idregistroradicadohijo=200;}
++        if(caso=="plantilla-cruzada")request.radicadoRelacionados[0].idplantillahijo=99;
++        if(caso=="documento-cruzado")request.radicadoRelacionados[0].idregistroradicadohijo=99;
++        if(caso is "inexistente" or "ambiguo")fx.RegistrarRepo.As<IConsultaRadicadosRelacionados>().Setup(r=>r.ConsultarIdentidadRadicadoRelacionadoAsync("REF-1","DA",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<RadicadoRelacionadoDto?>{success=caso=="inexistente",data=null,errors=caso=="ambiguo"?[new AppError{Code="AMBIGUOUS"}]:[]});
++        var result=await fx.Service.RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.False(result.success);Assert.Equal("RADICACION_RELACION_"+motivo,Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        Assert.Empty(fx.ParametrosService.Invocations);ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData("timeout")][InlineData("desconocida")][InlineData("sin-causa")][InlineData("secundaria")]
++    public async Task RelacionadosHttpProduction_ConservaCausaYCorrelacionSinTextoSensible(string caso)
++    {
++        var fx=await PrepararFixtureRelacionadoAsync();
++        const string secreto="SELECT password FROM private_table; token=private-token C:\\private\\secreto.txt PRIVATE_DOCUMENT";
++        Exception? causa=caso=="sin-causa"?null:caso=="desconocida"?new InvalidOperationException(new string('x',1400)+secreto):new TimeoutException(secreto);
++        DatabaseOperationDiagnostics? observado=null;
++        fx.RegistrarRepo.As<IConsultaRadicadosRelacionados>().Setup(r=>r.ConsultarIdentidadRadicadoRelacionadoAsync("REF-1","DA",It.IsAny<DatabaseOperationDiagnostics>()))
++            .Callback<string,string,DatabaseOperationDiagnostics>((_,_,d)=>{observado=d;d.Capture("consultar-radicado-relacionado",causa);if(caso=="secundaria")d.CaptureSecondary("liberar-lectura",new InvalidOperationException(secreto));})
++            .ReturnsAsync(new AppResponses<RadicadoRelacionadoDto?>{success=false,data=null});
++        var (app,cliente,logs)=await IniciarHostPropietario(fx);await using var lifetime=app;using var http=cliente;
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo="REF-1"}];
++        using var response=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",request);
++        Assert.Equal(HttpStatusCode.BadRequest,response.StatusCode);var text=await response.Content.ReadAsStringAsync();using var json=JsonDocument.Parse(text);
++        Assert.Same(causa,observado!.Cause);
++        var root=json.RootElement;Assert.Equal("RADICACION_RELACION_QUERY_FAILED",root.GetProperty("errors")[0].GetProperty("Code").GetString());
++        var meta=root.GetProperty("meta");var metadata=meta.GetProperty("Metadata");
++        if(caso is "desconocida" or "sin-causa")Assert.Contains("causa más precisa",metadata.GetProperty("TechnicalDetail").GetString());
++        if(caso=="secundaria")Assert.Equal(1,metadata.GetProperty("SecondaryErrors").GetArrayLength());
++        var log=Assert.Single(logs.Entries);Assert.Null(log.Exception);Assert.Equal(meta.GetProperty("RequestId").GetString(),log.Fields["RequestId"]);
++        Assert.Equal(metadata.GetProperty("Stage").GetString(),log.Fields["Stage"]);Assert.Equal(metadata.GetProperty("Operation").GetString(),log.Fields["Operation"]);
++        Assert.Equal("RADICACION_RELACION_QUERY_FAILED",log.Fields["ErrorCode"]);Assert.Equal(10,log.Fields["UsuarioId"]);Assert.True(Convert.ToInt64(log.Fields["DurationMs"])>=0);
++        foreach(var value in new[]{"private_table","private-token","secreto.txt","PRIVATE_DOCUMENT","System.TimeoutException"}){Assert.DoesNotContain(value,text);Assert.DoesNotContain(value,log.Message);}
++        ComprobarSinEscrituras(fx);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs
+new file mode 100644
+index 00000000..efa55ca3
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RadicadosRelacionadosSqlTests.cs
+@@ -0,0 +1,133 @@
++using Dapper;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using Moq;
++using Xunit;
++using Microsoft.AspNetCore.Http;
++using MiApp.Repository.Repositorio.DataAccess;
++using MySql.Data.MySqlClient;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    private const string EsquemaRelacionadosReal = """
++        CREATE TABLE ra_entr_relacion_radicados(
++          ID_RELACION INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
++          ID_PLANTILLA_RADICACION_PADRE INT UNSIGNED NOT NULL,
++          ID_RADICADO_PLANTILLA_PADRE INT UNSIGNED NOT NULL,
++          ID_RADICADO_GENERAL_PADRE VARCHAR(120) NOT NULL,
++          ID_PLANTILLA_RADICACION_HIJO INT UNSIGNED NOT NULL,
++          ID_RADICADO_PLANTILLA_HIJO INT UNSIGNED NOT NULL,
++          ID_RADICADO_GENERAL_HIJO VARCHAR(120) NOT NULL,
++          UNIQUE KEY relacion_unica(ID_PLANTILLA_RADICACION_PADRE,ID_RADICADO_GENERAL_PADRE,ID_PLANTILLA_RADICACION_HIJO,ID_RADICADO_GENERAL_HIJO)
++        ) ENGINE=InnoDB
++        """;
++
++    private static async Task<Fixture> PrepararServicioRelacionadoSqlAsync(AltaRadicacionActivoUnicoMySqlTests.Fixture sql)
++    {
++        var fx=await PrepararFixtureConSqlExpedienteAsync(sql,0);
++        await sql.Db.ExecuteAsync(EsquemaRelacionadosReal);
++        var configuracion=await fx.ConfiguracionPlantillaService.Object.SolicitaConfiguracionPlantillaAsync(100,1,"DA");
++        fx.ConfiguracionPlantillaService.Setup(r=>r.SolicitaConfiguracionPlantillaAsync(100,It.IsAny<int>(),"DA")).ReturnsAsync(configuracion);
++        fx.ConfiguracionPlantillaService.Invocations.Clear();
++        return fx;
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success,fuente.message);
++        var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
++        var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.True(result.success,result.message);
++        var relacion=await sql.Db.QuerySingleAsync<(int Plantilla,int Padre,string ConsecutivoPadre,int PlantillaHijo,int Hijo,string ConsecutivoHijo)>(
++            "SELECT ID_PLANTILLA_RADICACION_PADRE,ID_RADICADO_PLANTILLA_PADRE,ID_RADICADO_GENERAL_PADRE,ID_PLANTILLA_RADICACION_HIJO,ID_RADICADO_PLANTILLA_HIJO,ID_RADICADO_GENERAL_HIJO FROM ra_entr_relacion_radicados");
++        Assert.Equal(100,relacion.Plantilla);Assert.Equal(result.data.ReturnRegistraRadicacion.IdRadicado,relacion.Padre);
++        Assert.Equal(result.data.ConsecutivoRadicado,relacion.ConsecutivoPadre);
++        Assert.Equal(100,relacion.PlantillaHijo);Assert.Equal(fuente.data.ReturnRegistraRadicacion.IdRadicado,relacion.Hijo);
++        Assert.Equal(fuente.data.ConsecutivoRadicado,relacion.ConsecutivoHijo);
++        Assert.Equal(3,await sql.Db.ExecuteScalarAsync<int>("SELECT Tipo_radicado_plantilla FROM plantilla_prueba WHERE id_Radicado=@id",new{id=relacion.Padre}));
++        fx.ConfiguracionPlantillaService.Verify(r=>r.SolicitaConfiguracionPlantillaAsync(100,1,"DA"),Times.Once);
++        Assert.Equal(0,request.radicadoRelacionados[0].idregistroradicadohijo);
++        Assert.Equal(2,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo="NO-EXISTE",idplantillahijo=100,idregistroradicadohijo=999}];
++        var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.False(result.success);
++        Assert.Equal("RADICACION_RELACION_NOT_FOUND",Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_entr_relacion_radicados"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);
++        var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        await sql.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2");
++        await sql.Db.ExecuteAsync("CREATE TRIGGER fallo_relacion BEFORE INSERT ON ra_entr_relacion_radicados FOR EACH ROW INSERT INTO fallo_inyectado_relacion_ausente VALUES(1)");
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
++        var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.False(result.success);Assert.Equal("RAD_TXN_Q04",Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        foreach(var tabla in new[]{"plantilla_prueba","ra_registro_general_radicacion","ra_rad_estados_modulo_radicacion"})Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM {tabla}"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_entr_relacion_radicados"));
++        Assert.Empty(fx.RegistroTareaWorkflowRepository.Invocations);
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var primero=await sql.RadicarAsync(99,100);var segundo=await sql.RadicarAsync(98,100);Assert.True(primero.success);Assert.True(segundo.success);
++        var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=primero.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=segundo.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=primero.data.ConsecutivoRadicado}];
++        var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);Assert.True(result.success,result.message);
++        Assert.Equal(2,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_entr_relacion_radicados"));
++        Assert.Equal(2,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(DISTINCT ID_RADICADO_PLANTILLA_HIJO) FROM ra_entr_relacion_radicados"));
++        Assert.Equal(3,await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        var hijos=(await sql.Db.QueryAsync<int>("SELECT ID_RADICADO_PLANTILLA_HIJO FROM ra_entr_relacion_radicados ORDER BY ID_RADICADO_PLANTILLA_HIJO")).ToArray();
++        Assert.Equal(new[]{primero.data.ReturnRegistraRadicacion.IdRadicado,segundo.data.ReturnRegistraRadicacion.IdRadicado},hijos);
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        await sql.Db.ExecuteAsync("INSERT INTO ra_registro_general_radicacion(system_plantilla_radicado_id_plantilla,id_radicado_plantilla,nombre_plantilla,consecutivo) SELECT system_plantilla_radicado_id_plantilla,id_radicado_plantilla,nombre_plantilla,consecutivo FROM ra_registro_general_radicacion LIMIT 1");
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
++        var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.Equal("RADICACION_RELACION_AMBIGUOUS",Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM plantilla_prueba"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla()
++    {
++        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);var fx=await PrepararServicioRelacionadoSqlAsync(sql);
++        await sql.Db.ExecuteAsync("ALTER TABLE plantilla_prueba RENAME TO documento_retenido");
++        var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
++        var accessor=new HttpContextAccessor{HttpContext=new DefaultHttpContext{TraceIdentifier="relacion-sql-causa"}};
++        var result=await CrearServicioConContexto(fx,accessor:accessor).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
++        Assert.Equal("RADICACION_RELACION_QUERY_FAILED",Assert.IsType<AppError>(Assert.Single(result.errors!)).Code);
++        var diagnostico=Assert.IsType<DatabaseOperationDiagnostics>(accessor.HttpContext.Items["RadicadosRelacionadosDiagnostico"]);
++        Assert.Equal(1146,Assert.IsType<MySqlException>(diagnostico.Cause).Number);
++        Assert.Contains("tabla requerida",result.meta!.Metadata!["TechnicalDetail"]!.ToString());
++        Assert.DoesNotContain("plantilla_prueba",System.Text.Json.JsonSerializer.Serialize(result));
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT Consecutivo_Rad FROM system_plantilla_consecutivo_radicado"));
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs
+index 85e66c65..baa7224b 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioHttpTests.cs
+@@ -34,7 +34,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+     // HTTP real en Production; las lecturas/escrituras se doblan explícitamente.
+     // Estas pruebas no se presentan como E2E de autenticación ni persistencia real.
+     private static async Task<(WebApplication App, HttpClient Client, CloseRadicationHttpTests.CaptureProvider Logs)>
+-        IniciarHostPropietario(Fixture fx)
++        IniciarHostPropietario(Fixture fx, IFechaLimiteRespuestaService? vencimiento = null)
+     {
+         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
+         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");
+@@ -55,6 +55,12 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         builder.Services.AddSingleton(ip.Object);
+         builder.Services.AddSingleton(Mock.Of<IValidarRadicacionEntranteService>());
+         builder.Services.AddSingleton(Mock.Of<IFlujoInicialRadicacionService>());
++        builder.Services.AddSingleton(vencimiento ?? Mock.Of<IFechaLimiteRespuestaService>());
++        builder.Services.AddSingleton(Mock.Of<IFlujosRelacionadosTramiteService>());
++        builder.Services.AddSingleton(Mock.Of<IRelacionTipoRestriccionService>());
++        builder.Services.AddSingleton(Mock.Of<ITotalDiasVencimientoTramiteService>());
++        builder.Services.AddSingleton(Mock.Of<IListaDiasFeriadosTramiteService>());
++        builder.Services.AddSingleton(Mock.Of<IListaRadicadosPendientesService>());
+         builder.Services.AddScoped<IRegistrarRadicacionEntranteService>(provider => CrearServicioConContexto(fx,
+             provider.GetRequiredService<ICurrentUserService>(), provider.GetRequiredService<ILogger<RegistrarRadicacionEntranteService>>(),
+             provider.GetRequiredService<IHttpContextAccessor>()));
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs
+index 77786f05..02dc6aa2 100644
+--- a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs
+@@ -52,14 +52,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+     private static RegistrarRadicacionEntranteService CrearServicioConContexto(Fixture fx,
+         ICurrentUserService? usuario = null, ILogger<RegistrarRadicacionEntranteService>? logger = null,
+         IHttpContextAccessor? accessor = null) => new(
+-            fx.DetalleRepo.Object, fx.RemitRepo.Object, fx.PlantillaRepo.Object, fx.RegistrarRepo.Object,
++            fx.RelojOperativo ?? new MiApp.Services.Service.DateHelper.DateHelper(), fx.DetalleRepo.Object, fx.RemitRepo.Object, fx.PlantillaRepo.Object, fx.RepositorioConDiagnostico ?? fx.RegistrarRepo.Object,
+             fx.ConfiguracionPlantillaService.Object, fx.ParametrosService.Object, fx.TipoDocEntranteRepo.Object,
+             fx.ValidaCamposRadicacionService.Object, fx.ValidaPreRegistroWorkflowService.Object,
+-            fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.RaRadEstadosModuloRadicacionRepository.Object,
++            fx.SolicitaDatosActividadInicioFlujoRepository.Object, fx.ConfirmacionVinculoConDiagnostico ?? fx.RaRadEstadosModuloRadicacionRepository.Object,
+             usuario ?? fx.CurrentUserService.Object, fx.SolicitaEstructuraRutaWorkflowService.Object,
+             fx.SolicitaExistenciaRadicadoRutaWorkflowService.Object, fx.RegistroTareaWorkflowRepository.Object,
+             fx.UsuarioWorkflowRepository.Object, fx.GruposWorkflowRepository.Object, logger: logger,
+-            identidadWorkflowRepository: fx.IdentityRepo.Object, httpContextAccessor: accessor);
++            identidadWorkflowRepository: fx.IdentityRepo.Object, httpContextAccessor: accessor, expedienteRepository: fx.RepositorioExpediente);
+ 
+     private static void ComprobarSinEscrituras(Fixture fx)
+     {
+@@ -113,7 +113,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         Assert.Equal(actividadActor, tarea.Arguments[4]);
+         Assert.Equal(actorWorkflow, tarea.Arguments[5]);
+         Assert.Equal(0, tarea.Arguments[8]);
+-        Assert.Equal(0, tarea.Arguments[9]);
++        Assert.Equal(1, tarea.Arguments[9]);
++        Assert.Equal(0, tarea.Arguments[11]);
+         Assert.Equal(destinatario, request.Destinatario.id_Remit_Dest_Int);
+         if (actorGestion != destinatario)
+             fx.RemitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(destinatario, "DA"), Times.Never);
+@@ -196,8 +197,11 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+             var tarea = Assert.Single(fx.RegistroTareaWorkflowRepository.Invocations);
+             Assert.Equal(901, tarea.Arguments[5]);
+             Assert.Equal(99, tarea.Arguments[6]);
+-            Assert.Equal(77, tarea.Arguments[7]);
++            Assert.Equal(inicio.IdRegistroActividadFlujoTrabajo, tarea.Arguments[7]);
++            Assert.NotEqual(inicio.IdActividadFlujoTrabajo, tarea.Arguments[7]);
+             Assert.Equal(usuarioFlujo, tarea.Arguments[8]);
++            Assert.Equal(1, tarea.Arguments[9]);
++            Assert.Equal(0, tarea.Arguments[11]);
+         }
+         else ComprobarSinEscrituras(fx);
+     }
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs
+new file mode 100644
+index 00000000..cf49f856
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/SoporteDocumentalSinRespuestaTests.cs
+@@ -0,0 +1,103 @@
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using Microsoft.AspNetCore.Http;
++using Microsoft.Extensions.Logging;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.TipoTramite;
++using MiApp.Services.Service.Radicacion.Tramite;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    [Theory]
++    [InlineData(3, 1, true)]
++    [InlineData(3, 0, false)]
++    [InlineData(1, 1, false)]
++    [InlineData(2, 1, false)]
++    [InlineData(0, 1, false)]
++    public async Task AdvertenciaSoporteSoloUsaConfiguracionBackendYConservaContrato(int modulo, int requiere, bool advertencia)
++    {
++        var fx = PrepararFixtureWorkflow();
++        var tipo = BuildTipoDocEntrante(modulo); tipo.requiere_respuesta = requiere;
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = tipo });
++        using var provider = new CloseRadicationHttpTests.CaptureProvider(nameof(RegistrarRadicacionEntranteService));
++        var accessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { TraceIdentifier = "req-soporte-compat" } };
++        using var loggerFactory = new LoggerFactory([provider]);
++        var servicio = CrearServicioConContexto(fx, logger: new Logger<RegistrarRadicacionEntranteService>(loggerFactory), accessor: accessor);
++        var resultado = await servicio.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 3);
++        Assert.True(resultado.success);
++        Assert.Equal("RAD-TEST-1", resultado.data.ConsecutivoRadicado);
++        Assert.Equal(requiere, tipo.requiere_respuesta);
++        if (!advertencia) { Assert.Empty(provider.Entries); return; }
++        var evento = Assert.Single(provider.Entries);
++        Assert.Equal("req-soporte-compat", evento.Fields["RequestId"]);
++        Assert.Equal("RADICACION_SOPORTE_RESPUESTA_OMITIDA", evento.Fields["ErrorCode"]);
++        Assert.Equal("policy", evento.Fields["Stage"]);
++        Assert.Equal("resolver-respuesta-soporte", evento.Fields["Operation"]);
++        Assert.Equal("WARNING", evento.Fields["MetaStatus"]);
++        Assert.Equal(10, evento.Fields["UsuarioId"]);
++        Assert.Equal(100, evento.Fields["IdPlantilla"]);
++        Assert.Equal(302, evento.Fields["IdTipoTramite"]);
++        Assert.Equal(true, evento.Fields["ConfiguredRequiresResponse"]);
++        Assert.Equal(false, evento.Fields["EffectiveRequiresResponse"]);
++        Assert.True(Convert.ToInt64(evento.Fields["DurationMs"]) >= 0);
++        Assert.Null(evento.Exception);
++        Assert.DoesNotContain("CASO PRUEBA", evento.Message);
++    }
++
++    [Theory]
++    [InlineData(true)]
++    [InlineData(false)]
++    public async Task FalloExclusivoDelLoggerNoBloqueaSoporteNiSePublica(bool conContexto)
++    {
++        var fx = BuildFixture(RespuestaAltaPrueba());
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(3) });
++        var causa = new InvalidOperationException("password=logger-private-sentinel SELECT private");
++        var logger = new LoggerSoporteFallido(causa);
++        var accessor = new HttpContextAccessor { HttpContext = conContexto ? new DefaultHttpContext { TraceIdentifier = "req-log-fail" } : null };
++        var servicio = CrearServicioConContexto(fx, logger: logger, accessor: accessor);
++        var resultado = await servicio.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.True(resultado.success);
++        Assert.Equal(1, logger.Intentos);
++        Assert.DoesNotContain("logger-private-sentinel", JsonSerializer.Serialize(resultado));
++        Assert.Single(fx.RegistrarRepo.Invocations);
++        if (conContexto) Assert.Same(causa, accessor.HttpContext!.Items["RadicacionSoporteAdvertenciaLoggingFailure"]);
++    }
++
++    [Fact]
++    public async Task SoporteHttpProductionConservaRespuestaExitosaYEmiteAdvertenciaSegura()
++    {
++        var fx = BuildFixture(RespuestaAltaPrueba());
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(3) });
++        var (app, client, logs) = await IniciarHostPropietario(fx);
++        await using var lifetime = app; using var http = client;
++        var request = BuildRequest(); request.ASUNTO = "private-documentary-sentinel";
++        using var response = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", request);
++        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
++        var raw = await response.Content.ReadAsStringAsync(); using var json = JsonDocument.Parse(raw);
++        Assert.True(json.RootElement.GetProperty("success").GetBoolean());
++        Assert.Equal("RAD-TEST-1", json.RootElement.GetProperty("data").GetProperty("ConsecutivoRadicado").GetString());
++        Assert.DoesNotContain("RADICACION_SOPORTE_RESPUESTA_OMITIDA", raw);
++        var warning = Assert.Single(logs.Entries);
++        Assert.False(string.IsNullOrWhiteSpace(warning.Fields["RequestId"]?.ToString()));
++        Assert.Equal("RADICACION_SOPORTE_RESPUESTA_OMITIDA", warning.Fields["ErrorCode"]);
++        Assert.DoesNotContain("private-documentary-sentinel", warning.Message);
++        Assert.Empty(fx.RegistroTareaWorkflowRepository.Invocations);
++    }
++
++    private sealed class LoggerSoporteFallido(Exception causa) : ILogger<RegistrarRadicacionEntranteService>
++    {
++        public int Intentos { get; private set; }
++        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
++        public bool IsEnabled(LogLevel level) => true;
++        public void Log<TState>(LogLevel level, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
++        { Intentos++; throw causa; }
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs
+new file mode 100644
+index 00000000..f7569e7a
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoModalidadWorkflowTests.cs
+@@ -0,0 +1,148 @@
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.Models.Models.Radicacion.PlantillaRadicado;
++using MiApp.Models.Models.Radicacion.TipoTramite;
++using Moq;
++using Xunit;
++using System.Net;
++using System.Net.Http.Json;
++using System.Text.Json;
++using MiApp.DTOs.DTOs.Errors;
++using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
++using MiApp.Repository.Repositorio.Workflow.RutaTrabajo;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    private static Fixture PrepararFixtureTraspasoWorkflow()
++    {
++        var fx = PrepararFixtureWorkflow();
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(1) });
++        var alta = RespuestaAltaPrueba(); alta.ReturnRegistraRadicacion.IdEstadoRadicado = 0;
++        fx.RegistrarRepo.Setup(r => r.RegistrarRadicacionEntranteAsync(
++            It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), It.IsAny<int>(), "RADICACION",
++            It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
++            It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()))
++            .ReturnsAsync(new AppResponses<RegistrarRadicacionEntranteResponseDto> { success = true, data = alta });
++        return fx;
++    }
++
++    [Fact]
++    public async Task ModalidadWorkflow_AltaSinEstadoDaEntregaTareaParaContinuarEnWorkflow()
++    {
++        var fx = PrepararFixtureWorkflow();
++        fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++            .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = BuildTipoDocEntrante(1) });
++        var alta = RespuestaAltaPrueba();
++        alta.ReturnRegistraRadicacion.IdEstadoRadicado = 0;
++        fx.RegistrarRepo.Setup(r => r.RegistrarRadicacionEntranteAsync(
++            It.IsAny<RegistrarRadicacionEntranteRequestDto>(), 55, 10, "DA", It.IsAny<string>(), It.IsAny<int>(), "RADICACION",
++            It.IsAny<SystemPlantillaRadicado>(), It.IsAny<IReadOnlyCollection<DetallePlantillaRadicado>>(),
++            It.IsAny<ParametrosRadicadosDto>(), It.IsAny<TipoDocEntrante>()))
++            .ReturnsAsync(new AppResponses<RegistrarRadicacionEntranteResponseDto> { success = true, data = alta });
++        var resultado = await fx.Service.RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.True(resultado.success);
++        Assert.Equal(0, resultado.data.ReturnRegistraRadicacion.IdEstadoRadicado);
++        Assert.True(resultado.data.MetadataOperativa.TryGetValue("idTareaWorkflow", out var tarea), "Falta la tarea de continuidad Workflow después del alta modalidad1.");
++        Assert.True(Convert.ToInt64(tarea) > 0);
++        Assert.True((bool)resultado.data.MetadataOperativa["traspasoWorkflowConfirmado"]!);
++        var creacion = Assert.Single(fx.RegistroTareaWorkflowRepository.Invocations);
++        Assert.Equal("RegistrarTareaWorkflowSinSeleccionAsync", creacion.Method.Name);
++        Assert.Equal(901, creacion.Arguments[5]);
++        Assert.Equal(18, creacion.Arguments[4]);
++        Assert.Equal(0, creacion.Arguments[9]);
++        Assert.DoesNotContain(fx.RaRadEstadosModuloRadicacionRepository.Invocations, x => x.Method.Name is "ActualizaVinculosWorkflowRadicacion" or "ConfirmarVinculoWorkflowRadicacionAsync");
++    }
++
++    [Theory]
++    [InlineData("cuenta")]
++    [InlineData("ruta")]
++    [InlineData("identidad")]
++    public async Task ModalidadWorkflow_RechazaContextoIncompatibleAntesDelAlta(string caso)
++    {
++        var fx = PrepararFixtureTraspasoWorkflow();
++        if (caso == "cuenta")
++        {
++            var cuenta = BuildUsuarioWorkflow(901, 7); cuenta.ESTADO_USUARIO = 0;
++            fx.UsuarioWorkflowRepository.Setup(r => r.SolicitaEstructuraIdUsuarioWorkflowId(901, "WF", It.IsAny<DatabaseOperationDiagnostics>()))
++                .ReturnsAsync(new MiApp.Repository.ErrorController.AppResponse<MiApp.Models.Models.Workflow.Usuario.UsuarioWorkflow> { Success = true, Data = cuenta });
++        }
++        if (caso == "ruta")
++        {
++            var tipo = BuildTipoDocEntrante(1); tipo.id_ruta = 2;
++            fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA"))
++                .ReturnsAsync(new AppResponses<TipoDocEntrante> { success = true, data = tipo });
++        }
++        if (caso == "identidad") fx.IdentityRepo.Setup(r => r.FindByManagementUserAsync(10, "WF", It.IsAny<CancellationToken>()))
++            .ReturnsAsync(Array.Empty<MiApp.Models.Models.Workflow.Terminar.WorkflowPreviewIdentityRow>());
++        var result = await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(BuildRequest(), 10, "DA", "127.0.0.1", 1);
++        Assert.False(result.success); ComprobarSinEscrituras(fx);
++    }
++
++    [Theory]
++    [InlineData("timeout")]
++    [InlineData("desconocida")]
++    [InlineData("sin-causa")]
++    [InlineData("rollback")]
++    [InlineData("commit")]
++    public async Task ModalidadWorkflow_HttpProductionComunicaFalloParcialSinFiltrarCausa(string caso)
++    {
++        var fx = PrepararFixtureTraspasoWorkflow();
++        const string privado = "SELECT password FROM private_table; C:\\private\\secret.txt; token=secret-token; PRIVATE_DOCUMENT_SENTINEL";
++        fx.RaRadEstadosModuloRadicacionRepository.As<ITraspasoAutomaticoWorkflowRadicacion>()
++            .Setup(r => r.ConfirmarTraspasoAutomaticoWorkflowAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
++                It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
++                It.IsAny<Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>>>(), It.IsAny<DatabaseOperationDiagnostics>()))
++            .Returns((string a, int b, int c, int d, string e, string f, int g, int h,
++                Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>> crear, DatabaseOperationDiagnostics diagnostico) =>
++            {
++                if (caso == "commit") diagnostico.AttemptCommit();
++                diagnostico.Capture("confirmar-vinculos-traspaso", caso == "sin-causa" ? null : caso == "desconocida" ? new InvalidOperationException(new string('x', 1400) + privado) : new TimeoutException(privado));
++                if (caso == "rollback") diagnostico.CaptureSecondary("rollback-traspaso-da", new InvalidOperationException(privado));
++                return Task.FromResult(new AppResponses<RegistroTareaWorkflowResultDto> { success = false, data = null!, errors = [] });
++            });
++        var (app, cliente, logs) = await IniciarHostPropietario(fx); await using var lifetime = app; using var http = cliente;
++        using var response = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", BuildRequest());
++        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
++        var texto = await response.Content.ReadAsStringAsync(); using var json = JsonDocument.Parse(texto);
++        var root = json.RootElement;
++        Assert.False(root.GetProperty("success").GetBoolean());
++        Assert.Equal("RADICACION_TRASPASO_WORKFLOW_FALLIDO", root.GetProperty("errors")[0].GetProperty("Code").GetString());
++        Assert.Equal(77, root.GetProperty("data").GetProperty("ReturnRegistraRadicacion").GetProperty("IdRadicado").GetInt32());
++        Assert.Equal(0, root.GetProperty("data").GetProperty("ReturnRegistraRadicacion").GetProperty("IdEstadoRadicado").GetInt32());
++        var meta = root.GetProperty("meta"); var metadata = meta.GetProperty("Metadata");
++        Assert.True(metadata.GetProperty("AltaRadicacionConfirmada").GetBoolean());
++        Assert.Equal("confirmar-traspaso-modalidad-workflow", metadata.GetProperty("Operation").GetString());
++        if (caso == "commit") Assert.Equal("RADICACION_TRASPASO_COMMIT_OUTCOME_UNKNOWN", metadata.GetProperty("TechnicalCode").GetString());
++        if (caso is "desconocida" or "sin-causa") Assert.Contains("causa más precisa", metadata.GetProperty("TechnicalDetail").GetString());
++        if (caso == "rollback") Assert.Equal("rollback-workflow-radicacion", metadata.GetProperty("SecondaryErrors")[0].GetProperty("Operation").GetString());
++        var log = Assert.Single(logs.Entries);
++        Assert.Null(log.Exception);
++        Assert.Equal(meta.GetProperty("RequestId").GetString(), log.Fields["RequestId"]);
++        Assert.Equal(metadata.GetProperty("Stage").GetString(), log.Fields["Stage"]);
++        Assert.Equal(metadata.GetProperty("Operation").GetString(), log.Fields["Operation"]);
++        Assert.Equal("RADICACION_TRASPASO_WORKFLOW_FALLIDO", log.Fields["ErrorCode"]);
++        Assert.True(Convert.ToInt64(log.Fields["DurationMs"]) >= 0);
++        Assert.Equal(10, log.Fields["UsuarioId"]);
++        foreach (var valor in new[] { "private_table", "secret.txt", "secret-token", "SELECT password", "PRIVATE_DOCUMENT_SENTINEL", "System.TimeoutException" })
++        { Assert.DoesNotContain(valor, texto); Assert.DoesNotContain(valor, log.Message); }
++    }
++
++    [Fact]
++    public async Task ModalidadWorkflow_HttpProductionConservaContratoDeAltaExitosa()
++    {
++        var fx = PrepararFixtureTraspasoWorkflow();
++        var (app, cliente, logs) = await IniciarHostPropietario(fx); await using var lifetime = app; using var http = cliente;
++        using var response = await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1", BuildRequest());
++        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
++        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
++        Assert.True(doc.RootElement.GetProperty("success").GetBoolean());
++        Assert.Equal(0, doc.RootElement.GetProperty("data").GetProperty("ReturnRegistraRadicacion").GetProperty("IdEstadoRadicado").GetInt32());
++        Assert.Equal(321, doc.RootElement.GetProperty("data").GetProperty("MetadataOperativa").GetProperty("idTareaWorkflow").GetInt64());
++        Assert.Empty(logs.Entries);
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs
+new file mode 100644
+index 00000000..c4bd74ef
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/TraspasoWorkflowSqlTests.cs
+@@ -0,0 +1,103 @@
++using Dapper;
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++using MiApp.DTOs.DTOs.Utilidades;
++using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
++using MiApp.Repository.Repositorio.Workflow.RutaTrabajo;
++using Moq;
++using Xunit;
++
++namespace TramiteDiasVencimiento.Tests;
++
++public sealed partial class RegistrarRadicacionEntranteServiceTests
++{
++    private static async Task<AltaRadicacionActivoUnicoMySqlTests.Fixture> PrepararTraspasoSqlAsync(bool respuesta)
++    {
++        var sql = await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
++        try
++        {
++            await sql.Db.ExecuteAsync(EsquemaIdentidadYTarea485);
++            await sql.Db.ExecuteAsync("""
++                ALTER TABLE tipo_doc_entrante ADD estado_tipo_documento INT DEFAULT 1, ADD tipo_tramite INT DEFAULT 1;
++                UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=1,requiere_respuesta=@respuesta;
++                ALTER TABLE ra_registro_general_radicacion CHANGE fixture_id id_registro_general_radicado BIGINT AUTO_INCREMENT;
++                ALTER TABLE ra_registro_general_radicacion CHANGE nombre_plantilla Nombre_plantilla_radicado TEXT, CHANGE consecutivo Consecutivo_Rad TEXT;
++                ALTER TABLE DAT_ADIC_TARTEST ADD RADICADO VARCHAR(100);
++                ALTER TABLE ESTADOS_TAREA_WORKFLOW ADD id_Estado BIGINT AUTO_INCREMENT PRIMARY KEY;
++                """, new { respuesta = respuesta ? 1 : 0 });
++            return sql;
++        }
++        catch { await sql.DisposeAsync(); throw; }
++    }
++
++    private static Task<AppResponses<RegistroTareaWorkflowResultDto>> ConfirmarTraspasoSqlAsync(
++        AltaRadicacionActivoUnicoMySqlTests.Fixture sql, RegistrarRadicacionEntranteResponseDto alta,
++        DatabaseOperationDiagnostics diagnostico, int radicador = 55)
++    {
++        var da = new RaRadEstadosModuloRadicacionR(Mock.Of<MiApp.Repository.DataAccess.IDapperCrudEngine>(), sql.Fabrica);
++        var wf = new RegistroRadicadoTareaWorkflowRepository(sql.Fabrica);
++        return da.ConfirmarTraspasoAutomaticoWorkflowAsync("DA",100,alta.ReturnRegistraRadicacion.IdRadicado,302,
++            "plantilla_prueba",alta.ReturnRegistraRadicacion.ConsecutivoRadicado,radicador,1,
++            async esperada => { var diagnosticoWf=new DatabaseOperationDiagnostics(); var tarea=await wf.RegistrarTareaWorkflowSinSeleccionAsync(1,"TEST",1,null,18,901,0,0,0,0,0,0,
++                [new RelacionCamposRutaWorklflowDto { NombreCampoPlantilla="Consecutivo_Rad",NombreCampoRuta="RADICADO",
++                    DatoCampoPlantilla=alta.ReturnRegistraRadicacion.ConsecutivoRadicado,TipoCampoRuta="VARCHAR",DimensionCampoRuta="100" }],
++                DateTime.Now,"WF",diagnosticoWf,esperada); diagnosticoWf.ThrowIfFailed(); return tarea; },diagnostico);
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task TraspasoWorkflowSql_ConcurrenciaRecuperaUnaTareaSinEstadoDaNiSeleccion()
++    {
++        await using var sql=await PrepararTraspasoSqlAsync(true);
++        var alta=await sql.RadicarAsync(55,100,true,1);
++        Assert.True(alta.success,alta.message);
++        Assert.Equal(0,alta.data.ReturnRegistraRadicacion.IdEstadoRadicado);
++        Assert.Equal(4,await sql.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        var resultados=await Task.WhenAll(Enumerable.Range(0,4).Select(async _=>{var d=new DatabaseOperationDiagnostics();var r=await ConfirmarTraspasoSqlAsync(sql,alta.data,d);Assert.True(r.success,d.Cause?.ToString()??r.message);return r;}));
++        Assert.All(resultados,r=>Assert.True(r.success,r.message));
++        Assert.Single(resultados.Select(r=>r.data.idTareaWorkflow).Distinct());
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM inicio_tareas_workflow"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(resultados[0].data.idTareaWorkflow,await sql.Db.ExecuteScalarAsync<long>("SELECT ID_TAREA_WF FROM ra_respuesta_radicado"));
++        var estado=await sql.Db.QuerySingleAsync<(int Usuario,int Actividad,int Marcador,DateTime? Seleccion)>(
++            "SELECT Id_Usuario,Id_Actividad,ESTADO_ACTIVIDA_MODULO_RAD,FECHA_SELECCION FROM estados_tarea_workflow");
++        Assert.Equal((901,18,0,(DateTime?)null),estado);
++        // Una operación posterior de Workflow no debe impedir recuperar el vínculo inicial.
++        await sql.Db.ExecuteAsync("INSERT INTO estados_tarea_workflow(Inicio_Tareas_Workflow_id_Tarea,Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta,Id_Usuario,Id_Actividad,ESTADO_ACTIVIDA_MODULO_RAD) SELECT id_Tarea,1,999,999,0 FROM inicio_tareas_workflow");
++        Assert.True((await ConfirmarTraspasoSqlAsync(sql,alta.data,new())).success);
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM inicio_tareas_workflow"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task TraspasoWorkflowSql_FalloDaDespuesDelCommitWorkflowRecuperaLaMismaTarea()
++    {
++        await using var sql=await PrepararTraspasoSqlAsync(true);
++        var alta=await sql.RadicarAsync(55,100,true,1); Assert.True(alta.success,alta.message);
++        await sql.Db.ExecuteAsync("CREATE TRIGGER fallo_traspaso BEFORE UPDATE ON ra_respuesta_radicado FOR EACH ROW INSERT INTO fallo_inyectado_tabla_ausente VALUES(1)");
++        var diagnostico=new DatabaseOperationDiagnostics();
++        Assert.False((await ConfirmarTraspasoSqlAsync(sql,alta.data,diagnostico)).success);
++        Assert.True(diagnostico.Failed); Assert.NotNull(diagnostico.Cause);
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM inicio_tareas_workflow"));
++        var tarea=await sql.Db.ExecuteScalarAsync<long>("SELECT id_Tarea FROM inicio_tareas_workflow");
++        Assert.Equal(4,await sql.Db.ExecuteScalarAsync<int>("SELECT Flag_Flow FROM plantilla_prueba"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT IFNULL(ID_TAREA_WF,0) FROM ra_respuesta_radicado"));
++        await sql.Db.ExecuteAsync("DROP TRIGGER fallo_traspaso");
++        var recuperada=await ConfirmarTraspasoSqlAsync(sql,alta.data,new());
++        Assert.True(recuperada.success,recuperada.message); Assert.Equal(tarea,recuperada.data.idTareaWorkflow);
++        Assert.Equal(1,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM inicio_tareas_workflow"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++    }
++
++    [BaseLocalRadicacionFact]
++    public async Task TraspasoWorkflowSql_SinRespuestaNoLaInventaYRechazaPropietarioAjeno()
++    {
++        await using var sql=await PrepararTraspasoSqlAsync(false);
++        var alta=await sql.RadicarAsync(55,100,false,1); Assert.True(alta.success,alta.message);
++        Assert.False((await ConfirmarTraspasoSqlAsync(sql,alta.data,new(),99)).success);
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM inicio_tareas_workflow"));
++        var d=new DatabaseOperationDiagnostics(); Assert.True((await ConfirmarTraspasoSqlAsync(sql,alta.data,d)).success,d.Cause?.ToString());
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_respuesta_radicado"));
++        Assert.Equal(0,await sql.Db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM ra_rad_estados_modulo_radicacion"));
++    }
++}
+diff --git a/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs b/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs
+index 138f2f8f..1cf7f4ad 100644
+--- a/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs
+@@ -129,7 +129,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
+         Assert.Equal("ra_plantilla_100", GetRegistroGeneralValue(result, "Nombre_Plantilla"));
+         Assert.Equal("RAD-501", GetRegistroGeneralValue(result, "consecutivo"));
+         Assert.Equal("COD-501", GetRegistroGeneralValue(result, "codbarra"));
+-        Assert.Equal(1, GetRegistroGeneralValue(result, "flag_flow"));
++        Assert.Equal(0, GetRegistroGeneralValue(result, "flag_flow"));
+     }
+ 
+     [Fact]
+@@ -152,7 +152,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
+             radicadoTexto: "RAD-501");
+ 
+         Assert.Equal("RAD-501", GetSolicitudRespuestaValue(result, "RADICADO"));
+-        Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
++        Assert.Equal("Remitente", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
+         Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "USUARIO_RESPONSABLE"));
+         Assert.Equal("TRAMITE DIRECTO", GetSolicitudRespuestaValue(result, "TRAMITE_DOCUMENTO"));
+         Assert.Equal(77, GetSolicitudRespuestaValue(result, "ID_USER"));
+@@ -643,6 +643,20 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
+         protected override DbParameter CreateDbParameter() => new FakeDbParameter();
+         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
+         {
++            if (CommandText.Contains("FROM system_plantilla_radicado", StringComparison.OrdinalIgnoreCase)
++                && CommandText.Contains("FOR UPDATE", StringComparison.OrdinalIgnoreCase))
++            {
++                var plantilla = new DataTable();
++                plantilla.Columns.Add("id_Plantilla", typeof(int));
++                plantilla.Rows.Add(100);
++                return plantilla.CreateDataReader();
++            }
++            if (CommandText.Contains("SELECT id_estado_radicado FROM ra_rad_estados_modulo_radicacion", StringComparison.OrdinalIgnoreCase))
++            {
++                var activos = new DataTable();
++                activos.Columns.Add("id_estado_radicado", typeof(long));
++                return activos.CreateDataReader();
++            }
+             var stepName = ExtractStepName(CommandText);
+             if (string.Equals(stepName, _failOnStep, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -655,6 +669,19 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
+                 CaptureParameters(stepName);
+             }
+ 
++            if (CommandText.Contains("FROM ra_registro_general_radicacion WHERE", StringComparison.OrdinalIgnoreCase))
++            {
++                var identidad = new DataTable();
++                identidad.Columns.Add("Plantilla", typeof(int)); identidad.Columns.Add("Documento", typeof(int));
++                identidad.Columns.Add("Tabla", typeof(string)); identidad.Columns.Add("Consecutivo", typeof(string));
++                identidad.Rows.Add(100, 777, "ra_plantilla_100", "777");
++                return identidad.CreateDataReader();
++            }
++            if (CommandText.Contains("SELECT id_Radicado FROM", StringComparison.OrdinalIgnoreCase))
++            {
++                var documento = new DataTable(); documento.Columns.Add("id_Radicado", typeof(int)); documento.Rows.Add(777);
++                return documento.CreateDataReader();
++            }
+             if (CommandText.Contains("information_schema.columns", StringComparison.OrdinalIgnoreCase))
+             {
+                 var schemaTable = new DataTable();
+@@ -662,6 +689,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
+ 
+                 string[] columns =
+                 [
++                    "ID_PLANTILLA_RADICACION_PADRE", "ID_RADICADO_PLANTILLA_PADRE", "ID_RADICADO_GENERAL_PADRE",
++                    "ID_PLANTILLA_RADICACION_HIJO", "ID_RADICADO_PLANTILLA_HIJO", "ID_RADICADO_GENERAL_HIJO",
+                     "system_plantilla_radicado_id_plantilla",
+                     "id_radicado_plantilla",
+                     "nombre_plantilla",
+diff --git a/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs b/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs
+index 3e0fb60f..df5a708d 100644
+--- a/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs
+@@ -322,14 +322,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+             18,
+             901,
+             99,
+-            77,
+-            0,
++            66,
+             0,
+             1,
++            1,
+             0,
+             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
+             It.IsAny<DateTime>(),
+-            "WF"), Times.Once);
++            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
+         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
+     }
+ 
+@@ -382,14 +382,14 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+             18,
+             901,
+             77,
+-            77,
+-            0,
++            66,
+             0,
+             1,
++            1,
+             0,
+             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
+             It.IsAny<DateTime>(),
+-            "WF"), Times.Once);
++            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
+         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
+     }
+ 
+@@ -443,12 +443,12 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+             0,
+             0,
+             0,
+-            0,
++            1,
+             1,
+             0,
+             It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(),
+             It.IsAny<DateTime>(),
+-            "WF"), Times.Once);
++            "WF", It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Once);
+         fx.RaRadEstadosModuloRadicacionRepository.Verify(r => r.ActualizaVinculosWorkflowRadicacion("DA", 444, "RAD-TEST-1", 0, 1, 321), Times.Once);
+     }
+ 
+@@ -609,7 +609,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
+             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
+             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
++            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
+     }
+ 
+     [Fact]
+@@ -656,7 +656,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         fx.RegistroTareaWorkflowRepository.Verify(r => r.RegistrarTareaWorkflowAsync(
+             It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
+             It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+-            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()), Times.Never);
++            It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
+     }
+ 
+     [Fact]
+@@ -696,7 +696,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
+                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
+                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
++                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
+             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
+             {
+                 success = false,
+@@ -711,7 +711,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         var result = await fx.Service.RegistrarRadicacionEntranteAsync(request, 10, "DA", "127.0.0.1", 1);
+ 
+         Assert.False(result.success);
+-        Assert.Equal("registro tarea workflow failed", result.message);
++        Assert.Equal("RADICACION_REGISTRO_WORKFLOW_FALLIDO", result.errors.OfType<AppError>().Single().Code);
++        Assert.DoesNotContain("registro tarea workflow failed", System.Text.Json.JsonSerializer.Serialize(result));
+     }
+ 
+     [Fact]
+@@ -955,6 +956,10 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+             .ReturnsAsync(new AppResponses<List<ValidationError>?> { success = true, data = null });
+         fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 1, "DA"))
+             .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = moduloRegistro }, errors = [] });
++        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 2, "DA"))
++            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION SIMPLIFICADA" }, errors = [] });
++        fx.ConfiguracionPlantillaService.Setup(s => s.SolicitaConfiguracionPlantillaAsync(100, 3, "DA"))
++            .ReturnsAsync(new AppResponses<RaRadConfigPlantillaRadicacionDto?> { success = true, data = new RaRadConfigPlantillaRadicacionDto { Descripcion_tipo_radicacion = "RADICACION INTERNA" }, errors = [] });
+         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulaliaswf")).Returns("WF");
+         fx.CurrentUserService.Setup(s => s.GetClaimValue("defaulalias")).Returns("DA");
+         fx.SolicitaEstructuraRutaWorkflowService.Setup(r => r.SolicitaEstructuraRutaWorkflowAsync("WF"))
+@@ -976,7 +981,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         fx.RegistroTareaWorkflowRepository.Setup(r => r.RegistrarTareaWorkflowAsync(
+                 It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(), It.IsAny<int>(), It.IsAny<int>(),
+                 It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
+-                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>()))
++                It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(), It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
+             .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>
+             {
+                 success = true,
+@@ -1054,7 +1059,8 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         util_default_radicado = 1
+     };
+ 
+-    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 1, int? idWfFlujosTrabajo = null) => new()
++    // Los casos que no ejercen Workflow usan soporte3. Modalidad1 ahora tiene su suite de continuidad propia.
++    private static TipoDocEntrante BuildTipoDocEntrante(int utilTipoModuloEnvio = 3, int? idWfFlujosTrabajo = null) => new()
+     {
+         id_Tipo_Doc_Entrante = 302,
+         Descripcion_Doc = "TRAMITE",
+@@ -1155,12 +1161,32 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+     private static SolicitaDatosActividadInicioFlujo BuildActividadInicioFlujo() => new()
+     {
+         IdRegistroActividadFlujoTrabajo = 66,
+-        IdActividadFlujoTrabajo = 77,
++        IdActividadFlujoTrabajo = 18,
+         IdUsuarioWorkflowFlujoTrabajo = 0
+     };
+ 
+     private sealed class Fixture
+     {
++        public Fixture()
++        {
++            RegistrarRepo.As<IConsultaRadicadosRelacionados>();
++            RaRadEstadosModuloRadicacionRepository.As<ITraspasoAutomaticoWorkflowRadicacion>()
++                .Setup(r => r.ConfirmarTraspasoAutomaticoWorkflowAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
++                    It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(),
++                    It.IsAny<Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>>>(), It.IsAny<DatabaseOperationDiagnostics>()))
++                .Returns((string alias, int plantilla, int radicado, int tramite, string tabla, string consecutivo, int actor,
++                    int ruta, Func<long, Task<AppResponses<RegistroTareaWorkflowResultDto>>> crear, DatabaseOperationDiagnostics diagnostico) => crear(0));
++            RegistroTareaWorkflowRepository.As<IRegistroWorkflowSinSeleccion>()
++                .Setup(r => r.RegistrarTareaWorkflowSinSeleccionAsync(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int?>(),
++                    It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<int>(),
++                    It.IsAny<int>(), It.IsAny<IReadOnlyCollection<RelacionCamposRutaWorklflowDto>>(), It.IsAny<DateTime>(), It.IsAny<string>(),
++                    It.IsAny<DatabaseOperationDiagnostics>(), It.IsAny<long>()))
++                .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto> { success = true, data = new() { idTareaWorkflow = 321 }, errors = [] });
++        }
++
++        public IRegistrarRadicacionEntranteRepository? RepositorioConDiagnostico { get; set; }
++        public IRaRadEstadosModuloRadicacionR? ConfirmacionVinculoConDiagnostico { get; set; }
++        public MiApp.Services.Service.DateHelper.IDateHelper? RelojOperativo { get; set; }
+         public Mock<IDetallePlantillaRadicadoR> DetalleRepo { get; } = new();
+         public Mock<IRemitDestInternoR> RemitRepo { get; } = new();
+         public Mock<ISystemPlantillaRadicadoR> PlantillaRepo { get; } = new();
+@@ -1172,6 +1198,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
+         public Mock<IValidaPreRegistroWorkflowService> ValidaPreRegistroWorkflowService { get; } = new();
+         public Mock<ISolicitaDatosActividadInicioFlujoRepository> SolicitaDatosActividadInicioFlujoRepository { get; } = new();
+         public Mock<IRaRadEstadosModuloRadicacionR> RaRadEstadosModuloRadicacionRepository { get; } = new();
++        public MiApp.Repository.Repositorio.GestorDocumental.Expedientes.IExpedienteRepository? RepositorioExpediente { get; set; }
+         public Mock<ICurrentUserService> CurrentUserService { get; } = new();
+         public Mock<ISolicitaEstructuraRutaWorkflowService> SolicitaEstructuraRutaWorkflowService { get; } = new();
+         public Mock<ISolicitaExistenciaRadicadoRutaWorkflowService> SolicitaExistenciaRadicadoRutaWorkflowService { get; } = new();
+diff --git a/tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs b/tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs
+index d0e6c7ae..ea44efc9 100644
+--- a/tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/RegistroRadicacionPolicyServiceTests.cs
+@@ -49,6 +49,35 @@ namespace TramiteDiasVencimiento.Tests
+             Assert.True(decision.EjecutaQ08);
+         }
+ 
++        [Theory]
++        [InlineData(1,1,3,true)]
++        [InlineData(2,1,3,true)]
++        [InlineData(3,1,1,false)]
++        [InlineData(3,1,2,false)]
++        [InlineData(3,0,1,false)]
++        [InlineData(0,1,3,true)]
++        [InlineData(-1,1,3,true)]
++        [InlineData(4,1,3,true)]
++        public void Evaluate_SoporteSoloDependeDeModalidadBackendYConservaQ08Q09(int modulo,int requiere,int moduloRequest,bool respuesta)
++        {
++            var request=BuildRequest(moduloRequest);request.TipoRadicado.TipoRadicacion="PQR";
++            var tipo=BuildTipoDocEntrante(modulo);tipo.requiere_respuesta=requiere;
++            var decision=new RegistroRadicacionPolicyService().Evaluate(request,tipo);
++            Assert.Equal(respuesta,decision.EjecutaQ06Q07);
++            var moduloEfectivo=modulo>0?modulo:moduloRequest;
++            Assert.Equal(moduloEfectivo is 2 or 3,decision.EjecutaQ08);
++            Assert.True(decision.EjecutaQ09);
++            Assert.Equal(requiere,tipo.requiere_respuesta);
++        }
++
++        [Fact]
++        public void Evaluate_SoporteAdmiteRequestNuloSinCrearSolicitud()
++        {
++            var tipo=BuildTipoDocEntrante(3);tipo.requiere_respuesta=1;
++            var decision=new RegistroRadicacionPolicyService().Evaluate(null!,tipo);
++            Assert.False(decision.EjecutaQ06Q07);Assert.True(decision.EjecutaQ08);Assert.False(decision.EjecutaQ09);
++        }
++
+         private static RegistrarRadicacionEntranteRequestDto BuildRequest(int tipoModuloRadicacion)
+         {
+             return new RegistrarRadicacionEntranteRequestDto
+diff --git a/tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs b/tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs
+new file mode 100644
+index 00000000..71e41b0d
+--- /dev/null
++++ b/tests/TramiteDiasVencimiento.Tests/TestDoubles/FabricaPendientesTransaccionPrueba.cs
+@@ -0,0 +1,102 @@
++using System.Data;
++using System.Data.Common;
++using MiApp.Repository.Repositorio.DataAccess;
++
++namespace TramiteDiasVencimiento.Tests;
++
++    internal sealed class FabricaPendientesTransaccionPrueba : IDbConnectionFactory
++    {
++        internal readonly ConexionPendientesTransaccionPrueba Connection = new();
++        public IDbConnection GetOpenConnection(string? alias = null) => Connection;
++        public Task<IDbConnection> GetOpenConnectionAsync(string? alias = null) => Task.FromResult<IDbConnection>(Connection);
++        public string ProviderBsd() => "MySQL";
++        public IEnumerable<string> GetAvailableAliases() => ["DA"];
++    }
++
++    internal sealed class ConexionPendientesTransaccionPrueba : DbConnection
++    {
++        internal string UpdateSql = "";
++        internal Dictionary<string, object?> UpdateParameters = new();
++        internal bool Committed;
++        public override string ConnectionString { get; set; } = "audit";
++        public override string Database => "audit";
++        public override string DataSource => "audit";
++        public override string ServerVersion => "audit";
++        public override ConnectionState State => ConnectionState.Open;
++        public override void Open() { }
++        public override void Close() { }
++        public override void ChangeDatabase(string name) { }
++        protected override DbTransaction BeginDbTransaction(IsolationLevel isolationLevel) => new TransaccionPendientesPrueba(this);
++        protected override DbCommand CreateDbCommand() => new ComandoPendientesPrueba(this);
++    }
++
++    internal sealed class TransaccionPendientesPrueba(DbConnection connection) : DbTransaction
++    {
++        protected override DbConnection DbConnection => connection;
++        public override IsolationLevel IsolationLevel => IsolationLevel.ReadCommitted;
++        public override void Commit() { ((ConexionPendientesTransaccionPrueba)connection).Committed = true; }
++        public override void Rollback() { }
++    }
++
++    internal sealed class ComandoPendientesPrueba(ConexionPendientesTransaccionPrueba connection) : DbCommand
++    {
++        private readonly ParametrosPendientesPrueba parameters = new();
++        public override string CommandText { get; set; } = "";
++        public override int CommandTimeout { get; set; }
++        public override CommandType CommandType { get; set; }
++        public override UpdateRowSource UpdatedRowSource { get; set; }
++        public override bool DesignTimeVisible { get; set; }
++        protected override DbConnection? DbConnection { get; set; } = connection;
++        protected override DbTransaction? DbTransaction { get; set; }
++        protected override DbParameterCollection DbParameterCollection => parameters;
++        protected override DbParameter CreateDbParameter() => new ParametroPendientesPrueba();
++        public override void Cancel() { }
++        public override void Prepare() { }
++        public override int ExecuteNonQuery() { connection.UpdateSql = CommandText; connection.UpdateParameters = parameters.Cast<DbParameter>().ToDictionary(p => p.ParameterName.TrimStart('@'), p => p.Value); return 1; }
++        public override object? ExecuteScalar() => throw new NotSupportedException();
++        protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
++        {
++            var table = new DataTable();
++            if (CommandText.Contains("FROM system_plantilla_radicado", StringComparison.OrdinalIgnoreCase))
++            { table.Columns.Add("id_Plantilla", typeof(int)); table.Rows.Add(100); }
++            else table.Columns.Add("id_estado_radicado", typeof(long));
++            return table.CreateDataReader();
++        }
++    }
++
++    internal sealed class ParametroPendientesPrueba : DbParameter
++    {
++        public override DbType DbType { get; set; }
++        public override ParameterDirection Direction { get; set; } = ParameterDirection.Input;
++        public override bool IsNullable { get; set; }
++        public override string ParameterName { get; set; } = "";
++        public override string SourceColumn { get; set; } = "";
++        public override object? Value { get; set; }
++        public override bool SourceColumnNullMapping { get; set; }
++        public override int Size { get; set; }
++        public override void ResetDbType() { }
++    }
++
++    internal sealed class ParametrosPendientesPrueba : DbParameterCollection
++    {
++        private readonly List<DbParameter> items = [];
++        public override int Count => items.Count;
++        public override object SyncRoot => this;
++        public override int Add(object value) { items.Add((DbParameter)value); return items.Count - 1; }
++        public override void AddRange(Array values) { foreach (var item in values) Add(item!); }
++        public override void Clear() => items.Clear();
++        public override bool Contains(object value) => items.Contains((DbParameter)value);
++        public override bool Contains(string name) => IndexOf(name) >= 0;
++        public override void CopyTo(Array array, int index) => ((System.Collections.ICollection)items).CopyTo(array, index);
++        public override System.Collections.IEnumerator GetEnumerator() => items.GetEnumerator();
++        public override int IndexOf(object value) => items.IndexOf((DbParameter)value);
++        public override int IndexOf(string name) => items.FindIndex(p => p.ParameterName == name);
++        public override void Insert(int index, object value) => items.Insert(index, (DbParameter)value);
++        public override void Remove(object value) => items.Remove((DbParameter)value);
++        public override void RemoveAt(int index) => items.RemoveAt(index);
++        public override void RemoveAt(string name) => RemoveAt(IndexOf(name));
++        protected override DbParameter GetParameter(int index) => items[index];
++        protected override DbParameter GetParameter(string name) => items[IndexOf(name)];
++        protected override void SetParameter(int index, DbParameter value) => items[index] = value;
++        protected override void SetParameter(string name, DbParameter value) { var i = IndexOf(name); if(i < 0) items.Add(value); else items[i] = value; }
++    }
+diff --git a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs
+index f56e9353..eeb217b3 100644
+--- a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteModuleTests.cs
+@@ -95,14 +95,14 @@ public sealed class TomarRadicadoPendienteDiagnosticTests
+     [Fact]
+     public async Task Module3UpdateOmitsTaskFromValuesAndAllRules()
+     {
+-        var engine=new Mock<IDapperCrudEngine>();QueryOptions? captured=null;
+-        engine.Setup(x=>x.UpdateDynamicWithValidationAsync(It.IsAny<QueryOptions>(),"TomaPendiente"))
+-            .Callback<QueryOptions,string>((q,_)=>captured=q).ReturnsAsync(new QueryResult<bool>{Success=true,TotalRecords=1});
+-        var result=await new TomarRadicadoPendienteRepository(engine.Object).TomaPendiente(99,100,55,null,"DA");
+-        Assert.True(result.success);Assert.NotNull(captured);
+-        Assert.False(captured.UpdateValues.ContainsKey("id_tarea_workflow"));
+-        Assert.False(captured.ReglasValidacionCampo.ContainsKey("id_tarea_workflow"));
+-        Assert.DoesNotContain(captured.CampoParameterRegla,x=>x.Nombre=="id_tarea_workflow");Assert.Equal(4,captured.Filters.Count);
++        var engine=new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        var factory=new FabricaPendientesTransaccionPrueba();
++        var result=await new TomarRadicadoPendienteRepository(engine.Object,factory).TomaPendiente(99,100,55,null,"DA");
++        Assert.True(result.success);
++        Assert.True(factory.Connection.Committed);
++        Assert.DoesNotContain("id_tarea_workflow",factory.Connection.UpdateSql,StringComparison.OrdinalIgnoreCase);
++        Assert.DoesNotContain("idTareaWorkflow",factory.Connection.UpdateParameters.Keys);
++        engine.VerifyNoOtherCalls();
+     }
+ 
+     [Theory] [InlineData(0)] [InlineData(-1)]
+diff --git a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs
+index ac599553..4f78ad12 100644
+--- a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteMySqlTests.cs
+@@ -47,7 +47,7 @@ public sealed class TomarRadicadoPendienteMySqlTests
+             new RegistroRadicadoTareaWorkflowRepository(factory));
+         var capture=new CloseRadicationHttpTests.CaptureProvider("TomarRadicadoPendienteService");
+         using var loggerFactory=LoggerFactory.Create(b=>b.ClearProviders().AddProvider(capture));
+-        var service=new TomarRadicadoPendienteService(users,new SystemPlantillaRadicadoR(engine),new TomarRadicadoPendienteRepository(engine),provisioner,
++        var service=new TomarRadicadoPendienteService(users,new SystemPlantillaRadicadoR(engine),new TomarRadicadoPendienteRepository(engine,factory),provisioner,
+             loggerFactory.CreateLogger<TomarRadicadoPendienteService>());
+         var(app,client)=await TomarRadicadoPendienteHostingTests.Start(service,capture);
+         await using var lifetime=app;using var http=client;
+diff --git a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs
+index e56e1403..cf43f269 100644
+--- a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteRepositoryTests.cs
+@@ -48,34 +48,22 @@ public sealed class TomarRadicadoPendienteRepositoryTests
+     [Fact]
+     public async Task TomaPendiente_ConfiguraUpdateEstrictoEstadoUno()
+     {
+-        var dapperMock = new Mock<IDapperCrudEngine>();
+-        QueryOptions? captured = null;
+-        dapperMock
+-            .Setup(d => d.UpdateDynamicWithValidationAsync(It.IsAny<QueryOptions>(), nameof(TomarRadicadoPendienteRepository.TomaPendiente)))
+-            .Callback<QueryOptions, string>((q, _) => captured = q)
+-            .ReturnsAsync(new QueryResult<bool>
+-            {
+-                Success = true,
+-                Message = "YES",
+-                TotalRecords = 1,
+-                Data = [true]
+-            });
+-
+-        var repository = new TomarRadicadoPendienteRepository(dapperMock.Object);
+-
++        var engine = new Mock<IDapperCrudEngine>(MockBehavior.Strict);
++        var factory = new FabricaPendientesTransaccionPrueba();
++        var repository = new TomarRadicadoPendienteRepository(engine.Object, factory);
+         var result = await repository.TomaPendiente(99, 100, 55, 123, "DA");
+-
+         Assert.True(result.success);
+         Assert.Equal(1, result.data);
+-        Assert.NotNull(captured);
+-        Assert.Equal(0, captured!.UpdateValues["estado"]);
+-        Assert.Equal(123L, captured.UpdateValues["id_tarea_workflow"]);
+-        Assert.Equal(0, captured.ReglasValidacionCampo["estado"]);
+-        Assert.Equal(123L, captured.ReglasValidacionCampo["id_tarea_workflow"]);
+-        Assert.Equal(1, captured.Filters["estado"]);
+-        Assert.Equal(99L, captured.Filters["id_estado_radicado"]);
+-        Assert.Equal(55, captured.Filters["id_usuario_radicado"]);
+-        Assert.Equal(100, captured.Filters["system_plantilla_radicado_id_Plantilla"]);
++        Assert.True(factory.Connection.Committed);
++        Assert.Contains("SET estado = 0", factory.Connection.UpdateSql);
++        Assert.Contains("AND estado = 1", factory.Connection.UpdateSql);
++        Assert.Contains("id_usuario_radicado = @idUsuarioRadicador", factory.Connection.UpdateSql);
++        Assert.Contains("system_plantilla_radicado_id_Plantilla = @idPlantilla", factory.Connection.UpdateSql);
++        Assert.Equal(99L, factory.Connection.UpdateParameters["idEstadoRadicado"]);
++        Assert.Equal(55, factory.Connection.UpdateParameters["idUsuarioRadicador"]);
++        Assert.Equal(100, factory.Connection.UpdateParameters["idPlantilla"]);
++        Assert.Equal(123L, factory.Connection.UpdateParameters["idTareaWorkflow"]);
++        engine.VerifyNoOtherCalls();
+     }
+ 
+     [Fact]
+diff --git a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs
+index ac8f2ea0..426cb7c5 100644
+--- a/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs
++++ b/tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteWorkflowProvisionerTests.cs
+@@ -1,3 +1,8 @@
++using MiApp.DTOs.DTOs.Workflow.RutaTrabajo;
++using MiApp.Models.Models.Workflow.Flujo;
++using MiApp.Models.Models.Workflow.Grupo;
++using MiApp.Models.Models.Workflow.Usuario;
++using MiApp.Repository.ErrorController;
+ using MiApp.DTOs.DTOs.Utilidades;
+ using MiApp.Models.Models.GestorDocumental.usuario;
+ using MiApp.Repository.Repositorio.DataAccess;
+@@ -51,6 +56,42 @@ public sealed class TomarRadicadoPendienteWorkflowProvisionerTests
+         users.Verify(x=>x.SolicitaEstructuraIdUsuarioGestion(10,"DA",It.IsAny<DatabaseOperationDiagnostics>()),Times.Once);
+     }
+ 
++    [Theory]
++    [InlineData(2,0,170,1,true)]
++    [InlineData(2,1,170,1,true)]
++    [InlineData(1,1,170,0,true)]
++    [InlineData(2,0,0,1,false)]
++    public async Task CrearDesdePendienteDistingueNodoMarcadorRespuestaYRecuperacion(
++        int modulo,int respuesta,int nodo,int marcador,bool esperado)
++    {
++        var users=new Mock<IRemitDestInternoR>(MockBehavior.Strict);
++        users.Setup(x=>x.SolicitaEstructuraIdUsuarioGestion(141,"DA",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<RemitDestInterno>{success=true,data=new(){Relacion_Workflow=137,
++                Nombre_Remitente="Actor de prueba",Cargo_Remite="",Login_Usuario="prueba",Pasw_Usuario="",Correo_Electronico="",Telefono_Usuario="",Firma_Usuario=[],
++                Pasw_Encript="",Relacion_Workflow_Login="",Relacion_Da_Login="",Relacion_Login_Radicacion="",Identificacion="",Direccion="",Relacion_Workflow_Login_Extend=""}});
++        var cuenta=new Mock<IUsuarioWorkflowR>(MockBehavior.Strict);
++        cuenta.Setup(x=>x.SolicitaEstructuraIdUsuarioWorkflowId(137,"WF",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponse<UsuarioWorkflow>{Success=true,Data=new(){idU_suario=137,Grupos_Workflow_Id_Grupo=44}});
++        var grupo=new Mock<IGruposWorkflowR>(MockBehavior.Strict);
++        grupo.Setup(x=>x.SolicitaIdActividadRelacionadaGrupo(44,"WF",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponse<GruposWorkflow>{Success=true,Data=new(){id_Actividad=91,Nombre_Grupo="Grupo de prueba"}});
++        var inicio=new Mock<ISolicitaDatosActividadInicioFlujoRepository>(MockBehavior.Strict);
++        inicio.Setup(x=>x.SolicitaDatosActividadInicioFlujoAsync(22,"WF",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<SolicitaDatosActividadInicioFlujo>{success=true,data=new(){IdRegistroActividadFlujoTrabajo=nodo,IdActividadFlujoTrabajo=91,IdUsuarioWorkflowFlujoTrabajo=0}});
++        var rutas=new Mock<ISolicitaEstructuraRutaWorkflowService>(MockBehavior.Strict);
++        rutas.Setup(x=>x.SolicitaEstructuraRutaWorkflowAsync("WF",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<List<SolicitaEstructuraRutaWorkflowDto>>{success=true,data=[new(){id_Ruta=9,Nombre_Ruta="RUTA"}]});
++        var altas=new Mock<IRegistroRadicadoTareaWorkflowRepository>(MockBehavior.Strict);
++        altas.Setup(x=>x.RegistrarTareaWorkflowAsync(9,"RUTA",14,null,91,137,22,nodo,0,marcador,respuesta,0,
++            It.IsAny<IReadOnlyCollection<MiApp.DTOs.DTOs.Radicacion.Tramite.RelacionCamposRutaWorklflowDto>>(),It.IsAny<DateTime>(),"WF",It.IsAny<DatabaseOperationDiagnostics>()))
++            .ReturnsAsync(new AppResponses<RegistroTareaWorkflowResultDto>{success=true,data=new(){idTareaWorkflow=1200}});
++        var servicio=new TomarRadicadoPendienteWorkflowProvisioner(users.Object,rutas.Object,inicio.Object,cuenta.Object,grupo.Object,altas.Object);
++        var resultado=await servicio.ObtieneOTomaTareaWorkflow(new(){IdFlujoTrabajo=22,IdRutaWorkflow=9,CodigoGabineteWorkflow=14,UtilTipoModuloEnvio=modulo,ActivoModuloRespuesta=respuesta},141,"DA","WF",null,"req-nodo");
++        Assert.Equal(esperado,resultado.success);
++        if(esperado){Assert.Equal(1200,resultado.data);altas.VerifyAll();}
++        else {Assert.Empty(altas.Invocations);Assert.Empty(rutas.Invocations);}
++    }
++
+     [Fact]
+     public async Task AvailableProviderCauseSurvivesFailedResponseWithoutThrow()
+     {
