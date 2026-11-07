@@ -52,3 +52,20 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Delta técnico implementado; adopción operativa pendiente
+
+La Impact Matrix anterior es la proyección del bootstrap inmutable y no describe los cambios locales finales. No se promueve automáticamente durante publish en la implementación actual del tooling; falta reconciliar el plan antes de publicar. Ninguna fila adicional de esta sección es una declaración de PR creado ni de gate aprobado.
+
+| Repositorio | Responsabilidad y delta local | Commit local | Secuencia prevista |
+|---|---|---|---|
+| MiApp.DTOs | Contexto y hechos documentales aditivos del alta; semántica del ID | 990452502d1bae180d0f0b19b103a053028bb820 | 1 |
+| MiApp.Repository | FK concreta/dirección, diagnóstico de activo y hechos Q08 precommit | 1eead0dd46a16b5357b65e385d6c94945a9ffad0 | 2 tras DTOs |
+| MiApp.Services | Mapper común, proyección documental y errores seguros | 6257573caf31c94fed496e88cd6106fb186a647e | 3 tras DTOs/Repository |
+| DocuArchi.Api | Catch focal de RegistrarEntrante y correlación con logger | 9fca220fa1214c27dad155313beeab245b40df29 | 4 tras Services |
+| DocuArchiCore | Pruebas, documentos y evidencias del cambio | árbol local | 5 integración final |
+| MiApp.Models / DocuArchiCore.Abstractions | Contexto de compilación; sin delta funcional | bases en manifiesto | sin PR funcional |
+
+Fuentes aisladas: .tmp/scrum490-workspaces/. Manifiesto: Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/fuentes-y-checkouts.json. Los checkouts originales conservan su estado inicial observado; las ramas se verificaron además por reflog, sin escrituras.
+
+Para cada traspaso funcional rigen explícitamente [AGENTS](../../../AGENTS.md), [LEG-01..08](../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR-01..08](../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) y [DOC-01..08](../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Consumidores, contrato, causa/sanitización/correlación Production y evidencia vigente por requisito/miembro están en architecture-review.json y la carpeta propia del SCRUM. No se heredan automáticamente a repos hermanos ni ordenan una migración histórica general.

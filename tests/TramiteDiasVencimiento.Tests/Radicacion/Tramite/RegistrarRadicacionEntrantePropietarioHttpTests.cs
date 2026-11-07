@@ -34,11 +34,12 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     // HTTP real en Production; las lecturas/escrituras se doblan explícitamente.
     // Estas pruebas no se presentan como E2E de autenticación ni persistencia real.
     private static async Task<(WebApplication App, HttpClient Client, CloseRadicationHttpTests.CaptureProvider Logs)>
-        IniciarHostPropietario(Fixture fx, IFechaLimiteRespuestaService? vencimiento = null)
+        IniciarHostPropietario(Fixture fx, IFechaLimiteRespuestaService? vencimiento = null,
+            string filtroLogs = nameof(RegistrarRadicacionEntranteService))
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");
-        var logs = new CloseRadicationHttpTests.CaptureProvider(nameof(RegistrarRadicacionEntranteService));
+        var logs = new CloseRadicationHttpTests.CaptureProvider(filtroLogs);
         builder.Logging.ClearProviders();
         builder.Logging.AddProvider(logs);
         // Coincide con DocuArchi.Api/Program.cs: PropertyNamingPolicy=null.

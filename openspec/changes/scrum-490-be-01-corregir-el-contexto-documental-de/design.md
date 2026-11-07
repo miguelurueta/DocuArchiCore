@@ -177,6 +177,19 @@ Archivos y funciones modificados con motivo, contrato antes/después y muestras 
 
 ## Approach
 
+## Diseño de implementación SCRUM-490
+
+- D-01 / RQ-01: el ID documental es la FK concreta del estado persistido; `tipo_tramite` conserva su clasificación y no se actualiza. La dirección se resuelve exclusivamente desde `tipo_plantilla_radicado` (1 entrante, 2 saliente, otro/nulo sin dirección). El estado usa actualmente una sola columna de FK también en el recorrido saliente; no se inventa una columna saliente en esta tabla.
+- D-02 / RQ-02: reutilizar el DTO `RadicacionPendienteContextoDocumentalDto` y un mapeador pequeño de servicio para alta documental/activo/toma. Preservar identidades de plantilla y tipología y los campos anteriores. Los repositorios siguen usando QueryOptions/DapperCrudEngine.
+- D-03 / RQ-03: el alta de modalidades backend 2/3 incorpora contexto tipado desde los valores de Q08 confirmados. Repository transporta hechos de persistencia y Services aplica el mapeador común e indicadores documentales. No añadir una consulta posterior de activo que pueda devolver otro documento. La modalidad 1 continúa por Workflow con la tarea/ruta/traspaso existentes: no requiere contexto RADICACION ni estado 0. Preservar el fallo parcial ya implementado, sus datos del alta y el mensaje de no volver a radicar; sólo agregar regresión, sin nueva API de recuperación.
+- D-04 / RQ-04: no modificar rutas, autenticación, casing ni semántica de códigos HTTP. La corrección semántica del ID es acotada a estos tres contextos. React se inspecciona como consumidor; su corrección corresponde a FE-01.
+- D-05 / RQ-05: aplicar ERR-01..08 en las fronteras afectadas, reutilizando diagnósticos existentes de alta/toma. Estado-activo debe transportar la causa disponible internamente y publicar sólo diagnóstico controlado con correlación. No propagar texto del proveedor ni inventar causas ausentes.
+- D-06 / RQ-06: validar con IDs distintos de clasificación, direcciones 1/2/no soportadas, modalidad soporte sin Workflow, contratos HTTP Production y regresión. La E2E real con datos operativos requiere autorización concreta de fixture y efectos; las pruebas MySQL con esquemas sintéticos propios se ejecutan separadamente.
+- D-07 / RQ-07: documentar en `Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/`, enlazando exploración y SCRUM-319/409/485/487. Evidencia local DOC/LEG/ERR vigente, sin nuevas tareas CI.
+- D-08 / RQ-08: trabajar en `.tmp/scrum490-workspaces/` con clones locales independientes actualizados desde origin/main. Conservar índices, ramas y archivos de los checkouts hermanos originales. Core mantiene pruebas y documentación centralizadas. Models/Abstractions son dependencias de contexto. API tiene un delta probado y acotado: diagnóstico seguro del catch de RegistrarEntrante con logger compatible; no hay rutas ni DI nuevos.
+
+La reconstrucción final del workspace aislado terminó con Build/API PASS y dos advertencias de guard/doctor; Restore SKIPPED. Se conservaron reporte, commits y fuentes finales. Esto no sustituye las pruebas runtime ni la E2E operativa pendiente.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -188,27 +201,31 @@ Archivos y funciones modificados con motivo, contrato antes/después y muestras 
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
-Allowed topology templates:
-- none
-- dto-service-api-core
+Final integration PR: DocuArchiCore
 
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
+Full reconstruct policy: required
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.DTOs | additive_contract | repo_build | none | contrato compatible y revisión LEG |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | pruebas SQL/commit y revisión ERR/LEG |
+| 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | contrato HTTP y revisión ERR/LEG |
+| 4 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Production y compatibilidad del catch |
+| 5 | DocuArchiCore | integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | DOC/LEG/ERR, E2E operativa y adopción del plan |
+
+Este es el plan técnico de la implementación revisada; su adopción operativa está pendiente. El bootstrap persistido en orchestration-state.json declaró satélites traceability_only, sin dependencias. No representa el delta funcional del ticket y el código de publicación exige coherencia inmutable con sync.md. Se conserva ese estado y el PR coordinador existente mientras se resuelve la adopción por un mecanismo soportado; no reescribir PRs, aprobaciones, flowRunId ni estado para saltar controles. La matriz de sync.md conserva la proyección bootstrap y adjunta el delta técnico por separado. No ejecutar publicación funcional mientras exista esa discrepancia.
+
+Orden compatible: publicar primero el DTO aditivo; Repository depende del DTO; Services consume esas proyecciones; API consume el helper del servicio; Core integra pruebas y documentación. Models y Abstractions no tienen delta funcional. Los cuatro commits locales y las bases remotas están en el manifiesto de evidencias; no se presentan como PRs publicados.
+
+## Aclaraciones confirmadas con el usuario
+
+- Modalidad 1: Workflow directo; fuera de la obligación de contexto documental RADICACION. El frontend limpia el contexto y no consulta estado-activo cuando acredita continuidad con tarea/ruta y booleano de traspaso.
+- Modalidades 2/3: el contexto documental RADICACION sí requiere clave concreta y dirección. sourceModule=WORKFLOW del panel de documentos no cambia el discriminador de tipologías RADICACION.
+- Fallo parcial posterior al commit: preservar el comportamiento backend/frontend existente. No hay defecto nuevo demostrado ni requerimiento de recuperación automática.
+- Revisión estática del frontend en D:/imagenesda/React/DocuArchiCore.react, HEAD 0a4bb6a1, con package-lock.json ajeno modificado. No se editó React ni se acreditó ejecución UI.

@@ -1,0 +1,122 @@
+{
+  "sourceTrx": {
+    "path": ".tmp/scrum490-resultados/scrum490-limite-commit.trx",
+    "sha256": "a7d6131c97c109b25c4f6ab0d700e4a28976caca5d4954ff1a584acb155c1049"
+  },
+  "counters": {
+    "total": "24",
+    "executed": "24",
+    "passed": "24",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "results": [
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"PRODUCCION\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN PUBLICA\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN INTERNA\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN SIMPLIFICADA\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"WORKFLOW\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION INTERNA\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaCommit_NoDevuelveContextoComoAltaConfirmada",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"Radicacion\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"DOCUARCHI\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION SIMPLIFICADA\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION PUBLICA\")",
+      "outcome": "Passed"
+    }
+  ]
+}

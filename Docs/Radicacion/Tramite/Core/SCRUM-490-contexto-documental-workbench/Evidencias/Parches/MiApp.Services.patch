@@ -1,0 +1,554 @@
+diff --git a/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs b/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs
+new file mode 100644
+index 0000000..705acb7
+--- /dev/null
++++ b/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs
+@@ -0,0 +1,37 @@
++using MiApp.DTOs.DTOs.Radicacion.Tramite;
++
++namespace MiApp.Services.Service.Radicacion.Tramite;
++
++/// <summary>Proyecta hechos persistidos en el contexto documental compartido sin consultas ni efectos de negocio.</summary>
++internal static class ContextoDocumentalRadicacionMapper
++{
++    /// <summary>Construye el contexto de un trámite con su identidad concreta y dirección persistida, sin suplir datos ausentes.</summary>
++    /// <param name="idTramite">Clave del trámite persistida en el estado, distinta de su clasificación.</param>
++    /// <param name="direccionPersistida">Uno para entrante, dos para saliente; otro valor conserva dirección nula.</param>
++    /// <param name="idGabinete">Identidad del gabinete configurado, cuando existe.</param>
++    /// <param name="nombreGabinete">Nombre de gabinete confirmado por backend.</param>
++    /// <param name="nombreTramite">Nombre backend del trámite.</param>
++    /// <param name="utilizaPendientes">Indica si la plantilla permite el estado pendiente.</param>
++    /// <param name="rutaEfectiva">Ruta acreditada de la tarea; nunca se sustituye por la ruta configurada.</param>
++    /// <param name="rutaConfigurada">Ruta declarada por el trámite, distinta de la ruta efectiva.</param>
++    /// <returns>Contexto sin ID positivo ni dirección inventados cuando falta configuración.</returns>
++    internal static RadicacionPendienteContextoDocumentalDto CrearContextoDocumental(
++        long? idTramite, int? direccionPersistida, long? idGabinete, string? nombreGabinete,
++        string? nombreTramite, bool utilizaPendientes, int? rutaEfectiva = null, int? rutaConfigurada = null)
++        => new()
++        {
++            IdTipoTramite = idTramite > 0 ? idTramite : null,
++            TipoPlantillaTramite = direccionPersistida switch
++            {
++                1 => "RADICACION ENTRANTE",
++                2 => "RADICACION SALIENTE",
++                _ => null
++            },
++            IdGabinete = idGabinete,
++            NombreGabinete = nombreGabinete,
++            NombreTramite = nombreTramite,
++            UtilEstadoPendienteRad = utilizaPendientes,
++            IdRutaWorkflow = rutaEfectiva,
++            IdRutaWorkflowConfigurada = rutaConfigurada > 0 ? rutaConfigurada : null
++        };
++}
+diff --git a/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs b/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs
+index 0ca8599..befdc43 100644
+--- a/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs
++++ b/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs
+@@ -9,6 +9,25 @@ namespace MiApp.Services.Service.Radicacion.Tramite.Errors;
+ /// <summary>Proyecta los fallos transaccionales del alta usando el diagnóstico controlado existente.</summary>
+ public static class ErroresAltaRadicacion
+ {
++    /// <summary>Proyecta un fallo inesperado del registro con el clasificador existente y textos permitidos, sin serializar la excepción.</summary>
++    /// <param name="mensaje">Mensaje funcional fijo de la frontera existente cuyo significado se conserva.</param>
++    /// <param name="requestId">Correlación de la solicitud HTTP y el evento seguro.</param>
++    /// <param name="causa">Excepción disponible para clasificación interna; su texto no se publica.</param>
++    /// <returns>Fallo con código estable, mensaje funcional y diagnóstico controlado disponible en Production.</returns>
++    public static AppResponses<T> CrearFalloInesperadoRegistro<T>(string mensaje, string requestId, Exception causa)
++    {
++        const string codigo = "RADICACION_REGISTRO_UNEXPECTED";
++        var metadata = WorkflowTerminationDiagnostics.ToMetadata(WorkflowTerminationDiagnostics.FromException(causa));
++        metadata["Stage"] = "execution";
++        metadata["Operation"] = "registrar-entrante";
++        return new AppResponses<T>
++        {
++            success = false, message = mensaje, data = default!,
++            errors = [new AppError { Code = codigo, Message = mensaje, UserMessage = "No fue posible completar la operación de registro.", Type = "Exception", Field = "RegistrarRadicacionEntranteAsync" }],
++            meta = new AppMeta { Status = "ERROR", RequestId = requestId, ResponseVersion = "1.0", Metadata = metadata }
++        };
++    }
++
+     /// <summary>Proyecta un fallo de creación o confirmación Workflow conservando la causa interna disponible.</summary>
+     /// <param name="operacion">Operación permitida de registro de tarea o confirmación del vínculo DA.</param>
+     /// <param name="requestId">Identificador de la solicitud HTTP usado por el evento seguro.</param>
+diff --git a/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs b/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs
+index b533677..8e6def6 100644
+--- a/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs
++++ b/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs
+@@ -8,11 +8,20 @@ using MiApp.Services.Service.Usuario;
+ using MiApp.Services.Service.Workflow.RutaTrabajo;
+ using Microsoft.Extensions.Logging;
+ using System.Diagnostics;
++using MiApp.Repository.Repositorio.DataAccess;
++using MiApp.Services.Service.Radicacion.Tramite.Errors;
++using MiApp.Services.Service.Workflow.Terminar.Errors;
+ 
+ namespace MiApp.Services.Service.Radicacion.Tramite
+ {
+     public interface IRadicacionPendienteEstadoActivoService
+     {
++        /// <summary>Recupera el estado activo del actor y la plantilla backend, resolviendo contexto documental y ruta efectiva sin suplir configuración ausente.</summary>
++        /// <param name="idUsuarioGestion">Actor de Gestión autenticado cuya relación determina el radicador autorizado.</param>
++        /// <param name="defaultDbAlias">Alias DA autenticado.</param>
++        /// <param name="requestId">Correlación HTTP existente; se genera cuando está ausente.</param>
++        /// <param name="workflowDbAlias">Alias Workflow para resolver la ruta de una tarea existente, cuando está disponible.</param>
++        /// <returns>Activo con contexto concreto, éxito sin activo o fallo compatible con diagnóstico seguro.</returns>
+         Task<AppResponses<RadicacionPendienteEstadoActivoDto>> SolicitaEstadoActivo(
+             int idUsuarioGestion,
+             string defaultDbAlias,
+@@ -42,6 +51,12 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             _logger = logger;
+         }
+ 
++        /// <summary>Recupera el estado activo del actor y la plantilla backend, resolviendo contexto documental y ruta efectiva sin suplir configuración ausente.</summary>
++        /// <param name="idUsuarioGestion">Actor de Gestión autenticado cuya relación determina el radicador autorizado.</param>
++        /// <param name="defaultDbAlias">Alias DA autenticado.</param>
++        /// <param name="requestId">Correlación HTTP existente; se genera cuando está ausente.</param>
++        /// <param name="workflowDbAlias">Alias Workflow para resolver la ruta de una tarea existente, cuando está disponible.</param>
++        /// <returns>Activo con contexto concreto, éxito sin activo o fallo compatible con diagnóstico seguro.</returns>
+         public async Task<AppResponses<RadicacionPendienteEstadoActivoDto>> SolicitaEstadoActivo(
+             int idUsuarioGestion,
+             string defaultDbAlias,
+@@ -52,21 +67,21 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             var stopwatch = Stopwatch.StartNew();
+             if (idUsuarioGestion <= 0)
+             {
+-                return Validation("idUsuarioGestion", "IdUsuarioGestion requerido", requestId);
++                return CrearValidacionEstadoActivo("idUsuarioGestion", "IdUsuarioGestion requerido", requestId);
+             }
+ 
+             if (string.IsNullOrWhiteSpace(defaultDbAlias))
+             {
+-                return Validation("defaultDbAlias", "DefaultDbAlias requerido", requestId);
++                return CrearValidacionEstadoActivo("defaultDbAlias", "DefaultDbAlias requerido", requestId);
+             }
+ 
+             try
+             {
+-                var usuarioGestion = await _remitDestInternoRepository
+-                    .SolicitaEstructuraIdUsuarioGestion(idUsuarioGestion, defaultDbAlias);
++                var usuarioGestion = await TomarDatabaseCall.Run(diagnostico => _remitDestInternoRepository
++                    .SolicitaEstructuraIdUsuarioGestion(idUsuarioGestion, defaultDbAlias, diagnostico));
+                 if (!usuarioGestion.success || usuarioGestion.data == null)
+                 {
+-                    return Validation(
++                    return CrearValidacionEstadoActivo(
+                         "usuarioGestion",
+                         "No fue posible resolver el usuario radicador relacionado.",
+                         requestId);
+@@ -75,46 +90,48 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                 var idUsuarioRadicacion = usuarioGestion.data.Relacion_Id_Usuario_Radicacion;
+                 if (idUsuarioRadicacion <= 0)
+                 {
+-                    return Validation(
++                    return CrearValidacionEstadoActivo(
+                         "usuarioGestion.data.Relacion_Id_Usuario_Radicacion",
+                         "El usuario radicador relacionado al usuario de gestion es null o 0.",
+                         requestId);
+                 }
+ 
+-                var plantilla = await _plantillaRepository
+-                    .SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias);
++                var plantilla = await TomarDatabaseCall.Run(diagnostico => _plantillaRepository
++                    .SolicitaEstructuraPlantillaRadicacionDefault(defaultDbAlias, diagnostico));
+                 if (!plantilla.success || plantilla.data == null)
+                 {
+-                    return Validation(
++                    return CrearValidacionEstadoActivo(
+                         "plantilla",
+                         "No fue posible resolver la plantilla default de radicacion.",
+                         requestId);
+                 }
+ 
+-                var activo = await _estadoActivoRepository.SolicitaEstadoActivo(
+-                    plantilla.data.id_Plantilla,
+-                    idUsuarioRadicacion,
+-                    defaultDbAlias);
++                var diagnosticoEstado = new DatabaseOperationDiagnostics();
++                var activo = _estadoActivoRepository is IRadicacionPendienteEstadoActivoConDiagnostico lector
++                    ? await lector.ConsultarEstadoActivoConDiagnosticoAsync(
++                        plantilla.data.id_Plantilla, idUsuarioRadicacion, defaultDbAlias, diagnosticoEstado)
++                    : await _estadoActivoRepository.SolicitaEstadoActivo(
++                        plantilla.data.id_Plantilla, idUsuarioRadicacion, defaultDbAlias);
+                 if (!activo.success)
+                 {
+-                    LogOutcome(
++                    RegistrarResultadoEstadoActivo(
+                         requestId,
+                         idUsuarioGestion,
+                         stopwatch.ElapsedMilliseconds,
+                         "RADICACION_ACTIVO_REPOSITORY_ERROR",
+                         "error");
+-                    return Failure(
++                    return AgregarDiagnosticoEstadoActivo(CrearFalloEstadoActivo(
+                         "RADICACION_ACTIVO_REPOSITORY_ERROR",
+                         "Error al consultar estado activo de radicacion",
+                         "No fue posible consultar el tramite activo de radicacion.",
+                         requestId,
+-                        activo.errors);
++                        activo.errors), diagnosticoEstado);
+                 }
+ 
+                 var row = activo.data?.FirstOrDefault();
+                 if (row == null)
+                 {
+-                    LogOutcome(requestId, idUsuarioGestion, stopwatch.ElapsedMilliseconds, null, "ok");
++                    RegistrarResultadoEstadoActivo(requestId, idUsuarioGestion, stopwatch.ElapsedMilliseconds, null, "ok");
+                     return Success(NoActivo(), requestId, "ok");
+                 }
+ 
+@@ -151,26 +168,41 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                     }
+                 }
+ 
+-                LogOutcome(requestId, idUsuarioGestion, stopwatch.ElapsedMilliseconds, errorCode, metaStatus);
+-                return Success(Map(row, effectiveRoute), requestId, metaStatus);
++                RegistrarResultadoEstadoActivo(requestId, idUsuarioGestion, stopwatch.ElapsedMilliseconds, errorCode, metaStatus);
++                return Success(MapearEstadoActivoDocumental(row, effectiveRoute), requestId, metaStatus);
+             }
+-            catch
++            catch (DatabaseOperationDiagnosticException fallo)
+             {
+-                LogOutcome(
++                RegistrarResultadoEstadoActivo(requestId, idUsuarioGestion, stopwatch.ElapsedMilliseconds, "RADICACION_ACTIVO_REPOSITORY_ERROR", "error");
++                return AgregarDiagnosticoEstadoActivo(CrearFalloEstadoActivo("RADICACION_ACTIVO_REPOSITORY_ERROR",
++                    "Error al consultar estado activo de radicacion", "No fue posible consultar el tramite activo de radicacion.",
++                    requestId), fallo.Diagnostic);
++            }
++            catch (Exception fallo)
++            {
++                RegistrarResultadoEstadoActivo(
+                     requestId,
+                     idUsuarioGestion,
+                     stopwatch.ElapsedMilliseconds,
+                     "RADICACION_ACTIVO_UNEXPECTED",
+                     "error");
+-                return Failure(
++                var diagnostico = new DatabaseOperationDiagnostics();
++                diagnostico.Capture("read-active-state", fallo);
++                return AgregarDiagnosticoEstadoActivo(CrearFalloEstadoActivo(
+                     "RADICACION_ACTIVO_UNEXPECTED",
+                     "Error inesperado al consultar estado activo de radicacion",
+                     "No fue posible consultar si existe un tramite activo de radicacion.",
+-                    requestId);
++                    requestId), diagnostico);
+             }
+         }
+ 
+-        private void LogOutcome(
++        /// <summary>Registra el resultado seguro de la lectura con correlación y duración, sin causa cruda ni datos documentales.</summary>
++        /// <param name="requestId">Identificador correlacionado de solicitud.</param>
++        /// <param name="usuarioId">Actor autenticado que consulta el activo.</param>
++        /// <param name="durationMs">Duración observada de la operación.</param>
++        /// <param name="errorCode">Código funcional controlado o nulo en éxito.</param>
++        /// <param name="metaStatus">Resultado operativo controlado de la lectura.</param>
++        private void RegistrarResultadoEstadoActivo(
+             string requestId,
+             int usuarioId,
+             long durationMs,
+@@ -178,7 +210,9 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             string metaStatus)
+         {
+             _logger?.LogInformation(
+-                "radicacion_estado_activo requestId={RequestId} usuarioId={UsuarioId} durationMs={DurationMs} errorCode={ErrorCode} metaStatus={MetaStatus}",
++                "radicacion_estado_activo Stage {Stage} Operation {Operation} RequestId {RequestId} UsuarioId {UsuarioId} DurationMs {DurationMs} ErrorCode {ErrorCode} MetaStatus {MetaStatus}",
++                "lookup",
++                "consultar-estado-activo",
+                 requestId,
+                 usuarioId,
+                 durationMs,
+@@ -186,7 +220,32 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                 metaStatus);
+         }
+ 
+-        private static RadicacionPendienteEstadoActivoDto Map(RadicacionPendienteEstadoActivoRow row, int? effectiveRoute)
++        /// <summary>Adjunta diagnóstico controlado a un fallo existente sin cambiar su código, mensaje ni estado HTTP.</summary>
++        /// <param name="respuesta">Fallo funcional compatible y correlacionado con la solicitud.</param>
++        /// <param name="diagnostico">Causa interna del proveedor o dependencia sin causa disponible.</param>
++        /// <returns>La misma respuesta con etapa, operación y descripción técnica permitidas en Production.</returns>
++        private static AppResponses<RadicacionPendienteEstadoActivoDto> AgregarDiagnosticoEstadoActivo(
++            AppResponses<RadicacionPendienteEstadoActivoDto> respuesta, DatabaseOperationDiagnostics diagnostico)
++        {
++            var metadata = diagnostico.Cause == null
++                ? new Dictionary<string, object?>
++                {
++                    ["TechnicalCode"] = "RADICACION_ACTIVO_CAUSE_UNAVAILABLE",
++                    ["TechnicalDetail"] = "Una dependencia no pudo completar la consulta; la causa especifica no esta disponible."
++                }
++                : WorkflowTerminationDiagnostics.ToMetadata(WorkflowTerminationDiagnostics.FromException(
++                    new DatabaseOperationDiagnosticException(diagnostico)));
++            metadata["Stage"] = "lookup";
++            metadata["Operation"] = "consultar-estado-activo";
++            respuesta.meta!.Metadata = metadata;
++            return respuesta;
++        }
++
++        /// <summary>Proyecta el estado persistido y su ruta efectiva conservando los indicadores de gestión documental existentes.</summary>
++        /// <param name="row">Estado autorizado con clave concreta del trámite y dirección persistida.</param>
++        /// <param name="effectiveRoute">Ruta resuelta desde la tarea existente o nula si no pudo acreditarse.</param>
++        /// <returns>Estado y contexto documental con las identidades de sus respectivos dominios.</returns>
++        private static RadicacionPendienteEstadoActivoDto MapearEstadoActivoDocumental(RadicacionPendienteEstadoActivoRow row, int? effectiveRoute)
+         {
+             var tieneActivo = row.estado == 0;
+             var requiereGestionDocumental = tieneActivo && row.id_estado_radicado > 0;
+@@ -206,27 +265,9 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                 RequiereGestionDocumental = requiereGestionDocumental,
+                 TieneTramiteDocumentalActivoEstado0 = requiereGestionDocumental,
+                 DestinoPostRegistro = requiereGestionDocumental ? "documentos" : "resumen",
+-                ContextoDocumental = new RadicacionPendienteContextoDocumentalDto
+-                {
+-                    IdGabinete = row.id_gabinete,
+-                    NombreGabinete = row.nombre_gabinete,
+-                    IdTipoTramite = row.id_tipo_tramite,
+-                    TipoPlantillaTramite = MapTipoPlantillaTramite(row.tipo_plantilla_radicado),
+-                    NombreTramite = row.nombre_tramite,
+-                    UtilEstadoPendienteRad = row.util_estado_pendiente_rad == 1,
+-                    IdRutaWorkflow = effectiveRoute,
+-                    IdRutaWorkflowConfigurada = row.id_ruta_workflow_configurada
+-                }
+-            };
+-        }
+-
+-        private static string? MapTipoPlantillaTramite(int? tipoPlantillaRadicado)
+-        {
+-            return tipoPlantillaRadicado switch
+-            {
+-                1 => "RADICACION ENTRANTE",
+-                2 => "RADICACION SALIENTE",
+-                _ => null
++                ContextoDocumental = ContextoDocumentalRadicacionMapper.CrearContextoDocumental(
++                    row.id_tipo_tramite, row.tipo_plantilla_radicado, row.id_gabinete, row.nombre_gabinete,
++                    row.nombre_tramite, row.util_estado_pendiente_rad == 1, effectiveRoute, row.id_ruta_workflow_configurada)
+             };
+         }
+ 
+@@ -260,12 +301,17 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             };
+         }
+ 
+-        private static AppResponses<RadicacionPendienteEstadoActivoDto> Validation(
++        /// <summary>Rechaza una entrada o configuración inválida conservando su campo funcional y correlación.</summary>
++        /// <param name="field">Campo permitido que explica el rechazo de validación.</param>
++        /// <param name="message">Descripción funcional controlada del rechazo.</param>
++        /// <param name="requestId">Identificador de correlación de la solicitud.</param>
++        /// <returns>Fallo de validación compatible con diagnóstico público seguro.</returns>
++        private static AppResponses<RadicacionPendienteEstadoActivoDto> CrearValidacionEstadoActivo(
+             string field,
+             string message,
+             string requestId)
+         {
+-            return Failure(
++            return CrearFalloEstadoActivo(
+                 "RADICACION_ACTIVO_VALIDATION",
+                 message,
+                 message,
+@@ -282,7 +328,14 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                 ]);
+         }
+ 
+-        private static AppResponses<RadicacionPendienteEstadoActivoDto> Failure(
++        /// <summary>Construye el fallo funcional compatible con el código y correlación existentes, normalizando cualquier error delegado.</summary>
++        /// <param name="code">Código público controlado de la operación.</param>
++        /// <param name="message">Mensaje funcional controlado cuyo significado se conserva.</param>
++        /// <param name="userMessage">Descripción segura para el consumidor.</param>
++        /// <param name="requestId">Identificador de correlación HTTP.</param>
++        /// <param name="errors">Errores internos opcionales; sus textos libres no se publican.</param>
++        /// <returns>Fallo AppResponses con código público, mensaje funcional y correlación seguros.</returns>
++        private static AppResponses<RadicacionPendienteEstadoActivoDto> CrearFalloEstadoActivo(
+             string code,
+             string message,
+             string userMessage,
+@@ -305,56 +358,37 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                             UserMessage = userMessage
+                         }
+                     ]
+-                    : NormalizeErrors(errors, code, userMessage),
++                    : NormalizarErroresEstadoActivo(errors, code, userMessage),
+                 meta = new AppMeta
+                 {
+                     Status = "ERROR",
+                     RequestId = requestId,
+-                    ResponseVersion = "1.0"
+-                }
+-            };
+-        }
+-
+-        private static object[] NormalizeErrors(object[] errors, string code, string userMessage)
+-        {
+-            return errors
+-                .Select(error => error is AppError appError
+-                    ? new AppError
++                    ResponseVersion = "1.0",
++                    Metadata = new Dictionary<string, object?>
+                     {
+-                        Type = string.IsNullOrWhiteSpace(appError.Type) ? "Error" : appError.Type,
+-                        Code = string.IsNullOrWhiteSpace(appError.Code) ? code : appError.Code,
+-                        Message = Sanitize(appError.Message),
+-                        UserMessage = string.IsNullOrWhiteSpace(appError.UserMessage) ? userMessage : appError.UserMessage,
+-                        Field = appError.Field
++                        ["Stage"] = "validation",
++                        ["Operation"] = "consultar-estado-activo",
++                        ["TechnicalCode"] = "RADICACION_ACTIVO_CONTEXT_INVALID",
++                        ["TechnicalDetail"] = userMessage
+                     }
+-                    : new AppError
+-                    {
+-                        Type = "Error",
+-                        Code = code,
+-                        Message = "Error sanitizado",
+-                        UserMessage = userMessage
+-                    })
+-                .Cast<object>()
+-                .ToArray();
++                }
++            };
+         }
+ 
+-        private static string Sanitize(string? value)
+-        {
+-            if (string.IsNullOrWhiteSpace(value))
+-            {
+-                return "Error sanitizado";
+-            }
+-
+-            var sanitized = value.Replace("\r", " ").Replace("\n", " ");
+-            if (sanitized.Contains("SELECT", StringComparison.OrdinalIgnoreCase)
+-                || sanitized.Contains("password", StringComparison.OrdinalIgnoreCase)
+-                || sanitized.Contains("Bearer ", StringComparison.OrdinalIgnoreCase)
+-                || sanitized.Contains(" at ", StringComparison.OrdinalIgnoreCase))
++        /// <summary>Proyecta errores de dependencia mediante campos permitidos sin publicar texto del proveedor, ni siquiera tras prefijos largos.</summary>
++        /// <param name="errors">Errores internos cuyo contenido libre no se considera seguro para HTTP.</param>
++        /// <param name="code">Código funcional de la operación que se conserva como respaldo.</param>
++        /// <param name="userMessage">Descripción funcional controlada de esta operación.</param>
++        /// <returns>Errores con códigos conocidos y texto funcional permitido; la causa técnica se conserva por el canal interno.</returns>
++        private static object[] NormalizarErroresEstadoActivo(object[] errors, string code, string userMessage)
++            => errors.Select(error => (object)new AppError
+             {
+-                return "Error sanitizado";
+-            }
+-
+-            return sanitized;
+-        }
++                Type = "Error",
++                Code = error is AppError app && app.Code is "RADICACION_ACTIVO_VALIDATION" or "RADICACION_ACTIVO_REPOSITORY_ERROR" or "RADICACION_ACTIVO_UNEXPECTED"
++                    ? app.Code : code,
++                Message = userMessage,
++                Field = error is AppError campo && campo.Field is "idUsuarioGestion" or "defaultDbAlias" or "usuarioGestion" or "usuarioGestion.data.Relacion_Id_Usuario_Radicacion" or "plantilla" or "id_usuario_radicado" ? campo.Field : null,
++                UserMessage = userMessage
++            }).ToArray();
+     }
+ }
+diff --git a/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs b/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs
+index a773bd6..dcbba98 100644
+--- a/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs
++++ b/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs
+@@ -698,6 +698,12 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                         estructuraPlantilla.data, workflowValidation.data!, actividadInicioFlujo.data, usuarioWorkflowInterno!, localGruposWorkflow!,
+                         idUsuarioRadicacion, defaultDbAlias, fechaOperativa);
+ 
++                if (registroResult.success && registroResult.data != null)
++                    CompletarContextoDocumentalAltaConfirmada(registroResult.data, citaEstructuraTipoDoEntrante.data.util_tipo_modulo_envio,
++                        localRegistroTareaWorkflowResultDto.idTareaWorkflow > 0
++                            ? localRegistroTareaWorkflowResultDto.idTareaWorkflow : existenciaWorkflowResult.data?.IdTareaWorkflow,
++                        localRegistroTareaWorkflowResultDto.idTareaWorkflow > 0 ? workflowValidation.data?.RutaWorkflow?.id_Ruta : null);
++
+                 if (!registroResult.success && registroResult.meta != null)
+                 {
+                     registroResult.meta.RequestId = _httpContextAccessor?.HttpContext?.TraceIdentifier ?? Guid.NewGuid().ToString("N");
+@@ -719,24 +725,34 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             }
+             catch (Exception ex)
+             {
+-                return new AppResponses<RegistrarRadicacionEntranteResponseDto>
+-                {
+-                    success = false,
+-                    message = "Error al registrar radicacion entrante",
+-                    errors =
+-                    [
+-                        new AppError
+-                        {
+-                            Field = "RegistrarRadicacionEntranteAsync",
+-                            Message = ex.Message,
+-                            Type = "Exception"
+-                        }
+-                    ],
+-                    data = null!
+-                };
++                var respuesta = ErroresAltaRadicacion.CrearFalloInesperadoRegistro<RegistrarRadicacionEntranteResponseDto>(
++                    "Error al registrar radicacion entrante", _httpContextAccessor?.HttpContext?.TraceIdentifier ?? Guid.NewGuid().ToString("N"), ex);
++                RegistrarEventoFalloAlta(respuesta, idUsuarioGestion);
++                return respuesta;
+             }
+         }
+ 
++        /// <summary>Proyecta el contexto de un alta documental confirmada usando sus hechos persistidos; Workflow directo conserva su recorrido previo.</summary>
++        /// <param name="alta">Resultado confirmado del repositorio con estado, dirección y contexto capturados dentro de la transacción.</param>
++        /// <param name="modalidadBackend">Modalidad verificada del trámite; únicamente 2 y 3 habilitan gestión documental de Radicación.</param>
++        /// <param name="idTareaConfirmada">Tarea existente o creada y vinculada con éxito; nula cuando no existe Workflow.</param>
++        /// <param name="rutaEfectivaConfirmada">Ruta utilizada para crear y vincular la tarea nueva; no se suplanta con la ruta configurada.</param>
++        private static void CompletarContextoDocumentalAltaConfirmada(RegistrarRadicacionEntranteResponseDto alta,
++            int modalidadBackend, long? idTareaConfirmada, int? rutaEfectivaConfirmada)
++        {
++            if (modalidadBackend is not (2 or 3) || alta.EstadoActual != 0
++                || alta.ReturnRegistraRadicacion.IdEstadoRadicado <= 0 || alta.ContextoDocumental == null) return;
++            var contexto = alta.ContextoDocumental;
++            alta.IdTareaWorkflow = modalidadBackend == 2 && idTareaConfirmada > 0 ? idTareaConfirmada : null;
++            alta.IdRutaWorkflow = alta.IdTareaWorkflow > 0 && rutaEfectivaConfirmada > 0 ? rutaEfectivaConfirmada : null;
++            alta.ContextoDocumental = ContextoDocumentalRadicacionMapper.CrearContextoDocumental(
++                contexto.IdTipoTramite, alta.TipoPlantillaId, contexto.IdGabinete, contexto.NombreGabinete,
++                contexto.NombreTramite, contexto.UtilEstadoPendienteRad, alta.IdRutaWorkflow, contexto.IdRutaWorkflowConfigurada);
++            alta.RequiereGestionDocumental = true;
++            alta.TieneTramiteDocumentalActivoEstado0 = true;
++            alta.DestinoPostRegistro = "documentos";
++        }
++
+         /// <summary>Exige expediente según el trámite backend y confirma cualquier identidad informada antes de preparar escrituras; resuelve el código canónico sin modificar la entrada original.</summary>
+         /// <param name="requestCanonico">Copia normalizada de la solicitud; recibe identidad y código confirmados por backend.</param>
+         /// <param name="tipoDocumento">Configuración backend cuya bandera igual a uno exige una selección.</param>
+diff --git a/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs b/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs
+index f02ae6b..67c4035 100644
+--- a/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs
++++ b/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs
+@@ -311,7 +311,7 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                 }
+ 
+                 stopwatch.Stop();
+-                return Success(
++                return CrearRespuestaTomaConfirmada(
+                     registro.data,
+                     idTareaWorkflow,
+                     workflowFueCreado,
+@@ -371,7 +371,14 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+             };
+         }
+ 
+-        private static AppResponses<TomarRadicadoPendienteResponseDto> Success(
++        /// <summary>Construye la respuesta documental tras confirmar la transición del pendiente, conservando clave concreta y dirección persistida.</summary>
++        /// <param name="row">Estado autorizado que se tomó; su clasificación interna no identifica el trámite documental.</param>
++        /// <param name="idTareaWorkflow">Tarea acreditada de la modalidad o nula en soporte documental.</param>
++        /// <param name="workflowFueCreado">Indica si la operación creó la tarea.</param>
++        /// <param name="durationMs">Duración observada de la toma.</param>
++        /// <param name="requestId">Correlación de la respuesta y el registro operativo.</param>
++        /// <returns>Respuesta compatible con estado 0 y contexto documental confirmado.</returns>
++        private static AppResponses<TomarRadicadoPendienteResponseDto> CrearRespuestaTomaConfirmada(
+             TomarRadicadoPendienteRegistroRow row,
+             long? idTareaWorkflow,
+             bool workflowFueCreado,
+@@ -393,14 +400,9 @@ namespace MiApp.Services.Service.Radicacion.Tramite
+                     RequiereGestionDocumental = true,
+                     TieneTramiteDocumentalActivoEstado0 = true,
+                     DestinoPostRegistro = "documentos",
+-                    ContextoDocumental = new RadicacionPendienteContextoDocumentalDto
+-                    {
+-                        IdGabinete = row.IdGabinete,
+-                        NombreGabinete = row.NombreGabinete,
+-                        IdTipoTramite = row.IdTipoTramite,
+-                        NombreTramite = row.NombreTramite,
+-                        UtilEstadoPendienteRad = row.UtilEstadoPendienteRad == 1
+-                    },
++                    ContextoDocumental = ContextoDocumentalRadicacionMapper.CrearContextoDocumental(
++                        row.IdTipoDocEntrante, row.TipoPlantillaRadicado, row.IdGabinete, row.NombreGabinete,
++                        row.NombreTramite, row.UtilEstadoPendienteRad == 1, rutaConfigurada: row.IdRutaWorkflow),
+                     MetadataOperativa = new TomarRadicadoPendienteMetadataOperativaDto
+                     {
+                         WorkflowFueCreado = workflowFueCreado,
