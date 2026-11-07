@@ -9,6 +9,7 @@ SCRUM-490 corrige la confusión entre clasificación tipo_tramite y clave concre
 - Compartir el mapeo de las tres entradas y preservar rutas, autenticación, casing, clasificación e identidades de otros dominios.
 - Preservar Workflow directo (modalidad 1) y su manejo existente de fallo parcial mediante regresión. No exigir contexto RADICACION ni agregar recuperación nueva en ese recorrido.
 - Documentar contrato, consumidores y pruebas en carpeta propia SCRUM-490; React se revisa sin cambios y su adecuación pertenece a FE-01.
+- Completar focalmente Code/UserMessage, diagnóstico y correlación del rechazo de flujo sin actividad inicial descubierto en la matriz operativa, conservando HTTP 400 y message.
 
 ## Capabilities
 

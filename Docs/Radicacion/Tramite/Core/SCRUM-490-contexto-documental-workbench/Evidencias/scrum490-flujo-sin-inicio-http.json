@@ -1,0 +1,32 @@
+{
+  "sourceTrx": {
+    "path": ".tmp/scrum490-resultados/scrum490-flujo-sin-inicio-corregido-v2.trx",
+    "sha256": "a2565932db5959ac20e18b1db9b73b8d5bfb18b1a30391cbef3149caa4c4c2e2"
+  },
+  "counters": {
+    "total": "1",
+    "executed": "1",
+    "passed": "1",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "result": "HTTP Production 400, mensaje previo, código/UserMessage y RequestId correlacionado con logs; sin invocar repositorio de alta.",
+  "initialFixtureFailure": {
+    "sourceTrx": {
+      "path": ".tmp/scrum490-resultados/scrum490-flujo-sin-inicio-corregido.trx",
+      "sha256": "069bedb288f48fb608f07cbc20f9655ccfef217e8d8fe15691a6d805bc362cf8"
+    },
+    "reason": "El primer fixture unitario tenía modalidad 3, que no requiere Workflow, y respondió 200. Se corrigió únicamente ese fixture a modalidad 2. No se cuenta como PASS."
+  }
+}

@@ -17,3 +17,5 @@ Ejemplo sintético del contexto esperado, no captura de un radicado operativo:
 Dirección 2 produce RADICACION SALIENTE; nula/no soportada conserva nulo. En soporte no se inventa IdTareaWorkflow ni IdRutaWorkflow. Workflow directo usa idTareaWf/idRutaWf y no requiere este contexto RADICACION.
 
 Los rechazos mantienen los HTTP status existentes. El catch inesperado de servicio conserva message=Error al registrar radicacion entrante y HTTP 400 de su controlador; el catch de frontera conserva message=Error inesperado al registrar radicacion entrante y HTTP 500. Se añade Code=RADICACION_REGISTRO_UNEXPECTED con UserMessage y diagnóstico controlados. El activo mantiene sus códigos de repositorio/inesperado y añade metadata de causa conocida o ausencia explícita. Nunca se serializan excepciones internas.
+
+Flujo sin actividad inicial: se conserva HTTP 400 y el texto previo; el código aditivo es RADICACION_REGISTRO_FLUJO_SIN_INICIO con UserMessage y meta.RequestId. Stage=validation, Operation=validar-actividad-inicial-workflow, TechnicalCode=WORKFLOW_INITIAL_ACTIVITY_NOT_CONFIGURED. Véanse respuestas antes/después en 08-Matriz-E2E-Operativa.md.

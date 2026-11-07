@@ -15,3 +15,5 @@ Workflow directo conserva tarea/ruta/traspaso y su fallo parcial con datos del a
 La API requiere un delta focal en el catch de RegistrarEntrante y un ILogger opcional compatible; no cambian rutas ni registros individuales en Program.cs. Se usan los registros modulares existentes. Las fuentes completas y exclusiones están en documentation-local.json; MiApp.Models y Abstractions se usan mediante referencias locales sin cambios.
 
 La revisión de autorización incluye Program.cs y los controladores. Los endpoints relacionados sin delta se conservan en inventario como contexto, sin afirmar una migración general de errores ni una aceptación UI.
+
+La matriz operativa descubrió Code/UserMessage nulos en el rechazo de un flujo sin actividad inicial. Se añadió CrearValidacionActividadInicialWorkflow sólo en esa rama: conserva HTTP 400/message y publica RADICACION_REGISTRO_FLUJO_SIN_INICIO, UserMessage, diagnóstico controlado y correlación. No modifica las otras validaciones históricas.

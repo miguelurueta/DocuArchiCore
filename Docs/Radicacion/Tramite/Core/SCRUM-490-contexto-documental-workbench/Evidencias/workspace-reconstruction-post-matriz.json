@@ -1,0 +1,903 @@
+﻿{
+    "status":  "WARN",
+    "command":  "workspace:reconstruct",
+    "reconstructionRunId":  "fb9fff285d3b437b87100fccfd40a2cc",
+    "workspaceMode":  "FULL",
+    "catalogVersion":  "2026.06.07",
+    "repoRoot":  "DocuArchiCore",
+    "workspaceRoot":  ".",
+    "materialization":  "required",
+    "syncMode":  "none",
+    "manifestPath":  "",
+    "dryRun":  false,
+    "reposCloned":  [
+
+                    ],
+    "reposExisting":  [
+                          {
+                              "name":  "DocuArchiCore",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  ".",
+                              "path":  "DocuArchiCore",
+                              "remoteUrl":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          },
+                          {
+                              "name":  "DocuArchi.Api",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  "../DocuArchi.Api",
+                              "path":  "DocuArchi.Api",
+                              "remoteUrl":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          },
+                          {
+                              "name":  "MiApp.DTOs",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  "../MiApp.DTOs",
+                              "path":  "MiApp.DTOs",
+                              "remoteUrl":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          },
+                          {
+                              "name":  "MiApp.Models",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  "../MiApp.Models",
+                              "path":  "MiApp.Models",
+                              "remoteUrl":  "https://github.com/miguelurueta/MiApp.Models.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          },
+                          {
+                              "name":  "MiApp.Repository",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  "../MiApp.Repository",
+                              "path":  "MiApp.Repository",
+                              "remoteUrl":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          },
+                          {
+                              "name":  "MiApp.Services",
+                              "requiredForBackendBuild":  true,
+                              "optional":  false,
+                              "materializeOnlyOnExplicitImpact":  false,
+                              "relativePath":  "../MiApp.Services",
+                              "path":  "MiApp.Services",
+                              "remoteUrl":  "https://github.com/miguelurueta/MiApp.Services.git",
+                              "status":  "existing",
+                              "message":  "Repo already present."
+                          }
+                      ],
+    "reposDirty":  [
+                       {
+                           "name":  "DocuArchiCore.Abstractions",
+                           "requiredForBackendBuild":  true,
+                           "optional":  false,
+                           "materializeOnlyOnExplicitImpact":  false,
+                           "relativePath":  "../DocuArchiCore.Abstractions",
+                           "path":  "DocuArchiCore.Abstractions",
+                           "remoteUrl":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                           "status":  "dirty",
+                           "message":  "Existing repo has local changes."
+                       }
+                   ],
+    "reposFailed":  [
+
+                    ],
+    "sync":  [
+                 {
+                     "repo":  "DocuArchiCore",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "DocuArchiCore"
+                 },
+                 {
+                     "repo":  "DocuArchi.Api",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "DocuArchi.Api"
+                 },
+                 {
+                     "repo":  "DocuArchiCore.Abstractions",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "DocuArchiCore.Abstractions"
+                 },
+                 {
+                     "repo":  "MiApp.DTOs",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "MiApp.DTOs"
+                 },
+                 {
+                     "repo":  "MiApp.Models",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "MiApp.Models"
+                 },
+                 {
+                     "repo":  "MiApp.Repository",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "MiApp.Repository"
+                 },
+                 {
+                     "repo":  "MiApp.Services",
+                     "status":  "skipped",
+                     "action":  "none",
+                     "path":  "MiApp.Services"
+                 }
+             ],
+    "hygiene":  {
+                    "name":  "hygiene",
+                    "status":  "PASS",
+                    "exitCode":  0,
+                    "message":  "hygiene completed with status PASS.",
+                    "report":  {
+                                   "status":  "PASS",
+                                   "command":  "workspace:hygiene",
+                                   "runId":  "6a8bee3a234e4234bede41786a9692d4",
+                                   "timestamp":  "2026-11-07T15:38:43.9392734-05:00",
+                                   "workspaceMode":  "full",
+                                   "workspaceRoot":  ".",
+                                   "repoRoot":  "DocuArchiCore",
+                                   "catalogVersion":  "2026.06.07",
+                                   "policyVersion":  "2026.06.08",
+                                   "checkOnlineRemotes":  false,
+                                   "reposDetected":  [
+                                                         {
+                                                             "repo":  "DocuArchi.Api",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchi.Api",
+                                                             "path":  "DocuArchi.Api",
+                                                             "origin":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "DocuArchiCore",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore",
+                                                             "path":  "DocuArchiCore",
+                                                             "origin":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "DocuArchiCore.Abstractions",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore.Abstractions",
+                                                             "path":  "DocuArchiCore.Abstractions",
+                                                             "origin":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "MiApp.DTOs",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.DTOs",
+                                                             "path":  "MiApp.DTOs",
+                                                             "origin":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "MiApp.Models",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Models",
+                                                             "path":  "MiApp.Models",
+                                                             "origin":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "MiApp.Repository",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Repository",
+                                                             "path":  "MiApp.Repository",
+                                                             "origin":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         },
+                                                         {
+                                                             "repo":  "MiApp.Services",
+                                                             "absolutePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services",
+                                                             "path":  "MiApp.Services",
+                                                             "origin":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                             "officialPath":  true,
+                                                             "allowedAuxiliary":  false
+                                                         }
+                                                     ],
+                                   "reposCatalogued":  [
+                                                           {
+                                                               "name":  "DocuArchiCore",
+                                                               "path":  "DocuArchiCore",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                                                               "origin":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "DocuArchi.Api",
+                                                               "path":  "DocuArchi.Api",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                               "origin":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "DocuArchiCore.Abstractions",
+                                                               "path":  "DocuArchiCore.Abstractions",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                                                               "origin":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "MiApp.DTOs",
+                                                               "path":  "MiApp.DTOs",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                               "origin":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "MiApp.Models",
+                                                               "path":  "MiApp.Models",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                               "origin":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "MiApp.Repository",
+                                                               "path":  "MiApp.Repository",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                               "origin":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "MiApp.Services",
+                                                               "path":  "MiApp.Services",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                               "origin":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                               "status":  "present"
+                                                           },
+                                                           {
+                                                               "name":  "DocuArchiCore.Web",
+                                                               "path":  "DocuArchiCore.Web",
+                                                               "expectedOrigin":  "https://github.com/miguelurueta/DocuArchiCore.Front.git",
+                                                               "origin":  "",
+                                                               "status":  "optional_missing"
+                                                           }
+                                                       ],
+                                   "ambiguousClones":  [
+
+                                                       ],
+                                   "duplicateOrigins":  [
+
+                                                        ],
+                                   "orphanWorktrees":  [
+
+                                                       ],
+                                   "unknownRepositories":  [
+
+                                                           ],
+                                   "managedWorktrees":  [
+
+                                                        ],
+                                   "unmanagedWorktrees":  [
+
+                                                          ],
+                                   "warnings":  [
+
+                                                ],
+                                   "errors":  [
+
+                                              ],
+                                   "infos":  [
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "DocuArchi.Api",
+                                                     "path":  "DocuArchi.Api",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "DocuArchiCore",
+                                                     "path":  "DocuArchiCore",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "DocuArchiCore.Abstractions",
+                                                     "path":  "DocuArchiCore.Abstractions",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "MiApp.DTOs",
+                                                     "path":  "MiApp.DTOs",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "MiApp.Models",
+                                                     "path":  "MiApp.Models",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "MiApp.Repository",
+                                                     "path":  "MiApp.Repository",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 },
+                                                 {
+                                                     "severity":  "info",
+                                                     "type":  "official-worktree",
+                                                     "repo":  "MiApp.Services",
+                                                     "path":  "MiApp.Services",
+                                                     "origin":  "",
+                                                     "message":  "Git worktree is the official catalog path.",
+                                                     "suggestedAction":  "No action required."
+                                                 }
+                                             ],
+                                   "durationMs":  2096
+                               },
+                    "durationMs":  2508
+                },
+    "bootstrap":  {
+                      "name":  "bootstrap",
+                      "status":  "WARN",
+                      "exitCode":  0,
+                      "message":  "bootstrap completed with status WARN.",
+                      "report":  {
+                                     "status":  "WARN",
+                                     "command":  "workspace:bootstrap",
+                                     "dryRun":  false,
+                                     "materialization":  "required",
+                                     "workspaceMode":  "FULL",
+                                     "catalogVersion":  "2026.06.07",
+                                     "repoRoot":  "DocuArchiCore",
+                                     "workspaceRoot":  ".",
+                                     "repos":  [
+                                                   {
+                                                       "name":  "DocuArchiCore",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  ".",
+                                                       "path":  "DocuArchiCore",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/DocuArchiCore.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "DocuArchi.Api",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../DocuArchi.Api",
+                                                       "path":  "DocuArchi.Api",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "DocuArchiCore.Abstractions",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../DocuArchiCore.Abstractions",
+                                                       "path":  "DocuArchiCore.Abstractions",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                                                       "status":  "dirty",
+                                                       "message":  "Existing repo has local changes."
+                                                   },
+                                                   {
+                                                       "name":  "MiApp.DTOs",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../MiApp.DTOs",
+                                                       "path":  "MiApp.DTOs",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "MiApp.Models",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../MiApp.Models",
+                                                       "path":  "MiApp.Models",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "MiApp.Repository",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../MiApp.Repository",
+                                                       "path":  "MiApp.Repository",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "MiApp.Services",
+                                                       "requiredForBackendBuild":  true,
+                                                       "optional":  false,
+                                                       "materializeOnlyOnExplicitImpact":  false,
+                                                       "relativePath":  "../MiApp.Services",
+                                                       "path":  "MiApp.Services",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                       "status":  "existing",
+                                                       "message":  "Repo already present."
+                                                   },
+                                                   {
+                                                       "name":  "DocuArchiCore.Web",
+                                                       "requiredForBackendBuild":  false,
+                                                       "optional":  true,
+                                                       "materializeOnlyOnExplicitImpact":  true,
+                                                       "relativePath":  "../DocuArchiCore.Web",
+                                                       "path":  "DocuArchiCore.Web",
+                                                       "remoteUrl":  "https://github.com/miguelurueta/DocuArchiCore.Front.git",
+                                                       "status":  "skipped",
+                                                       "message":  "Optional repo not requested."
+                                                   }
+                                               ],
+                                     "restore":  {
+                                                     "skipped":  false,
+                                                     "exitCode":  0,
+                                                     "message":  "Restore completed."
+                                                 },
+                                     "warnings":  [
+                                                      {
+                                                          "severity":  "warning",
+                                                          "code":  "dirty_repo",
+                                                          "message":  "Repo \u0027DocuArchiCore.Abstractions\u0027 has local changes. Bootstrap will not pull or checkout.",
+                                                          "path":  "DocuArchiCore.Abstractions"
+                                                      }
+                                                  ],
+                                     "errors":  [
+
+                                                ],
+                                     "durationMs":  3136
+                                 },
+                      "durationMs":  3564
+                  },
+    "guard":  {
+                  "name":  "guard",
+                  "status":  "WARN",
+                  "exitCode":  0,
+                  "message":  "guard completed with status WARN.",
+                  "report":  {
+                                 "status":  "WARN",
+                                 "mode":  "advisory",
+                                 "changedOnly":  false,
+                                 "summary":  {
+                                                 "violations":  5,
+                                                 "baselineHits":  0,
+                                                 "warnings":  5
+                                             },
+                                 "violations":  [
+                                                    {
+                                                        "rule":  "no-satellite-tools-jira-open-copy",
+                                                        "severity":  "warning",
+                                                        "file":  "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces/DocuArchi.Api/Tools/jira-open",
+                                                        "line":  null,
+                                                        "problem":  "Satellite repo \u0027DocuArchi.Api\u0027 contains Tools/jira-open.",
+                                                        "expected":  "Keep jira-open tooling centralized in DocuArchiCore.",
+                                                        "baseline":  false
+                                                    },
+                                                    {
+                                                        "rule":  "no-satellite-tools-jira-open-copy",
+                                                        "severity":  "warning",
+                                                        "file":  "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces/MiApp.DTOs/Tools/jira-open",
+                                                        "line":  null,
+                                                        "problem":  "Satellite repo \u0027MiApp.DTOs\u0027 contains Tools/jira-open.",
+                                                        "expected":  "Keep jira-open tooling centralized in DocuArchiCore.",
+                                                        "baseline":  false
+                                                    },
+                                                    {
+                                                        "rule":  "no-satellite-tools-jira-open-copy",
+                                                        "severity":  "warning",
+                                                        "file":  "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces/MiApp.Models/Tools/jira-open",
+                                                        "line":  null,
+                                                        "problem":  "Satellite repo \u0027MiApp.Models\u0027 contains Tools/jira-open.",
+                                                        "expected":  "Keep jira-open tooling centralized in DocuArchiCore.",
+                                                        "baseline":  false
+                                                    },
+                                                    {
+                                                        "rule":  "no-satellite-tools-jira-open-copy",
+                                                        "severity":  "warning",
+                                                        "file":  "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces/MiApp.Repository/Tools/jira-open",
+                                                        "line":  null,
+                                                        "problem":  "Satellite repo \u0027MiApp.Repository\u0027 contains Tools/jira-open.",
+                                                        "expected":  "Keep jira-open tooling centralized in DocuArchiCore.",
+                                                        "baseline":  false
+                                                    },
+                                                    {
+                                                        "rule":  "no-satellite-tools-jira-open-copy",
+                                                        "severity":  "warning",
+                                                        "file":  "D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces/MiApp.Services/Tools/jira-open",
+                                                        "line":  null,
+                                                        "problem":  "Satellite repo \u0027MiApp.Services\u0027 contains Tools/jira-open.",
+                                                        "expected":  "Keep jira-open tooling centralized in DocuArchiCore.",
+                                                        "baseline":  false
+                                                    }
+                                                ]
+                             },
+                  "durationMs":  2830
+              },
+    "doctor":  {
+                   "name":  "doctor",
+                   "status":  "WARN",
+                   "exitCode":  0,
+                   "message":  "doctor completed with status WARN.",
+                   "report":  {
+                                  "status":  "WARN",
+                                  "command":  "workspace:doctor",
+                                  "mode":  "local",
+                                  "workspaceMode":  "FULL",
+                                  "catalogVersion":  "2026.06.07",
+                                  "repoRoot":  "DocuArchiCore",
+                                  "workspaceRoot":  ".",
+                                  "repos":  [
+                                                {
+                                                    "name":  "DocuArchiCore",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "DocuArchiCore",
+                                                    "projectFile":  "DocuArchiCore.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/DocuArchiCore.git"
+                                                },
+                                                {
+                                                    "name":  "DocuArchi.Api",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "DocuArchi.Api",
+                                                    "projectFile":  "DocuArchi.Api.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/DocuArchi.Api.git"
+                                                },
+                                                {
+                                                    "name":  "DocuArchiCore.Abstractions",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "DocuArchiCore.Abstractions",
+                                                    "projectFile":  "DocuArchiCore.Abstractions.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git"
+                                                },
+                                                {
+                                                    "name":  "MiApp.DTOs",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "MiApp.DTOs",
+                                                    "projectFile":  "MiApp.DTOs.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/MiApp.DTOs.git"
+                                                },
+                                                {
+                                                    "name":  "MiApp.Models",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "MiApp.Models",
+                                                    "projectFile":  "MiApp.Models.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/MiApp.Models.git"
+                                                },
+                                                {
+                                                    "name":  "MiApp.Repository",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "MiApp.Repository",
+                                                    "projectFile":  "MiApp.Repository.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/MiApp.Repository.git"
+                                                },
+                                                {
+                                                    "name":  "MiApp.Services",
+                                                    "requiredForBackendBuild":  true,
+                                                    "optional":  false,
+                                                    "path":  "MiApp.Services",
+                                                    "projectFile":  "MiApp.Services.csproj",
+                                                    "status":  "present",
+                                                    "origin":  "https://github.com/miguelurueta/MiApp.Services.git"
+                                                },
+                                                {
+                                                    "name":  "DocuArchiCore.Web",
+                                                    "requiredForBackendBuild":  false,
+                                                    "optional":  true,
+                                                    "path":  "DocuArchiCore.Web",
+                                                    "projectFile":  "DocuArchiCore.Web.csproj",
+                                                    "status":  "optional_missing",
+                                                    "origin":  ""
+                                                }
+                                            ],
+                                  "guard":  {
+                                                "available":  true,
+                                                "exitCode":  0,
+                                                "status":  "WARN",
+                                                "violations":  5,
+                                                "message":  "Guard advisory executed."
+                                            },
+                                  "swagger":  {
+                                                  "status":  "SKIPPED",
+                                                  "message":  "ValidateSwagger not requested."
+                                              },
+                                  "configuration":  {
+                                                        "status":  "WARN",
+                                                        "catalogVersion":  "2026.06.08",
+                                                        "settingsChecked":  10,
+                                                        "settings":  [
+                                                                         {
+                                                                             "key":  "ConnectionStrings:MySqlConnection_DA",
+                                                                             "required":  true,
+                                                                             "secret":  true,
+                                                                             "category":  "ConnectionString",
+                                                                             "environmentVariable":  "ConnectionStrings__MySqlConnection_DA",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "ConnectionStrings:MySqlConnection_WFR",
+                                                                             "required":  true,
+                                                                             "secret":  true,
+                                                                             "category":  "ConnectionString",
+                                                                             "environmentVariable":  "ConnectionStrings__MySqlConnection_WFR",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "ConnectionStrings:MySqlConnection_WF",
+                                                                             "required":  true,
+                                                                             "secret":  true,
+                                                                             "category":  "ConnectionString",
+                                                                             "environmentVariable":  "ConnectionStrings__MySqlConnection_WF",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "ConnectionStrings:OdbcServices",
+                                                                             "required":  false,
+                                                                             "secret":  true,
+                                                                             "category":  "Dsn",
+                                                                             "environmentVariable":  "ConnectionStrings__OdbcServices",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "ConnectionStrings:OdbcServicesGestor",
+                                                                             "required":  false,
+                                                                             "secret":  true,
+                                                                             "category":  "Dsn",
+                                                                             "environmentVariable":  "ConnectionStrings__OdbcServicesGestor",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "DbEngine",
+                                                                             "required":  true,
+                                                                             "secret":  false,
+                                                                             "category":  "RuntimeOption",
+                                                                             "environmentVariable":  "DbEngine",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "E2E_USER",
+                                                                             "required":  false,
+                                                                             "secret":  false,
+                                                                             "category":  "TestCredential",
+                                                                             "environmentVariable":  "E2E_USER",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "E2E_PASSWORD",
+                                                                             "required":  false,
+                                                                             "secret":  true,
+                                                                             "category":  "Password",
+                                                                             "environmentVariable":  "E2E_PASSWORD",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "JIRA_API_TOKEN",
+                                                                             "required":  false,
+                                                                             "secret":  true,
+                                                                             "category":  "Token",
+                                                                             "environmentVariable":  "JIRA_API_TOKEN",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         },
+                                                                         {
+                                                                             "key":  "GITHUB_TOKEN",
+                                                                             "required":  false,
+                                                                             "secret":  true,
+                                                                             "category":  "Token",
+                                                                             "environmentVariable":  "GITHUB_TOKEN",
+                                                                             "configuredFromEnvironment":  false,
+                                                                             "value":  "\u003credacted\u003e"
+                                                                         }
+                                                                     ]
+                                                    },
+                                  "hygiene":  {
+                                                  "available":  true,
+                                                  "exitCode":  0,
+                                                  "status":  "PASS",
+                                                  "warnings":  0,
+                                                  "errors":  0,
+                                                  "ambiguousClones":  0,
+                                                  "duplicateOrigins":  0,
+                                                  "unknownRepositories":  0,
+                                                  "report":  "DocuArchiCore/Tools/jira-open/.opsxj/reports/workspace-hygiene-report.json",
+                                                  "message":  "workspace:hygiene executed."
+                                              },
+                                  "warnings":  [
+                                                   {
+                                                       "severity":  "warning",
+                                                       "code":  "sdk_net10_not_found",
+                                                       "message":  "No .NET 10 SDK was found in dotnet --list-sdks.",
+                                                       "path":  ""
+                                                   },
+                                                   {
+                                                       "severity":  "warning",
+                                                       "code":  "config_required_not_resolved",
+                                                       "message":  "Required secret config \u0027ConnectionStrings:MySqlConnection_DA\u0027 was not resolved from environment. Value omitted.",
+                                                       "path":  "DocuArchiCore/openspec/context/config-catalog.json"
+                                                   },
+                                                   {
+                                                       "severity":  "warning",
+                                                       "code":  "config_required_not_resolved",
+                                                       "message":  "Required secret config \u0027ConnectionStrings:MySqlConnection_WFR\u0027 was not resolved from environment. Value omitted.",
+                                                       "path":  "DocuArchiCore/openspec/context/config-catalog.json"
+                                                   },
+                                                   {
+                                                       "severity":  "warning",
+                                                       "code":  "config_required_not_resolved",
+                                                       "message":  "Required secret config \u0027ConnectionStrings:MySqlConnection_WF\u0027 was not resolved from environment. Value omitted.",
+                                                       "path":  "DocuArchiCore/openspec/context/config-catalog.json"
+                                                   },
+                                                   {
+                                                       "severity":  "warning",
+                                                       "code":  "guard_advisory",
+                                                       "message":  "workspace:guard advisory reported 5 violation(s).",
+                                                       "path":  ""
+                                                   }
+                                               ],
+                                  "errors":  [
+
+                                             ],
+                                  "durationMs":  10544
+                              },
+                   "durationMs":  11002
+               },
+    "restore":  {
+                    "name":  "restore",
+                    "status":  "SKIPPED",
+                    "exitCode":  null,
+                    "message":  "",
+                    "report":  null,
+                    "durationMs":  0
+                },
+    "build":  {
+                  "name":  "build",
+                  "status":  "PASS",
+                  "exitCode":  0,
+                  "message":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Repository\\MiApp.Repository.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Authorization no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.Extensions.Caching.Memory no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Http.Extensions no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchi.Api\\DocuArchi.Api.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\n  DocuArchiCore.Abstractions -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore.Abstractions\\bin\\Debug\\net10.0\\DocuArchiCore.Abstractions.dll\n  MiApp.DTOs -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.DTOs\\bin\\Debug\\net10.0\\MiApp.DTOs.dll\n  MiApp.Models -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Models\\bin\\Debug\\net10.0\\MiApp.Models.dll\n  MiApp.Repository -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Repository\\bin\\Debug\\net10.0\\MiApp.Repository.dll\n  MiApp.Services -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.Services.dll\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Authorization no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\n  DocuArchi.Api -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchi.Api\\bin\\Debug\\net10.0\\DocuArchi.Api.dll\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\ModulosController.cs(50,40): warning CS8601: Posible asignación de referencia nula. [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\AccountController.cs(120,136): warning CS8604: Posible argumento de referencia nulo para el parámetro \"User\" en \"Task\u003cAppResponse\u003cValidaUsuarioDTO\u003e\u003e IInicioSesionL.ValidaUserAplicacion(int IdEmpresa, int IdModulo, string User, string Pasword)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\AccountController.cs(120,159): warning CS8604: Posible argumento de referencia nulo para el parámetro \"Pasword\" en \"Task\u003cAppResponse\u003cValidaUsuarioDTO\u003e\u003e IInicioSesionL.ValidaUserAplicacion(int IdEmpresa, int IdModulo, string User, string Pasword)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Tools\\DtoJsDocGenerator\\DtoJsDocGenerator.cs(64,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Tools\\DtoJsDocGenerator\\DtoJsDocGenerator.cs(84,17): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\DebugController.cs(31,39): warning CS8604: Posible argumento de referencia nulo para el parámetro \"value\" en \"string DebugController.GetCssClass(object value)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\DebugController.cs(32,36): warning CS8604: Posible argumento de referencia nulo para el parámetro \"value\" en \"string DebugController.GetIcon(object value)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\n  DocuArchiCore -\u003e D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\bin\\Debug\\net10.0\\DocuArchiCore.dll\n\nCompilación correcta.\n\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Repository\\MiApp.Repository.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Authorization no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.Extensions.Caching.Memory no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Http.Extensions no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\MiApp.Services\\MiApp.Services.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchi.Api\\DocuArchi.Api.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj : warning NU1510: PackageReference Microsoft.AspNetCore.Authorization no se eliminará. Este paquete está disponible automáticamente y no es necesario hacer referencia a él explícitamente. Quite el elemento PackageReference.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj : warning NU1900: Error al obtener los datos de vulnerabilidad del paquete: No se puede cargar el índice de servicio para el origen https://api.nuget.org/v3/index.json.\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\ModulosController.cs(50,40): warning CS8601: Posible asignación de referencia nula. [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\AccountController.cs(120,136): warning CS8604: Posible argumento de referencia nulo para el parámetro \"User\" en \"Task\u003cAppResponse\u003cValidaUsuarioDTO\u003e\u003e IInicioSesionL.ValidaUserAplicacion(int IdEmpresa, int IdModulo, string User, string Pasword)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\Account\\AccountController.cs(120,159): warning CS8604: Posible argumento de referencia nulo para el parámetro \"Pasword\" en \"Task\u003cAppResponse\u003cValidaUsuarioDTO\u003e\u003e IInicioSesionL.ValidaUserAplicacion(int IdEmpresa, int IdModulo, string User, string Pasword)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Tools\\DtoJsDocGenerator\\DtoJsDocGenerator.cs(64,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Tools\\DtoJsDocGenerator\\DtoJsDocGenerator.cs(84,17): warning CS8602: Desreferencia de una referencia posiblemente NULL. [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\DebugController.cs(31,39): warning CS8604: Posible argumento de referencia nulo para el parámetro \"value\" en \"string DebugController.GetCssClass(object value)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\nD:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\Controllers\\DebugController.cs(32,36): warning CS8604: Posible argumento de referencia nulo para el parámetro \"value\" en \"string DebugController.GetIcon(object value)\". [D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\\DocuArchiCore\\DocuArchiCore.csproj]\n    15 Advertencia(s)\n    0 Errores\n\nTiempo transcurrido 00:00:04.35",
+                  "report":  null,
+                  "durationMs":  4627
+              },
+    "apiValidation":  {
+                          "name":  "apiValidation",
+                          "status":  "PASS",
+                          "exitCode":  0,
+                          "message":  "apiValidation completed with status PASS.",
+                          "report":  {
+                                         "status":  "PASS",
+                                         "command":  "api:run",
+                                         "workspaceMode":  "FULL",
+                                         "catalogVersion":  "2026.06.07",
+                                         "apiRepo":  "DocuArchi.Api",
+                                         "apiProject":  "DocuArchi.Api/DocuArchi.Api.csproj",
+                                         "launchProfile":  "http",
+                                         "port":  5022,
+                                         "urls":  "http://localhost:5022",
+                                         "swaggerUrl":  "http://localhost:5022/swagger/v1/swagger.json",
+                                         "swaggerValidated":  true,
+                                         "swagger":  {
+                                                         "ok":  true,
+                                                         "durationMs":  5862,
+                                                         "message":  "Swagger OK."
+                                                     },
+                                         "health":  {
+                                                        "status":  "SKIPPED",
+                                                        "message":  "Not executed."
+                                                    },
+                                         "doctor":  {
+                                                        "status":  "OK",
+                                                        "exitCode":  0,
+                                                        "message":  "{\n    \"status\":  \"WARN\",\n    \"command\":  \"workspace:doctor\",\n    \"mode\":  \"local\",\n    \"workspaceMode\":  \"FULL\",\n    \"catalogVersion\":  \"2026.06.07\",\n    \"repoRoot\":  \"DocuArchiCore\",\n    \"workspaceRoot\":  \".\",\n    \"repos\":  [\n                  {\n                      \"name\":  \"DocuArchiCore\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"DocuArchiCore\",\n                      \"projectFile\":  \"DocuArchiCore.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/DocuArchiCore.git\"\n                  },\n                  {\n                      \"name\":  \"DocuArchi.Api\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"DocuArchi.Api\",\n                      \"projectFile\":  \"DocuArchi.Api.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/DocuArchi.Api.git\"\n                  },\n                  {\n                      \"name\":  \"DocuArchiCore.Abstractions\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"DocuArchiCore.Abstractions\",\n                      \"projectFile\":  \"DocuArchiCore.Abstractions.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/DocuArchiCore.Abstractions.git\"\n                  },\n                  {\n                      \"name\":  \"MiApp.DTOs\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"MiApp.DTOs\",\n                      \"projectFile\":  \"MiApp.DTOs.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/MiApp.DTOs.git\"\n                  },\n                  {\n                      \"name\":  \"MiApp.Models\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"MiApp.Models\",\n                      \"projectFile\":  \"MiApp.Models.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/MiApp.Models.git\"\n                  },\n                  {\n                      \"name\":  \"MiApp.Repository\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"MiApp.Repository\",\n                      \"projectFile\":  \"MiApp.Repository.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/MiApp.Repository.git\"\n                  },\n                  {\n                      \"name\":  \"MiApp.Services\",\n                      \"requiredForBackendBuild\":  true,\n                      \"optional\":  false,\n                      \"path\":  \"MiApp.Services\",\n                      \"projectFile\":  \"MiApp.Services.csproj\",\n                      \"status\":  \"present\",\n                      \"origin\":  \"https://github.com/miguelurueta/MiApp.Services.git\"\n                  },\n                  {\n                      \"name\":  \"DocuArchiCore.Web\",\n                      \"requiredForBackendBuild\":  false,\n                      \"optional\":  true,\n                      \"path\":  \"DocuArchiCore.Web\",\n                      \"projectFile\":  \"DocuArchiCore.Web.csproj\",\n                      \"status\":  \"optional_missing\",\n                      \"origin\":  \"\"\n                  }\n              ],\n    \"guard\":  {\n                  \"available\":  true,\n                  \"exitCode\":  0,\n                  \"status\":  \"WARN\",\n                  \"violations\":  5,\n                  \"message\":  \"Guard advisory executed.\"\n              },\n    \"swagger\":  {\n                    \"status\":  \"CONFIGURED\",\n                    \"message\":  \"API project and launch settings are present. Doctor does not start the API.\"\n                },\n    \"configuration\":  {\n                          \"status\":  \"WARN\",\n                          \"catalogVersion\":  \"2026.06.08\",\n                          \"settingsChecked\":  10,\n                          \"settings\":  [\n                                           {\n                                               \"key\":  \"ConnectionStrings:MySqlConnection_DA\",\n                                               \"required\":  true,\n                                               \"secret\":  true,\n                                               \"category\":  \"ConnectionString\",\n                                               \"environmentVariable\":  \"ConnectionStrings__MySqlConnection_DA\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"ConnectionStrings:MySqlConnection_WFR\",\n                                               \"required\":  true,\n                                               \"secret\":  true,\n                                               \"category\":  \"ConnectionString\",\n                                               \"environmentVariable\":  \"ConnectionStrings__MySqlConnection_WFR\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"ConnectionStrings:MySqlConnection_WF\",\n                                               \"required\":  true,\n                                               \"secret\":  true,\n                                               \"category\":  \"ConnectionString\",\n                                               \"environmentVariable\":  \"ConnectionStrings__MySqlConnection_WF\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"ConnectionStrings:OdbcServices\",\n                                               \"required\":  false,\n                                               \"secret\":  true,\n                                               \"category\":  \"Dsn\",\n                                               \"environmentVariable\":  \"ConnectionStrings__OdbcServices\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"ConnectionStrings:OdbcServicesGestor\",\n                                               \"required\":  false,\n                                               \"secret\":  true,\n                                               \"category\":  \"Dsn\",\n                                               \"environmentVariable\":  \"ConnectionStrings__OdbcServicesGestor\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"DbEngine\",\n                                               \"required\":  true,\n                                               \"secret\":  false,\n                                               \"category\":  \"RuntimeOption\",\n                                               \"environmentVariable\":  \"DbEngine\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"E2E_USER\",\n                                               \"required\":  false,\n                                               \"secret\":  false,\n                                               \"category\":  \"TestCredential\",\n                                               \"environmentVariable\":  \"E2E_USER\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"E2E_PASSWORD\",\n                                               \"required\":  false,\n                                               \"secret\":  true,\n                                               \"category\":  \"Password\",\n                                               \"environmentVariable\":  \"E2E_PASSWORD\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"JIRA_API_TOKEN\",\n                                               \"required\":  false,\n                                               \"secret\":  true,\n                                               \"category\":  \"Token\",\n                                               \"environmentVariable\":  \"JIRA_API_TOKEN\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           },\n                                           {\n                                               \"key\":  \"GITHUB_TOKEN\",\n                                               \"required\":  false,\n                                               \"secret\":  true,\n                                               \"category\":  \"Token\",\n                                               \"environmentVariable\":  \"GITHUB_TOKEN\",\n                                               \"configuredFromEnvironment\":  false,\n                                               \"value\":  \"\\u003credacted\\u003e\"\n                                           }\n                                       ]\n                      },\n    \"hygiene\":  {\n                    \"available\":  false,\n                    \"status\":  \"SKIPPED\",\n                    \"warnings\":  0,\n                    \"errors\":  0,\n                    \"ambiguousClones\":  0,\n                    \"duplicateOrigins\":  0,\n                    \"unknownRepositories\":  0,\n                    \"report\":  \"\",\n                    \"message\":  \"Hygiene not requested.\"\n                },\n    \"warnings\":  [\n                     {\n                         \"severity\":  \"warning\",\n                         \"code\":  \"sdk_net10_not_found\",\n                         \"message\":  \"No .NET 10 SDK was found in dotnet --list-sdks.\",\n                         \"path\":  \"\"\n                     },\n                     {\n                         \"severity\":  \"warning\",\n                         \"code\":  \"config_required_not_resolved\",\n                         \"message\":  \"Required secret config \\u0027ConnectionStrings:MySqlConnection_DA\\u0027 was not resolved from environment. Value omitted.\",\n                         \"path\":  \"DocuArchiCore/openspec/context/config-catalog.json\"\n                     },\n                     {\n                         \"severity\":  \"warning\",\n                         \"code\":  \"config_required_not_resolved\",\n                         \"message\":  \"Required secret config \\u0027ConnectionStrings:MySqlConnection_WFR\\u0027 was not resolved from environment. Value omitted.\",\n                         \"path\":  \"DocuArchiCore/openspec/context/config-catalog.json\"\n                     },\n                     {\n                         \"severity\":  \"warning\",\n                         \"code\":  \"config_required_not_resolved\",\n                         \"message\":  \"Required secret config \\u0027ConnectionStrings:MySqlConnection_WF\\u0027 was not resolved from environment. Value omitted.\",\n                         \"path\":  \"DocuArchiCore/openspec/context/config-catalog.json\"\n                     },\n                     {\n                         \"severity\":  \"warning\",\n                         \"code\":  \"guard_advisory\",\n                         \"message\":  \"workspace:guard advisory reported 5 violation(s).\",\n                         \"path\":  \"\"\n                     }\n                 ],\n    \"errors\":  [\n\n               ],\n    \"durationMs\":  7046\n}"
+                                                    },
+                                         "processId":  null,
+                                         "keepRunning":  false,
+                                         "validateOnly":  true,
+                                         "noBrowser":  true,
+                                         "warnings":  [
+
+                                                      ],
+                                         "errors":  [
+
+                                                    ],
+                                         "durationMs":  13626
+                                     },
+                          "durationMs":  14027
+                      },
+    "manifest":  {
+                     "name":  "manifest",
+                     "status":  "SKIPPED",
+                     "exitCode":  null,
+                     "message":  "No manifest supplied; using legacy workspace reconstruction.",
+                     "report":  null,
+                     "durationMs":  0
+                 },
+    "manifestDigest":  "",
+    "materializedHeads":  {
+
+                          },
+    "integrationProfile":  null,
+    "validationPlan":  {
+                           "name":  "validationPlan",
+                           "status":  "SKIPPED",
+                           "exitCode":  null,
+                           "message":  "No validation plan supplied.",
+                           "report":  null,
+                           "durationMs":  0
+                       },
+    "warnings":  [
+                     {
+                         "severity":  "warning",
+                         "code":  "guard_advisory",
+                         "message":  "workspace:guard advisory reported findings.",
+                         "path":  ""
+                     },
+                     {
+                         "severity":  "warning",
+                         "code":  "doctor_warning",
+                         "message":  "workspace:doctor reported warnings.",
+                         "path":  ""
+                     }
+                 ],
+    "errors":  [
+
+               ],
+    "durationMs":  39010
+}

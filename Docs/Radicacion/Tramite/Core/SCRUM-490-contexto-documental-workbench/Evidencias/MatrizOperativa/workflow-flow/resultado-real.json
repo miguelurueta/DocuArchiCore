@@ -1,0 +1,517 @@
+{
+  "scenario": "workflow-flow",
+  "status": "passed",
+  "environment": "Production",
+  "checks": [
+    {
+      "id": "ACTOR_AUTENTICADO_ESPERADO",
+      "status": "passed"
+    },
+    {
+      "id": "SIN_ACTIVO_ANTES_DEL_ALTA",
+      "status": "passed"
+    },
+    {
+      "id": "TRAMITE_BACKEND_UNICO",
+      "status": "passed"
+    },
+    {
+      "id": "NODO_INICIAL_UNICO",
+      "status": "passed"
+    },
+    {
+      "id": "INTENCION_RECONCILIADA",
+      "status": "passed"
+    },
+    {
+      "id": "ALTA_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "ALTA_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "ALTA_CLAVE_CONCRETA_DIRECCION",
+      "status": "passed"
+    },
+    {
+      "id": "TAREA_WORKFLOW_CONFIRMADA",
+      "status": "passed"
+    },
+    {
+      "id": "UNA_TAREA_Y_UN_ESTADO_WORKFLOW",
+      "status": "passed"
+    },
+    {
+      "id": "FLUJO_Y_NODO_CANONICOS",
+      "status": "passed"
+    },
+    {
+      "id": "PROPIETARIO_Y_ACTIVIDAD_DEL_ACTOR",
+      "status": "passed"
+    },
+    {
+      "id": "USUARIO_ESPECIFICO_DEL_FLUJO_CONSERVADO",
+      "status": "passed"
+    },
+    {
+      "id": "ACTIVO_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "ACTIVO_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "ACTIVO_MISMA_CLAVE_Y_ESTADO",
+      "status": "passed"
+    },
+    {
+      "id": "CATALOGO_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "CATALOGO_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "INIT_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "INIT_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "CHUNK_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "CHUNK_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "STATUS_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "STATUS_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "COMPLETE_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "COMPLETE_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "CATALOGO_CON_TIPOLOGIA_REAL",
+      "status": "passed"
+    },
+    {
+      "id": "GABINETE_DOCUMENTAL_BACKEND",
+      "status": "passed"
+    },
+    {
+      "id": "ALMACENAR_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "ALMACENAR_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "INVENTARIO_DOCUMENTO_RADICADO_TIPOLOGIA",
+      "status": "passed"
+    },
+    {
+      "id": "ENVIAR_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "ENVIAR_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "TRANSICION_0_A_1",
+      "status": "passed"
+    },
+    {
+      "id": "TOMA_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "TOMA_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "TRANSICION_1_A_0",
+      "status": "passed"
+    },
+    {
+      "id": "RECUPERACION_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "RECUPERACION_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "TOMA_CONTEXTO_Y_TAREA",
+      "status": "passed"
+    },
+    {
+      "id": "RECUPERADO_CONTEXTO_Y_TAREA",
+      "status": "passed"
+    },
+    {
+      "id": "SIN_DUPLICAR_ALTA_Y_FK_ESTABLE",
+      "status": "passed"
+    },
+    {
+      "id": "FLUJO_NODO_PROPIETARIO_INTACTOS_TRAS_TOMA",
+      "status": "passed"
+    },
+    {
+      "id": "CONSERVAR_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "CONSERVAR_SUCCESS",
+      "status": "passed"
+    },
+    {
+      "id": "CUENTA_LIBRE_Y_REGISTROS_CONSERVADOS",
+      "status": "passed"
+    }
+  ],
+  "http": [
+    {
+      "label": "alta",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "status": 200,
+      "durationMs": 461,
+      "capturedAtUtc": "2026-11-07T20:18:30.118Z",
+      "bodyFile": "alta-body.json",
+      "bodySha256": "81aac3c581853c387c0736e1e24f56b002d8b0ed17f5c90fdd98fcf3cc06dbc9",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "activo-tras-alta",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "status": 200,
+      "durationMs": 38,
+      "capturedAtUtc": "2026-11-07T20:18:40.898Z",
+      "bodyFile": "activo-tras-alta-body.json",
+      "bodySha256": "f60e72d4e45a0e06d3a912793604213eb20b2d805b6fbdf739d3b357cdb6b8f0",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "catalogo-real",
+      "method": "GET",
+      "route": "/api/gestor-documental/tipologias-documentales?versionContrato=2&contexto=RADICACION&idTipoTramite=307&tipoPlantillaTramite=RADICACION%20ENTRANTE",
+      "status": 200,
+      "durationMs": 59,
+      "capturedAtUtc": "2026-11-07T20:18:40.962Z",
+      "bodyFile": "catalogo-real-body.json",
+      "bodySha256": "f3f8f530fb5474aea5df6ac6053a88ab79e3e1ed411c390f5488cf9087c98dd2",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "upload-init",
+      "method": "POST",
+      "route": "/api/gestor-documental/almacenamiento/upload-temporal/init",
+      "status": 200,
+      "durationMs": 38,
+      "capturedAtUtc": "2026-11-07T20:18:41.004Z",
+      "bodyFile": "upload-init-body.json",
+      "bodySha256": "42820f1acbaaaca639d846bc5e988bc2a4b7fa28a5cb3e61a9fb87159cf82521",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "upload-chunk",
+      "method": "PUT",
+      "route": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_fe3341d0c4fd4a57ad8c2cffd34cc39f/af_e68ce9458e514633afa00d3514c998ab.pdf/chunk/0",
+      "status": 200,
+      "durationMs": 47,
+      "capturedAtUtc": "2026-11-07T20:18:41.055Z",
+      "bodyFile": "upload-chunk-body.json",
+      "bodySha256": "ddb846b06aa2ab6d5e10d0b779714e1ed74a0926e1ce86155324f58de9f98d61",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "upload-status",
+      "method": "GET",
+      "route": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_fe3341d0c4fd4a57ad8c2cffd34cc39f/af_e68ce9458e514633afa00d3514c998ab.pdf/status",
+      "status": 200,
+      "durationMs": 72,
+      "capturedAtUtc": "2026-11-07T20:18:41.132Z",
+      "bodyFile": "upload-status-body.json",
+      "bodySha256": "d456b1bc5f3e676b7ae9ac2c17e4f0b0aea3f4e13c26e19a4fe8d8147a6f280f",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "upload-complete",
+      "method": "POST",
+      "route": "/api/gestor-documental/almacenamiento/upload-temporal/usr_141_fe3341d0c4fd4a57ad8c2cffd34cc39f/af_e68ce9458e514633afa00d3514c998ab.pdf/complete",
+      "status": 200,
+      "durationMs": 26,
+      "capturedAtUtc": "2026-11-07T20:18:41.163Z",
+      "bodyFile": "upload-complete-body.json",
+      "bodySha256": "ae973a820dd40ec3c5c5074e4712cb30de551dd9fe5bdb62ff508b1cd7d1596c",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "almacenar-documento",
+      "method": "POST",
+      "route": "/api/gestor-documental/almacenamiento",
+      "status": 200,
+      "durationMs": 426,
+      "capturedAtUtc": "2026-11-07T20:18:41.598Z",
+      "bodyFile": "almacenar-documento-body.json",
+      "bodySha256": "b33f96559aec406d3f3fa95e0c005fdb88582d8629533eaf003bc5628ff7eade",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "enviar-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/312/enviar-pendiente",
+      "status": 200,
+      "durationMs": 50,
+      "capturedAtUtc": "2026-11-07T20:18:52.383Z",
+      "bodyFile": "enviar-pendiente-body.json",
+      "bodySha256": "38b1eceedc30967cf15486f2b3da776f80894d73e3f2b3ac7067236009862a46",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "tomar",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/312/tomar",
+      "status": 200,
+      "durationMs": 57,
+      "capturedAtUtc": "2026-11-07T20:18:52.445Z",
+      "bodyFile": "tomar-body.json",
+      "bodySha256": "9352bb7b2f2d8f4e759435015240539bf63507f6c04b79ab2cdc21b212789cf6",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "activo-recuperado",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "status": 200,
+      "durationMs": 9,
+      "capturedAtUtc": "2026-11-07T20:18:52.460Z",
+      "bodyFile": "activo-recuperado-body.json",
+      "bodySha256": "ccec98f05352c529a5c1fb3340ff6c1c8b37c8f75be65ab2eb4b88e4935a55ed",
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "label": "conservar-fixture-en-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/312/enviar-pendiente",
+      "status": 200,
+      "durationMs": 14,
+      "capturedAtUtc": "2026-11-07T20:19:13.952Z",
+      "bodyFile": "conservar-fixture-en-pendiente-body.json",
+      "bodySha256": "b315f95c0c90fc926b681bc2a9f1d4d083fc3be349e61b918cd2b65f171b7916",
+      "contentType": "application/json; charset=utf-8"
+    }
+  ],
+  "created": [
+    {
+      "number": "2600456700140",
+      "radicadoId": 1033,
+      "stateId": 312
+    }
+  ],
+  "intent": "SCRUM490-workflow-flow-d7e5cb43-70d",
+  "authorizedBy": "Usuario: continua con todas las pruebas necesarias una a una memuestras los resultados",
+  "harnessSha256": "5dd9517d29abe8a810d12d3591e4879892cab8ca1328432bc4bf71405fcf3edd",
+  "apiAssemblySha256": "d7fa535c63281e88c500fb7a80e49df16e8aa8ed579f861b0cb6ad2ff3e3eea1",
+  "fixtureType": {
+    "id_Tipo_Doc_Entrante": 307,
+    "Descripcion_Doc": "FACTURA FLUJO",
+    "util_tipo_modulo_envio": 2,
+    "tipo_tramite": 1,
+    "requiere_respuesta": 0,
+    "ID_WF_FLUJOS_TRABAJO": null,
+    "nombre_gabinete_workflow": "CONTABIL",
+    "id_ruta": 9
+  },
+  "initialFlowConfiguration": [
+    {
+      "ID_REGISTRO_ACTIVIDAD_FLUJO_TRABAJO": 170,
+      "listado_actividades_workflow_Id_Actividad": 91,
+      "ID_USUARIO_WORKFLOW": null
+    }
+  ],
+  "workflowBefore": [
+    [
+      {
+        "id_Tarea": 1125
+      }
+    ],
+    [
+      {
+        "Inicio_Tareas_Workflow_id_Tarea": 1125,
+        "ID_FLUJO_TRABAJO": 22,
+        "ID_ACTIVIDAD_FLUJO_TRABAJO": 170,
+        "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+        "Id_Usuario": 137,
+        "Id_Actividad": 91,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 1
+      }
+    ]
+  ],
+  "catalog": {
+    "requiereTipologia": true,
+    "contextoSolicitado": "RADICACION",
+    "contextoResuelto": "RADICACION",
+    "fuenteConfiguracion": "RA_DIG_CONFIG_DIGITALIZACION",
+    "tipologias": [
+      {
+        "id": 48,
+        "descripcion": "Causación",
+        "obligatorio": false,
+        "unico": false
+      },
+      {
+        "id": 43,
+        "descripcion": "Comprobante De Egreso",
+        "obligatorio": false,
+        "unico": false
+      },
+      {
+        "id": 45,
+        "descripcion": "Cuenta De Cobro",
+        "obligatorio": false,
+        "unico": false
+      },
+      {
+        "id": 44,
+        "descripcion": "Factura",
+        "obligatorio": false,
+        "unico": false
+      },
+      {
+        "id": 47,
+        "descripcion": "Registro Único Tributario",
+        "obligatorio": false,
+        "unico": false
+      },
+      {
+        "id": 77,
+        "descripcion": "Rotulo Radicado",
+        "obligatorio": true,
+        "unico": true
+      }
+    ]
+  },
+  "document": {
+    "idAlmacen": 16228,
+    "inventoryId": 23327,
+    "cabinet": "CONTABIL",
+    "typology": {
+      "id": 77,
+      "descripcion": "Rotulo Radicado",
+      "obligatorio": true,
+      "unico": true
+    },
+    "hashSha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+    "bytes": 617,
+    "workflow": {
+      "LogInserted": true,
+      "IdTareaWorkflow": 1125,
+      "IdRutaWorkflow": 9
+    }
+  },
+  "inventory": [
+    {
+      "ID_DOCUMENTO_DOCUARCHI_ALMACEN": 16228,
+      "RADICADO_DOCUMENTO": "2600456700140",
+      "ID_TIPO_DOCUMENTO": 77,
+      "NUMERO_FOLIOS": 1
+    }
+  ],
+  "workflowAfter": [
+    [
+      {
+        "id_Tarea": 1125
+      }
+    ],
+    [
+      {
+        "Inicio_Tareas_Workflow_id_Tarea": 1125,
+        "ID_FLUJO_TRABAJO": 22,
+        "ID_ACTIVIDAD_FLUJO_TRABAJO": 170,
+        "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0,
+        "Id_Usuario": 137,
+        "Id_Actividad": 91,
+        "ESTADO_ACTIVIDA_MODULO_RAD": 1
+      }
+    ]
+  ],
+  "persistence": {
+    "da": [
+      {
+        "id_estado_radicado": 312,
+        "estado": 0,
+        "id_tarea_workflow": 1125,
+        "tipo_doc_entrante_id_Tipo_Doc_Entrante": 307
+      }
+    ],
+    "duplicateCount": [
+      {
+        "Total": 1
+      }
+    ],
+    "answers": [
+      {
+        "Total": 0
+      }
+    ]
+  },
+  "finalRadicacionState": 1,
+  "completedAtUtc": "2026-11-07T20:19:24.627Z"
+}

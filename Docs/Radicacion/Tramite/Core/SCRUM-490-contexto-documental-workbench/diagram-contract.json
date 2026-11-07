@@ -6791,6 +6791,27 @@
       "description": "Proyecta el motivo de preparación y emite un log estructurado con la misma correlación HTTP, sin registrar la causa cruda."
     },
     {
+      "id": "MiApp.Services|M:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearValidacionActividadInicialWorkflow(System.Int32,System.Int32)",
+      "repo": "MiApp.Services",
+      "file": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "type": "MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService",
+      "kind": "method",
+      "name": "CrearValidacionActividadInicialWorkflow",
+      "signature": "CrearValidacionActividadInicialWorkflow(idFlujoTrabajo: int, idUsuarioGestion: int): MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteResponseDto>",
+      "parameters": "idFlujoTrabajo: int, idUsuarioGestion: int",
+      "return": "MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteResponseDto>",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Rechaza un flujo sin actividad inicial antes del alta con el mensaje compatible, código estable, UserMessage y diagnóstico controlado correlacionado; no registra documentos ni tareas."
+    },
+    {
       "id": "MiApp.Services|M:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.DumpRadicacionEntranteE2ERequestAsync(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,System.Int32,System.Int32,System.String,System.String,System.String,System.Object,System.Object,System.Object,System.Object)",
       "repo": "MiApp.Services",
       "file": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
@@ -8590,8 +8611,8 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-07T19:24:18.916Z",
-    "sourceDigest": "0a7072cdb25916cef1e7436707d1d6d2933d86f13035126cb859501613193907",
+    "reviewedAtUtc": "2026-11-07T20:34:38.971Z",
+    "sourceDigest": "28dd7217f7ea9bf2a3e3829aef26dfe23e0cab7ee31b16522ffec48305935d85",
     "explanation": "Contraste incremental de las fuentes y contratos incluidos: FK concreta, dirección persistida, captura Q08 antes de commit, mapper compartido, indicadores confirmados y preservación de Workflow directo/fallo parcial. Inventario completo de los archivos seleccionados; los endpoints relacionados sin delta se documentan como contexto. Pruebas HTTP Production y MySQL sintético respaldan el delta. La E2E operativa/UI no está acreditada y queda fuera de esta aceptación estructural; no se declara fidelidad funcional completa.",
     "pending": []
   }

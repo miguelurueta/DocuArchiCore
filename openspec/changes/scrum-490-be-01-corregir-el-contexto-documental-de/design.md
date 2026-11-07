@@ -229,3 +229,7 @@ Orden compatible: publicar primero el DTO aditivo; Repository depende del DTO; S
 - Modalidades 2/3: el contexto documental RADICACION sí requiere clave concreta y dirección. sourceModule=WORKFLOW del panel de documentos no cambia el discriminador de tipologías RADICACION.
 - Fallo parcial posterior al commit: preservar el comportamiento backend/frontend existente. No hay defecto nuevo demostrado ni requerimiento de recuperación automática.
 - Revisión estática del frontend en D:/imagenesda/React/DocuArchiCore.react, HEAD 0a4bb6a1, con package-lock.json ajeno modificado. No se editó React ni se acreditó ejecución UI.
+
+## Matriz operativa adicional y hallazgo resuelto
+
+Por autorización del usuario se amplió la verificación: duplicidad con activo, flujo 22/nodo inicial 170 distinto de actividad 91, soporte de modalidad 3, Workflow directo de modalidad 1, rechazo de flujo inexistente y descarga física del PDF. Sólo fixtures propios, conservados en pendiente cuando requieren liberar la cuenta; se registraron respuestas y resultados uno a uno. La rama de flujo sin actividad inicial devolvía Code/UserMessage null; se añadió CrearValidacionActividadInicialWorkflow exclusivamente allí, con el mismo 400/message y diagnóstico seguro. No se migra el conjunto de validaciones históricas. Services final: c2a9fb14fb1521f4636d073604aeaa67e004369f. Véanse 08-Matriz-E2E-Operativa.md y evidencias de antes/después; regresión final 280 aprobadas, 0 fallidas y 1 omitida.

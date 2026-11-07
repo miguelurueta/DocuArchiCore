@@ -61,7 +61,7 @@ La Impact Matrix anterior es la proyección del bootstrap inmutable y no describ
 |---|---|---|---|
 | MiApp.DTOs | Contexto y hechos documentales aditivos del alta; semántica del ID | 990452502d1bae180d0f0b19b103a053028bb820 | 1 |
 | MiApp.Repository | FK concreta/dirección, diagnóstico de activo y hechos Q08 precommit | 1eead0dd46a16b5357b65e385d6c94945a9ffad0 | 2 tras DTOs |
-| MiApp.Services | Mapper común, proyección documental y errores seguros | 6257573caf31c94fed496e88cd6106fb186a647e | 3 tras DTOs/Repository |
+| MiApp.Services | Mapper común, proyección documental y rechazo de flujo sin inicio completo | c2a9fb14fb1521f4636d073604aeaa67e004369f | 3 tras DTOs/Repository |
 | DocuArchi.Api | Catch focal de RegistrarEntrante y correlación con logger | 9fca220fa1214c27dad155313beeab245b40df29 | 4 tras Services |
 | DocuArchiCore | Pruebas, documentos y evidencias del cambio | árbol local | 5 integración final |
 | MiApp.Models / DocuArchiCore.Abstractions | Contexto de compilación; sin delta funcional | bases en manifiesto | sin PR funcional |

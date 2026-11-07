@@ -1,0 +1,343 @@
+{
+  "capturedAtUtc": "2026-11-07T20:35:48.253176+00:00",
+  "authorization": "Usuario: continua con todas las pruebas necesarias una a una memuestras los resultados",
+  "environment": "API Production completa y bases DA/WF locales operativas; login real. Sin UI React.",
+  "cases": [
+    {
+      "scenario": "active-rejection",
+      "status": "passed",
+      "checks": 9,
+      "passedChecks": 9,
+      "http": [
+        {
+          "operation": "alta-rechazada-por-activo",
+          "status": 400
+        }
+      ],
+      "created": [],
+      "document": null,
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/active-rejection/resultado-real.json",
+        "sha256": "d878409674e29fe232cd278bcd5ebef74f72de40a556575137ab04ae5390ca47"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/88bcdaef17ff15a81f028627a9aea57c56efbc378fef1971a903409257795c9e.js",
+        "sha256": "88bcdaef17ff15a81f028627a9aea57c56efbc378fef1971a903409257795c9e"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=active-rejection"
+    },
+    {
+      "scenario": "document-download",
+      "status": "passed",
+      "checks": 5,
+      "passedChecks": 5,
+      "http": [
+        {
+          "operation": "resolver-documento-propio",
+          "status": 200
+        },
+        {
+          "operation": "descargar-pdf-propio",
+          "status": 200
+        }
+      ],
+      "created": [],
+      "document": {
+        "idAlmacen": 10061,
+        "cabinet": "CORRESPO",
+        "bytes": 617,
+        "sha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+        "name": "DIG00010061.pdf",
+        "contentType": "application/pdf"
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/document-download/resultado-real.json",
+        "sha256": "2f89b165c9a31d0caa81e79f391251a222e26a638ad0c4144fdd72221bb02ab2"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc.js",
+        "sha256": "38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=document-download"
+    },
+    {
+      "scenario": "invalid-flow",
+      "status": "passed",
+      "checks": 6,
+      "passedChecks": 6,
+      "http": [
+        {
+          "operation": "alta-flujo-inexistente",
+          "status": 400
+        }
+      ],
+      "created": [],
+      "document": null,
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow/resultado-real.json",
+        "sha256": "a0931846b6b1c94d75d55eaefb53ed6d5300f59570107a9406c696ba3f0dca20"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc.js",
+        "sha256": "38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=invalid-flow"
+    },
+    {
+      "scenario": "invalid-flow-contract",
+      "status": "passed",
+      "checks": 10,
+      "passedChecks": 10,
+      "http": [
+        {
+          "operation": "alta-flujo-inexistente",
+          "status": 400
+        }
+      ],
+      "created": [],
+      "document": null,
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+        "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/fa31af28120dfa679105b32114cbed0c2998f93604aadcc1260898943f8f5371.js",
+        "sha256": "fa31af28120dfa679105b32114cbed0c2998f93604aadcc1260898943f8f5371"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=invalid-flow-contract"
+    },
+    {
+      "scenario": "prepare-account",
+      "status": "passed",
+      "checks": 9,
+      "passedChecks": 9,
+      "http": [
+        {
+          "operation": "enviar-fixture-propio-a-pendiente",
+          "status": 200
+        }
+      ],
+      "created": [],
+      "document": null,
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/prepare-account/resultado-real.json",
+        "sha256": "88e842b0d2892a45ec6b8dd3185e93ae5b43132584fe2d35e6c62e5ceb4b1683"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/88bcdaef17ff15a81f028627a9aea57c56efbc378fef1971a903409257795c9e.js",
+        "sha256": "88bcdaef17ff15a81f028627a9aea57c56efbc378fef1971a903409257795c9e"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=prepare-account"
+    },
+    {
+      "scenario": "support-no-workflow",
+      "status": "passed",
+      "checks": 41,
+      "passedChecks": 41,
+      "http": [
+        {
+          "operation": "alta",
+          "status": 200
+        },
+        {
+          "operation": "activo-tras-alta",
+          "status": 200
+        },
+        {
+          "operation": "catalogo-real",
+          "status": 200
+        },
+        {
+          "operation": "upload-init",
+          "status": 200
+        },
+        {
+          "operation": "upload-chunk",
+          "status": 200
+        },
+        {
+          "operation": "upload-status",
+          "status": 200
+        },
+        {
+          "operation": "upload-complete",
+          "status": 200
+        },
+        {
+          "operation": "almacenar-documento",
+          "status": 200
+        },
+        {
+          "operation": "enviar-pendiente",
+          "status": 200
+        },
+        {
+          "operation": "tomar",
+          "status": 200
+        },
+        {
+          "operation": "activo-recuperado",
+          "status": 200
+        },
+        {
+          "operation": "conservar-fixture-en-pendiente",
+          "status": 200
+        }
+      ],
+      "created": [
+        {
+          "number": "2600456700141",
+          "radicadoId": 1034,
+          "stateId": 313
+        }
+      ],
+      "document": {
+        "idAlmacen": 10062,
+        "inventoryId": 23328,
+        "cabinet": "CORRESPO",
+        "typology": {
+          "id": 50,
+          "descripcion": "Comprobante De Egreso",
+          "obligatorio": true,
+          "unico": false
+        },
+        "hashSha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+        "bytes": 617,
+        "workflow": null
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/support-no-workflow/resultado-real.json",
+        "sha256": "0bc027048fd6d7723818174b995c053fec6e42f0b45fecb20ff0e3323fe834a1"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc.js",
+        "sha256": "38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=support-no-workflow"
+    },
+    {
+      "scenario": "workflow-direct",
+      "status": "passed",
+      "checks": 14,
+      "passedChecks": 14,
+      "http": [
+        {
+          "operation": "alta-workflow-directo",
+          "status": 200
+        },
+        {
+          "operation": "activo-tras-workflow-directo",
+          "status": 200
+        }
+      ],
+      "created": [
+        {
+          "number": "2600456700142",
+          "radicadoId": 1035,
+          "task": 1126
+        }
+      ],
+      "document": null,
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/workflow-direct/resultado-real.json",
+        "sha256": "3b32b1b5631f9e9293f82d665ec91de5d7d3c2e6e07962d7b50ab837f103932f"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc.js",
+        "sha256": "38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=workflow-direct"
+    },
+    {
+      "scenario": "workflow-flow",
+      "status": "passed",
+      "checks": 46,
+      "passedChecks": 46,
+      "http": [
+        {
+          "operation": "alta",
+          "status": 200
+        },
+        {
+          "operation": "activo-tras-alta",
+          "status": 200
+        },
+        {
+          "operation": "catalogo-real",
+          "status": 200
+        },
+        {
+          "operation": "upload-init",
+          "status": 200
+        },
+        {
+          "operation": "upload-chunk",
+          "status": 200
+        },
+        {
+          "operation": "upload-status",
+          "status": 200
+        },
+        {
+          "operation": "upload-complete",
+          "status": 200
+        },
+        {
+          "operation": "almacenar-documento",
+          "status": 200
+        },
+        {
+          "operation": "enviar-pendiente",
+          "status": 200
+        },
+        {
+          "operation": "tomar",
+          "status": 200
+        },
+        {
+          "operation": "activo-recuperado",
+          "status": 200
+        },
+        {
+          "operation": "conservar-fixture-en-pendiente",
+          "status": 200
+        }
+      ],
+      "created": [
+        {
+          "number": "2600456700140",
+          "radicadoId": 1033,
+          "stateId": 312
+        }
+      ],
+      "document": {
+        "idAlmacen": 16228,
+        "inventoryId": 23327,
+        "cabinet": "CONTABIL",
+        "typology": {
+          "id": 77,
+          "descripcion": "Rotulo Radicado",
+          "obligatorio": true,
+          "unico": true
+        },
+        "hashSha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+        "bytes": 617,
+        "workflow": {
+          "LogInserted": true,
+          "IdTareaWorkflow": 1125,
+          "IdRutaWorkflow": 9
+        }
+      },
+      "result": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/workflow-flow/resultado-real.json",
+        "sha256": "6f4d87f6bbe5bac2f74abe29f1bc08d6a47ccb95b554f700f63be73c0a144dbf"
+      },
+      "executedHarness": {
+        "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/Arneses/5dd9517d29abe8a810d12d3591e4879892cab8ca1328432bc4bf71405fcf3edd.js",
+        "sha256": "5dd9517d29abe8a810d12d3591e4879892cab8ca1328432bc4bf71405fcf3edd"
+      },
+      "command": "node Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js --live --current-test-db --case=workflow-flow"
+    }
+  ],
+  "excluded": "No se copian JWT, payloads privados ni URLs temporales con token."
+}

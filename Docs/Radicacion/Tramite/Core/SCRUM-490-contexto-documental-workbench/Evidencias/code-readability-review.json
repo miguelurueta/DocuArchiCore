@@ -1,6 +1,6 @@
 {
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-07T19:16:08.804972+00:00",
+  "reviewedAtUtc": "2026-11-07T20:31:22.660943+00:00",
   "members": [
     {
       "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRadicacionPendienteEstadoActivoRepository.SolicitaEstadoActivo`0(:int,:int,:string)",
@@ -150,9 +150,15 @@
     },
     {
       "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
-      "sourceHash": "18d62e62291db82dcfb495ee62178c02dbdbc4c41cf6c6e2de1e40c7760f876f",
+      "sourceHash": "1a6c017bc8ad20a583a286e0697e6e20ca5659dce88637b61358d0ff5d58526a",
       "status": "passed",
       "explanation": "El servicio conserva validaciones, persistencia, Workflow directo y fallo parcial existentes. Sólo después de confirmar el recorrido documental completa contexto; el catch inesperado usa descriptores seguros y el mensaje previo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearValidacionActividadInicialWorkflow`0(:int,:int)",
+      "sourceHash": "b436f964cdb156052a506cbdd84c268c767f4623b4a879cc4ae623e24bb4a6cb",
+      "status": "passed",
+      "explanation": "Rechaza antes de persistir un flujo sin actividad inicial. Conserva el texto funcional y HTTP 400; añade código estable/UserMessage y metadata controlada con RequestId, actor y duración. Nombre español, XML y parámetros describen su efecto y ausencia de escrituras."
     },
     {
       "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CompletarContextoDocumentalAltaConfirmada`0(:RegistrarRadicacionEntranteResponseDto,:int,:long?,:int?)",

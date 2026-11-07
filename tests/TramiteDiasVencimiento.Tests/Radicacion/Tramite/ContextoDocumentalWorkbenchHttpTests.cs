@@ -151,6 +151,36 @@ public sealed partial class TomarRadicadoPendienteServiceTests
 
 public sealed partial class RegistrarRadicacionEntranteServiceTests
 {
+    [Fact]
+    public async Task ContextoWorkbench_FlujoSinInicioHttpProductionConservaMensajeYPublicaCodigoCorrelacionado()
+    {
+        var fx=BuildFixture(RespuestaAltaPrueba());
+        fx.TipoDocEntranteRepo.Setup(x=>x.SolicitaEstructuraTipoDoEntrante(302,"DA"))
+            .ReturnsAsync(new AppResponses<MiApp.Models.Models.Radicacion.TipoTramite.TipoDocEntrante>
+            {success=true,data=BuildTipoDocEntrante(utilTipoModuloEnvio:2)});
+        fx.SolicitaDatosActividadInicioFlujoRepository.Setup(x=>x.SolicitaDatosActividadInicioFlujoAsync(999,"WF"))
+            .ReturnsAsync(new MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Workflow.Flujo.SolicitaDatosActividadInicioFlujo>
+            {success=true,data=new(),errors=[]});
+        var(app,client,logs)=await IniciarHostPropietario(fx);
+        await using var host=app;using var http=client;
+        var payload=BuildRequest();payload.RE_flujo_trabajo=new(){id_tipo_flujo_workflow=999};
+        using var response=await http.PostAsJsonAsync("/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",payload);
+        Assert.Equal(400,(int)response.StatusCode);
+        using var json=JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var body=json.RootElement;var meta=body.GetProperty("meta");var error=body.GetProperty("errors")[0];
+        Assert.Equal("No existe actividad inicial configurada para el flujo workflow 999",body.GetProperty("message").GetString());
+        Assert.Equal("RADICACION_REGISTRO_FLUJO_SIN_INICIO",error.GetProperty("Code").GetString());
+        Assert.Equal(body.GetProperty("message").GetString(),error.GetProperty("UserMessage").GetString());
+        Assert.Equal(JsonValueKind.Null,body.GetProperty("data").ValueKind);
+        Assert.Equal("validation",meta.GetProperty("Metadata").GetProperty("Stage").GetString());
+        Assert.Equal("WORKFLOW_INITIAL_ACTIVITY_NOT_CONFIGURED",meta.GetProperty("Metadata").GetProperty("TechnicalCode").GetString());
+        var id=meta.GetProperty("RequestId").GetString();
+        Assert.Contains(logs.Entries,e=>Equals(e.Fields.GetValueOrDefault("RequestId"),id)
+            && Equals(e.Fields.GetValueOrDefault("Operation"),"validar-actividad-inicial-workflow")
+            && e.Fields.ContainsKey("DurationMs") && e.Fields.ContainsKey("UsuarioId"));
+        Assert.Empty(fx.RegistrarRepo.Invocations);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

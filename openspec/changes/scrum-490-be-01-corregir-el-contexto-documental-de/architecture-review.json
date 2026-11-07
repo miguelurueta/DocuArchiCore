@@ -2,11 +2,11 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-07T20:00:11.663648+00:00",
+  "reviewedAtUtc": "2026-11-07T20:38:51.127925+00:00",
   "commitSha": "79220ab608976725f044597551bebf09996f1d83",
-  "coordinatorWorkingTree": "Arnés, autorización, E2E operativa y cuerpos HTTP reales guardados en el commit indicado. Revisión integral pendiente exclusivamente del plan bootstrap.",
+  "coordinatorWorkingTree": "Matriz, prueba de contrato, fuentes finales y documentación preparados; publicación bloqueada por plan bootstrap.",
   "requiredE2E": true,
-  "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/resultado-real.json",
+  "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
   "findings": [
     {
       "severity": "BLOCKER",
@@ -14,7 +14,7 @@
       "message": "El bootstrap declaró satélites traceability_only aunque el ticket exige backend. El código actual conserva esa declaración inmutable al publicar. Resolver adopción del plan/clones por el flujo soportado antes de publicación; no editar el estado para simular PRs o aprobaciones."
     }
   ],
-  "summary": "Backend y E2E operativa autorizada revisados: 48 comprobaciones y 13 respuestas HTTP 200. Aprobación integral pendiente de reconciliar el plan bootstrap de publicación.",
+  "summary": "Backend y matriz operativa autorizada revisados: 8 casos adicionales, 140 comprobaciones, corrección focal y regresión final 280/0/1. Aprobación integral pendiente del plan bootstrap.",
   "sourceEvidence": [
     {
       "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
@@ -54,7 +54,7 @@
     },
     {
       "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
-      "sha256": "b6a15e8dfed5a2d0093e247ede9185f5c85a36e61ae1e9ced62cc218a072a4db"
+      "sha256": "8d5640dea04b39d282f38ad0e36a0cae0aebe47aa1b64525c69e2504dff6894c"
     },
     {
       "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
@@ -62,7 +62,7 @@
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-      "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+      "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchMySqlTests.cs",
@@ -103,6 +103,10 @@
     {
       "path": "Tools/e2e-agent/src/scrum490ContextoDocumentalLive.cjs",
       "sha256": "8fc116a3e9a4ec5b9ec24499b2b65809b383cb177c574af1c7e0d7fe0cea7b90"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js",
+      "sha256": "fa31af28120dfa679105b32114cbed0c2998f93604aadcc1260898943f8f5371"
     }
   ],
   "satelliteCommits": [
@@ -144,7 +148,7 @@
     },
     {
       "repository": "MiApp.Services",
-      "commit": "6257573caf31c94fed496e88cd6106fb186a647e",
+      "commit": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
       "baseCommit": "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
       "checkout": ".tmp/scrum490-workspaces/MiApp.Services"
     }
@@ -156,14 +160,14 @@
       {
         "id": "ERR-01",
         "status": "passed",
-        "explanation": "Se inspeccionó AppResponses y sus consumidores. HTTP Production separa message funcional, errors.Code/UserMessage y diagnóstico; los casos de alta comprueban los mensajes y 400/500 anteriores.",
+        "explanation": "Se inspeccionó AppResponses y sus consumidores. HTTP Production separa message funcional, errors.Code/UserMessage y diagnóstico; los casos de alta comprueban los mensajes y 400/500 anteriores. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
           "sha256": "40a3b96f9d125af526ec06f10824b162740ab05ac8a8a3b63ddf9b86bcc4dc54"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -172,23 +176,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-02",
         "status": "passed",
-        "explanation": "Los casos HTTP de activo verifican Stage lookup, Operation consultar-estado-activo, TechnicalCode TIMEOUT o CAUSE_UNAVAILABLE y TechnicalDetail no vacío. La ausencia de causa se declara sin inventarla.",
+        "explanation": "Los casos HTTP de activo verifican Stage lookup, Operation consultar-estado-activo, TechnicalCode TIMEOUT o CAUSE_UNAVAILABLE y TechnicalDetail no vacío. La ausencia de causa se declara sin inventarla. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
           "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -197,23 +211,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-03",
         "status": "passed",
-        "explanation": "ActivoHttpProductionPropagaCausaDesdeMotorPorRepositorioReal ejecuta el repositorio real entre motor simulado y servicio/HTTP: timeout, causa desconocida y resultado fallido sin excepción. ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(secondary), también incluido en el filtro de servicio, conserva timeout principal y DB_ROLLBACK_FAILED secundario de toma.",
+        "explanation": "ActivoHttpProductionPropagaCausaDesdeMotorPorRepositorioReal ejecuta el repositorio real entre motor simulado y servicio/HTTP: timeout, causa desconocida y resultado fallido sin excepción. ProductionHttpErrorsRetainAvailableCauseAndNeverLeakSentinels(secondary), también incluido en el filtro de servicio, conserva timeout principal y DB_ROLLBACK_FAILED secundario de toma. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs",
           "sha256": "be957763691155673f4d990f6af53156227d2f414653de65c36a1a5796fcf7ea"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -222,23 +246,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-04",
         "status": "passed",
-        "explanation": "Los casos HTTP inyectan secretos/SQL/correo/ruta después de 900 caracteres en excepciones y campos de error. Aserciones sobre cuerpo serializado y logs descartan marcadores; la implementación sustituye por textos permitidos antes de cualquier límite.",
+        "explanation": "Los casos HTTP inyectan secretos/SQL/correo/ruta después de 900 caracteres en excepciones y campos de error. Aserciones sobre cuerpo serializado y logs descartan marcadores; la implementación sustituye por textos permitidos antes de cualquier límite. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
           "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -247,23 +281,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-05",
         "status": "passed",
-        "explanation": "Las aserciones comparan meta.RequestId del cuerpo con los campos estructurados del logger. El recorrido motor/repositorio/servicio exige Stage, Operation, DurationMs y UsuarioId; la inspección del logger confirma ErrorCode y MetaStatus.",
+        "explanation": "Las aserciones comparan meta.RequestId del cuerpo con los campos estructurados del logger. El recorrido motor/repositorio/servicio exige Stage, Operation, DurationMs y UsuarioId; la inspección del logger confirma ErrorCode y MetaStatus. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
           "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -272,23 +316,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-06",
         "status": "passed",
-        "explanation": "Los hosts reales Kestrel fijan Environments.Production y comprueban IsProduction. Las aserciones leen diagnóstico del cuerpo HTTP, sin depender de stdout ni páginas de excepción. No se acredita Console/UI.",
+        "explanation": "Los hosts reales Kestrel fijan Environments.Production y comprueban IsProduction. Las aserciones leen diagnóstico del cuerpo HTTP, sin depender de stdout ni páginas de excepción. No se acredita Console/UI. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
           "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -297,23 +351,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-07",
         "status": "passed",
-        "explanation": "Se leyeron normalizadores React, controller, serialización y mensajes anteriores. Casos de éxito conservan PlantillaId, estados, ReturnRegistraRadicacion, EstadoAsignacion, Alertas y MetadataOperativa; errores conservan Code/400/500 y toma mantiene rechazo 403 por propietario. La corrección semántica de IdTipoTramite es intencional. Fallos de dependencias reciben texto controlado en lugar de texto arbitrario. Sin ejecución UI.",
+        "explanation": "Se leyeron normalizadores React, controller, serialización y mensajes anteriores. Casos de éxito conservan PlantillaId, estados, ReturnRegistraRadicacion, EstadoAsignacion, Alertas y MetadataOperativa; errores conservan Code/400/500 y toma mantiene rechazo 403 por propietario. La corrección semántica de IdTipoTramite es intencional. Fallos de dependencias reciben texto controlado en lugar de texto arbitrario. Sin ejecución UI. La matriz detectó Code/UserMessage nulos en el rechazo de flujo sin inicio; esa rama se corrigió conservando 400/message y se verificó por HTTP Production con logs y una nueva intención operativa. La regresión final corresponde a las fuentes actualizadas.",
         "code": {
           "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
           "sha256": "febc20a70e4cdde665d7a444dfc0b8b9980ef478d9be4b677c2e57c8dea419b0"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -322,23 +386,33 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       },
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "Se inspeccionaron las aserciones y resultados: 278 aprobadas, 0 fallidas, 1 omitida en batería amplia; 14 HTTP adicionales y 9 diagnósticas/regresión aprobadas. Los recorridos conocidos/desconocidos/sin excepción/secundario y sanitización están observados. Esto no acredita la E2E operativa pendiente.",
+        "explanation": "Regresión final: 280 aprobadas, 0 fallidas y 1 omitida. Contrato HTTP Production y correlación del rechazo corregido observados; matriz operativa 8 casos/140 comprobaciones con cuerpos preservados. Los casos anteriores y la primera expectativa unitaria fallida se conservan, sin contarlos como ejecución de otro código.",
         "code": {
           "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
           "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
         },
         "test": {
           "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
-          "sha256": "d0ab4c3d0cb89c290b8ac1435272a25de3f41fd9e172657d9bf77d3066e82531"
+          "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
         },
         "additionalTests": [
           {
@@ -347,17 +421,27 @@
           }
         ],
         "result": {
-          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final.json",
-          "sha256": "b9b76ef957c5cf4d46a851a949bc339feee1066f2cdcc6f780f51b0b9d8fb712"
+          "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+          "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
         },
-        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
-        "testOutcome": "passed"
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final-corregido.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+        "testOutcome": "passed",
+        "additionalResults": [
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+            "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+          },
+          {
+            "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/invalid-flow-contract/resultado-real.json",
+            "sha256": "74cd7859e31c089651c6c6967fbfb3d53285230e1b262854cfea96053061d344"
+          }
+        ]
       }
     ]
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-07T19:16:08.804972+00:00",
+    "reviewedAtUtc": "2026-11-07T20:31:22.660943+00:00",
     "members": [
       {
         "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRadicacionPendienteEstadoActivoRepository.SolicitaEstadoActivo`0(:int,:int,:string)",
@@ -507,9 +591,15 @@
       },
       {
         "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
-        "sourceHash": "18d62e62291db82dcfb495ee62178c02dbdbc4c41cf6c6e2de1e40c7760f876f",
+        "sourceHash": "1a6c017bc8ad20a583a286e0697e6e20ca5659dce88637b61358d0ff5d58526a",
         "status": "passed",
         "explanation": "El servicio conserva validaciones, persistencia, Workflow directo y fallo parcial existentes. Sólo después de confirmar el recorrido documental completa contexto; el catch inesperado usa descriptores seguros y el mensaje previo."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearValidacionActividadInicialWorkflow`0(:int,:int)",
+        "sourceHash": "b436f964cdb156052a506cbdd84c268c767f4623b4a879cc4ae623e24bb4a6cb",
+        "status": "passed",
+        "explanation": "Rechaza antes de persistir un flujo sin actividad inicial. Conserva el texto funcional y HTTP 400; añade código estable/UserMessage y metadata controlada con RequestId, actor y duración. Nombre español, XML y parámetros describen su efecto y ausencia de escrituras."
       },
       {
         "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CompletarContextoDocumentalAltaConfirmada`0(:RegistrarRadicacionEntranteResponseDto,:int,:long?,:int?)",
@@ -554,7 +644,7 @@
     },
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/fuentes-y-checkouts.json",
-      "sha256": "3f978f1b07037a3b538d17201b770dfa376f6adb160fde3757722667e0c2284e"
+      "sha256": "2db660f19059e23ab276e0444e2e291a2e758e3be00aeb021544ca374db6afe9"
     },
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-limite-commit.json",
@@ -567,6 +657,26 @@
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/ejecucion-y-fuentes.json",
       "sha256": "aabcae8ab3b1b9ad96ffff60bcec74d4dd9e382681dcb40992184cdb1d1b582b"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
+      "sha256": "c53fc4e703c0448785f3641cba1eac1a9ecd3607a1394ab04da81df44492883c"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/regresion-y-fuentes-finales.json",
+      "sha256": "1fe0d3ff515c5d51def46ea16977aec57ff2306844e0e873991eecb5f81b9957"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+      "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/workspace-reconstruction-post-matriz.json",
+      "sha256": "66c638f70ad125c2ecef2d38e1c935b559f096f0f087171af980be8421c5817e"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/documentacion-local-final.json",
+      "sha256": "bba832e8d9222fc5167d38d86330ec461d5a2409184559622853caaf782445eb"
     }
   ],
   "limits": [
@@ -589,6 +699,10 @@
     },
     "checks": 48,
     "httpResponses": 13,
-    "uiAcceptance": "No ejecutada"
+    "uiAcceptance": "No ejecutada",
+    "additionalMatrix": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
+      "sha256": "c53fc4e703c0448785f3641cba1eac1a9ecd3607a1394ab04da81df44492883c"
+    }
   }
 }

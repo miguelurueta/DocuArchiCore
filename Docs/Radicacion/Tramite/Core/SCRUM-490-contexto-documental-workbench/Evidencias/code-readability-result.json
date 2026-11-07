@@ -14,7 +14,7 @@
     {
       "name": "MiApp.Services",
       "baseSha": "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
-      "head": "6257573caf31c94fed496e88cd6106fb186a647e"
+      "head": "c2a9fb14fb1521f4636d073604aeaa67e004369f"
     },
     {
       "name": "DocuArchi.Api",
@@ -151,15 +151,21 @@
     },
     {
       "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
-      "sourceHash": "18d62e62291db82dcfb495ee62178c02dbdbc4c41cf6c6e2de1e40c7760f876f",
+      "sourceHash": "1a6c017bc8ad20a583a286e0697e6e20ca5659dce88637b61358d0ff5d58526a",
       "nombre": "RegistrarRadicacionEntranteAsync",
       "line": 221
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearValidacionActividadInicialWorkflow`0(:int,:int)",
+      "sourceHash": "b436f964cdb156052a506cbdd84c268c767f4623b4a879cc4ae623e24bb4a6cb",
+      "nombre": "CrearValidacionActividadInicialWorkflow",
+      "line": 738
     },
     {
       "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CompletarContextoDocumentalAltaConfirmada`0(:RegistrarRadicacionEntranteResponseDto,:int,:long?,:int?)",
       "sourceHash": "954e5d1ca9212972d82a4df8e930aa06df19466ae121bf5372875f7df6bd3d6b",
       "nombre": "CompletarContextoDocumentalAltaConfirmada",
-      "line": 740
+      "line": 767
     },
     {
       "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomarRadicadoPendienteConValidacionesAsync`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",

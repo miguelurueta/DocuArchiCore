@@ -63,6 +63,10 @@ Las fronteras afectadas MUST cumplir ERR-01..08 de Docs/Architecture/Core/REGLA-
 - **WHEN** ocurre un fallo de rollback/limpieza secundario o una causa contiene material sensible incluso después de prefijos largos
 - **THEN** la causa principal se conserva internamente, la secundaria se diferencia cuando existe, y respuesta/logs publican sólo descripciones permitidas sin depender de Development
 
+#### Scenario: Flujo solicitado sin actividad inicial
+- **WHEN** el alta documental solicita un flujo sin actividad inicial utilizable
+- **THEN** rechaza antes de persistir conservando HTTP 400 y message, con Code RADICACION_REGISTRO_FLUJO_SIN_INICIO, UserMessage funcional, RequestId y diagnóstico controlado correlacionado con logs
+
 ### Requirement: RQ-06 Verificación proporcional y E2E autorizada
 La implementación MUST ejecutar build, regresión focal, contratos HTTP Production y pruebas de repositorio/mapping aplicables. MUST inventariar primero Tools/e2e-agent y reutilizar su infraestructura. MUST conservar evidencia de ejecución y registrar lo no ejecutado. La E2E operativa coordinada con FE-01 MUST usar un radicado nuevo propio con autorización explícita para fixture/efectos y disponibilidad del activo; nunca liberar automáticamente radicados existentes ni repetir una mutación incierta.
 
