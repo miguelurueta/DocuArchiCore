@@ -1,20 +1,14 @@
 {
   "skill": "backend-architecture-review",
-  "status": "pending",
+  "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-07T20:46:37.210553+00:00",
-  "commitSha": "719b99a7f5f2d63c164cf98926ed295f10635ee9",
-  "coordinatorWorkingTree": "Matriz operativa, corrección focal, pruebas y evidencias guardadas en el commit indicado; revisión integral pendiente del plan bootstrap.",
+  "reviewedAtUtc": "2026-11-07T23:51:43.948Z",
+  "commitSha": "1d8a5334535a484a160a7552a0fc2c0982e1a25e",
+  "coordinatorWorkingTree": "Commit de adopción autorizado revisado; esta actualización de architecture-review.json es la evidencia final. Sin C# nuevo o modificado después de las pruebas 280/0/1. Fuentes iguales en clones y worktrees administrados.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
-  "findings": [
-    {
-      "severity": "BLOCKER",
-      "code": "SCRUM490_ORCHESTRATION_PLAN_MISMATCH",
-      "message": "El bootstrap declaró satélites traceability_only aunque el ticket exige backend. El código actual conserva esa declaración inmutable al publicar. Resolver adopción del plan/clones por el flujo soportado antes de publicación; no editar el estado para simular PRs o aprobaciones."
-    }
-  ],
-  "summary": "Backend y matriz operativa autorizada revisados: 8 casos adicionales, 140 comprobaciones, corrección focal y regresión final 280/0/1. Aprobación integral pendiente del plan bootstrap.",
+  "findings": [],
+  "summary": "Revisión backend y adopción del plan aprobadas: mismo delta funcional previamente probado, 28 miembros LEG y documentación DOC verificados nuevamente. Fuentes y resultados vigentes; publicación, CI remoto, merge y aceptación UI se registran por separado.",
   "sourceEvidence": [
     {
       "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
@@ -677,12 +671,28 @@
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/documentacion-local-final.json",
       "sha256": "bba832e8d9222fc5167d38d86330ec461d5a2409184559622853caaf782445eb"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/adopcion-autorizada.json",
+      "sha256": "30c8de99b5f7312b9cb09918574e30ca7f2d53c8776bf04dfd71bfa7cdc3e2d3"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/checkouts-administrados.json",
+      "sha256": "5ec7a6b18852120b8cc5df126f80905c52e598fde62decc0d106c97f6ecc1d4d"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/documentacion-local-adopcion.json",
+      "sha256": "783f8f4e025698e1b533d71a03fa205f2a6ad3492206f56574f83a045c7d0aa8"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/legibilidad-checkouts-administrados.json",
+      "sha256": "c223a46e5efe79993fbaa5b6c208c05a08809b3d1abb413305874ac2a2ebf04a"
     }
   ],
   "limits": [
     "Validación documental estructural no certifica fidelidad completa de comportamiento.",
     "La prueba omitida PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas no se cuenta como aprobada.",
-    "E2E operativa ejecutada con registros conservados; no aceptación UI. Publicación pendiente del plan bootstrap."
+    "E2E operativa ejecutada con registros conservados; no aceptación UI. Plan adoptado por autorización explícita; publicación y checks remotos aún pendientes."
   ],
   "e2eReview": {
     "status": "passed",
@@ -704,5 +714,60 @@
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
       "sha256": "c53fc4e703c0448785f3641cba1eac1a9ecd3607a1394ab04da81df44492883c"
     }
+  },
+  "resolvedFindings": [
+    {
+      "severity": "BLOCKER",
+      "code": "SCRUM490_ORCHESTRATION_PLAN_MISMATCH",
+      "message": "El bootstrap declaró satélites traceability_only aunque el ticket exige backend. El código actual conserva esa declaración inmutable al publicar. Resolver adopción del plan/clones por el flujo soportado antes de publicación; no editar el estado para simular PRs o aprobaciones.",
+      "resolution": "Adopción explícita autorizada por el usuario; bootstrap conservado, planes concordantes, cuatro worktrees administrados y bases remotas coincidentes. DOC y LEG repetidos con éxito, sin cambios funcionales ni gates deshabilitados.",
+      "evidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/adopcion-autorizada.json"
+    }
+  ],
+  "publicationPlanReview": {
+    "status": "passed",
+    "authorization": "Usuario: autorizado",
+    "sourceUnchanged": true,
+    "operationalRoots": [
+      {
+        "commit": "990452502d1bae180d0f0b19b103a053028bb820",
+        "repository": "MiApp.DTOs",
+        "sourceHashesMatched": true,
+        "originalStatusPreserved": true,
+        "originalBranchPreserved": true,
+        "originalHeadPreserved": true,
+        "checkout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-dt-scrum-490-be"
+      },
+      {
+        "commit": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+        "repository": "MiApp.Repository",
+        "sourceHashesMatched": true,
+        "originalStatusPreserved": true,
+        "originalBranchPreserved": true,
+        "originalHeadPreserved": true,
+        "checkout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-490-be"
+      },
+      {
+        "commit": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+        "repository": "MiApp.Services",
+        "sourceHashesMatched": true,
+        "originalStatusPreserved": true,
+        "originalBranchPreserved": true,
+        "originalHeadPreserved": true,
+        "checkout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-490-be"
+      },
+      {
+        "commit": "9fca220fa1214c27dad155313beeab245b40df29",
+        "repository": "DocuArchi.Api",
+        "sourceHashesMatched": true,
+        "originalStatusPreserved": true,
+        "originalBranchPreserved": true,
+        "originalHeadPreserved": true,
+        "checkout": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-490-be"
+      }
+    ],
+    "bootstrap": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/orchestration-state.bootstrap.json",
+    "preservedIdentity": true,
+    "approvedAtUtc": "2026-11-07T23:51:43.992Z"
   }
 }
