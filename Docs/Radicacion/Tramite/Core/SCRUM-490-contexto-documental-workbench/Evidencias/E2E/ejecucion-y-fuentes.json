@@ -1,0 +1,208 @@
+{
+  "capturedAtUtc": "2026-11-07T19:57:08.157881+00:00",
+  "command": "node Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js --live --current-test-db",
+  "exitCode": 0,
+  "testOutcome": "passed",
+  "nodeTests": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 67105.0448
+  },
+  "functionalChecks": 48,
+  "httpResponses": 13,
+  "httpStatus": 200,
+  "sources": [
+    {
+      "path": "Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js",
+      "sha256": "10c0dc7830cbde0072325110cde9537df2b33943529f228fb5d7c081609de943"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum490ContextoDocumentalLive.cjs",
+      "sha256": "8fc116a3e9a4ec5b9ec24499b2b65809b383cb177c574af1c7e0d7fe0cea7b90"
+    }
+  ],
+  "productionSources": [
+    {
+      "repository": "DocuArchi.Api",
+      "commit": "9fca220fa1214c27dad155313beeab245b40df29",
+      "baseCommit": "69de0bff456bc6a2a00050e10b84dbc0eaf31dcd",
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+          "sha256": "febc20a70e4cdde665d7a444dfc0b8b9980ef478d9be4b677c2e57c8dea419b0"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "commit": "990452502d1bae180d0f0b19b103a053028bb820",
+      "baseCommit": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.DTOs/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs",
+          "sha256": "ac19ea3275f8f1f65a9caff3641eb43dee84df0a426965a496f025b8fef2516d"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.DTOs/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs",
+          "sha256": "f299d3a71496a01889bfec5af3ab8964dea6938f9d6992523b3fdac1d4d7d958"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Repository",
+      "commit": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+      "baseCommit": "5e5eebb781b68871ea8c4d5a7a79a67c63803e1e",
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs",
+          "sha256": "be957763691155673f4d990f6af53156227d2f414653de65c36a1a5796fcf7ea"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+          "sha256": "c1c3c5a0ed0d7b8a4de8d61d6d64baacb5b4b7dc361396f926180009255bfd8a"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+          "sha256": "9265c75072ceeee343a0532f5f7a6097167d3315aadbb57761b7d0492cfd0206"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Services",
+      "commit": "6257573caf31c94fed496e88cd6106fb186a647e",
+      "baseCommit": "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs",
+          "sha256": "cbe9e4af1f22668e7fb481150cce4c9000db493171790468fada5c9344f9854b"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+          "sha256": "40a3b96f9d125af526ec06f10824b162740ab05ac8a8a3b63ddf9b86bcc4dc54"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+          "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "b6a15e8dfed5a2d0093e247ede9185f5c85a36e61ae1e9ced62cc218a072a4db"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+          "sha256": "0b6865e4521a8df61dbc3201a621747805186c33d9ee7933ac6823eed4666bb6"
+        }
+      ]
+    }
+  ],
+  "apiAssemblySha256": "d7fa535c63281e88c500fb7a80e49df16e8aa8ed579f861b0cb6ad2ff3e3eea1",
+  "satelliteAssemblies": [
+    {
+      "name": "MiApp.DTOs",
+      "sha256": "6fda932e51b8a59bca1fc71d70015cb3ffebfff6367900c94426c7f84861f670"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "5792c32eda6b6539515ac7d4316fc0b3a5993e644ada1d5be91506695d0c6af3"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "02b10e9686e1b05913bc9525b84f91616fabce93a69ec134712cec1e18a20a1a"
+    }
+  ],
+  "rawResponses": [
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/catalogo-preflight-body.json",
+      "sha256": "2cf948dcd3e9c0dfec786fe761c8ff657a46830bd5621e2038c995089303f6a9"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/alta-body.json",
+      "sha256": "091f26a89eef0b172968a5e2e4a490f2d9e3d5cb12125d118de05085a1055ac0"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/activo-tras-alta-body.json",
+      "sha256": "983d4ca088053a822835ab6188acc90ff89616d2f94d27c79539ee94ae1b4711"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/gabinete-real-body.json",
+      "sha256": "ea7b214def964fcd9645e3768d41360ecd0ade78a202723b6ff414da8f4a187e"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/upload-init-body.json",
+      "sha256": "8407a9a7fdd2b767c4ae515648361d83d0c951e9e64a12676b9ebb0ec047e808"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/upload-chunk-body.json",
+      "sha256": "ddb846b06aa2ab6d5e10d0b779714e1ed74a0926e1ce86155324f58de9f98d61"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/upload-status-body.json",
+      "sha256": "d456b1bc5f3e676b7ae9ac2c17e4f0b0aea3f4e13c26e19a4fe8d8147a6f280f"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/upload-complete-body.json",
+      "sha256": "ae973a820dd40ec3c5c5074e4712cb30de551dd9fe5bdb62ff508b1cd7d1596c"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/almacenar-documento-body.json",
+      "sha256": "017024bc6a18e4af27487ebea0a3098e786ca6d650d928234a086cb4186dff58"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/enviar-pendiente-body.json",
+      "sha256": "63d823bbcf08a0069b009cf5ce1b12d804c55aa72948de7e72ccddc26dd71254"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/activo-tras-envio-body.json",
+      "sha256": "699522f1b05f2037371ee40be03b293f356f8f03acf44304ca7faf9cf5a8df7c"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/tomar-pendiente-body.json",
+      "sha256": "0b3fb7e47699b14e936c1d334ea7ed518a5d2162c7d69ba29934abb4b6ea3415"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/activo-recuperado-body.json",
+      "sha256": "35c183a1f8741c98cd9d650202fd922e2f8a9880f08f4c21f87c2fd852a0aaa9"
+    }
+  ],
+  "initialIncidents": [
+    {
+      "phase": "API readiness dentro del sandbox",
+      "result": "failed",
+      "cause": "El logger .NET Runtime no pudo escribir en el registro de eventos de Windows. Se repitió fuera del sandbox con aprobación. Sin alta ejecutada."
+    },
+    {
+      "phase": "Consulta de reconciliación previa al alta",
+      "result": "failed",
+      "cause": "MySQL local rechazó el charset utf8mb4. Se corrigió sólo el literal del arnés a utf8. Sin alta ejecutada."
+    }
+  ],
+  "limits": [
+    "No se ejecutó UI React.",
+    "Se conservan radicado/documento y estado 0 final por autorización.",
+    "No se volvió a ejecutar el POST de alta para capturar muestras.",
+    "No se modificaron datos de configuración ni activos ajenos."
+  ],
+  "document": {
+    "pdf": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/SCRUM490-documento-propio.pdf",
+      "sha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071"
+    },
+    "idAlmacen": 10061,
+    "cabinetName": "CORRESPO",
+    "fileName": "SCRUM490-b8579549-1028-4648-b994-6b0cdd48cd87.pdf",
+    "sha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+    "byteLength": 617,
+    "selectedTypology": {
+      "id": 69,
+      "descripcion": "Tutela",
+      "obligatorio": true,
+      "unico": true
+    }
+  },
+  "privateFixtureInput": {
+    "path": ".tmp/scrum485-implementation/entrada-positiva-privada.json",
+    "sha256": "4a4cffc0e574436e1ea5642394c26d23127ba93c4b24885fabbc7ad390a68472",
+    "handling": "Sólo entrada local; payload real de esta ejecución conservado privadamente en run-state.json. No se publicó configuración, JWT ni credenciales."
+  }
+}

@@ -2,24 +2,19 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-07T19:37:24.742076+00:00",
+  "reviewedAtUtc": "2026-11-07T19:57:08.199222+00:00",
   "commitSha": "79b15325fcd9394078fa226480900a65f18ffe0e",
   "coordinatorWorkingTree": "Pruebas, documentación y evidencias guardadas en el commit indicado. Esta actualización vincula la revisión pendiente; no aprueba publicación.",
   "requiredE2E": true,
-  "e2eEvidence": [],
+  "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/resultado-real.json",
   "findings": [
-    {
-      "severity": "BLOCKER",
-      "code": "SCRUM490_OPERATIONAL_E2E_PENDING",
-      "message": "Falta autorización concreta de fixture operativo/cuenta y documento propio; no ejecutar mutaciones ni declarar ciclo operativo/UI aprobado."
-    },
     {
       "severity": "BLOCKER",
       "code": "SCRUM490_ORCHESTRATION_PLAN_MISMATCH",
       "message": "El bootstrap declaró satélites traceability_only aunque el ticket exige backend. El código actual conserva esa declaración inmutable al publicar. Resolver adopción del plan/clones por el flujo soportado antes de publicación; no editar el estado para simular PRs o aprobaciones."
     }
   ],
-  "summary": "Implementación backend revisada y validada localmente. Aprobación integral pendiente de E2E operativa y reconciliación del plan de publicación.",
+  "summary": "Backend y E2E operativa autorizada revisados: 48 comprobaciones y 13 respuestas HTTP 200. Aprobación integral pendiente de reconciliar el plan bootstrap de publicación.",
   "sourceEvidence": [
     {
       "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
@@ -100,6 +95,14 @@
     {
       "path": "tests/TramiteDiasVencimiento.Tests/TomarRadicadoPendienteServiceTests.cs",
       "sha256": "1cf1784265ad089ca01f3411d10a007c0e333bae8448ab4d9edf4ec88cd816eb"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js",
+      "sha256": "10c0dc7830cbde0072325110cde9537df2b33943529f228fb5d7c081609de943"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum490ContextoDocumentalLive.cjs",
+      "sha256": "8fc116a3e9a4ec5b9ec24499b2b65809b383cb177c574af1c7e0d7fe0cea7b90"
     }
   ],
   "satelliteCommits": [
@@ -556,11 +559,36 @@
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-limite-commit.json",
       "sha256": "5d49bf2fce2aea71b422848307dcd752307e4b3358f62b0c10e1c2102a9e1a78"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/resultado-real.json",
+      "sha256": "98b0eef9044c4a75b487c0f91328aaf63ee027656bfec100e0685b584b87be9f"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/ejecucion-y-fuentes.json",
+      "sha256": "aabcae8ab3b1b9ad96ffff60bcec74d4dd9e382681dcb40992184cdb1d1b582b"
     }
   ],
   "limits": [
     "Validación documental estructural no certifica fidelidad completa de comportamiento.",
     "La prueba omitida PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas no se cuenta como aprobada.",
-    "No hay mutaciones E2E sobre datos operativos ni aceptación UI."
-  ]
+    "E2E operativa ejecutada con registros conservados; no aceptación UI. Publicación pendiente del plan bootstrap."
+  ],
+  "e2eReview": {
+    "status": "passed",
+    "requiredE2E": true,
+    "command": "node Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js --live --current-test-db",
+    "testOutcome": "passed",
+    "result": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/resultado-real.json",
+      "sha256": "98b0eef9044c4a75b487c0f91328aaf63ee027656bfec100e0685b584b87be9f"
+    },
+    "provenance": {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/E2E/ejecucion-y-fuentes.json",
+      "sha256": "aabcae8ab3b1b9ad96ffff60bcec74d4dd9e382681dcb40992184cdb1d1b582b"
+    },
+    "checks": 48,
+    "httpResponses": 13,
+    "uiAcceptance": "No ejecutada"
+  }
 }

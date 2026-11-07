@@ -1,6 +1,6 @@
 # Verificación SCRUM-490
 
-Estado: backend implementado en clones aislados y revisado localmente. Aprobación integral y publicación pendientes.
+Estado: backend implementado y E2E operativa autorizada ejecutada. Aprobación integral y publicación pendientes de reconciliar el plan del orquestador.
 
 | Ejecución | Aprobadas | Fallidas | Omitidas | Evidencia |
 |---|---:|---:|---:|---|
@@ -11,7 +11,7 @@ Estado: backend implementado en clones aislados y revisado localmente. Aprobaci�
 
 Las ejecuciones adicionales son verificaciones focales; no sumar sus conteos como cobertura única. La omitida es `RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas`: no dispone de su habilitación/configuración particular. No se cuenta como PASS. Los reportes TRX originales y sus SHA256 están referenciados en cada resultado; conservan los nombres y resultados ejecutados.
 
-[Comandos, entorno y alcance](Evidencias/ejecuciones.json). El runner local suministró privadamente la conexión únicamente a los esquemas MySQL sintéticos propios del fixture. No publicar su valor. Los esquemas se crean/retiran por el fixture; la cardinalidad de alta/estado y catálogos 302/303 con igual clasificación se verificó antes de su disposición. No se crearon radicados operativos ni se adjuntaron documentos a datos operativos.
+[Comandos, entorno y alcance](Evidencias/ejecuciones.json). El runner local suministró privadamente la conexión únicamente a los esquemas MySQL sintéticos propios del fixture. No publicar su valor. Los esquemas se crean/retiran por el fixture; la cardinalidad de alta/estado y catálogos 302/303 con igual clasificación se verificó antes de su disposición. Esa batería sintética no creó registros operativos. Posteriormente se ejecutó el ciclo operativo autorizado descrito en 07-E2E-Operativa-Real.md.
 
 La prueba adicional de commit fallido comprueba que una proyección preparada no se devuelve como alta confirmada: respuesta fallida sin data, transacción sin commit confirmado y rollback intentado. No se simula pérdida de ACK ni se afirma que un rollback resuelva un commit incierto.
 
@@ -23,11 +23,11 @@ La reconstrucción final del workspace aislado obtuvo Build=PASS y ApiValidation
 
 DOC-01..08 valida localmente inventario, firmas, casos y cuatro diagramas de 388 símbolos en el alcance declarado. [Reporte estructural final](Evidencias/documentacion-local-final.json). No acredita fidelidad completa de comportamiento ni aceptación UI. ERR-01..08 tiene código/prueba/resultado/comando/hash en [architecture-review.json](../../../../../openspec/changes/scrum-490-be-01-corregir-el-contexto-documental-de/architecture-review.json); su estado integral permanece pending.
 
-## E2E operativa pendiente
+## E2E operativa ejecutada con autorización
 
-Se conservó [inventario local](Evidencias/e2e-inventory.json). Se reutilizarán autenticación/cliente y lecturas de verificación de Tools/e2e-agent; los runners SCRUM-485 se inspeccionaron como referencia, pero contienen referencias/actores/configuración particular y no se ejecutan como sustituto de SCRUM-490. El ciclo nuevo requiere un fixture explícito: cuenta sin activo, plantilla/trámite de modalidad 2/3 y un documento propio autorizado. Antes de POST incierto, reconciliar intención con BD; no repetir alta ni liberar activos ajenos. El arnés operativo y su ejecución siguen pendientes hasta concretar el fixture y sus efectos autorizados. No se ha ejecutado UI FE-01.
+El usuario autorizó crear el radicado y documento propios y exigió resultado/salida real de API. Se comprobó cuenta sin activo y se ejecutó alta → catálogo → upload/almacenamiento → pendiente → toma → recuperación. Resultado: un test aprobado, 48 comprobaciones aprobadas y 13 respuestas HTTP 200. Radicado 2600456700139, estado 311, tarea 1124, documento CORRESPO/10061 e inventario 23326; registros conservados y estado final 0. No se ejecutó UI React.
 
-Esta autorización está exigida por el prompt del ticket: «Antes de mutaciones E2E, obtener autorización del usuario para fixture/efectos y verificar disponibilidad del activo». Véase [design.md](../../../../../openspec/changes/scrum-490-be-01-corregir-el-contexto-documental-de/design.md). La autorización para continuar implementación no se registra como aceptación de un fixture operativo concreto.
+[Salida real de API y resultado operativo](07-E2E-Operativa-Real.md). [Comando, commits e incidencias previas al alta](Evidencias/E2E/ejecucion-y-fuentes.json). Los cuerpos HTTP se conservaron exactamente como fueron recibidos, con SHA256 y metadatos de transporte. No son las muestras de dependencias simuladas de la sección anterior. La cuenta ahora tiene activo el fixture propio; no ejecutar otra alta ni repetir el test completo para obtener capturas.
 
 ## Integración pendiente
 

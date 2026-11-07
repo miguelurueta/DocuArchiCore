@@ -1,6 +1,6 @@
 # SCRUM-490 — Contexto documental de las tres entradas
 
-Estado: en implementación; sin aprobación integral ni publicación funcional.
+Estado: implementación backend y E2E operativa verificadas; publicación funcional pendiente de reconciliar el plan bootstrap.
 
 Se corrige la identidad del trámite que reciben alta, toma de pendiente y recuperación del asignado. La clasificación `tipo_tramite` no identifica el registro de configuración tipológica. La dirección documental pertenece al estado persistido y no al tipo Nuevo/Anexo/Relacionado ni a la clasificación.
 
@@ -21,3 +21,5 @@ El legado `Class_tipo_doc_entrante.retorna_id_tipo_tramite_radicado` devuelve `i
 Modalidades backend 2/3: contexto RADICACION desde Q08 confirmado. Modalidad 1: continuidad por Workflow ya existente, sin exigir contexto RADICACION ni inventar estado. Se preserva el manejo previo de fallo parcial tras el commit.
 
 Resultados y límites: [pruebas y evidencias](05-Pruebas.md). Fuentes/commits: [manifiesto](Evidencias/fuentes-y-checkouts.json).
+
+E2E operativa autorizada: [resultado y respuestas HTTP reales](07-E2E-Operativa-Real.md), radicado 2600456700139 y documento CORRESPO/10061 conservados.
