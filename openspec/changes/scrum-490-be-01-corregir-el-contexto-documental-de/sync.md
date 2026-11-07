@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-490`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchi.Api | yes | implementation_required | Catch focal del alta y correlación con logger | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | Pruebas, evidencias y documentación integradas | pending | https://github.com/miguelurueta/DocuArchiCore/pull/761 | pending | pr_created |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contrato aditivo de contexto documental y semántica del trámite | pending | n/a | pending | planned |
+| MiApp.Services | yes | implementation_required | Mapper compartido, contrato documental y errores seguros | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | FK concreta, dirección persistida y hechos confirmados del alta | pending | n/a | pending | waiting_dependencies |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -53,9 +53,9 @@ Source: opsxj:orchestrate:new
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
 
-## Delta técnico implementado; adopción operativa pendiente
+## Delta técnico implementado; adopción autorizada
 
-La Impact Matrix anterior es la proyección del bootstrap inmutable y no describe los cambios locales finales. No se promueve automáticamente durante publish en la implementación actual del tooling; falta reconciliar el plan antes de publicar. Ninguna fila adicional de esta sección es una declaración de PR creado ni de gate aprobado.
+La Impact Matrix refleja la corrección del bootstrap autorizada explícitamente por el usuario con «autorizado» después de revisar la propuesta. El original se conserva en Evidencias/ConciliacionPlan de la carpeta propia SCRUM-490. Identidad y flowRunId conservados; no hay PRs satélite, checks o merges declarados como ejecutados. El PR coordinador #761 se recuperó mediante consulta real de GitHub.
 
 | Repositorio | Responsabilidad y delta local | Commit local | Secuencia prevista |
 |---|---|---|---|
