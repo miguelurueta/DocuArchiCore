@@ -1,0 +1,102 @@
+﻿[
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md",
+        "sha256":  "598cd0d0b44e406359788c7e736c7832ab0ceece1ed8d095fe0d6d3c1083585a",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md -NonInteractive",
+        "exitCode":  0,
+        "status":  "pass",
+        "blockers":  0,
+        "major":  0,
+        "report":  "BE-01-resolucion-documental-compartida.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-02-consultas-consulta-previa.md",
+        "sha256":  "230644ced1c23d1f312a7b8bb2df4e73111820c16257c53b300f94a5f9edc757",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-02-consultas-consulta-previa.md -NonInteractive",
+        "exitCode":  0,
+        "status":  "pass",
+        "blockers":  0,
+        "major":  0,
+        "report":  "BE-02-consultas-consulta-previa.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-03-anexar-y-relacionar.md",
+        "sha256":  "7b920cf85205fc5ad65b5330515d2f677f30585872c93f2c9b329450d153ed47",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-03-anexar-y-relacionar.md -NonInteractive",
+        "exitCode":  0,
+        "status":  "pass",
+        "blockers":  0,
+        "major":  0,
+        "report":  "BE-03-anexar-y-relacionar.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-04-identidades-copiar-datos.md",
+        "sha256":  "1dc6cf4d82a66f21f0646d6cbd0a6abf12177f28dd2636b28886e784affbf7b3",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-04-identidades-copiar-datos.md -NonInteractive",
+        "exitCode":  0,
+        "status":  "pass",
+        "blockers":  0,
+        "major":  0,
+        "report":  "BE-04-identidades-copiar-datos.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md",
+        "sha256":  "72132dbfef56354a4b00f1f14050e08db04107a7d2a1f87d280966ada83c2b1f",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md -NonInteractive",
+        "exitCode":  0,
+        "status":  "pass",
+        "blockers":  0,
+        "major":  0,
+        "report":  "BE-05-autocomplete-radicados.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md",
+        "sha256":  "37a74d2372e57d5f013ed724433c3be5f282d32fd7c3e7819ecda18ba31a4774",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md -NonInteractive",
+        "exitCode":  1,
+        "status":  "fail",
+        "blockers":  15,
+        "major":  4,
+        "report":  "FE-01-integracion-autocomplete.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md",
+        "sha256":  "a96be36817ac96125c51260ccf484f4a08a148bdb0ecb3ec1a6c59fe33413d89",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md -NonInteractive",
+        "exitCode":  1,
+        "status":  "fail",
+        "blockers":  15,
+        "major":  4,
+        "report":  "FE-02-presentacion-y-relaciones.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-03-detalle-radicado.md",
+        "sha256":  "ca50ad693b86a1ec2f3c2040c15eb7658a009a73135a52f71f95d87df867def3",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-03-detalle-radicado.md -NonInteractive",
+        "exitCode":  1,
+        "status":  "fail",
+        "blockers":  15,
+        "major":  4,
+        "report":  "FE-03-detalle-radicado.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-04-referencias-copiar-datos.md",
+        "sha256":  "f388a5de14a0e130ef5a0f87d0cffde9f135ca66eb4c3b23b114d7f699845a4b",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-04-referencias-copiar-datos.md -NonInteractive",
+        "exitCode":  1,
+        "status":  "fail",
+        "blockers":  15,
+        "major":  4,
+        "report":  "FE-04-referencias-copiar-datos.prompt-review.json"
+    },
+    {
+        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md",
+        "sha256":  "a997ec4128034660260abd6aa54628b631047d5d9ce1def3934e2818a1ee6ce9",
+        "command":  "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md -NonInteractive",
+        "exitCode":  1,
+        "status":  "fail",
+        "blockers":  15,
+        "major":  4,
+        "report":  "FE-05-concurrencia-y-accesibilidad.prompt-review.json"
+    }
+]

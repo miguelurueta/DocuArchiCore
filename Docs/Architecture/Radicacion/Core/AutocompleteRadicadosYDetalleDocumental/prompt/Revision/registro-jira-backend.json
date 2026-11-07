@@ -1,0 +1,132 @@
+{
+  "registeredAtUtc": "2026-11-06T22:56:04.306944+00:00",
+  "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
+  "project": {
+    "key": "SCRUM",
+    "name": "DocuAchiCore"
+  },
+  "sprint": {
+    "id": 1892,
+    "name": "CORRECION-RADICACION",
+    "stateAtPlanning": "future"
+  },
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- plan Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend --project SCRUM --issue-type 10003 --assignee-id 712020:732ab59e-d67e-4437-8550-baa2c88a2d97 --sprint-id 1892 --labels backend,radicacion --review backend",
+  "applyCommand": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- apply 060a043a-2c3e-44d6-81d6-5c23c33e106d",
+  "verification": {
+    "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
+    "ok": true,
+    "differences": []
+  },
+  "journalAllOperationsConfirmed": true,
+  "items": [
+    {
+      "prompt": "BE-01",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md",
+      "sourceSha256": "ee3efef8bfca327ed4ffa81f60da6269bb76a4f8c3998c34b62c3dfe8ecccddd",
+      "key": "SCRUM-491",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-491",
+      "summary": "Prompt BE-01 — Resolución documental compartida",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-01-resolucion-documental-compartida.jira-plan-review.json",
+      "descriptionCharacters": 22111
+    },
+    {
+      "prompt": "BE-02",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-02-consultas-consulta-previa.md",
+      "sourceSha256": "5f5b39475689b387ee0bf3f49871b45303ec37b76d380a00ed2536ea8c7242b4",
+      "key": "SCRUM-492",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-492",
+      "summary": "Prompt BE-02 — Corrección de consultas de Consulta Previa",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-02-consultas-consulta-previa.jira-plan-review.json",
+      "descriptionCharacters": 16971
+    },
+    {
+      "prompt": "BE-03",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-03-anexar-y-relacionar.md",
+      "sourceSha256": "3e4ca512770e58a94dab17be4acd391698b0d20767b1258b99833bf6b21443e0",
+      "key": "SCRUM-493",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-493",
+      "summary": "Prompt BE-03 — Corrección de anexar expediente y relacionar radicados",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-03-anexar-y-relacionar.jira-plan-review.json",
+      "descriptionCharacters": 16373
+    },
+    {
+      "prompt": "BE-04",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-04-identidades-copiar-datos.md",
+      "sourceSha256": "206908c95b2d7d7032b3d6ddee562466b9ab83a2909751f8a377a432a2b37071",
+      "key": "SCRUM-494",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-494",
+      "summary": "Prompt BE-04 — Corrección de identidades al copiar datos",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-04-identidades-copiar-datos.jira-plan-review.json",
+      "descriptionCharacters": 17166
+    },
+    {
+      "prompt": "BE-05",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md",
+      "sourceSha256": "8779817caee1a8b5371fe29cb70f68eb4f31e1bc2ebe34b39674ef1463faecd3",
+      "key": "SCRUM-495",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-495",
+      "summary": "Prompt BE-05 — API nueva de autocomplete, contrato y errores",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-05-autocomplete-radicados.jira-plan-review.json",
+      "descriptionCharacters": 18757
+    },
+    {
+      "prompt": "BE-06",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
+      "sourceSha256": "2a6893517e7272bb9729dbb70defdbb2034e8e2b4272965b8d109c69f442dabb",
+      "key": "SCRUM-496",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-496",
+      "summary": "Prompt BE-06 — Corrección de plantilla predeterminada por dirección",
+      "project": "SCRUM",
+      "sprintId": 1892,
+      "review": "BE-06-correccion-plantilla-predeterminada.jira-plan-review.json",
+      "descriptionCharacters": 32602
+    }
+  ],
+  "links": [
+    {
+      "from": "SCRUM-491",
+      "type": "Blocks",
+      "to": "SCRUM-492"
+    },
+    {
+      "from": "SCRUM-491",
+      "type": "Blocks",
+      "to": "SCRUM-493"
+    },
+    {
+      "from": "SCRUM-491",
+      "type": "Blocks",
+      "to": "SCRUM-494"
+    },
+    {
+      "from": "SCRUM-492",
+      "type": "Blocks",
+      "to": "SCRUM-494"
+    },
+    {
+      "from": "SCRUM-491",
+      "type": "Blocks",
+      "to": "SCRUM-495"
+    }
+  ],
+  "frontendPublished": false,
+  "limitations": [
+    "Registro de prompts, sin ejecutar su implementación ni sus E2E.",
+    "BE-06 se compactó para el límite ADF manteniendo matrices PD/E2E por servicio intactas y cuatro transversales.",
+    "Los vínculos se reconciliaron mediante verify/resume sin repetir creaciones inciertas."
+  ],
+  "localState": {
+    "plan": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.plan.json",
+    "journal": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.journal.json"
+  }
+}

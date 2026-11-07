@@ -233,6 +233,19 @@ conservan su recorrido sin actualización DA. Exige E2E reales y ERR-01..08; no 
 ManagedDestination, BE-13 de pendientes ni el motor transaccional. Prompt preparado,
 sin implementación ni ticket creado por añadir este documento.
 
+## Cumplimiento documental antes de salir de Radicación
+
+[Prompt 19 — Validar documentos y tipologías obligatorias desde Radicación](19-validar-documentos-y-tipologias-obligatorias-desde-radicacion.md)
+define una guardia documental compartida para los envíos Ruta/Flujo Normal/Final,
+destino gestionado y cierre sin Workflow. Exige soporte persistido, clasificación
+según configuración, tipologías obligatorias y unicidad, con E2E reales individuales.
+Es una implementación independiente del Prompt 18/SCRUM-487, registrada en
+[SCRUM-489](https://contasoftcompany.atlassian.net/browse/SCRUM-489), sprint
+CORRECION-RADICACION: núcleo documental propio, lectores y pruebas propios,
+consumidos mediante adaptadores delgados. Rama, OpenSpec y entrega separados.
+El comando opsxj:jira-batch verificó contenido y destino sin diferencias; el ticket
+contiene el prompt y no acredita implementación ni ejecución de pruebas.
+
 ## Observación de consistencia de gates
 
 G-04 significa exclusivamente la aprobación de D-05 (idempotencia y concurrencia).

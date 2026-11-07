@@ -462,3 +462,5 @@ Revision canonical backend20.5 completada:874PASS generales y31MySQL; restore lo
 
 
 Entrega10.5/10.6 registrada en54-Entrega-Backend-Y-Resultado-De-Publicacion.md: publicación medida, cuatro merges remotos, Core759 pendiente de CI/merge y archivo operativo;159/159 tareas documentadas. No equivale a SCRUM archivado ni a aceptación React. Revalidación con DTOs main6a38c2d; evidencias previas preservadas.
+
+Resultado remoto vigente:159/159, cinco PRs mergeadas y archivo canónico https://github.com/miguelurueta/DocuArchiCore/pull/760 completado; Jira issue confirmed: SCRUM-485 -> Finalizado. Cinco repos PRIVATE. El checkout original conserva sus cambios locales; no se traslada su HEAD ni se certifican sus fuentes con la revisión canónica. Evidencia: Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/cierre-remoto-scrum485.json.

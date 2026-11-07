@@ -1,0 +1,133 @@
+{
+    "issueKey":  "SCRUM-485",
+    "startedAtUtc":  "2026-11-06T19:19:32.4014472Z",
+    "status":  "completed",
+    "phase":  "restore_private",
+    "steps":  [
+                  {
+                      "phase":  "archive_prepare",
+                      "completedAtUtc":  "2026-11-06T19:20:05.0505969Z",
+                      "log":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\archive-run-1793992772162\\archive_prepare.log"
+                  },
+                  {
+                      "phase":  "archive_conditional_job_resolution",
+                      "reason":  "Known workflow if excludes heavy/docs-only alternatives. Current immutable gate SUCCESS verifies the remote attestation; no failed/unknown checks accepted.",
+                      "head":  "619627383df4ab7d2ede79cdbced8dc09a278bd4",
+                      "actualSkipped":  [
+                                            {
+                                                "__typename":  "CheckRun",
+                                                "completedAt":  "2026-11-06T19:20:18Z",
+                                                "conclusion":  "SKIPPED",
+                                                "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101773013",
+                                                "name":  "Validate immutable unit",
+                                                "startedAt":  "2026-11-06T19:20:18Z",
+                                                "status":  "COMPLETED",
+                                                "workflowName":  "Multi Repo Backend Build"
+                                            },
+                                            {
+                                                "__typename":  "CheckRun",
+                                                "completedAt":  "2026-11-06T19:20:18Z",
+                                                "conclusion":  "SKIPPED",
+                                                "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101774577",
+                                                "name":  "Validate submitted documentation without heavy build",
+                                                "startedAt":  "2026-11-06T19:20:18Z",
+                                                "status":  "COMPLETED",
+                                                "workflowName":  "Multi Repo Backend Build"
+                                            }
+                                        ]
+                  },
+                  {
+                      "phase":  "archive_finalize",
+                      "completedAtUtc":  "2026-11-06T19:20:52.9261684Z",
+                      "log":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\archive-run-1793992772162\\archive_finalize.log"
+                  }
+              ],
+    "archivePr":  {
+                      "headRefOid":  "619627383df4ab7d2ede79cdbced8dc09a278bd4",
+                      "mergeCommit":  {
+                                          "oid":  "702a7896296121be3399f823001dc3eeb63f8a93"
+                                      },
+                      "mergedAt":  "2026-11-06T19:20:41Z",
+                      "number":  760,
+                      "state":  "MERGED",
+                      "statusCheckRollup":  [
+                                                {
+                                                    "__typename":  "CheckRun",
+                                                    "completedAt":  "2026-11-06T19:20:18Z",
+                                                    "conclusion":  "SUCCESS",
+                                                    "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101672252",
+                                                    "name":  "Detect immutable validation plan",
+                                                    "startedAt":  "2026-11-06T19:20:09Z",
+                                                    "status":  "COMPLETED",
+                                                    "workflowName":  "Multi Repo Backend Build"
+                                                },
+                                                {
+                                                    "__typename":  "CheckRun",
+                                                    "completedAt":  "2026-11-06T19:20:18Z",
+                                                    "conclusion":  "SKIPPED",
+                                                    "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101773013",
+                                                    "name":  "Validate immutable unit",
+                                                    "startedAt":  "2026-11-06T19:20:18Z",
+                                                    "status":  "COMPLETED",
+                                                    "workflowName":  "Multi Repo Backend Build"
+                                                },
+                                                {
+                                                    "__typename":  "CheckRun",
+                                                    "completedAt":  "2026-11-06T19:20:18Z",
+                                                    "conclusion":  "SKIPPED",
+                                                    "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101774577",
+                                                    "name":  "Validate submitted documentation without heavy build",
+                                                    "startedAt":  "2026-11-06T19:20:18Z",
+                                                    "status":  "COMPLETED",
+                                                    "workflowName":  "Multi Repo Backend Build"
+                                                },
+                                                {
+                                                    "__typename":  "CheckRun",
+                                                    "completedAt":  "2026-11-06T19:20:29Z",
+                                                    "conclusion":  "SUCCESS",
+                                                    "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101771398",
+                                                    "name":  "Immutable validation gate",
+                                                    "startedAt":  "2026-11-06T19:20:20Z",
+                                                    "status":  "COMPLETED",
+                                                    "workflowName":  "Multi Repo Backend Build"
+                                                },
+                                                {
+                                                    "__typename":  "CheckRun",
+                                                    "completedAt":  "2026-11-06T19:20:35Z",
+                                                    "conclusion":  "SUCCESS",
+                                                    "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101867630",
+                                                    "name":  "CI flow summary",
+                                                    "startedAt":  "2026-11-06T19:20:32Z",
+                                                    "status":  "COMPLETED",
+                                                    "workflowName":  "Multi Repo Backend Build"
+                                                }
+                                            ],
+                      "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/760"
+                  },
+    "initialVisibility":  {
+                              "miguelurueta/DocuArchiCore":  "PRIVATE",
+                              "miguelurueta/MiApp.Services":  "PRIVATE",
+                              "miguelurueta/MiApp.Models":  "PRIVATE",
+                              "miguelurueta/DocuArchi.Api":  "PRIVATE",
+                              "miguelurueta/MiApp.Repository":  "PRIVATE"
+                          },
+    "finalVisibility":  {
+                            "miguelurueta/DocuArchiCore":  "PRIVATE",
+                            "miguelurueta/MiApp.Services":  "PRIVATE",
+                            "miguelurueta/MiApp.Models":  "PRIVATE",
+                            "miguelurueta/DocuArchi.Api":  "PRIVATE",
+                            "miguelurueta/MiApp.Repository":  "PRIVATE"
+                        },
+    "failure":  null,
+    "coreMerge":  {
+                      "mergeCommit":  {
+                                          "oid":  "bfe4c022eb5ef0172b666381f3d98fe0cc631b6c"
+                                      },
+                      "state":  "MERGED",
+                      "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/759"
+                  },
+    "finalizationLog":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\archive-run-1793992772162\\archive_finalize.log",
+    "jiraConfirmation":  "Jira issue confirmed: SCRUM-485 -\u003e Finalizado",
+    "localReconciliation":  "Archive local reconciliation: pending",
+    "finishedAtUtc":  "2026-11-06T19:20:58.7260409Z"
+}

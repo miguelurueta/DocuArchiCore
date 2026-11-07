@@ -1,3 +1,7 @@
+## Cierre remoto vigente de SCRUM-485
+
+159/159. Cinco PRs backend mergeadas; archivo https://github.com/miguelurueta/DocuArchiCore/pull/760 verificado en origin/main y Jira confirmado. Cinco repos PRIVATE. React fuera; SCRUM-487 global4.3/4.5 pendientes. Los recuentos y bloqueos de las notas históricas siguientes conservan sus fechas y no sustituyen este cierre. El directorio activo del checkout compartido se conserva como seguimiento local; la fuente operativa de verdad es openspec/changes/archive/2026-11-06-scrum-485-radicacion-coreecion-propietario-workflo.
+
 ## Secuencia vigente de publicacion backend485+487
 
 La dependencia existente SCRUM-487 autoriza el impacto de implementacion API/Models con sus cambios reales; no se crean PR vacias de trazabilidad. Orden Models -> Repository -> Services -> API -> Core, con merge verificado de cada predecesor. DTOs/Abstractions conservan versiones fijadas sin PR ni cambio de visibilidad. React fuera. Ventana publica autorizada expresamente por el usuario, con restauracion PRIVATE al finalizar incluso si falla. La planificacion historica traceability_only de API/Models queda sustituida para esta composicion compatible.

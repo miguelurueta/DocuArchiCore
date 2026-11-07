@@ -1,0 +1,22 @@
+{
+  "kind": "jira_batch_backend_prompt_review",
+  "status": "pass",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md",
+  "sourceSha256": "8779817caee1a8b5371fe29cb70f68eb4f31e1bc2ebe34b39674ef1463faecd3",
+  "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
+  "planPath": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.plan.json",
+  "review": {
+    "passed": true,
+    "mode": "backend",
+    "at": "2026-11-06T22:49:21.6731613Z",
+    "reportHash": "61cc749eb6fc494e53f90dc1e04c4a1cad8a5d22305d76a8d3f807ac79aca286",
+    "summary": {
+      "blockers": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 1
+    }
+  },
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- plan Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend --project SCRUM --issue-type 10003 --assignee-id 712020:732ab59e-d67e-4437-8550-baa2c88a2d97 --sprint-id 1892 --labels backend,radicacion --review backend",
+  "limitations": "Revisión textual congelada por jira-batch; no acredita implementación ni E2E."
+}

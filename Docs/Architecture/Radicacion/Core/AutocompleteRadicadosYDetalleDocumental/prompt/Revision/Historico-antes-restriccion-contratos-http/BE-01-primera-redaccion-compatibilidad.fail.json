@@ -1,0 +1,21 @@
+﻿{
+    "status":  "fail",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\AutocompleteRadicadosYDetalleDocumental\\prompt\\Backend\\BE-01-resolucion-documental-compartida.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-11-06T21:25:48.3791087Z",
+    "summary":  {
+                    "blockers":  1,
+                    "major":  0,
+                    "minor":  0,
+                    "info":  0
+                },
+    "findings":  [
+                     {
+                         "severity":  "BLOCKER",
+                         "code":  "LEG_XML_REQUIRED",
+                         "message":  "Instruccion LEG ausente, opcional o insuficiente.",
+                         "expected":  "Exigir XML util encima de metodos publicos/privados, interfaces y constructores incluidos primarios; summary, param reales no vacios y returns cuando aplica. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+                         "evidence":  "Existe una dispensa, negacion u obligatoriedad opcional que contradice la regla."
+                     }
+                 ]
+}

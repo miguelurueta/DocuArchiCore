@@ -1,6 +1,23 @@
+# Contexto activo de integración local SCRUM-487
+
+Generado: 2026-11-05T14:13:06.901098+00:00
+Fuentes: checkouts principales; worktree487 como origen del delta. Mantener cambios485 y validar combinación local, sin publicación/merge.
+
+| Repositorio | Raíz | HEAD | Rama |
+|---|---|---|---|
+| DocuArchiCore | D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore | 73799db70a1b85a2ea342975cd805649dbbb47ef | scrum-485-radicacion-coreecion-propietario-workflo |
+| DocuArchi.Api | D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api | e4966c48ac128829115641b125c008ce0600d237 | main |
+| MiApp.Services | D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services | 2577b9804b4b98140b6755c5a15ddb87eb3660d5 | scrum-485-radicacion-coreecion-propietario-workflo |
+| MiApp.Repository | D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository | 4976ad4b255550b42249c58f4b270d1a0724e281 | scrum-485-radicacion-coreecion-propietario-workflo |
+| MiApp.Models | D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models | e4cc4bc67790b2ffdcf56565e24dad64b10a78cf | main |
+| MiApp.DTOs | D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs | 373868c8d92629c67238296a0bacb7cfc364f2a6 | scrum-430-agente-redactor-respuesta-integracion |
+| DocuArchiCore.Abstractions | D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | main |
+
+## Contexto anterior conservado como antecedente
+
 # Multi-Repo Context
 
-- Generated: 2026-10-30 18:43:26 -05:00
+- Generated: 2026-11-03 08:34:43 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +61,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-485-radicacion-coreecion-propietario-workflo
-- Last commit: e766868c | 2026-10-30
+- Last commit: 73799db7 | 2026-11-01
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:

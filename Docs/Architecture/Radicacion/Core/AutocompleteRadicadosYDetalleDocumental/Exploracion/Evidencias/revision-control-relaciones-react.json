@@ -1,0 +1,37 @@
+﻿{
+    "schemaVersion":  1,
+    "recordType":  "execution-summary",
+    "recordedAtUtc":  "2026-11-06T19:50:12.9119235Z",
+    "scope":  "Revisión de modalidad, bloqueo y capacidades de relaciones en el checkout React actual; sin cambios de aplicación ni APIs.",
+    "workdir":  "D:\\imagenesda\\React\\DocuArchiCore.react",
+    "executions":  [
+                       {
+                           "command":  "node node_modules/vitest/vitest.mjs run src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.test.ts src/modules/radicacion/consulta/adapters/consultaPreviaRadicacionForm.mapper.test.ts --configLoader runner --cache=false",
+                           "exitCode":  0,
+                           "passed":  63,
+                           "failed":  0,
+                           "filesPassed":  2
+                       },
+                       {
+                           "command":  "node node_modules/vitest/vitest.mjs run src/modules/radicacion/components/RadicacionForm.spec.test.tsx --configLoader runner --cache=false --testNamePattern \"MODALIDAD-RADICACION-RELACIONES|mantiene expediente relacionado independiente\"",
+                           "exitCode":  1,
+                           "passed":  1,
+                           "failed":  1,
+                           "excludedByNameFilter":  62,
+                           "passedCase":  "mantiene expediente relacionado independiente de relacionarRadicado y lo limpia con reset real",
+                           "failedCase":  "[SPEC:MODALIDAD-RADICACION-RELACIONES] muestra modalidad derivada y no controles manuales",
+                           "failure":  {
+                                           "expected":  "/Modalidad\\s*Nuevo/",
+                                           "received":  "Nuevo",
+                                           "location":  "src/modules/radicacion/components/RadicacionForm.spec.test.tsx:262",
+                                           "interpretation":  "La aserción espera también la etiqueta Modalidad dentro del elemento de estado; el componente coloca esa etiqueta fuera. No se modificó ni reejecutó la prueba con un arreglo."
+                                       }
+                       }
+                   ],
+    "limitations":  [
+                        "Resumen de resultados efectivamente observados; no es un log íntegro ni un reporte de aceptación.",
+                        "No se ejecutaron E2E, APIs, consultas de base de datos ni pruebas completas de integración.",
+                        "Las pruebas no acreditan integración de AppInputTags con Buscar Radicado; hoy el formulario renderiza Input.",
+                        "Las 62 exclusiones corresponden al filtro de nombres de esa ejecución."
+                    ]
+}

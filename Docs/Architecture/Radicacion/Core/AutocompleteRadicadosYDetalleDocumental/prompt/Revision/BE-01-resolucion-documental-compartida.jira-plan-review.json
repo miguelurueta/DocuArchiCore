@@ -1,0 +1,22 @@
+{
+  "kind": "jira_batch_backend_prompt_review",
+  "status": "pass",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md",
+  "sourceSha256": "ee3efef8bfca327ed4ffa81f60da6269bb76a4f8c3998c34b62c3dfe8ecccddd",
+  "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
+  "planPath": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.plan.json",
+  "review": {
+    "passed": true,
+    "mode": "backend",
+    "at": "2026-11-06T22:49:07.0183596Z",
+    "reportHash": "ae248ff1442864e9b694ef3fd61adfd755b25696773227d9577744f2ac1235d3",
+    "summary": {
+      "blockers": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 1
+    }
+  },
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- plan Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend --project SCRUM --issue-type 10003 --assignee-id 712020:732ab59e-d67e-4437-8550-baa2c88a2d97 --sprint-id 1892 --labels backend,radicacion --review backend",
+  "limitations": "Revisión textual congelada por jira-batch; no acredita implementación ni E2E."
+}

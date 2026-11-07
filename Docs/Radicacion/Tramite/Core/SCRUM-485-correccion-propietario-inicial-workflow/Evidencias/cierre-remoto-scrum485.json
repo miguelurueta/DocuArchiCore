@@ -1,0 +1,294 @@
+{
+  "issueKey": "SCRUM-485",
+  "status": "remote_merged_archived_jira_confirmed_private",
+  "recordedAtUtc": "2026-11-06T19:24:07.239Z",
+  "tasks": {
+    "complete": 159,
+    "total": 159
+  },
+  "merges": [
+    {
+      "repo": "MiApp.Models",
+      "number": 140,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/140",
+      "head": "eee0650a541f57a3604080aa9bb057eb12630a84",
+      "mergeSha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "mergedAt": "2026-11-06T15:50:32Z",
+      "visibility": "private",
+      "merged": true,
+      "checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T15:37:33Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/42244767698/job/127983970260",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-11-06T15:37:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T15:41:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Models/actions/runs/42244767698/job/127984043839",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-11-06T15:37:35Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "number": 219,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/219",
+      "head": "060a241f7e77debe51193ec74377040dfc73a59c",
+      "mergeSha": "5e5eebb781b68871ea8c4d5a7a79a67c63803e1e",
+      "mergedAt": "2026-11-06T15:54:16Z",
+      "visibility": "private",
+      "merged": true,
+      "checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T15:50:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42244750269/job/127991008054",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-11-06T15:50:39Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T15:53:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42244750269/job/127991088646",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-11-06T15:50:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "number": 330,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/330",
+      "head": "aeca41ffa75c3c13eb49e2669a4a946d1d029269",
+      "mergeSha": "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
+      "mergedAt": "2026-11-06T16:13:02Z",
+      "visibility": "private",
+      "merged": true,
+      "checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T16:00:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42247376412/job/127996425212",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-11-06T16:00:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T16:06:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42247376412/job/127996501651",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-11-06T16:00:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "number": 257,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/257",
+      "head": "b6b7be2f209a8e4f0aa0294f85235b2720cd18fd",
+      "mergeSha": "69de0bff456bc6a2a00050e10b84dbc0eaf31dcd",
+      "mergedAt": "2026-11-06T16:16:56Z",
+      "visibility": "private",
+      "merged": true,
+      "checks": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T16:13:13Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42244758122/job/128003247723",
+          "name": "Detect Build-Relevant Changes",
+          "startedAt": "2026-11-06T16:13:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T16:16:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42244758122/job/128003309506",
+          "name": "Multi Repo Backend Build",
+          "startedAt": "2026-11-06T16:13:15Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 759,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/759",
+      "head": "47e4e919114e7224a98780637f8d9452154369ae",
+      "mergeSha": "bfe4c022eb5ef0172b666381f3d98fe0cc631b6c",
+      "mergedAt": "2026-11-06T19:12:33Z",
+      "visibility": "private",
+      "merged": true,
+      "checks": [
+        {
+          "name": "Detect immutable validation plan",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42276738835/job/128094864314"
+        },
+        {
+          "name": "Immutable validation gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42276738835/job/128095104781"
+        },
+        {
+          "name": "Validate immutable unit",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42276738835/job/128095106053"
+        },
+        {
+          "name": "Validate submitted documentation without heavy build",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42276738835/job/128095106280"
+        },
+        {
+          "name": "CI flow summary",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42276738835/job/128095591620"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "path": "openspec/changes/archive/2026-11-06-scrum-485-radicacion-coreecion-propietario-workflo",
+    "pr": {
+      "headRefOid": "619627383df4ab7d2ede79cdbced8dc09a278bd4",
+      "mergeCommit": {
+        "oid": "702a7896296121be3399f823001dc3eeb63f8a93"
+      },
+      "mergedAt": "2026-11-06T19:20:41Z",
+      "number": 760,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T19:20:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101672252",
+          "name": "Detect immutable validation plan",
+          "startedAt": "2026-11-06T19:20:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T19:20:18Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101773013",
+          "name": "Validate immutable unit",
+          "startedAt": "2026-11-06T19:20:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T19:20:18Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101774577",
+          "name": "Validate submitted documentation without heavy build",
+          "startedAt": "2026-11-06T19:20:18Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T19:20:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101771398",
+          "name": "Immutable validation gate",
+          "startedAt": "2026-11-06T19:20:20Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-06T19:20:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42278697227/job/128101867630",
+          "name": "CI flow summary",
+          "startedAt": "2026-11-06T19:20:32Z",
+          "status": "COMPLETED",
+          "workflowName": "Multi Repo Backend Build"
+        }
+      ],
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/760"
+    },
+    "jira": "Jira issue confirmed: SCRUM-485 -> Finalizado",
+    "localReconciliation": "Archive local reconciliation: completed"
+  },
+  "visibility": {
+    "miguelurueta/DocuArchiCore": "PRIVATE",
+    "miguelurueta/MiApp.Services": "PRIVATE",
+    "miguelurueta/MiApp.Models": "PRIVATE",
+    "miguelurueta/DocuArchi.Api": "PRIVATE",
+    "miguelurueta/MiApp.Repository": "PRIVATE"
+  },
+  "validation": {
+    "backendGeneral": 874,
+    "mysql": 31,
+    "docEmail": 14,
+    "doc472": 9,
+    "otherDocContracts": 51,
+    "negativeDocNode": 23,
+    "unitNodePassed": 121,
+    "unitNodeSkipped": 1,
+    "nodeCiProfile": "Exit0 with ticket filter; file-level summary is not counted as live business E2E coverage"
+  },
+  "scope": {
+    "backend": true,
+    "reactAccepted": false,
+    "reactChanged": false,
+    "global487Closed": false,
+    "global487Pending": [
+      "4.3",
+      "4.5"
+    ]
+  },
+  "sourceOfTruth": {
+    "coordinator": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\s485int-1793966973998\\DocuArchiCore",
+    "branch": "main",
+    "main": "702a7896296121be3399f823001dc3eeb63f8a93"
+  },
+  "sharedCheckout": {
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+    "branch": "scrum-485-radicacion-coreecion-propietario-workflo",
+    "head": "73799db70a1b85a2ea342975cd805649dbbb47ef",
+    "preserved": true,
+    "reviewAppliesToCanonicalCommitsOnly": true,
+    "trackingBackup": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum485-rq28-negatives\\seguimiento-original-antes-cierre-1793993047447",
+    "prior472NotOverwritten": []
+  },
+  "evidence": {
+    "merge": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/publicacion-remota-final.json",
+    "archive": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/archivo-remoto-final.json"
+  }
+}

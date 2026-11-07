@@ -2,6 +2,8 @@
 
 Implementación verificada con reconstrucción final y trazabilidad de PRs. No implica despliegue.
 
+Continuidad separada: [SCRUM-487 — envío inicial manual de Radicación y sus causas técnicas](../SCRUM-487-envio-inicial-radicacion-manual/01-Resumen.md). Su implementación y evidencias permanecen en su propia carpeta.
+
 Operación: `POST /api/workflow/tareas/{idTarea}/terminaciones`. El comando conserva causa y diagnóstico seguro; incumplimiento documental devuelve 422 y configuración documental incompleta 409. Consulta/registro fallido no equivale a resultado vacío. Se conserva el contrato público de los demás escenarios y el primer error del catálogo.
 
 - [01 Resumen](01-Resumen.md), [02 Requerimientos](02-Modelo-De-Requerimientos.md), [03 Cambios](03-Cambios-Tecnicos.md), [04 Funciones](04-Funciones.md).

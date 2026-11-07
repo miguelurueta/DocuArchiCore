@@ -1,0 +1,64 @@
+{
+  "alcance": "Ejecución en memoria de dos módulos React originales, transpilar sin editar; proyección SQL leída del código backend, sin ejecutar SQL ni servicio C#.",
+  "columnasActuales": {
+    "interno": "Remit_Dest_Interno_id_Remit_Dest_Int",
+    "externo": "Destinatario_Externo_id_Dest_Ext"
+  },
+  "casoSintetico": {
+    "destinatarioInternoEsperado": 7001,
+    "remitenteExterno": 8002
+  },
+  "idCruzado": {
+    "token": [
+      {
+        "value": 8002,
+        "label": "Destinatario original de prueba",
+        "idRegistroValidacion": "8002"
+      }
+    ],
+    "destinatarioRequest": {
+      "Destinatario": "Destinatario original de prueba",
+      "id_Remit_Dest_Int": 8002
+    },
+    "rechazo": null
+  },
+  "controlIdCorrecto": {
+    "token": [
+      {
+        "value": 7001,
+        "label": "Destinatario original de prueba",
+        "idRegistroValidacion": "7001"
+      }
+    ],
+    "destinatarioRequest": {
+      "Destinatario": "Destinatario original de prueba",
+      "id_Remit_Dest_Int": 7001
+    },
+    "rechazo": null
+  },
+  "controlSinReferencia": {
+    "token": [
+      {
+        "value": "Destinatario original de prueba",
+        "label": "Destinatario original de prueba"
+      }
+    ],
+    "destinatarioRequest": null,
+    "rechazo": "Destinatario no tiene un identificador valido."
+  },
+  "aserciones": "Tres casos diagnósticos y seis aserciones aprobadas; reproduce propagación de nombre correcto con ID cruzado.",
+  "fuentes": [
+    {
+      "archivo": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository\\Repositorio\\Radicador\\ConsultaPrevia\\Acciones\\ConsultaPreviaRadicadoActionRepository.cs",
+      "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+    },
+    {
+      "archivo": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\radicacion\\consulta\\adapters\\RadicacionFormCopyAdapter.ts",
+      "sha256": "56fd4e282909a4511b79977bdd964e0cd11538e154a103e1eabc169474c6d933"
+    },
+    {
+      "archivo": "D:\\imagenesda\\React\\DocuArchiCore.react\\src\\modules\\radicacion\\adapters\\radicacionRegistroRequest.mapper.ts",
+      "sha256": "ecc784c135e3df38197e15f4c83c972964aa0254791d928fed13f00eeac752ab"
+    }
+  ]
+}

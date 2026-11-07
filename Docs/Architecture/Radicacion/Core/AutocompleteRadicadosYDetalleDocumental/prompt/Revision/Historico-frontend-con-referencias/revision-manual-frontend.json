@@ -1,0 +1,48 @@
+﻿{
+    "recordedAtUtc":  "2026-11-06T20:29:02.8225601Z",
+    "reviewer":  "Codex",
+    "kind":  "manual-text-scope-review",
+    "runtimeApproval":  false,
+    "automaticPass":  false,
+    "reason":  "El control general aplica patrones backend por referencias a APIs, repos hermanos y DI, aunque los cinco prompts declaran alcance exclusivamente React. Se conservan sus FAIL automáticos; no se añaden obligaciones de implementar controllers, repositorios o DI en frontend para satisfacerlo.",
+    "assessment":  [
+                       "Se inspeccionaron alcance, tareas, restricciones, dependencias, contratos y criterios de aceptación de los cinco prompts React.",
+                       "Cada prompt mantiene Tipo: frontend, APIs backend solo como frontera de consumo y traslado de cambios servidor al prompt backend correspondiente.",
+                       "La sección de errores exige Code/UserMessage/RequestId, sanitización, prohibición de excepciones crudas y logs sensibles, cancelación separada y 401/403 existentes.",
+                       "Los hallazgos genéricos de controllers, atributos, ErrorCatalog/ErrorDescriptor/ErrorResponseFactory servidor, DapperCrudEngine/QueryOptions y DI no cambian la responsabilidad de estos prompts.",
+                       "Los campos de logs backend usuarioId/durationMs/errorCode/metaStatus se acreditan en los prompts backend; no se ordena fabricarlos en React.",
+                       "La redacción de los cinco prompts es coherente con el alcance frontend. Los pendientes de producto/integración continúan explícitos y esta revisión no aprueba publicación ni comportamiento runtime."
+                   ],
+    "prompts":  [
+                    {
+                        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md",
+                        "sha256":  "37a74d2372e57d5f013ed724433c3be5f282d32fd7c3e7819ecda18ba31a4774",
+                        "status":  "fail",
+                        "report":  "FE-01-integracion-autocomplete.prompt-review.json"
+                    },
+                    {
+                        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md",
+                        "sha256":  "a96be36817ac96125c51260ccf484f4a08a148bdb0ecb3ec1a6c59fe33413d89",
+                        "status":  "fail",
+                        "report":  "FE-02-presentacion-y-relaciones.prompt-review.json"
+                    },
+                    {
+                        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-03-detalle-radicado.md",
+                        "sha256":  "ca50ad693b86a1ec2f3c2040c15eb7658a009a73135a52f71f95d87df867def3",
+                        "status":  "fail",
+                        "report":  "FE-03-detalle-radicado.prompt-review.json"
+                    },
+                    {
+                        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-04-referencias-copiar-datos.md",
+                        "sha256":  "f388a5de14a0e130ef5a0f87d0cffde9f135ca66eb4c3b23b114d7f699845a4b",
+                        "status":  "fail",
+                        "report":  "FE-04-referencias-copiar-datos.prompt-review.json"
+                    },
+                    {
+                        "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md",
+                        "sha256":  "a997ec4128034660260abd6aa54628b631047d5d9ce1def3934e2818a1ee6ce9",
+                        "status":  "fail",
+                        "report":  "FE-05-concurrencia-y-accesibilidad.prompt-review.json"
+                    }
+                ]
+}

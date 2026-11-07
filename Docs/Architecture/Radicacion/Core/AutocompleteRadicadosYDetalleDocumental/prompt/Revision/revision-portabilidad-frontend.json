@@ -1,0 +1,79 @@
+﻿{
+    "schemaVersion":  1,
+    "reviewedAtUtc":  "2026-11-06T20:39:41.3013645Z",
+    "reviewer":  "Codex",
+    "kind":  "frontend-self-contained-text-review",
+    "userInstruction":  "Frontend prompts run outside the authoring repository and must not refer to it.",
+    "runtimeApproval":  false,
+    "automaticBackendReviewApplied":  false,
+    "checks":  [
+                   "Five standalone prompts",
+                   "No file links or parent-directory paths",
+                   "No absolute authoring paths or backend repository/tooling references",
+                   "Required consumption contracts and criteria embedded",
+                   "JSON examples parsed with exact field casing",
+                   "Sources hashed after final edits"
+               ],
+    "limitations":  [
+                        "Text and portability verification only; no React implementation, build, unit tests or API requests executed in this revision.",
+                        "Real API delivery, direction source and functional decisions explicitly identified in each affected prompt remain prerequisites for acceptance.",
+                        "Previous frontend automatic reports apply only to archived earlier source texts."
+                    ],
+    "prompts":  [
+                    {
+                        "file":  "FE-01-integracion-autocomplete.md",
+                        "sha256":  "0ef4e23868b97f600a16725370ec71024c70f82a40720f9c4cb7e5403f9d84e7",
+                        "status":  "reviewed_for_portability",
+                        "externalFileLinks":  0,
+                        "coordinatorReferences":  0,
+                        "jsonExamplesValidated":  4,
+                        "contractsEmbedded":  true,
+                        "instructionsAndCriteriaPresent":  true,
+                        "workspace":  "React workspace in which this prompt is executed"
+                    },
+                    {
+                        "file":  "FE-02-presentacion-y-relaciones.md",
+                        "sha256":  "420980b65c460c0637506cc29f2c8573dd20210511875fbc039d4e7762be11d4",
+                        "status":  "reviewed_for_portability",
+                        "externalFileLinks":  0,
+                        "coordinatorReferences":  0,
+                        "jsonExamplesValidated":  5,
+                        "contractsEmbedded":  true,
+                        "instructionsAndCriteriaPresent":  true,
+                        "workspace":  "React workspace in which this prompt is executed"
+                    },
+                    {
+                        "file":  "FE-03-detalle-radicado.md",
+                        "sha256":  "54e2a5699fb1226fbfeb249af891d2d8ee2910f28652b531696b68703b78e0d0",
+                        "status":  "reviewed_for_portability",
+                        "externalFileLinks":  0,
+                        "coordinatorReferences":  0,
+                        "jsonExamplesValidated":  1,
+                        "contractsEmbedded":  true,
+                        "instructionsAndCriteriaPresent":  true,
+                        "workspace":  "React workspace in which this prompt is executed"
+                    },
+                    {
+                        "file":  "FE-04-referencias-copiar-datos.md",
+                        "sha256":  "92100b8adf71dacd02424c41d22aa55786a97218cd971d7a77c454af00c28436",
+                        "status":  "reviewed_for_portability",
+                        "externalFileLinks":  0,
+                        "coordinatorReferences":  0,
+                        "jsonExamplesValidated":  2,
+                        "contractsEmbedded":  true,
+                        "instructionsAndCriteriaPresent":  true,
+                        "workspace":  "React workspace in which this prompt is executed"
+                    },
+                    {
+                        "file":  "FE-05-concurrencia-y-accesibilidad.md",
+                        "sha256":  "d14a3eea34a511b2aeff7077445ba5d269a75464ecd210becf5b7e2fe4e25ad3",
+                        "status":  "reviewed_for_portability",
+                        "externalFileLinks":  0,
+                        "coordinatorReferences":  0,
+                        "jsonExamplesValidated":  4,
+                        "contractsEmbedded":  true,
+                        "instructionsAndCriteriaPresent":  true,
+                        "workspace":  "React workspace in which this prompt is executed"
+                    }
+                ]
+}
