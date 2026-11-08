@@ -207,17 +207,17 @@ Topology template: none
 
 Final integration PR: DocuArchiCore
 
-Full reconstruct policy: required
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.DTOs | additive_contract | repo_build | none | contrato compatible y revisión LEG |
+| 1 | MiApp.DTOs | implementation | repo_build | none | contrato aditivo compatible y revisión LEG |
 | 2 | MiApp.Repository | implementation | repo_build | MiApp.DTOs | pruebas SQL/commit y revisión ERR/LEG |
 | 3 | MiApp.Services | implementation | repo_build | MiApp.DTOs, MiApp.Repository | contrato HTTP y revisión ERR/LEG |
 | 4 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Production y compatibilidad del catch |
-| 5 | DocuArchiCore | integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | DOC/LEG/ERR, E2E operativa y adopción del plan |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.DTOs, MiApp.Repository, MiApp.Services, DocuArchi.Api | DOC/LEG/ERR, E2E operativa y adopción del plan |
 
 Plan operativo adoptado con autorización explícita del usuario («autorizado», en respuesta a la propuesta de conciliación de SCRUM-490). Se corrige el bootstrap que declaró satélites traceability_only, conservando el original, la propuesta y los hashes en Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan. Se mantienen issueKey, changeName y flowRunId. sync.md y orchestration-state.json declaran los cuatro repositorios funcionales y las dependencias del PR Plan. El PR coordinador #761 se recupera con su URL real; no se inventan PRs, checks, merges o aprobaciones. La autorización permite esta adopción puntual; los gates y el orden de dependencias se ejecutan nuevamente sin ForceIncompleteTasks ni desactivar controles.
 
