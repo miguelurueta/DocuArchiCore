@@ -2,13 +2,13 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-08T01:42:54.982Z",
-  "commitSha": "fa3edee7065653b72a7f06a849606ce78e95661f",
+  "reviewedAtUtc": "2026-11-08T02:32:40.565Z",
+  "commitSha": "fca36de41bea922ef6777b9f46f81a9b99ca1b35",
   "coordinatorWorkingTree": "Commit de adopción autorizado revisado; esta actualización de architecture-review.json es la evidencia final. Sin C# nuevo o modificado después de las pruebas 280/0/1. Fuentes iguales en clones y worktrees administrados.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
   "findings": [],
-  "summary": "Backend y plan autorizados revisados, fuentes C# sin cambios tras 280/0/1. Publicación DTOs #204 limpia y SDK alineado con global.json; DOC volvió a pasar. CI remoto pendiente y dependencias aún sin integrar; no aceptación UI ni despliegue IIS.",
+  "summary": "Cuatro PRs funcionales integrados con CI de reconstrucción/build aprobado; tests remotos skipped según configuración. Regresión local 280/0/1 y E2E vigentes por hashes. Entrega y manifiesto propio de siete fuentes revisados; CI del encabezado final de Core pendiente, sin despliegue IIS ni aceptación UI.",
   "sourceEvidence": [
     {
       "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
@@ -703,12 +703,24 @@
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/documentacion-local-publicacion.json",
       "sha256": "654e7d65af067512bdf4a3b609ba9e71115573bba13b4585f060b72add52afed"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/documentacion-local-entrega.json",
+      "sha256": "3ccf20181460f3cb1f004b3d44e015bdbdf30eb4495edf57ace01e5e85b8034b"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/publicacion-satelites-verificada.json",
+      "sha256": "d840aa4fd2cb9abac5d6ece31ef148fe2b327fe7e53de56ec28c453d59de194c"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/core-ci-plan-historico.json",
+      "sha256": "f3030cf09edf2119bd969760cf488549b22ca021860c0b3890f8267edf43e49a"
     }
   ],
   "limits": [
     "Validación documental estructural no certifica fidelidad completa de comportamiento.",
     "La prueba omitida PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas no se cuenta como aprobada.",
-    "E2E operativa ejecutada con registros conservados; no aceptación UI. Plan adoptado por autorización explícita; publicación y checks remotos aún pendientes."
+    "Satélites integrados; Core pendiente de CI final. No despliegue IIS ni aceptación UI."
   ],
   "e2eReview": {
     "status": "passed",
@@ -800,7 +812,82 @@
     "change": "Setup .NET usa global-json-file: DocuArchiCore/global.json, igual que los otros tres satélites; sin jobs nuevos ni checks desactivados",
     "verifiedDiff": "Dos DTOs y una línea de workflow; sin DLLs",
     "runId": 42435214623,
-    "runStatus": "pending",
+    "runStatus": "success",
     "mergeRequiresSuccessfulChecks": true
+  },
+  "manifestReview": {
+    "status": "passed",
+    "path": "openspec/changes/scrum-490-be-01-corregir-el-contexto-documental-de/build-manifest.json",
+    "sha256": "e6ec225df8e5a90228c67a16555f215b304a45aac52296966359635b62cce30f",
+    "contractResult": "PASS",
+    "functionalCommit": "edcdaf258bd7b18b9cfd7bf0da4b29c1ea977665",
+    "source": "Cuatro merges verificados en GitHub y Models/Abstractions de contexto revisados; el CI anterior usó un manifiesto histórico ajeno a SCRUM-490",
+    "remoteMaterialization": "Pendiente de CI antes del merge de Core",
+    "testsNotRemoved": true
+  },
+  "publicationReview": {
+    "capturedAtUtc": "2026-11-08T02:18:35.040Z",
+    "issueKey": "SCRUM-490",
+    "repositories": [
+      {
+        "repository": "MiApp.DTOs",
+        "pr": 204,
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/204",
+        "head": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
+        "merged": true,
+        "mergeSha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "mergedAt": "2026-11-08T01:52:44Z",
+        "runId": 42435214623,
+        "runConclusion": "success",
+        "remoteTests": "skipped"
+      },
+      {
+        "repository": "MiApp.Repository",
+        "pr": 220,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/220",
+        "head": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+        "merged": true,
+        "mergeSha": "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+        "mergedAt": "2026-11-08T02:02:47Z",
+        "runId": 42436318223,
+        "runConclusion": "success",
+        "remoteTests": "skipped"
+      },
+      {
+        "repository": "MiApp.Services",
+        "pr": 331,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/331",
+        "head": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+        "merged": true,
+        "mergeSha": "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+        "mergedAt": "2026-11-08T02:09:40Z",
+        "runId": 42436933190,
+        "runConclusion": "success",
+        "remoteTests": "skipped"
+      },
+      {
+        "repository": "DocuArchi.Api",
+        "pr": 258,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/258",
+        "head": "9fca220fa1214c27dad155313beeab245b40df29",
+        "merged": true,
+        "mergeSha": "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+        "mergedAt": "2026-11-08T02:18:31Z",
+        "runId": 42437416555,
+        "runConclusion": "success",
+        "remoteTests": "skipped"
+      }
+    ],
+    "localRegression": {
+      "passed": 280,
+      "failed": 0,
+      "skipped": 1
+    },
+    "localE2E": {
+      "additionalCases": 8,
+      "checks": 140
+    },
+    "uiExecuted": false,
+    "iisDeploymentExecuted": false
   }
 }
