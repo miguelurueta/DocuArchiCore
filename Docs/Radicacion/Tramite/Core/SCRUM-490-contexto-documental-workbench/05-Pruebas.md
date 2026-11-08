@@ -21,7 +21,7 @@ Las pruebas HTTP ejecutan Kestrel con Environment=Production y leen el cuerpo se
 
 La reconstrucción final del workspace aislado obtuvo Build=PASS y ApiValidation=PASS, estado global WARN: guard advisory y doctor warning, Restore=SKIPPED. [Reporte completo](Evidencias/workspace-reconstruction-report.json). No convertir esas advertencias ni una compilación en aceptación funcional. La revisión LEG inicial verificó 27 miembros sin hallazgos, con revisión semántica individual y excepciones de nombre compatibles: [revisión](Evidencias/code-readability-review.json), [resultado](Evidencias/code-readability-result.json).
 
-DOC-01..08 valida localmente inventario, firmas, casos y cuatro diagramas de 388 símbolos en el alcance declarado. [Reporte estructural final](Evidencias/documentacion-local-final.json). No acredita fidelidad completa de comportamiento ni aceptación UI. ERR-01..08 tiene código/prueba/resultado/comando/hash en [architecture-review.json](../../../../../openspec/changes/scrum-490-be-01-corregir-el-contexto-documental-de/architecture-review.json); su estado integral permanece pending.
+DOC-01..08 valida localmente inventario, firmas, casos y cuatro diagramas de 388 símbolos en el alcance declarado. [Reporte estructural final](Evidencias/documentacion-local-final.json). No acredita fidelidad completa de comportamiento ni aceptación UI. ERR-01..08 tiene código/prueba/resultado/comando/hash en [architecture-review.json](../../../../../openspec/changes/archive/2026-11-07-scrum-490-be-01-corregir-el-contexto-documental-de/architecture-review.json); la revisión inicial quedó pendiente por el bootstrap; la revisión final enlazada está aprobada y conserva ese antecedente.
 
 ## E2E operativa ejecutada con autorización
 

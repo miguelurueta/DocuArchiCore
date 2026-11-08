@@ -1,0 +1,71 @@
+{
+  "capturedAtUtc": "2026-11-08T02:47:16.317Z",
+  "issueKey": "SCRUM-490",
+  "head": "384814848ae4ec4f883ec6324453c799811c23d5",
+  "functionalSha": "edcdaf258bd7b18b9cfd7bf0da4b29c1ea977665",
+  "runId": 42439061884,
+  "runConclusion": "success",
+  "validationUnitId": "sha256:078a64bec3325ef83bb8913651bb101b59b4a132949ee3d2ed4310e1db549578",
+  "manifestDigest": "sha256:8b73297a7d2d2f24bd816b96f6806e9ff0c1661dc3cd349500d568fddb55e271",
+  "coreMerge": {
+    "sha": "87e01fbdf8b8dfc990a5e0a6db4e2d704b0bfc46",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "satellites": [
+    {
+      "repository": "MiApp.DTOs",
+      "pr": 204,
+      "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/204",
+      "head": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
+      "merged": true,
+      "mergeSha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "mergedAt": "2026-11-08T01:52:44Z",
+      "runId": 42435214623,
+      "runConclusion": "success",
+      "remoteTests": "skipped"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "pr": 220,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/220",
+      "head": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+      "merged": true,
+      "mergeSha": "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+      "mergedAt": "2026-11-08T02:02:47Z",
+      "runId": 42436318223,
+      "runConclusion": "success",
+      "remoteTests": "skipped"
+    },
+    {
+      "repository": "MiApp.Services",
+      "pr": 331,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/331",
+      "head": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+      "merged": true,
+      "mergeSha": "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+      "mergedAt": "2026-11-08T02:09:40Z",
+      "runId": 42436933190,
+      "runConclusion": "success",
+      "remoteTests": "skipped"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "pr": 258,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/258",
+      "head": "9fca220fa1214c27dad155313beeab245b40df29",
+      "merged": true,
+      "mergeSha": "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+      "mergedAt": "2026-11-08T02:18:31Z",
+      "runId": 42437416555,
+      "runConclusion": "success",
+      "remoteTests": "skipped"
+    }
+  ],
+  "localTests": {
+    "passed": 280,
+    "failed": 0,
+    "skipped": 1
+  },
+  "apiOrUiDeploymentExecuted": false
+}
