@@ -2,13 +2,13 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-08T01:19:24.138Z",
-  "commitSha": "228cf73adfbdbd87d5d607c819a50779a5a17415",
+  "reviewedAtUtc": "2026-11-08T01:42:54.982Z",
+  "commitSha": "fa3edee7065653b72a7f06a849606ce78e95661f",
   "coordinatorWorkingTree": "Commit de adopción autorizado revisado; esta actualización de architecture-review.json es la evidencia final. Sin C# nuevo o modificado después de las pruebas 280/0/1. Fuentes iguales en clones y worktrees administrados.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
   "findings": [],
-  "summary": "Revisión backend y adopción del plan aprobadas: mismo delta funcional previamente probado, 28 miembros LEG y documentación DOC verificados nuevamente. Fuentes y resultados vigentes; publicación, CI remoto, merge y aceptación UI se registran por separado.",
+  "summary": "Backend y plan autorizados revisados, fuentes C# sin cambios tras 280/0/1. Publicación DTOs #204 limpia y SDK alineado con global.json; DOC volvió a pasar. CI remoto pendiente y dependencias aún sin integrar; no aceptación UI ni despliegue IIS.",
   "sourceEvidence": [
     {
       "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
@@ -124,7 +124,7 @@
     },
     {
       "repository": "MiApp.DTOs",
-      "commit": "990452502d1bae180d0f0b19b103a053028bb820",
+      "commit": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
       "baseCommit": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
       "checkout": ".tmp/scrum490-workspaces/MiApp.DTOs"
     },
@@ -638,7 +638,7 @@
     },
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/fuentes-y-checkouts.json",
-      "sha256": "2db660f19059e23ab276e0444e2e291a2e758e3be00aeb021544ca374db6afe9"
+      "sha256": "c704a263823a497fe616e43f8249c2d58e6320a89a67c3fa6198b129edad5eac"
     },
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-limite-commit.json",
@@ -687,6 +687,22 @@
     {
       "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/legibilidad-checkouts-administrados.json",
       "sha256": "c223a46e5efe79993fbaa5b6c208c05a08809b3d1abb413305874ac2a2ebf04a"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/ajuste-sdk-ci-dtos.json",
+      "sha256": "a6fbba1d9b4c63f9625bff1da62aa103dabee01c5395df20b165beb1539787b9"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/ci-dtos-reconstruccion-inicial.json",
+      "sha256": "a8bfe1b526766d8655358eb89e9c65bcafc912f13a0dc3d21773ce4929a6cb00"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/correccion-artefactos-publicador.json",
+      "sha256": "5f413be3228c2c667baaca6e6468e7ac259ff0381b538f97f0ed88795ac2184f"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/documentacion-local-publicacion.json",
+      "sha256": "654e7d65af067512bdf4a3b609ba9e71115573bba13b4585f060b72add52afed"
     }
   ],
   "limits": [
@@ -730,7 +746,7 @@
     "sourceUnchanged": true,
     "operationalRoots": [
       {
-        "commit": "990452502d1bae180d0f0b19b103a053028bb820",
+        "commit": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
         "repository": "MiApp.DTOs",
         "sourceHashesMatched": true,
         "originalStatusPreserved": true,
@@ -776,5 +792,15 @@
     "dtoPrType": "implementation",
     "corePrType": "final_integration",
     "sourceChanged": false
+  },
+  "ciConfigurationReview": {
+    "repository": "MiApp.DTOs",
+    "commit": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
+    "productionSourceChanged": false,
+    "change": "Setup .NET usa global-json-file: DocuArchiCore/global.json, igual que los otros tres satélites; sin jobs nuevos ni checks desactivados",
+    "verifiedDiff": "Dos DTOs y una línea de workflow; sin DLLs",
+    "runId": 42435214623,
+    "runStatus": "pending",
+    "mergeRequiresSuccessfulChecks": true
   }
 }
