@@ -82,7 +82,7 @@ function fingerprint(repo) {
 function toolDigest(root) {
   return hash(['local-delivery.cjs', 'opsxj.ps1', 'api-run.ps1'].map(name => {
     const file = path.join(root, 'Tools/jira-open', name);
-    return [name, fs.existsSync(file) ? hash(fs.readFileSync(file)) : null];
+    return [name, fs.existsSync(file) ? hash(text(fs.readFileSync(file))) : null];
   }).map(JSON.stringify).join('\n'));
 }
 function locateChange(root, issue, activeOnly = false) {
@@ -389,7 +389,8 @@ async function deliver(ctx, stage, options = {}) {
       repos: targets.map((r, index) => ({ ...r, digest: beforeBuild[index] })) };
     atomic(path.join(ctx.store, stage + '.receipt.json'), receipt);
     journal.state = 'verified'; save();
-    return verify(ctx, stage);
+    const currentChange = fs.existsSync(path.join(ctx.change.root, 'orchestration-state.json')) ? ctx.change.root : undefined;
+    return verify(context(ctx.sourceRoot, ctx.issue, currentChange), stage);
   } finally { if (lock != null) { fs.closeSync(lock); fs.unlinkSync(lockFile); } }
 }
 function apiCheck(root, issue) {

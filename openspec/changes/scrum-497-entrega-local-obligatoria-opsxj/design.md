@@ -66,6 +66,10 @@ La identidad física de las rutas se resuelve con realpathSync.native y comparac
 
 Los gitlinks históricos se conservan como entradas opacas solo cuando HEAD, destino e índice coinciden y Git no informa cambios dentro del enlace. Se incluye su entrada de índice y estado en el digest, sin reconciliar archivos del repositorio enlazado. Un enlace nuevo, eliminado, modificado o con trabajo local bloquea antes de mutar; los symlinks siguen sin soporte. Esta compatibilidad conserva el enlace histórico del frontend en .tmp sin declararlo parte del build backend ni alterar su contenido.
 
+La firma de las herramientas normaliza BOM y saltos de línea como el inventario de texto. Un checkout con core.autocrlf no invalida por sí mismo el recibo; una edición efectiva sí lo invalida. La aceptación de desarrollo comprueba el recibo desde otro proceso después de entregar, evitando validar únicamente con el contexto previo al checkout.
+
+Antes de devolver verified, el motor reconstruye el contexto desde el contenido materializado. Si la entrega cambió efectivamente sus propias herramientas o contratos, el contexto previo no puede conceder éxito: devuelve pendiente y el reintento con el contexto nuevo conserva la conciliación y recompila. Si el cambio pasó a archivo, vuelve a localizar su estado en la ruta vigente.
+
 ## PR Composition Strategy
 
 Strategy: single_repo

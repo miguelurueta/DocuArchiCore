@@ -214,6 +214,26 @@ test('Windows short-path aliases resolve to the same habitual checkout', { skip:
   const alias = cp.execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Target', f.root], { encoding: 'utf8' }).trim();
   assert.equal(engine.context(alias, f.issue, f.change).root, fs.realpathSync.native(f.root));
 });
+test('fresh verification accepts equivalent CRLF tool checkout and rejects actual edits', async t => {
+  const f = fixture(t), tool = path.join(f.root, 'Tools/jira-open/local-delivery.cjs');
+  write(tool, '// delivery helper\n// same source\n');
+  assert.equal((await engine.deliver(f.context(), 'final', f)).state, 'verified');
+  write(tool, '// delivery helper\r\n// same source\r\n');
+  assert.equal(engine.verify(f.context(), 'final').state, 'verified');
+  write(tool, '// delivery helper\r\n// changed source\r\n');
+  assert.throws(() => engine.verify(f.context(), 'final'), /STALE/);
+});
+test('delivery that upgrades its own tools requires a fresh context before claiming verification', async t => {
+  const f = fixture(t); git(f.root, 'switch', 'main');
+  write(path.join(f.root, 'Tools/jira-open/local-delivery.cjs'), '// upgraded delivery helper\n');
+  git(f.root, 'add', 'Tools/jira-open/local-delivery.cjs'); git(f.root, 'commit', '-m', 'delivery tool upgrade'); git(f.root, 'push', 'origin', 'main');
+  f.pins[0].sha = git(f.root, 'rev-parse', 'HEAD');
+  write(path.join(f.change, 'build-manifest.json'), { coordinator: f.pins[0], repositories: f.pins.slice(1) });
+  git(f.root, 'switch', 'old-checkout');
+  await assert.rejects(engine.deliver(f.context(), 'final', f), /STALE/);
+  assert.throws(() => engine.verify(f.context(), 'final'), /STALE/);
+  assert.equal((await engine.deliver(f.context(), 'final', f)).state, 'verified');
+});
 test('unchanged historical gitlink is preserved and included in the receipt identity', async t => {
   const f = fixture(t, { gitlink: true }), nested = path.join(f.root, '.tmp/Front');
   const original = git(nested, 'rev-parse', 'HEAD'), bytes = fs.readFileSync(path.join(nested, 'front.txt'));

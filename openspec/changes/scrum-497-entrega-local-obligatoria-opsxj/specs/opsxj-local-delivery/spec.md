@@ -71,6 +71,10 @@ La entrega MUST compilar desde las rutas habituales, comprobar ProjectReference 
 - **WHEN** se modifica código, referencia, commit o herramienta después de un PASS
 - **THEN** la verificación rechaza el recibo hasta volver a compilar el conjunto efectivo
 
+#### Scenario: Conversión de formato del checkout
+- **WHEN** Git convierte exclusivamente los saltos de línea LF/CRLF de las herramientas al materializar el checkout
+- **THEN** la verificación desde un proceso nuevo acepta el mismo contenido efectivo y sigue rechazando una edición real
+
 ### Requirement: RQ-06 Proteger el arranque gestionado de API
 El arranque gestionado de API MUST exigir entrega development o final vigente para cambios activos que adoptan la política y MUST rechazar selección ambigua. No SHALL afirmar control sobre procesos iniciados fuera del flujo gestionado.
 
