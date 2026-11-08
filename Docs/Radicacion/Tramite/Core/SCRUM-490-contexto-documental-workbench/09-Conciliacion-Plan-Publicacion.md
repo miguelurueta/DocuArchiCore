@@ -27,3 +27,7 @@ El flujo oficial pasó workspace, tareas, revisión OpenSpec, arquitectura DOC/L
 El primer CI falló en reconstrucción antes de build/tests: global.json exige SDK 10.0.401 sin roll-forward y el workflow DTOs instalaba 10.0.302. [Diagnóstico del artefacto real](Evidencias/ConciliacionPlan/ci-dtos-reconstruccion-inicial.json). Se adoptó en el workflow existente `global-json-file: DocuArchiCore/global.json`, igual que Repository, Services y API, sin jobs nuevos ni desactivar checks. [Commit y alcance](Evidencias/ConciliacionPlan/ajuste-sdk-ci-dtos.json). El clone aislado se actualizó por fast-forward; las fuentes C# conservan sus hashes y las pruebas previas siguen atribuidas a sus commits originales.
 
 El PR contiene ahora los dos DTOs revisados y una línea de configuración del SDK. La nueva ejecución [CI DTOs #216](https://github.com/miguelurueta/MiApp.DTOs/actions/runs/42435214623) se verifica por separado; su inicio no equivale a PASS. Repository, Services y API esperan el merge validado de sus dependencias. No se declaró despliegue en IIS ni aceptación UI.
+
+## Entrega publicada posterior
+
+Los cuatro PRs funcionales están integrados y el plan bootstrap fue conciliado con autorización explícita. [PRs, commits, CI y límites vigentes de la entrega](10-Entrega-Backend-Y-Publicacion.md). Los commits y estados de las secciones anteriores corresponden a cada ejecución histórica. DTOs añade únicamente un ajuste posterior de SDK en CI; las fuentes C# se conservan. No se acredita despliegue IIS ni aceptación UI.

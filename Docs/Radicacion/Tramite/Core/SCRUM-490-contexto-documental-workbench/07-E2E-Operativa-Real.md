@@ -45,4 +45,4 @@ El reporte contiene lecturas reales antes/después: una fila propia en RAD_GESTI
 
 [Resultado completo de 48 comprobaciones y lecturas](Evidencias/E2E/resultado-real.json). [Comando, commits, fuentes, hashes e incidencias previas](Evidencias/E2E/ejecucion-y-fuentes.json). Se registraron un fallo de permisos del logger en el sandbox y un fallo del arnés por charset antes de cualquier alta; no se presentan como PASS ni como rechazos funcionales del ciclo final.
 
-La E2E operativa requerida quedó ejecutada. La revisión/publicación integral mantiene pendiente reconciliar el plan bootstrap del orquestador, que aún declara los satélites traceability_only. No se ha publicado ni mergeado la implementación funcional.
+La E2E operativa requerida quedó ejecutada. Al registrar esta evidencia inicial estaba pendiente reconciliar el bootstrap, y todavía no se había publicado la implementación. Ese estado es histórico: [la entrega posterior](10-Entrega-Backend-Y-Publicacion.md) acredita los cuatro PRs funcionales integrados, sin reatribuir las capturas anteriores a commits nuevos.

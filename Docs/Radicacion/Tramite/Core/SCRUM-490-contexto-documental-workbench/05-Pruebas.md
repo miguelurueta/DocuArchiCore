@@ -1,6 +1,6 @@
 # Verificación SCRUM-490
 
-Estado: backend implementado y E2E operativa autorizada ejecutada. Aprobación integral y publicación pendientes de reconciliar el plan del orquestador.
+Estado: backend, regresión y E2E autorizada ejecutados; plan conciliado y cuatro PRs funcionales integrados. [Entrega y CI real](10-Entrega-Backend-Y-Publicacion.md).
 
 | Ejecución | Aprobadas | Fallidas | Omitidas | Evidencia |
 |---|---:|---:|---:|---|
@@ -29,9 +29,9 @@ El usuario autorizó crear el radicado y documento propios y exigió resultado/s
 
 [Salida real de API y resultado operativo](07-E2E-Operativa-Real.md). [Comando, commits e incidencias previas al alta](Evidencias/E2E/ejecucion-y-fuentes.json). Los cuerpos HTTP se conservaron exactamente como fueron recibidos, con SHA256 y metadatos de transporte. No son las muestras de dependencias simuladas de la sección anterior. Al cierre de esa ejecución inicial estaba activo el fixture propio; la matriz posterior lo conservó en pendiente. Ese dato es histórico y no declara el activo actual de la cuenta. No repetir el test completo para obtener capturas.
 
-## Integración pendiente
+## Integración y trazabilidad
 
-[Manifiesto de fuentes y checkouts](Evidencias/fuentes-y-checkouts.json) contiene commits/base/archivos/hash. Las ramas originales se consultaron sin modificar; se comparan los estados inicial/final del índice/árbol y la ausencia de actividad HEAD durante la tarea según reflog, sin atribuir comparación de bytes que no se capturaron al inicio. Los cambios funcionales están guardados en cuatro commits locales, sin push. El usuario autorizó corregir la declaración inicial y se adoptó el plan de dependencias, conservando identidad, bootstrap y PR coordinador existente. Los cuatro worktrees administrados coinciden con los commits/hash revisados y conservan los checkouts originales. Véase 09-Conciliacion-Plan-Publicacion.md; publicación todavía pendiente de gates y PRs reales. No usar ForceIncompleteTasks ni un PASS fabricado para avanzar.
+[Manifiesto de fuentes y checkouts](Evidencias/fuentes-y-checkouts.json) contiene commits/base/archivos/hash. Las ramas originales se consultaron sin modificar; se comparan los estados inicial/final del índice/árbol y la ausencia de actividad HEAD durante la tarea según reflog, sin atribuir comparación de bytes que no se capturaron al inicio. Los cuatro cambios funcionales se publicaron e integraron con sus checks aprobados; los SHAs y PRs reales están en 10-Entrega-Backend-Y-Publicacion.md. El usuario autorizó corregir la declaración inicial y se adoptó el plan de dependencias, conservando identidad, bootstrap y PR coordinador existente. Los cuatro worktrees administrados coinciden con los commits/hash revisados y conservan los checkouts originales. Véase 09-Conciliacion-Plan-Publicacion.md; publicación satélite completada y Core pendiente de su integración final al registrar la entrega. No usar ForceIncompleteTasks ni un PASS fabricado para avanzar.
 
 Los cuatro [parches de implementación](Evidencias/Parches) se conservan junto con los commits/hash para que los cambios sean revisables y recuperables sin depender de las carpetas temporales. Aplicarlos sólo sobre las bases indicadas del manifiesto; la compilación y las pruebas descritas usaron los clones aislados.
 

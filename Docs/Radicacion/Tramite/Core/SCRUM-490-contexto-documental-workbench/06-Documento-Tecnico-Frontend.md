@@ -17,3 +17,7 @@ Muestras HTTP Production con dependencias simuladas: [alta](Evidencias/http-alta
 Salida operativa real: [alta](Evidencias/E2E/alta-body.json), [toma](Evidencias/E2E/tomar-pendiente-body.json), [activo recuperado](Evidencias/E2E/activo-recuperado-body.json). [Resultado y límites](07-E2E-Operativa-Real.md). Se conservan IdGabinete=0 configurado y ruta de toma no resuelta null; el resolver de gabinete devuelve 15 y el activo resuelve ruta 9. No suplirlos mediante clasificación ni defaults positivos.
 
 Ampliación posterior autorizada: [matriz operativa](08-Matriz-E2E-Operativa.md), incluye flujo 22/nodo 170, soporte sin Workflow y Workflow directo. Services final **c2a9fb14fb1521f4636d073604aeaa67e004369f**, con rechazo de flujo sin inicio compatible en HTTP/message y código aditivo RADICACION_REGISTRO_FLUJO_SIN_INICIO. Evidencia de correlación HTTP Production y 28 revisiones LEG en la carpeta propia; no se modifica React.
+
+## Entrega publicada posterior
+
+Los cuatro PRs funcionales están integrados y el plan bootstrap fue conciliado con autorización explícita. [PRs, commits, CI y límites vigentes de la entrega](10-Entrega-Backend-Y-Publicacion.md). Los commits y estados de las secciones anteriores corresponden a cada ejecución histórica. DTOs añade únicamente un ajuste posterior de SDK en CI; las fuentes C# se conservan. No se acredita despliegue IIS ni aceptación UI.

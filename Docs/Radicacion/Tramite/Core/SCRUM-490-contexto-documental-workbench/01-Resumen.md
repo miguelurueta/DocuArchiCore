@@ -1,6 +1,6 @@
 # SCRUM-490 — Contexto documental de las tres entradas
 
-Estado: implementación backend y E2E operativa verificadas; publicación funcional pendiente de reconciliar el plan bootstrap.
+Estado: backend y E2E verificados; los cuatro PRs funcionales están integrados con CI aprobado. [Entrega y límites](10-Entrega-Backend-Y-Publicacion.md); integración final de Core por el flujo oficial.
 
 Se corrige la identidad del trámite que reciben alta, toma de pendiente y recuperación del asignado. La clasificación `tipo_tramite` no identifica el registro de configuración tipológica. La dirección documental pertenece al estado persistido y no al tipo Nuevo/Anexo/Relacionado ni a la clasificación.
 

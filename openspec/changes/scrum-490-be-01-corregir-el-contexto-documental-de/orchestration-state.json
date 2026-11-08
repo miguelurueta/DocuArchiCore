@@ -1,283 +1,273 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-490",
-    "changeName":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-    "phase":  "publishing",
-    "flowRunId":  "ba79151990a940fdb378b87f07f68f95",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-11-07T15:14:31.9903940Z",
-    "updatedAtUtc":  "2026-11-08T02:10:56.7245688Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Catch focal del alta y correlación con logger",
-                      "dependsOn":  [
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/258",
-                                 "number":  258,
-                                 "state":  "pr_created"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "in_review"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Pruebas, evidencias y documentación integradas",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository",
-                                        "MiApp.Services",
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/761",
-                                 "number":  761,
-                                 "state":  "waiting_dependencies"
-                             },
-                      "validation":  {
-                                         "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Contrato aditivo de contexto documental y semántica del trámite",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/204",
-                                 "number":  204,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "42435214623",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-08T01:41:10.022Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "e954ae77480ea308e302566c3bd25538b05ec545",
-                                    "mergedAtUtc":  "2026-11-08T01:52:44Z"
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Mapper compartido, contrato documental y errores seguros",
-                      "dependsOn":  [
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/331",
-                                 "number":  331,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
-                                    "mergedAtUtc":  "2026-11-08T02:09:40Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "FK concreta, dirección persistida y hechos confirmados del alta",
-                      "dependsOn":  [
-                                        "MiApp.DTOs"
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/220",
-                                 "number":  220,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
-                                    "mergedAtUtc":  "2026-11-08T02:02:47Z"
-                                },
-                      "opsNew":  "done",
-                      "opsArchive":  "pending",
-                      "status":  "merged"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-490-be-01-corregir-el-contexto-documental-de",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-11-07T15:14:31.9170368Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-490",
+  "changeName": "scrum-490-be-01-corregir-el-contexto-documental-de",
+  "phase": "publishing",
+  "flowRunId": "ba79151990a940fdb378b87f07f68f95",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-11-07T15:14:31.9903940Z",
+  "updatedAtUtc": "2026-11-08T02:20:21.736Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Catch focal del alta y correlación con logger",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/258",
+        "number": 258,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "42437416555",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-08T02:18:35.040Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+        "mergedAtUtc": "2026-11-08T02:18:31Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Pruebas, evidencias y documentación integradas",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/761",
+        "number": 761,
+        "state": "ci_pending"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Verificar CI del encabezado final del PR coordinador después de consolidar la entrega"
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "ci_pending"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Contrato aditivo de contexto documental y semántica del trámite",
+      "dependsOn": [],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/204",
+        "number": 204,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "42435214623",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-08T02:18:35.040Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "mergedAtUtc": "2026-11-08T01:52:44Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Mapper compartido, contrato documental y errores seguros",
+      "dependsOn": [
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/331",
+        "number": 331,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "42436933190",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-08T02:18:35.040Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+        "mergedAtUtc": "2026-11-08T02:09:40Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "FK concreta, dirección persistida y hechos confirmados del alta",
+      "dependsOn": [
+        "MiApp.DTOs"
+      ],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/220",
+        "number": 220,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "42436318223",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-08T02:18:35.040Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+        "mergedAtUtc": "2026-11-08T02:02:47Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-11-07T15:14:31.9170368Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  }
 }
