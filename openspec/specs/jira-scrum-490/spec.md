@@ -1,7 +1,7 @@
 # jira-scrum-490 Specification
 
 ## Purpose
-TBD - created by archiving change scrum-490-be-01-corregir-el-contexto-documental-de. Update Purpose after archive.
+Garantizar un contexto documental canónico y compatible al registrar un radicado, tomar un pendiente y recuperar el activo autorizado, separando la clave concreta del trámite de su clasificación, dirección, plantilla y tipología, con diagnóstico seguro y evidencia verificable.
 ## Requirements
 ### Requirement: RQ-01 Identidad concreta y dirección documental
 El sistema MUST publicar en ContextoDocumental.IdTipoTramite la clave concreta persistida del trámite, sin sustituirla por tipo_tramite, plantilla o tipología. TipoPlantillaTramite MUST corresponder a la dirección persistida: 1 a RADICACION ENTRANTE y 2 a RADICACION SALIENTE. Un valor nulo/no soportado MUST conservar contexto no utilizable o producir un rechazo seguro; nunca se suplirá con entrante.
