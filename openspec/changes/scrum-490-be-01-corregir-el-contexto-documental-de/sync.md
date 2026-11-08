@@ -13,12 +13,12 @@ Use this template at the start of each Jira ticket (`SCRUM-490`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Catch focal del alta y correlación con logger | pending | n/a | pending | waiting_dependencies |
-| DocuArchiCore | yes | implementation_required | Pruebas, evidencias y documentación integradas | pending | https://github.com/miguelurueta/DocuArchiCore/pull/761 | pending | pr_created |
+| DocuArchiCore | yes | implementation_required | Pruebas, evidencias y documentación integradas | pending | https://github.com/miguelurueta/DocuArchiCore/pull/761 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/204 | pending | ci_pending |
+| MiApp.DTOs | yes | implementation_required | Contrato aditivo de contexto documental y semántica del trámite | pending | https://github.com/miguelurueta/MiApp.DTOs/pull/204 | pending | merged |
 | MiApp.Services | yes | implementation_required | Mapper compartido, contrato documental y errores seguros | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | FK concreta, dirección persistida y hechos confirmados del alta | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | FK concreta, dirección persistida y hechos confirmados del alta | done | https://github.com/miguelurueta/MiApp.Repository/pull/220 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -44,15 +44,6 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 - Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
 
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
 ## Delta técnico implementado; adopción autorizada
 
 La Impact Matrix refleja la corrección del bootstrap autorizada explícitamente por el usuario con «autorizado» después de revisar la propuesta. El original se conserva en Evidencias/ConciliacionPlan de la carpeta propia SCRUM-490. Identidad y flowRunId conservados; no hay PRs satélite, checks o merges declarados como ejecutados. El PR coordinador #761 se recuperó mediante consulta real de GitHub.
@@ -69,3 +60,12 @@ La Impact Matrix refleja la corrección del bootstrap autorizada explícitamente
 Fuentes aisladas: .tmp/scrum490-workspaces/. Manifiesto: Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/fuentes-y-checkouts.json. Los checkouts originales conservan su estado inicial observado; las ramas se verificaron además por reflog, sin escrituras.
 
 Para cada traspaso funcional rigen explícitamente [AGENTS](../../../AGENTS.md), [LEG-01..08](../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR-01..08](../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) y [DOC-01..08](../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Consumidores, contrato, causa/sanitización/correlación Production y evidencia vigente por requisito/miembro están en architecture-review.json y la carpeta propia del SCRUM. No se heredan automáticamente a repos hermanos ni ordenan una migración histórica general.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
