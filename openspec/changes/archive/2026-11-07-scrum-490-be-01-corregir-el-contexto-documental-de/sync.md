@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-490`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Catch focal del alta y correlación con logger | done | https://github.com/miguelurueta/DocuArchi.Api/pull/258 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Pruebas, evidencias y documentación integradas | pending | https://github.com/miguelurueta/DocuArchiCore/pull/761 | pending | ci_pending |
+| DocuArchi.Api | yes | implementation_required | Catch focal del alta y correlación con logger | done | https://github.com/miguelurueta/DocuArchi.Api/pull/258 | done | archived |
+| DocuArchiCore | yes | implementation_required | Pruebas, evidencias y documentación integradas | pending | https://github.com/miguelurueta/DocuArchiCore/pull/761 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | Contrato aditivo de contexto documental y semántica del trámite | done | https://github.com/miguelurueta/MiApp.DTOs/pull/204 | pending | merged |
-| MiApp.Services | yes | implementation_required | Mapper compartido, contrato documental y errores seguros | done | https://github.com/miguelurueta/MiApp.Services/pull/331 | pending | merged |
-| MiApp.Repository | yes | implementation_required | FK concreta, dirección persistida y hechos confirmados del alta | done | https://github.com/miguelurueta/MiApp.Repository/pull/220 | pending | merged |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | implementation_required | Contrato aditivo de contexto documental y semántica del trámite | done | https://github.com/miguelurueta/MiApp.DTOs/pull/204 | done | archived |
+| MiApp.Services | yes | implementation_required | Mapper compartido, contrato documental y errores seguros | done | https://github.com/miguelurueta/MiApp.Services/pull/331 | done | archived |
+| MiApp.Repository | yes | implementation_required | FK concreta, dirección persistida y hechos confirmados del alta | done | https://github.com/miguelurueta/MiApp.Repository/pull/220 | done | archived |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
 
 ## Operating Rule
 
