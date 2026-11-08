@@ -41,6 +41,14 @@ El sistema MUST respaldar el estado anterior y acreditar cada cambio como ya int
 - **WHEN** el contenido local coincide con el destino o una versión histórica integrada acreditada
 - **THEN** la entrega conserva las correcciones posteriores y registra la prueba de absorción
 
+#### Scenario: Gitlink histórico intacto
+- **WHEN** un gitlink coincide en HEAD, índice y destino y no tiene trabajo pendiente
+- **THEN** la entrega conserva su contenido como entrada opaca e incluye su identidad y estado en el digest del recibo
+
+#### Scenario: Gitlink incompatible o con trabajo pendiente
+- **WHEN** un gitlink es nuevo, eliminado, modificado en índice o destino, o Git informa cambios anidados
+- **THEN** la entrega bloquea antes de modificar los checkouts y conserva el trabajo anidado
+
 ### Requirement: RQ-04 Reanudar sin sobrescribir actividad concurrente
 El sistema MUST registrar fases recuperables, bloquear entregas concurrentes sobre el mismo workspace y revalidar precondiciones antes de escribir. Un reintento MUST reutilizar respaldos y omitir operaciones ya verificadas.
 

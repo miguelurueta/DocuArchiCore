@@ -58,10 +58,15 @@ function fileBytes(repo, file) {
   return fs.readFileSync(resolved);
 }
 function inventory(repo, excluded = []) {
+  const gitlinks = new Set(list(git(repo, ['ls-files', '--stage', '-z']).data).filter(line => line.startsWith('160000 ')).map(line => line.slice(line.indexOf('\t') + 1)));
   const files = [...new Set([...list(git(repo, ['ls-files', '-z']).data), ...list(git(repo, ['ls-files', '--others', '--exclude-standard', '-z']).data)])].sort();
   const result = [];
   for (const file of files) {
     if (metadata(file) || excluded.includes(file)) continue;
+    if (gitlinks.has(file)) {
+      result.push([file, 'gitlink', git(repo, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none', '--', file]).value]);
+      continue;
+    }
     const bytes = fileBytes(repo, file);
     result.push([file, bytes == null ? null : hash(bytes.includes(0) ? bytes : Buffer.from(text(bytes)))]);
   }
@@ -189,11 +194,23 @@ function merge(ctx, repo, file, local, base, incoming) {
   if (merged.status !== 0) fail('CONTENT_CONFLICT');
   return merged.stdout;
 }
+function assertUnchangedGitlinks(repo, target) {
+  const tree = revision => new Map(list(git(repo, ['ls-tree', '-r', '-z', revision]).data).map(line => [line.slice(line.indexOf('\t') + 1), line.slice(0, line.indexOf('\t'))]));
+  const head = tree('HEAD'), incoming = tree(target);
+  const index = new Map(list(git(repo, ['ls-files', '--stage', '-z']).data).map(line => [line.slice(line.indexOf('\t') + 1), line.slice(0, line.indexOf('\t'))]));
+  const special = new Set([...head, ...incoming, ...index].filter(([, value]) => /^(120000|160000) /.test(value)).map(([file]) => file));
+  for (const file of special) {
+    const current = head.get(file), next = incoming.get(file), staged = index.get(file);
+    if (!current?.startsWith('160000 commit ') || current !== next || staged !== '160000 ' + current.slice(14) + ' 0') fail('SYMLINK_OR_SUBMODULE_UNSUPPORTED');
+    safeFile(repo, file);
+    if (git(repo, ['status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none', '--', file]).value) fail('GITLINK_DIRTY');
+  }
+}
 function prepare(ctx, targets) {
   const temp = path.join(ctx.store, 'merge-private'); fs.mkdirSync(temp, { recursive: true });
   return targets.map(target => {
     const repo = target.destination, head = git(repo, ['rev-parse', 'HEAD']).value;
-    if (list(git(repo, ['ls-tree', '-r', '-z', target.target]).data).some(line => /^(120000|160000) /.test(line))) fail('SYMLINK_OR_SUBMODULE_UNSUPPORTED');
+    assertUnchangedGitlinks(repo, target.target);
     const branchBefore = git(repo, ['branch', '--show-current']).value;
     const branchTip = git(repo, ['rev-parse', '--verify', 'refs/heads/' + target.branch], [0, 128]).value;
     if (/^[0-9a-f]{40}$/i.test(branchTip)) git(repo, ['merge-base', '--is-ancestor', branchTip, target.target]);

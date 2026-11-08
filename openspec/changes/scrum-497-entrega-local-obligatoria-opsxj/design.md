@@ -64,6 +64,8 @@ El job de tooling existente instala el SDK de global.json y ejecuta las pruebas 
 
 La identidad física de las rutas se resuelve con realpathSync.native y comparación sin distinción de mayúsculas en Windows. Esto aplica al checkout primario, binding, git-common-dir y fuentes registradas; una ruta 8.3 del runner debe identificar el mismo destino sin omitir los controles de pertenencia, remotos ni symlinks. La política PowerShell usa el mismo resolvedor al registrar o contrastar el binding. La regresión reproduce el alias corto real de Windows.
 
+Los gitlinks históricos se conservan como entradas opacas solo cuando HEAD, destino e índice coinciden y Git no informa cambios dentro del enlace. Se incluye su entrada de índice y estado en el digest, sin reconciliar archivos del repositorio enlazado. Un enlace nuevo, eliminado, modificado o con trabajo local bloquea antes de mutar; los symlinks siguen sin soporte. Esta compatibilidad conserva el enlace histórico del frontend en .tmp sin declararlo parte del build backend ni alterar su contenido.
+
 ## PR Composition Strategy
 
 Strategy: single_repo

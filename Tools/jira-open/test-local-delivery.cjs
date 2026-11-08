@@ -6,7 +6,7 @@ function git(repo, ...args) {
   return cp.execFileSync('git', ['-c', 'safe.directory=' + repo, '-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 }
 function write(file, data) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, typeof data === 'object' ? JSON.stringify(data, null, 2) : data); }
-function fixture(t) {
+function fixture(t, options = {}) {
   const tempRoot = fs.realpathSync.native(os.tmpdir());
   const directory = fs.mkdtempSync(path.join(tempRoot, 'opsxj-delivery-')), workspace = path.join(directory, 'workspace');
   const root = path.join(workspace, 'Core'), api = path.join(workspace, 'Api'), change = path.join(root, 'openspec/changes/scrum-999-local-delivery');
@@ -24,6 +24,11 @@ function fixture(t) {
   });
   write(path.join(root, 'openspec/context/repo-catalog.json'), { workspace: { coordinatorRepo: 'Core', defaultBaseBranch: 'main', solution: 'Core.csproj' }, repos: entries });
   write(path.join(change, 'orchestration-state.json'), { issueKey: issue, changeName: 'scrum-999-local-delivery', repos: entries.map(r => ({ name: r.name, branch: 'scrum-999-change', impactType: 'implementation_required' })), dependencyResolution: { entries: [] }, localDelivery: { policy: 'required' } });
+  if (options.gitlink) {
+    const nested = path.join(root, '.tmp/Front'); fs.mkdirSync(nested, { recursive: true });
+    git(nested, 'init', '-b', 'main'); git(nested, 'config', 'user.email', 'fixture@example.invalid'); git(nested, 'config', 'user.name', 'fixture');
+    write(path.join(nested, 'front.txt'), 'existing frontend\n'); git(nested, 'add', '.'); git(nested, 'commit', '-m', 'frontend');
+  }
   for (const entry of entries) { git(entry.destination, 'add', '.'); git(entry.destination, 'commit', '-m', 'base'); git(entry.destination, 'push', '-u', 'origin', 'main'); }
   const old = entries.map(r => git(r.destination, 'rev-parse', 'HEAD'));
   write(path.join(root, '.git/opsxj/local-delivery/workspace.json'), { schemaVersion: '1.0', root });
@@ -208,6 +213,28 @@ test('Windows short-path aliases resolve to the same habitual checkout', { skip:
   write(script, 'param([string]$Target)\n(New-Object -ComObject Scripting.FileSystemObject).GetFolder($Target).ShortPath\n');
   const alias = cp.execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Target', f.root], { encoding: 'utf8' }).trim();
   assert.equal(engine.context(alias, f.issue, f.change).root, fs.realpathSync.native(f.root));
+});
+test('unchanged historical gitlink is preserved and included in the receipt identity', async t => {
+  const f = fixture(t, { gitlink: true }), nested = path.join(f.root, '.tmp/Front');
+  const original = git(nested, 'rev-parse', 'HEAD'), bytes = fs.readFileSync(path.join(nested, 'front.txt'));
+  assert.equal((await engine.deliver(f.context(), 'final', f)).state, 'verified');
+  assert.equal(git(nested, 'rev-parse', 'HEAD'), original); assert.deepEqual(fs.readFileSync(path.join(nested, 'front.txt')), bytes);
+  git(f.root, 'config', 'diff.ignoreSubmodules', 'all');
+  write(path.join(nested, 'front.txt'), 'concurrent frontend edit\n');
+  assert.throws(() => engine.verify(f.context(), 'final'), /STALE/);
+});
+test('changed gitlink index blocks before any checkout mutation', async t => {
+  const f = fixture(t, { gitlink: true }); git(f.root, 'update-index', '--cacheinfo', '160000,' + 'a'.repeat(40) + ',.tmp/Front');
+  const before = engine.fingerprint(f.api);
+  await assert.rejects(engine.deliver(f.context(), 'final', f), /SYMLINK_OR_SUBMODULE_UNSUPPORTED/);
+  assert.equal(engine.fingerprint(f.api), before); assert.equal(git(f.root, 'branch', '--show-current'), 'old-checkout');
+});
+test('dirty historical gitlink blocks and preserves nested work', async t => {
+  const f = fixture(t, { gitlink: true }), file = path.join(f.root, '.tmp/Front/front.txt');
+  git(f.root, 'config', 'diff.ignoreSubmodules', 'all'); write(file, 'local frontend edit\n');
+  const before = engine.fingerprint(f.api);
+  await assert.rejects(engine.deliver(f.context(), 'final', f), /GITLINK_DIRTY/);
+  assert.equal(fs.readFileSync(file, 'utf8'), 'local frontend edit\n'); assert.equal(engine.fingerprint(f.api), before);
 });
 test('managed archive worktree is accepted only for the same coordinator', async t => {
   const f = fixture(t), worktree = path.join(f.directory, 'archive-worktree');

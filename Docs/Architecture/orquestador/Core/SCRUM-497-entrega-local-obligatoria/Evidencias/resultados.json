@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "reviewedBy": "Codex",
-  "capturedAtUtc": "2026-11-08T18:34:44.413Z",
+  "capturedAtUtc": "2026-11-08T22:28:03.932Z",
   "jiraKey": "SCRUM-497",
   "jiraKeyNote": "Ticket propio SCRUM-497; evidencia previa conservada en Evidencias/Historial.",
   "scope": "Local CLI implementation, temporary real Git repositories and bare remotes, actual synthetic dotnet builds, explicitly mocked remote services. No operational Jira transitions or business API mutations.",
-  "sourceDigest": "61a5a0f2ad2d46a98f6f50dee60dc024efebaa3b7db76a87249f148201eae34c",
+  "sourceDigest": "b651c0c435e3f6d625bf99441165e503c9301de163c5014b05e64f6a85a14a6f",
   "sources": [
     {
       "path": "Tools/jira-open/opsxj.ps1",
@@ -13,7 +13,7 @@
     },
     {
       "path": "Tools/jira-open/local-delivery.cjs",
-      "sha256": "495637a167dfe5fecf7884ead2b8cc65fddda6554f552864ae3bb565da743de7"
+      "sha256": "d9b835410d47190f2c21071cc18534dee9a386444e266d14d0fd0102e806f544"
     },
     {
       "path": "Tools/jira-open/api-run.ps1",
@@ -25,7 +25,7 @@
     },
     {
       "path": "Tools/jira-open/test-local-delivery.cjs",
-      "sha256": "43c24a4625f49e60c39bba876d8e79c9fb0ae00e53098f21d11eba5b178ecfa4"
+      "sha256": "bcfce57753f87e6edeb6d4c4ebe55b95b05fc05d377093ecc011db0c35f1c023"
     },
     {
       "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
@@ -58,137 +58,149 @@
     "exitCode": 0,
     "result": "PASS",
     "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/motor.txt",
-    "sha256": "6eee480818c7f041f0bf1e4e29cbcced6d796ff181ee799f8f9d947c78379f4f",
-    "originalOutput": ".tmp/scrum497-engine-canonical.log",
-    "originalSha256": "d6699595e63504b84b0c3ef28d1adf09e88deaf4d89fc02a71bfd66fb5d4ed47",
+    "sha256": "c8c622513b667bcce708f2b3f9e3d6b9f4ce533eb6c5002e2753e8fda423e1f2",
+    "originalOutput": ".tmp/scrum497-engine-gitlink-final.log",
+    "originalSha256": "9e898bdf8412c6d64c6335311da3a3b8692a06af6596da9084b141279266294c",
     "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
-    "passed": 31,
+    "passed": 34,
     "failed": 0,
     "skipped": 0,
     "cases": [
       {
         "name": "final delivery updates habitual destinations and validates the effective receipt",
-        "durationMs": 15034.4715
+        "durationMs": 15033.352
       },
       {
         "name": "preserves partially staged changes, untracked files and local configuration",
-        "durationMs": 12093.3625
+        "durationMs": 12771.7586
       },
       {
         "name": "content conflict is detected across all repos before checkout mutation",
-        "durationMs": 7202.5262
+        "durationMs": 7718.7813
       },
       {
         "name": "resumes an interruption between repos without duplicating backups",
-        "durationMs": 13841.6769
+        "durationMs": 15075.7342
       },
       {
         "name": "concurrent edit after an interrupted repo is preserved and blocks resume",
-        "durationMs": 9314.4661
+        "durationMs": 9907.6427
       },
       {
         "name": "a concurrent update of an inactive destination branch blocks before backup",
-        "durationMs": 9963.5102
+        "durationMs": 10557.7892
       },
       {
         "name": "failed build cannot issue a receipt and can be retried",
-        "durationMs": 14384.603
+        "durationMs": 15375.7137
       },
       {
         "name": "a failed build permits correcting local code and rebuilding with a new backup",
-        "durationMs": 19002.4006
+        "durationMs": 21370.7382
       },
       {
         "name": "changed source and project references invalidate the receipt",
-        "durationMs": 11998.9275
+        "durationMs": 13588.5192
       },
       {
         "name": "wrong remote fails before any backup",
-        "durationMs": 3057.5629
+        "durationMs": 3256.8047
       },
       {
         "name": "Git operations remain noninteractive even when credentials are unavailable",
-        "durationMs": 3017.8801
+        "durationMs": 3049.7233
       },
       {
         "name": "development checkpoint exposes committed change snapshots and protects API startup",
-        "durationMs": 11656.0285
+        "durationMs": 13238.413
       },
       {
         "name": "effective build invokes dotnet against the habitual project",
-        "durationMs": 13304.0129
+        "durationMs": 14662.6439
       },
       {
         "name": "partially staged tracked work survives updating another file",
-        "durationMs": 11522.4911
+        "durationMs": 12639.7311
       },
       {
         "name": "new file collision fails before changing the first repository",
-        "durationMs": 6140.2743
+        "durationMs": 6324.2038
       },
       {
         "name": "already integrated historical work retains subsequent corrections",
-        "durationMs": 11822.0774
+        "durationMs": 13209.6938
       },
       {
         "name": "live workspace lock is preserved and a dead-owner lock is recoverable",
-        "durationMs": 11057.3152
+        "durationMs": 12377.9464
       },
       {
         "name": "interrupted stash creation is recognized rather than repeated",
-        "durationMs": 12702.9078
+        "durationMs": 13548.0166
       },
       {
         "name": "divergent destination branch is not reset or overwritten",
-        "durationMs": 5887.1745
+        "durationMs": 6025.2417
       },
       {
         "name": "overlapping catalog destinations are rejected",
-        "durationMs": 2976.4459
+        "durationMs": 3214.7625
       },
       {
         "name": "workspace binding and tool changes prevent isolated or stale delivery claims",
-        "durationMs": 11904.1982
+        "durationMs": 13245.3464
       },
       {
         "name": "Windows short-path aliases resolve to the same habitual checkout",
-        "durationMs": 3459.3184
+        "durationMs": 3425.0799
+      },
+      {
+        "name": "unchanged historical gitlink is preserved and included in the receipt identity",
+        "durationMs": 13739.256
+      },
+      {
+        "name": "changed gitlink index blocks before any checkout mutation",
+        "durationMs": 5077.1966
+      },
+      {
+        "name": "dirty historical gitlink blocks and preserves nested work",
+        "durationMs": 5012.3661
       },
       {
         "name": "managed archive worktree is accepted only for the same coordinator",
-        "durationMs": 10871.7855
+        "durationMs": 11518.673
       },
       {
         "name": "API selection is explicit when multiple active changes require delivery",
-        "durationMs": 2654.4159
+        "durationMs": 2466.1489
       },
       {
         "name": "legacy state is read without rewriting or granting delivery",
-        "durationMs": 3036.3584
+        "durationMs": 2906.7489
       },
       {
         "name": "legacy archive directory cannot bypass the direct closure guard",
-        "durationMs": 3046.8703
+        "durationMs": 2964.1044
       },
       {
         "name": "CLI reports pending as JSON without private paths or recovery payloads",
-        "durationMs": 3213.6717
+        "durationMs": 2993.5477
       },
       {
         "name": "coordinator archive metadata is compatible with its frozen functional pin",
-        "durationMs": 11495.5348
+        "durationMs": 11718.6464
       },
       {
         "name": "functional coordinator drift after the pin blocks before checkout mutation",
-        "durationMs": 4394.5409
+        "durationMs": 5181.6346
       },
       {
         "name": "a reference to an isolated project cannot receive a successful build receipt",
-        "durationMs": 9787.6603
+        "durationMs": 11020.8471
       },
       {
         "name": "public PowerShell CLI delivers and emits JSON without Jira configuration",
-        "durationMs": 16194.0681
+        "durationMs": 16534.3178
       }
     ]
   },
@@ -202,7 +214,9 @@
       "sha256": "d7466fc1161892c570280d7c1bc4f6b9d0af1deb32a642a4a04dfae9b16849d5",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestration-state.ps1.log",
       "originalSha256": "b6e2beb489aee76976560df47714d2bf736b34a1a1b77f558dddf69bae2bf6b9",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-archive-flow.ps1",
@@ -213,7 +227,9 @@
       "sha256": "9f5aa7feaa6b6da67a74dd6fe5a96c1c5f1277a065b7cd1d2dedcd9a54b5a2a2",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-archive-flow.ps1.log",
       "originalSha256": "fe64376f1f2d0a95d209fd6b81552dff959599c4ca1f7deff48a9bcef92cb89a",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-local-delivery-flow.ps1",
@@ -224,7 +240,9 @@
       "sha256": "0e13fae18eeebfdb51c3c833e64a19c32180a67b05485f5d72cde77d28c68c58",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-local-delivery-flow.ps1.log",
       "originalSha256": "4cf8ac7b5d1a212a55e13e03b50c457c76648e6800c1c17f8c36bafdccda849f",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-publish-flow.ps1",
@@ -235,7 +253,9 @@
       "sha256": "5ed0e825a451ed7fb740a71b56e7192831c3694b285a682d992f755d4133c44e",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-publish-flow.ps1.log",
       "originalSha256": "1114e37e50c753c6edf9dcb50cfb630affb51790fcf37e8b717456a7bb4153ea",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-stability-flow.ps1",
@@ -246,7 +266,9 @@
       "sha256": "d8063ca58d16e2e37c1e3a52a012f2332ab53ca87591a2bf664c2348c71fd42c",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-stability-flow.ps1.log",
       "originalSha256": "e2db7cc6b8d2bc60b5a18434bc57172ba4eb8d88a461ab50e0f27d2facedaaa4",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-pending-flow.ps1",
@@ -257,7 +279,9 @@
       "sha256": "f2b67473bd02e6368465cb01dbb1a33e612b57daa95892d18686f63f03b5ec33",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pending-flow.ps1.log",
       "originalSha256": "fd41ce79ea30d91929ed33a5eb12671a3a83e480c8b4ef0cc15b14f63225d8bc",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-status.ps1",
@@ -268,7 +292,9 @@
       "sha256": "24f8c9aa289d10c98bd43f057786ae991408a13aa4ae1e88774274f3312e77bd",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-status.ps1.log",
       "originalSha256": "4e880f28867299f872934d1c6acebad95061bd0bf5691785c6030c938c49fa05",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-api-run.ps1",
@@ -279,7 +305,9 @@
       "sha256": "e2d6c0497f4a51da7ab2d6150d0a349598be827a706388845e70dc569138e100",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-api-run.ps1.log",
       "originalSha256": "85433f62726cc8a62a8cfc174f35a6f0ccb744e42aa62067c49cfe06003e69b8",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-pr-composition-strategy.ps1",
@@ -290,7 +318,9 @@
       "sha256": "1da7a37a9fb1dfa09007ca8f56da3610e26ac3d04af3c89ec7364e952bca9799",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-composition-strategy.ps1.log",
       "originalSha256": "07e3a7e99ed474fd8d2ead27ef7d42ac25c893e53e61a22e7468f2ef5eb5debc",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-publish-measurement.ps1",
@@ -301,7 +331,9 @@
       "sha256": "40148361289b87775bed4aa3912fb58cdc856ce3f6d4962dcc961ba098b9e3ac",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-publish-measurement.ps1.log",
       "originalSha256": "3b763015d4786286c5a765281405872a9f07fcd681ffe83651e79db812b09f1a",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-new-architecture-tasks.ps1",
@@ -312,7 +344,9 @@
       "sha256": "ecad6f77555e5c8c1a665e1f3bc33e04791632442363b05c311f7ca7f0616e40",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-new-architecture-tasks.ps1.log",
       "originalSha256": "5f951d2a7942dc77abcc6fb912e434e98412a5de4ba828f9e152baf170e11f91",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-architecture-review-gate.ps1",
@@ -323,7 +357,9 @@
       "sha256": "7b896fcc2ca1df7d6d4d1ec0ea42b6c6e1a8d72c6ff50410ac393281975cfae5",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-architecture-review-gate.ps1.log",
       "originalSha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-tooling-governance-guard.ps1",
@@ -334,7 +370,9 @@
       "sha256": "eeb7b657821c9bffd493fd719eda79eba846427f39ad2dcc1b9960ce1e47e235",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-tooling-governance-guard.ps1.log",
       "originalSha256": "c36f48675a32a55334d3f185ce39ffb13645356ae33f757f5fa4a654f13daa34",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-validation-gate.ps1",
@@ -345,7 +383,9 @@
       "sha256": "61dbbdb8f646a0e11ca40ecdbf490c7d9507d53a05e7f6a4db2af1200cc7ae91",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-validation-gate.ps1.log",
       "originalSha256": "bd5f57fd7d3098a0e89f954576a1ffeee86f2dc1cad948ce4338fa224b9e225d",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-workspace-guard-cli-flow.ps1",
@@ -356,7 +396,9 @@
       "sha256": "676ded5d9f897873e87c59eaa9c5ac8ece5beffa6f9f9101b39fe40ff6639026",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-workspace-guard-cli-flow.ps1.log",
       "originalSha256": "7dc49b778fd91e18033f903488a7cf47e8cc6972df729485c6553186cfba7339",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-multirepo-dependency-flow.ps1",
@@ -367,7 +409,9 @@
       "sha256": "c1a3cd18c3be4e849361e89cc3e8fa9d34cac6932449d172b27b0514e09a1aea",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-multirepo-dependency-flow.ps1.log",
       "originalSha256": "b83c49283059e831421789958ca098b506c4a69d8d0939412d6769afa1c5632b",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-worktree-flow.ps1",
@@ -378,7 +422,9 @@
       "sha256": "fb8b5e63a7cce4798af82453f7297421c1f42d2ef8f6798cbdf71fe4174936d6",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-worktree-flow.ps1.log",
       "originalSha256": "18693089a940cf23c9211aba59680ff3da0e6acb699398f96aa339980806ece0",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-impact-classification.ps1",
@@ -389,7 +435,9 @@
       "sha256": "0970f3dc23a1b8559709ba07b3ea55bd5c4a867d9377af1259c239d51eca391d",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-impact-classification.ps1.log",
       "originalSha256": "fe3752f37990c339d60be6abdfcd7195ee4a60114c91d27cb43fb4fb647e9d1d",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-multirepo-contract-fixtures.ps1",
@@ -400,7 +448,9 @@
       "sha256": "146cdecab2cc5f153d524fc0cc07bd57c08052da15f68726b69f0baef3eb9907",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-multirepo-contract-fixtures.ps1.log",
       "originalSha256": "ebfbcbb04cdab5be6ab7bce9eada8d893562d87c92cc8160414d5befd6c7ae9a",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-archive-flow.ps1",
@@ -411,7 +461,9 @@
       "sha256": "492becc97904d413ad8172d5bc3d10edcde864e8a3b1227c59b59e065bb0298e",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-archive-flow.ps1.log",
       "originalSha256": "73325008ea4a2a02e591063b0e4c8b863c773f75707f2e168bddd38b0838b0f6",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     },
     {
       "name": "test-opsxj-pr-flow.ps1",
@@ -422,24 +474,30 @@
       "sha256": "a806572ebf9c27d28404fa7b7277b7f4ffb78c0dae17ab4d484f386f4d13fe1c",
       "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-flow.ps1.log",
       "originalSha256": "9841788a7875ab31140535c21c84a604b7a1cfaf89e8c5130e20464d6dbca51d",
-      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only gitlink compatibility is verified by the current 34-case engine run and actual development delivery."
     }
   ],
+  "actualDevelopmentDelivery": {
+    "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-real-desarrollo.json",
+    "sha256": "47d82666af9ab609fccb76aa6b0ef2522a7201998e869a5d2d712e08ac0600ba"
+  },
   "focusedCounts": {
     "apiRunPassed": 13,
     "closurePassed": 5,
     "regressionCollectionsPassed": 21
   },
   "finalChecks": {
-    "checkedAtUtc": "2026-11-08T18:33:29.8065519Z",
+    "checkedAtUtc": "2026-11-08T22:28:03.7244838Z",
     "openSpec": {
       "output": "Change 'scrum-497-entrega-local-obligatoria-opsxj' is valid",
       "exitCode": 0,
       "command": "openspec.cmd validate scrum-497-entrega-local-obligatoria-opsxj --strict"
     },
     "tasks": {
-      "total": 18,
-      "complete": 18,
+      "total": 19,
+      "complete": 19,
       "remaining": 0
     },
     "applyState": "all_done",
@@ -449,11 +507,11 @@
   },
   "documentation": {
     "result": "PASS",
-    "checkedAtUtc": "2026-11-08T18:32:55.655Z",
+    "checkedAtUtc": "2026-11-08T22:24:29.285Z",
     "document": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/01-Diseno-y-operacion.md",
-    "documentSha256": "f0bd6eeb0ea9183573cd7495d2d0baf6b725f43be873fc641a5ee362396ca2c2",
-    "linksChecked": 10,
-    "functionsChecked": 10,
+    "documentSha256": "6aca99e4ca3997181a3fd8765b4ac0a0e9d6a8da48b39b1d3720b079268d0fa4",
+    "linksChecked": 11,
+    "functionsChecked": 11,
     "scope": "Local CLI documentation links and declared function existence; no Roslyn, API, behavioral or DOC-01..08 certification."
   },
   "limits": [
