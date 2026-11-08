@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-07T23:51:43.948Z",
-  "commitSha": "1d8a5334535a484a160a7552a0fc2c0982e1a25e",
+  "reviewedAtUtc": "2026-11-08T01:19:24.138Z",
+  "commitSha": "228cf73adfbdbd87d5d607c819a50779a5a17415",
   "coordinatorWorkingTree": "Commit de adopción autorizado revisado; esta actualización de architecture-review.json es la evidencia final. Sin C# nuevo o modificado después de las pruebas 280/0/1. Fuentes iguales en clones y worktrees administrados.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/MatrizOperativa/indice-resultados.json",
@@ -769,5 +769,12 @@
     "bootstrap": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/ConciliacionPlan/orchestration-state.bootstrap.json",
     "preservedIdentity": true,
     "approvedAtUtc": "2026-11-07T23:51:43.992Z"
+  },
+  "prCompositionReview": {
+    "scope": "Solo vocabulario del tooling en design.md; mismas dependencias y validación",
+    "fullReconstructPolicy": "final_pr_only",
+    "dtoPrType": "implementation",
+    "corePrType": "final_integration",
+    "sourceChanged": false
   }
 }
