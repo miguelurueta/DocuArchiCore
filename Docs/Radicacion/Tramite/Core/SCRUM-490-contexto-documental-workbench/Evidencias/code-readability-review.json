@@ -1,0 +1,198 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-07T20:31:22.660943+00:00",
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRadicacionPendienteEstadoActivoRepository.SolicitaEstadoActivo`0(:int,:int,:string)",
+      "sourceHash": "02e652353950313ee35efa6a0a80c54a9ac4b09ab0e41fb9b58dd88980255ba6",
+      "status": "passed",
+      "explanation": "La firma pública existente consulta o resuelve el estado 0 por plantilla y radicador. El XML distingue ausencia de activo y fallo; la respuesta mantiene correlación y el ID concreto proviene de la FK persistida. Se conserva su nombre para consumidores existentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRadicacionPendienteEstadoActivoConDiagnostico.ConsultarEstadoActivoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "0320b91e7aa07faeb630a62e00a5192902b0eb96284a9ffa7b4d9f88b9eb0fff",
+      "status": "passed",
+      "explanation": "El nombre describe la consulta del activo y su canal diagnóstico. Parámetros y retorno documentan actor/plantilla/alias y causa interna; el motor usa filtros parametrizados y el resultado fallido sin excepción no recibe causa inventada."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RadicacionPendienteEstadoActivoRepository.RadicacionPendienteEstadoActivoRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "19adcc016be5d3b24cbe24f79137d23eb41ef6a8b8ab4e29137d5d932d300cff",
+      "status": "passed",
+      "explanation": "El constructor documenta el motor existente como dependencia de consulta; no añade conexiones ni composición paralelas."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RadicacionPendienteEstadoActivoRepository.SolicitaEstadoActivo`0(:int,:int,:string)",
+      "sourceHash": "25e3ed670387fa264d90670fd8e76d479fbfae846d793b4d2d8d18c65c007a17",
+      "status": "passed",
+      "explanation": "La firma pública existente consulta o resuelve el estado 0 por plantilla y radicador. El XML distingue ausencia de activo y fallo; la respuesta mantiene correlación y el ID concreto proviene de la FK persistida. Se conserva su nombre para consumidores existentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RadicacionPendienteEstadoActivoRepository.ConsultarEstadoActivoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "ab604377bc773c502ff0e90257654981bc6d10c3a965bc5af5f2762818276f56",
+      "status": "passed",
+      "explanation": "El nombre describe la consulta del activo y su canal diagnóstico. Parámetros y retorno documentan actor/plantilla/alias y causa interna; el motor usa filtros parametrizados y el resultado fallido sin excepción no recibe causa inventada."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RadicacionPendienteEstadoActivoRepository.ConstruirConsultaEstadoActivo`0(:int,:int,:string)",
+      "sourceHash": "a9ce1068206682907cbe0dd9632cfa4e1944991a47807d2c25a4ca435fb2b687",
+      "status": "passed",
+      "explanation": "La consulta filtra estado 0, propietario y plantilla y limita dos filas para advertir duplicidad. La proyección usa la FK concreta y conserva las columnas restantes y el orden previo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteConDiagnosticoAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante,:DatabaseOperationDiagnostics)",
+      "sourceHash": "1502457809a9860a282d3059b53d53b7e9010525fd3e28fa0ae23956145e1a4e",
+      "status": "passed",
+      "explanation": "La orquestación transaccional mantiene Q01..Q09 según política. Captura identidad, dirección y trámite efectivamente insertados en Q08; la respuesta se prepara antes del commit y se publica tras confirmarlo. No modifica clasificación ni fabrica estado en modalidad 1."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.InsertarEstadoInicialRadicacionAsync`0(:IDbConnection,:IDbTransaction,:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:SystemPlantillaRadicado,:int,:int,:int,:string)",
+      "sourceHash": "96bece300eb16cfc6679ee7adb216047dadee092b673753a569a98dfbc938ea2",
+      "status": "passed",
+      "explanation": "Inserta con las columnas/valores del builder existente y devuelve una tupla de identidad/dirección/FK efectiva. El XML precisa el nuevo retorno y sus nulos sin crear lecturas posteriores al commit."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.LeerEnteroEstadoInsertado`0(:DynamicParameters,:string)",
+      "sourceHash": "46ef8be617910e68e42819d900388585d6edaf66fd92bd8b060dc181ba55f709",
+      "status": "passed",
+      "explanation": "Comprueba presencia del parámetro real de Q08 antes de leer el entero nullable; no rellena columnas ausentes con defaults positivos. Nombre y XML describen lectura y ausencia."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TomarRadicadoPendienteRepository.SolicitaRegistro`0(:long,:string)",
+      "sourceHash": "3747aad9d9d89b10cf29ea68bdc040756c48d1521d94894b145093222c04effb",
+      "status": "passed",
+      "explanation": "La consulta del estado solicitado conserva su contrato público y sus rechazos; el único cambio de llamada conduce al constructor de QueryOptions con dirección y FK separados de clasificación.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TomarRadicadoPendienteRepository.ConstruirConsultaRegistroPendiente`0(:long,:string)",
+      "sourceHash": "af248752f678e5c517c5ccf5b0ef4b83d9ce30571c95f050a83ea8ba1af80d03",
+      "status": "passed",
+      "explanation": "Describe la lectura parametrizada de un estado exacto. Proyecta dirección persistida y mantiene IdTipoDocEntrante concreto y el IdTipoTramite interno histórico separados; las validaciones de pertenencia continúan en el servicio."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs:MiApp.Services.Service.Radicacion.Tramite.ContextoDocumentalRadicacionMapper.CrearContextoDocumental`0(:long?,:int?,:long?,:string?,:string?,:bool,:int?,:int?)",
+      "sourceHash": "43c6815411fe7d5d7c0248161ae3562b011f3cf94676fa1e8d88eabdacc1dbe1",
+      "status": "passed",
+      "explanation": "Mapper puro de identidad/dirección/nombres y rutas. Su XML distingue clave, dirección y ruta efectiva/configurada; no consulta ni muta y nulo/no soportado no se convierte en entrante."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs:MiApp.Services.Service.Radicacion.Tramite.Errors.ErroresAltaRadicacion.CrearFalloInesperadoRegistro`1(:string,:string,:Exception)",
+      "sourceHash": "9b845012516a1dfb982ee01e90dd62f8f85c0288c0adc860e6bb915e1b3f9e34",
+      "status": "passed",
+      "explanation": "Reutiliza el clasificador permitido existente. Mantiene mensaje funcional del llamador y publica Code/UserMessage/requestId y metadata controlada, sin serializar causa ni textos del proveedor."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.IRadicacionPendienteEstadoActivoService.SolicitaEstadoActivo`0(:int,:string,:string?,:string?)",
+      "sourceHash": "eee031bfc905f56f9f82262e7f96d44a07da59a682fac1c2e681103a6513b076",
+      "status": "passed",
+      "explanation": "La firma pública existente consulta o resuelve el estado 0 por plantilla y radicador. El XML distingue ausencia de activo y fallo; la respuesta mantiene correlación y el ID concreto proviene de la FK persistida. Se conserva su nombre para consumidores existentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.SolicitaEstadoActivo`0(:int,:string,:string?,:string?)",
+      "sourceHash": "606dfcdd40f1402a3cffaca3063d1b8c902442ff79825931377ef0a0c6f2a8a9",
+      "status": "passed",
+      "explanation": "La firma pública existente consulta o resuelve el estado 0 por plantilla y radicador. El XML distingue ausencia de activo y fallo; la respuesta mantiene correlación y el ID concreto proviene de la FK persistida. Se conserva su nombre para consumidores existentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.RegistrarResultadoEstadoActivo`0(:string,:int,:long,:string?,:string)",
+      "sourceHash": "fca759ec2f47b9957ac018f961159a6e4a5410eb518133dda34aaaec200c3ab6",
+      "status": "passed",
+      "explanation": "El nombre describe el registro operativo de la consulta. Los parámetros y plantilla estructurada incluyen etapa, operación, correlación, duración, actor y resultado; no se registran excepciones ni documentos."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.AgregarDiagnosticoEstadoActivo`0(:AppResponses<RadicacionPendienteEstadoActivoDto>,:DatabaseOperationDiagnostics)",
+      "sourceHash": "932b4c0c444aa90c5c743c9be9d274a1276eb9bde8738a9862b69a87e763c727",
+      "status": "passed",
+      "explanation": "Adjunta sólo descriptores permitidos según la causa interna o ausencia de causa. Conserva respuesta/código/mensaje/status existentes y no publica la excepción capturada."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.MapearEstadoActivoDocumental`0(:RadicacionPendienteEstadoActivoRow,:int?)",
+      "sourceHash": "64deb5a54c3626f5f101269a898cf3d1474895d1cdd1f0f68a6297d1ca5f2216",
+      "status": "passed",
+      "explanation": "Mantiene campos e indicadores del activo autorizado y delega en el mapper común con ID/dirección persistidos. La ruta efectiva no se sustituye por la configurada."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.CrearValidacionEstadoActivo`0(:string,:string,:string)",
+      "sourceHash": "2eca90daa71882c8ea738777bdf119ea7056044e43ceee9f35288c8a9633e2bb",
+      "status": "passed",
+      "explanation": "Construye el rechazo funcional compatible con campo permitido y correlación; el nombre y XML expresan que valida sin mutación."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.CrearFalloEstadoActivo`0(:string,:string,:string,:string,:object[]?)",
+      "sourceHash": "4fae7e723b1c506840a77056c479126465a1ac9597c449ce8d7d5228b2382377",
+      "status": "passed",
+      "explanation": "Mantiene código/mensaje/requestId y normaliza errores delegados. El diagnóstico inicial describe validación y se sustituye por el diagnóstico de causa cuando corresponde."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.NormalizarErroresEstadoActivo`0(:object[],:string,:string)",
+      "sourceHash": "fa286a31ab3378f9a531818ed14724c34f1149764cd119e9f1bdcaa41d509056",
+      "status": "passed",
+      "explanation": "Usa listas permitidas para códigos y campos y texto funcional del llamador. No concatena ni trunca datos del proveedor; así se evita fuga incluso con prefijos largos y UserMessage malicioso."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+      "sourceHash": "1a6c017bc8ad20a583a286e0697e6e20ca5659dce88637b61358d0ff5d58526a",
+      "status": "passed",
+      "explanation": "El servicio conserva validaciones, persistencia, Workflow directo y fallo parcial existentes. Sólo después de confirmar el recorrido documental completa contexto; el catch inesperado usa descriptores seguros y el mensaje previo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CrearValidacionActividadInicialWorkflow`0(:int,:int)",
+      "sourceHash": "b436f964cdb156052a506cbdd84c268c767f4623b4a879cc4ae623e24bb4a6cb",
+      "status": "passed",
+      "explanation": "Rechaza antes de persistir un flujo sin actividad inicial. Conserva el texto funcional y HTTP 400; añade código estable/UserMessage y metadata controlada con RequestId, actor y duración. Nombre español, XML y parámetros describen su efecto y ausencia de escrituras."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.CompletarContextoDocumentalAltaConfirmada`0(:RegistrarRadicacionEntranteResponseDto,:int,:long?,:int?)",
+      "sourceHash": "954e5d1ca9212972d82a4df8e930aa06df19466ae121bf5372875f7df6bd3d6b",
+      "status": "passed",
+      "explanation": "Opera únicamente sobre modalidades 2/3 con estado 0 y snapshot tipado confirmado. Aplica el mapper común, acredita tarea/ruta cuando existen y conserva modalidad 1 sin contexto RADICACION inventado."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomarRadicadoPendienteConValidacionesAsync`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "642bf7e26517386b990771f4f61aa587b5a072511cf77f6c31b8ac98e5218b8f",
+      "status": "passed",
+      "explanation": "Mantiene propiedad, plantilla, exclusión de activo y transición estricta. Tras confirmar la toma llama a la respuesta descriptiva nueva; la identidad del contexto usa IdTipoDocEntrante y no la clasificación."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.CrearRespuestaTomaConfirmada`0(:TomarRadicadoPendienteRegistroRow,:long?,:bool,:long,:string)",
+      "sourceHash": "6cfa795a842a326795dfe5ef84103ec09e80fb285793fe3cb7b58939ca61c3a2",
+      "status": "passed",
+      "explanation": "La respuesta se construye tras confirmar 1 a 0, mantiene metadata/campos anteriores y usa el mapper común con dirección y clave persistidas; no fabrica tarea en soporte."
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/Tramite/RadicacionController.cs:DocuArchi.Api.Controllers.Radicacion.Tramite.RadicacionController.RadicacionController.ctor(:IClaimValidationService,:IRegistrarRadicacionEntranteService,:IValidarRadicacionEntranteService,:IFlujoInicialRadicacionService,:IIpHelper,:ILogger<RadicacionController>?)",
+      "sourceHash": "19ef2a5ba3c9c223658be808c31ebdf3ce266f8dfcb5c587ee4106c382a9b1a8",
+      "status": "passed",
+      "explanation": "El constructor conserva sus dependencias anteriores y añade ILogger opcional con NullLogger compatible. El XML corresponde a todos los parámetros; no añade registros individuales en Program.cs."
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/Tramite/RadicacionController.cs:DocuArchi.Api.Controllers.Radicacion.Tramite.RadicacionController.RegistrarEntrante`0(:RegistrarRadicacionEntranteRequestDto,:int)",
+      "sourceHash": "2dc0fbe0089718d375c38af525efab35371cdc1e1141d43b1f4d2fcfac69bf50",
+      "status": "passed",
+      "explanation": "La acción conserva ruta, claims, delegación y 200/400/500. Su catch mantiene el mensaje funcional previo y publica diagnóstico seguro y correlación estructurada, sin ex.Message crudo.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre de contrato público existente consumido por interfaces, controladores/servicios y pruebas del módulo. Se conserva para evitar un renombrado de consumidores fuera de SCRUM-490; el XML y la revisión semántica sí se exigen. Las funciones asíncronas nuevas incorporan Async."
+      }
+    }
+  ]
+}

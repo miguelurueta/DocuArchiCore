@@ -1,3 +1,4 @@
+using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.DTOs.DTOs.Errors;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestorDocumental.usuario;
@@ -13,7 +14,7 @@ using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
 
-public sealed class RadicacionPendienteEstadoActivoServiceTests
+public sealed partial class RadicacionPendienteEstadoActivoServiceTests
 {
     [Fact]
     public async Task SolicitaEstadoActivo_CuandoHayActivo_RetornaRutaWorkflowRaizYAliasLegado()
@@ -306,7 +307,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         Assert.Contains("requestId=req-4", result.message);
         Assert.Equal("ERROR", result.meta!.Status);
         var error = Assert.IsType<AppError>(Assert.Single(result.errors!));
-        Assert.Equal("Error sanitizado", error.Message);
+        Assert.Equal("No fue posible consultar el tramite activo de radicacion.", error.Message);
         Assert.Equal("RADICACION_ACTIVO_REPOSITORY_ERROR", error.Code);
         Assert.NotNull(error.UserMessage);
     }
@@ -320,7 +321,7 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
 
         Assert.False(result.success);
         Assert.Contains(result.errors!.OfType<AppError>(), e => e.Field == "usuarioGestion.data.Relacion_Id_Usuario_Radicacion");
-        remitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"), Times.Once);
+        remitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()), Times.Once);
         plantillaRepo.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
         estadoRepo.Verify(
             r => r.SolicitaEstadoActivo(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()),
@@ -332,7 +333,8 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         out Mock<ISystemPlantillaRadicadoR> plantillaRepo,
         out Mock<IRadicacionPendienteEstadoActivoRepository> estadoRepo,
         out Mock<IWorkflowRouteLookupService> workflowRouteService,
-        int idUsuarioRadicacion = 55)
+        int idUsuarioRadicacion = 55,
+        Microsoft.Extensions.Logging.ILogger<RadicacionPendienteEstadoActivoService>? logger = null)
     {
         remitRepo = new Mock<IRemitDestInternoR>();
         plantillaRepo = new Mock<ISystemPlantillaRadicadoR>();
@@ -340,10 +342,10 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
         workflowRouteService = new Mock<IWorkflowRouteLookupService>();
 
         remitRepo
-            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(BuildUsuarioGestionResponse(idUsuarioRadicacion));
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -361,7 +363,8 @@ public sealed class RadicacionPendienteEstadoActivoServiceTests
             remitRepo.Object,
             plantillaRepo.Object,
             estadoRepo.Object,
-            workflowRouteService.Object);
+            workflowRouteService.Object,
+            logger);
     }
 
     private static AppResponses<RemitDestInterno> BuildUsuarioGestionResponse(int idUsuarioRadicacion) =>

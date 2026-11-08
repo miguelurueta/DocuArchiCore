@@ -1,0 +1,19 @@
+{
+    "productionSourceChanged":  false,
+    "checksDisabled":  false,
+    "repository":  "MiApp.DTOs",
+    "after":  "global-json-file: DocuArchiCore/global.json",
+    "before":  "dotnet-version: 10.0.302",
+    "updatedAtUtc":  "2026-11-08T01:39:48.5832044Z",
+    "priorFailedRun":  "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/42433866786",
+    "sameConfigurationAs":  [
+                                "MiApp.Repository",
+                                "MiApp.Services",
+                                "DocuArchi.Api"
+                            ],
+    "isolatedCloneUpdatedByFastForward":  true,
+    "reason":  "CI: global.json exige 10.0.401 y rollForward=disable; runner instalaba 10.0.302",
+    "jobsAdded":  0,
+    "commit":  "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
+    "workflow":  ".github/workflows/multirepo-backend-build.yml"
+}

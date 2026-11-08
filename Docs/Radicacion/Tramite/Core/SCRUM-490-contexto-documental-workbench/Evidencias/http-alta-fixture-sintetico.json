@@ -1,0 +1,39 @@
+{
+  "environment": "Production",
+  "dependencies": "simulated",
+  "response": {
+    "success": true,
+    "message": "",
+    "data": {
+      "ConsecutivoRadicado": "RAD-TEST-1",
+      "ReturnRegistraRadicacion": {
+        "ConsecutivoRadicado": "RAD-TEST-1",
+        "IdRadicado": 77,
+        "IdEstadoRadicado": 444
+      },
+      "EstadoAsignacion": "Registrado",
+      "Alertas": [],
+      "MetadataOperativa": {},
+      "ContextoDocumental": {
+        "IdGabinete": 7,
+        "NombreGabinete": null,
+        "IdTipoTramite": 302,
+        "TipoPlantillaTramite": "RADICACION ENTRANTE",
+        "NombreTramite": "Tr\u00E1mite propio",
+        "UtilEstadoPendienteRad": false,
+        "IdRutaWorkflow": null,
+        "IdRutaWorkflowConfigurada": 9
+      },
+      "PlantillaId": 100,
+      "TipoPlantillaId": 1,
+      "EstadoActual": 0,
+      "IdTareaWorkflow": null,
+      "IdRutaWorkflow": null,
+      "RequiereGestionDocumental": true,
+      "TieneTramiteDocumentalActivoEstado0": true,
+      "DestinoPostRegistro": "documentos"
+    },
+    "meta": null,
+    "errors": null
+  }
+}

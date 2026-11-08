@@ -1,0 +1,102 @@
+{
+  "capturedAtUtc": "2026-11-07T19:30:14.014393+00:00",
+  "runs": [
+    {
+      "run": "scrum490-backend-final",
+      "counters": {
+        "total": "279",
+        "executed": "278",
+        "passed": "278",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "run": "scrum490-capturas-http",
+      "counters": {
+        "total": "14",
+        "executed": "14",
+        "passed": "14",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "run": "scrum490-diagnostico-regresion",
+      "counters": {
+        "total": "9",
+        "executed": "9",
+        "passed": "9",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "run": "scrum490-limite-commit",
+      "counters": {
+        "total": "24",
+        "executed": "24",
+        "passed": "24",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    }
+  ],
+  "backendTestCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=\"D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces\" -p:WarningLevel=0 --filter \"FullyQualifiedName~ContextoWorkbench|FullyQualifiedName~RadicacionPendienteEstadoActivo|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TomarRadicadoPendienteRepositoryTests\" --logger \"trx;LogFileName=scrum490-backend-final.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+  "backendRunner": ".tmp/scrum490-ejecutar-mysql.cjs",
+  "environment": "SCRUM485_LOCAL_MYSQL_CONNECTION_STRING suministrado privadamente; valor excluido de esta evidencia.",
+  "diagnosticCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum490-workspaces --filter \"FullyQualifiedName~TomarRadicadoPendienteHostingTests|FullyQualifiedName~TomarRadicadoPendienteModuleTests|FullyQualifiedName~TomarRadicadoPendienteWorkflowProvisionerTests|FullyQualifiedName~TomarRadicadoPendienteControllerDiagnosticTests\" --logger \"trx;LogFileName=scrum490-diagnostico-regresion.trx\" --results-directory .tmp/scrum490-resultados --verbosity quiet",
+  "reconstructCommand": "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -NonInteractive",
+  "reconstructCwd": ".tmp/scrum490-workspaces/DocuArchiCore",
+  "inventoryCommand": "npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope radicacion --format json",
+  "notExecuted": [
+    "Ciclo E2E operativo con documento propio y fixture autorizado",
+    "Aceptación UI FE-01",
+    "Publicación funcional/merge"
+  ],
+  "commitTestCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore -p:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum490-workspaces -p:WarningLevel=0 --filter FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests --logger trx;LogFileName=scrum490-limite-commit.trx --results-directory .tmp/scrum490-resultados --verbosity quiet"
+}

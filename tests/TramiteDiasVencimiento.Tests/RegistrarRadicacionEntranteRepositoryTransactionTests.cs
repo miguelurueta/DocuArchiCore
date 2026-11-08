@@ -216,6 +216,25 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
     }
 
     [Fact]
+    public async Task RegistrarRadicacionEntranteAsync_CuandoFallaCommit_NoDevuelveContextoComoAltaConfirmada()
+    {
+        var factory = new FakeDbConnectionFactory { FailOnStep = "COMMIT" };
+        var repository = new RegistrarRadicacionEntranteRepository(factory);
+        var tipoDoc = BuildTipoDocEntrante(302, 100);
+        tipoDoc.util_tipo_modulo_envio = 2;
+
+        var result = await repository.RegistrarRadicacionEntranteAsync(
+            BuildRequest("ENTRANTE"), 55, 10, "DA", "127.0.0.1", 1,
+            "RADICACION", BuildPlantilla(100), [], BuildBackendParams(), tipoDoc);
+
+        Assert.False(result.success);
+        Assert.Null(result.data);
+        Assert.Contains("Q08", factory.LastConnection!.ExecutedSteps);
+        Assert.False(factory.LastConnection.LastTransaction!.Committed);
+        Assert.True(factory.LastConnection.LastTransaction.RolledBack);
+    }
+
+    [Fact]
     public async Task RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09()
     {
         var factory = new FakeDbConnectionFactory();
@@ -295,6 +314,10 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Equal(1, result.data!.ReturnRegistraRadicacion.IdEstadoRadicado);
         Assert.Equal(1, Assert.IsType<int>(result.data.MetadataOperativa["idEstadoRadicado"]!));
         Assert.Equal(1, factory.LastConnection.LastCommandParameters["tipo_plantilla_radicado"]);
+        Assert.True(factory.LastConnection.LastTransaction!.Committed);
+        Assert.Equal(302, result.data.ContextoDocumental!.IdTipoTramite);
+        Assert.Equal(1, result.data.TipoPlantillaId);
+        Assert.Equal(0, result.data.EstadoActual);
     }
 
     [Fact]
@@ -536,7 +559,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
 
         protected override DbTransaction BeginDbTransaction(IsolationLevel isolationLevel)
         {
-            LastTransaction = new FakeDbTransaction(this);
+            LastTransaction = new FakeDbTransaction(this, _failOnStep == "COMMIT");
             return LastTransaction;
         }
 
@@ -549,10 +572,12 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
     private sealed class FakeDbTransaction : DbTransaction
     {
         private readonly DbConnection _connection;
+        private readonly bool _fallarCommit;
 
-        public FakeDbTransaction(DbConnection connection)
+        public FakeDbTransaction(DbConnection connection, bool fallarCommit)
         {
             _connection = connection;
+            _fallarCommit = fallarCommit;
         }
 
         public bool Committed { get; private set; }
@@ -561,7 +586,11 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         public override IsolationLevel IsolationLevel => IsolationLevel.ReadCommitted;
         protected override DbConnection DbConnection => _connection;
 
-        public override void Commit() => Committed = true;
+        public override void Commit()
+        {
+            if (_fallarCommit) throw new InvalidOperationException("Fallo de commit del fixture sintético.");
+            Committed = true;
+        }
         public override void Rollback() => RolledBack = true;
     }
 

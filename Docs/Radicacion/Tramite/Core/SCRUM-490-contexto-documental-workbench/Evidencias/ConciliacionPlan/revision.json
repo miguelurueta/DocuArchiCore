@@ -1,0 +1,134 @@
+{
+  "capturedAtUtc": "2026-11-07T23:28:42.958Z",
+  "issue": "SCRUM-490",
+  "applied": false,
+  "bootstrapSha256": "a3f500b229cfb6b0bba44507ebd25e390b4c17427e6082de62b0d4cb5818916f",
+  "identityPreserved": true,
+  "evidence": {
+    "checked": 33,
+    "mismatches": 0
+  },
+  "commits": [
+    {
+      "repository": "DocuArchiCore",
+      "expected": "1bbe9edc188c9d7793f1c68747776c231fb57aa1",
+      "actual": "1bbe9edc188c9d7793f1c68747776c231fb57aa1"
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "expected": "9fca220fa1214c27dad155313beeab245b40df29",
+      "actual": "9fca220fa1214c27dad155313beeab245b40df29"
+    },
+    {
+      "repository": "DocuArchiCore.Abstractions",
+      "expected": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "actual": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "expected": "990452502d1bae180d0f0b19b103a053028bb820",
+      "actual": "990452502d1bae180d0f0b19b103a053028bb820"
+    },
+    {
+      "repository": "MiApp.Models",
+      "expected": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "actual": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "repository": "MiApp.Repository",
+      "expected": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+      "actual": "1eead0dd46a16b5357b65e385d6c94945a9ffad0"
+    },
+    {
+      "repository": "MiApp.Services",
+      "expected": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+      "actual": "c2a9fb14fb1521f4636d073604aeaa67e004369f"
+    }
+  ],
+  "changes": [
+    {
+      "repository": "MiApp.DTOs",
+      "before": {
+        "impactType": "traceability_only",
+        "dependsOn": [],
+        "validationMode": "not_required"
+      },
+      "after": {
+        "impactType": "implementation_required",
+        "dependsOn": [],
+        "validationMode": "repo_build"
+      }
+    },
+    {
+      "repository": "MiApp.Repository",
+      "before": {
+        "impactType": "traceability_only",
+        "dependsOn": [],
+        "validationMode": "not_required"
+      },
+      "after": {
+        "impactType": "implementation_required",
+        "dependsOn": [
+          "MiApp.DTOs"
+        ],
+        "validationMode": "repo_build"
+      }
+    },
+    {
+      "repository": "MiApp.Services",
+      "before": {
+        "impactType": "traceability_only",
+        "dependsOn": [],
+        "validationMode": "not_required"
+      },
+      "after": {
+        "impactType": "implementation_required",
+        "dependsOn": [
+          "MiApp.DTOs",
+          "MiApp.Repository"
+        ],
+        "validationMode": "repo_build"
+      }
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "before": {
+        "impactType": "traceability_only",
+        "dependsOn": [],
+        "validationMode": "not_required"
+      },
+      "after": {
+        "impactType": "implementation_required",
+        "dependsOn": [
+          "MiApp.Services"
+        ],
+        "validationMode": "repo_build"
+      }
+    },
+    {
+      "repository": "DocuArchiCore",
+      "before": {
+        "impactType": "implementation_required",
+        "dependsOn": [],
+        "validationMode": "not_required"
+      },
+      "after": {
+        "impactType": "implementation_required",
+        "dependsOn": [
+          "MiApp.DTOs",
+          "MiApp.Repository",
+          "MiApp.Services",
+          "DocuArchi.Api"
+        ],
+        "validationMode": "full_reconstruct"
+      }
+    }
+  ],
+  "pending": [
+    "Autorizar adopción explícita frente al plan inicial inmutable",
+    "Conciliar narrativa de sync/design y conservar antecedente",
+    "Revisión arquitectónica y OpenSpec, sin aprobaciones anticipadas",
+    "Publicación oficial y comprobación de PRs/checks",
+    "Integración de fuentes antes de despliegue o validación UI"
+  ]
+}

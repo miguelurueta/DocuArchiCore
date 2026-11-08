@@ -1,0 +1,69 @@
+{
+  "scenario": "invalid-flow-contract",
+  "status": "passed",
+  "environment": "Production",
+  "checks": [
+    {
+      "id": "ACTOR_AUTENTICADO_ESPERADO",
+      "status": "passed"
+    },
+    {
+      "id": "TRAMITE_BACKEND_UNICO",
+      "status": "passed"
+    },
+    {
+      "id": "FLUJO_INEXISTENTE_CONFIRMADO",
+      "status": "passed"
+    },
+    {
+      "id": "SIN_ALTA_PREVIA_DE_LA_INTENCION",
+      "status": "passed"
+    },
+    {
+      "id": "HTTP_400_VALIDACION_FLUJO",
+      "status": "passed",
+      "detail": {
+        "actual": 400
+      }
+    },
+    {
+      "id": "CODIGO_PUBLICO_ESTABLE",
+      "status": "passed"
+    },
+    {
+      "id": "USERMESSAGE_Y_MESSAGE_COMPATIBLES",
+      "status": "passed"
+    },
+    {
+      "id": "DIAGNOSTICO_VALIDACION_DISPONIBLE",
+      "status": "passed"
+    },
+    {
+      "id": "CORRELACION_HTTP_DISPONIBLE",
+      "status": "passed"
+    },
+    {
+      "id": "SIN_ALTA_NI_CAMBIO_DE_ACTIVO",
+      "status": "passed"
+    }
+  ],
+  "http": [
+    {
+      "label": "alta-flujo-inexistente",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "status": 400,
+      "durationMs": 214,
+      "capturedAtUtc": "2026-11-07T20:33:07.986Z",
+      "bodyFile": "alta-flujo-inexistente-body.json",
+      "bodySha256": "a566f31cd8e46cad42687560ee1e4858f51e767a28d9bb35a37150b1038d097f",
+      "contentType": "application/json; charset=utf-8"
+    }
+  ],
+  "created": [],
+  "intent": "SCRUM490-invalid-flow-contract-4ff1fd58-9f7",
+  "authorizedBy": "Usuario: continua con todas las pruebas necesarias una a una memuestras los resultados",
+  "harnessSha256": "fa31af28120dfa679105b32114cbed0c2998f93604aadcc1260898943f8f5371",
+  "apiAssemblySha256": "d9d39e9996a17fd8e885c4e18dfe7ad4afc0530e162ed0d883156544f0f16aa1",
+  "completedAtUtc": "2026-11-07T20:33:29.328Z"
+}

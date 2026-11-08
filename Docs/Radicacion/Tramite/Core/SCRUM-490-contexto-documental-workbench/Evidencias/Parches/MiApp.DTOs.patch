@@ -1,0 +1,33 @@
+diff --git a/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs b/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs
+index 5d3cdea..3f8f973 100644
+--- a/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs
++++ b/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs
+@@ -26,6 +26,7 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
+     {
+         public long? IdGabinete { get; set; }
+         public string? NombreGabinete { get; set; }
++        /// <summary>Clave concreta del trámite en el catálogo de su dirección; nunca la clasificación tipo_tramite ni el ID de tipología.</summary>
+         public long? IdTipoTramite { get; set; }
+         public string? TipoPlantillaTramite { get; set; }
+         public string? NombreTramite { get; set; }
+diff --git a/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs b/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs
+index 0754351..b36967f 100644
+--- a/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs
++++ b/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs
+@@ -85,6 +85,16 @@ namespace MiApp.DTOs.DTOs.Radicacion.Tramite
+         public string EstadoAsignacion { get; set; } = "Registrado";
+         public List<string> Alertas { get; set; } = [];
+         public Dictionary<string, object?> MetadataOperativa { get; set; } = [];
++        /// <summary>Contexto acreditado del documento registrado; no representa la clasificación ni una tipología seleccionada.</summary>
++        public RadicacionPendienteContextoDocumentalDto? ContextoDocumental { get; set; }
++        public int? PlantillaId { get; set; }
++        public int? TipoPlantillaId { get; set; }
++        public int? EstadoActual { get; set; }
++        public long? IdTareaWorkflow { get; set; }
++        public int? IdRutaWorkflow { get; set; }
++        public bool RequiereGestionDocumental { get; set; }
++        public bool TieneTramiteDocumentalActivoEstado0 { get; set; }
++        public string DestinoPostRegistro { get; set; } = "resumen";
+     }
+ 
+     public sealed class ReturnRegistraRadicacionDto

@@ -1,0 +1,83 @@
+{
+  "sourceTrx": {
+    "path": ".tmp/scrum490-resultados/scrum490-capturas-http.trx",
+    "sha256": "8e483a9ff43b2bc63af98374a07b4192905d159563c971c5fade1a48ba082a5b"
+  },
+  "counters": {
+    "total": "14",
+    "executed": "14",
+    "passed": "14",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "results": [
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ContextoWorkbench_AltaHttpProductionConservaIdentidadPersistidaSinFabricarWorkflow(direccion: 1, esperada: \"RADICACION ENTRANTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ContextoWorkbench_AltaHttpProductionConservaIdentidadPersistidaSinFabricarWorkflow(direccion: 2, esperada: \"RADICACION SALIENTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ContextoWorkbench_TomaHttpProductionUsaClaveConcretaSeparadaDeClasificacion(id: 37, direccion: 99, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests.ContextoWorkbench_ActivoHttpProductionConservaClaveConcretaYDireccion(id: 37, direccion: null, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ContextoWorkbench_TomaHttpProductionUsaClaveConcretaSeparadaDeClasificacion(id: 37, direccion: 1, esperada: \"RADICACION ENTRANTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests.ContextoWorkbench_ActivoHttpProductionConservaClaveConcretaYDireccion(id: 37, direccion: 1, esperada: \"RADICACION ENTRANTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests.ContextoWorkbench_ActivoHttpProductionConservaClaveConcretaYDireccion(id: 38, direccion: 1, esperada: \"RADICACION ENTRANTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ContextoWorkbench_AltaHttpProductionConservaIdentidadPersistidaSinFabricarWorkflow(direccion: null, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.ContextoWorkbench_AltaHttpProductionConservaIdentidadPersistidaSinFabricarWorkflow(direccion: 99, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests.ContextoWorkbench_ActivoHttpProductionConservaClaveConcretaYDireccion(id: 37, direccion: 99, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ContextoWorkbench_TomaHttpProductionUsaClaveConcretaSeparadaDeClasificacion(id: 37, direccion: 2, esperada: \"RADICACION SALIENTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ContextoWorkbench_TomaHttpProductionUsaClaveConcretaSeparadaDeClasificacion(id: 37, direccion: null, esperada: null)",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests.ContextoWorkbench_TomaHttpProductionUsaClaveConcretaSeparadaDeClasificacion(id: 38, direccion: 1, esperada: \"RADICACION ENTRANTE\")",
+      "outcome": "Passed"
+    },
+    {
+      "test": "TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests.ContextoWorkbench_ActivoHttpProductionConservaClaveConcretaYDireccion(id: 37, direccion: 2, esperada: \"RADICACION SALIENTE\")",
+      "outcome": "Passed"
+    }
+  ],
+  "scope": "Backend aislado; HTTP Kestrel Production con dependencias simuladas y MySQL sobre esquemas sintéticos propios. Sin aceptación UI ni mutación E2E de datos operativos."
+}

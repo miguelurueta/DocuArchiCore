@@ -1,0 +1,78 @@
+{
+  "scope": "Comparación de capturas GET previas, sin nuevas peticiones ni mutaciones",
+  "radicado": "2600466700143",
+  "captures": [
+    {
+      "environment": "IIS publicado",
+      "http": {
+        "method": "GET",
+        "route": "/api/radicacion/pendientes/estado-activo",
+        "status": 200,
+        "capturedAtUtc": "2026-11-07T21:23:57.855Z",
+        "bodySha256": "2f178ffe6c7c2ed025d6633485046c978f6c7ee4b8783dc8cf75ba5ec8bec95b"
+      },
+      "selectedResponseFields": {
+        "IdEstadoRadicado": 314,
+        "IdRadicado": 1036,
+        "ConsecutivoRadicado": "2600466700143",
+        "IdTareaWorkflow": 1127,
+        "ContextoDocumental": {
+          "IdGabinete": 0,
+          "NombreGabinete": "CONTABIL",
+          "IdTipoTramite": 1,
+          "NombreTramite": "FACTURA CONTRATACION SERVICIO",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": 9,
+          "IdRutaWorkflowConfigurada": 9
+        }
+      },
+      "catalogHttp": {
+        "method": "GET",
+        "route": "/api/gestor-documental/tipologias-documentales?versionContrato=2&contexto=RADICACION&idTipoTramite=298&tipoPlantillaTramite=RADICACION%20ENTRANTE",
+        "status": 200,
+        "capturedAtUtc": "2026-11-07T21:23:57.901Z",
+        "bodySha256": "1217d702664f485bd859544c54e10fae0cf674027a59e64e9185b526fc5e7500"
+      },
+      "typologiesCount": 15
+    },
+    {
+      "environment": "API corregida aislada",
+      "http": {
+        "method": "GET",
+        "route": "/api/radicacion/pendientes/estado-activo",
+        "status": 200,
+        "capturedAtUtc": "2026-11-07T21:25:43.280Z",
+        "bodySha256": "33512294912f67f8e9d9a6a11ce9f10596fad81a5fffa572205adb83245bfeae"
+      },
+      "selectedResponseFields": {
+        "IdEstadoRadicado": 314,
+        "IdRadicado": 1036,
+        "ConsecutivoRadicado": "2600466700143",
+        "IdTareaWorkflow": 1127,
+        "ContextoDocumental": {
+          "IdGabinete": 0,
+          "NombreGabinete": "CONTABIL",
+          "IdTipoTramite": 298,
+          "TipoPlantillaTramite": "RADICACION ENTRANTE",
+          "NombreTramite": "FACTURA CONTRATACION SERVICIO",
+          "UtilEstadoPendienteRad": true,
+          "IdRutaWorkflow": 9,
+          "IdRutaWorkflowConfigurada": 9
+        }
+      },
+      "catalogHttp": {
+        "method": "GET",
+        "route": "/api/gestor-documental/tipologias-documentales?versionContrato=2&contexto=RADICACION&idTipoTramite=298&tipoPlantillaTramite=RADICACION%20ENTRANTE",
+        "status": 200,
+        "capturedAtUtc": "2026-11-07T21:25:43.323Z",
+        "bodySha256": "ea6d11cce495b9c89fdd3c3248362c4d2575dad755c2ed4b5297e93726a66b69"
+      },
+      "typologiesCount": 15
+    }
+  ],
+  "limits": [
+    "No es captura Network del navegador del usuario",
+    "No acredita despliegue ni UI completa",
+    "Los cuerpos originales completos quedan en evidencia privada; se muestran campos seleccionados"
+  ]
+}

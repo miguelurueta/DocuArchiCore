@@ -1,0 +1,31 @@
+{
+  "run": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/42433866786",
+  "head": "f24e4d8d9aaced1427a2e36448e95a63781130ff",
+  "conclusion": "failure",
+  "stage": "Reconstruct multi-repo workspace",
+  "bootstrapStatus": "FAIL",
+  "bootstrapErrors": [
+    {
+      "severity": "error",
+      "code": "restore_failed",
+      "message": "dotnet restore failed.",
+      "path": "DocuArchiCore/DocuArchiCore.sln"
+    }
+  ],
+  "restoreExitCode": -2147450725,
+  "requestedSdk": "10.0.401",
+  "workflowInstalledSdk": "10.0.302",
+  "sdkRollForward": "disable",
+  "doctorErrors": [
+    {
+      "severity": "error",
+      "code": "project_reference_evaluation_failed",
+      "message": "Could not evaluate project references with MSBuild. Run dotnet msbuild with -getItem:ProjectReference for this project.",
+      "path": "DocuArchiCore/DocuArchiCore.csproj"
+    }
+  ],
+  "buildExecuted": false,
+  "testsExecuted": false,
+  "rawReportsPrivate": ".tmp/scrum490-ci/dto-214",
+  "sourceReportSha256": "c20b5bcf4b8e4dfaa72630d5f0a1d4c94b2f447ce2246e22af2eb13807067fa2"
+}

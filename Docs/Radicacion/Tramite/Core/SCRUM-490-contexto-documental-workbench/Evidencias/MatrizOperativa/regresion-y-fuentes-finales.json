@@ -1,0 +1,59 @@
+{
+  "updatedAtUtc": "2026-11-07T20:38:51.082323+00:00",
+  "cases": 8,
+  "checks": 140,
+  "functionalRequests": 32,
+  "httpStatusCounts": {
+    "200": 29,
+    "400": 3
+  },
+  "servicesCommitBeforeErrorCorrection": "6257573caf31c94fed496e88cd6106fb186a647e",
+  "servicesCommitAfterErrorCorrection": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+  "correctionScope": "Sólo la respuesta del flujo sin actividad inicial: mantiene 400/message y añade campos públicos/diagnóstico/log seguro. Casos positivos operativos anteriores conservados; nueva intención de rechazo y regresión amplia ejecutadas con la corrección.",
+  "finalRegression": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-backend-final-corregido.json",
+    "sha256": "b370a4e92df0d6b85000c81040128d1556e6b403a8cb2314be2105f17468dd37"
+  },
+  "httpContract": {
+    "path": "Docs/Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/Evidencias/scrum490-flujo-sin-inicio-http.json",
+    "sha256": "1645ed000005634d2f56af49d52f1f75d46c258fcfb679c2d8768020753cd189"
+  },
+  "runnerCommand": "node .tmp/scrum490-ejecutar-mysql-corregido.cjs",
+  "dotnetFilter": "ContextoWorkbench|RadicacionPendienteEstadoActivo|TomarRadicadoPendienteServiceTests|RegistrarRadicacionEntranteServiceTests|RegistrarRadicacionEntranteRepositoryTransactionTests|TomarRadicadoPendienteRepositoryTests",
+  "sourceEvidence": [
+    {
+      "path": "Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js",
+      "sha256": "fa31af28120dfa679105b32114cbed0c2998f93604aadcc1260898943f8f5371"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/ContextoDocumentalWorkbenchHttpTests.cs",
+      "sha256": "b34a9dc295484e3f3f8a472c6b043fcdb3aa09cac71672205d2643d9b29c5669"
+    },
+    {
+      "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs",
+      "sha256": "cbe9e4af1f22668e7fb481150cce4c9000db493171790468fada5c9344f9854b"
+    },
+    {
+      "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+      "sha256": "40a3b96f9d125af526ec06f10824b162740ab05ac8a8a3b63ddf9b86bcc4dc54"
+    },
+    {
+      "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+      "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
+    },
+    {
+      "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "8d5640dea04b39d282f38ad0e36a0cae0aebe47aa1b64525c69e2504dff6894c"
+    },
+    {
+      "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "0b6865e4521a8df61dbc3201a621747805186c33d9ee7933ac6823eed4666bb6"
+    }
+  ],
+  "limits": [
+    "No se ejecutó UI React ni se avanzaron las actividades del flujo completo.",
+    "La descarga del PDF sí fue real y coincide byte a byte.",
+    "Los fixtures propios documentales se conservan en estado pendiente 1; Workflow directo conserva su tarea y ninguna fila DA.",
+    "No se repitieron las altas positivas después de la corrección focal; su compatibilidad fue revisada por diff y regresión automatizada final."
+  ]
+}

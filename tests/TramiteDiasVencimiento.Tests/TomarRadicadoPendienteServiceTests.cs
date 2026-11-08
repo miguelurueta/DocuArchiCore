@@ -47,6 +47,8 @@ public sealed partial class TomarRadicadoPendienteServiceTests
         Assert.Equal("documentos", result.data.DestinoPostRegistro);
         Assert.True(result.data.TieneTramiteDocumentalActivoEstado0);
         Assert.Equal("req-1", result.data.MetadataOperativa.RequestId);
+        Assert.Equal(37, result.data.ContextoDocumental!.IdTipoTramite);
+        Assert.Equal("RADICACION ENTRANTE", result.data.ContextoDocumental.TipoPlantillaTramite);
     }
 
     [Fact]
@@ -225,6 +227,8 @@ public sealed partial class TomarRadicadoPendienteServiceTests
                     IdGabinete = 7,
                     NombreGabinete = "GAB",
                     IdTipoTramite = 3,
+                    IdTipoDocEntrante = 37,
+                    TipoPlantillaRadicado = 1,
                     NombreTramite = "Tramite",
                     UtilEstadoPendienteRad = 1
                 },

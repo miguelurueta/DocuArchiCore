@@ -1,0 +1,306 @@
+{
+  "capturedAtUtc": "2026-11-07T19:30:14.014393+00:00",
+  "repositories": [
+    {
+      "repository": "DocuArchiCore",
+      "checkout": ".tmp/scrum490-workspaces/DocuArchiCore",
+      "baseCommit": "68db2006f7ab4b224cfefaf6bb0a85b9f417192d",
+      "commit": "1bbe9edc188c9d7793f1c68747776c231fb57aa1",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": [],
+      "role": "Dependencia de build aislada, producción Core sin delta. Las pruebas y documentos finales están en el checkout coordinador principal."
+    },
+    {
+      "repository": "DocuArchi.Api",
+      "checkout": ".tmp/scrum490-workspaces/DocuArchi.Api",
+      "baseCommit": "69de0bff456bc6a2a00050e10b84dbc0eaf31dcd",
+      "commit": "9fca220fa1214c27dad155313beeab245b40df29",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+          "sha256": "febc20a70e4cdde665d7a444dfc0b8b9980ef478d9be4b677c2e57c8dea419b0"
+        }
+      ]
+    },
+    {
+      "repository": "DocuArchiCore.Abstractions",
+      "checkout": ".tmp/scrum490-workspaces/DocuArchiCore.Abstractions",
+      "baseCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "commit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [
+        "?? packages.lock.baseline-backup.json",
+        "?? packages.lock.json"
+      ],
+      "files": []
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "checkout": ".tmp/scrum490-workspaces/MiApp.DTOs",
+      "baseCommit": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "commit": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.DTOs/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs",
+          "sha256": "ac19ea3275f8f1f65a9caff3641eb43dee84df0a426965a496f025b8fef2516d"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.DTOs/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs",
+          "sha256": "f299d3a71496a01889bfec5af3ab8964dea6938f9d6992523b3fdac1d4d7d958"
+        }
+      ],
+      "ciConfigurationChange": {
+        "path": ".github/workflows/multirepo-backend-build.yml",
+        "sha256": "e654bae6a00bc0e94bc1139ffd91bab8701f18dc2c013c4b9ac0ebff59d1d5b0",
+        "reason": "CI: global.json exige 10.0.401 y rollForward=disable; runner instalaba 10.0.302"
+      }
+    },
+    {
+      "repository": "MiApp.Models",
+      "checkout": ".tmp/scrum490-workspaces/MiApp.Models",
+      "baseCommit": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "commit": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": []
+    },
+    {
+      "repository": "MiApp.Repository",
+      "checkout": ".tmp/scrum490-workspaces/MiApp.Repository",
+      "baseCommit": "5e5eebb781b68871ea8c4d5a7a79a67c63803e1e",
+      "commit": "1eead0dd46a16b5357b65e385d6c94945a9ffad0",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs",
+          "sha256": "be957763691155673f4d990f6af53156227d2f414653de65c36a1a5796fcf7ea"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+          "sha256": "c1c3c5a0ed0d7b8a4de8d61d6d64baacb5b4b7dc361396f926180009255bfd8a"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+          "sha256": "9265c75072ceeee343a0532f5f7a6097167d3315aadbb57761b7d0492cfd0206"
+        }
+      ]
+    },
+    {
+      "repository": "MiApp.Services",
+      "checkout": ".tmp/scrum490-workspaces/MiApp.Services",
+      "baseCommit": "29d9bce7b440c2b153dfd7f14b3f46d405858b33",
+      "commit": "c2a9fb14fb1521f4636d073604aeaa67e004369f",
+      "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
+      "workingTreeStatus": [],
+      "files": [
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs",
+          "sha256": "cbe9e4af1f22668e7fb481150cce4c9000db493171790468fada5c9344f9854b"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+          "sha256": "40a3b96f9d125af526ec06f10824b162740ab05ac8a8a3b63ddf9b86bcc4dc54"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+          "sha256": "5c3abc0c2eb01135f3e9101bc027728ae96cb56ac4310ac0eba2121a1a69493f"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+          "sha256": "8d5640dea04b39d282f38ad0e36a0cae0aebe47aa1b64525c69e2504dff6894c"
+        },
+        {
+          "path": ".tmp/scrum490-workspaces/MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+          "sha256": "0b6865e4521a8df61dbc3201a621747805186c33d9ee7933ac6823eed4666bb6"
+        }
+      ],
+      "previousImplementationCommit": "6257573caf31c94fed496e88cd6106fb186a647e"
+    }
+  ],
+  "originalCheckouts": [
+    {
+      "repository": "DocuArchi.Api",
+      "head": "e4966c48ac128829115641b125c008ce0600d237",
+      "branchObservedAtClose": "main",
+      "sameStatusAsInitial": true,
+      "initialStatus": [
+        " M Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        " M DocuArchi.Api.csproj.user",
+        " M Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+        " M appsettings.Development.json"
+      ],
+      "finalStatus": [
+        " M Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        " M DocuArchi.Api.csproj.user",
+        " M Infrastructure/DependencyInjection/WorkflowTerminarServiceCollectionExtensions.cs",
+        " M appsettings.Development.json"
+      ],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "e4966c48ac128829115641b125c008ce0600d237",
+      "lastHeadReflogEntry": "e4966c48ac128829115641b125c008ce0600d237\tHEAD@{2026-10-28 20:28:42 -0500}\tmerge e4966c48ac128829115641b125c008ce0600d237: Fast-forward",
+      "noHeadActivitySinceTaskStart": true
+    },
+    {
+      "repository": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branchObservedAtClose": "main",
+      "sameStatusAsInitial": true,
+      "initialStatus": [],
+      "finalStatus": [],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "lastHeadReflogEntry": "d3208150e16bdebeeddbbb50b018fedd77f0fd65\tHEAD@{2026-10-16 15:45:54 -0500}\tcheckout: moving from main to main",
+      "noHeadActivitySinceTaskStart": true
+    },
+    {
+      "repository": "MiApp.DTOs",
+      "head": "373868c8d92629c67238296a0bacb7cfc364f2a6",
+      "branchObservedAtClose": "scrum-430-agente-redactor-respuesta-integracion",
+      "sameStatusAsInitial": true,
+      "initialStatus": [],
+      "finalStatus": [],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "53bc203679225026e41a078ccf72617923d12952",
+      "lastHeadReflogEntry": "373868c8d92629c67238296a0bacb7cfc364f2a6\tHEAD@{2026-10-27 10:53:25 -0500}\tcommit: feat(scrum-430): add verified historical AgentContext contract",
+      "noHeadActivitySinceTaskStart": true
+    },
+    {
+      "repository": "MiApp.Models",
+      "head": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "branchObservedAtClose": "main",
+      "sameStatusAsInitial": true,
+      "initialStatus": [
+        " M Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+        " M Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs"
+      ],
+      "finalStatus": [
+        " M Models/Workflow/Terminar/CompleteWorkflowTaskModels.cs",
+        " M Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs"
+      ],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "lastHeadReflogEntry": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf\tHEAD@{2026-10-28 20:28:34 -0500}\tmerge e4cc4bc67790b2ffdcf56565e24dad64b10a78cf: Fast-forward",
+      "noHeadActivitySinceTaskStart": true
+    },
+    {
+      "repository": "MiApp.Repository",
+      "head": "4976ad4b255550b42249c58f4b270d1a0724e281",
+      "branchObservedAtClose": "scrum-485-radicacion-coreecion-propietario-workflo",
+      "sameStatusAsInitial": true,
+      "initialStatus": [
+        " M Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        " M Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        " M Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        " M Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        " M Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        " M Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        " M Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        " M Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+        " M Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+        " M Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+        " M Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+        "?? Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "?? Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "?? Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "?? Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "?? Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+        "?? Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs"
+      ],
+      "finalStatus": [
+        " M Repositorio/GestorDocumental/Expedientes/ExpedienteRepository.cs",
+        " M Repositorio/Radicador/PlantillaRadicado/RaRadEstadosModuloRadicacionR.cs",
+        " M Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        " M Repositorio/Radicador/Tramite/RegistroEstadoIniciallBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroGeneralBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroLogRespuestalBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+        " M Repositorio/Radicador/Tramite/RegistroRadicacionPolicyService.cs",
+        " M Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+        " M Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs",
+        " M Repositorio/Workflow/RutaTrabajo/RegistroRadicadoTareaWorkflowRepository.cs",
+        " M Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+        " M Repositorio/Workflow/Terminar/MySqlWorkflowDatabaseDialect.cs",
+        " M Repositorio/Workflow/Terminar/SqlServerWorkflowDatabaseDialect.cs",
+        " M Repositorio/Workflow/Terminar/SqlServerWorkflowTopologyMetadataReader.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowRadicacionTransitionRepository.cs",
+        " M Repositorio/Workflow/Terminar/WorkflowTransitionUnitOfWork.cs",
+        "?? Repositorio/Radicador/PlantillaRadicado/TraspasoAutomaticoWorkflowRadicacion.cs",
+        "?? Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs",
+        "?? Repositorio/Radicador/Tramite/ExclusionActivoRadicacion.cs",
+        "?? Repositorio/Radicador/Tramite/ValoresInternosAltaRadicacion.cs",
+        "?? Repositorio/Workflow/RutaTrabajo/RegistroWorkflowSinSeleccion.cs",
+        "?? Repositorio/Workflow/Terminar/WorkflowRadicacionManualContextRepository.cs"
+      ],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "lastHeadReflogEntry": "4976ad4b255550b42249c58f4b270d1a0724e281\tHEAD@{2026-10-30 18:35:01 -0500}\tcommit: fix(scrum-485): validar grupo y actividad en ruta habilitada",
+      "noHeadActivitySinceTaskStart": true
+    },
+    {
+      "repository": "MiApp.Services",
+      "head": "2577b9804b4b98140b6755c5a15ddb87eb3660d5",
+      "branchObservedAtClose": "scrum-485-radicacion-coreecion-propietario-workflo",
+      "sameStatusAsInitial": true,
+      "initialStatus": [
+        " M Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+        " M Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        " M Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        " M Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        " M Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+        " M Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+        " M Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+        " M Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+        "?? Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "?? Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "?? Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "?? Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "?? Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "?? Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "?? Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs"
+      ],
+      "finalStatus": [
+        " M Service/Radicacion/Terminar/RadicationCompletionPolicyService.cs",
+        " M Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        " M Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        " M Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        " M Service/Workflow/Terminar/CompleteWorkflowTaskService.cs",
+        " M Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+        " M Service/Workflow/Terminar/TransitionConnectorResolver.cs",
+        " M Service/Workflow/Terminar/WorkflowTerminationPreparationResolver.cs",
+        "?? Service/Radicacion/Tramite/Errors/ErroresAltaRadicacion.cs",
+        "?? Service/Radicacion/Tramite/Errors/ExpedienteRelacionadoRadicacionErrors.cs",
+        "?? Service/Radicacion/Tramite/Errors/RadicadosRelacionadosRadicacionErrors.cs",
+        "?? Service/Radicacion/Tramite/ModalidadDocumentalRadicacionService.cs",
+        "?? Service/Radicacion/Tramite/TraspasoAutomaticoWorkflowService.cs",
+        "?? Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs",
+        "?? Service/Workflow/Terminar/ValidadorActividadVirtualOrigenWorkflow.cs"
+      ],
+      "limit": "Estado inicial/final del índice/árbol coincidente y sin actividad HEAD durante la tarea según reflog. No se capturaron hashes iniciales de contenido; no acredita igualdad byte a byte.",
+      "initialCloneBaseRef": "origin/main; no representa necesariamente HEAD del checkout original",
+      "initialCloneBaseCommit": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "lastHeadReflogEntry": "2577b9804b4b98140b6755c5a15ddb87eb3660d5\tHEAD@{2026-10-30 18:38:57 -0500}\tcommit: fix(scrum-485): conservar operacion de fallo del contexto inicial",
+      "noHeadActivitySinceTaskStart": true
+    }
+  ],
+  "publication": "Commits locales en clones aislados; sin push ni PR funcional satélite.",
+  "coordinatorHeadAtReview": "1bbe9edc188c9d7793f1c68747776c231fb57aa1"
+}

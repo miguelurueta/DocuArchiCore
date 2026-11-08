@@ -128,8 +128,8 @@ public sealed class TomarRadicadoPendienteMySqlTests
     INSERT INTO tipo_doc_entrante VALUES(7,'fixture',1,'fixture',1,'fixture',30,9,1,1,0,3);
     CREATE TABLE ra_rad_estados_modulo_radicacion(id_estado_radicado BIGINT PRIMARY KEY,id_radicado BIGINT,consecutivo_radicado VARCHAR(40),
       id_tarea_workflow BIGINT NULL,estado INT,id_usuario_radicado INT,system_plantilla_radicado_id_Plantilla INT,
-      tipo_doc_entrante_id_Tipo_Doc_Entrante INT,remitente VARCHAR(50));
-    INSERT INTO ra_rad_estados_modulo_radicacion VALUES(99,77,'fixture-416',NULL,1,55,100,7,'fixture');
+      tipo_doc_entrante_id_Tipo_Doc_Entrante INT,remitente VARCHAR(50),tipo_plantilla_radicado INT);
+    INSERT INTO ra_rad_estados_modulo_radicacion VALUES(99,77,'fixture-416',NULL,1,55,100,7,'fixture',1);
     CREATE TABLE usuario_workflow(idU_suario INT PRIMARY KEY,Grupos_Workflow_Id_Grupo INT);
     INSERT INTO usuario_workflow VALUES(20,1);
     CREATE TABLE grupos_workflow(Id_Grupo INT PRIMARY KEY,id_Actividad INT);

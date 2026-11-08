@@ -82,7 +82,8 @@ public sealed partial class TomarRadicadoPendienteServiceTests
 public sealed class TomarRadicadoPendienteHostingTests
 {
     internal static async Task<(WebApplication App,HttpClient Client)> Start(
-        ITomarRadicadoPendienteService service,CloseRadicationHttpTests.CaptureProvider? capture=null,bool workflowAlias=true)
+        ITomarRadicadoPendienteService service,CloseRadicationHttpTests.CaptureProvider? capture=null,bool workflowAlias=true,
+        IRadicacionPendienteEstadoActivoService? activoService=null)
     {
         var builder=WebApplication.CreateBuilder(new WebApplicationOptions{EnvironmentName=Environments.Production});
         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");
@@ -97,7 +98,7 @@ public sealed class TomarRadicadoPendienteHostingTests
         claims.Setup(x=>x.ValidateClaim<string>("usuarioid")).Returns(new ClaimValidationResult<string>{Success=true,ClaimValue="10"});
         claims.Setup(x=>x.ValidateClaim<string>("defaulaliaswf")).Returns(new ClaimValidationResult<string>{Success=workflowAlias,ClaimValue=workflowAlias?"WF":null});
         builder.Services.AddSingleton(claims.Object);
-        builder.Services.AddSingleton(Mock.Of<IRadicacionPendienteEstadoActivoService>());
+        builder.Services.AddSingleton(activoService ?? Mock.Of<IRadicacionPendienteEstadoActivoService>());
         builder.Services.AddSingleton(Mock.Of<IRadicacionPendientesContadorService>());
         builder.Services.AddSingleton(Mock.Of<IEnviarRadicadoPendienteService>());
         builder.Services.AddSingleton(service);

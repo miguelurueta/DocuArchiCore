@@ -1,0 +1,69 @@
+{
+  "scenario": "document-download",
+  "status": "passed",
+  "environment": "Production",
+  "checks": [
+    {
+      "id": "ACTOR_AUTENTICADO_ESPERADO",
+      "status": "passed"
+    },
+    {
+      "id": "RESOLVER_DOCUMENTO_HTTP_200",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "RUTA_TEMPORAL_DE_LA_MISMA_API",
+      "status": "passed"
+    },
+    {
+      "id": "DESCARGA_HTTP_200_PDF",
+      "status": "passed",
+      "detail": {
+        "actual": 200
+      }
+    },
+    {
+      "id": "BYTES_DESCARGADOS_IGUALES_AL_PDF_ENVIADO",
+      "status": "passed",
+      "detail": {
+        "expected": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+        "actual": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071"
+      }
+    }
+  ],
+  "http": [
+    {
+      "label": "resolver-documento-propio",
+      "method": "POST",
+      "route": "/api/gestor-documental/documentos/visualizacion/resolve",
+      "status": 200,
+      "durationMs": 59,
+      "privateBody": "URL temporal con token; excluida del paquete compartido"
+    },
+    {
+      "label": "descargar-pdf-propio",
+      "method": "GET",
+      "route": "/api/gestor-documental/documentos/visualizacion/download/{token-omitido}",
+      "status": 200,
+      "durationMs": 16,
+      "contentType": "application/pdf"
+    }
+  ],
+  "created": [],
+  "intent": "SCRUM490-document-download-3b419154-bfd",
+  "authorizedBy": "Usuario: continua con todas las pruebas necesarias una a una memuestras los resultados",
+  "harnessSha256": "38a412390b46bcfe15040751166749fcf9d2c29d720c1d96d4d369171e999edc",
+  "apiAssemblySha256": "d7fa535c63281e88c500fb7a80e49df16e8aa8ed579f861b0cb6ad2ff3e3eea1",
+  "document": {
+    "idAlmacen": 10061,
+    "cabinet": "CORRESPO",
+    "bytes": 617,
+    "sha256": "47e10f86d582c7dc58dba7a6e80d1a547b42b30889af292c05e8b365096a9071",
+    "name": "DIG00010061.pdf",
+    "contentType": "application/pdf"
+  },
+  "completedAtUtc": "2026-11-07T20:25:32.447Z"
+}
