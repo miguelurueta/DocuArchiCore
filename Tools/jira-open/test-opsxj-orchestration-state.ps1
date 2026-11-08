@@ -318,7 +318,10 @@ PR Plan:
         Assert-Equal -Actual $state.localDelivery.development -Expected "pending" -Message "new cannot claim development delivery"
         Assert-Equal -Actual $state.localDelivery.final -Expected "pending" -Message "new cannot claim final delivery"
         $workspaceBinding = Get-Content -LiteralPath (Join-Path $orchestratorRoot '.git/opsxj/local-delivery/workspace.json') -Raw | ConvertFrom-Json
-        Assert-Equal -Actual ([IO.Path]::GetFullPath($workspaceBinding.root)) -Expected ([IO.Path]::GetFullPath($orchestratorRoot)) -Message 'new must bind delivery to the primary checkout'
+        $canonicalHelper = Join-Path $PSScriptRoot 'local-delivery.cjs'
+        $bindingIdentity = (& node $canonicalHelper canonical-path $workspaceBinding.root | Out-String) | ConvertFrom-Json
+        $expectedIdentity = (& node $canonicalHelper canonical-path $orchestratorRoot | Out-String) | ConvertFrom-Json
+        Assert-Equal -Actual $bindingIdentity.path -Expected $expectedIdentity.path -Message 'new must bind delivery to the physical primary checkout'
         Assert-Equal -Actual @($state.dependencyResolution.entries).Count -Expected 3 -Message "Dependency resolution did not persist every topology dependency"
         Assert-Equal -Actual (@($state.dependencyResolution.entries | Where-Object { $_.repo -eq "MiApp.DTOs" })[0].sha) -Expected ("a" * 40) -Message "Dependency SHA was not persisted"
         Assert-Equal -Actual $global:CoordinatorPrObservedPersistedState -Expected $true -Message "Coordinator PR was not ordered after immutable state persistence"

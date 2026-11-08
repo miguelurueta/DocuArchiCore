@@ -1,19 +1,19 @@
 {
   "status": "PASS",
   "reviewedBy": "Codex",
-  "capturedAtUtc": "2026-11-08T17:15:36.348Z",
+  "capturedAtUtc": "2026-11-08T18:34:44.413Z",
   "jiraKey": "SCRUM-497",
   "jiraKeyNote": "Ticket propio SCRUM-497; evidencia previa conservada en Evidencias/Historial.",
   "scope": "Local CLI implementation, temporary real Git repositories and bare remotes, actual synthetic dotnet builds, explicitly mocked remote services. No operational Jira transitions or business API mutations.",
-  "sourceDigest": "989eab99c0166cd30ee6009e222f9cf2222ac405bcaf1c826d9c6f766c193ba4",
+  "sourceDigest": "61a5a0f2ad2d46a98f6f50dee60dc024efebaa3b7db76a87249f148201eae34c",
   "sources": [
     {
       "path": "Tools/jira-open/opsxj.ps1",
-      "sha256": "9be3ee5e8ddd6417c17256ff9d3d152a8a13663a6bcbec7294b02df165e3f2d4"
+      "sha256": "01acdac74b8304616e3deeb78143cbf79950e6e5cddadc880da519450a9734ab"
     },
     {
       "path": "Tools/jira-open/local-delivery.cjs",
-      "sha256": "7b7b65b766642123f9c742a2c61921eff3d2909047912a8f07fffd6772453807"
+      "sha256": "495637a167dfe5fecf7884ead2b8cc65fddda6554f552864ae3bb565da743de7"
     },
     {
       "path": "Tools/jira-open/api-run.ps1",
@@ -25,7 +25,7 @@
     },
     {
       "path": "Tools/jira-open/test-local-delivery.cjs",
-      "sha256": "d2f31acc83d36d0c93a8461c4a3ce5cb85863c2283d24e0cd9fffe60f797ed17"
+      "sha256": "43c24a4625f49e60c39bba876d8e79c9fb0ae00e53098f21d11eba5b178ecfa4"
     },
     {
       "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
@@ -37,7 +37,7 @@
     },
     {
       "path": "Tools/jira-open/test-opsxj-orchestration-state.ps1",
-      "sha256": "5001235689da326f777cb0bc2297e61423d2a074e82bcaa7eeec46d5fce69204"
+      "sha256": "6041fc467d3bc044b8c44d3940a478336108b7616f45396fb391bfa3bc06524a"
     },
     {
       "path": "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
@@ -58,133 +58,137 @@
     "exitCode": 0,
     "result": "PASS",
     "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/motor.txt",
-    "sha256": "d22d467931f63bdf783e6aeedbb0d079deb0e0ca8bc366f506e8e434f1353e6e",
-    "originalOutput": ".tmp/local-delivery-engine-release-final.log",
-    "originalSha256": "b0a5f3693794d02fffbd04461c80c1e874392cac78b08c1579374112304870ca",
-    "encodingNote": "Console output decoded to UTF-8; logical text preserved.",
-    "passed": 30,
+    "sha256": "6eee480818c7f041f0bf1e4e29cbcced6d796ff181ee799f8f9d947c78379f4f",
+    "originalOutput": ".tmp/scrum497-engine-canonical.log",
+    "originalSha256": "d6699595e63504b84b0c3ef28d1adf09e88deaf4d89fc02a71bfd66fb5d4ed47",
+    "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+    "passed": 31,
     "failed": 0,
     "skipped": 0,
     "cases": [
       {
         "name": "final delivery updates habitual destinations and validates the effective receipt",
-        "durationMs": 14380.8411
+        "durationMs": 15034.4715
       },
       {
         "name": "preserves partially staged changes, untracked files and local configuration",
-        "durationMs": 12369.7643
+        "durationMs": 12093.3625
       },
       {
         "name": "content conflict is detected across all repos before checkout mutation",
-        "durationMs": 7559.2905
+        "durationMs": 7202.5262
       },
       {
         "name": "resumes an interruption between repos without duplicating backups",
-        "durationMs": 14127.0145
+        "durationMs": 13841.6769
       },
       {
         "name": "concurrent edit after an interrupted repo is preserved and blocks resume",
-        "durationMs": 9965.2418
+        "durationMs": 9314.4661
       },
       {
         "name": "a concurrent update of an inactive destination branch blocks before backup",
-        "durationMs": 10455.0099
+        "durationMs": 9963.5102
       },
       {
         "name": "failed build cannot issue a receipt and can be retried",
-        "durationMs": 13979.3251
+        "durationMs": 14384.603
       },
       {
         "name": "a failed build permits correcting local code and rebuilding with a new backup",
-        "durationMs": 19224.8214
+        "durationMs": 19002.4006
       },
       {
         "name": "changed source and project references invalidate the receipt",
-        "durationMs": 14236.5079
+        "durationMs": 11998.9275
       },
       {
         "name": "wrong remote fails before any backup",
-        "durationMs": 3743.4139
+        "durationMs": 3057.5629
       },
       {
         "name": "Git operations remain noninteractive even when credentials are unavailable",
-        "durationMs": 3873.7659
+        "durationMs": 3017.8801
       },
       {
         "name": "development checkpoint exposes committed change snapshots and protects API startup",
-        "durationMs": 14498.5833
+        "durationMs": 11656.0285
       },
       {
         "name": "effective build invokes dotnet against the habitual project",
-        "durationMs": 16099.6128
+        "durationMs": 13304.0129
       },
       {
         "name": "partially staged tracked work survives updating another file",
-        "durationMs": 12712.1527
+        "durationMs": 11522.4911
       },
       {
         "name": "new file collision fails before changing the first repository",
-        "durationMs": 6881.9044
+        "durationMs": 6140.2743
       },
       {
         "name": "already integrated historical work retains subsequent corrections",
-        "durationMs": 12388.5643
+        "durationMs": 11822.0774
       },
       {
         "name": "live workspace lock is preserved and a dead-owner lock is recoverable",
-        "durationMs": 11532.553
+        "durationMs": 11057.3152
       },
       {
         "name": "interrupted stash creation is recognized rather than repeated",
-        "durationMs": 12745.3667
+        "durationMs": 12702.9078
       },
       {
         "name": "divergent destination branch is not reset or overwritten",
-        "durationMs": 5867.3937
+        "durationMs": 5887.1745
       },
       {
         "name": "overlapping catalog destinations are rejected",
-        "durationMs": 3018.336
+        "durationMs": 2976.4459
       },
       {
         "name": "workspace binding and tool changes prevent isolated or stale delivery claims",
-        "durationMs": 11751.1948
+        "durationMs": 11904.1982
+      },
+      {
+        "name": "Windows short-path aliases resolve to the same habitual checkout",
+        "durationMs": 3459.3184
       },
       {
         "name": "managed archive worktree is accepted only for the same coordinator",
-        "durationMs": 10829.8931
+        "durationMs": 10871.7855
       },
       {
         "name": "API selection is explicit when multiple active changes require delivery",
-        "durationMs": 2660.1746
+        "durationMs": 2654.4159
       },
       {
         "name": "legacy state is read without rewriting or granting delivery",
-        "durationMs": 3052.7157
+        "durationMs": 3036.3584
       },
       {
         "name": "legacy archive directory cannot bypass the direct closure guard",
-        "durationMs": 3108.125
+        "durationMs": 3046.8703
       },
       {
         "name": "CLI reports pending as JSON without private paths or recovery payloads",
-        "durationMs": 3143.3288
+        "durationMs": 3213.6717
       },
       {
         "name": "coordinator archive metadata is compatible with its frozen functional pin",
-        "durationMs": 11075.5262
+        "durationMs": 11495.5348
       },
       {
         "name": "functional coordinator drift after the pin blocks before checkout mutation",
-        "durationMs": 4437.7646
+        "durationMs": 4394.5409
       },
       {
         "name": "a reference to an isolated project cannot receive a successful build receipt",
-        "durationMs": 9892.0961
+        "durationMs": 9787.6603
       },
       {
         "name": "public PowerShell CLI delivers and emits JSON without Jira configuration",
-        "durationMs": 15205.8572
+        "durationMs": 16194.0681
       }
     ]
   },
@@ -196,9 +200,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestration-state.ps1.txt",
       "sha256": "d7466fc1161892c570280d7c1bc4f6b9d0af1deb32a642a4a04dfae9b16849d5",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestration-state.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestration-state.ps1.log",
       "originalSha256": "b6e2beb489aee76976560df47714d2bf736b34a1a1b77f558dddf69bae2bf6b9",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-archive-flow.ps1",
@@ -207,9 +211,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-archive-flow.ps1.txt",
       "sha256": "9f5aa7feaa6b6da67a74dd6fe5a96c1c5f1277a065b7cd1d2dedcd9a54b5a2a2",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-archive-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-archive-flow.ps1.log",
       "originalSha256": "fe64376f1f2d0a95d209fd6b81552dff959599c4ca1f7deff48a9bcef92cb89a",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-local-delivery-flow.ps1",
@@ -218,9 +222,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-local-delivery-flow.ps1.txt",
       "sha256": "0e13fae18eeebfdb51c3c833e64a19c32180a67b05485f5d72cde77d28c68c58",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-local-delivery-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-local-delivery-flow.ps1.log",
       "originalSha256": "4cf8ac7b5d1a212a55e13e03b50c457c76648e6800c1c17f8c36bafdccda849f",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-publish-flow.ps1",
@@ -228,10 +232,10 @@
       "exitCode": 0,
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-publish-flow.ps1.txt",
-      "sha256": "9b1a53a56195110089e513b32b3a2a19959f7424bdb3ecefd09c710c603f6f2a",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-publish-flow.ps1.log",
-      "originalSha256": "5aa40f0e4095e3e524620105a62b6719d457a94e2d0ee6eca5230620494416ad",
-      "encodingNote": "Console output decoded to UTF-8 and trailing whitespace removed in this readable copy; exact decoded output preserved in Evidencias/Historial/salida-publicacion-exacta.json. Original byte hash remains recorded."
+      "sha256": "5ed0e825a451ed7fb740a71b56e7192831c3694b285a682d992f755d4133c44e",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-publish-flow.ps1.log",
+      "originalSha256": "1114e37e50c753c6edf9dcb50cfb630affb51790fcf37e8b717456a7bb4153ea",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-stability-flow.ps1",
@@ -240,9 +244,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-stability-flow.ps1.txt",
       "sha256": "d8063ca58d16e2e37c1e3a52a012f2332ab53ca87591a2bf664c2348c71fd42c",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-stability-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-stability-flow.ps1.log",
       "originalSha256": "e2db7cc6b8d2bc60b5a18434bc57172ba4eb8d88a461ab50e0f27d2facedaaa4",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-pending-flow.ps1",
@@ -251,9 +255,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pending-flow.ps1.txt",
       "sha256": "f2b67473bd02e6368465cb01dbb1a33e612b57daa95892d18686f63f03b5ec33",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-pending-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pending-flow.ps1.log",
       "originalSha256": "fd41ce79ea30d91929ed33a5eb12671a3a83e480c8b4ef0cc15b14f63225d8bc",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-status.ps1",
@@ -262,9 +266,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-status.ps1.txt",
       "sha256": "24f8c9aa289d10c98bd43f057786ae991408a13aa4ae1e88774274f3312e77bd",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-status.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-status.ps1.log",
       "originalSha256": "4e880f28867299f872934d1c6acebad95061bd0bf5691785c6030c938c49fa05",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-api-run.ps1",
@@ -273,9 +277,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-api-run.ps1.txt",
       "sha256": "e2d6c0497f4a51da7ab2d6150d0a349598be827a706388845e70dc569138e100",
-      "originalOutput": ".tmp/local-delivery-release-test-api-run.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-api-run.ps1.log",
       "originalSha256": "85433f62726cc8a62a8cfc174f35a6f0ccb744e42aa62067c49cfe06003e69b8",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-pr-composition-strategy.ps1",
@@ -284,9 +288,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pr-composition-strategy.ps1.txt",
       "sha256": "1da7a37a9fb1dfa09007ca8f56da3610e26ac3d04af3c89ec7364e952bca9799",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-pr-composition-strategy.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-composition-strategy.ps1.log",
       "originalSha256": "07e3a7e99ed474fd8d2ead27ef7d42ac25c893e53e61a22e7468f2ef5eb5debc",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-publish-measurement.ps1",
@@ -295,9 +299,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-publish-measurement.ps1.txt",
       "sha256": "40148361289b87775bed4aa3912fb58cdc856ce3f6d4962dcc961ba098b9e3ac",
-      "originalOutput": ".tmp/local-delivery-release-test-publish-measurement.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-publish-measurement.ps1.log",
       "originalSha256": "3b763015d4786286c5a765281405872a9f07fcd681ffe83651e79db812b09f1a",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-new-architecture-tasks.ps1",
@@ -306,9 +310,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-new-architecture-tasks.ps1.txt",
       "sha256": "ecad6f77555e5c8c1a665e1f3bc33e04791632442363b05c311f7ca7f0616e40",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-new-architecture-tasks.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-new-architecture-tasks.ps1.log",
       "originalSha256": "5f951d2a7942dc77abcc6fb912e434e98412a5de4ba828f9e152baf170e11f91",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-architecture-review-gate.ps1",
@@ -317,9 +321,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-architecture-review-gate.ps1.txt",
       "sha256": "7b896fcc2ca1df7d6d4d1ec0ea42b6c6e1a8d72c6ff50410ac393281975cfae5",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-architecture-review-gate.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-architecture-review-gate.ps1.log",
       "originalSha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-tooling-governance-guard.ps1",
@@ -328,9 +332,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-tooling-governance-guard.ps1.txt",
       "sha256": "eeb7b657821c9bffd493fd719eda79eba846427f39ad2dcc1b9960ce1e47e235",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-tooling-governance-guard.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-tooling-governance-guard.ps1.log",
       "originalSha256": "c36f48675a32a55334d3f185ce39ffb13645356ae33f757f5fa4a654f13daa34",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-validation-gate.ps1",
@@ -339,9 +343,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-validation-gate.ps1.txt",
       "sha256": "61dbbdb8f646a0e11ca40ecdbf490c7d9507d53a05e7f6a4db2af1200cc7ae91",
-      "originalOutput": ".tmp/local-delivery-release-test-validation-gate.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-validation-gate.ps1.log",
       "originalSha256": "bd5f57fd7d3098a0e89f954576a1ffeee86f2dc1cad948ce4338fa224b9e225d",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-workspace-guard-cli-flow.ps1",
@@ -350,9 +354,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-workspace-guard-cli-flow.ps1.txt",
       "sha256": "676ded5d9f897873e87c59eaa9c5ac8ece5beffa6f9f9101b39fe40ff6639026",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-workspace-guard-cli-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-workspace-guard-cli-flow.ps1.log",
       "originalSha256": "7dc49b778fd91e18033f903488a7cf47e8cc6972df729485c6553186cfba7339",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-multirepo-dependency-flow.ps1",
@@ -361,9 +365,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-multirepo-dependency-flow.ps1.txt",
       "sha256": "c1a3cd18c3be4e849361e89cc3e8fa9d34cac6932449d172b27b0514e09a1aea",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-multirepo-dependency-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-multirepo-dependency-flow.ps1.log",
       "originalSha256": "b83c49283059e831421789958ca098b506c4a69d8d0939412d6769afa1c5632b",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-worktree-flow.ps1",
@@ -372,9 +376,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-worktree-flow.ps1.txt",
       "sha256": "fb8b5e63a7cce4798af82453f7297421c1f42d2ef8f6798cbdf71fe4174936d6",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-worktree-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-worktree-flow.ps1.log",
       "originalSha256": "18693089a940cf23c9211aba59680ff3da0e6acb699398f96aa339980806ece0",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-orchestrate-impact-classification.ps1",
@@ -383,9 +387,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-impact-classification.ps1.txt",
       "sha256": "0970f3dc23a1b8559709ba07b3ea55bd5c4a867d9377af1259c239d51eca391d",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-orchestrate-impact-classification.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-impact-classification.ps1.log",
       "originalSha256": "fe3752f37990c339d60be6abdfcd7195ee4a60114c91d27cb43fb4fb647e9d1d",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-multirepo-contract-fixtures.ps1",
@@ -394,9 +398,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-multirepo-contract-fixtures.ps1.txt",
       "sha256": "146cdecab2cc5f153d524fc0cc07bd57c08052da15f68726b69f0baef3eb9907",
-      "originalOutput": ".tmp/local-delivery-release-test-multirepo-contract-fixtures.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-multirepo-contract-fixtures.ps1.log",
       "originalSha256": "ebfbcbb04cdab5be6ab7bce9eada8d893562d87c92cc8160414d5befd6c7ae9a",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-archive-flow.ps1",
@@ -405,9 +409,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-archive-flow.ps1.txt",
       "sha256": "492becc97904d413ad8172d5bc3d10edcde864e8a3b1227c59b59e065bb0298e",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-archive-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-archive-flow.ps1.log",
       "originalSha256": "73325008ea4a2a02e591063b0e4c8b863c773f75707f2e168bddd38b0838b0f6",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     },
     {
       "name": "test-opsxj-pr-flow.ps1",
@@ -416,9 +420,9 @@
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pr-flow.ps1.txt",
       "sha256": "a806572ebf9c27d28404fa7b7277b7f4ffb78c0dae17ab4d484f386f4d13fe1c",
-      "originalOutput": ".tmp/local-delivery-release-test-opsxj-pr-flow.ps1.log",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-flow.ps1.log",
       "originalSha256": "9841788a7875ab31140535c21c84a604b7a1cfaf89e8c5130e20464d6dbca51d",
-      "encodingNote": "Console output decoded to UTF-8; logical text preserved."
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different."
     }
   ],
   "focusedCounts": {
@@ -427,15 +431,15 @@
     "regressionCollectionsPassed": 21
   },
   "finalChecks": {
-    "checkedAtUtc": "2026-11-08T17:15:35.4655406Z",
+    "checkedAtUtc": "2026-11-08T18:33:29.8065519Z",
     "openSpec": {
       "output": "Change 'scrum-497-entrega-local-obligatoria-opsxj' is valid",
       "exitCode": 0,
-      "command": "openspec validate scrum-497-entrega-local-obligatoria-opsxj --strict"
+      "command": "openspec.cmd validate scrum-497-entrega-local-obligatoria-opsxj --strict"
     },
     "tasks": {
-      "total": 17,
-      "complete": 17,
+      "total": 18,
+      "complete": 18,
       "remaining": 0
     },
     "applyState": "all_done",
@@ -445,10 +449,10 @@
   },
   "documentation": {
     "result": "PASS",
-    "checkedAtUtc": "2026-11-08T17:15:36.214Z",
+    "checkedAtUtc": "2026-11-08T18:32:55.655Z",
     "document": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/01-Diseno-y-operacion.md",
-    "documentSha256": "1f9ad6c193bb3c926552fa851dca903e4e05cb51dd60458ec188e319c7d4cdbc",
-    "linksChecked": 9,
+    "documentSha256": "f0bd6eeb0ea9183573cd7495d2d0baf6b725f43be873fc641a5ee362396ca2c2",
+    "linksChecked": 10,
     "functionsChecked": 10,
     "scope": "Local CLI documentation links and declared function existence; no Roslyn, API, behavioral or DOC-01..08 certification."
   },

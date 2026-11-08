@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const cp = require('node:child_process');
 const crypto = require('node:crypto');
+const canonical = value => fs.realpathSync.native(value);
+const equalPath = (left, right) => process.platform === 'win32' ? left.toLowerCase() === right.toLowerCase() : left === right;
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const text = value => value == null ? null : value.toString('utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 const same = (a, b) => (a == null || b == null) ? a === b : (a.includes(0) || b.includes(0) ? a.equals(b) : text(a) === text(b));
@@ -36,14 +38,14 @@ function safeFile(root, relative) {
   if (!inside(root, resolved) || resolved === root || relative.split(/[\\/]/).some(p => p === '.git')) fail('PATH_UNSAFE');
   let ancestor = resolved;
   while (!fs.existsSync(ancestor)) ancestor = path.dirname(ancestor);
-  if (!inside(root, fs.realpathSync(ancestor))) fail('PATH_UNSAFE');
+  if (!inside(root, canonical(ancestor))) fail('PATH_UNSAFE');
   return resolved;
 }
 const normalizeRemote = remote => remote.replace(/\\/g, '/').replace(/\/?\.git\/?$/, '').replace(/\/$/, '').toLowerCase();
 function primary(repo) {
-  return fs.realpathSync(git(repo, ['worktree', 'list', '--porcelain']).value.split(/\r?\n/)[0].replace(/^worktree /, ''));
+  return canonical(git(repo, ['worktree', 'list', '--porcelain']).value.split(/\r?\n/)[0].replace(/^worktree /, ''));
 }
-function common(repo) { return path.resolve(repo, git(repo, ['rev-parse', '--git-common-dir']).value); }
+function common(repo) { return canonical(path.resolve(repo, git(repo, ['rev-parse', '--git-common-dir']).value)); }
 function blob(repo, revision, file) {
   const result = git(repo, ['show', revision + ':' + file], [0, 128]);
   return result.code === 0 ? result.data : null;
@@ -95,28 +97,29 @@ function locateChange(root, issue, activeOnly = false) {
 }
 function context(repoRoot, issue, changeRoot) {
   if (!/^[A-Z][A-Z0-9]*-\d+$/i.test(issue)) fail('ISSUE_INVALID');
-  const sourceRoot = fs.realpathSync(repoRoot), root = primary(sourceRoot), workspace = path.dirname(root);
+  const sourceRoot = canonical(repoRoot), root = primary(sourceRoot), workspace = path.dirname(root);
   if (root.split(path.sep).some(segment => ['.tmp', '.opsxj'].includes(segment.toLowerCase()))) fail('DESTINATION_NOT_PRIMARY');
-  const change = changeRoot ? { root: path.resolve(changeRoot), state: json(path.join(changeRoot, 'orchestration-state.json')) } : locateChange(sourceRoot, issue);
+  const change = changeRoot ? { root: canonical(changeRoot), state: json(path.join(changeRoot, 'orchestration-state.json')) } : locateChange(sourceRoot, issue);
   if (!change || change.state.issueKey?.toUpperCase() !== issue.toUpperCase()) fail('STATE_NOT_FOUND');
   const bindingPath = path.join(common(root), 'opsxj/local-delivery/workspace.json');
   if (fs.existsSync(bindingPath)) {
     const binding = json(bindingPath);
-    if (!binding.root || !fs.existsSync(binding.root) || fs.realpathSync(binding.root) !== root) fail('WORKSPACE_BINDING_MISMATCH');
+    if (!binding.root || !fs.existsSync(binding.root) || !equalPath(canonical(binding.root), root)) fail('WORKSPACE_BINDING_MISMATCH');
   } else if (change.state.localDelivery) fail('WORKSPACE_BINDING_REQUIRED');
   if (!inside(sourceRoot, change.root)) {
     // Archive preparation may live in a registered worktree of this same
     // coordinator. An unrelated checkout is never a trusted change source.
     const owner = git(change.root, ['rev-parse', '--show-toplevel']).value;
-    if (common(owner) !== common(sourceRoot) || (!inside(path.join(owner, 'openspec/changes'), change.root) && !inside(path.join(owner, 'openspec/archive'), change.root))) fail('CHANGE_PATH_UNSAFE');
+    const ownerRoot = canonical(owner);
+    if (!equalPath(common(ownerRoot), common(sourceRoot)) || (!inside(path.join(ownerRoot, 'openspec/changes'), change.root) && !inside(path.join(ownerRoot, 'openspec/archive'), change.root))) fail('CHANGE_PATH_UNSAFE');
   }
   const catalog = json(path.join(sourceRoot, 'openspec/context/repo-catalog.json'));
   const repositories = catalog.repos.filter(r => r.requiredForBackendBuild);
   if (!repositories.length || new Set(repositories.map(r => r.name)).size !== repositories.length) fail('CATALOG_INVALID');
   const entries = repositories.map(repo => {
     const destination = path.resolve(root, repo.relativePath);
-    if (!inside(workspace, destination) || !fs.existsSync(destination) || fs.realpathSync(destination) !== destination) fail('DESTINATION_UNSAFE');
-    if (fs.realpathSync(git(destination, ['rev-parse', '--show-toplevel']).value) !== destination || primary(destination) !== destination) fail('DESTINATION_NOT_PRIMARY');
+    if (!inside(workspace, destination) || !fs.existsSync(destination) || !equalPath(canonical(destination), destination)) fail('DESTINATION_UNSAFE');
+    if (!equalPath(canonical(git(destination, ['rev-parse', '--show-toplevel']).value), destination) || !equalPath(primary(destination), destination)) fail('DESTINATION_NOT_PRIMARY');
     if (normalizeRemote(git(destination, ['remote', 'get-url', 'origin']).value) !== normalizeRemote(repo.remoteUrl)) fail('REMOTE_MISMATCH');
     return { ...repo, destination, baseBranch: repo.allowedBaseBranches?.[0] || catalog.workspace.defaultBaseBranch || 'main' };
   });
@@ -163,7 +166,7 @@ function request(ctx, stage, fetch) {
     const worktrees = git(repo.destination, ['worktree', 'list', '--porcelain']).value.split(/\r?\n\r?\n/);
     if (worktrees.some(w => w.includes('branch refs/heads/' + branch + '\n') || w.endsWith('branch refs/heads/' + branch))) {
       for (const worktree of worktrees) {
-        if (worktree.split(/\r?\n/).includes('branch refs/heads/' + branch) && fs.realpathSync(worktree.split(/\r?\n/)[0].slice(9)) !== repo.destination) fail('BRANCH_IN_OTHER_WORKTREE');
+        if (worktree.split(/\r?\n/).includes('branch refs/heads/' + branch) && !equalPath(canonical(worktree.split(/\r?\n/)[0].slice(9)), repo.destination)) fail('BRANCH_IN_OTHER_WORKTREE');
       }
     }
     return { name: repo.name, destination: repo.destination, projectFile: repo.projectFile, target, branch };
@@ -380,6 +383,7 @@ function apiCheck(root, issue) {
 }
 async function main(argv) {
   const [mode, root, issue, stage = 'development', changeRoot] = argv;
+  if (mode === 'canonical-path') return { path: canonical(root) };
   if (mode === 'api-check') return apiCheck(root, issue);
   if (mode === 'close-check') {
     const change = locateChange(root, issue);

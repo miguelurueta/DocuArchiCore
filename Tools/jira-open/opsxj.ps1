@@ -3857,6 +3857,13 @@ function New-RequiredLocalDeliveryPolicy {
     $worktreeListing = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @('worktree', 'list', '--porcelain')
     $primaryLine = ($worktreeListing -split "`r?`n")[0]
     $primaryRoot = [IO.Path]::GetFullPath(($primaryLine -replace '^worktree ', ''))
+    $canonicalHelper = Join-Path $PSScriptRoot 'local-delivery.cjs'
+    $canCanonicalize = (Test-Path -LiteralPath $canonicalHelper) -and ($null -ne (Get-Command node -ErrorAction SilentlyContinue))
+    if ($canCanonicalize) {
+        $canonicalRaw = (& node $canonicalHelper 'canonical-path' $primaryRoot | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw 'OPSXJ_LOCAL_DELIVERY_WORKSPACE_IDENTITY_INVALID: cannot resolve primary checkout.' }
+        $primaryRoot = [string](($canonicalRaw | ConvertFrom-Json).path)
+    }
     $commonDirectory = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @('rev-parse', '--git-common-dir')
     if (-not [IO.Path]::IsPathRooted($commonDirectory)) { $commonDirectory = Join-Path $RepoRoot $commonDirectory }
     $bindingDirectory = Join-Path ([IO.Path]::GetFullPath($commonDirectory)) 'opsxj/local-delivery'
@@ -3868,7 +3875,13 @@ function New-RequiredLocalDeliveryPolicy {
     }
     else {
         $binding = Get-Content -LiteralPath $bindingPath -Raw | ConvertFrom-Json
-        if ([IO.Path]::GetFullPath([string]$binding.root) -ne $primaryRoot) { throw 'OPSXJ_LOCAL_DELIVERY_WORKSPACE_MISMATCH: primary workspace binding changed.' }
+        $registeredRoot = [IO.Path]::GetFullPath([string]$binding.root)
+        if ($canCanonicalize) {
+            $registeredRaw = (& node $canonicalHelper 'canonical-path' $registeredRoot | Out-String)
+            if ($LASTEXITCODE -ne 0) { throw 'OPSXJ_LOCAL_DELIVERY_WORKSPACE_IDENTITY_INVALID: cannot resolve registered checkout.' }
+            $registeredRoot = [string](($registeredRaw | ConvertFrom-Json).path)
+        }
+        if ($registeredRoot -ne $primaryRoot) { throw 'OPSXJ_LOCAL_DELIVERY_WORKSPACE_MISMATCH: primary workspace binding changed.' }
     }
     return [pscustomobject]@{
         schemaVersion = "1.0"

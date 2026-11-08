@@ -7,11 +7,12 @@ function git(repo, ...args) {
 }
 function write(file, data) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, typeof data === 'object' ? JSON.stringify(data, null, 2) : data); }
 function fixture(t) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'opsxj-delivery-')), workspace = path.join(directory, 'workspace');
+  const tempRoot = fs.realpathSync.native(os.tmpdir());
+  const directory = fs.mkdtempSync(path.join(tempRoot, 'opsxj-delivery-')), workspace = path.join(directory, 'workspace');
   const root = path.join(workspace, 'Core'), api = path.join(workspace, 'Api'), change = path.join(root, 'openspec/changes/scrum-999-local-delivery');
   const issue = 'SCRUM-999';
   // Cleanup is bounded to the absolute directory returned by mkdtemp.
-  t.after(() => { if (directory.startsWith(path.join(os.tmpdir(), 'opsxj-delivery-'))) fs.rmSync(directory, { recursive: true, force: true }); });
+  t.after(() => { if (directory.startsWith(path.join(tempRoot, 'opsxj-delivery-'))) fs.rmSync(directory, { recursive: true, force: true }); });
   const entries = [['Core', root], ['Api', api]].map(([name, repo]) => {
     fs.mkdirSync(repo, { recursive: true }); git(repo, 'init', '-b', 'main'); git(repo, 'config', 'user.email', 'fixture@example.invalid'); git(repo, 'config', 'user.name', 'fixture'); git(repo, 'config', 'core.autocrlf', 'false');
     const remote = path.join(directory, name + '.git'); fs.mkdirSync(remote); git(remote, 'init', '--bare'); git(repo, 'remote', 'add', 'origin', remote);
@@ -201,6 +202,12 @@ test('workspace binding and tool changes prevent isolated or stale delivery clai
   await engine.deliver(f.context(), 'final', f);
   write(path.join(f.root, 'Tools/jira-open/local-delivery.cjs'), '// changed delivery tool\n');
   assert.throws(() => engine.verify(f.context(), 'final'), /STALE/);
+});
+test('Windows short-path aliases resolve to the same habitual checkout', { skip: process.platform !== 'win32' }, t => {
+  const f = fixture(t), script = path.join(f.directory, 'short-path.ps1');
+  write(script, 'param([string]$Target)\n(New-Object -ComObject Scripting.FileSystemObject).GetFolder($Target).ShortPath\n');
+  const alias = cp.execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Target', f.root], { encoding: 'utf8' }).trim();
+  assert.equal(engine.context(alias, f.issue, f.change).root, fs.realpathSync.native(f.root));
 });
 test('managed archive worktree is accepted only for the same coordinator', async t => {
   const f = fixture(t), worktree = path.join(f.directory, 'archive-worktree');

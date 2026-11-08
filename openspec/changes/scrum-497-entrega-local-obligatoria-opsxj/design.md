@@ -62,6 +62,8 @@ Nuevos cambios adoptan automáticamente required. Estados antiguos se leen sin r
 
 El job de tooling existente instala el SDK de global.json y ejecuta las pruebas nuevas. No se debilita el clasificador para evitar el coste del cambio de workflow: la integración usa un manifiesto completo y una validación remota de la unidad inmutable. El cambio OpenSpec ya implementado se adopta en el estado orquestado de SCRUM-497; esta adopción no se presenta como una ejecución histórica de orchestrate:new.
 
+La identidad física de las rutas se resuelve con realpathSync.native y comparación sin distinción de mayúsculas en Windows. Esto aplica al checkout primario, binding, git-common-dir y fuentes registradas; una ruta 8.3 del runner debe identificar el mismo destino sin omitir los controles de pertenencia, remotos ni symlinks. La política PowerShell usa el mismo resolvedor al registrar o contrastar el binding. La regresión reproduce el alias corto real de Windows.
+
 ## PR Composition Strategy
 
 Strategy: single_repo

@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-497",
   "changeName": "scrum-497-entrega-local-obligatoria-opsxj",
-  "phase": "implementation",
+  "phase": "validation",
   "flowRunId": "c4dfd1d66ff14db28e3e4cd188078c3b",
   "topologyTemplate": "custom",
   "createdAtUtc": "2026-11-08T17:15:33.882Z",
-  "updatedAtUtc": "2026-11-08T17:15:33.882Z",
+  "updatedAtUtc": "2026-11-08T18:32:55.591Z",
   "adoption": {
     "kind": "existing_spec_driven_implementation",
     "reason": "Adopción explícita del cambio ya implementado y probado; no representa una ejecución previa de orchestrate:new."
@@ -20,9 +20,9 @@
       "dependsOn": [],
       "branch": "scrum-497-entrega-local-obligatoria-opsxj",
       "pr": {
-        "url": "n/a",
-        "number": "",
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/763",
+        "number": 763,
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
@@ -31,7 +31,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Validate the corrected native Windows path identity with a new immutable unit."
       },
       "merge": {
         "sha": "",
@@ -39,7 +39,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implemented"
+      "status": "ci_pending"
     },
     {
       "name": "DocuArchi.Api",

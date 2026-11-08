@@ -32,3 +32,4 @@
 
 - [x] 6.1 [S] Asociar SCRUM-497 y conservar el historial al reorganizar documentación. Área/archivos: `Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria`, artefactos OpenSpec. Origen: D-01/D-06, RQ-01/RQ-07. Verificación: clave real, mapa de rutas y hashes originales conservados.
 - [x] 6.2 [S] Conectar las pruebas nuevas al job existente de tooling con el SDK fijado. Área/archivos: `.github/workflows/opsxj-tooling-tests.yml`. Origen: D-05/D-06, RQ-05/RQ-06/RQ-07. Verificación: el job invoca motor, cierre, estado y arranque gestionado.
+- [x] 6.3 [S] Corregir la identidad de rutas largas/8.3 de Windows detectada por CI. Área/archivos: `local-delivery.cjs`, registro de binding en `opsxj.ps1` y regresión de estado. Origen: D-02/D-04, RQ-02/RQ-04. Verificación: reproducción con alias corto real, 31/31 casos del motor y controles de pertenencia conservados; el fallo CI original permanece en Historial.

@@ -1,0 +1,25 @@
+{
+  "recordedAtUtc": "2026-11-08T18:32:55.588Z",
+  "headSha": "1a5362d754359b25fcad876fdf5427849090e857",
+  "functionalSha": "e8860bbe1a4c8f4c9df96173cd1aaf16d71c8c77",
+  "tooling": {
+    "runId": 42509631330,
+    "conclusion": "failure",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42509631330"
+  },
+  "integration": {
+    "runId": 42509631282,
+    "jobId": 128819745484,
+    "conclusion": "failure",
+    "backendBuild": "success",
+    "failingStep": "Run OPSXJ profile",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42509631282"
+  },
+  "engine": {
+    "passed": 1,
+    "failed": 29,
+    "error": "OPSXJ_LOCAL_DELIVERY_WORKSPACE_BINDING_MISMATCH"
+  },
+  "cause": "Windows short and long paths produced different lexical identities. Reproduced with an actual 8.3 alias; corrected using native physical canonicalization, retaining identity and destination guards.",
+  "resolution": "New functional snapshot and new immutable unit are required; this failed run is not a successful attestation."
+}
