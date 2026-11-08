@@ -384,11 +384,11 @@ try {
 
     $deliveryHelper = Join-Path $PSScriptRoot "local-delivery.cjs"
     if (Test-Path -LiteralPath $deliveryHelper) {
-        $deliveryArguments = @($deliveryHelper, "api-check", $RepoRoot)
+        $deliveryArguments = @($deliveryHelper, "api-check-project", $RepoRoot, $apiProject)
         if (-not [string]::IsNullOrWhiteSpace($IssueKey)) { $deliveryArguments += $IssueKey }
         $deliveryRaw = (& node @deliveryArguments | Out-String)
         if ($LASTEXITCODE -ne 0) {
-            $errors.Add((New-Finding "error" "local_delivery_pending" "Complete opsxj:orchestrate:local-delivery before managed API startup; supply IssueKey when several changes require delivery." "")) | Out-Null
+            $errors.Add((New-Finding "error" "local_delivery_pending" "Use api-run from the primary checkout and complete opsxj:orchestrate:local-delivery before startup; supply IssueKey when several changes require delivery." "")) | Out-Null
         }
     }
     else {

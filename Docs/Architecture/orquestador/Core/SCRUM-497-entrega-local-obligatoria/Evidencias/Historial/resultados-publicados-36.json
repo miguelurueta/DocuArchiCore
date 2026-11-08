@@ -1,0 +1,550 @@
+{
+  "status": "PASS",
+  "reviewedBy": "Codex",
+  "capturedAtUtc": "2026-11-08T22:52:14.071Z",
+  "jiraKey": "SCRUM-497",
+  "jiraKeyNote": "Ticket propio SCRUM-497; evidencia previa conservada en Evidencias/Historial.",
+  "scope": "Local CLI implementation, temporary real Git repositories and bare remotes, actual synthetic dotnet builds, explicitly mocked remote services. No operational Jira transitions or business API mutations.",
+  "sourceDigest": "83f24c3a79d35757e8834a13d2b15042717100f5a6d60a9d3e21b68522f5a6c2",
+  "sources": [
+    {
+      "path": "Tools/jira-open/opsxj.ps1",
+      "sha256": "01acdac74b8304616e3deeb78143cbf79950e6e5cddadc880da519450a9734ab"
+    },
+    {
+      "path": "Tools/jira-open/local-delivery.cjs",
+      "sha256": "0279fbaf4570e9baf31fa1e9f1d3b1d39e6a4cf89e0fda825ee1e63e9f869b01"
+    },
+    {
+      "path": "Tools/jira-open/api-run.ps1",
+      "sha256": "df6ad35914947f5aa1f5613b1da3b9596a14f512596bb6a730e02f50acd27616"
+    },
+    {
+      "path": "Tools/jira-open/package.json",
+      "sha256": "aa7c4e11279d118279bfc7653714749860c43ba562e3e8028929abed4e5fe053"
+    },
+    {
+      "path": "Tools/jira-open/test-local-delivery.cjs",
+      "sha256": "49cc4f409adc1d0c0947da1c178230e658f0a6a8bf6012eed04aed1ab1fb2d3b"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
+      "sha256": "c982115952975cb9e10b778abefdea1456a2e1fbd006f9818dd5fadddbe2fa55"
+    },
+    {
+      "path": "Tools/jira-open/test-api-run.ps1",
+      "sha256": "bdec331c6b0f8763c6d651a0626f072a5401cddf8d158f1680a765d549c0211b"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestration-state.ps1",
+      "sha256": "6041fc467d3bc044b8c44d3940a478336108b7616f45396fb391bfa3bc06524a"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
+      "sha256": "1c13dcea9653c8349b759ebf7da90cb58fb38c74533f600a7ba248838d9c070f"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-stability-flow.ps1",
+      "sha256": "40af4fbb55fe436a9c325099c65cc3751785c469c8431cf73e8156ed2e77f24f"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
+      "sha256": "03ff8df224cbe6fdd7fd5ee97d0f1dcd73f896531ad9932929604b5b7089352a"
+    }
+  ],
+  "engine": {
+    "name": "motor",
+    "command": "node --test Tools/jira-open/test-local-delivery.cjs",
+    "exitCode": 0,
+    "result": "PASS",
+    "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/motor.txt",
+    "sha256": "05d89fb6c9331b1850b9bcc091ddffce4c0d94d2c86b2c86bb4f53f877479824",
+    "originalOutput": ".tmp/scrum497-engine-final-36.log",
+    "originalSha256": "848110c291c0549d1c95addada519dd6ec551296700f44d20f85091c16e3481b",
+    "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "final delivery updates habitual destinations and validates the effective receipt",
+        "durationMs": 15092.8128
+      },
+      {
+        "name": "preserves partially staged changes, untracked files and local configuration",
+        "durationMs": 13100.5449
+      },
+      {
+        "name": "content conflict is detected across all repos before checkout mutation",
+        "durationMs": 7368.3721
+      },
+      {
+        "name": "resumes an interruption between repos without duplicating backups",
+        "durationMs": 15227.701
+      },
+      {
+        "name": "concurrent edit after an interrupted repo is preserved and blocks resume",
+        "durationMs": 9763.8542
+      },
+      {
+        "name": "a concurrent update of an inactive destination branch blocks before backup",
+        "durationMs": 10202.8736
+      },
+      {
+        "name": "failed build cannot issue a receipt and can be retried",
+        "durationMs": 17408.2067
+      },
+      {
+        "name": "a failed build permits correcting local code and rebuilding with a new backup",
+        "durationMs": 21123.6682
+      },
+      {
+        "name": "changed source and project references invalidate the receipt",
+        "durationMs": 14730.6977
+      },
+      {
+        "name": "wrong remote fails before any backup",
+        "durationMs": 3181.3707
+      },
+      {
+        "name": "Git operations remain noninteractive even when credentials are unavailable",
+        "durationMs": 3105.7646
+      },
+      {
+        "name": "development checkpoint exposes committed change snapshots and protects API startup",
+        "durationMs": 13570.2997
+      },
+      {
+        "name": "effective build invokes dotnet against the habitual project",
+        "durationMs": 14652.5327
+      },
+      {
+        "name": "partially staged tracked work survives updating another file",
+        "durationMs": 17713.0644
+      },
+      {
+        "name": "new file collision fails before changing the first repository",
+        "durationMs": 6988.524
+      },
+      {
+        "name": "already integrated historical work retains subsequent corrections",
+        "durationMs": 13401.1992
+      },
+      {
+        "name": "live workspace lock is preserved and a dead-owner lock is recoverable",
+        "durationMs": 12596.3798
+      },
+      {
+        "name": "interrupted stash creation is recognized rather than repeated",
+        "durationMs": 16072.6695
+      },
+      {
+        "name": "divergent destination branch is not reset or overwritten",
+        "durationMs": 6413.1424
+      },
+      {
+        "name": "overlapping catalog destinations are rejected",
+        "durationMs": 2922.6772
+      },
+      {
+        "name": "workspace binding and tool changes prevent isolated or stale delivery claims",
+        "durationMs": 13883.1872
+      },
+      {
+        "name": "Windows short-path aliases resolve to the same habitual checkout",
+        "durationMs": 3400.4035
+      },
+      {
+        "name": "fresh verification accepts equivalent CRLF tool checkout and rejects actual edits",
+        "durationMs": 14619.6902
+      },
+      {
+        "name": "delivery that upgrades its own tools requires a fresh context before claiming verification",
+        "durationMs": 22440.2618
+      },
+      {
+        "name": "unchanged historical gitlink is preserved and included in the receipt identity",
+        "durationMs": 14584.3841
+      },
+      {
+        "name": "changed gitlink index blocks before any checkout mutation",
+        "durationMs": 5081.5687
+      },
+      {
+        "name": "dirty historical gitlink blocks and preserves nested work",
+        "durationMs": 5042.1103
+      },
+      {
+        "name": "managed archive worktree is accepted only for the same coordinator",
+        "durationMs": 12155.3012
+      },
+      {
+        "name": "API selection is explicit when multiple active changes require delivery",
+        "durationMs": 2543.6351
+      },
+      {
+        "name": "legacy state is read without rewriting or granting delivery",
+        "durationMs": 2944.9856
+      },
+      {
+        "name": "legacy archive directory cannot bypass the direct closure guard",
+        "durationMs": 3033.5414
+      },
+      {
+        "name": "CLI reports pending as JSON without private paths or recovery payloads",
+        "durationMs": 3024.5635
+      },
+      {
+        "name": "coordinator archive metadata is compatible with its frozen functional pin",
+        "durationMs": 12331.6728
+      },
+      {
+        "name": "functional coordinator drift after the pin blocks before checkout mutation",
+        "durationMs": 4406.4101
+      },
+      {
+        "name": "a reference to an isolated project cannot receive a successful build receipt",
+        "durationMs": 10212.059
+      },
+      {
+        "name": "public PowerShell CLI delivers and emits JSON without Jira configuration",
+        "durationMs": 16283.0007
+      }
+    ]
+  },
+  "freshness": {
+    "name": "revalidacion-contexto",
+    "command": "node --test --test-name-pattern=\"upgrades its own tools|CRLF|archive worktree\" Tools/jira-open/test-local-delivery.cjs",
+    "exitCode": 0,
+    "result": "PASS",
+    "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/revalidacion-contexto.txt",
+    "sha256": "416ca4576a7b92dcfa91d1e50aa539c3ae620a8c922b9ce873c65b3fd1e1aa48",
+    "originalOutput": ".tmp/scrum497-fresh-context-after.log",
+    "originalSha256": "aa24e8e86601099ac494e824b3a1697e31ecb0f38b507629e4a64444101c5f6e",
+    "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+    "passed": 3,
+    "failed": 0
+  },
+  "regressionCollections": [
+    {
+      "name": "test-opsxj-orchestration-state.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestration-state.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestration-state.ps1.txt",
+      "sha256": "d7466fc1161892c570280d7c1bc4f6b9d0af1deb32a642a4a04dfae9b16849d5",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestration-state.ps1.log",
+      "originalSha256": "b6e2beb489aee76976560df47714d2bf736b34a1a1b77f558dddf69bae2bf6b9",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-archive-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-archive-flow.ps1.txt",
+      "sha256": "9f5aa7feaa6b6da67a74dd6fe5a96c1c5f1277a065b7cd1d2dedcd9a54b5a2a2",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-archive-flow.ps1.log",
+      "originalSha256": "fe64376f1f2d0a95d209fd6b81552dff959599c4ca1f7deff48a9bcef92cb89a",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-local-delivery-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-local-delivery-flow.ps1.txt",
+      "sha256": "0e13fae18eeebfdb51c3c833e64a19c32180a67b05485f5d72cde77d28c68c58",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-local-delivery-flow.ps1.log",
+      "originalSha256": "4cf8ac7b5d1a212a55e13e03b50c457c76648e6800c1c17f8c36bafdccda849f",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-publish-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-publish-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-publish-flow.ps1.txt",
+      "sha256": "5ed0e825a451ed7fb740a71b56e7192831c3694b285a682d992f755d4133c44e",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-publish-flow.ps1.log",
+      "originalSha256": "1114e37e50c753c6edf9dcb50cfb630affb51790fcf37e8b717456a7bb4153ea",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-stability-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-stability-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-stability-flow.ps1.txt",
+      "sha256": "d8063ca58d16e2e37c1e3a52a012f2332ab53ca87591a2bf664c2348c71fd42c",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-stability-flow.ps1.log",
+      "originalSha256": "e2db7cc6b8d2bc60b5a18434bc57172ba4eb8d88a461ab50e0f27d2facedaaa4",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-pending-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-pending-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pending-flow.ps1.txt",
+      "sha256": "f2b67473bd02e6368465cb01dbb1a33e612b57daa95892d18686f63f03b5ec33",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pending-flow.ps1.log",
+      "originalSha256": "fd41ce79ea30d91929ed33a5eb12671a3a83e480c8b4ef0cc15b14f63225d8bc",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-status.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-status.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-status.ps1.txt",
+      "sha256": "24f8c9aa289d10c98bd43f057786ae991408a13aa4ae1e88774274f3312e77bd",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-status.ps1.log",
+      "originalSha256": "4e880f28867299f872934d1c6acebad95061bd0bf5691785c6030c938c49fa05",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-api-run.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-api-run.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-api-run.ps1.txt",
+      "sha256": "e2d6c0497f4a51da7ab2d6150d0a349598be827a706388845e70dc569138e100",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-api-run.ps1.log",
+      "originalSha256": "85433f62726cc8a62a8cfc174f35a6f0ccb744e42aa62067c49cfe06003e69b8",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-pr-composition-strategy.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-pr-composition-strategy.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pr-composition-strategy.ps1.txt",
+      "sha256": "1da7a37a9fb1dfa09007ca8f56da3610e26ac3d04af3c89ec7364e952bca9799",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-composition-strategy.ps1.log",
+      "originalSha256": "07e3a7e99ed474fd8d2ead27ef7d42ac25c893e53e61a22e7468f2ef5eb5debc",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-publish-measurement.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-publish-measurement.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-publish-measurement.ps1.txt",
+      "sha256": "40148361289b87775bed4aa3912fb58cdc856ce3f6d4962dcc961ba098b9e3ac",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-publish-measurement.ps1.log",
+      "originalSha256": "3b763015d4786286c5a765281405872a9f07fcd681ffe83651e79db812b09f1a",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-new-architecture-tasks.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-new-architecture-tasks.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-new-architecture-tasks.ps1.txt",
+      "sha256": "ecad6f77555e5c8c1a665e1f3bc33e04791632442363b05c311f7ca7f0616e40",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-new-architecture-tasks.ps1.log",
+      "originalSha256": "5f951d2a7942dc77abcc6fb912e434e98412a5de4ba828f9e152baf170e11f91",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-architecture-review-gate.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-architecture-review-gate.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-architecture-review-gate.ps1.txt",
+      "sha256": "7b896fcc2ca1df7d6d4d1ec0ea42b6c6e1a8d72c6ff50410ac393281975cfae5",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-architecture-review-gate.ps1.log",
+      "originalSha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-tooling-governance-guard.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-tooling-governance-guard.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-tooling-governance-guard.ps1.txt",
+      "sha256": "eeb7b657821c9bffd493fd719eda79eba846427f39ad2dcc1b9960ce1e47e235",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-tooling-governance-guard.ps1.log",
+      "originalSha256": "c36f48675a32a55334d3f185ce39ffb13645356ae33f757f5fa4a654f13daa34",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-validation-gate.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-validation-gate.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-validation-gate.ps1.txt",
+      "sha256": "61dbbdb8f646a0e11ca40ecdbf490c7d9507d53a05e7f6a4db2af1200cc7ae91",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-validation-gate.ps1.log",
+      "originalSha256": "bd5f57fd7d3098a0e89f954576a1ffeee86f2dc1cad948ce4338fa224b9e225d",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-workspace-guard-cli-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-workspace-guard-cli-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-workspace-guard-cli-flow.ps1.txt",
+      "sha256": "676ded5d9f897873e87c59eaa9c5ac8ece5beffa6f9f9101b39fe40ff6639026",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-workspace-guard-cli-flow.ps1.log",
+      "originalSha256": "7dc49b778fd91e18033f903488a7cf47e8cc6972df729485c6553186cfba7339",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-multirepo-dependency-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-multirepo-dependency-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-multirepo-dependency-flow.ps1.txt",
+      "sha256": "c1a3cd18c3be4e849361e89cc3e8fa9d34cac6932449d172b27b0514e09a1aea",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-multirepo-dependency-flow.ps1.log",
+      "originalSha256": "b83c49283059e831421789958ca098b506c4a69d8d0939412d6769afa1c5632b",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-worktree-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-worktree-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-worktree-flow.ps1.txt",
+      "sha256": "fb8b5e63a7cce4798af82453f7297421c1f42d2ef8f6798cbdf71fe4174936d6",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-worktree-flow.ps1.log",
+      "originalSha256": "18693089a940cf23c9211aba59680ff3da0e6acb699398f96aa339980806ece0",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-orchestrate-impact-classification.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-impact-classification.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-orchestrate-impact-classification.ps1.txt",
+      "sha256": "0970f3dc23a1b8559709ba07b3ea55bd5c4a867d9377af1259c239d51eca391d",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-orchestrate-impact-classification.ps1.log",
+      "originalSha256": "fe3752f37990c339d60be6abdfcd7195ee4a60114c91d27cb43fb4fb647e9d1d",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-multirepo-contract-fixtures.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-multirepo-contract-fixtures.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-multirepo-contract-fixtures.ps1.txt",
+      "sha256": "146cdecab2cc5f153d524fc0cc07bd57c08052da15f68726b69f0baef3eb9907",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-multirepo-contract-fixtures.ps1.log",
+      "originalSha256": "ebfbcbb04cdab5be6ab7bce9eada8d893562d87c92cc8160414d5befd6c7ae9a",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-archive-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-archive-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-archive-flow.ps1.txt",
+      "sha256": "492becc97904d413ad8172d5bc3d10edcde864e8a3b1227c59b59e065bb0298e",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-archive-flow.ps1.log",
+      "originalSha256": "73325008ea4a2a02e591063b0e4c8b863c773f75707f2e168bddd38b0838b0f6",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    },
+    {
+      "name": "test-opsxj-pr-flow.ps1",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-pr-flow.ps1",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-opsxj-pr-flow.ps1.txt",
+      "sha256": "a806572ebf9c27d28404fa7b7277b7f4ffb78c0dae17ab4d484f386f4d13fe1c",
+      "originalOutput": ".tmp/local-delivery-canonical-release-test-opsxj-pr-flow.ps1.log",
+      "originalSha256": "9841788a7875ab31140535c21c84a604b7a1cfaf89e8c5130e20464d6dbca51d",
+      "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
+      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+    }
+  ],
+  "actualDevelopmentDelivery": {
+    "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-real-proceso-nuevo.json",
+    "sha256": "03f43c7ca8db3e665002be66e20cf9342f62de10436f5488d286b730cfbfa4a6"
+  },
+  "focusedCounts": {
+    "apiRunPassed": 13,
+    "closurePassed": 5,
+    "regressionCollectionsPassed": 21
+  },
+  "finalChecks": {
+    "checkedAtUtc": "2026-11-08T22:52:13.8983849Z",
+    "openSpec": {
+      "output": "Change 'scrum-497-entrega-local-obligatoria-opsxj' is valid",
+      "exitCode": 0,
+      "command": "openspec.cmd validate scrum-497-entrega-local-obligatoria-opsxj --strict"
+    },
+    "tasks": {
+      "total": 20,
+      "complete": 20,
+      "remaining": 0
+    },
+    "applyState": "all_done",
+    "diffCheckExitCode": 0,
+    "api5022Listeners": 0,
+    "baselineCommit": "3731f229621d8a92622cf1dc360db5994061dfdc"
+  },
+  "documentation": {
+    "result": "PASS",
+    "checkedAtUtc": "2026-11-08T22:46:19.269Z",
+    "document": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/01-Diseno-y-operacion.md",
+    "documentSha256": "1730f2e1c069496c801ac4917138212a16e689df2630db0236c190eb653729a8",
+    "linksChecked": 12,
+    "functionsChecked": 11,
+    "scope": "Local CLI documentation links and declared function existence; no Roslyn, API, behavioral or DOC-01..08 certification."
+  },
+  "limits": [
+    "The aggregate npm test command was not run; the listed collections were executed individually.",
+    "No business E2E or production deployment was performed.",
+    "DOC-01..08 Roslyn certification is not claimed for PowerShell/Node tooling.",
+    "Managed api-run is covered; manually started IDE/dotnet/IIS processes are outside its control."
+  ],
+  "publication": {
+    "sourceHeadSha": "6e8279e493c31a1fcce786d6cc138853a8dadf41",
+    "remoteEvidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
+    "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json",
+    "reviewedGitBlobSourceDigest": "d2daeff574fe8e5118e4b6873d0777b793b36629bab2e2275694a3c5a6382443"
+  }
+}

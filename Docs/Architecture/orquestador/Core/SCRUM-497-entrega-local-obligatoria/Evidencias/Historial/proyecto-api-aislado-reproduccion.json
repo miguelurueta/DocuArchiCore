@@ -1,0 +1,9 @@
+{
+  "case": "managed API startup must use the actual project from the verified habitual destination",
+  "beforeFix": {
+    "exitCode": 1,
+    "expectedRegressionFailure": true,
+    "output": "✖ managed API startup must use the actual project from the verified habitual destination (16550.2025ms)\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 0\r\nℹ fail 1\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 16655.9026\r\n\r\n✖ failing tests:\r\n\r\ntest at Tools\\jira-open\\test-local-delivery.cjs:273:1\r\n✖ managed API startup must use the actual project from the verified habitual destination (16550.2025ms)\r\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\r\n      at TestContext.<anonymous> (D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\jira-open\\test-local-delivery.cjs:278:10)\r\n      at async Test.run (node:internal/test_runner/test:1113:7)\r\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\r\n    generatedMessage: false,\r\n    code: 'ERR_ASSERTION',\r\n    actual: undefined,\r\n    expected: /API_PROJECT_NOT_DELIVERED/,\r\n    operator: 'throws',\r\n    diff: 'simple'\r\n  }\r\n"
+  },
+  "correction": "api-run transmits the actual project; apiCheck compares its native physical path with the API entry in the normal destination catalog. No API startup is needed to reproduce this guard defect."
+}

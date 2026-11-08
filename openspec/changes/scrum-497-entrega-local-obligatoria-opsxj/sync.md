@@ -6,7 +6,7 @@ Estado adoptado desde la implementación Spec Driven existente. No hay cambios p
 
 | Repo | Impacta? | Tipo impacto | Motivo | opsxj:new | PR | opsxj:archive | Estado |
 |---|---|---|---|---|---|---|---|
-| `DocuArchiCore` | `yes` | `implementation_required` | `Entrega local obligatoria y cobertura CI del orquestador` | `done` | `https://github.com/miguelurueta/DocuArchiCore/pull/763` | `pending` | `ready_to_merge` |
+| `DocuArchiCore` | `yes` | `implementation_required` | `Entrega local obligatoria y cobertura CI del orquestador` | `done` | `https://github.com/miguelurueta/DocuArchiCore/pull/763` | `pending` | `ci_pending` |
 | `DocuArchi.Api` | `no` | `no_code_change` | `Dependencia integrada; sin cambios productivos de este SCRUM` | `n/a` | `n/a` | `n/a` | `n_a` |
 | `DocuArchiCore.Abstractions` | `no` | `no_code_change` | `Dependencia integrada; sin cambios productivos de este SCRUM` | `n/a` | `n/a` | `n/a` | `n_a` |
 | `MiApp.DTOs` | `no` | `no_code_change` | `Dependencia integrada; sin cambios productivos de este SCRUM` | `n/a` | `n/a` | `n/a` | `n_a` |

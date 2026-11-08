@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "status": "passed",
+  "status": "reviewed_locally",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-08T23:11:56.337Z",
-  "sourceDigest": "83f24c3a79d35757e8834a13d2b15042717100f5a6d60a9d3e21b68522f5a6c2",
+  "reviewedAtUtc": "2026-11-08T23:35:49.623Z",
+  "sourceDigest": "d1ca9adfcca3dbba45a69e4a71de79ea474081e311208000dd4d7ef0d38d2e92",
   "scope": "Tooling CLI in DocuArchiCore; no sibling production-source implementation.",
   "apiErrorReview": {
     "scope": "not_applicable",
@@ -22,147 +22,38 @@
   "requirements": [
     {
       "id": "RQ-01",
-      "status": "verified",
-      "explanation": "New-RequiredLocalDeliveryPolicy persists required checkpoints without declaring delivery; state/idempotency fixtures passed.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-02",
-      "status": "verified",
-      "explanation": "context/request enforce primary physical checkout, binding, catalog, remote and explicit snapshots; real 8.3 and invalid destination cases passed.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-03",
-      "status": "verified",
-      "explanation": "prepare/applyEntry preserve index/work separately and untracked content; conflict cases block before mutation. Actual API WIP bytes match private backups.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-04",
-      "status": "verified",
-      "explanation": "Workspace and issue locks, phase journals and fingerprints protect retry/concurrent changes. Own-tool upgrade rejects stale context and recovers on retry.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-05",
-      "status": "verified",
-      "explanation": "MSBuild references and real dotnet build use habitual destinations. Fresh process verifies the published receipt; content/tool changes reject stale receipts, CRLF-only conversion remains equivalent.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-06",
-      "status": "verified",
-      "explanation": "Managed api-run blocks before process creation on missing/stale/ambiguous delivery; 13 focused startup controls passed. Manual starters remain outside scope.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-07",
-      "status": "verified",
-      "explanation": "Final local checkpoint and reconciliation precede Jira closure; 5 closure controls plus direct/legacy bypass cases passed with explicit remote doubles.",
-      "evidence": {
-        "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-        "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-        "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-      }
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     }
-  ],
-  "skill": "backend-architecture-review",
-  "commitSha": "6e8279e493c31a1fcce786d6cc138853a8dadf41",
-  "requiredE2E": false,
-  "reviewedSources": [
-    {
-      "path": "Tools/jira-open/opsxj.ps1",
-      "gitBlobSha256": "116cbe946de5682186418f4776d6a663e065d183800dd2db3276bfb1fb5baf2b",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/local-delivery.cjs",
-      "gitBlobSha256": "8443c45e339ad12aa0d62b87389b74844d7698c103f58963a002a8b91f284106",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/api-run.ps1",
-      "gitBlobSha256": "0b9412145e31427ac72b36571290166ff166f013b6df77f7aa2c29ee482a0314",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/package.json",
-      "gitBlobSha256": "db5a34d7116662098fe0f4a6a1994ac1a8cf3c824f6da22a06e467ddddefa13c",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-local-delivery.cjs",
-      "gitBlobSha256": "96b4a32b7380eeb7b2d204455c73b8e53530054e537b04107c73df188eb69db7",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
-      "gitBlobSha256": "c982115952975cb9e10b778abefdea1456a2e1fbd006f9818dd5fadddbe2fa55",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-api-run.ps1",
-      "gitBlobSha256": "a61564e8e7e5ad7062da4f5b95be684a2b105d024bad39b1502592ffbe7b2fb9",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-opsxj-orchestration-state.ps1",
-      "gitBlobSha256": "f404cd40d75dc88ece143b6bf989ba211ea6afe3003af488a9dd7fd36247ef93",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
-      "gitBlobSha256": "c898f724a4a6a476e463db4848dab4603d95e9f25d97e43737dba55592dde54b",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-opsxj-stability-flow.ps1",
-      "gitBlobSha256": "3f52f35f72d6877339080b8e0aad29b0bacd82662d7d26aca2304386224e10c3",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    },
-    {
-      "path": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
-      "gitBlobSha256": "7807bb3c3795d99e3c6708fab2f54c8bdf0ee0e12d870d826d1b58c1eb176b9e",
-      "normalization": "Git blob bytes; actual working text checked equal ignoring UTF-8 BOM and CRLF conversion."
-    }
-  ],
-  "gitBlobSourceDigest": "d2daeff574fe8e5118e4b6873d0777b793b36629bab2e2275694a3c5a6382443",
-  "verificationEvidence": {
-    "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
-    "remote": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-    "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json"
-  },
-  "reviewMethod": "Code/spec review and executed assertions, scoped to PowerShell/Node tooling. Git blob identities bind the review to the commit; they do not alone certify behavior.",
-  "findings": [],
-  "limits": [
-    "CLI workflow integration is covered; no business API E2E or manual IDE/IIS startup interception is claimed.",
-    "Existing local API WIP was preserved and compiled; its business behavior is outside this feature review.",
-    "Backend warnings remain visible in actual build evidence.",
-    "DOC Roslyn certification and LEG/ERR implementation review are not applicable to this change without production C# or HTTP contract changes."
   ]
 }

@@ -77,6 +77,8 @@ flowchart TD
     code_close["Complete-OrchestratedArchiveAfterRemoteVerification [code]"] --> code_checkpoint
     code_verify --> concept_verified["Entrega verificada [concept]"]
     concept_verified --> external_jira["Jira: cierre después de conciliar [external]"]
+    code_api_run["api-run.ps1 [code]"] -->|"CLI / proyecto efectivo"| code_api_check["apiCheck [code]"]
+    code_api_check --> concept_api_project["Proyecto API habitual [concept]"]
 ```
 
 Git, MSBuild y Jira son dependencias externas del tooling; entrega verificada es un estado conceptual respaldado por el recibo. El diagrama describe el flujo de entrega y cierre, no una E2E de APIs de negocio.
@@ -89,7 +91,7 @@ Git, MSBuild y Jira son dependencias externas del tooling; entrega verificada es
 | `assertUnchangedGitlinks` | local-delivery.cjs | repositorio y commit destino → éxito sin retorno o error | Admitir solo gitlinks históricos intactos; comprobar cambios anidados incluso si la configuración Git los oculta. |
 | `prepare` / `applyEntry` | local-delivery.cjs | contexto/plan → conciliación persistida | Preparar tres vías y ejecutar fases recuperables. |
 | `deliver` | local-delivery.cjs | contexto/etapa → Promise de resultado | Conciliar, compilar y emitir recibo. |
-| `verify` / `apiCheck` | local-delivery.cjs | contexto/etapa o raíz/issue → resultado | Comprobar vigencia sin mutar repositorios. |
+| `verify` / `apiCheck` | local-delivery.cjs | contexto/etapa o raíz/issue/proyecto efectivo → resultado | Comprobar vigencia y proyecto de arranque sin mutar repositorios. |
 | `Complete-OrchestratedArchiveAfterRemoteVerification` | opsxj.ps1 | contexto de archivo → estado final | Condicionar el cierre Jira a entrega y conciliación. |
 
 Las opciones de inyección de build/interrupción del módulo se usan en pruebas unitarias; el CLI productivo ejecuta MSBuild y dotnet reales y no expone un flag para simular PASS.
@@ -113,3 +115,5 @@ La entrega sobre el workspace real detectó el gitlink histórico `.tmp/DocuArch
 La firma de las herramientas normaliza el texto para que `core.autocrlf` no invalide un recibo por convertir LF/CRLF. Las ediciones efectivas siguen invalidándolo. La [comprobación real desde otro proceso](Evidencias/entrega-real-proceso-nuevo.json) verifica el recibo después del checkout y registra la compilación incremental y la conservación del trabajo local. Este control complementa la comprobación realizada dentro de la propia entrega.
 
 El retorno de entrega vuelve a construir el contexto desde los archivos materializados. Si la propia herramienta cambia durante el checkout, no concede éxito usando el contexto anterior: conserva lo restaurado, devuelve pendiente y admite un reintento con las herramientas vigentes. La regresión acredita el fallo anterior, el rechazo con contexto obsoleto y la recuperación sin perder trabajo.
+
+api-run entrega la ruta efectiva del proyecto a `api-check-project`. La ruta física debe coincidir con el proyecto API habitual del catálogo: un recibo válido no habilita arrancar una API de otro worktree. Ante el rechazo, ejecutar api-run desde el checkout principal y completar el checkpoint correspondiente. La selección automática de un único cambio activo y el parámetro IssueKey se conservan.

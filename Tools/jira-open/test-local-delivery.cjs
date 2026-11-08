@@ -20,7 +20,7 @@ function fixture(t, options = {}) {
     write(path.join(repo, name + '.csproj'), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>' + (name === 'Core' ? '<ItemGroup><ProjectReference Include="../Api/Api.csproj" /></ItemGroup>' : '') + '</Project>');
     write(path.join(repo, 'source.cs'), 'namespace ' + name + '; public class Example { public const int Value = 1; }\n');
     write(path.join(repo, 'notes.txt'), 'one\ntwo\nthree\nfour\nfive\nsix\nseven\n');
-    return { name, canonicalName: name, relativePath: name === 'Core' ? '.' : '../Api', remoteUrl: remote, projectFile: name + '.csproj', requiredForBackendBuild: true, allowedBaseBranches: ['main'], destination: repo };
+    return { name, canonicalName: name, role: name === 'Api' ? 'api-boundary' : 'coordinator', relativePath: name === 'Core' ? '.' : '../Api', remoteUrl: remote, projectFile: name + '.csproj', requiredForBackendBuild: true, allowedBaseBranches: ['main'], destination: repo };
   });
   write(path.join(root, 'openspec/context/repo-catalog.json'), { workspace: { coordinatorRepo: 'Core', defaultBaseBranch: 'main', solution: 'Core.csproj' }, repos: entries });
   write(path.join(change, 'orchestration-state.json'), { issueKey: issue, changeName: 'scrum-999-local-delivery', repos: entries.map(r => ({ name: r.name, branch: 'scrum-999-change', impactType: 'implementation_required' })), dependencyResolution: { entries: [] }, localDelivery: { policy: 'required' } });
@@ -269,6 +269,18 @@ test('API selection is explicit when multiple active changes require delivery', 
   write(path.join(f.root, 'openspec/changes/scrum-998-other/orchestration-state.json'), { issueKey: 'SCRUM-998', localDelivery: { policy: 'required' } });
   assert.throws(() => engine.apiCheck(f.root), /CHANGE_AMBIGUOUS/);
   assert.throws(() => engine.apiCheck(f.root, 'SCRUM-777'), /STATE_NOT_FOUND/);
+});
+test('managed API startup must use the actual project from the verified habitual destination', async t => {
+  const f = fixture(t); await engine.deliver(f.context(), 'development', f);
+  const actual = path.join(f.api, 'Api.csproj'), isolated = path.join(f.directory, 'isolated/Api.csproj');
+  write(isolated, fs.readFileSync(actual));
+  assert.equal(engine.apiCheck(f.root, f.issue, actual).state, 'verified');
+  assert.throws(() => engine.apiCheck(f.root, f.issue, isolated), /API_PROJECT_NOT_DELIVERED/);
+  const helper = path.join(__dirname, 'local-delivery.cjs');
+  const good = cp.spawnSync(process.execPath, [helper, 'api-check-project', f.root, actual], {encoding:'utf8'});
+  assert.equal(good.status, 0, good.stdout); assert.equal(JSON.parse(good.stdout).state, 'verified');
+  const bad = cp.spawnSync(process.execPath, [helper, 'api-check-project', f.root, isolated, f.issue], {encoding:'utf8'});
+  assert.equal(bad.status, 1); assert.equal(bad.stdout.includes(f.directory), false);
 });
 test('legacy state is read without rewriting or granting delivery', t => {
   const f = fixture(t), file = path.join(f.change, 'orchestration-state.json'), state = JSON.parse(fs.readFileSync(file));

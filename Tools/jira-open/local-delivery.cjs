@@ -393,16 +393,22 @@ async function deliver(ctx, stage, options = {}) {
     return verify(context(ctx.sourceRoot, ctx.issue, currentChange), stage);
   } finally { if (lock != null) { fs.closeSync(lock); fs.unlinkSync(lockFile); } }
 }
-function apiCheck(root, issue) {
+function apiCheck(root, issue, actualProject) {
   const change = locateChange(root, issue, true);
   if (!change) return issue ? fail('STATE_NOT_FOUND') : { state: 'not_required' };
   const ctx = context(root, change.state.issueKey, change.root);
+  if (actualProject) {
+    const api = ctx.entries.find(repo => repo.name === 'DocuArchi.Api' || repo.canonicalName === 'DocuArchi.Api' || repo.role === 'api-boundary');
+    const expected = api && path.join(api.destination, api.projectFile);
+    if (!expected || !fs.existsSync(actualProject) || !fs.existsSync(expected) || !equalPath(canonical(actualProject), canonical(expected))) fail('API_PROJECT_NOT_DELIVERED');
+  }
   try { return verify(ctx, 'development'); } catch { return verify(ctx, 'final'); }
 }
 async function main(argv) {
   const [mode, root, issue, stage = 'development', changeRoot] = argv;
   if (mode === 'canonical-path') return { path: canonical(root) };
   if (mode === 'api-check') return apiCheck(root, issue);
+  if (mode === 'api-check-project') return apiCheck(root, argv[3], argv[2]);
   if (mode === 'close-check') {
     const change = locateChange(root, issue);
     if (!change) return { state: 'not_required' };

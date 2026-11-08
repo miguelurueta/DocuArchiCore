@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-497",
   "changeName": "scrum-497-entrega-local-obligatoria-opsxj",
-  "phase": "review",
+  "phase": "validation",
   "flowRunId": "c4dfd1d66ff14db28e3e4cd188078c3b",
   "topologyTemplate": "custom",
   "createdAtUtc": "2026-11-08T17:15:33.882Z",
-  "updatedAtUtc": "2026-11-08T23:11:56.337Z",
+  "updatedAtUtc": "2026-11-08T23:34:59.958Z",
   "adoption": {
     "kind": "existing_spec_driven_implementation",
     "reason": "Adopción explícita del cambio ya implementado y probado; no representa una ejecución previa de orchestrate:new."
@@ -22,16 +22,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/763",
         "number": 763,
-        "state": "ready_to_merge"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "42532466480",
-        "conclusion": "success",
+        "runId": "",
+        "conclusion": "pending",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-08T23:11:56.337Z",
+        "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": "Review and merge PR 763; final integrated delivery and archive remain pending."
+        "nextAction": "Validate a new unit including the actual API startup project binding; previous CI successes remain revision-specific."
       },
       "merge": {
         "sha": "",
@@ -39,7 +39,7 @@
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "status": "ci_pending"
     },
     {
       "name": "DocuArchi.Api",

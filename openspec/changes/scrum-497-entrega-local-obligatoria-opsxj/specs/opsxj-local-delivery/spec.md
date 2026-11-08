@@ -82,6 +82,10 @@ El arranque gestionado de API MUST exigir entrega development o final vigente pa
 - **WHEN** api-run intenta arrancar un cambio con entrega requerida sin recibo vigente
 - **THEN** falla antes de crear el proceso y muestra la acción de entrega local
 
+#### Scenario: Proyecto de arranque distinto del entregado
+- **WHEN** api-run intenta iniciar un proyecto de otra copia aunque el recibo habitual sea válido
+- **THEN** contrasta la ruta física del proyecto efectivo con el destino API entregado y rechaza el arranque antes de crear el proceso
+
 ### Requirement: RQ-07 Cierre remoto y local diferenciados
 Las rutas de cierre orquestado MUST verificar entrega final y conciliación local antes de finalizar Jira o declarar completed. Status y reanudaciones de solo lectura MUST exponer el pendiente sin modificar checkouts.
 

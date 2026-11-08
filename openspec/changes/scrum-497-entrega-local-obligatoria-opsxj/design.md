@@ -38,6 +38,8 @@ Compilar la solución/proyecto real del catálogo desde los destinos habituales,
 
 La evaluación MSBuild y la compilación fijan SatelliteRoot=.., correspondiente a los hermanos habituales del coordinador. Las referencias efectivamente evaluadas se contrastan con el catálogo. El comando de build se conserva en el recibo; no se infiere éxito desde un recibo de reconstrucción aislada.
 
+api-run transmite el proyecto efectivo a `api-check-project`; el verificador contrasta su ruta física con el proyecto API del destino habitual del catálogo antes de aceptar el recibo. Esto impide usar un recibo habitual para arrancar la API relativa a un worktree aislado. La operación interna `api-check` anterior se conserva para compatibilidad; el arranque gestionado usa la comprobación del proyecto efectivo.
+
 ### D-06 Cierre condicionado y status
 
 Antes de finalizar Jira se verifica integración remota, entrega final, compilación y conciliación del coordinador. Si algo falla: error no cero, `local_delivery_pending`, acción de reanudación y ningún cierre Jira. No eliminar recursos recuperables antes de completar la entrega. Status informa integración remota y entrega local por separado; publish -Resume mantiene su contrato de solo lectura. El cierre directo jira-done consulta cambios orquestados asociados y exige el mismo guard.

@@ -1,11 +1,11 @@
 {
   "status": "PASS",
   "reviewedBy": "Codex",
-  "capturedAtUtc": "2026-11-08T22:52:14.071Z",
+  "capturedAtUtc": "2026-11-08T23:35:49.623Z",
   "jiraKey": "SCRUM-497",
   "jiraKeyNote": "Ticket propio SCRUM-497; evidencia previa conservada en Evidencias/Historial.",
   "scope": "Local CLI implementation, temporary real Git repositories and bare remotes, actual synthetic dotnet builds, explicitly mocked remote services. No operational Jira transitions or business API mutations.",
-  "sourceDigest": "83f24c3a79d35757e8834a13d2b15042717100f5a6d60a9d3e21b68522f5a6c2",
+  "sourceDigest": "d1ca9adfcca3dbba45a69e4a71de79ea474081e311208000dd4d7ef0d38d2e92",
   "sources": [
     {
       "path": "Tools/jira-open/opsxj.ps1",
@@ -13,11 +13,11 @@
     },
     {
       "path": "Tools/jira-open/local-delivery.cjs",
-      "sha256": "0279fbaf4570e9baf31fa1e9f1d3b1d39e6a4cf89e0fda825ee1e63e9f869b01"
+      "sha256": "d615d92e598ea53e80699ff481cc60a59237021d2019e08be814084eda53ba97"
     },
     {
       "path": "Tools/jira-open/api-run.ps1",
-      "sha256": "df6ad35914947f5aa1f5613b1da3b9596a14f512596bb6a730e02f50acd27616"
+      "sha256": "fdb0b4fab2e7d1f55a7b50e26edec987a0a0d7790aff6563bd2e7ed18dd50786"
     },
     {
       "path": "Tools/jira-open/package.json",
@@ -25,7 +25,7 @@
     },
     {
       "path": "Tools/jira-open/test-local-delivery.cjs",
-      "sha256": "49cc4f409adc1d0c0947da1c178230e658f0a6a8bf6012eed04aed1ab1fb2d3b"
+      "sha256": "970abf46492f2f36f72bb10668b1ab46496285aedc9e62525e6a96cc5d93df04"
     },
     {
       "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
@@ -33,7 +33,7 @@
     },
     {
       "path": "Tools/jira-open/test-api-run.ps1",
-      "sha256": "bdec331c6b0f8763c6d651a0626f072a5401cddf8d158f1680a765d549c0211b"
+      "sha256": "2f33710a9f64305f8a89b430267774315097b9d22a08b7f086ee681260cde3c4"
     },
     {
       "path": "Tools/jira-open/test-opsxj-orchestration-state.ps1",
@@ -58,157 +58,161 @@
     "exitCode": 0,
     "result": "PASS",
     "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/motor.txt",
-    "sha256": "05d89fb6c9331b1850b9bcc091ddffce4c0d94d2c86b2c86bb4f53f877479824",
-    "originalOutput": ".tmp/scrum497-engine-final-36.log",
-    "originalSha256": "848110c291c0549d1c95addada519dd6ec551296700f44d20f85091c16e3481b",
+    "sha256": "d685464480b64c00be79ecac1dc18adee8d046746551e286e2ac3023f6b65366",
+    "originalOutput": ".tmp/scrum497-engine-final-37.log",
+    "originalSha256": "eb5065f53b6bb0167e4b20981dce73003766347fb8e913a9d334865aaf1bfbec",
     "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
-    "passed": 36,
+    "passed": 37,
     "failed": 0,
     "skipped": 0,
     "cases": [
       {
         "name": "final delivery updates habitual destinations and validates the effective receipt",
-        "durationMs": 15092.8128
+        "durationMs": 20518.4535
       },
       {
         "name": "preserves partially staged changes, untracked files and local configuration",
-        "durationMs": 13100.5449
+        "durationMs": 16094.9258
       },
       {
         "name": "content conflict is detected across all repos before checkout mutation",
-        "durationMs": 7368.3721
+        "durationMs": 8899.6156
       },
       {
         "name": "resumes an interruption between repos without duplicating backups",
-        "durationMs": 15227.701
+        "durationMs": 19425.9176
       },
       {
         "name": "concurrent edit after an interrupted repo is preserved and blocks resume",
-        "durationMs": 9763.8542
+        "durationMs": 11058.988
       },
       {
         "name": "a concurrent update of an inactive destination branch blocks before backup",
-        "durationMs": 10202.8736
+        "durationMs": 10816.1236
       },
       {
         "name": "failed build cannot issue a receipt and can be retried",
-        "durationMs": 17408.2067
+        "durationMs": 16150.0229
       },
       {
         "name": "a failed build permits correcting local code and rebuilding with a new backup",
-        "durationMs": 21123.6682
+        "durationMs": 22464.4544
       },
       {
         "name": "changed source and project references invalidate the receipt",
-        "durationMs": 14730.6977
+        "durationMs": 13681.354
       },
       {
         "name": "wrong remote fails before any backup",
-        "durationMs": 3181.3707
+        "durationMs": 3172.5214
       },
       {
         "name": "Git operations remain noninteractive even when credentials are unavailable",
-        "durationMs": 3105.7646
+        "durationMs": 3176.906
       },
       {
         "name": "development checkpoint exposes committed change snapshots and protects API startup",
-        "durationMs": 13570.2997
+        "durationMs": 13410.4384
       },
       {
         "name": "effective build invokes dotnet against the habitual project",
-        "durationMs": 14652.5327
+        "durationMs": 16705.1566
       },
       {
         "name": "partially staged tracked work survives updating another file",
-        "durationMs": 17713.0644
+        "durationMs": 13341.5781
       },
       {
         "name": "new file collision fails before changing the first repository",
-        "durationMs": 6988.524
+        "durationMs": 6550.0496
       },
       {
         "name": "already integrated historical work retains subsequent corrections",
-        "durationMs": 13401.1992
+        "durationMs": 13653.8498
       },
       {
         "name": "live workspace lock is preserved and a dead-owner lock is recoverable",
-        "durationMs": 12596.3798
+        "durationMs": 14010.4601
       },
       {
         "name": "interrupted stash creation is recognized rather than repeated",
-        "durationMs": 16072.6695
+        "durationMs": 15269.7833
       },
       {
         "name": "divergent destination branch is not reset or overwritten",
-        "durationMs": 6413.1424
+        "durationMs": 6623.7431
       },
       {
         "name": "overlapping catalog destinations are rejected",
-        "durationMs": 2922.6772
+        "durationMs": 3180.2807
       },
       {
         "name": "workspace binding and tool changes prevent isolated or stale delivery claims",
-        "durationMs": 13883.1872
+        "durationMs": 14475.7959
       },
       {
         "name": "Windows short-path aliases resolve to the same habitual checkout",
-        "durationMs": 3400.4035
+        "durationMs": 3607.2178
       },
       {
         "name": "fresh verification accepts equivalent CRLF tool checkout and rejects actual edits",
-        "durationMs": 14619.6902
+        "durationMs": 14912.7601
       },
       {
         "name": "delivery that upgrades its own tools requires a fresh context before claiming verification",
-        "durationMs": 22440.2618
+        "durationMs": 23887.9056
       },
       {
         "name": "unchanged historical gitlink is preserved and included in the receipt identity",
-        "durationMs": 14584.3841
+        "durationMs": 14920.2841
       },
       {
         "name": "changed gitlink index blocks before any checkout mutation",
-        "durationMs": 5081.5687
+        "durationMs": 5222.3338
       },
       {
         "name": "dirty historical gitlink blocks and preserves nested work",
-        "durationMs": 5042.1103
+        "durationMs": 5233.1969
       },
       {
         "name": "managed archive worktree is accepted only for the same coordinator",
-        "durationMs": 12155.3012
+        "durationMs": 12462.9685
       },
       {
         "name": "API selection is explicit when multiple active changes require delivery",
-        "durationMs": 2543.6351
+        "durationMs": 2689.1653
+      },
+      {
+        "name": "managed API startup must use the actual project from the verified habitual destination",
+        "durationMs": 15312.5425
       },
       {
         "name": "legacy state is read without rewriting or granting delivery",
-        "durationMs": 2944.9856
+        "durationMs": 3035.336
       },
       {
         "name": "legacy archive directory cannot bypass the direct closure guard",
-        "durationMs": 3033.5414
+        "durationMs": 3029.472
       },
       {
         "name": "CLI reports pending as JSON without private paths or recovery payloads",
-        "durationMs": 3024.5635
+        "durationMs": 3113.7167
       },
       {
         "name": "coordinator archive metadata is compatible with its frozen functional pin",
-        "durationMs": 12331.6728
+        "durationMs": 12371.2102
       },
       {
         "name": "functional coordinator drift after the pin blocks before checkout mutation",
-        "durationMs": 4406.4101
+        "durationMs": 4507.5888
       },
       {
         "name": "a reference to an isolated project cannot receive a successful build receipt",
-        "durationMs": 10212.059
+        "durationMs": 10259.9551
       },
       {
         "name": "public PowerShell CLI delivers and emits JSON without Jira configuration",
-        "durationMs": 16283.0007
+        "durationMs": 16339.6428
       }
     ]
   },
@@ -225,6 +229,19 @@
     "passed": 3,
     "failed": 0
   },
+  "apiProject": {
+    "name": "proyecto-api-efectivo",
+    "command": "node --test --test-name-pattern=\"actual project from\" Tools/jira-open/test-local-delivery.cjs",
+    "exitCode": 0,
+    "result": "PASS",
+    "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/proyecto-api-efectivo.txt",
+    "sha256": "bbccdf2e0765b0fc8b375b533315dcf63a145932ac8eb89e663864ea309e7a0a",
+    "originalOutput": ".tmp/scrum497-api-project-after.log",
+    "originalSha256": "fe403abc151548360925191aff135e41db8d79de6300ab1017ee6e1491ebf606",
+    "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
+    "passed": 1,
+    "failed": 0
+  },
   "regressionCollections": [
     {
       "name": "test-opsxj-orchestration-state.ps1",
@@ -237,7 +254,8 @@
       "originalSha256": "b6e2beb489aee76976560df47714d2bf736b34a1a1b77f558dddf69bae2bf6b9",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-archive-flow.ps1",
@@ -250,7 +268,8 @@
       "originalSha256": "fe64376f1f2d0a95d209fd6b81552dff959599c4ca1f7deff48a9bcef92cb89a",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-local-delivery-flow.ps1",
@@ -263,7 +282,8 @@
       "originalSha256": "4cf8ac7b5d1a212a55e13e03b50c457c76648e6800c1c17f8c36bafdccda849f",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-publish-flow.ps1",
@@ -276,7 +296,8 @@
       "originalSha256": "1114e37e50c753c6edf9dcb50cfb630affb51790fcf37e8b717456a7bb4153ea",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-stability-flow.ps1",
@@ -289,7 +310,8 @@
       "originalSha256": "e2db7cc6b8d2bc60b5a18434bc57172ba4eb8d88a461ab50e0f27d2facedaaa4",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-pending-flow.ps1",
@@ -302,7 +324,8 @@
       "originalSha256": "fd41ce79ea30d91929ed33a5eb12671a3a83e480c8b4ef0cc15b14f63225d8bc",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-status.ps1",
@@ -315,7 +338,8 @@
       "originalSha256": "4e880f28867299f872934d1c6acebad95061bd0bf5691785c6030c938c49fa05",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-api-run.ps1",
@@ -323,12 +347,12 @@
       "exitCode": 0,
       "result": "PASS",
       "output": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/test-api-run.ps1.txt",
-      "sha256": "e2d6c0497f4a51da7ab2d6150d0a349598be827a706388845e70dc569138e100",
-      "originalOutput": ".tmp/local-delivery-canonical-release-test-api-run.ps1.log",
-      "originalSha256": "85433f62726cc8a62a8cfc174f35a6f0ccb744e42aa62067c49cfe06003e69b8",
+      "sha256": "8520058b356af86e2f19787ccec661232970d49f555161d01758f7646087d1ed",
+      "originalOutput": ".tmp/scrum497-api-run-14-final.log",
+      "originalSha256": "83049d2b9202067d1c46f44f70f4f2727f513d78d475b3f22833c19be48d5d72",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
-      "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": true,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-pr-composition-strategy.ps1",
@@ -341,7 +365,8 @@
       "originalSha256": "07e3a7e99ed474fd8d2ead27ef7d42ac25c893e53e61a22e7468f2ef5eb5debc",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-publish-measurement.ps1",
@@ -354,7 +379,8 @@
       "originalSha256": "3b763015d4786286c5a765281405872a9f07fcd681ffe83651e79db812b09f1a",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-new-architecture-tasks.ps1",
@@ -367,7 +393,8 @@
       "originalSha256": "5f951d2a7942dc77abcc6fb912e434e98412a5de4ba828f9e152baf170e11f91",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-architecture-review-gate.ps1",
@@ -380,7 +407,8 @@
       "originalSha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-tooling-governance-guard.ps1",
@@ -393,7 +421,8 @@
       "originalSha256": "c36f48675a32a55334d3f185ce39ffb13645356ae33f757f5fa4a654f13daa34",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-validation-gate.ps1",
@@ -406,7 +435,8 @@
       "originalSha256": "bd5f57fd7d3098a0e89f954576a1ffeee86f2dc1cad948ce4338fa224b9e225d",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-workspace-guard-cli-flow.ps1",
@@ -419,7 +449,8 @@
       "originalSha256": "7dc49b778fd91e18033f903488a7cf47e8cc6972df729485c6553186cfba7339",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-multirepo-dependency-flow.ps1",
@@ -432,7 +463,8 @@
       "originalSha256": "b83c49283059e831421789958ca098b506c4a69d8d0939412d6769afa1c5632b",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-worktree-flow.ps1",
@@ -445,7 +477,8 @@
       "originalSha256": "18693089a940cf23c9211aba59680ff3da0e6acb699398f96aa339980806ece0",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-orchestrate-impact-classification.ps1",
@@ -458,7 +491,8 @@
       "originalSha256": "fe3752f37990c339d60be6abdfcd7195ee4a60114c91d27cb43fb4fb647e9d1d",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-multirepo-contract-fixtures.ps1",
@@ -471,7 +505,8 @@
       "originalSha256": "ebfbcbb04cdab5be6ab7bce9eada8d893562d87c92cc8160414d5befd6c7ae9a",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-archive-flow.ps1",
@@ -484,7 +519,8 @@
       "originalSha256": "73325008ea4a2a02e591063b0e4c8b863c773f75707f2e168bddd38b0838b0f6",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     },
     {
       "name": "test-opsxj-pr-flow.ps1",
@@ -497,28 +533,30 @@
       "originalSha256": "9841788a7875ab31140535c21c84a604b7a1cfaf89e8c5130e20464d6dbca51d",
       "encodingNote": "Console decoded to UTF-8, trailing whitespace normalized; exact output retained in Historial when different.",
       "sourceFunctionalSha": "d1d7e62fafff7e38addfd07571ad66563a25477a",
-      "provenance": "Executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 36-case engine run and actual independent-process development delivery."
+      "currentApiRunRetest": false,
+      "provenance": "api-run was rerun with actual-project plumbing (14 controls); remaining PowerShell collections were executed after Windows path correction; subsequent engine-only compatibility changes are verified by the current 37-case engine run and actual independent-process development delivery."
     }
   ],
-  "actualDevelopmentDelivery": {
+  "priorDevelopmentDelivery": {
+    "applicability": "Historical execution before actual API-project binding; current binding is verified by engine/CLI integration tests.",
     "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-real-proceso-nuevo.json",
-    "sha256": "03f43c7ca8db3e665002be66e20cf9342f62de10436f5488d286b730cfbfa4a6"
+    "sha256": "419b3eec3403fc0db231d21237fe153eb5f5faef073d01d13669bfab9ee794b5"
   },
   "focusedCounts": {
-    "apiRunPassed": 13,
+    "apiRunPassed": 14,
     "closurePassed": 5,
     "regressionCollectionsPassed": 21
   },
   "finalChecks": {
-    "checkedAtUtc": "2026-11-08T22:52:13.8983849Z",
+    "checkedAtUtc": "2026-11-08T23:35:49.4296836Z",
     "openSpec": {
       "output": "Change 'scrum-497-entrega-local-obligatoria-opsxj' is valid",
       "exitCode": 0,
       "command": "openspec.cmd validate scrum-497-entrega-local-obligatoria-opsxj --strict"
     },
     "tasks": {
-      "total": 20,
-      "complete": 20,
+      "total": 21,
+      "complete": 21,
       "remaining": 0
     },
     "applyState": "all_done",
@@ -528,9 +566,9 @@
   },
   "documentation": {
     "result": "PASS",
-    "checkedAtUtc": "2026-11-08T22:46:19.269Z",
+    "checkedAtUtc": "2026-11-08T23:35:00.029Z",
     "document": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/01-Diseno-y-operacion.md",
-    "documentSha256": "1730f2e1c069496c801ac4917138212a16e689df2630db0236c190eb653729a8",
+    "documentSha256": "715ed38bc75650bb4b4bd8b82f60ab6d90b6e0609097330d66e24b148893ab71",
     "linksChecked": 12,
     "functionsChecked": 11,
     "scope": "Local CLI documentation links and declared function existence; no Roslyn, API, behavioral or DOC-01..08 certification."
@@ -540,11 +578,5 @@
     "No business E2E or production deployment was performed.",
     "DOC-01..08 Roslyn certification is not claimed for PowerShell/Node tooling.",
     "Managed api-run is covered; manually started IDE/dotnet/IIS processes are outside its control."
-  ],
-  "publication": {
-    "sourceHeadSha": "6e8279e493c31a1fcce786d6cc138853a8dadf41",
-    "remoteEvidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto.json",
-    "actualDelivery": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/entrega-publicada.json",
-    "reviewedGitBlobSourceDigest": "d2daeff574fe8e5118e4b6873d0777b793b36629bab2e2275694a3c5a6382443"
-  }
+  ]
 }
