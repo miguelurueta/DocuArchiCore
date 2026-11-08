@@ -41,7 +41,7 @@
       "repository": "MiApp.DTOs",
       "checkout": ".tmp/scrum490-workspaces/MiApp.DTOs",
       "baseCommit": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
-      "commit": "990452502d1bae180d0f0b19b103a053028bb820",
+      "commit": "79fd69f21103612b34f4da1e1c6e0e6e541a864a",
       "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
       "workingTreeStatus": [],
       "files": [
@@ -53,7 +53,12 @@
           "path": ".tmp/scrum490-workspaces/MiApp.DTOs/DTOs/Radicacion/Tramite/RegistrarRadicacionEntranteDtos.cs",
           "sha256": "f299d3a71496a01889bfec5af3ab8964dea6938f9d6992523b3fdac1d4d7d958"
         }
-      ]
+      ],
+      "ciConfigurationChange": {
+        "path": ".github/workflows/multirepo-backend-build.yml",
+        "sha256": "e654bae6a00bc0e94bc1139ffd91bab8701f18dc2c013c4b9ac0ebff59d1d5b0",
+        "reason": "CI: global.json exige 10.0.401 y rollForward=disable; runner instalaba 10.0.302"
+      }
     },
     {
       "repository": "MiApp.Models",

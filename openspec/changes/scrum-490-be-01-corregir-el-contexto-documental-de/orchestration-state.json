@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-490",
   "changeName": "scrum-490-be-01-corregir-el-contexto-documental-de",
-  "phase": "planning",
+  "phase": "publishing",
   "flowRunId": "ba79151990a940fdb378b87f07f68f95",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-07T15:14:31.9903940Z",
-  "updatedAtUtc": "2026-11-07T23:36:41.578Z",
+  "updatedAtUtc": "2026-11-08T01:41:10.023Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -139,16 +139,16 @@
       "dependsOn": [],
       "branch": "scrum-490-be-01-corregir-el-contexto-documental-de",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/204",
+        "number": 204,
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
+        "runId": "42435214623",
         "conclusion": "pending",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-08T01:41:10.022Z",
         "errorCode": "",
         "nextAction": ""
       },
@@ -158,7 +158,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "planned"
+      "status": "ci_pending"
     },
     {
       "name": "MiApp.Services",
