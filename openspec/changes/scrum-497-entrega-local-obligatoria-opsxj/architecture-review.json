@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "status": "reviewed_locally",
+  "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-08T23:35:49.623Z",
+  "reviewedAtUtc": "2026-11-08T23:37:14.552Z",
   "sourceDigest": "d1ca9adfcca3dbba45a69e4a71de79ea474081e311208000dd4d7ef0d38d2e92",
   "scope": "Tooling CLI in DocuArchiCore; no sibling production-source implementation.",
   "apiErrorReview": {
@@ -23,37 +23,103 @@
     {
       "id": "RQ-01",
       "status": "verified_locally",
+      "explanation": "Required policy and pending checkpoints persist without claiming delivery; state/new idempotency tests passed.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-02",
       "status": "verified_locally",
+      "explanation": "Primary native path, private binding, catalog, approved remotes and explicit snapshots are checked before mutation.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-03",
       "status": "verified_locally",
+      "explanation": "Index/work/untracked content are reconciled with private backups; conflicts and changed/dirty gitlinks block before writes.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-04",
       "status": "verified_locally",
+      "explanation": "Workspace/issue locks, phase journals and fingerprints protect retries and concurrent edits; own-tool upgrades require a refreshed context.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-05",
       "status": "verified_locally",
+      "explanation": "Build and evaluated references use normal destinations; receipts reject effective source/tool changes and accept equivalent CRLF conversion.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-06",
       "status": "verified_locally",
+      "explanation": "api-run forwards its actual project and issue; apiCheck compares the native project path to the normal API destination. A valid receipt cannot authorize another copy; current 37-case/14-startup suites passed.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     },
     {
       "id": "RQ-07",
       "status": "verified_locally",
+      "explanation": "Final delivery and reconciliation precede Jira closure; direct/legacy bypass and failed/pending closure cases are covered with explicit remote doubles.",
       "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
     }
-  ]
+  ],
+  "reviewedSources": [
+    {
+      "path": "Tools/jira-open/opsxj.ps1",
+      "gitBlobSha256": "116cbe946de5682186418f4776d6a663e065d183800dd2db3276bfb1fb5baf2b"
+    },
+    {
+      "path": "Tools/jira-open/local-delivery.cjs",
+      "gitBlobSha256": "d063a51a0a2edd4771a713e1b0c9cc1a58d762c09979aeb7662234c88d55abc8"
+    },
+    {
+      "path": "Tools/jira-open/api-run.ps1",
+      "gitBlobSha256": "d3d8c8a1c9f88ccdcd93245df93bea1b7139a8927367e19450d8b3983cb17b83"
+    },
+    {
+      "path": "Tools/jira-open/package.json",
+      "gitBlobSha256": "db5a34d7116662098fe0f4a6a1994ac1a8cf3c824f6da22a06e467ddddefa13c"
+    },
+    {
+      "path": "Tools/jira-open/test-local-delivery.cjs",
+      "gitBlobSha256": "42c66db352ac154eb7243d43428458b7a58bd04e3f010ae295793ada6d6f2306"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-local-delivery-flow.ps1",
+      "gitBlobSha256": "c982115952975cb9e10b778abefdea1456a2e1fbd006f9818dd5fadddbe2fa55"
+    },
+    {
+      "path": "Tools/jira-open/test-api-run.ps1",
+      "gitBlobSha256": "08c3cdbaf890a4c18d5f9168ba2ed81c15f4bb3dcd10b5157a0f39bc7a5f077e"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestration-state.ps1",
+      "gitBlobSha256": "f404cd40d75dc88ece143b6bf989ba211ea6afe3003af488a9dd7fd36247ef93"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
+      "gitBlobSha256": "c898f724a4a6a476e463db4848dab4603d95e9f25d97e43737dba55592dde54b"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-stability-flow.ps1",
+      "gitBlobSha256": "3f52f35f72d6877339080b8e0aad29b0bacd82662d7d26aca2304386224e10c3"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
+      "gitBlobSha256": "7807bb3c3795d99e3c6708fab2f54c8bdf0ee0e12d870d826d1b58c1eb176b9e"
+    }
+  ],
+  "skill": "backend-architecture-review",
+  "commitSha": "c8c5841cd32e466e6f7931cf9a0382edd07a8ed5",
+  "requiredE2E": false,
+  "findings": [],
+  "reviewMethod": "Code/spec inspection plus 37 real Git engine cases, actual synthetic dotnet builds, 14 managed startup controls and documented baseline regressions. No business API E2E, new C# methods or HTTP error contract changes.",
+  "verificationEvidence": {
+    "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
+    "projectBinding": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/proyecto-api-efectivo.txt",
+    "remote": {
+      "status": "pending",
+      "reason": "This API-project binding is a new functional unit; earlier green CI runs do not approve it."
+    }
+  }
 }
