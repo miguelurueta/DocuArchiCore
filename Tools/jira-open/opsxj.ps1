@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "jira-blocked", "jira-review", "doctor", "jira-pending", "jira-batch", "prompt-review", "docs-review")]
+    [ValidateSet("new", "orchestrate:new", "orchestrate:publish", "orchestrate:status", "orchestrate:local-delivery", "validation:evidence", "archive", "orchestrate:archive", "jira-done", "jira-blocked", "jira-review", "doctor", "jira-pending", "jira-batch", "prompt-review", "docs-review")]
     [string]$Command,
 
     [Parameter(Position = 1)]
@@ -21,6 +21,8 @@ param(
     [switch]$MeasurePublish,
     [switch]$MeasurePublishCi,
     [switch]$Finalize,
+    [ValidateSet("development", "final")]
+    [string]$Stage = "development",
     [string]$IssueKey,
     [ValidateSet("workspace_guard", "dotnet_build", "api_run")]
     [string]$Type,
@@ -36,6 +38,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $script:OpsxjPublishMeasurement = $null
+$script:OpsxjLocalDeliveryAttempted = $false
 if (($MeasurePublish -or $MeasurePublishCi) -and $Command -ne 'orchestrate:publish') {
     throw 'OPSXJ_MEASUREMENT_COMMAND_INVALID: -MeasurePublish and -MeasurePublishCi are supported only by orchestrate:publish.'
 }
@@ -1904,7 +1907,9 @@ function Get-IssueLockPath {
         [string]$IssueKey
     )
 
-    $logsDir = Join-Path $RepoRoot "openspec\\logs"
+    $commonDirectory = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @('rev-parse', '--git-common-dir')
+    if (-not [IO.Path]::IsPathRooted($commonDirectory)) { $commonDirectory = Join-Path $RepoRoot $commonDirectory }
+    $logsDir = Join-Path ([IO.Path]::GetFullPath($commonDirectory)) 'opsxj/locks'
     New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
     return (Join-Path $logsDir "$($IssueKey.ToUpperInvariant()).lock")
 }
@@ -1923,7 +1928,8 @@ function Acquire-IssueLock {
     $maxAttempts = 30
     for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
         try {
-            $stream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            $stream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            $stream.SetLength(0)
             $writer = New-Object System.IO.StreamWriter($stream, [System.Text.Encoding]::UTF8, 1024, $true)
             $writer.WriteLine("pid=$PID")
             $writer.WriteLine("startedUtc=$([DateTime]::UtcNow.ToString('o'))")
@@ -2537,6 +2543,13 @@ function Invoke-Preflight {
     }
 
     if ($CommandName -eq "validation:evidence") {
+        return
+    }
+
+    if ($CommandName -eq "orchestrate:local-delivery") {
+        if ($IssueOrChange -notmatch '^[A-Za-z][A-Za-z0-9]*-\d+$') { throw 'Issue key is required for local delivery.' }
+        Assert-ToolAvailable -ToolName 'node'
+        Assert-ToolAvailable -ToolName 'dotnet'
         return
     }
 
@@ -3839,6 +3852,60 @@ function Get-OrchestrationStatePropertyValue {
     Write-Output -NoEnumerate $property.Value
 }
 
+function New-RequiredLocalDeliveryPolicy {
+    param([string]$RepoRoot)
+    $worktreeListing = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @('worktree', 'list', '--porcelain')
+    $primaryLine = ($worktreeListing -split "`r?`n")[0]
+    $primaryRoot = [IO.Path]::GetFullPath(($primaryLine -replace '^worktree ', ''))
+    $commonDirectory = Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @('rev-parse', '--git-common-dir')
+    if (-not [IO.Path]::IsPathRooted($commonDirectory)) { $commonDirectory = Join-Path $RepoRoot $commonDirectory }
+    $bindingDirectory = Join-Path ([IO.Path]::GetFullPath($commonDirectory)) 'opsxj/local-delivery'
+    $bindingPath = Join-Path $bindingDirectory 'workspace.json'
+    if (-not (Test-Path -LiteralPath $bindingPath)) {
+        New-Item -ItemType Directory -Path $bindingDirectory -Force | Out-Null
+        $binding = @{ schemaVersion = '1.0'; root = $primaryRoot }
+        [IO.File]::WriteAllText($bindingPath, ($binding | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
+    }
+    else {
+        $binding = Get-Content -LiteralPath $bindingPath -Raw | ConvertFrom-Json
+        if ([IO.Path]::GetFullPath([string]$binding.root) -ne $primaryRoot) { throw 'OPSXJ_LOCAL_DELIVERY_WORKSPACE_MISMATCH: primary workspace binding changed.' }
+    }
+    return [pscustomobject]@{
+        schemaVersion = "1.0"
+        policy = "required"
+        destination = "catalog_primary_checkouts"
+        development = "pending"
+        final = "pending"
+    }
+}
+
+function Invoke-LocalDeliveryCheckpoint {
+    param(
+        [string]$RepoRoot,
+        [string]$IssueKey,
+        [string]$ChangeRoot = "",
+        [ValidateSet("development", "final")][string]$Stage = "final",
+        [ValidateSet("deliver", "verify", "close-check")][string]$Operation = "verify",
+        [switch]$AllowPending
+    )
+    $helperPath = Join-Path $PSScriptRoot "local-delivery.cjs"
+    $result = $null
+    if (Test-Path -LiteralPath $helperPath) {
+        if ($Operation -eq "deliver") { $script:OpsxjLocalDeliveryAttempted = $true }
+        $arguments = @($helperPath, $Operation, $RepoRoot, $IssueKey, $Stage)
+        if (-not [string]::IsNullOrWhiteSpace($ChangeRoot)) { $arguments += $ChangeRoot }
+        $raw = (& node @arguments | Out-String)
+        $checkpointExitCode = $LASTEXITCODE
+        try { $result = $raw | ConvertFrom-Json } catch { $result = $null }
+        if ($checkpointExitCode -eq 0 -and $null -ne $result -and ([string]$result.state -eq "verified" -or ($Operation -eq "close-check" -and [string]$result.state -eq "not_required"))) { return $result }
+    }
+    if ($null -eq $result) {
+        $result = [pscustomobject]@{ state = "local_delivery_pending"; errorCode = "OPSXJ_LOCAL_DELIVERY_HELPER_UNAVAILABLE" }
+    }
+    if ($AllowPending) { return $result }
+    throw ("OPSXJ_LOCAL_DELIVERY_PENDING: local_delivery_pending [{0}]. Next action: npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- {1} -Stage {2} -NonInteractive. Preserve local backups when resolving conflicts." -f [string]$result.errorCode, $IssueKey, $Stage)
+}
+
 function Add-OrchestrationStateCompatibilityShape {
     param(
         [object]$State,
@@ -3865,6 +3932,11 @@ function Add-OrchestrationStateCompatibilityShape {
 
     if ($schemaVersion -ne "1.1") {
         throw "OPSXJ_STATE_SCHEMA_UNSUPPORTED: expected schemaVersion '1.0' or '1.1' at '$StatePath'. Next action: migrate or regenerate orchestration-state.json."
+    }
+
+    $localDelivery = Get-OrchestrationStatePropertyValue -Object $State -Name "localDelivery"
+    if ($null -ne $localDelivery -and ([string]$localDelivery.schemaVersion -ne "1.0" -or [string]$localDelivery.policy -ne "required")) {
+        throw "OPSXJ_LOCAL_DELIVERY_POLICY_INVALID: local delivery cannot be disabled."
     }
 
     return $State
@@ -4459,6 +4531,7 @@ function New-OrchestrationStateFromPlan {
         updatedAtUtc = (Get-Date).ToUniversalTime().ToString("o")
         repos = @($repos.ToArray())
         dependencyResolution = $DependencyResolution
+        localDelivery = New-RequiredLocalDeliveryPolicy -RepoRoot $RepoRoot
         archive = [pscustomobject]@{
             state = "not_started"
             worktreePath = ""
@@ -7006,6 +7079,9 @@ function Invoke-OrchestrateNew {
     elseif ([string]$state.issueKey -ne [string]$issue.key -or [string]$state.changeName -ne $changeName) {
         throw "OPSXJ_STATE_IDENTITY_INVALID: state at '$statePath' does not match '$($issue.key)/$changeName'. Next action: repair or regenerate orchestration-state.json."
     }
+    if ($null -ne $state.PSObject.Properties['localDelivery']) {
+        New-RequiredLocalDeliveryPolicy -RepoRoot $RepoRoot | Out-Null
+    }
 
     if ($stateChanged) {
         $syncPath = Join-Path $RepoRoot "openspec\changes\$changeName\sync.md"
@@ -7056,6 +7132,8 @@ function Invoke-OrchestrateNew {
         Write-Output "Pull request already exists: $($coordinatorPr.url)"
     }
     Write-Output "Orchestrated repos: $($selectedRepos -join ', ')"
+    Write-Output "Local delivery: required before managed API testing and final Jira closure."
+    Write-Output ("Development checkpoint: npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:local-delivery -- {0} -Stage development -NonInteractive" -f $issue.key)
     foreach ($repoName in ($selectedRepos | Where-Object { $_ -ne "DocuArchiCore" })) {
         $impactEntry = $impactPlan[$repoName]
         if ($null -eq $impactEntry) { continue }
@@ -8377,12 +8455,20 @@ function Invoke-OrchestrateStatus {
         [void]$checks.Add((New-OrchestrateStatusCheck -Id "required_prs" -Status "PASS" -Message "No satellite implementation PRs are required." -Blocking $false))
     }
 
+    $localDeliveryStatus = Invoke-LocalDeliveryCheckpoint -RepoRoot $RepoRoot -IssueKey $issueKey -ChangeRoot $changeRoot -Stage final -Operation verify -AllowPending
+    if ([string]$localDeliveryStatus.state -eq "verified") {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "local_delivery" -Status "PASS" -Message "Habitual local checkouts and build are verified." -Blocking $false))
+    }
+    else {
+        [void]$checks.Add((New-OrchestrateStatusCheck -Id "local_delivery" -Status "PENDING" -Message "local_delivery_pending: required before final Jira closure." -Blocking $true))
+        [void]$blockers.Add("Local delivery is not verified.")
+    }
     $nextAction = ""
     if ($changeLifecycle -eq "archived" -and $archiveRemoteState -and (-not $archiveRemoteState.archived -or $archiveRemoteState.active)) {
         $nextAction = "Crear/mergear el PR archive y verificar origin/main; no cerrar Jira todavía."
     }
     elseif ($changeLifecycle -eq "archived") {
-        $nextAction = "Cambio archivado; no hay accion pendiente."
+        $nextAction = if ([string]$localDeliveryStatus.state -eq "verified") { "Cambio archivado; no hay accion pendiente." } else { "Ejecutar opsxj:orchestrate:local-delivery -- $issueKey -Stage final -NonInteractive." }
     }
     elseif ($missingArtifacts.Count -gt 0) {
         $nextAction = "Completar artefactos OpenSpec faltantes."
@@ -8398,6 +8484,9 @@ function Invoke-OrchestrateStatus {
     }
     elseif ($requiredPrs.Count -gt 0 -and $unmergedRequired.Count -gt 0) {
         $nextAction = "Mergear PRs segun PR Plan."
+    }
+    elseif ([string]$localDeliveryStatus.state -ne "verified") {
+        $nextAction = "Ejecutar opsxj:orchestrate:local-delivery -- $issueKey -Stage final -NonInteractive."
     }
     elseif ($entries.Count -gt 0) {
         $archivePending = @($entries | Where-Object { [string]$_.impact -eq "yes" -and [string]$_.opsArchive -ne "done" })
@@ -8434,6 +8523,7 @@ function Invoke-OrchestrateStatus {
         checks = @($checks.ToArray())
         repos = @($repos.ToArray())
         validationEvidence = $validationEvidenceStatus
+        localDelivery = $localDeliveryStatus
         archive = if ($archiveState) { $archiveState.archive } else { $null }
         flowMetrics = if ($flowMetrics) { $flowMetrics.data } else { $null }
         jira = $jiraStatus
@@ -8637,6 +8727,12 @@ function Invoke-Archive {
     }
     if (-not $issueKey) {
         $issueKey = Get-IssueKeyFromChangeName -ChangeName $changeName
+    }
+    $orchestratedStatePath = Get-OrchestrationStatePath -RepoRoot $RepoRoot -ChangeName $changeName
+    $priorArchive = Get-ArchivedChangeDirectory -RepoRoot $RepoRoot -ChangeName $changeName
+    $archivedOrchestration = -not [string]::IsNullOrWhiteSpace($priorArchive) -and (Test-Path -LiteralPath (Join-Path $priorArchive 'orchestration-state.json'))
+    if ((Test-Path -LiteralPath $orchestratedStatePath) -or $archivedOrchestration) {
+        throw "OPSXJ_ORCHESTRATED_ARCHIVE_REQUIRED: use orchestrate:archive so local delivery and final Jira closure are verified."
     }
     Ensure-ArchiveWorkingBranch -RepoRoot $RepoRoot -ChangeName $changeName
     Assert-TasksCompletedForFlow -RepoRoot $RepoRoot -ChangeName $changeName -IssueKey $issueKey -Mode $Mode -FlowName "opsxj:archive" -ForceIncompleteTasks:$ForceIncompleteTasks
@@ -9050,7 +9146,8 @@ function Invoke-OrchestratedArchiveLocalReconciliation {
         [string]$ChangeName,
         [object]$ArchiveState,
         [string]$RemoteName,
-        [string]$BaseBranch
+        [string]$BaseBranch,
+        [switch]$PrimaryDeliveryVerified
     )
 
     $actions = New-Object System.Collections.Generic.List[string]
@@ -9181,7 +9278,10 @@ function Invoke-OrchestratedArchiveLocalReconciliation {
     }
 
     $rootSnapshot = Get-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot
-    if (-not [string]::IsNullOrWhiteSpace([string]$rootSnapshot.status)) {
+    if ($PrimaryDeliveryVerified) {
+        $actions.Add("coordinator_delivery_verified") | Out-Null
+    }
+    elseif (-not [string]::IsNullOrWhiteSpace([string]$rootSnapshot.status)) {
         $pending.Add("coordinator_checkout_dirty") | Out-Null
     }
     else {
@@ -9250,8 +9350,12 @@ function Complete-OrchestratedArchiveAfterRemoteVerification {
         [string]$CompletionMessage = ""
     )
 
+    $localDelivery = Invoke-LocalDeliveryCheckpoint -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeRoot $ArchivePath -Stage final -Operation deliver
+    $localReconciliation = Invoke-OrchestratedArchiveLocalReconciliation -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchiveState $ArchiveState -RemoteName $RemoteName -BaseBranch $BaseBranch -PrimaryDeliveryVerified
+    if ([string]$localReconciliation.state -ne "completed") {
+        throw ("OPSXJ_LOCAL_DELIVERY_PENDING: local_delivery_pending; archive reconciliation: {0}. Retry orchestrate:archive -Resume after resolving these pending items." -f (@($localReconciliation.pending) -join ", "))
+    }
     $doneState = Complete-JiraIssueAfterArchiveVerification -IssueKey $IssueKey
-    $localReconciliation = Invoke-OrchestratedArchiveLocalReconciliation -RepoRoot $RepoRoot -IssueKey $IssueKey -ChangeName $ChangeName -ArchiveState $ArchiveState -RemoteName $RemoteName -BaseBranch $BaseBranch
     if (-not [string]::IsNullOrWhiteSpace($CompletionMessage)) {
         Write-Output $CompletionMessage
     }
@@ -9271,6 +9375,7 @@ function Complete-OrchestratedArchiveAfterRemoteVerification {
         prUrl = $PrUrl
         jiraState = $doneState
         localReconciliation = $localReconciliation
+        localDelivery = $localDelivery
     }
 }
 
@@ -9504,7 +9609,7 @@ function Invoke-OrchestrateArchive {
                 Invoke-GitAtRepoRoot -RepoRoot $RepoRoot -CliArgs @("worktree", "remove", "--force", $archiveWorktree.worktreePath) -IgnoreExitCode | Out-Null
                 Remove-ItemIfExists -Path $archiveWorktree.metadataPath | Out-Null
             }
-            if (-not $archiveCompleted) {
+            if (-not $archiveCompleted -and -not $script:OpsxjLocalDeliveryAttempted) {
                 Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
             }
         }
@@ -9513,7 +9618,7 @@ function Invoke-OrchestrateArchive {
         if ($null -ne $visibilitySnapshot) {
             Set-RepositoryVisibilityExact -Snapshot $visibilitySnapshot
         }
-        if (-not $archiveCompleted) {
+        if (-not $archiveCompleted -and -not $script:OpsxjLocalDeliveryAttempted) {
             Assert-ArchiveCheckoutSnapshot -RepoRoot $RepoRoot -Snapshot $snapshot | Out-Null
         }
     }
@@ -10497,6 +10602,15 @@ function Invoke-JiraDone {
     $issue = Get-JiraIssueData -IssueKey $normalized
     Assert-IssueHasText -Issue $issue
 
+    $coordinatorRoot = Get-RepoRoot
+    if (Test-Path -LiteralPath (Join-Path $coordinatorRoot "Tools/jira-open/local-delivery.cjs")) {
+        Invoke-LocalDeliveryCheckpoint -RepoRoot $coordinatorRoot -IssueKey $normalized -Stage final -Operation close-check | Out-Null
+    }
+    else {
+        $associatedStates = @(Get-ChildItem -LiteralPath (Join-Path $coordinatorRoot "openspec/changes") -Filter orchestration-state.json -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match ([regex]::Escape($normalized) + '(?:-|[\\/])') })
+        if ($associatedStates.Count -gt 0) { throw "OPSXJ_LOCAL_DELIVERY_HELPER_UNAVAILABLE: cannot close an orchestrated change without verifying local delivery." }
+    }
+
     $doneState = Set-JiraIssueToDone -IssueKey $normalized
     Write-Output "Jira issue transitioned: $normalized -> $doneState"
 }
@@ -10542,7 +10656,7 @@ if ($usesIssueLock) {
 }
 try {
     Invoke-Preflight -RepoRoot $repoRoot -CommandName $Command -IssueOrChange $IssueOrChange -Mode $executionMode
-    if (-not ($Command -eq "orchestrate:status" -and $Output -eq "json")) {
+    if (-not ($Command -in @("orchestrate:status", "orchestrate:local-delivery") -and $Output -eq "json")) {
         Write-CodexAgentHint -CommandName $Command -IssueOrChange $IssueOrChange
     }
 
@@ -10557,6 +10671,11 @@ try {
             throw "Policy enforced: -SkipJira is not allowed in opsxj:orchestrate:new."
         }
         Invoke-OrchestrateNew -RepoRoot $repoRoot -IssueKey $IssueOrChange -SelectRepos:$SelectRepos -Reopen:$Reopen -Mode $executionMode
+    }
+    elseif ($Command -eq "orchestrate:local-delivery") {
+        $delivery = Invoke-LocalDeliveryCheckpoint -RepoRoot $repoRoot -IssueKey $IssueOrChange -Stage $Stage -Operation deliver
+        if ($Output -eq "json") { $delivery | ConvertTo-Json -Depth 12 }
+        else { Write-Output ("Local delivery: {0} ({1}) for {2}" -f $delivery.state, $Stage, $IssueOrChange) }
     }
     elseif ($Command -eq "orchestrate:publish") {
         if ($SkipJira) {

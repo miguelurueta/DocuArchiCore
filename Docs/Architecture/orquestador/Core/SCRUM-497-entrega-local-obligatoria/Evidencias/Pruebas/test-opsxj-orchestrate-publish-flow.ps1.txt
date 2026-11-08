@@ -1,0 +1,24 @@
+powershell.exe : Switched to a new branch 'opsxj-3000-publish-only-real-satellite-diffs'
+En línea: 2 Carácter: 402
++ ...  + '.log'); & powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a n...atellite-diffs':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning: in the working copy of 'api.txt', LF will be replaced by CRLF the next time Git touches it
+Switched to a new branch 'opsxj-3000-publish-only-real-satellite-diffs'
+warning: in the working copy of 'dto.txt', LF will be replaced by CRLF the next time Git touches it
+Switched to a new branch 'opsxj-3000-publish-only-real-satellite-diffs'
+warning: in the working copy of 'service.txt', LF will be replaced by CRLF the next time Git touches it
+Switched to a new branch 'opsxj-3000-publish-only-real-satellite-diffs'
+warning: in the working copy of 'repository.txt', LF will be replaced by CRLF the next time Git touches it
+Switched to a new branch 'opsxj-3000-publish-only-real-satellite-diffs'
+warning: in the working copy of 'model.txt', LF will be replaced by CRLF the next time Git touches it
+Publish measurement: .tmp/opsxj-publish-measurements/OPSXJ-3000/20261108T160949850Z-46aff8d57f5e45cdbfb3ef2f585cdc7d/report.json
+Publish summary: .tmp/opsxj-publish-measurements/OPSXJ-3000/summary-1794154190724-a985930d-1f17-42da-ada4-08612c960db0/summary.md
+warning: in the working copy of 'service.txt', LF will be replaced by CRLF the next time Git touches it
+Publish measurement: .tmp/opsxj-publish-measurements/OPSXJ-3000/20261108T160953113Z-d07cde3b302f42a18650e44bdb97b45f/report.json
+Publish summary: .tmp/opsxj-publish-measurements/OPSXJ-3000/summary-1794154195254-a04e6d56-e037-49c6-b28c-56f74d728a24/summary.md
+Publish measurement: .tmp/opsxj-publish-measurements/OPSXJ-3000/20261108T160959553Z-dffedc1f59a0495abb57fbf17c3fb412/report.json
+Publish summary: .tmp/opsxj-publish-measurements/OPSXJ-3000/summary-1794154199998-fce5147d-67d4-4d5c-9338-22f2d2665c39/summary.md
+PASS: opsxj:orchestrate:publish preserves legacy publication and reconciles resumable dependency, CI and merge states.

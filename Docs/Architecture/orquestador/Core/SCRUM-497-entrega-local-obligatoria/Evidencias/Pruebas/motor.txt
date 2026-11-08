@@ -1,0 +1,38 @@
+✔ final delivery updates habitual destinations and validates the effective receipt (14380.8411ms)
+✔ preserves partially staged changes, untracked files and local configuration (12369.7643ms)
+✔ content conflict is detected across all repos before checkout mutation (7559.2905ms)
+✔ resumes an interruption between repos without duplicating backups (14127.0145ms)
+✔ concurrent edit after an interrupted repo is preserved and blocks resume (9965.2418ms)
+✔ a concurrent update of an inactive destination branch blocks before backup (10455.0099ms)
+✔ failed build cannot issue a receipt and can be retried (13979.3251ms)
+✔ a failed build permits correcting local code and rebuilding with a new backup (19224.8214ms)
+✔ changed source and project references invalidate the receipt (14236.5079ms)
+✔ wrong remote fails before any backup (3743.4139ms)
+✔ Git operations remain noninteractive even when credentials are unavailable (3873.7659ms)
+✔ development checkpoint exposes committed change snapshots and protects API startup (14498.5833ms)
+✔ effective build invokes dotnet against the habitual project (16099.6128ms)
+✔ partially staged tracked work survives updating another file (12712.1527ms)
+✔ new file collision fails before changing the first repository (6881.9044ms)
+✔ already integrated historical work retains subsequent corrections (12388.5643ms)
+✔ live workspace lock is preserved and a dead-owner lock is recoverable (11532.553ms)
+✔ interrupted stash creation is recognized rather than repeated (12745.3667ms)
+✔ divergent destination branch is not reset or overwritten (5867.3937ms)
+✔ overlapping catalog destinations are rejected (3018.336ms)
+✔ workspace binding and tool changes prevent isolated or stale delivery claims (11751.1948ms)
+✔ managed archive worktree is accepted only for the same coordinator (10829.8931ms)
+✔ API selection is explicit when multiple active changes require delivery (2660.1746ms)
+✔ legacy state is read without rewriting or granting delivery (3052.7157ms)
+✔ legacy archive directory cannot bypass the direct closure guard (3108.125ms)
+✔ CLI reports pending as JSON without private paths or recovery payloads (3143.3288ms)
+✔ coordinator archive metadata is compatible with its frozen functional pin (11075.5262ms)
+✔ functional coordinator drift after the pin blocks before checkout mutation (4437.7646ms)
+✔ a reference to an isolated project cannot receive a successful build receipt (9892.0961ms)
+✔ public PowerShell CLI delivers and emits JSON without Jira configuration (15205.8572ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294910.3125

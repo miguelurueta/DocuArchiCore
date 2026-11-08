@@ -65,6 +65,8 @@
     "opsxj:docs-review": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 docs-review",
     "opsxj:new": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 new",
     "opsxj:orchestrate:new": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:new",
+    "opsxj:orchestrate:local-delivery": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:local-delivery",
+    "opsxj:test-local-delivery": "node --test ./test-local-delivery.cjs",
     "opsxj:orchestrate:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:publish",
     "opsxj:orchestrate:status": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 orchestrate:status",
     "opsxj:validation:evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File ./opsxj.ps1 validation:evidence",

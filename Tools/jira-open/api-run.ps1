@@ -1,6 +1,7 @@
 param(
     [string]$RepoRoot,
     [string]$WorkspaceRoot,
+    [string]$IssueKey,
     [int]$Port = 5022,
     [string]$Urls,
     [int]$TimeoutSeconds = 60,
@@ -379,6 +380,22 @@ try {
     if (Test-Path -LiteralPath $apiProject) {
         Test-ProjectReferencesPresent -Catalog $catalog -ApiRepo $apiRepo -ApiProject $apiProject -Errors $errors
         Test-LaunchProfile -ApiRepoPath $apiRepoPath -ProfileName $LaunchProfile -UsingUrls (-not [string]::IsNullOrWhiteSpace($Urls)) -Errors $errors
+    }
+
+    $deliveryHelper = Join-Path $PSScriptRoot "local-delivery.cjs"
+    if (Test-Path -LiteralPath $deliveryHelper) {
+        $deliveryArguments = @($deliveryHelper, "api-check", $RepoRoot)
+        if (-not [string]::IsNullOrWhiteSpace($IssueKey)) { $deliveryArguments += $IssueKey }
+        $deliveryRaw = (& node @deliveryArguments | Out-String)
+        if ($LASTEXITCODE -ne 0) {
+            $errors.Add((New-Finding "error" "local_delivery_pending" "Complete opsxj:orchestrate:local-delivery before managed API startup; supply IssueKey when several changes require delivery." "")) | Out-Null
+        }
+    }
+    else {
+        $policyStates = @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot "openspec/changes") -Filter orchestration-state.json -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]archive[\\/]' } | Where-Object { (Get-Content -LiteralPath $_.FullName -Raw) -match '"localDelivery"' })
+        if ($policyStates.Count -gt 0) {
+            $errors.Add((New-Finding "error" "local_delivery_helper_missing" "Local delivery is required but its verifier is unavailable." "")) | Out-Null
+        }
     }
 
     $doctorResult = Invoke-DoctorPreflight -Warnings $warnings

@@ -35,6 +35,25 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup .NET SDK for local delivery fixtures
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Run local delivery engine
+        run: npm run opsxj:test-local-delivery
+
+      - name: Run local delivery closure and state gates
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-local-delivery-flow.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestration-state.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./test-opsxj-orchestrate-status.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./test-api-run.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Run opsxj:test-jira-batch
         run: npm run opsxj:test-jira-batch
 

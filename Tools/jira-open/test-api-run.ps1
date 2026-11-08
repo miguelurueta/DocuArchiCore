@@ -390,6 +390,21 @@ Test-ApiRunCase "Codespaces bind URL is accepted" {
     }
 }
 
+Test-ApiRunCase "required local delivery blocks before process creation" {
+    $ws = New-TestWorkspace
+    $fakeBin = New-FakeDotnet -Root $ws.Root
+    try {
+        Set-TextFile (Join-Path $ws.RepoRoot 'openspec/changes/scrum-999-test/orchestration-state.json') '{"issueKey":"SCRUM-999","localDelivery":{"policy":"required"}}'
+        $result = Invoke-ApiRun -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot -FakeBin $fakeBin -ExtraArgs @('-ValidateOnly', '-NoBrowser')
+        Assert-True ($result.ExitCode -ne 0) 'Expected pending delivery failure.'
+        Assert-True (@($result.Json.errors | Where-Object code -eq 'local_delivery_pending').Count -eq 1) 'Expected local_delivery_pending.'
+        Assert-True (-not $result.Json.processId) 'No API process may start before delivery is verified.'
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
 Test-ApiRunCase "ValidateOnly and KeepRunning conflict" {
     $ws = New-TestWorkspace
     $fakeBin = New-FakeDotnet -Root $ws.Root

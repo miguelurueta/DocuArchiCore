@@ -1,5 +1,9 @@
 $ErrorActionPreference = "Stop"
 
+Write-Output 'RUN test-local-delivery.cjs'
+& node --test (Join-Path $PSScriptRoot 'test-local-delivery.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'OPSXJ test failed: test-local-delivery.cjs' }
+
 Write-Output 'RUN test-jira-batch.cjs'
 & node --test (Join-Path $PSScriptRoot 'test-jira-batch.cjs')
 if ($LASTEXITCODE -ne 0) {
@@ -19,9 +23,14 @@ $tests = @(
     "test-opsxj-orchestrate-publish-flow.ps1",
     "test-publish-measurement.ps1",
     "test-opsxj-orchestrate-new-architecture-tasks.ps1",
+    "test-opsxj-orchestration-state.ps1",
+    "test-opsxj-orchestrate-status.ps1",
+    "test-opsxj-stability-flow.ps1",
+    "test-api-run.ps1",
     "test-opsxj-architecture-review-gate.ps1",
     "test-opsxj-prompt-review.ps1",
     "test-opsxj-orchestrate-archive-flow.ps1",
+    "test-opsxj-local-delivery-flow.ps1",
     "test-opsxj-tooling-governance-guard.ps1",
     "test-validation-gate.ps1",
     "test-opsxj-workspace-guard-cli-flow.ps1"
