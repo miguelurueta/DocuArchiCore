@@ -2,7 +2,7 @@
 
 Clave Jira: [SCRUM-497](https://contasoftcompany.atlassian.net/browse/SCRUM-497), creada en backlog durante la publicación. El marcador documental inicial se sustituyó conservando los reportes originales y el [mapa de identidad](Evidencias/Historial/cambio-de-identidad.json). Esta mejora no reabre SCRUM-490.
 
-Cambio spec-driven: [propuesta](../../../../../openspec/changes/scrum-497-entrega-local-obligatoria-opsxj/proposal.md), [diseño](../../../../../openspec/changes/scrum-497-entrega-local-obligatoria-opsxj/design.md), [requisitos](../../../../../openspec/changes/scrum-497-entrega-local-obligatoria-opsxj/specs/opsxj-local-delivery/spec.md) y [tareas](../../../../../openspec/changes/scrum-497-entrega-local-obligatoria-opsxj/tasks.md).
+Cambio spec-driven: [propuesta](../../../../../openspec/changes/archive/2026-11-09-scrum-497-entrega-local-obligatoria-opsxj/proposal.md), [diseño](../../../../../openspec/changes/archive/2026-11-09-scrum-497-entrega-local-obligatoria-opsxj/design.md), [requisitos](../../../../../openspec/changes/archive/2026-11-09-scrum-497-entrega-local-obligatoria-opsxj/specs/opsxj-local-delivery/spec.md) y [tareas](../../../../../openspec/changes/archive/2026-11-09-scrum-497-entrega-local-obligatoria-opsxj/tasks.md).
 
 Documentación previa: [reconstrucción e integración](../../06-Exploracion-CI-Remoto-Garantia-Reconstruccion-Local.md), [estado persistido](../SCRUM-369-estado-persistido/01-Resumen.md) y [entrega SCRUM-490](../../../../Radicacion/Tramite/Core/SCRUM-490-contexto-documental-workbench/10-Entrega-Backend-Y-Publicacion.md). Esas evidencias describen ejecuciones históricas; no se reemplazan con los resultados de este cambio.
 
@@ -117,3 +117,7 @@ La firma de las herramientas normaliza el texto para que `core.autocrlf` no inva
 El retorno de entrega vuelve a construir el contexto desde los archivos materializados. Si la propia herramienta cambia durante el checkout, no concede éxito usando el contexto anterior: conserva lo restaurado, devuelve pendiente y admite un reintento con las herramientas vigentes. La regresión acredita el fallo anterior, el rechazo con contexto obsoleto y la recuperación sin perder trabajo.
 
 api-run entrega la ruta efectiva del proyecto a `api-check-project`. La ruta física debe coincidir con el proyecto API habitual del catálogo: un recibo válido no habilita arrancar una API de otro worktree. Ante el rechazo, ejecutar api-run desde el checkout principal y completar el checkpoint correspondiente. La selección automática de un único cambio activo y el parámetro IssueKey se conservan.
+
+## Evidencia de integración
+
+La [validación remota de 37 casos](Evidencias/ci-remoto-37.json) corresponde al snapshot funcional `c8c5841cd32e466e6f7931cf9a0382edd07a8ed5` y a su unidad inmutable. La [comprobación real del proyecto de arranque](Evidencias/guard-arranque-real-37.json) acredita la entrega de desarrollo de los siete repositorios, compilación con salida 0, conservación del trabajo local y rechazo de una copia aislada sin iniciar la API. El cierre exige además la entrega final del archivo integrado.

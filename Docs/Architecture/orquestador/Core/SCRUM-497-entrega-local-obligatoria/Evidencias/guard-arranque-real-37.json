@@ -1,0 +1,137 @@
+{
+  "observedAtUtc": "2026-11-08T23:52:30.608Z",
+  "sourceHeadSha": "a7da7377d82f64559e33f97c74177b70a61bb8e7",
+  "scope": "Actual normal workspace. Two fresh Node verifier processes check the normal API project and an isolated same-name copy. No API process was started and no business HTTP request was made.",
+  "positive": {
+    "exitCode": 0,
+    "output": {
+      "state": "verified",
+      "stage": "development",
+      "issueKey": "SCRUM-497",
+      "repos": [
+        {
+          "name": "DocuArchiCore",
+          "sha": "a7da7377d82f64559e33f97c74177b70a61bb8e7",
+          "digest": "b7dc505180bfab2cdbc42817a91865fe6816b8b39af2987d3719fba7334e8fee"
+        },
+        {
+          "name": "DocuArchi.Api",
+          "sha": "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+          "digest": "3a894c5ecf09d9462563957f69aadefacb951368487567b9dd756f0ef58bdaaf"
+        },
+        {
+          "name": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+        },
+        {
+          "name": "MiApp.DTOs",
+          "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+          "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+        },
+        {
+          "name": "MiApp.Models",
+          "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+          "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+        },
+        {
+          "name": "MiApp.Repository",
+          "sha": "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+          "digest": "b9fe5169f5f544cf40a079f7909b0f262915e2319311fcba9e0f32e28517e8ed"
+        },
+        {
+          "name": "MiApp.Services",
+          "sha": "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+          "digest": "09642419f6c34ec8c88114bb8e9cc4676d52523b28152ddd7dd419d14ca2b463"
+        }
+      ],
+      "build": {
+        "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+        "exitCode": 0
+      }
+    }
+  },
+  "negative": {
+    "exitCode": 1,
+    "output": {
+      "state": "local_delivery_pending",
+      "errorCode": "OPSXJ_LOCAL_DELIVERY_API_PROJECT_NOT_DELIVERED",
+      "nextAction": "Run opsxj:orchestrate:local-delivery for this issue; preserve backups and resolve any reported conflict before retrying."
+    }
+  },
+  "developmentDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-497",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "a7da7377d82f64559e33f97c74177b70a61bb8e7",
+        "digest": "b7dc505180bfab2cdbc42817a91865fe6816b8b39af2987d3719fba7334e8fee"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+        "digest": "3a894c5ecf09d9462563957f69aadefacb951368487567b9dd756f0ef58bdaaf"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+        "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+        "digest": "b9fe5169f5f544cf40a079f7909b0f262915e2319311fcba9e0f32e28517e8ed"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+        "digest": "09642419f6c34ec8c88114bb8e9cc4676d52523b28152ddd7dd419d14ca2b463"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "buildConsoleSummary": [
+    "50 Advertencia(s)",
+    "0 Errores",
+    "Tiempo transcurrido 00:00:09.23"
+  ],
+  "preserved": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "workBytesPreserved": true,
+      "indexBytesPreserved": true
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "DocuArchi.Api.csproj.user",
+      "workBytesPreserved": true,
+      "indexBytesPreserved": true
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "file": "appsettings.Development.json",
+      "workBytesPreserved": true,
+      "indexBytesPreserved": true
+    }
+  ],
+  "limits": [
+    "Later commits/branch changes require receipt verification again.",
+    "This guard check is not a business API E2E or final merged delivery."
+  ]
+}
