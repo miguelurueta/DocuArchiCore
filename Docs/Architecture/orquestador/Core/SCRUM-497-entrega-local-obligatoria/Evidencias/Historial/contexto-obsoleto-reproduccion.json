@@ -1,0 +1,11 @@
+{
+  "case": "delivery that upgrades its own tools requires a fresh context before claiming verification",
+  "beforeFix": {
+    "exitCode": 1,
+    "expectedRegressionFailure": true,
+    "reason": "The previous return verified using the context captured before materializing changed tool source.",
+    "output": "✖ delivery that upgrades its own tools requires a fresh context before claiming verification (12451.9006ms)\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 0\r\nℹ fail 1\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 12535.1209\r\n\r\n✖ failing tests:\r\n\r\ntest at Tools\\jira-open\\test-local-delivery.cjs:226:1\r\n✖ delivery that upgrades its own tools requires a fresh context before claiming verification (12451.9006ms)\r\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\r\n      at async TestContext.<anonymous> (D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\jira-open\\test-local-delivery.cjs:233:3)\r\n      at async Test.run (node:internal/test_runner/test:1113:7)\r\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\r\n    generatedMessage: false,\r\n    code: 'ERR_ASSERTION',\r\n    actual: undefined,\r\n    expected: /STALE/,\r\n    operator: 'rejects',\r\n    diff: 'simple'\r\n  }\r\n"
+  },
+  "correction": "Rebuild the context from the actual installed files before returning verified; a stale tool context requires a recoverable retry.",
+  "afterFix": "Three focused cases passed; current full engine run covers this case and LF/CRLF equivalence."
+}

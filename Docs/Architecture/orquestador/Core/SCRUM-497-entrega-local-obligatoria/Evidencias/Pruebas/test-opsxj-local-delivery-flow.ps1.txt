@@ -1,0 +1,5 @@
+PASS: failed delivery preserves resources and does not close Jira.
+PASS: pending reconciliation does not close Jira.
+PASS: verified delivery precedes reconciliation and Jira closure.
+PASS: direct jira-done cannot bypass local delivery.
+PASS: legacy archive cannot bypass delivery through an archived orchestration state.

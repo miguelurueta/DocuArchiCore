@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "reviewed_locally",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-08T22:28:03.932Z",
+  "sourceDigest": "b651c0c435e3f6d625bf99441165e503c9301de163c5014b05e64f6a85a14a6f",
+  "scope": "Tooling CLI in DocuArchiCore; no sibling production-source implementation.",
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Only PowerShell/Node CLI behavior changes. No HTTP endpoints, serializers or business API error contracts are changed; ERR-01..08 is not asserted from these tests."
+  },
+  "codeReadabilityReview": {
+    "applicability": "not_applicable",
+    "reason": "No production C# methods, interfaces or constructors changed; LEG-01..08 does not require a historical rename or C# member inventory for this tooling.",
+    "members": []
+  },
+  "documentationReview": {
+    "applicability": "local_operational_review",
+    "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
+    "explanation": "Links and declared function existence checked locally; behavior reviewed against the spec and executed Git/build/CLI/closure fixtures. Not a Roslyn DOC-01..08 certification."
+  },
+  "requirements": [
+    {
+      "id": "RQ-01",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-02",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-03",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-04",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-05",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-06",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    },
+    {
+      "id": "RQ-07",
+      "status": "verified_locally",
+      "evidence": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json"
+    }
+  ]
+}

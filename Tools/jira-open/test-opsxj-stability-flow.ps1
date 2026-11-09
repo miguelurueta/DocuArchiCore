@@ -132,8 +132,8 @@ try {
             Assert-Contains -Value $secondRun -Expected "Reopen flag detected"
             Assert-Contains -Value $secondRun -Expected "Created/updated OpenSpec change: $changeName"
 
-            $lockPath = Join-Path $repoRoot "openspec/logs/OPSXJ-777.lock"
-            Set-Content -Path $lockPath -Value "manual lock"
+            $lockPath = Join-Path $repoRoot '.git/opsxj/locks/OPSXJ-777.lock'
+            $heldLockStream = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
             try {
                 & $scriptPath new OPSXJ-777 | Out-Null
                 throw "Expected lock error was not raised."
@@ -142,8 +142,13 @@ try {
                 Assert-Contains -Value $_.Exception.Message -Expected "Issue lock is busy for 'OPSXJ-777'"
             }
             finally {
+                $heldLockStream.Dispose()
                 Remove-Item -Path $lockPath -Force -ErrorAction SilentlyContinue
             }
+            Set-Content -LiteralPath $lockPath -Value 'stale lock with no active handle'
+            $recoveredRun = (& $scriptPath new OPSXJ-777 2>&1 | Out-String)
+            Assert-Contains -Value $recoveredRun -Expected 'already archived'
+            if (Test-Path -LiteralPath $lockPath) { throw 'A recovered issue lock must be released.' }
         }
         finally {
             Pop-Location

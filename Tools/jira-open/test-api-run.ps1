@@ -390,6 +390,53 @@ Test-ApiRunCase "Codespaces bind URL is accepted" {
     }
 }
 
+Test-ApiRunCase "actual startup project and issue reach the delivery verifier" {
+    $ws = New-TestWorkspace
+    $fakeBin = New-FakeDotnet -Root $ws.Root
+    $originalApiRunScript = $script:ApiRunScript
+    try {
+        $helper = Join-Path $ws.RepoRoot 'Tools/jira-open/local-delivery.cjs'
+        Set-TextFile $helper @'
+const fs = require('node:fs'), path = require('node:path');
+const [mode, root, actualProject, issue] = process.argv.slice(2);
+const expected = path.resolve(root, '../DocuArchi.Api/DocuArchi.Api.csproj');
+if (mode !== 'api-check-project' || path.resolve(actualProject || '.') !== expected || issue !== 'SCRUM-999') process.exit(1);
+fs.writeFileSync(path.join(__dirname, 'verifier-project.json'), JSON.stringify({actualProject, issue}));
+process.stdout.write(JSON.stringify({state:'not_required'}));
+'@
+        $fixtureApiRunScript = Join-Path (Split-Path -Parent $helper) 'api-run.ps1'
+        Copy-Item -LiteralPath $originalApiRunScript -Destination $fixtureApiRunScript
+        $script:ApiRunScript = $fixtureApiRunScript
+        $port = Get-FreePort
+        $result = Invoke-ApiRun -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot -FakeBin $fakeBin -ExtraArgs @('-ValidateOnly', '-NoBrowser', '-IssueKey', 'SCRUM-999', '-Port', "$port", '-TimeoutSeconds', '10')
+        Assert-True ($result.ExitCode -eq 0) "Expected validated startup with actual project. Output: $($result.Output)"
+        $observed = Get-Content (Join-Path (Split-Path -Parent $helper) 'verifier-project.json') -Raw | ConvertFrom-Json
+        Assert-True ($observed.issue -eq 'SCRUM-999') 'Verifier must receive the selected issue.'
+        Assert-True ([IO.Path]::GetFullPath($observed.actualProject) -eq [IO.Path]::GetFullPath((Join-Path $ws.WorkspaceRoot 'DocuArchi.Api/DocuArchi.Api.csproj'))) 'Verifier must receive the actual startup project.'
+    }
+    finally {
+        $script:ApiRunScript = $originalApiRunScript
+        $fixtureRoot = [IO.Path]::GetFullPath($ws.Root)
+        if (-not $fixtureRoot.StartsWith([IO.Path]::GetFullPath([IO.Path]::GetTempPath()), [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe fixture cleanup path.' }
+        Remove-Item -LiteralPath $fixtureRoot -Recurse -Force
+    }
+}
+
+Test-ApiRunCase "required local delivery blocks before process creation" {
+    $ws = New-TestWorkspace
+    $fakeBin = New-FakeDotnet -Root $ws.Root
+    try {
+        Set-TextFile (Join-Path $ws.RepoRoot 'openspec/changes/scrum-999-test/orchestration-state.json') '{"issueKey":"SCRUM-999","localDelivery":{"policy":"required"}}'
+        $result = Invoke-ApiRun -RepoRoot $ws.RepoRoot -WorkspaceRoot $ws.WorkspaceRoot -FakeBin $fakeBin -ExtraArgs @('-ValidateOnly', '-NoBrowser')
+        Assert-True ($result.ExitCode -ne 0) 'Expected pending delivery failure.'
+        Assert-True (@($result.Json.errors | Where-Object code -eq 'local_delivery_pending').Count -eq 1) 'Expected local_delivery_pending.'
+        Assert-True (-not $result.Json.processId) 'No API process may start before delivery is verified.'
+    }
+    finally {
+        Remove-Item -LiteralPath $ws.Root -Recurse -Force
+    }
+}
+
 Test-ApiRunCase "ValidateOnly and KeepRunning conflict" {
     $ws = New-TestWorkspace
     $fakeBin = New-FakeDotnet -Root $ws.Root

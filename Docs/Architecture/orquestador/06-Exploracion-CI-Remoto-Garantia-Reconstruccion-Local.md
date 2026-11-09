@@ -1,5 +1,7 @@
 # Exploracion arquitectonica - CI remoto y garantia de reconstruccion local
 
+Actualización operativa: la [entrega local obligatoria de OPSXJ](Core/SCRUM-497-entrega-local-obligatoria/01-Diseno-y-operacion.md) añade la conciliación y compilación verificadas de los checkouts habituales antes del cierre. Esta obligación complementa la reconstrucción limpia descrita aquí y conserva su evidencia histórica.
+
 ## Pregunta evaluada
 
 Existe un desgaste importante al ejecutar GitHub Actions para cada iteracion de un SCRUM. La pregunta es si ese workflow garantiza que, al descargar el codigo desde Git, pueda reconstruirse localmente, o si puede omitirse.

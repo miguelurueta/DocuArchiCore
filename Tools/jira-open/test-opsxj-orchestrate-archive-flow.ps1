@@ -78,6 +78,25 @@ try {
     New-Item -ItemType Directory -Path $fakeBin -Force | Out-Null
 
     Copy-Item -Path (Join-Path $PSScriptRoot "opsxj.ps1") -Destination (Join-Path $toolDir "opsxj.ps1") -Force
+    # This suite exercises remote/archive bookkeeping with explicit local
+    # delivery doubles. Real Git delivery/build/recovery is covered by
+    # test-local-delivery.cjs; closure ordering also has a focused AST test.
+    $deliveryDouble = @'
+function Invoke-LocalDeliveryCheckpoint {
+    param($RepoRoot, $IssueKey, $ChangeRoot, $Stage, $Operation, [switch]$AllowPending)
+    if ($global:localDeliveryFixtureMode -ne 'verified') {
+        throw 'OPSXJ_LOCAL_DELIVERY_PENDING: local_delivery_pending fixture'
+    }
+    $script:OpsxjLocalDeliveryAttempted = $true
+    Run-Git -RepoRoot $RepoRoot -CliArgs @('switch', 'main')
+    return [pscustomobject]@{ state = 'verified'; stage = 'final' }
+}
+'@
+    $copiedScript = Join-Path $toolDir 'opsxj.ps1'
+    $copiedText = Get-Content -LiteralPath $copiedScript -Raw
+    $dispatchAnchor = "if (`$Command -eq 'jira-batch') {"
+    Set-Content -LiteralPath $copiedScript -Value ($copiedText.Replace($dispatchAnchor, $deliveryDouble + "`n" + $dispatchAnchor)) -NoNewline
+    $global:localDeliveryFixtureMode = 'pending'
     Set-Content -Path (Join-Path $fakeBin "openspec.cmd") -Value @'
 @echo off
 if /I "%1"=="archive" (
@@ -193,7 +212,7 @@ PR Plan:
     $env:OPSXJ_TEST_WORKSPACE_GUARD_EXIT_CODE = "0"
     $env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED = "1"
     $env:OPSXJ_OPENSPEC_REVIEWED_BY = "opsxj-test"
-    $script:jiraTransitions = 0
+    $global:archiveFixtureJiraTransitions = 0
     $global:archiveCheckMode = "pending"
 
     function global:Invoke-RestMethod {
@@ -268,7 +287,7 @@ PR Plan:
         }
 
         if ($Method -ieq "Post" -and $Uri -like "*/rest/api/3/issue/*/transitions") {
-            $script:jiraTransitions++
+            $global:archiveFixtureJiraTransitions++
             return @{}
         }
 
@@ -338,7 +357,7 @@ PR Plan:
         $resumeOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume -AutoMerge 2>&1 | Out-String)
         Assert-Contains -Value $resumeOutput -Expected "Archive state: ci_pending"
         if ($resumeOutput -match "Assert-TasksCompletedForFlow|proposal.md|tasks.md") { throw "Prepared archive retry must not run gates for active artifacts." }
-        if ($script:jiraTransitions -ne 0) { throw "Pending archive CI must not transition Jira." }
+        if ($global:archiveFixtureJiraTransitions -ne 0) { throw "Pending archive CI must not transition Jira." }
         $global:archiveCheckMode = "missing_gate"
         $missingGateOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
         Assert-Contains -Value $missingGateOutput -Expected "Immutable validation gate"
@@ -363,9 +382,10 @@ PR Plan:
         Set-Content -Path (Join-Path $archiveWorktree "archive-local-untracked.txt") -Value "preserve archive worktree" -NoNewline
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", $changeName)
         Set-Content -Path (Join-Path $orchestratorRoot "coordinator-local-untracked.txt") -Value "preserve coordinator checkout" -NoNewline
-        $dirtyCoordinatorOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
-        Assert-Contains -Value $dirtyCoordinatorOutput -Expected "Archive state: completed"
-        Assert-Contains -Value $dirtyCoordinatorOutput -Expected "Archive local reconciliation pending: coordinator_checkout_dirty"
+        $dirtyCoordinatorOutput = Invoke-ExpectedFailure { & $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume }
+        Assert-Contains -Value $dirtyCoordinatorOutput -Expected "OPSXJ_LOCAL_DELIVERY_PENDING"
+        if ($dirtyCoordinatorOutput.Contains('Archive state: completed')) { throw 'Pending delivery cannot report completed.' }
+        if ($global:archiveFixtureJiraTransitions -ne 0) { throw 'Pending delivery cannot finalize Jira.' }
         if ((& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim() -ne $changeName) { throw "Dirty coordinator checkout must not be switched." }
         if (-not (Test-Path $archiveWorktree)) { throw "Dirty archive worktree must not be removed." }
         $activeOnMain = (& git -C $orchestratorRoot ls-tree -r --name-only main -- "openspec/changes/$changeName" | Out-String).Trim()
@@ -379,15 +399,17 @@ PR Plan:
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("commit", "-m", "temporary local main divergence")
         $localMainDivergedSha = (& git -C $orchestratorRoot rev-parse HEAD).Trim()
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("checkout", $changeName)
-        $divergedBaseOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
-        Assert-Contains -Value $divergedBaseOutput -Expected "Archive local reconciliation pending: coordinator_base_branch_diverged"
+        $divergedBaseOutput = Invoke-ExpectedFailure { & $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume }
+        Assert-Contains -Value $divergedBaseOutput -Expected "OPSXJ_LOCAL_DELIVERY_PENDING"
         if ((& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim() -ne $changeName) { throw "Divergent coordinator base must not switch the checkout." }
 
         # Restore the disposable fixture base using a compare-and-swap ref update;
         # the archive worktree remains dirty, so only checkout normalization may run.
         Run-Git -RepoRoot $orchestratorRoot -CliArgs @("update-ref", "refs/heads/main", $remoteArchiveSha, $localMainDivergedSha)
-        $dirtyArchiveOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
-        Assert-Contains -Value $dirtyArchiveOutput -Expected "Archive local reconciliation pending: archive_worktree_dirty"
+        $global:localDeliveryFixtureMode = 'verified'
+        $dirtyArchiveOutput = Invoke-ExpectedFailure { & $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume }
+        Assert-Contains -Value $dirtyArchiveOutput -Expected "archive_worktree_dirty"
+        if ($global:archiveFixtureJiraTransitions -ne 0) { throw 'Pending archive reconciliation cannot finalize Jira.' }
         if ((& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim() -ne "main") { throw "Clean coordinator checkout must return to main even when archive worktree cleanup is pending." }
         if (-not (Test-Path $archiveWorktree)) { throw "Dirty archive worktree must remain for manual recovery." }
 
@@ -398,7 +420,8 @@ PR Plan:
         $completedReconciliationOutput = (& $scriptPath "orchestrate:archive" $issueKey -Yes -SkipSpecs -NonInteractive -Resume 2>&1 | Out-String)
         Assert-Contains -Value $completedReconciliationOutput -Expected "Archive local reconciliation: completed"
         Assert-Contains -Value $completedReconciliationOutput -Expected "Archive local reconciliation action: archive_worktree_removed"
-        Assert-Contains -Value $completedReconciliationOutput -Expected "Archive local reconciliation action: coordinator_checkout_on_main"
+        Assert-Contains -Value $completedReconciliationOutput -Expected "Archive local reconciliation action: coordinator_delivery_verified"
+        if ($global:archiveFixtureJiraTransitions -ne 1) { throw ("Jira must close once, after verified delivery and reconciliation; actual transitions: {0}." -f $global:archiveFixtureJiraTransitions) }
         if ((& git -C $orchestratorRoot rev-parse --abbrev-ref HEAD).Trim() -ne "main") { throw "Completed reconciliation must leave the coordinator on main." }
         if (Test-Path $archiveWorktree) { throw "Completed reconciliation must remove its dedicated archive worktree." }
         if (Test-Path (Join-Path $repoGroupRoot ".tmp/opsxj-archive/metadata/opsxj-4000.json")) { throw "Completed reconciliation must remove its archive metadata." }
@@ -420,6 +443,8 @@ PR Plan:
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEW_CONFIRMED -ErrorAction SilentlyContinue
         Remove-Item Env:OPSXJ_OPENSPEC_REVIEWED_BY -ErrorAction SilentlyContinue
         Remove-Item Variable:global:archiveCheckMode -ErrorAction SilentlyContinue
+        Remove-Item Variable:global:localDeliveryFixtureMode -ErrorAction SilentlyContinue
+        Remove-Item Variable:global:archiveFixtureJiraTransitions -ErrorAction SilentlyContinue
     }
 
     Write-Output "PASS: opsxj:orchestrate:archive trusts merged PRs and cleans issue artifacts."
