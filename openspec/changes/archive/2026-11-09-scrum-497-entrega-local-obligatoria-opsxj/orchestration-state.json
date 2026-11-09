@@ -1,0 +1,336 @@
+﻿{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-497",
+    "changeName":  "scrum-497-entrega-local-obligatoria-opsxj",
+    "phase":  "archive",
+    "flowRunId":  "c4dfd1d66ff14db28e3e4cd188078c3b",
+    "topologyTemplate":  "custom",
+    "createdAtUtc":  "2026-11-08T17:15:33.882Z",
+    "updatedAtUtc":  "2026-11-09T12:09:02.245Z",
+    "adoption":  {
+                     "kind":  "existing_spec_driven_implementation",
+                     "reason":  "Adopción explícita del cambio ya implementado y probado; no representa una ejecución previa de orchestrate:new."
+                 },
+    "repos":  [
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Entrega local obligatoria y cobertura CI del orquestador",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-497-entrega-local-obligatoria-opsxj",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/763",
+                                 "number":  763,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "42536052154",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-09T12:09:02.245Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Archive and verify final normal delivery before Jira closure."
+                                     },
+                      "merge":  {
+                                    "sha":  "37a1eb505161a07357901743e1a64c675472883d",
+                                    "mergedAtUtc":  "2026-11-09T11:41:33Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "Dependencia integrada; sin cambios productivos de este SCRUM",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "main",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  "",
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-08T17:15:33.882Z",
+                                 "source":  "adopted_scrum497_approved_dependencies",
+                                 "entries":  [
+                                                 {
+                                                     "repo":  "MiApp.DTOs",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
+                                                     "sha":  "e954ae77480ea308e302566c3bd25538b05ec545",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "e954ae77480ea308e302566c3bd25538b05ec545"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Repository",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
+                                                     "sha":  "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "bd0747f1ab29bd1ffa511ffee79d723974fb982a"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Services",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
+                                                     "sha":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 },
+                                                 {
+                                                     "repo":  "DocuArchi.Api",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
+                                                     "sha":  "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "6c4789063f68fcabf0cd359adf3123dace3ae57d"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 },
+                                                 {
+                                                     "repo":  "MiApp.Models",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
+                                                     "sha":  "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 },
+                                                 {
+                                                     "repo":  "DocuArchiCore.Abstractions",
+                                                     "purpose":  "backend_dependency",
+                                                     "selection":  "merged_base",
+                                                     "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+                                                     "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                                                     "pr":  {
+                                                                "number":  "",
+                                                                "state":  "merged",
+                                                                "headSha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                                            },
+                                                     "reasonCode":  "MERGED_BASE_FROM_VALIDATED_SCRUM490"
+                                                 }
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "branch":  "archive/scrum-497-entrega-local-obligatoria-opsxj",
+                    "archiveCommitSha":  "",
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-497",
+                    "preparedAtUtc":  "2026-11-09T12:12:31.4850955Z"
+                }
+}

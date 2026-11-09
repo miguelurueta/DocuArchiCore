@@ -118,8 +118,13 @@
     "local": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/resultados.json",
     "projectBinding": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/Pruebas/proyecto-api-efectivo.txt",
     "remote": {
-      "status": "pending",
-      "reason": "This API-project binding is a new functional unit; earlier green CI runs do not approve it."
+      "status": "success",
+      "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/ci-remoto-37.json",
+      "validationUnitId": "sha256:a4a98787cc016616ecf9f473f919f369d204064a888bfd1b718d7615210efef6"
+    },
+    "actualDelivery": {
+      "path": "Docs/Architecture/orquestador/Core/SCRUM-497-entrega-local-obligatoria/Evidencias/guard-arranque-real-37.json",
+      "scope": "Actual development delivery and isolated-copy guard, API not started."
     }
   }
 }
