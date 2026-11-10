@@ -4,7 +4,7 @@
   "status": "passed",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-10T16:58:14.9344888Z",
-  "commitSha": "b2a24616d183671f20972d65d5d200b8c21ad367",
+  "commitSha": "c634265be7e5da2134a7a3f57efad6f345b014e0",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
   "scope": "Revisión de implementación y evidencia local; publicación sujeta al plan operativo persistido y merges posteriores.",
@@ -369,16 +369,16 @@
     "data": "Solo esquemas sintéticos propios; limpieza verificada separadamente. Datos del incidente intactos."
   },
   "operationalReadiness": {
-    "status": "partially_published_waiting_dependency_merge",
-    "reason": "Secuencia de merges autorizada expresamente y Repository integrado con CI aprobado. Se continúa con Services/API; Core requiere manifiesto propio y CI aprobado antes de integrarse.",
+    "status": "published_waiting_core_ci",
+    "reason": "Los tres PR satélite están integrados con CI aprobado y contenido idéntico al revisado; manifiesto propio de siete commits verificado en remotos. Core #766 espera CI final antes de merge.",
     "originalFlowRunId": "42ef8c54bd3f43c78b78816669e1b913",
     "evidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/scope-correction.json",
     "remaining": [
-      "Publish and merge Services/API with approved CI",
-      "Generate and validate explicit SCRUM-499 final manifest and Core CI"
+      "Core own-manifest CI approval and authorized merge"
     ],
     "jiraUpdateEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/jira-scope-update.json",
-    "publicationEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/publication-first-pass.json"
+    "publicationEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/publication-first-pass.json",
+    "finalManifestEvidence": "Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/02-Manifiesto-Final.json"
   },
   "limitations": [
     "Smoke opcional SQL Server no ejecutado; suite live histórica de Preparación no ejecutada.",
