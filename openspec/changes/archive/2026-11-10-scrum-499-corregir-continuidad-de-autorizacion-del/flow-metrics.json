@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "42ef8c54bd3f43c78b78816669e1b913",
+    "issueKey":  "SCRUM-499",
+    "changeName":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+    "capturedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-10T11:00:49.6817063Z",
+                                    "completedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-10T11:00:49.6817063Z",
+                                       "completedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                                    "completedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-10T19:49:24.1887264Z",
+                                   "completedAtUtc":  "2026-11-10T19:53:12.4697689Z",
+                                   "durationMs":  228281,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

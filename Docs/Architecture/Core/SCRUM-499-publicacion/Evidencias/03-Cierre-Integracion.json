@@ -1,0 +1,205 @@
+{
+  "issueKey": "SCRUM-499",
+  "recordedAtUtc": "2026-11-10T19:42:06.798Z",
+  "status": "passed",
+  "repositories": [
+    {
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/221",
+      "number": 221,
+      "head": "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+      "mergeSha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+      "mergedAtUtc": "2026-11-10T17:41:35Z",
+      "merged": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "number": 332,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/332",
+      "merged": true,
+      "mergeSha": "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+      "mergedAtUtc": "2026-11-10T18:11:08Z",
+      "head": "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42870301593/job/130019551851"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42870301593/job/130019476413"
+        }
+      ],
+      "checkedAt": "2026-11-10T18:05:08.563Z"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "number": 259,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/259",
+      "merged": true,
+      "mergeSha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "mergedAtUtc": "2026-11-10T19:02:45Z",
+      "head": "d1042afa543ae3fba72212aac11dc140dd12378c",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42879993753/job/130053441949"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42879993753/job/130053376184"
+        }
+      ],
+      "checkedAt": "2026-11-10T19:02:40.447Z"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 766,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/766",
+      "merged": true,
+      "mergeSha": "6151d7aac2a1e7518852058fc496932113cc4e01",
+      "mergedAtUtc": "2026-11-10T19:39:27Z",
+      "head": "130a9676234308891e4aedb9203d8fc89f5723be",
+      "base": "91237f640a0c98eaf283eaad52f7996db7a6c9ae",
+      "checkedAt": "2026-11-10T19:39:02.518Z",
+      "checks": [
+        {
+          "name": "CI flow summary",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523434/job/130076535525"
+        },
+        {
+          "name": "Immutable validation gate",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523434/job/130076369064"
+        },
+        {
+          "name": "Validate submitted documentation without heavy build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523434/job/130065886710"
+        },
+        {
+          "name": "Validate immutable unit / Validate immutable multi-repo unit",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523434/job/130065883178"
+        },
+        {
+          "name": "Detect immutable validation plan",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523434/job/130065743539"
+        },
+        {
+          "name": "opsxj-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42883523418/job/130065742876"
+        }
+      ]
+    }
+  ],
+  "jira": {
+    "currentJiraState": "En revisión",
+    "issueKey": "SCRUM-499",
+    "putStatus": "completed",
+    "newIssueCreated": false,
+    "statusTransitionAttempted": false,
+    "recordedAtUtc": "2026-11-10T19:42:06.5771653Z",
+    "updatedParagraph": "Validación: 317 pruebas y cinco E2E reales OK. Manual confirmada por el usuario: radicado 2600456700156, radicación y envío a Gestión OK. Integrados con CI: Repository #221, Services #332, API #259 y Core #766. Sin despliegue ni reparación histórica.",
+    "jiraStatusUnchanged": true,
+    "status": "passed",
+    "verifiedAtUtc": "2026-11-10T19:42:06.737Z",
+    "descriptionVerified": true,
+    "changedParagraphs": 1,
+    "otherDescriptionNodesPreserved": true,
+    "beforeCanonicalSha256": "b052955a7bead89517e85c785f97ece8ea13992b2d95f64f21fd40675e70c1c4",
+    "afterCanonicalSha256": "4304e2c9817c90d1438e79511ac915520addef63cd671b94efecaf98ccb838e5"
+  },
+  "remoteAttestation": {
+    "status": "passed",
+    "verifiedAtUtc": "2026-11-10T19:38:42.435Z",
+    "artifact": ".tmp/scrum499-tests/remote-attestation/validation-attestation.json",
+    "artifactSha256": "8f882e2985512ecdef5bc1f940fe84e749b70cf88765eff0fdf6a1db3253d031",
+    "validationUnitId": "sha256:ee9628706f4224d53baa72d0bf9bf396241c87c3624348d4831b3aaadd992c6a",
+    "snapshotHeadSha": "130a9676234308891e4aedb9203d8fc89f5723be",
+    "manifestDigest": "sha256:8a4bd082ba287eacdb5050d5ce47b58f587e7b7f83c0e5c868ac6bfe4228de5c",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "301a10dd60aa0a82aaa1ead88bc2cefe780f2862"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "b70da7789961635878b96a7e2fddbcfd193d0124"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "fd3883eeffffe0f238d001cb9a4360fbb9716487"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      }
+    ],
+    "checkResults": [
+      {
+        "name": "backend-build",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "docs-structure",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "node-e2e",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "opsxj-tests",
+        "conclusion": "success",
+        "applicable": true
+      }
+    ],
+    "runId": "42883523434"
+  },
+  "tests": {
+    "focusedPassed": 317,
+    "realE2EScenariosPassed": 5,
+    "documentationPassed": 9
+  },
+  "manualValidation": {
+    "radicado": "2600456700156",
+    "source": "explicit_user_report",
+    "observedDirectlyByAssistant": false
+  },
+  "manifest": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/build-manifest.json",
+  "implementationTasks": {
+    "complete": 40,
+    "total": 40
+  },
+  "deploymentPerformed": false,
+  "historicalRepairPerformed": false,
+  "archivePerformed": false
+}

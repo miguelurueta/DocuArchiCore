@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/259 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | blocked |
+| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/259 | done | archived |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/766 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | done | https://github.com/miguelurueta/MiApp.Services/pull/332 | pending | merged |
-| MiApp.Repository | yes | implementation_required | D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | merged |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | done | https://github.com/miguelurueta/MiApp.Services/pull/332 | done | archived |
+| MiApp.Repository | yes | implementation_required | D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | done | archived |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | done | archived |
 
 ## Operating Rule
 
@@ -111,3 +111,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Cierre de integración
+
+Los cuatro PR de implementación están integrados con CI aprobado: Repository #221, Services #332, API #259 y Core #766. El merge de Core es 6151d7aac2a1e7518852058fc496932113cc4e01. SCRUM-499 conserva su ticket original y registra la validación manual reportada del radicado 2600456700156. Publicación e implementación: 40/40 tareas. No hubo despliegue. Evidencia final: Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/03-Cierre-Integracion.json.
