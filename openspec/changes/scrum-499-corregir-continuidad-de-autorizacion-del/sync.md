@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/259 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | blocked |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | merged |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -111,3 +111,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Cierre de integración
+
+Los cuatro PR de implementación están integrados con CI aprobado: Repository #221, Services #332, API #259 y Core #766. El merge de Core es 6151d7aac2a1e7518852058fc496932113cc4e01. SCRUM-499 conserva su ticket original y registra la validación manual reportada del radicado 2600456700156. Publicación e implementación: 40/40 tareas. No hubo despliegue. Evidencia final: Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/03-Cierre-Integracion.json.
