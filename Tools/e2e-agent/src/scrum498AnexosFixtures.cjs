@@ -82,7 +82,8 @@ function prepareEnvironment(){
   add('DA','system1',{NOMBRE:e.cabinet,DISCO:1,PROXID:1,TAMDISC:'572523149',NUMCARP:1,NUMPAG_CARP:0,INVENTARIO_DOCUMENTAL:1,APLICA_TRD:0,ASIGNA_UNIDAD:0});
   add('DA','detalle_gabienete',{GABINETE:e.cabinet,IDENTI:1,CAMPO:'ASUNTO',TIPO:'VARCHAR',ESTADO:0,VISIBLE:1,IS_REQUIRED_BACKEND:0});
   add('DA','system1rut',{gabinete:e.cabinet,Est_rut:'1',tipo_rut:1,ruta_gabi:e.files,orden_rut:1});
-  add('DA','disco_detalle',{GABINETE:e.cabinet,DISCO:1,'TAMAÑO':'1000000',CANTIDAD_CARPETA:1,ULTICARP:1,NUMERO_IMAGENES:0,NUMPAG_CARP:0});
+  // La política legacy considera un contador cero como disco sin sincronizar.
+  add('DA','disco_detalle',{GABINETE:e.cabinet,DISCO:1,'TAMAÑO':'572523149',CANTIDAD_CARPETA:1,ULTICARP:1,NUMERO_IMAGENES:1,NUMPAG_CARP:0});
   add('DA','da_extension',{ID:1,ESTENSION:'PDF',ESTADO_NORMAL:-1,ESTADO_ADJUNTO:-2,ESTADO_LINK:-3,TIPO_ARCHIVO:'PDF',PROGRAMA:'PDF'});
   add('DA','ra_tipo_documento',{ID_TIPO_DOCUMENTO:9001,DOCUMENTO:'Fallo sintetico SCRUM498',ESTADO_DOCUMENTO:1});
   for(const [index,state,approval] of [[1,0,null],[2,0,0],[3,1,1],[4,0,-1]])add('DA','ra_respuesta_radicado',{ID_RESPUESTA_RADICADO:20000+index,ID_REMIT_DEST_INT:e.actor.id,id_usuario_gestion_propietario:e.actor.id,ID_AREA:9001,RADICADO:'999498000000'+index,ID_RUTA_WF:9001,ID_TAREA_WF:20000+index,ESTADO_RESPUESTA:state,ESTADO_APROBACION:approval,FECHA_VENCE:'2099-01-01 00:00:00'});
