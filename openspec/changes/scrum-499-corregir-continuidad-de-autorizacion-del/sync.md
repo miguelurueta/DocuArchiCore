@@ -12,8 +12,8 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/259 | pending | in_review |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | done | https://github.com/miguelurueta/DocuArchi.Api/pull/259 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -107,3 +107,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Manifiesto final SCRUM-499
+
+Repository #221, Services #332 y API #259 están integrados con CI aprobado. El manifiesto propio fija esos merges y las dependencias de contexto sin cambios; su contrato y los siete commits remotos fueron verificados. Core #766 espera su CI final antes del merge autorizado. Evidencia: Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/02-Manifiesto-Final.json. Sin despliegue.

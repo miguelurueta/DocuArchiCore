@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-499",
-  "recordedAtUtc": "2026-11-10T18:12:17.955Z",
+  "recordedAtUtc": "2026-11-10T19:03:03.905Z",
   "authorization": {
     "source": "explicit_user_message",
     "text": "autorizado",
@@ -44,7 +44,26 @@
     },
     {
       "repo": "DocuArchi.Api",
-      "state": "next_to_publish"
+      "number": 259,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/259",
+      "merged": true,
+      "mergeSha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "mergedAtUtc": "2026-11-10T19:02:45Z",
+      "head": "d1042afa543ae3fba72212aac11dc140dd12378c",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42879993753/job/130053441949"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/42879993753/job/130053376184"
+        }
+      ],
+      "checkedAt": "2026-11-10T19:02:40.447Z",
+      "ciApprovedBeforeMerge": true
     },
     {
       "repo": "DocuArchiCore",
