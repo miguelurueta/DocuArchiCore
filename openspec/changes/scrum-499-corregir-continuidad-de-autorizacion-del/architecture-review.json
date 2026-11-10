@@ -3,8 +3,8 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-10T15:35:26.624Z",
-  "commitSha": "fbd9dfb025195aea52106d4afbbfb168d4cd0c6d",
+  "reviewedAtUtc": "2026-11-10T16:18:49.9990384Z",
+  "commitSha": "86ab559e97d70af2e1446935bc5dc5e19440dd32",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
   "scope": "Revisión de implementación y evidencia local; publicación sujeta al plan operativo persistido y merges posteriores.",
@@ -359,7 +359,7 @@
     "diagrams": 4,
     "useCases": 3,
     "scope": "Correspondencia estructural y contraste semántico del alcance declarado; no certifica conducta global.",
-    "evidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/15-Validacion-Documental-Final.json"
+    "evidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/16-Validacion-Documental-Plan-Corregido.json"
   },
   "boundaries": {
     "service": "Caso de uso en Services; reutiliza interfaces Repository existentes, sin SQL nuevo.",
@@ -369,9 +369,16 @@
     "data": "Solo esquemas sintéticos propios; limpieza verificada separadamente. Datos del incidente intactos."
   },
   "operationalReadiness": {
-    "status": "blocked",
-    "reason": "La creación inicial declara Services/API/Repository como traceability_only y publish rechaza reclasificarlos. El alcance documental también incluye DTOs como contexto sin diff. No se altera el estado ni se crean PRs vacíos; hace falta reconciliar el plan mediante un procedimiento permitido.",
-    "originalFlowRunId": "42ef8c54bd3f43c78b78816669e1b913"
+    "status": "impact_plan_corrected",
+    "reason": "El usuario autorizó expresamente corregir el plan de SCRUM-499. Estado y sync declaran los tres satélites con diffs como implementación y mantienen contexto sin diffs. Corrección trazable anterior a publish; revisión global y correlación manual siguen pendientes.",
+    "originalFlowRunId": "42ef8c54bd3f43c78b78816669e1b913",
+    "evidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/scope-correction.json",
+    "remaining": [
+      "Manual request correlation and final architecture approval",
+      "Documentary gate currently resolves implementation repositories only; unchanged DTO source context is not promoted to create an empty PR.",
+      "Publication and dependency/CI checks have not been executed."
+    ],
+    "jiraUpdateEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/jira-scope-update.json"
   },
   "limitations": [
     "Smoke opcional SQL Server no ejecutado; suite live histórica de Preparación no ejecutada.",
@@ -381,7 +388,8 @@
   "manualValidation": {
     "status": "pending",
     "reason": "User reports the failure persists in a manual test. The failing HTTP request, environment and actor have not yet been correlated. Isolated E2E results are preserved within their actual scope.",
-    "evidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/07-Diagnostico-Manual-Solo-Lectura.json"
+    "evidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/07-Diagnostico-Manual-Solo-Lectura.json",
+    "followupEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/continuation-readiness.json"
   },
   "legacyReview": {
     "status": "superseded_by_explicit_D08",
@@ -399,7 +407,7 @@
       "Operational publication plan reconciliation"
     ],
     "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
-    "documentaryEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/15-Validacion-Documental-Final.json"
+    "documentaryEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/16-Validacion-Documental-Plan-Corregido.json"
   },
   "preparacionProjectionReview": {
     "status": "implemented_and_focally_verified",
@@ -412,7 +420,7 @@
     "tests": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/11-Pruebas-Proyeccion.json",
     "codeReadability": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/12-Revision-Legibilidad-Proyeccion.json",
     "explanation": "Conserva IdPropietario con contenido de ID_REMIT_DEST_INT en lectura y huella v1; pruebas SQL/HTTP/golden y E2E Production completa desde alta aprobadas. La revisión global sigue pendiente por correlación manual y publicación.",
-    "documentaryEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/15-Validacion-Documental-Final.json"
+    "documentaryEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/16-Validacion-Documental-Plan-Corregido.json"
   },
   "initialBridgeEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/04-E2E-Real.json",
   "e2eCreationReview": {
