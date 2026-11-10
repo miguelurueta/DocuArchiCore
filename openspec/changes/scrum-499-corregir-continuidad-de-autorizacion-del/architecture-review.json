@@ -4,7 +4,7 @@
   "status": "passed",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-10T16:58:14.9344888Z",
-  "commitSha": "c634265be7e5da2134a7a3f57efad6f345b014e0",
+  "commitSha": "cdb6e6a80ab2db8331fec43e98d5156b3b7d8f51",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
   "scope": "Revisión de implementación y evidencia local; publicación sujeta al plan operativo persistido y merges posteriores.",
@@ -369,16 +369,15 @@
     "data": "Solo esquemas sintéticos propios; limpieza verificada separadamente. Datos del incidente intactos."
   },
   "operationalReadiness": {
-    "status": "published_waiting_core_ci",
-    "reason": "Los tres PR satélite están integrados con CI aprobado y contenido idéntico al revisado; manifiesto propio de siete commits verificado en remotos. Core #766 espera CI final antes de merge.",
+    "status": "merged",
+    "reason": "Repository, Services, API y Core integrados en orden con CI aprobado; manifiesto propio verificado y ticket SCRUM-499 actualizado sin crear otro.",
     "originalFlowRunId": "42ef8c54bd3f43c78b78816669e1b913",
     "evidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/scope-correction.json",
-    "remaining": [
-      "Core own-manifest CI approval and authorized merge"
-    ],
+    "remaining": [],
     "jiraUpdateEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/jira-scope-update.json",
     "publicationEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/publication-first-pass.json",
-    "finalManifestEvidence": "Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/02-Manifiesto-Final.json"
+    "finalManifestEvidence": "Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/02-Manifiesto-Final.json",
+    "integrationEvidence": "Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/03-Cierre-Integracion.json"
   },
   "limitations": [
     "Smoke opcional SQL Server no ejecutado; suite live histórica de Preparación no ejecutada.",
