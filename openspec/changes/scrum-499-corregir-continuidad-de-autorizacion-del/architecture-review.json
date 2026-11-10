@@ -4,7 +4,7 @@
   "status": "passed",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-10T16:58:14.9344888Z",
-  "commitSha": "a8c1d1cd300ddc86d58df6fe9fd1b96d69eb367a",
+  "commitSha": "1f40f58ffb388be664a9ce495b950125bcffd48a",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
   "scope": "Revisión de implementación y evidencia local; publicación sujeta al plan operativo persistido y merges posteriores.",
@@ -369,15 +369,17 @@
     "data": "Solo esquemas sintéticos propios; limpieza verificada separadamente. Datos del incidente intactos."
   },
   "operationalReadiness": {
-    "status": "local_review_passed_pending_publication",
-    "reason": "Revisión de código, ERR, LEG y DOC sobre checkouts principales aprobada; contexto DTO explícito sin PR vacío. Aceptación manual del usuario preservada. Publicación, dependencias y CI remotos conservan sus verificaciones.",
+    "status": "partially_published_waiting_dependency_merge",
+    "reason": "Repository #221 publicado con CI aprobado. Core #766 actualizado y tooling CI aprobado; validación inmutable pendiente de manifiesto propio de SCRUM-499. No se certifican merges ni validación final remota.",
     "originalFlowRunId": "42ef8c54bd3f43c78b78816669e1b913",
     "evidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/scope-correction.json",
     "remaining": [
-      "Publication of real diffs in dependency order",
-      "Remote CI, dependency SHAs and merges remain unverified"
+      "Explicit authorization for merging the reviewed dependency sequence",
+      "Publish Services/API after dependency integration",
+      "Generate and validate the explicit SCRUM-499 final manifest; current Core CI used unrelated SCRUM-242 manifest"
     ],
-    "jiraUpdateEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/jira-scope-update.json"
+    "jiraUpdateEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/jira-scope-update.json",
+    "publicationEvidence": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/publication-first-pass.json"
   },
   "limitations": [
     "Smoke opcional SQL Server no ejecutado; suite live histórica de Preparación no ejecutada.",
