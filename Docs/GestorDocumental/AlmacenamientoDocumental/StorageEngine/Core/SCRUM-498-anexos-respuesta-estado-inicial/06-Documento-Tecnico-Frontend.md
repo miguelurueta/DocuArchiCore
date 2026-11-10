@@ -6,6 +6,6 @@ Se inspeccionó `src/modules/almacenamientoDocumental/services/almacenamientoDoc
 
 El cliente conserva login y upload init/chunks/status/complete antes del POST final. No debe formalizar la respuesta, alterar sus estados ni omitir AnexoRespuesta para superar el rechazo. Un HTTP 200 no se presenta como éxito sin el envelope y los datos requeridos por el consumidor.
 
-El estado de pantalla «Registrando documento» indica una fase de cliente, no confirma commit, relación ni archivo físico. Las E2E planificadas son backend con persistencia real; esta inspección no acredita ejecución UI, Network del incidente ni cobertura React. Tampoco se promete salida en Console por modificar el backend.
+El estado de pantalla «Registrando documento» indica una fase de cliente, no confirma commit, relación ni archivo físico. Las [E2E ejecutadas](Evidencias/07-E2E-Reales-Fase6.json) prueban backend y persistencia real de fixtures. La revisión de React fue estática; la UI y el incidente original no se ejecutaron en estas pruebas.
 
 El campo funcional meta.RequestId se distingue del identificador HTTP de ASP.NET y del TraceId. No registrar tokens, rutas físicas completas ni contenido documental en evidencia o mensajes.

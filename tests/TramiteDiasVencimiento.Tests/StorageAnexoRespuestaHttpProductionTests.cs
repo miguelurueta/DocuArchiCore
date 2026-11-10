@@ -107,7 +107,7 @@ public sealed class StorageAnexoRespuestaHttpProductionTests
         Documentos = [new() { IdDocumento = "synthetic", ArchivoTemporalId = "synthetic.pdf", NombreOriginal = "sintetico.pdf", Extension = ".pdf", NumeroPaginas = 1 }]
     };
 
-    private static async Task<(WebApplication, HttpClient, CloseRadicationHttpTests.CaptureProvider)> IniciarHost(IDocumentStorageOrchestrator orquestador)
+    internal static async Task<(WebApplication, HttpClient, CloseRadicationHttpTests.CaptureProvider)> IniciarHost(IDocumentStorageOrchestrator orquestador)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
         builder.WebHost.UseKestrel().UseUrls("http://127.0.0.1:0");

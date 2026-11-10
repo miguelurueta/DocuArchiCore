@@ -42,6 +42,11 @@ El cambio MUST aplicar ERR-01..08 según el contrato alternativo existente, con 
 - **WHEN** falla validación o una dependencia, incluido resultado fallido sin excepción
 - **THEN** el contrato observado conserva código y mensaje funcional, evita contenido sensible y distingue la causa principal de compensación
 
+#### Scenario: Fallo de persistencia y rollback del anexo
+- **WHEN** falla la inserción de la relación después de validar el padre y el motor devuelve un resultado fallido
+- **THEN** la causa disponible llega a Services por el diagnóstico interno, la API publica datos técnicos controlados y los logs correlacionan el código público sin datos del proveedor ni del archivo
+- **AND** la respuesta separa los fallos de rollback y compensación del error primario y conserva los códigos públicos y la resolución HTTP
+
 ### Requirement: RQ-07 Cinco E2E reales
 E2E-01..05 MUST recorrer init/chunks/status/complete y POST real en Production con autenticación, MySQL y disco aislados; MUST comprobar persistencia y cleanup propios.
 

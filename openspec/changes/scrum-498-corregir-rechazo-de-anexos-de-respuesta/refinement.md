@@ -16,7 +16,7 @@ Conservar IStorageAnexoRespuestaValidator.ValidateParent y documentar su excepci
 
 ## D-04 — Transacción intacta
 
-Reutilizar StorageTransactionCoordinator: bloqueo FOR UPDATE, misma conexión/transacción, validación de esquema, duplicados, FK, inserción única y commit/rollback. No cambiar el coordinador ni repositorio productivos.
+Conservar StorageTransactionCoordinator, el bloqueo FOR UPDATE, la conexión y transacción, la validación de esquema, duplicados, FK, inserción única y commit/rollback. La ampliación autorizada en fase 7 incorpora el diagnóstico del coordinador y repositorio.
 
 ## D-05 — HTTP y diagnóstico
 
@@ -36,7 +36,11 @@ Aplicar DOC/LEG/ERR con fuentes y hashes vigentes. Mantener antecedentes SCRUM-2
 
 ## D-09 — Entrega por impacto real
 
-Services requiere implementación; Core contiene pruebas, arnés, documentos y evidencia. API, Repository, Models y DTOs son contexto sin diffs autorizados. Secuencia Services → Core; no PRs satélite vacíos.
+Repository y Services requieren implementación por D-11. Core contiene pruebas, arnés, documentos y evidencia. Secuencia Repository → Services → Core. API, Models, DTOs y Abstractions aportan contexto.
+
+## D-11 — Corrección de diagnóstico autorizada
+
+El usuario autorizó ampliar SCRUM-498 tras los hallazgos ERR de fase 7. Repository conserva la causa del resultado fallido y Services emite código y detalle técnico controlados. El fallo de rollback o compensación se señala por separado. Los eventos incluyen requestId, etapa, operación, código, estado, duración y usuario cuando está resuelto. H-01 conserva el fallback HTTP observado.
 
 ## D-10 — Entrega local y aprobación
 

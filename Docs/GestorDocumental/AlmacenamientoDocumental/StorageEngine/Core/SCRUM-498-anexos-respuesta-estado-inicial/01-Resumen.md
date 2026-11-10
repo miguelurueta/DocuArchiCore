@@ -8,6 +8,6 @@ Antecedentes: [implementación SCRUM-250](../../SCRUM-250-Implementacion-Detalla
 
 Trazabilidad: [ticket y refinamiento OpenSpec](../../../../../../openspec/changes/scrum-498-corregir-rechazo-de-anexos-de-respuesta/refinement.md); [diseño](../../../../../../openspec/changes/scrum-498-corregir-rechazo-de-anexos-de-respuesta/design.md); PR coordinador #768. Las evidencias de este cambio permanecen en esta carpeta, separadas de SCRUM-250/330.
 
-Estado al cerrar fase 4: 60 pruebas focales correctas y tres miembros LEG verificados. Las pruebas HTTP Production, MySQL, disco y cinco E2E reales siguen pendientes de fase 6; la revisión arquitectónica global y publicación son fases posteriores. La documentación estructural no prueba por sí sola fidelidad funcional completa.
+La fase 6 registró 60 pruebas focales, 483 regresiones, siete pruebas HTTP Production y cinco E2E reales con MySQL y disco aislados. DOC y LEG aprobaron la revisión de fase 7. La aprobación arquitectónica sigue pendiente por pérdida de causa, exposición de detalle del proveedor en el JSON y registro de la excepción completa durante el rollback. [Informe de fase 7](Evidencias/09-Revision-Arquitectonica-Fase7.json).
 
 No se ha repetido la carga del incidente original ni se han modificado sus datos; se conservan la ruta, DTOs, catálogos, DI, React y transacción existentes.

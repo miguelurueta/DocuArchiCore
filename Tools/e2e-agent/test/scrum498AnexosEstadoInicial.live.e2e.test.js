@@ -10,13 +10,13 @@ const {runFlow}=require('../src/flowRunner');
 const {resolveFixture}=require('../src/fixtureManager');
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const docs=path.join(root,'Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias');
-const reportPath=path.join(docs,'07-E2E-Reales-Fase6.json');
+const reportPath=path.join(docs,'13-E2E-Reales-Revision-ERR.json');
 const route='/api/gestor-documental/almacenamiento';
 
 test('SCRUM-498: cinco recorridos Production con login, upload, MySQL y disco propios',{
   skip:process.env.RUN_SCRUM498_LIVE_E2E==='1'?false:'Requiere RUN_SCRUM498_LIVE_E2E=1 y recursos propios',timeout:600000
 },async()=>{
-  const evidence={issueKey:'SCRUM-498',phase:6,status:'running',startedAtUtc:new Date().toISOString(),environment:'Production',transport:'http-kestrel',persistence:'mysql-real-isolated',scenarios:[],http:[]};
+  const evidence={issueKey:'SCRUM-498',phase:7,status:'running',startedAtUtc:new Date().toISOString(),environment:'Production',transport:'http-kestrel',persistence:'mysql-real-isolated',scenarios:[],http:[]};
   const save=()=>{fs.mkdirSync(docs,{recursive:true});fs.writeFileSync(reportPath,JSON.stringify(evidence,null,2)+'\n');};
   if(fs.existsSync(reportPath)){fs.mkdirSync(path.join(docs,'Historial'),{recursive:true});fs.renameSync(reportPath,path.join(docs,'Historial','fase6-e2e-'+Date.now()+'.json'));}
   let e;save();
@@ -73,6 +73,13 @@ test('SCRUM-498: cinco recorridos Production con login, upload, MySQL y disco pr
       evidence.scenarios.push(record);save();
       assert.equal(response.data?.meta?.RequestId,requestId);assert.deepEqual(after.parents,before.parents);
       if(expectedCode){assert.equal(response.statusCode,500,'H-01: status observado del controlador existente');assert.equal(response.data.success,false);assert.equal(response.data.errors[0].Code,expectedCode);
+        const metadata = response.data.meta.Metadata;
+        assert.equal(metadata.Stage, 'parent_validation');
+        assert.equal(metadata.Operation, 'StoreDocument');
+        assert.equal(metadata.TechnicalCode, null);
+        assert.ok(metadata.TechnicalDetail);
+        assert.equal(metadata.RollbackFailed, false);
+        assert.equal(metadata.CompensationFailed, false);
         assert.deepEqual(after.relations,before.relations);assert.deepEqual(after.cabinet,before.cabinet);assert.deepEqual(after.inventory,before.inventory);assert.deepEqual(after.disk,before.disk);assert.deepEqual(physicalAfter,physicalBefore);
       }else{assert.equal(response.statusCode,200);assert.equal(response.data.success,true);assert.equal(response.data.data.AnexoRespuesta.Created,true);
         assert.equal(after.relations.length,before.relations.length+1);assert.equal(after.cabinet.length,before.cabinet.length+1);assert.equal(after.inventory.length,before.inventory.length+1);

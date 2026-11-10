@@ -1,0 +1,283 @@
+{
+  "issueKey": "SCRUM-498",
+  "skill": "backend-architecture-review",
+  "status": "blocked",
+  "phase": 7,
+  "reason": "DOC y LEG aprobados. ERR registra brechas de causa, sanitización y logs en la ruta de anexos.",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/07-E2E-Reales-Fase6.json",
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Se revisa la ruta de anexos de la API existente con su contrato alternativo y los resultados de Production.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Kestrel Production comprueba success=false, data nulo, Code estable, UserMessage funcional y meta.RequestId. La fábrica conserva el detalle técnico en message.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs",
+          "sha256": "a1d2a155fce16c690057d030ff4d33b1c116e11205ae09123c5296ce35b00527"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "blocked",
+        "explanation": "La fábrica de anexos emite detalle en message. El flujo entrega solo código y mensaje externo y omite etapa, operación y causa técnica conocida en la respuesta de anexos. La sonda reproduce Metadata nulo.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs",
+          "sha256": "a1d2a155fce16c690057d030ff4d33b1c116e11205ae09123c5296ce35b00527"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "blocked",
+        "explanation": "El repositorio convierte Success=false en InvalidOperationException con el texto devuelto por Dapper. La causa tipada se pierde al convertir el resultado y la rama HTTP de anexos omite el InnerException. Los casos conocida y compensación ejercitan la rama genérica.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs",
+          "sha256": "99262bda3e7276301903fdddafff8bc1e42839373081a85c71214fb375f8d455"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "blocked",
+        "explanation": "La sonda confirma redacción antes del límite para un password reconocido. El marcador documental de un mensaje de proveedor con formato Duplicate entry sobrevive ambas sanitizaciones y aparece en el JSON.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "sha256": "6956963797b6d5a5aa9c916cdb994fec8635b69ed841bae65571322e7a3ac420"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "blocked",
+        "explanation": "El host verifica requestId, usuario y evento del caso de uso. El coordinador entrega la excepción completa a LogError durante rollback, con posibilidad de registrar su causa interna cruda. El caso de uso usa el código transaccional genérico para el evento de anexos.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+          "sha256": "bc873ce782d9536acf11b0c1719a6963825916a7829595667299336a2c9d4650"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "partial",
+        "explanation": "El host Kestrel serializa errores en Production y E2E-04/05 capturan el diagnóstico funcional en la API real. La protección del detalle del proveedor queda abierta por ERR-04.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+          "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "partial",
+        "explanation": "Se conserva el fallback 500 H-01, Code, UserMessage y el significado de message. El cliente admite el envelope existente y la prueba sin anexo conserva éxito. La equivalencia diagnóstica completa depende de ERR-02 a ERR-05.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+          "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "blocked",
+        "explanation": "Hay siete pruebas HTTP Production y cinco E2E reales aprobadas. Los fallos tipados y de compensación del host pertenecen a la rama genérica. Falta acreditar en el recorrido de anexos el resultado fallido de persistencia, su causa y el tratamiento de datos sensibles.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "b3c8acd37aa5dab64dc4c551fc2388b0be369a978cc8715f24508d0e6a52d6e1"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+          "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed"
+      }
+    ],
+    "supplementalEvidence": [
+      {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json",
+        "sha256": "b12fc6bb701933172fa2ac6ded10c2a971c9143ce786d6f71a24518eb2f57d01"
+      },
+      {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/07-E2E-Reales-Fase6.json",
+        "sha256": "fa870ea9458b57dc70cdc233b82ccbf2227270d7cc5ebc771028286342fe82d3"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T20:55:06.892Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.IStorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "0a64ab87dc8a302283b2718c1bb106dec7c5c1b42c2e459e33c9079b41ad441b",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "5ce3eca80ffee49a21a7a8bd6b36407e8d1e89f354696cda608bf58544ec52eb",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.DescribirRestriccionDelPadre`0(:StorageAnexoRespuestaParentValidationRow)",
+        "sourceHash": "483759fa2ad2ccc8d52ab8b25bdb6e1beebc5646ea12d25b21f51a41ba10700d",
+        "status": "passed",
+        "explanation": "Nombre español describe la construcción de detalle controlado del padre. Comprueba primero ID, después estado negativo y finalmente aprobación negativa; no llama inactivo al estado 0/null ni expone datos del radicado. XML describe parámetro y retorno sin escrituras ni excepciones inventadas."
+      }
+    ]
+  },
+  "documentaryReview": {
+    "scope": "documentation-local.json",
+    "status": "passed",
+    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/10-Validacion-Documental-Fase7.json",
+    "symbols": 61,
+    "diagrams": 4,
+    "useCases": 4,
+    "sourceDigest": "2e97d7eaaf210cc652997ff042802e7a116a1e02431660115f889133e8c9c5d8",
+    "limitation": "Correspondencia estructural y revisión semántica del alcance declarado."
+  },
+  "findings": [
+    {
+      "id": "H-01",
+      "status": "documented_unmodified",
+      "explanation": "Catálogo de anexos y resolución HTTP del controlador difieren; no se modifica el status en este FIX."
+    },
+    {
+      "id": "ERR-ANEXO-CAUSA",
+      "severity": "blocker",
+      "blocking": true,
+      "requirements": [
+        "ERR-02",
+        "ERR-03"
+      ],
+      "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json"
+    },
+    {
+      "id": "ERR-ANEXO-SANITIZACION",
+      "severity": "blocker",
+      "blocking": true,
+      "requirements": [
+        "ERR-04",
+        "ERR-05"
+      ],
+      "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json"
+    }
+  ],
+  "limitations": [
+    "No se presenta el resultado focal con mocks como E2E real.",
+    "No se ha observado la solicitud HTTP original del incidente."
+  ],
+  "reviewedAtUtc": "2026-11-10T22:45:23.841Z",
+  "commitSha": "aefe62794026158893bb8820b89b9f8e6f30caca",
+  "reviewedRepositories": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "aefe62794026158893bb8820b89b9f8e6f30caca"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "b70da7789961635878b96a7e2fddbcfd193d0124"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "c7009ddf8322f68f5fac5c944642365b41eac62f"
+    }
+  ],
+  "codeReadabilityEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/11-Legibilidad-Fase7.json"
+}

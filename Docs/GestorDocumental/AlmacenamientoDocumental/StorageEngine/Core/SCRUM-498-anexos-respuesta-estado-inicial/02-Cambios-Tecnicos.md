@@ -14,11 +14,11 @@
 
 El coordinador lee el padre mediante `ValidateRespuestaRadicadoAsync` usando la conexión y transacción existentes. El repositorio conserva `QueryLockMode.ForUpdate` y `OptionForUpdate: true`. Después de validar padre y esquema se consulta duplicado y se inserta una relación antes del commit. Fallos independientes mantienen rollback y su reporte; la fase física y su compensación permanecen en la orquestación existente.
 
-Este SCRUM no reescribe coordinador, repositorio ni esquema. Las pruebas focales verifican la interacción transaccional con interfaces simuladas; la comprobación de persistencia física y MySQL real se realizará en fase 6.
+Este SCRUM conserva coordinador, repositorio y esquema de producción. Las pruebas focales verificaron la interacción transaccional con interfaces simuladas. La [fase 6](Evidencias/08-Cierre-Fase6.json) comprobó persistencia y rollback con MySQL y disco aislados.
 
 ## H-01 — resolución HTTP
 
-El catálogo de anexos declara NOT_FOUND=404 e INACTIVE=409. El controlador usa `StorageErrorResponseFactory.ResolveHttpStatus`, que consulta el catálogo genérico; para estos códigos el fallback inspeccionado es 500. Además, los fallos con status inferior a 500 se convierten a BadRequest por ese método. La caracterización HTTP efectiva de fase 6 debe conservar esta distinción. No se cambia la resolución en el FIX de estado 0 ni se afirma un HTTP histórico del incidente.
+El catálogo de anexos declara NOT_FOUND=404 e INACTIVE=409. El controlador usa `StorageErrorResponseFactory.ResolveHttpStatus`, que consulta el catálogo genérico. Las E2E-04 y E2E-05 observaron el fallback HTTP 500 con el código funcional correspondiente. Además, el método convierte los fallos con status inferior a 500 a BadRequest. El FIX de estado 0 conserva esta resolución y el resultado observado corresponde solo a los fixtures.
 
 ## Alcance documental
 

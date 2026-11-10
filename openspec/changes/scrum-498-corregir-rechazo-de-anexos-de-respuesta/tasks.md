@@ -11,11 +11,11 @@ Cada fase tiene su objetivo y criterio de cierre. Las tareas mantienen área, tr
 | 3 | Refinamiento y especificación | Refinado |
 | 4 | Implementación por repositorio | Completada; 60 pruebas focales y LEG verificados |
 | 5 | Documentación técnica | Completada; 61 símbolos, 4 casos y 4 diagramas validados |
-| 6 | Pruebas y E2E reales | Reproducción y fixtures ajustados; integración, HTTP Production y E2E pendientes |
-| 7 | Revisión arquitectónica antes de publicar | Pendiente |
+| 6 | Pruebas y E2E reales | Completada; 483 regresiones, 7 HTTP Production y 5 E2E aprobadas |
+| 7 | Revisión arquitectónica antes de publicar | DOC y LEG aprobados. Aprobación pendiente por hallazgos ERR |
 | 8 | Publicación y entrega local | Pendiente |
 
-La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis reprodujeron el rechazo de estado 0. Ese resultado acredita el defecto, no la corrección ni las E2E reales. La fase 4 ya corrigió el validador: 60 pruebas focales pasan. Las E2E reales y la revisión final permanecen pendientes.
+La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis reprodujeron el rechazo de estado 0. La fase 4 corrigió el validador y verificó 60 pruebas focales. La fase 6 ejecutó cinco E2E reales con fixtures propios. Quedan la revisión final y la publicación.
 
 ## 1. Descubrimiento
 
@@ -81,18 +81,18 @@ La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis repro
 - [x] 6.3 [M] Caracterizar errores HTTP serializados en Production. Área/archivos: `AlmacenamientoDocumentalControllerTests.cs y pruebas de contrato`. Origen: D-05, RQ-05/RQ-06. Verificación: Captura real del host acredita status/cuerpo/requestId compatibles para rechazos y causa conocida/desconocida.
 - [x] 6.4 [M] Actualizar los fixtures antiguos que usan cero como rechazo. Área/archivos: `Pruebas Validator, Transaction y Error de AnexoRespuesta`. Origen: D-02/D-04, RQ-02/RQ-03/RQ-04. Verificación: Negativos emplean estados negativos; matriz y aserciones de duplicado/FK/rollback siguen pasando.
 - [x] 6.5 [M] Ejecutar regresión focal de StorageEngine y contrato. Área/archivos: `tests/TramiteDiasVencimiento.Tests`. Origen: D-04/D-05, RQ-03/RQ-05/RQ-06. Verificación: Resultados, comando, SHAs y skips diferenciados; payload sin AnexoRespuesta intacto.
-- [ ] 6.6 [M] Comprobar transacción de anexos con MySQL aislado real. Área/archivos: `StorageAnexoRespuestaMySqlIntegrationTests.cs o arnés propio reutilizado`. Origen: D-04/D-06, RQ-03/RQ-07. Verificación: Padre inicial bloqueado y relación real persisten una vez; fallos no dejan escrituras parciales.
+- [x] 6.6 [M] Comprobar transacción de anexos con MySQL aislado real. Área/archivos: `StorageAnexoRespuestaMySqlIntegrationTests.cs o arnés propio reutilizado`. Origen: D-04/D-06, RQ-03/RQ-07. Verificación: Padre inicial bloqueado y relación real persisten una vez; fallos no dejan escrituras parciales.
 
 ### E2E reales aisladas y limpieza
 
-- [ ] 6.7 [M] Preparar API Production, MySQL y disco propios con autenticación. Área/archivos: `Arnés SCRUM-498 sobre helpers existentes`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: Checkpoint local-delivery development verificado antes de arrancar la API; propiedad, alias, rutas y PDF sintéticos comprobados antes de escribir; trámite TUTELAS/Fallo o equivalente explícito.
-- [ ] 6.8 [M] Enlazar upload temporal y almacenamiento completo en un runner propio. Área/archivos: `Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js`. Origen: D-06, RQ-07. Verificación: Runner usa init/chunk/status/complete/POST reales sin fixture del incidente ni dependencia de Docker.
-- [ ] 6.9 [M] Ejecutar E2E-01 con estado 0 y aprobación null. Área/archivos: `Runner y evidencia E2E-01`. Origen: D-06, RQ-07. Verificación: HTTP éxito, relación única, gabinete/inventario y archivo físico; padre conserva estado 0.
-- [ ] 6.10 [M] Ejecutar E2E-02 con estado 0 y aprobación 0. Área/archivos: `Runner y evidencia E2E-02`. Origen: D-06, RQ-07. Verificación: Otro fixture acredita persistencia completa sin alterar el padre para habilitar la carga.
-- [ ] 6.11 [M] Ejecutar E2E-03 con estado positivo compatible. Área/archivos: `Runner y evidencia E2E-03`. Origen: D-06, RQ-07. Verificación: El caso positivo previo conserva contrato y persistencia física/transaccional.
-- [ ] 6.12 [M] Ejecutar E2E-04 con estado 0 y aprobación negativa. Área/archivos: `Runner y evidencia E2E-04`. Origen: D-02/D-06, RQ-02/RQ-07. Verificación: Rechazo independiente con HTTP/código/requestId y snapshots sin restos transaccionales.
-- [ ] 6.13 [M] Ejecutar E2E-05 con padre inexistente. Área/archivos: `Runner y evidencia E2E-05`. Origen: D-06, RQ-07. Verificación: NOT_FOUND real, status observado y ausencia de gabinete/inventario/relación parciales.
-- [ ] 6.14 [S] Limpiar exclusivamente recursos propios después de validar persistencia. Área/archivos: `Arnés y evidencia de limpieza SCRUM-498`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: IDs/esquemas/rutas propios eliminados, resultados sanitizados conservados y API propia detenida.
+- [x] 6.7 [M] Preparar API Production, MySQL y disco propios con autenticación. Área/archivos: `Arnés SCRUM-498 sobre helpers existentes`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: Checkpoint local-delivery development verificado antes de arrancar la API; propiedad, alias, rutas y PDF sintéticos comprobados antes de escribir; trámite TUTELAS/Fallo o equivalente explícito.
+- [x] 6.8 [M] Enlazar upload temporal y almacenamiento completo en un runner propio. Área/archivos: `Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js`. Origen: D-06, RQ-07. Verificación: Runner usa init/chunk/status/complete/POST reales sin fixture del incidente ni dependencia de Docker.
+- [x] 6.9 [M] Ejecutar E2E-01 con estado 0 y aprobación null. Área/archivos: `Runner y evidencia E2E-01`. Origen: D-06, RQ-07. Verificación: HTTP éxito, relación única, gabinete/inventario y archivo físico; padre conserva estado 0.
+- [x] 6.10 [M] Ejecutar E2E-02 con estado 0 y aprobación 0. Área/archivos: `Runner y evidencia E2E-02`. Origen: D-06, RQ-07. Verificación: Otro fixture acredita persistencia completa sin alterar el padre para habilitar la carga.
+- [x] 6.11 [M] Ejecutar E2E-03 con estado positivo compatible. Área/archivos: `Runner y evidencia E2E-03`. Origen: D-06, RQ-07. Verificación: El caso positivo previo conserva contrato y persistencia física/transaccional.
+- [x] 6.12 [M] Ejecutar E2E-04 con estado 0 y aprobación negativa. Área/archivos: `Runner y evidencia E2E-04`. Origen: D-02/D-06, RQ-02/RQ-07. Verificación: Rechazo independiente con HTTP/código/requestId y snapshots sin restos transaccionales.
+- [x] 6.13 [M] Ejecutar E2E-05 con padre inexistente. Área/archivos: `Runner y evidencia E2E-05`. Origen: D-06, RQ-07. Verificación: NOT_FOUND real, status observado y ausencia de gabinete/inventario/relación parciales.
+- [x] 6.14 [S] Limpiar exclusivamente recursos propios después de validar persistencia. Área/archivos: `Arnés y evidencia de limpieza SCRUM-498`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: IDs/esquemas/rutas propios eliminados, resultados sanitizados conservados y API propia detenida.
 
 ## 7. Revisión arquitectónica antes de publicar
 
@@ -100,9 +100,12 @@ La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis repro
 
 **Criterio de cierre:** DOC/LEG/ERR y revisión final aprobados por fuentes, pruebas y hashes; sin E2E omitidas declaradas como PASS.
 
-- [ ] 7.1 [M] Ejecutar DOC-01..08 y corregir hallazgos. Área/archivos: `local-documentation.json y evidencia documental`. Origen: D-08, RQ-09. Verificación: PASS local vigente por hashes y revisión semántica sin tareas nuevas CI.
-- [ ] 7.2 [M] Inventariar y aceptar miembros afectados con LEG-01..08. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-03/D-08, RQ-09. Verificación: Validador -Verify acepta miembros, XML y excepción compatible por ID/hash.
+- [x] 7.1 [M] Ejecutar DOC-01..08 y corregir hallazgos. Área/archivos: `local-documentation.json y evidencia documental`. Origen: D-08, RQ-09. Verificación: PASS local vigente por hashes y revisión semántica sin tareas nuevas CI.
+- [x] 7.2 [M] Inventariar y aceptar miembros afectados con LEG-01..08. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-03/D-08, RQ-09. Verificación: Validador -Verify acepta miembros, XML y excepción compatible por ID/hash.
 - [ ] 7.3 [M] Registrar compatibilidad y diagnóstico por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-05/D-08, RQ-05/RQ-06/RQ-09. Verificación: Ocho entradas apoyadas en código, pruebas HTTP Production, sanitización/correlación y resultados reales.
+- [x] 7.3a [M] Preservar la causa disponible de persistencia de anexos en Repository. Origen D-11 y RQ-06.
+- [x] 7.3b [M] Proyectar diagnóstico controlado y correlacionar los fallos de transacción y compensación en Services. Origen D-11 y RQ-06.
+- [ ] 7.3c [M] Revalidar contrato HTTP, entrega development y las cinco E2E reales con los commits corregidos. Origen D-10/D-11 y RQ-05/RQ-07.
 - [ ] 7.4 [S] Cerrar revisión arquitectónica después de E2E y documentación. Área/archivos: `architecture-review.json`. Origen: D-08/D-10, RQ-07/RQ-09/RQ-10. Verificación: Revisión ligada al commit, sin bloqueantes ni E2E omitidas convertidas en PASS.
 
 ## 8. Publicación y entrega local
@@ -129,3 +132,11 @@ Services modifica únicamente StorageAnexoRespuestaValidator.cs. Las seis reprod
 ## Resultado de la fase 5
 
 Documentación propia contrastada con producción y consumidores; cuatro antecedentes de SCRUM-250 enlazados sin trasladar las evidencias de SCRUM-498. El control local pasó con 61 símbolos, cuatro casos y cuatro diagramas; hashes de contexto, producción y archivos API preexistentes verificados. Evidencia: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/05-Validacion-Documental-Fase5.json`. La siguiente fase es pruebas y E2E reales. La revisión DOC final de fase 7 permanece pendiente para incorporar los resultados de fase 6.
+
+## Resultado de la fase 6
+
+Entrega local development verificada en siete checkouts antes de la API. Regresión: 483 aprobadas, cero fallidas y 30 omitidas; contrato HTTP Production: siete aprobadas. Cinco E2E reales con login, MySQL y disco aislados: tres persistencias completas y dos rechazos HTTP 500 sin restos transaccionales. Schemas y rutas propias eliminados después de comprobar persistencia. Evidencia: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/08-Cierre-Fase6.json`. Sigue fase 7, revisión DOC/LEG/ERR con evidencia vigente.
+
+## Resultado de la fase 7
+
+DOC aprobó 61 símbolos, cuatro diagramas y cuatro casos de uso. LEG validó los tres miembros del commit de Services probado en fase 6. Las entradas ERR detallan la pérdida de causa y la exposición de detalle del proveedor. El informe registra las correcciones necesarias para aprobar la publicación. Evidencia en `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json`.
