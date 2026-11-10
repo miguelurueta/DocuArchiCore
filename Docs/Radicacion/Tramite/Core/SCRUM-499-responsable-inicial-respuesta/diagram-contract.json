@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "symbols": [
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.Build(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "Build",
+      "signature": "Build(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string): MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string",
+      "return": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Conserva el nombre público compatible y delega en ConstruirSolicitudRespuesta; el actor no define la propiedad de respuesta."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "ConstruirSolicitudRespuesta",
+      "signature": "ConstruirSolicitudRespuesta(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string): MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string",
+      "return": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Utiliza el destinatario canónico para ID_REMIT_DEST_INT y propietario; preserva área, datos y propagación de errores existente."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.Build(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "Build",
+      "signature": "Build(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string): MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string",
+      "return": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Conserva el nombre público compatible y delega en ConstruirSolicitudRespuesta; el actor no define la propiedad de respuesta."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "ConstruirSolicitudRespuesta",
+      "signature": "ConstruirSolicitudRespuesta(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string): MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string",
+      "return": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Utiliza el destinatario canónico para ID_REMIT_DEST_INT y propietario; preserva área, datos y propagación de errores existente."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.GetDestinatarioExternoId(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "GetDestinatarioExternoId",
+      "signature": "GetDestinatarioExternoId(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto): long",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto",
+      "return": "long",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Obtiene el remitente externo del request o del campo canónico disponible, separado del responsable interno."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.GetDestinatarioNombre(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "GetDestinatarioNombre",
+      "signature": "GetDestinatarioNombre(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto? = null): string",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto? = null",
+      "return": "string",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Prefiere la etiqueta del destinatario resuelta por backend y usa la etiqueta del request como respaldo."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.GetRemitDestInternoId(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "GetRemitDestInternoId",
+      "signature": "GetRemitDestInternoId(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto): long",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto",
+      "return": "long",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Obtiene el ID de destinatario interno o su campo canónico de respaldo; no utiliza al actor del alta."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ResolveFechaVence(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "ResolveFechaVence",
+      "signature": "ResolveFechaVence(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto): System.DateTime",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto",
+      "return": "System.DateTime",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Conserva fecha límite de la solicitud/campo o el respaldo existente de fecha actual."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ResolveIdAreaRemitDestInterno(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto)",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "method",
+      "name": "ResolveIdAreaRemitDestInterno",
+      "signature": "ResolveIdAreaRemitDestInterno(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto): int",
+      "parameters": "request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto",
+      "return": "int",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Conserva la resolución de área desde campos canónicos o datos del destinatario del backend."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult.#ctor(System.Collections.Generic.IReadOnlyList{MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo})",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(campos: System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo>): No aplica",
+      "parameters": "campos: System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo>",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Inicializa .ctor conservando la lista de campos o normalizando aliases en el orden recibido."
+    },
+    {
+      "id": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo.#ctor(System.Object,System.String[])",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(valor: object?, params candidatos: string[]): No aplica",
+      "parameters": "valor: object?, params candidatos: string[]",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Inicializa .ctor conservando la lista de campos o normalizando aliases en el orden recibido."
+    },
+    {
+      "id": "MiApp.Repository|P:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult.Campos",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "kind": "property",
+      "name": "Campos",
+      "signature": "Campos: System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo>",
+      "parameters": "No aplica",
+      "return": "System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Lista de valores y columnas candidatas preparada por el builder; no ejecuta escrituras."
+    },
+    {
+      "id": "MiApp.Repository|P:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo.Candidatos",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "kind": "property",
+      "name": "Candidatos",
+      "signature": "Candidatos: System.Collections.Generic.IReadOnlyList<string>",
+      "parameters": "No aplica",
+      "return": "System.Collections.Generic.IReadOnlyList<string>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Aliases no vacíos, recortados y únicos en orden de prioridad para el esquema compatible."
+    },
+    {
+      "id": "MiApp.Repository|P:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo.Valor",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "kind": "property",
+      "name": "Valor",
+      "signature": "Valor: object?",
+      "parameters": "No aplica",
+      "return": "object?",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "No aplica",
+      "baseType": "No aplica",
+      "description": "Valor del campo persistible; nullable si el dato original no está disponible."
+    },
+    {
+      "id": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+      "kind": "type",
+      "name": "IRegistroSolicitudRespuestaBuilder",
+      "signature": "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "Interface",
+      "baseType": "No aplica",
+      "description": "Contrato compatible para proyectar una solicitud con responsabilidad y propietario coincidentes, separado de la auditoría del autor."
+    },
+    {
+      "id": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "kind": "type",
+      "name": "RegistroSolicitudRespuestaBuilder",
+      "signature": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [
+        "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder"
+      ],
+      "dependencies": [],
+      "endpoint": "No aplica",
+      "typeKind": "Class",
+      "baseType": "object",
+      "description": "Resuelve destinatario, área y datos documentales para el INSERT parametrizado existente."
+    },
+    {
+      "id": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "kind": "type",
+      "name": "RegistroSolicitudRespuestaBuildResult",
+      "signature": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [
+        "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+        "System.Collections.Generic.IReadOnlyList<MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo>"
+      ],
+      "endpoint": "No aplica",
+      "typeKind": "Class",
+      "baseType": "object",
+      "description": "Resultado inmutable del builder con columnas candidatas y valores para la escritura existente."
+    },
+    {
+      "id": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "type": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "kind": "type",
+      "name": "RegistroSolicitudRespuestaCampo",
+      "signature": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaCampo",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": [
+        "object?",
+        "string",
+        "string[]"
+      ],
+      "endpoint": "No aplica",
+      "typeKind": "Class",
+      "baseType": "object",
+      "description": "Valor y aliases de columna, normalizados y ordenados por prioridad de compatibilidad."
+    }
+  ],
+  "diagrams": [
+    {
+      "file": "Diagramas/01-Casos-De-Uso.md",
+      "nodes": [
+        {
+          "id": "external_alta",
+          "category": "external",
+          "label": "Servicio de Radicacion existente [external]",
+          "reason": "Servicio y transacción Q06/Q07 reutilizados sin modificación, fuera del alcance fuente de este builder."
+        },
+        {
+          "id": "code_builder",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+          "label": "RegistroSolicitudRespuestaBuilder [code]"
+        },
+        {
+          "id": "concept_resultado",
+          "category": "concept",
+          "label": "Responsable B y propietario B [concept]",
+          "reason": "Valor o fase del alta; no representa una clase C#."
+        }
+      ],
+      "calls": [],
+      "kind": "flowchart"
+    },
+    {
+      "file": "Diagramas/02-Secuencia.md",
+      "nodes": [
+        {
+          "id": "external_alta",
+          "category": "external",
+          "label": "Servicio de Radicacion existente [external]",
+          "reason": "Servicio y transacción Q06/Q07 reutilizados sin modificación, fuera del alcance fuente de este builder."
+        },
+        {
+          "id": "code_builder",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+          "label": "RegistroSolicitudRespuestaBuilder [code]"
+        }
+      ],
+      "calls": [
+        {
+          "symbol": "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)",
+          "owner": "code_builder",
+          "line": "external_alta->>code_builder: ConstruirSolicitudRespuesta(request: MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto, parametrosBackendResult: MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto, idUsuarioRadicador: int, idUsuarioGestion: int, idRadicadoPlantilla: int, radicadoTexto: string): MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuildResult"
+        }
+      ],
+      "kind": "sequence"
+    },
+    {
+      "file": "Diagramas/03-Estados.md",
+      "nodes": [
+        {
+          "id": "concept_solicitud",
+          "category": "concept",
+          "label": "Solicitud canonica con destinatario B [concept]",
+          "reason": "Valor o fase del alta; no representa una clase C#."
+        },
+        {
+          "id": "concept_resultado",
+          "category": "concept",
+          "label": "Responsable B y propietario B [concept]",
+          "reason": "Valor o fase del alta; no representa una clase C#."
+        },
+        {
+          "id": "concept_auditoria",
+          "category": "concept",
+          "label": "Q07 conserva al autor A [concept]",
+          "reason": "Valor o fase del alta; no representa una clase C#."
+        }
+      ],
+      "calls": [],
+      "kind": "flowchart"
+    },
+    {
+      "file": "Diagramas/04-Clases.md",
+      "nodes": [
+        {
+          "id": "code_builder",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+          "label": "RegistroSolicitudRespuestaBuilder [code]"
+        },
+        {
+          "id": "code_interface",
+          "category": "code",
+          "symbol": "MiApp.Repository|T:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder",
+          "label": "IRegistroSolicitudRespuestaBuilder [code]"
+        }
+      ],
+      "calls": [],
+      "edges": [
+        {
+          "kind": "implements",
+          "from": "code_builder",
+          "to": "code_interface"
+        }
+      ],
+      "kind": "class"
+    }
+  ],
+  "relations": [
+    {
+      "kind": "implements",
+      "from": "MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder",
+      "to": "MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-ALTA-01",
+      "actors": "A autenticado realiza el alta para B destinatario validado.",
+      "preconditions": "solicitud canónica validada por el servicio; identidad y destinatario resueltos; el trámite requiere una solicitud de respuesta.",
+      "mainFlow": "construir campos con B en responsabilidad y propietario; Q06 inserta la respuesta y Q07 conserva a A en auditoría dentro de la transacción existente.",
+      "alternatives": "A igual a B conserva la igualdad; los aliases de campos existentes mantienen compatibilidad; la modalidad sin respuesta conserva la decisión de política previa.",
+      "errors": "se conserva la propagación y traducción de errores existentes del alta; el builder no añade un código HTTP nuevo.",
+      "results": "responsabilidad B y propietario B, área del destinatario preservada y autor A en auditoría; sin actualización de datos históricos.",
+      "symbols": [
+        "MiApp.Repository|M:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta(MiApp.DTOs.DTOs.Radicacion.Tramite.RegistrarRadicacionEntranteRequestDto,MiApp.DTOs.DTOs.Radicacion.Tramite.ParametrosRadicadosDto,System.Int32,System.Int32,System.Int32,System.String)"
+      ]
+    }
+  ],
+  "endpoints": [],
+  "review": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T14:04:41.783Z",
+    "sourceDigest": "5cedf8b101e989d1e39b51bee05ff3eec78177f67051b50c3bef45a17deb71fe",
+    "explanation": "Revisados los 18 símbolos del builder y auxiliares: regla del usuario B/B, preservación de área/datos, aliases de compatibilidad y auditoría Q07 fuera del builder. Regresión y SQL real prueban los valores; los diagramas no acreditan el recorrido HTTP completo.",
+    "pending": []
+  }
+}

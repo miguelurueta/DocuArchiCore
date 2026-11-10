@@ -1,5 +1,7 @@
 # SCRUM-418 — terminar tarea y completar gestión
 
+Continuidad posterior: [SCRUM-499](../SCRUM-499-continuidad-autorizacion-gestion-preparacion/01-Resumen.md) corrige el lector de Preparación para el responsable operativo conservando al propietario del alta. Sus cambios y evidencias se mantienen en carpeta propia; no modifica la terminación de este antecedente.
+
 ## Alcance verificado
 
 SCRUM-418 implementa la modalidad `WorkflowManagedDestination` para cerrar una tarea Workflow y crear su estado sucesor con un destino calculado por el servidor. La revisión se hizo contra los commits fijados por `openspec/changes/scrum-418-terminar-tarea-completar-gestion/sync.md`:

@@ -1,0 +1,161 @@
+{
+  "issueKey": "SCRUM-499",
+  "executedAtUtc": "2026-11-10T12:49:32.506Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "database": "mysql-real-isolated-synthetic",
+  "status": "failed",
+  "scenarios": [],
+  "http": [
+    {
+      "operation": "login_A",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10001,
+      "workflowUserId": 11001
+    },
+    {
+      "operation": "login_B",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10002,
+      "workflowUserId": 11002
+    },
+    {
+      "operation": "login_C",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10003,
+      "workflowUserId": 11003
+    },
+    {
+      "operation": "login_SIN_PERMISO",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10004,
+      "workflowUserId": 11004
+    },
+    {
+      "operation": "login_OTRA_EMPRESA",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10005,
+      "workflowUserId": 11005
+    },
+    {
+      "operation": "policy_A",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "GET",
+      "route": "/api/radicacion/estados/20001/politica-terminacion",
+      "httpStatus": 200,
+      "success": true,
+      "code": "OK",
+      "requestId": "0HNPV548TSBG2:00000001",
+      "errorCodes": []
+    },
+    {
+      "operation": "complete_A_to_B",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "POST",
+      "route": "/api/workflow/tareas/20001/terminaciones",
+      "httpStatus": 500,
+      "success": false,
+      "code": "La transición no pudo completarse.",
+      "requestId": "a2df7b4e38644cff62b94222256e6d50",
+      "errorCodes": [
+        "WORKFLOW_TRANSACTION_UNEXPECTED_ERROR"
+      ]
+    }
+  ],
+  "phase": "managed_delivery",
+  "fixtureRun": "1be480f3049e",
+  "before": {
+    "da": [
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 20001,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10001,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20001,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 20002,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10002,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20002,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 20001,
+          "id_tarea_workflow": 20001,
+          "estado": 0
+        },
+        {
+          "id_estado_radicado": 20002,
+          "id_tarea_workflow": 20002,
+          "estado": 0
+        }
+      ]
+    ],
+    "wf": [
+      [
+        {
+          "id_Estado": 20001,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11001,
+          "Id_Actividad": 9001,
+          "FECHA_FIN": null
+        },
+        {
+          "id_Estado": 20002,
+          "Inicio_Tareas_Workflow_id_Tarea": 20002,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ]
+    ],
+    "digest": "9fbbdb7876f3545404c37efe95ca137c93ea7fc3a19b05e54b34d501ac3c35f7"
+  },
+  "failure": {
+    "type": "AssertionError",
+    "code": "E2E_PRECONDITION_OR_ASSERTION_FAILED",
+    "systemCode": "ERR_ASSERTION",
+    "actual": 500,
+    "expected": 200
+  },
+  "apiStopped": true,
+  "retention": {
+    "resources": "owned_isolated_synthetic",
+    "cleanup": "pending_after_review",
+    "privateDirectory": ".tmp/scrum499-live",
+    "hostLogsDirectory": ".tmp/scrum485-1794314972500-a12274"
+  },
+  "completedAtUtc": "2026-11-10T12:49:57.205Z"
+}

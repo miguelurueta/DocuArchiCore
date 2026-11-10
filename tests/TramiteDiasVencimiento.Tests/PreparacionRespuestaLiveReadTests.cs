@@ -10,6 +10,7 @@ using MiApp.Repository.Repositorio.GestionCorrespondencia.PlantillaValidacion.So
 using MiApp.Repository.Repositorio.GestionCorrespondencia.TiposRespuesta;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Repository.DataAccess;
+using MiApp.Repository.Repositorio.Workflow.Terminar;
 using Xunit;
 using Microsoft.AspNetCore.TestHost;
 
@@ -24,8 +25,11 @@ public sealed class PreparacionRespuestaLiveReadTests
     {
         var connectionString = Environment.GetEnvironmentVariable("SCRUM472_READ_CONNECTION");
         Assert.False(string.IsNullOrWhiteSpace(connectionString), "Configurar SCRUM472_READ_CONNECTION para lectura real autorizada; no ejecutar como prueba simulada.");
+        var workflowConnection = Environment.GetEnvironmentVariable("SCRUM472_WORKFLOW_READ_CONNECTION");
+        Assert.False(string.IsNullOrWhiteSpace(workflowConnection), "Configurar SCRUM472_WORKFLOW_READ_CONNECTION para acreditar la asignacion vigente sin usar conexiones implicitas.");
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
-            { ["DbEngine"] = "mysql", ["ConnectionStrings:MySqlConnection_DA"] = connectionString }).Build();
+            { ["DbEngine"] = "mysql", ["ConnectionStrings:MySqlConnection_DA"] = connectionString,
+                ["ConnectionStrings:MySqlConnection_WF"] = workflowConnection }).Build();
         var factory = new DbConnectionFactoryImpl(config);
         using var connection = await factory.GetOpenConnectionAsync("DA");
         // Únicamente identificadores de un contexto existente consistente; nunca imprimir datos de la fila.
@@ -33,7 +37,7 @@ public sealed class PreparacionRespuestaLiveReadTests
             SELECT r.ID_RESPUESTA_RADICADO AS Respuesta, r.ID_TAREA_WF AS Tarea,
                    u.id_Remit_Dest_Int AS Usuario, u.Empresa_Gestion_Documental_id_empresa AS Empresa
             FROM ra_respuesta_radicado r
-            INNER JOIN remit_dest_interno u ON u.id_Remit_Dest_Int = COALESCE(NULLIF(r.id_usuario_gestion_propietario,0),r.ID_REMIT_DEST_INT)
+            INNER JOIN remit_dest_interno u ON u.id_Remit_Dest_Int = r.ID_REMIT_DEST_INT
             INNER JOIN system_plantilla_radicado p ON p.id_Plantilla=r.system_plantilla_radicado_id_plantilla
             WHERE r.ID_TAREA_WF > 0 AND r.ID_RUTA_WF > 0 AND r.RADICADO IS NOT NULL
               AND u.Estado_Usuario=1 AND u.estado_usuario_para_gestion_respuesta=1
@@ -49,8 +53,10 @@ public sealed class PreparacionRespuestaLiveReadTests
             new SolicitaCorreoElectronicoRemitenteRepository(factory, NullLogger<SolicitaCorreoElectronicoRemitenteRepository>.Instance),
             new SolicitaListaFirmasAutorizadasDocumentoRepository(crud, NullLogger<SolicitaListaFirmasAutorizadasDocumentoRepository>.Instance),
             new SolicitaListaTiposRespuestaRepository(crud, NullLogger<SolicitaListaTiposRespuestaRepository>.Instance),
-            new PoliticaPreparacionRespuesta(), NullLogger<PreparacionRespuestaService>.Instance);
-        var actor = new ActorPreparacion(candidate.Usuario, candidate.Empresa, "DA", true);
+            new PoliticaPreparacionRespuesta(), NullLogger<PreparacionRespuestaService>.Instance,
+            new WorkflowPreviewIdentityRepository(crud, new MySqlWorkflowDatabaseDialect()),
+            new WorkflowTaskPreviewRepository(crud, new MySqlWorkflowDatabaseDialect()));
+        var actor = new ActorPreparacion(candidate.Usuario, candidate.Empresa, "DA", true) { AliasWorkflow = "WF" };
         var before = await connection.QuerySingleAsync<byte[]>("SELECT MD5(CONCAT_WS('|', ID_TAREA_WF, ID_RUTA_WF, ID_REMIT_DEST_INT, ID_AREA, COALESCE(UPDATED_AT,''))) FROM ra_respuesta_radicado WHERE ID_RESPUESTA_RADICADO=@respuesta", new { candidate.Respuesta });
         var response = await service.Preparar(candidate.Respuesta, candidate.Tarea, actor, "read-only-472");
         Assert.True(response.success, "Lectura real falló: " + response.message + "; operación: " + response.meta?.Metadata?.GetValueOrDefault("Operation"));

@@ -1,0 +1,117 @@
+{
+    "schemaVersion":  1,
+    "issueKey":  "SCRUM-499",
+    "stage":  "refinement",
+    "validatedAtUtc":  "2026-11-10T11:57:53.8932064Z",
+    "status":  "passed",
+    "limits":  "Valida artefactos y trazabilidad; no acredita implementacion, aprobacion de usuario, cumplimiento runtime ni E2E.",
+    "openSpec":  {
+                     "command":  "openspec.cmd validate scrum-499-corregir-continuidad-de-autorizacion-del --strict",
+                     "exitCode":  0,
+                     "output":  "Change \u0027scrum-499-corregir-continuidad-de-autorizacion-del\u0027 is valid"
+                 },
+    "composition":  {
+                        "validator":  "Tools/jira-open/opsxj.ps1:Get-PrCompositionStrategyStatus",
+                        "valid":  true,
+                        "strategy":  "multi_repo_compatible_sequence",
+                        "plan":  [
+                                     {
+                                         "order":  "1",
+                                         "repo":  "MiApp.Services",
+                                         "prType":  "implementation",
+                                         "validationMode":  "repo_build",
+                                         "dependsOn":  "none",
+                                         "mergeGate":  "Pruebas de autorización, causa y compatibilidad; sin desplegar el intermedio"
+                                     },
+                                     {
+                                         "order":  "2",
+                                         "repo":  "DocuArchi.Api",
+                                         "prType":  "implementation",
+                                         "validationMode":  "repo_build",
+                                         "dependsOn":  "MiApp.Services",
+                                         "mergeGate":  "Claims, DI y contrato HTTP Production; conjunto Services/API coherente"
+                                     },
+                                     {
+                                         "order":  "3",
+                                         "repo":  "DocuArchiCore",
+                                         "prType":  "final_integration",
+                                         "validationMode":  "full_reconstruct",
+                                         "dependsOn":  "MiApp.Services + DocuArchi.Api",
+                                         "mergeGate":  "Reconstrucción del conjunto, E2E-01..05 reales y revisiones ERR/LEG/DOC vigentes"
+                                     }
+                                 ]
+                    },
+    "traceability":  {
+                         "decisions":  7,
+                         "requirements":  9,
+                         "totalTasks":  32,
+                         "completedTasks":  1,
+                         "pendingTasks":  31,
+                         "small":  10,
+                         "medium":  22,
+                         "large":  0,
+                         "invalidTasks":  0
+                     },
+    "reviewedSourcesUnchanged":  true,
+    "documents":  [
+                      {
+                          "path":  "proposal.md",
+                          "sha256":  "54dc500789b2794008802d7e9dd63b18adf10e9db0b733da3a37319f473d305f"
+                      },
+                      {
+                          "path":  "design.md",
+                          "sha256":  "55f7b51715cb95d545c175991ffd274aeab7d898bcec7a36c878afffe442eabe"
+                      },
+                      {
+                          "path":  "refinement.md",
+                          "sha256":  "24865d0cf89be168ed588733c55a2056db2cf1d09c27266a63056b2e12f607bd"
+                      },
+                      {
+                          "path":  "specs/jira-scrum-499/spec.md",
+                          "sha256":  "c1488b848579cd16d7c56c6567b4e1a5ddaa1f99037d8317a5c7c5a65fd8147e"
+                      },
+                      {
+                          "path":  "tasks.md",
+                          "sha256":  "4a431f64d70b893d9653986d36cbd1962d6ace5d39a5d3feaef73871fc872301"
+                      },
+                      {
+                          "path":  "sync.md",
+                          "sha256":  "da3279b7f16554c88795341d7ea74460e42c809beca1b427ada6ac8dcc7c2eca"
+                      },
+                      {
+                          "path":  "evidence/e2e-reuse-inventory.md",
+                          "sha256":  "4958cc47a2de5e06025ce0387e5dd57c89250fccbf9e25a08a981ce770238b87"
+                      }
+                  ],
+    "executionPrerequisites":  [
+                                   "Comprobar y reutilizar MySQL/almacenamiento aislados existentes con overrides; Docker no es obligatorio",
+                                   "API Production y sesiones reales A/B/C usando arneses existentes",
+                                   "Enlazar y ejecutar E2E-01..05 antes de aprobar/publicar"
+                               ],
+    "e2eSourcesInspected":  [
+                                {
+                                    "path":  "Tools/e2e-agent/test/scrum418ManagedDestinationCompletion.live.e2e.test.js",
+                                    "sha256":  "7d1c68cd8a479993f86dc36d7a128d4abd492aefe87fc654b5eb72200fd06bef"
+                                },
+                                {
+                                    "path":  "Tools/e2e-agent/test/scrum472PreparacionRespuesta.live.e2e.test.js",
+                                    "sha256":  "04d67267a77dd401669ee33a4f52e43d2cc95c6267c79f30e875b3ac17aac834"
+                                },
+                                {
+                                    "path":  "Tools/e2e-agent/src/scrum421Managed.js",
+                                    "sha256":  "ff13b7fa58e2481245e01b530eee5a531623c170e61d7a6c35b4790bf17fcad2"
+                                },
+                                {
+                                    "path":  "Tools/e2e-agent/src/scrum421ManagedFixtures.js",
+                                    "sha256":  "2981ac58b7ea653d99b055448cd26396e36fa793ed1315067e7e4aaaa3053201"
+                                },
+                                {
+                                    "path":  "Tools/e2e-agent/src/workflowLiveFixtures.js",
+                                    "sha256":  "e57ef68234d59ceaaaf55621403b4d92b32a005ddb3736413c61ba642299532d"
+                                },
+                                {
+                                    "path":  "Tools/e2e-agent/run-scrum485-real.cjs",
+                                    "sha256":  "e40ea318d35de1da112e8e7fc74eeb8d2e1aba3d1fe9f51a4392e0825c213ec1"
+                                }
+                            ]
+}

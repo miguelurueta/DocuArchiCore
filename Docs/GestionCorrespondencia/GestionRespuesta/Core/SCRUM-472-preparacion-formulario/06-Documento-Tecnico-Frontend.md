@@ -14,7 +14,7 @@ Rutas relativas a la raíz de cada repositorio. No son componentes hipotéticos 
 |---|---|---|
 | DocuArchi.Api | `Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs` | `PreparacionRespuestaController.Get(long idRespuestaRadicado, long idTareaWf, CancellationToken ct)` devuelve `Task<ActionResult<AppResponses<PreparacionRespuestaDto?>>>`. |
 | DocuArchi.Api | `Infrastructure/Filters/PreparacionModelStateAttribute.cs` | `PreparacionModelStateAttribute.OnActionExecuting(ActionExecutingContext context)` devuelve `void`; rechaza model binding inválido antes de `Get`. |
-| MiApp.Services | `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs` | `PreparacionRespuestaService.Preparar`, `Assemble`, `EstadoSolicitud`, `EsCorreo`, `Hash`, `ReadKnown<T>`: autorización, composición y bloqueos. |
+| MiApp.Services | `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs` | `PreparacionRespuestaService.Preparar`, `ComponerPreparacionAsync`, `EstadoSolicitud`, `EsCorreo`, `Hash`, `LeerOperacionConocidaAsync<T>`: autorización, composición y bloqueos. |
 | MiApp.Services | `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs` | `IPoliticaPreparacionRespuesta` / `PoliticaPreparacionRespuesta.Resolver`: tres casillas y bloqueos de configuración. |
 | MiApp.Services | `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs` | `PreparacionRespuestaErrorResponseFactory.Failure`, `HttpStatus` y catálogo de errores. |
 | MiApp.Services | `Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs` | `ICurrentUserService` / `CurrentUserService`: usuario, alias, claims y permisos. |
@@ -35,7 +35,7 @@ Authorization: Bearer <token de la sesión existente>
 | `idTareaWf` | `long` de query `[FromQuery]`; debe ser positivo. | Debe corresponder a esa respuesta. Ausente/0 llega a validación; texto no convertible activa el filtro de model binding. |
 | Body | No aplica. | No se envían selecciones ni snapshot autoritativo del formulario. |
 | Actor y permiso | `[Authorize]`; usuario, claim `emp`, alias y `ra.gestion.respuesta` resueltos por servidor. | No enviar usuario, empresa, alias, plantilla o destinatario para sustituirlos. Ocultar un control no reemplaza autorización. |
-| Pertenencia | Identidad activa y habilitada, empresa, área y propietario o responsable efectivo. | Una respuesta inaccesible devuelve 403 sin divulgar si existe. |
+| Pertenencia | Identidad activa y habilitada, empresa, área y responsable operativo y asignación Workflow acreditada. | Una respuesta inaccesible devuelve 403 sin divulgar si existe. |
 | Idempotencia | No requiere `Idempotency-Key`. | No existe operación durable ni polling para esta lectura. |
 | Caché | Acción y filtro asignan `Cache-Control: no-store`. | Una recarga consulta de nuevo; una respuesta anterior no acredita permiso vigente. |
 | Correlación | `HttpContext.TraceIdentifier`, `X-Request-Id` y `meta.RequestId` en acción/filtro. | Conservar el ID de un fallo para soporte. El challenge 401 pertenece al host y puede no contener ese sobre. |
@@ -136,7 +136,7 @@ Los nombres siguientes son **conceptuales**, no enums ni componentes React exist
 | Rechazado | HTTP 400/403/409. | Mensaje funcional y correlación si está disponible. |
 | Fallo de lectura | HTTP 500 o fallo de transporte. | Nueva lectura explícita; un fallo de transporte puede no contener AppResponses. |
 | Datos con bloqueos | 200 y `data.bloqueos` no vacío. | Mostrar contexto, principal, aprobación, listas y razones; confirmar deshabilitado. Es el éxito funcional alcanzable con el agregado de aprobación actual. |
-| Datos sin bloqueos | Posibilidad del DTO, pero no alcanzada por `Assemble` debido al bloqueo de aprobación incondicional. | No presentarlo como rama probada ni como confirmación habilitada. |
+| Datos sin bloqueos | Posibilidad del DTO, pero no alcanzada por `ComponerPreparacionAsync` debido al bloqueo de aprobación incondicional. | No presentarlo como rama probada ni como confirmación habilitada. |
 | Consulta obsoleta | Cambió el contexto antes de recibir la respuesta. | Descartar resultado anterior; implementación y prueba React pendientes. |
 
 Priorizar `errors[].UserMessage` para fallos de acción/filtro; `message` es un código estable. Los bloqueos usan `data.bloqueos[].userMessage`. `meta.Metadata` contiene soporte seguro (`Stage`, `Operation`, `TechnicalDetail`, `TechnicalCode` solo cuando se conoce). No convertir ese detalle en mensaje funcional ni registrar correo, nombres, radicado, HTML, JWT o payload completo.

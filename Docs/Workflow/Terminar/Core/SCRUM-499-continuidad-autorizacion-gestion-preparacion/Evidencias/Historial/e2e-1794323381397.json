@@ -1,0 +1,124 @@
+{
+  "issueKey": "SCRUM-499",
+  "executedAtUtc": "2026-11-10T15:05:12.421Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "database": "mysql-real-isolated-synthetic",
+  "status": "failed",
+  "scenarios": [],
+  "http": [
+    {
+      "operation": "login_A",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10001,
+      "workflowUserId": 11001
+    },
+    {
+      "operation": "login_B",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10002,
+      "workflowUserId": 11002
+    },
+    {
+      "operation": "login_C",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10003,
+      "workflowUserId": 11003
+    },
+    {
+      "operation": "login_SIN_PERMISO",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10004,
+      "workflowUserId": 11004
+    },
+    {
+      "operation": "login_OTRA_EMPRESA",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10005,
+      "workflowUserId": 11005
+    },
+    {
+      "operation": "register_A_for_B",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 400,
+      "success": false,
+      "errorCodes": [],
+      "diagnostic": {}
+    }
+  ],
+  "phase": "real_registration",
+  "fixtureRun": "7204dbaf662a",
+  "failure": {
+    "type": "AssertionError",
+    "code": "E2E_PRECONDITION_OR_ASSERTION_FAILED",
+    "systemCode": "ERR_ASSERTION",
+    "actual": 400,
+    "expected": 200
+  },
+  "reconciliation": {
+    "da": [
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 20002,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10002,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20002,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 20002,
+          "id_tarea_workflow": 20002,
+          "estado": 0
+        }
+      ]
+    ],
+    "wf": [
+      [
+        {
+          "id_Estado": 20002,
+          "Inicio_Tareas_Workflow_id_Tarea": 20002,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ]
+    ],
+    "digest": "df0489f696df7bc09e38d710aa1d4c1bb6e12df66b428df257a52676a5123876"
+  },
+  "apiStopped": true,
+  "retention": {
+    "resources": "owned_isolated_synthetic",
+    "cleanup": "pending_after_review",
+    "privateDirectory": ".tmp/scrum499-live",
+    "hostLogsDirectory": ".tmp/scrum485-1794323112413-ea550d"
+  },
+  "completedAtUtc": "2026-11-10T15:08:22.395Z"
+}

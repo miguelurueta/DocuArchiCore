@@ -6,6 +6,8 @@ Convención: [code] es un tipo real resuelto con Roslyn; [external] es actor ext
 
 ```mermaid
 classDiagram
+    class code_IWorkflowPreviewIdentityRepository["IWorkflowPreviewIdentityRepository [code]"]
+    class code_IWorkflowTaskPreviewRepository["IWorkflowTaskPreviewRepository [code]"]
     class code_PreparacionRespuestaController["PreparacionRespuestaController [code]"]
     class code_IPreparacionRespuestaService["IPreparacionRespuestaService [code]"]
     class code_PreparacionRespuestaService["PreparacionRespuestaService [code]"]
@@ -46,6 +48,8 @@ classDiagram
     code_DapperCrudEngine ..|> code_IDapperCrudEngine : implements
     code_DapperCrudEngine --> code_IDbConnectionFactory : constructor
     code_DbConnectionFactoryImpl ..|> code_IDbConnectionFactory : implements
+    code_PreparacionRespuestaService --> code_IWorkflowPreviewIdentityRepository : constructor
+    code_PreparacionRespuestaService --> code_IWorkflowTaskPreviewRepository : constructor
 ```
 
 ## Trazabilidad de fuentes
@@ -60,3 +64,5 @@ classDiagram
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs`.
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs`.
 - `MiApp.Services` / `Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs`.
+
+- `MiApp.Repository` / `Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs` (interfaces de lectura).

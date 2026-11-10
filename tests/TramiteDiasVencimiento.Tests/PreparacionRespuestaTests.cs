@@ -16,12 +16,14 @@ using MiApp.DTOs.DTOs.Common;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Models.Models.GestorDocumental.Editor;
+using MiApp.Models.Models.Workflow.Terminar;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.Firmas;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.PlantillaValidacion.SolicitaCorreoElectronicoRemitente;
 using MiApp.Repository.Repositorio.GestionCorrespondencia.TiposRespuesta;
+using MiApp.Repository.Repositorio.Workflow.Terminar;
 using MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion;
 using MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim;
 using Moq;
@@ -82,7 +84,7 @@ public sealed class PreparacionRespuestaTests
     public async Task Servicio_RechazaContextoAntesDeCorreoYFirmas(string caso)
     {
         var h = new PreparacionHarness();
-        if (caso == "otro_usuario") h.Contexto.IdPropietario = 99;
+        if (caso == "otro_usuario") h.Contexto.IdResponsable = 99;
         if (caso == "otra_area") h.Contexto.IdArea = 99;
         var actor = caso == "otra_empresa" ? h.Actor with { EmpresaId = 99 }
             : caso == "sin_permiso" ? h.Actor with { GestionRespuesta = false } : h.Actor;
@@ -198,6 +200,8 @@ public sealed class PreparacionRespuestaTests
         services.AddSingleton(h.Correo.Object);
         services.AddSingleton(h.Firmas.Object);
         services.AddSingleton(h.Tipos.Object);
+        services.AddSingleton(h.IdentidadWorkflow.Object);
+        services.AddSingleton(h.TareasWorkflow.Object);
         DocuArchiApi::DocuArchi.Api.Infrastructure.DependencyInjection.GestionCorrespondenciaRespuestaServiceCollectionExtensions
             .AddGestionCorrespondenciaRespuesta(services, new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
@@ -382,9 +386,15 @@ internal sealed class PreparacionHarness
     public Mock<ISolicitaCorreoElectronicoRemitenteRepository> Correo { get; } = new();
     public Mock<ISolicitaListaFirmasAutorizadasDocumentoRepository> Firmas { get; } = new();
     public Mock<ISolicitaListaTiposRespuestaRepository> Tipos { get; } = new();
+    public Mock<IWorkflowPreviewIdentityRepository> IdentidadWorkflow { get; } = new();
+    public Mock<IWorkflowTaskPreviewRepository> TareasWorkflow { get; } = new();
+    public IReadOnlyList<WorkflowPreviewIdentityRow> IdentidadesWorkflow { get; set; } =
+        [new() { WorkflowUserId = 101, WorkflowRouteId = 1 }];
+    public IReadOnlyList<WorkflowPreviewTaskRow> EstadosWorkflow { get; set; } =
+        [new() { StateId = 9, TaskId = 7, RouteId = 1, WorkflowUserId = 101 }];
     public ContextoPreparacionRow Contexto { get; } = new() { IdRespuesta = 5, IdTarea = 7, IdRuta = 1, IdResponsable = 11,
         IdPropietario = 11, IdArea = 3, IdPlantilla = 1, IdDestinatario = 2, Radicado = "TEST-5", FechaVence = new(2026, 12, 1) };
-    public ActorPreparacion Actor { get; } = new(11, 2, "DA", true);
+    public ActorPreparacion Actor { get; } = new(11, 2, "DA", true) { AliasWorkflow = "WF" };
     public string? Email { get; set; } = "destino@example.test";
     public long? PreviousSigner { get; set; }
     public string Html { get; set; } = "<p>primera versión</p>";
@@ -399,6 +409,10 @@ internal sealed class PreparacionHarness
         Lectura.Setup(x => x.Contexto(5, "DA", It.IsAny<CancellationToken>())).ReturnsAsync(() => Contexto);
         Lectura.Setup(x => x.Identidad(11, "DA", It.IsAny<CancellationToken>())).ReturnsAsync(new IdentidadPreparacionRow
             { Id = 11, IdEmpresa = 2, IdArea = 3, Nombre = "Principal", Cargo = "Gestor" });
+        IdentidadWorkflow.Setup(x => x.FindByManagementUserAsync(11, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => IdentidadesWorkflow);
+        TareasWorkflow.Setup(x => x.FindActiveAsync(7, "WF", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => EstadosWorkflow);
         Lectura.Setup(x => x.Politica(It.IsAny<ContextoPreparacionRow>(), 2, "DA", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new PoliticaPreparacionRow { Canal = 0, FirmaDigital = 0, CorreoCertificado = 0 });
         Lectura.Setup(x => x.Solicitudes(5, "DA", It.IsAny<CancellationToken>())).ReturnsAsync(() => Requests);
@@ -427,7 +441,8 @@ internal sealed class PreparacionHarness
         logger.Setup(x => x.Log(It.IsAny<LogLevel>(), It.IsAny<EventId>(), It.IsAny<It.IsAnyType>(),
             It.IsAny<Exception?>(), It.IsAny<Func<It.IsAnyType, Exception?, string>>()))
             .Callback(new InvocationAction(x => logs.Add(x.Arguments[2].ToString()!)));
-        Service = new(Lectura.Object, Correo.Object, Firmas.Object, Tipos.Object, new PoliticaPreparacionRespuesta(), logger.Object);
+        Service = new(Lectura.Object, Correo.Object, Firmas.Object, Tipos.Object, new PoliticaPreparacionRespuesta(),
+            logger.Object, IdentidadWorkflow.Object, TareasWorkflow.Object);
     }
 
     public Task<AppResponses<MiApp.DTOs.DTOs.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaDto?>> Get()
@@ -445,6 +460,7 @@ internal sealed class PreparacionHarness
                 user.SetupGet(x => x.UsuarioIdInt).Returns(actor.UsuarioId);
                 user.SetupGet(x => x.Alias).Returns(actor.Alias);
                 user.Setup(x => x.GetClaimValue("emp")).Returns(actor.EmpresaId.ToString());
+                user.Setup(x => x.GetClaimValue("defaulaliaswf")).Returns(actor.AliasWorkflow);
                 user.Setup(x => x.HasPermission("ra.gestion.respuesta")).Returns(actor.GestionRespuesta);
                 services.AddSingleton(user.Object);
             }
@@ -469,6 +485,6 @@ public sealed class PreparacionAuthentication(IOptionsMonitor<AuthenticationSche
 {
     protected override Task<AuthenticateResult> HandleAuthenticateAsync() => Task.FromResult(Request.Headers.ContainsKey("X-Test-Anonymous")
         ? AuthenticateResult.NoResult() : AuthenticateResult.Success(new AuthenticationTicket(
-        new ClaimsPrincipal(new ClaimsIdentity([new("usuarioid", "11"), new("emp", "2"), new("defaulalias", "DA"),
+        new ClaimsPrincipal(new ClaimsIdentity([new("usuarioid", "11"), new("emp", "2"), new("defaulalias", "DA"), new("defaulaliaswf", "WF"),
             new("perm", "ra.gestion.respuesta")], Scheme.Name)), Scheme.Name)));
 }

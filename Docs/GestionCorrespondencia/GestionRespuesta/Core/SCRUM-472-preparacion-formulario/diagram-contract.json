@@ -143,6 +143,15 @@
       "repo": "MiApp.Models",
       "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
       "review": "Contrato diagnóstico reutilizado; ninguna operación Workflow se ejecuta desde preparación."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "review": "Mantenimiento por SCRUM-499: interfaces de lectura reutilizadas para identidad/asignación; otras interfaces e implementaciones de preview/terminación fuera del alcance.",
+      "types": [
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository"
+      ]
     }
   ],
   "symbols": [
@@ -3195,6 +3204,125 @@
       "dependencies": []
     },
     {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionConfigurationInvalid: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionConfigurationInvalid",
+      "signature": "RadicacionConfigurationInvalid: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionContextChanged: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionContextChanged",
+      "signature": "RadicacionContextChanged: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionInitialContextInvalid: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionInitialContextInvalid",
+      "signature": "RadicacionInitialContextInvalid: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkAmbiguous: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionLinkAmbiguous",
+      "signature": "RadicacionLinkAmbiguous: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkMissing: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionLinkMissing",
+      "signature": "RadicacionLinkMissing: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionOwnerMismatch: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionOwnerMismatch",
+      "signature": "RadicacionOwnerMismatch: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionPending: WorkflowFailureCause",
+      "repo": "MiApp.Models",
+      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
+      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
+      "kind": "field",
+      "name": "RadicacionPending",
+      "signature": "RadicacionPending: WorkflowFailureCause",
+      "parameters": "No aplica",
+      "return": "WorkflowFailureCause",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
       "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|ReaderAmbiguous: WorkflowFailureCause",
       "repo": "MiApp.Models",
       "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
@@ -5295,6 +5423,125 @@
       "dependencies": []
     },
     {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+      "kind": "type",
+      "name": "IWorkflowPreviewIdentityRepository",
+      "signature": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository|FindByManagementUserAsync(managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewIdentityRow>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+      "kind": "method",
+      "name": "FindByManagementUserAsync",
+      "signature": "FindByManagementUserAsync(managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewIdentityRow>>",
+      "parameters": "managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken",
+      "return": "Task<IReadOnlyList<WorkflowPreviewIdentityRow>>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "type",
+      "name": "IWorkflowTaskPreviewRepository",
+      "signature": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "parameters": "No aplica",
+      "return": "No aplica",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository|FindActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "method",
+      "name": "FindActiveAsync",
+      "signature": "FindActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "parameters": "taskId: long, workflowAlias: string, cancellationToken: CancellationToken",
+      "return": "Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository|FindFlowActivityAsync(flowActivityId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowFlowActivityRow>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "method",
+      "name": "FindFlowActivityAsync",
+      "signature": "FindFlowActivityAsync(flowActivityId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowFlowActivityRow>>",
+      "parameters": "flowActivityId: int, workflowAlias: string, cancellationToken: CancellationToken",
+      "return": "Task<IReadOnlyList<WorkflowFlowActivityRow>>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository|FindSelectedActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "method",
+      "name": "FindSelectedActiveAsync",
+      "signature": "FindSelectedActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "parameters": "taskId: long, workflowAlias: string, cancellationToken: CancellationToken",
+      "return": "Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository|ResolveConnectorSourceAsync(taskId: long, routeName: string, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewSourceRow>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "type": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "method",
+      "name": "ResolveConnectorSourceAsync",
+      "signature": "ResolveConnectorSourceAsync(taskId: long, routeName: string, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewSourceRow>>",
+      "parameters": "taskId: long, routeName: string, workflowAlias: string, cancellationToken: CancellationToken",
+      "return": "Task<IReadOnlyList<WorkflowPreviewSourceRow>>",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
       "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPoliticaPreparacionRespuesta",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
@@ -5599,6 +5846,23 @@
       "dependencies": []
     },
     {
+      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.ActorPreparacion|AliasWorkflow: string",
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "type": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.ActorPreparacion",
+      "kind": "property",
+      "name": "AliasWorkflow",
+      "signature": "AliasWorkflow: string",
+      "parameters": "No aplica",
+      "return": "string",
+      "access": "Public",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
       "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.ActorPreparacion|EmpresaId: int",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
@@ -5705,19 +5969,21 @@
         "MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaRepository",
         "MiApp.Repository.Repositorio.GestionCorrespondencia.PlantillaValidacion.SolicitaCorreoElectronicoRemitente.ISolicitaCorreoElectronicoRemitenteRepository",
         "MiApp.Repository.Repositorio.GestionCorrespondencia.TiposRespuesta.ISolicitaListaTiposRespuestaRepository",
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
         "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPoliticaPreparacionRespuesta",
         "Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService>"
       ]
     },
     {
-      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|.ctor(lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>): No aplica",
+      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|.ctor(lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>, identidadWorkflow: IWorkflowPreviewIdentityRepository, tareasWorkflow: IWorkflowTaskPreviewRepository): No aplica",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
       "type": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
       "kind": "constructor",
       "name": ".ctor",
-      "signature": ".ctor(lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>): No aplica",
-      "parameters": "lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>",
+      "signature": ".ctor(lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>, identidadWorkflow: IWorkflowPreviewIdentityRepository, tareasWorkflow: IWorkflowTaskPreviewRepository): No aplica",
+      "parameters": "lectura: IPreparacionRespuestaRepository, correo: ISolicitaCorreoElectronicoRemitenteRepository, firmas: ISolicitaListaFirmasAutorizadasDocumentoRepository, tipos: ISolicitaListaTiposRespuestaRepository, politica: IPoliticaPreparacionRespuesta, logger: ILogger<PreparacionRespuestaService>, identidadWorkflow: IWorkflowPreviewIdentityRepository, tareasWorkflow: IWorkflowTaskPreviewRepository",
       "return": "No aplica",
       "access": "Public",
       "required": false,
@@ -5727,13 +5993,13 @@
       "dependencies": []
     },
     {
-      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
+      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
       "type": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
       "kind": "method",
-      "name": "Assemble",
-      "signature": "Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
+      "name": "ComponerPreparacionAsync",
+      "signature": "ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
       "parameters": "contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken",
       "return": "Task<AppResponses<PreparacionRespuestaDto?>>",
       "access": "Private",
@@ -5795,6 +6061,23 @@
       "dependencies": []
     },
     {
+      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|LeerOperacionConocidaAsync<T>(operation: LecturaPreparacion, action: Func<Task<T>>): Task<T>",
+      "repo": "MiApp.Services",
+      "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "type": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
+      "kind": "method",
+      "name": "LeerOperacionConocidaAsync",
+      "signature": "LeerOperacionConocidaAsync<T>(operation: LecturaPreparacion, action: Func<Task<T>>): Task<T>",
+      "parameters": "operation: LecturaPreparacion, action: Func<Task<T>>",
+      "return": "Task<T>",
+      "access": "Private",
+      "required": false,
+      "jsonName": "No aplica",
+      "attributes": "",
+      "interfaces": [],
+      "dependencies": []
+    },
+    {
       "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|Preparar(respuestaId: long, tareaId: long, actor: ActorPreparacion, requestId: string, ct: CancellationToken = default): Task<AppResponses<PreparacionRespuestaDto?>>",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
@@ -5812,15 +6095,15 @@
       "dependencies": []
     },
     {
-      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ReadKnown<T>(operation: LecturaPreparacion, action: Func<Task<T>>): Task<T>",
+      "id": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ValidarAsignacionWorkflowAsync(contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken): Task<(string? Codigo, string Motivo)>",
       "repo": "MiApp.Services",
       "file": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
       "type": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
       "kind": "method",
-      "name": "ReadKnown",
-      "signature": "ReadKnown<T>(operation: LecturaPreparacion, action: Func<Task<T>>): Task<T>",
-      "parameters": "operation: LecturaPreparacion, action: Func<Task<T>>",
-      "return": "Task<T>",
+      "name": "ValidarAsignacionWorkflowAsync",
+      "signature": "ValidarAsignacionWorkflowAsync(contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken): Task<(string? Codigo, string Motivo)>",
+      "parameters": "contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken",
+      "return": "Task<(string? Codigo, string Motivo)>",
       "access": "Private",
       "required": false,
       "jsonName": "No aplica",
@@ -6460,125 +6743,6 @@
       "attributes": "",
       "interfaces": [],
       "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionConfigurationInvalid: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionConfigurationInvalid",
-      "signature": "RadicacionConfigurationInvalid: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionContextChanged: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionContextChanged",
-      "signature": "RadicacionContextChanged: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionInitialContextInvalid: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionInitialContextInvalid",
-      "signature": "RadicacionInitialContextInvalid: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkAmbiguous: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionLinkAmbiguous",
-      "signature": "RadicacionLinkAmbiguous: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionLinkMissing: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionLinkMissing",
-      "signature": "RadicacionLinkMissing: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionOwnerMismatch: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionOwnerMismatch",
-      "signature": "RadicacionOwnerMismatch: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
-    },
-    {
-      "id": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause|RadicacionPending: WorkflowFailureCause",
-      "repo": "MiApp.Models",
-      "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
-      "type": "MiApp.Models.Models.Workflow.Terminar.WorkflowFailureCause",
-      "kind": "field",
-      "name": "RadicacionPending",
-      "signature": "RadicacionPending: WorkflowFailureCause",
-      "parameters": "No aplica",
-      "return": "WorkflowFailureCause",
-      "access": "Public",
-      "required": false,
-      "jsonName": "No aplica",
-      "attributes": "",
-      "interfaces": [],
-      "dependencies": []
     }
   ],
   "diagrams": [
@@ -6713,6 +6877,18 @@
           "category": "code",
           "label": "PreparacionRespuestaErrorResponseFactory [code]",
           "symbol": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaErrorResponseFactory"
+        },
+        {
+          "id": "code_IWorkflowPreviewIdentityRepository",
+          "category": "code",
+          "label": "IWorkflowPreviewIdentityRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository"
+        },
+        {
+          "id": "code_IWorkflowTaskPreviewRepository",
+          "category": "code",
+          "label": "IWorkflowTaskPreviewRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository"
         }
       ],
       "calls": [
@@ -6743,8 +6919,8 @@
         },
         {
           "owner": "code_PreparacionRespuestaService",
-          "symbol": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
-          "line": "code_PreparacionRespuestaService->>code_PreparacionRespuestaService: Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>"
+          "symbol": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
+          "line": "code_PreparacionRespuestaService->>code_PreparacionRespuestaService: ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>"
         },
         {
           "owner": "code_PreparacionRespuestaRepository",
@@ -6810,6 +6986,21 @@
           "owner": "code_PreparacionRespuestaErrorResponseFactory",
           "symbol": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaErrorResponseFactory|HttpStatus(response: AppResponses<PreparacionRespuestaDto?>): int",
           "line": "code_PreparacionRespuestaController->>code_PreparacionRespuestaErrorResponseFactory: HttpStatus(response: AppResponses<PreparacionRespuestaDto?>): int"
+        },
+        {
+          "owner": "code_PreparacionRespuestaService",
+          "symbol": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ValidarAsignacionWorkflowAsync(contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken): Task<(string? Codigo, string Motivo)>",
+          "line": "code_PreparacionRespuestaService->>code_PreparacionRespuestaService: ValidarAsignacionWorkflowAsync(contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken): Task<(string? Codigo, string Motivo)>"
+        },
+        {
+          "owner": "code_IWorkflowPreviewIdentityRepository",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository|FindByManagementUserAsync(managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewIdentityRow>>",
+          "line": "code_PreparacionRespuestaService->>code_IWorkflowPreviewIdentityRepository: FindByManagementUserAsync(managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewIdentityRow>>"
+        },
+        {
+          "owner": "code_IWorkflowTaskPreviewRepository",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository|FindActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>",
+          "line": "code_PreparacionRespuestaService->>code_IWorkflowTaskPreviewRepository: FindActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>"
         }
       ],
       "textSymbols": []
@@ -6900,7 +7091,7 @@
       "calls": [],
       "textSymbols": [
         "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|Preparar(respuestaId: long, tareaId: long, actor: ActorPreparacion, requestId: string, ct: CancellationToken = default): Task<AppResponses<PreparacionRespuestaDto?>>",
-        "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
+        "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService|ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>",
         "DocuArchi.Api.Infrastructure.Filters.PreparacionModelStateAttribute|OnActionExecuting(context: ActionExecutingContext): void"
       ]
     },
@@ -7021,6 +7212,18 @@
           "category": "code",
           "label": "DbConnectionFactoryImpl [code]",
           "symbol": "MiApp.Repository.Repositorio.DataAccess.DbConnectionFactoryImpl"
+        },
+        {
+          "id": "code_IWorkflowPreviewIdentityRepository",
+          "category": "code",
+          "label": "IWorkflowPreviewIdentityRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository"
+        },
+        {
+          "id": "code_IWorkflowTaskPreviewRepository",
+          "category": "code",
+          "label": "IWorkflowTaskPreviewRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository"
         }
       ],
       "calls": [],
@@ -7145,6 +7348,18 @@
           "category": "code",
           "label": "PreparacionRespuestaSecurityFilter [code]",
           "symbol": "DocuArchi.Api.Infrastructure.Swagger.PreparacionRespuestaSecurityFilter"
+        },
+        {
+          "id": "code_IWorkflowPreviewIdentityRepository",
+          "category": "code",
+          "label": "IWorkflowPreviewIdentityRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository"
+        },
+        {
+          "id": "code_IWorkflowTaskPreviewRepository",
+          "category": "code",
+          "label": "IWorkflowTaskPreviewRepository [code]",
+          "symbol": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository"
         }
       ],
       "calls": [],
@@ -7260,6 +7475,16 @@
       "from": "MiApp.Repository.Repositorio.DataAccess.DbConnectionFactoryImpl",
       "to": "MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory",
       "kind": "implements"
+    },
+    {
+      "from": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
+      "to": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+      "kind": "constructor"
+    },
+    {
+      "from": "MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService",
+      "to": "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository",
+      "kind": "constructor"
     }
   ]
 }

@@ -51,10 +51,31 @@ public sealed class AltaRadicacionDatosInicialesTests
             Assert.Equal("REMITENTE EXTERNO", Campo("DESTINATARIO"));
             Assert.Equal("RESPONSABLE INTERNO", Campo("USUARIO_RESPONSABLE"));
             Assert.Equal(33L, Campo("ID_REMIT_DEST_INT"));
-            Assert.Equal(10, Campo("ID_USER"));
+            Assert.Equal(33L, Campo("id_usuario_gestion_propietario"));
             Assert.Equal(55, Campo("id_usuario_radicador"));
             Assert.Equal(requiere, Campo("TIPO_RESPUESTA_ELAB_USUARIO"));
         }
+    }
+
+    [Theory]
+    [InlineData(10, 33)]
+    [InlineData(33, 33)]
+    [InlineData(144, 141)]
+    public void ResponsabilidadDeRespuesta_UsaDestinatarioYConservaAutorEnAuditoria(int actorAlta, int responsable)
+    {
+        var solicitud = Solicitud();
+        solicitud.Destinatario.id_Remit_Dest_Int = responsable;
+        var campos = new RegistroSolicitudRespuestaBuilder().ConstruirSolicitudRespuesta(
+            solicitud, Parametros(1), 55, actorAlta, 901, "RAD-901").Campos;
+        var auditoria = new RegistroLogRespuestalBuilder().ConstruirAuditoriaInicialRespuesta(
+            721, 55, actorAlta, "127.0.0.1", "RADICACION", "operador");
+
+        Assert.Equal((long)responsable, campos.Single(c => c.Candidatos.Contains("ID_REMIT_DEST_INT")).Valor);
+        var propietario = campos.Single(c => c.Candidatos.Contains("id_usuario_gestion_propietario"));
+        Assert.Equal((long)responsable, propietario.Valor);
+        Assert.Equal("id_usuario_gestion_propietario", propietario.Candidatos[0]);
+        Assert.Equal(actorAlta, auditoria.Campos.Single(c => c.Candidatos.Contains("ID_USER")).Valor);
+        Assert.Equal(55, auditoria.Campos.Single(c => c.Candidatos.Contains("id_usuario_radicador")).Valor);
     }
 
     [Fact]

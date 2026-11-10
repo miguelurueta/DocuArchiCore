@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-499",
+  "capturedAtUtc": "2026-11-10T15:26:37.696Z",
+  "delivery": "local_commits_not_published",
+  "repositories": [
+    {
+      "repo": "MiApp.Services",
+      "files": [
+        "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs"
+      ],
+      "previousImplementationCommit": "6382302eb362712c47aa60700d539e19325df48d",
+      "commitSha": "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5",
+      "sourceHashes": [
+        {
+          "path": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+          "sha256": "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0"
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "files": [
+        "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+        "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs"
+      ],
+      "commitSha": "d1042afa543ae3fba72212aac11dc140dd12378c",
+      "sourceHashes": [
+        {
+          "path": "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+          "sha256": "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+        },
+        {
+          "path": "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+          "sha256": "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b"
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "files": [
+        "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs"
+      ],
+      "commitSha": "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+      "sourceHashes": [
+        {
+          "path": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+          "sha256": "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+        },
+        {
+          "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+          "sha256": "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4"
+        }
+      ]
+    }
+  ]
+}

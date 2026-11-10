@@ -1,0 +1,228 @@
+{
+    "issueKey":  "SCRUM-499",
+    "capturedAtUtc":  "2026-11-10T16:03:07.4529076Z",
+    "mode":  "read_only",
+    "status":  "pending_external_decisions",
+    "sourceChecks":  [
+                         {
+                             "path":  "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+                             "sha256":  "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                             "sha256":  "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                             "sha256":  "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                             "sha256":  "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+                             "sha256":  "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "Tools/e2e-agent/src/scrum499ContinuidadFixtures.cjs",
+                             "sha256":  "99ffe27c933568cbeab41f437db9ae1bfda07c311591d4829fb065c4c1551de0",
+                             "matchesE2E":  true
+                         },
+                         {
+                             "path":  "Tools/e2e-agent/test/scrum499ContinuidadAutorizacion.live.e2e.test.js",
+                             "sha256":  "1cb6c4796f58e485102527b1c40453df979b6246378d620d77ee255133791e4a",
+                             "matchesE2E":  true
+                         }
+                     ],
+    "binaryChecks":  [
+                         {
+                             "name":  "DocuArchi.Api",
+                             "testedSha256":  "5b324f48d2c31973e6747ef6ae23f2a71e0ea1b121946d185b04198b6ecbf5ce",
+                             "matchesE2E":  true,
+                             "testedLastWriteTimeUtc":  "2026-11-10T14:45:42.7366411Z",
+                             "iisArtifactPresent":  true,
+                             "iisSha256":  "a54c24f1539ce7d12d2cb04272689339cb8d1ebe472705b800a6bff31b419b35",
+                             "iisLastWriteTimeUtc":  "2026-09-10T12:10:49.7140426Z",
+                             "iisMatchesTested":  false
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "testedSha256":  "e91575f2a60ac24981bdc98c52c8a4d3d1340aeb06bfb2418b467694ef3cee3e",
+                             "matchesE2E":  true,
+                             "testedLastWriteTimeUtc":  "2026-11-10T14:45:39.2687401Z",
+                             "iisArtifactPresent":  true,
+                             "iisSha256":  "187a17847a64759d767ebf629600abeef6842f024806a8d26efc5f207de37882",
+                             "iisLastWriteTimeUtc":  "2026-09-10T12:10:46.5305484Z",
+                             "iisMatchesTested":  false
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "testedSha256":  "3b7b0a5611eeb5deb7aa6bcb7011e489543360248d9f0974f5dbf60a155ecfda",
+                             "matchesE2E":  true,
+                             "testedLastWriteTimeUtc":  "2026-11-10T14:45:33.4253178Z",
+                             "iisArtifactPresent":  true,
+                             "iisSha256":  "d51671d57dd6990632766219fc2a781c99a45c78b9168e3b119935be17438f77",
+                             "iisLastWriteTimeUtc":  "2026-09-10T12:10:41.2757286Z",
+                             "iisMatchesTested":  false
+                         }
+                     ],
+    "runtimeObservation":  {
+                               "scope":  "Current local listeners only; does not identify the earlier browser request.",
+                               "portsChecked":  [
+                                                    5022,
+                                                    5000,
+                                                    5001,
+                                                    80,
+                                                    443
+                                                ],
+                               "listeners":  [
+                                                 {
+                                                     "localAddress":  "::",
+                                                     "localPort":  443,
+                                                     "processId":  4
+                                                 },
+                                                 {
+                                                     "localAddress":  "::",
+                                                     "localPort":  80,
+                                                     "processId":  4
+                                                 }
+                                             ]
+                           },
+    "remoteCoordinator":  {
+                              "queriedAtUtc":  "2026-11-10T16:01:46.995Z",
+                              "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/766",
+                              "state":  "open",
+                              "headSha":  "8a2291ed0ecdfd97929437527456d883c650b738",
+                              "baseSha":  "91237f640a0c98eaf283eaad52f7996db7a6c9ae",
+                              "commits":  1,
+                              "issueComments":  0,
+                              "reviewComments":  0
+                          },
+    "localImplementation":  [
+                                {
+                                    "repo":  "MiApp.Services",
+                                    "files":  [
+                                                  "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs"
+                                              ],
+                                    "previousImplementationCommit":  "6382302eb362712c47aa60700d539e19325df48d",
+                                    "commitSha":  "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5",
+                                    "sourceHashes":  [
+                                                         {
+                                                             "path":  "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                                                             "sha256":  "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0"
+                                                         }
+                                                     ]
+                                },
+                                {
+                                    "repo":  "DocuArchi.Api",
+                                    "files":  [
+                                                  "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                                                  "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs"
+                                              ],
+                                    "commitSha":  "d1042afa543ae3fba72212aac11dc140dd12378c",
+                                    "sourceHashes":  [
+                                                         {
+                                                             "path":  "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                                                             "sha256":  "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+                                                         },
+                                                         {
+                                                             "path":  "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+                                                             "sha256":  "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b"
+                                                         }
+                                                     ]
+                                },
+                                {
+                                    "repo":  "MiApp.Repository",
+                                    "files":  [
+                                                  "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                                                  "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs"
+                                              ],
+                                    "commitSha":  "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+                                    "sourceHashes":  [
+                                                         {
+                                                             "path":  "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                                                             "sha256":  "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+                                                         },
+                                                         {
+                                                             "path":  "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+                                                             "sha256":  "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4"
+                                                         }
+                                                     ]
+                                }
+                            ],
+    "publication":  {
+                        "declaredImpact":  [
+                                               {
+                                                   "name":  "DocuArchi.Api",
+                                                   "impact":  "yes",
+                                                   "impactType":  "traceability_only"
+                                               },
+                                               {
+                                                   "name":  "DocuArchiCore",
+                                                   "impact":  "yes",
+                                                   "impactType":  "implementation_required"
+                                               },
+                                               {
+                                                   "name":  "DocuArchiCore.Abstractions",
+                                                   "impact":  "no",
+                                                   "impactType":  "no_code_change"
+                                               },
+                                               {
+                                                   "name":  "DocuArchiCore.Web",
+                                                   "impact":  "no",
+                                                   "impactType":  "no_code_change"
+                                               },
+                                               {
+                                                   "name":  "MiApp.DTOs",
+                                                   "impact":  "yes",
+                                                   "impactType":  "traceability_only"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Services",
+                                                   "impact":  "yes",
+                                                   "impactType":  "traceability_only"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Repository",
+                                                   "impact":  "yes",
+                                                   "impactType":  "traceability_only"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Models",
+                                                   "impact":  "yes",
+                                                   "impactType":  "traceability_only"
+                                               }
+                                           ],
+                        "flowRunId":  "42ef8c54bd3f43c78b78816669e1b913",
+                        "inspectionOnly":  true,
+                        "phase":  "planning",
+                        "gateSource":  "Tools/jira-open/opsxj.ps1",
+                        "rule":  "Changing declared traceability_only to implementation_required during publish is rejected. Current tool directs scope changes to a separate ticket.",
+                        "code":  "OPSXJ_PUBLISH_IMPACT_TYPE_MISMATCH",
+                        "publishAttempted":  false,
+                        "gateSourceSha256":  "01acdac74b8304616e3deeb78143cbf79950e6e5cddadc880da519450a9734ab"
+                    },
+    "manualValidation":  {
+                             "knownOriginalRequestId":  "0HNPULEP3HFIR:00000001",
+                             "required":  [
+                                              "URL or environment of the latest failed request",
+                                              "Authenticated user",
+                                              "New HTTP status or RequestId when available"
+                                          ],
+                             "latestFailureCorrelated":  false,
+                             "knownOriginalWorkflowTaskId":  1124,
+                             "knownOriginalResponseId":  758,
+                             "status":  "pending"
+                         },
+    "limits":  [
+                   "The local IIS folder differs from tested binaries; the browser target is unknown. This does not establish the manual failure cause.",
+                   "No incident endpoint, database write, deployment, remote comment, new ticket, plan rewrite or publication performed.",
+                   "Existing E2E remains valid for identical sources/binaries and synthetic scope; manual case is not certified."
+               ]
+}

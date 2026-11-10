@@ -1,0 +1,69 @@
+{
+    "marker":  "SCRUM499_SCOPE_CORRECTION_20261110",
+    "content":  [
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "Corrección vigente de SCRUM-499",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "SCRUM499_SCOPE_CORRECTION_20261110",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "Decisión del usuario: corregir este ticket, sin crear otro. Se conserva el texto original.",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "Repository: alta con propietario=destinatario y Contexto con ambos IDs desde ID_REMIT_DEST_INT; autor en Q07. Services: autorización/asignación y huella v1 operativa. API: claim Workflow y DI. DTOs/Models sin diff; contrato HTTP conservado.",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "Plan corregido: Repository -\u003e Services -\u003e API -\u003e Core. Los tres satélites son implementation_required. Snapshot inicial y autorización: evidence/plan-inicial y evidence/scope-correction.json del OpenSpec SCRUM-499.",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "317 pruebas focales y cinco escenarios E2E HTTP Production desde alta real aprobados, con limpieza propia. Pendientes: correlación manual URL/usuario/RequestId, aprobación arquitectónica y publicación; sin despliegue ni reparación histórica.",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    },
+                    {
+                        "content":  [
+                                        {
+                                            "text":  "Trazabilidad: https://github.com/miguelurueta/DocuArchiCore/pull/766; commits locales y evidencia del mismo SCRUM.",
+                                            "type":  "text"
+                                        }
+                                    ],
+                        "type":  "paragraph"
+                    }
+                ],
+    "issueKey":  "SCRUM-499"
+}

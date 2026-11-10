@@ -1,0 +1,119 @@
+{
+  "issueKey": "SCRUM-499",
+  "status": "activated_waiting_core_ci",
+  "createdAtUtc": "2026-11-10T17:37:13.089Z",
+  "reason": "Prepare explicit current immutable unit after dependency integration; do not activate or claim remote-final SHAs before their publication/merge.",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "localReviewedHead": "0aaa8a58a15863269809c2c1457c38d078c28852"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "localReviewedHead": "d1042afa543ae3fba72212aac11dc140dd12378c"
+    },
+    {
+      "repo": "MiApp.Services",
+      "localReviewedHead": "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "localReviewedHead": "71c3d8a2b44162008f91e11b728d6e6da94fa689"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "localReviewedHead": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "localReviewedHead": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "localReviewedHead": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ],
+  "unavailableAsFinalMergedSources": [],
+  "generator": "Tools/jira-open/multirepo-manifest.ps1",
+  "workflowMustSelectOwnManifest": true,
+  "oldManifestToReplaceAsFallback": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/build-manifest.json",
+  "activatedAtUtc": "2026-11-10T19:06:06.922Z",
+  "finalManifest": "openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/build-manifest.json",
+  "manifestDigest": "sha256:8a4bd082ba287eacdb5050d5ce47b58f587e7b7f83c0e5c868ac6bfe4228de5c",
+  "finalSources": {
+    "schemaVersion": 1,
+    "solution": "DocuArchiCore.sln",
+    "coordinator": {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "sha": "301a10dd60aa0a82aaa1ead88bc2cefe780f2862",
+      "snapshotKind": "functional_commit",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-499-corregir-continuidad-de-autorizacion-del"
+      }
+    },
+    "repositories": [
+      {
+        "repo": "MiApp.Models",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.Repository",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "MiApp.Services",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "source": {
+          "selection": "merged_base",
+          "branch": "main"
+        }
+      }
+    ],
+    "catalogVersion": "2026.06.07"
+  },
+  "previousUnavailableAsFinalMergedSources": [
+    "MiApp.Services",
+    "DocuArchi.Api",
+    "MiApp.Repository"
+  ]
+}

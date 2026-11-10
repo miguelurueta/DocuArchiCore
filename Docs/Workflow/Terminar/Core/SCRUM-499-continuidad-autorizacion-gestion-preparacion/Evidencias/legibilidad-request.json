@@ -1,0 +1,153 @@
+{
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "baseRef": "main"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum499-api-review",
+      "baseRef": "main"
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum499-repository-review",
+      "baseRef": "main"
+    }
+  ],
+  "review": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T14:46:46.658Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.ActorPreparacion.primary(:int,:int,:string,:bool)",
+        "sourceHash": "fd080db6298ae3639ba50873e7a660d3cdd1b2df2ba247b6af0b64216f38b147",
+        "status": "passed",
+        "explanation": "Constructor con dependencias de lectura y logging/claims reales; XML expresa proposito y cada parametro sin inventar retorno ni efectos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken)",
+        "sourceHash": "f1e9edb33353ce10228392e8bc040f454554ef33ee9b5f259d4f4aa4e7961725",
+        "status": "passed",
+        "explanation": "Autoriza por responsable e identidad/empresa/area, sin usar propietario historico; valida asignacion y conserva status/correlacion. XML cubre cinco parametros y retorno.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva IPreparacionRespuestaService.Preparar(long,long,ActorPreparacion,string,CancellationToken), contrato publico existente de SCRUM-472 consumido por PreparacionRespuestaController y pruebas LiveRead/HTTP. Decision D-04 conserva esa firma y evita renombrado aislado; metodos privados nuevos/modificados si expresan accion/objeto y Async."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.primary(:IPreparacionRespuestaRepository,:ISolicitaCorreoElectronicoRemitenteRepository,:ISolicitaListaFirmasAutorizadasDocumentoRepository,:ISolicitaListaTiposRespuestaRepository,:IPoliticaPreparacionRespuesta,:ILogger<PreparacionRespuestaService>,:IWorkflowPreviewIdentityRepository,:IWorkflowTaskPreviewRepository)",
+        "sourceHash": "3a264d43126e35d06af2d0ae65e5e91e23eef9406f82e5e86c0212fcbc053ad8",
+        "status": "passed",
+        "explanation": "Constructor con dependencias de lectura y logging/claims reales; XML expresa proposito y cada parametro sin inventar retorno ni efectos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken)",
+        "sourceHash": "3ea162d12b94198ea7e786540aa80e215cb9051cacdfe802bf491632409028a7",
+        "status": "passed",
+        "explanation": "Autoriza por responsable e identidad/empresa/area, sin usar propietario historico; valida asignacion y conserva status/correlacion. XML cubre cinco parametros y retorno.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva IPreparacionRespuestaService.Preparar(long,long,ActorPreparacion,string,CancellationToken), contrato publico existente de SCRUM-472 consumido por PreparacionRespuestaController y pruebas LiveRead/HTTP. Decision D-04 conserva esa firma y evita renombrado aislado; metodos privados nuevos/modificados si expresan accion/objeto y Async."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.ValidarAsignacionWorkflowAsync`0(:ContextoPreparacionRow,:ActorPreparacion,:CancellationToken)",
+        "sourceHash": "03958860c9aedd7dc1a9d1553327ffca6f75221fad9a0929f38647c6aff122e8",
+        "status": "passed",
+        "explanation": "Verifica alias del servidor, relacion y estado activo univocos y coincidencia tarea/ruta/usuario; devuelve codigo y razon controlados sin escribir."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.ComponerPreparacionAsync`0(:ContextoPreparacionRow,:IdentidadPreparacionRow,:ActorPreparacion,:string,:CancellationToken)",
+        "sourceHash": "c4d4766a7cf9b36d54cad3dc865d3e1dfd9c5ecb30327fd2bc74b515feaf6e52",
+        "status": "passed",
+        "explanation": "Proyección explícita revisada de los 13 campos del contexto en el orden y tipos del contrato v1; conserva IdPropietario como int? con valor de IdResponsable. No muta ni escribe el contexto original. Mantiene política y datos documentales, causa/cancelación y envelope. La referencia canónica previa se conserva cuando ambos IDs ya coinciden; pruebas HTTP Production cubren null/0/A/B y cambios operativos."
+      },
+      {
+        "id": "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.LeerOperacionConocidaAsync`1(:LecturaPreparacion,:Func<Task<T>>)",
+        "sourceHash": "b21fe078ec6a3a190051f1deebf6e5582f2b0172cddc5f0c5118996b806a1726",
+        "status": "passed",
+        "explanation": "Preserva resultado de lectura y causa/operacion; propaga cancelacion y envuelve fallos desconocidos sin exponer mensaje del proveedor."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.primary(:IPreparacionRespuestaService,:ICurrentUserService)",
+        "sourceHash": "6c5bdfee9fa70f9fe5b2ea881502d8c7a0d63714bf8d9bfd90eb34e6ceed2ad8",
+        "status": "passed",
+        "explanation": "Constructor con dependencias de lectura y logging/claims reales; XML expresa proposito y cada parametro sin inventar retorno ni efectos."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.Get`0(:long,:long,:CancellationToken)",
+        "sourceHash": "bb2f4bf6c0a9ad935dcfdf3bc7c0e6fe0fde4ef53059be39c3ebb98b1f4c2522",
+        "status": "passed",
+        "explanation": "Transporta claims de actor y defaulaliaswf al servicio; conserva GET, no-store, X-Request-Id y traduccion HTTP existente, sin SQL ni decisiones de objeto.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la accion publica PreparacionRespuestaController.Get(long,long,CancellationToken) y su contrato/documentacion SCRUM-472. Solo cambia construccion del actor; ruta y serializacion permanecen compatibles."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestionCorrespondenciaRespuestaServiceCollectionExtensions.AddGestionCorrespondenciaRespuesta`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "84985d0d64b6b2f0fd525ec781ca42d70f675f882b10e580f37618be60b49bb3",
+        "status": "passed",
+        "explanation": "Registra lectores Workflow con TryAddScoped sin sustituir registros previos; pruebas comprueban ambos ordenes de modulos y resolucion scoped. XML explica configuracion y retorno.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Extension modular publica invocada desde Program.cs; se preserva AddGestionCorrespondenciaRespuesta(IServiceCollection,IConfiguration) al ampliar registros sin cambiar consumidores."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+        "sourceHash": "559d1a010fd4bad517706016a466ac6ab5bd69fe66f3ac2fb2082e3ea6966b3e",
+        "status": "passed",
+        "explanation": "Conserva firma y delegación al constructor español para consumidores existentes. XML aclara que idUsuarioGestion se mantiene por compatibilidad y no concede propiedad; el destinatario canónico define responsabilidad y propiedad, mientras Q07 conserva al autor.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato Build de IRegistroSolicitudRespuestaBuilder conservado para consumidores y pruebas existentes; delega en ConstruirSolicitudRespuesta sin renombrado general."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.IRegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+        "sourceHash": "f32176c247e4a7e662b31bb2c71bef81110aad51ebbd74184434cb032810a6ca",
+        "status": "passed",
+        "explanation": "Interfaz/implementación revisadas con la regla explícita del usuario: ID_REMIT_DEST_INT y propietario reciben el mismo remitDestInternoId; la columna canónica de propietario tiene prioridad sobre ID_USER. Se conservan radicado, área y el resto del mapeo; no hay nueva SQL, transacción, reparación ni contrato HTTP. Regresión y prueba del INSERT real aislado acreditan responsable33/propietario33 con autor10 en Q07."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.Build`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+        "sourceHash": "91b86f3ec6e181ad05af633d87e22bf9333fa704679c230b7f7d7be56195164a",
+        "status": "passed",
+        "explanation": "Conserva firma y delegación al constructor español para consumidores existentes. XML aclara que idUsuarioGestion se mantiene por compatibilidad y no concede propiedad; el destinatario canónico define responsabilidad y propiedad, mientras Q07 conserva al autor.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato Build de IRegistroSolicitudRespuestaBuilder conservado para consumidores y pruebas existentes; delega en ConstruirSolicitudRespuesta sin renombrado general."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistroSolicitudRespuestaBuilder.ConstruirSolicitudRespuesta`0(:RegistrarRadicacionEntranteRequestDto,:ParametrosRadicadosDto,:int,:int,:int,:string)",
+        "sourceHash": "66a2878c2b60e4b5265568bd78a02202ceefc7660f923387fbb6aef2136e0f47",
+        "status": "passed",
+        "explanation": "Interfaz/implementación revisadas con la regla explícita del usuario: ID_REMIT_DEST_INT y propietario reciben el mismo remitDestInternoId; la columna canónica de propietario tiene prioridad sobre ID_USER. Se conservan radicado, área y el resto del mapeo; no hay nueva SQL, transacción, reparación ni contrato HTTP. Regresión y prueba del INSERT real aislado acreditan responsable33/propietario33 con autor10 en Q07."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaRepository.Contexto`0(:long,:string,:CancellationToken)",
+        "sourceHash": "7f1f29686b2d74803b7c6cef527d761d9145ed1b1f42566113f00ddbb90c988e",
+        "status": "passed",
+        "explanation": "Firma pública e interfaz conservadas con XML de identidad/alias/cancelación/retorno. Contexto proyecta tanto IdResponsable como IdPropietario desde ID_REMIT_DEST_INT, conserva campos/alias/filtro/límite y manejo de causas/cancelación. No lee el propietario físico ni escribe datos; integración SQL aislada verifica proyección y preservación de la columna original.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IPreparacionRespuestaRepository.Contexto es un contrato asíncrono existente consumido por PreparacionRespuestaService y sus harnesses; se conserva nombre/firma por compatibilidad, sin renombrado general."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaRepository.Contexto`0(:long,:string,:CancellationToken)",
+        "sourceHash": "fa5ba806ff2a82f57c8e33af8ad641bc4b62db1274b227f6eead8f333d9f9747",
+        "status": "passed",
+        "explanation": "Firma pública e interfaz conservadas con XML de identidad/alias/cancelación/retorno. Contexto proyecta tanto IdResponsable como IdPropietario desde ID_REMIT_DEST_INT, conserva campos/alias/filtro/límite y manejo de causas/cancelación. No lee el propietario físico ni escribe datos; integración SQL aislada verifica proyección y preservación de la columna original.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "IPreparacionRespuestaRepository.Contexto es un contrato asíncrono existente consumido por PreparacionRespuestaService y sus harnesses; se conserva nombre/firma por compatibilidad, sin renombrado general."
+        }
+      }
+    ]
+  }
+}

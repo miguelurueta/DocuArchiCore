@@ -26,6 +26,21 @@ public sealed class BaseLocalRadicacionFactAttribute : FactAttribute
 public sealed class AltaRadicacionActivoUnicoMySqlTests
 {
     [BaseLocalRadicacionFact]
+    public async Task AltaDeRespuesta_GuardaResponsableComoPropietarioYAutorEnAuditoria()
+    {
+        await using var fixture = await Fixture.CrearAsync();
+        var resultado = await fixture.RadicarAsync(55, 100, true, 2, 12);
+
+        Assert.True(resultado.success, resultado.message);
+        var respuesta = await fixture.Db.QuerySingleAsync<(int Responsable, int Propietario, int Area)>(
+            "SELECT ID_REMIT_DEST_INT,id_usuario_gestion_propietario,ID_AREA FROM ra_respuesta_radicado");
+        Assert.Equal(33, respuesta.Responsable);
+        Assert.Equal(respuesta.Responsable, respuesta.Propietario);
+        Assert.Equal(12, respuesta.Area);
+        Assert.Equal(10, await fixture.Db.ExecuteScalarAsync<int>("SELECT ID_USER FROM ra_log_respuesta_radicado"));
+    }
+
+    [BaseLocalRadicacionFact]
     public async Task DosAltasConcurrentesDelMismoContextoCreanUnSoloActivoYConsecutivo()
     {
         await using var fixture = await Fixture.CrearAsync();
@@ -357,10 +372,12 @@ public sealed class AltaRadicacionActivoUnicoMySqlTests
             catch {await fixture.DisposeAsync();throw;}
         }
 
-        internal async Task<AppResponses<RegistrarRadicacionEntranteResponseDto>> RadicarAsync(int radicador,int plantilla,bool requiereRespuesta=false,int moduloEnvio=3)
+        internal async Task<AppResponses<RegistrarRadicacionEntranteResponseDto>> RadicarAsync(int radicador,int plantilla,bool requiereRespuesta=false,int moduloEnvio=3,int? areaResponsable=null)
         {
             var diagnostico=new DatabaseOperationDiagnostics();
-            var resultado=await new RegistrarRadicacionEntranteRepository(factory).RegistrarRadicacionEntranteConDiagnosticoAsync(Solicitud(plantilla),radicador,10,"DA","127.0.0.1",3,"RADICACION",
+            var solicitud=Solicitud(plantilla);
+            if(areaResponsable is > 0) solicitud.Campos.Add(new(){NombreCampo="ID_AREA",Valor=areaResponsable.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)});
+            var resultado=await new RegistrarRadicacionEntranteRepository(factory).RegistrarRadicacionEntranteConDiagnosticoAsync(solicitud,radicador,10,"DA","127.0.0.1",3,"RADICACION",
                 new SystemPlantillaRadicado{id_Plantilla=plantilla,Nombre_Plantilla_Radicado="plantilla_prueba",Tipo_Plantilla="PRUEBA"},[],Parametros(),
                 new TipoDocEntrante{id_Tipo_Doc_Entrante=302,Descripcion_Doc="PRUEBA",system_plantilla_radicado_id_plantilla=plantilla,util_tipo_modulo_envio=moduloEnvio,requiere_respuesta=requiereRespuesta?1:0,flow_tipo=0},diagnostico);
             for(var causa=diagnostico.Cause;causa!=null;causa=causa.InnerException)

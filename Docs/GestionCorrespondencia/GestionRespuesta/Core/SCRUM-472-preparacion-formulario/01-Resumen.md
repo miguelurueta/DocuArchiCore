@@ -1,5 +1,7 @@
 # SCRUM-472 — Preparación inicial del formulario
 
+Corrección posterior de autorización: [SCRUM-499](../../../../Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/01-Resumen.md) alinea Preparación con el responsable operativo y su asignación Workflow, preservando al propietario histórico. Esta carpeta conserva el contrato/evidencia de SCRUM-472; el diff y las pruebas de la corrección se documentan por separado.
+
 Implementación backend integrada y cambio OpenSpec archivado el 2026-10-25. PR coordinador [737](https://github.com/miguelurueta/DocuArchiCore/pull/737) y archivo [738](https://github.com/miguelurueta/DocuArchiCore/pull/738). Esta revisión posterior corrige documentación y añade pruebas documentales; no modifica lógica de aplicación. La fuente contractual histórica es [01-BE](../../../../Architecture/GestionRespuesta/Respuestas/Core/Implementacion/BackEnd/01-BE-contratos-estados-permisos.md), versionada en `b7dd8e81`; la descripción implementada se contrasta con las fuentes explícitas de esta carpeta.
 
 Preparación obtiene datos y reglas sin efectos. Confirmación, PDF, firma, expediente, envío, operación durable y adjuntos en el payload quedan fuera de este corte. La aprobación previa debe verse sin operación de formalización.

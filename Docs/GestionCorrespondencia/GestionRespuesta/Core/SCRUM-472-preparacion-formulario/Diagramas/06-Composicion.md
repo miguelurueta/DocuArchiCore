@@ -6,6 +6,8 @@ Convención: [code] es un tipo real resuelto con Roslyn; [external] es actor ext
 
 ```mermaid
 flowchart TD
+    code_IWorkflowPreviewIdentityRepository["IWorkflowPreviewIdentityRepository [code]"]
+    code_IWorkflowTaskPreviewRepository["IWorkflowTaskPreviewRepository [code]"]
     code_GestionCorrespondenciaRespuestaServiceCollectionExtensions["GestionCorrespondenciaRespuestaServiceCollectionExtensions [code]"]
     code_IPreparacionRespuestaService["IPreparacionRespuestaService [code]"]
     code_PreparacionRespuestaService["PreparacionRespuestaService [code]"]
@@ -23,6 +25,8 @@ flowchart TD
     code_IPoliticaPreparacionRespuesta -->|Scoped| code_PoliticaPreparacionRespuesta
     code_GestionCorrespondenciaRespuestaServiceCollectionExtensions -->|SwaggerGenOptions| code_PreparacionRespuestaOperationFilter
     code_GestionCorrespondenciaRespuestaServiceCollectionExtensions -->|SwaggerGenOptions| code_PreparacionRespuestaSecurityFilter
+    code_GestionCorrespondenciaRespuestaServiceCollectionExtensions -->|TryAddScoped| code_IWorkflowPreviewIdentityRepository
+    code_GestionCorrespondenciaRespuestaServiceCollectionExtensions -->|TryAddScoped| code_IWorkflowTaskPreviewRepository
 ```
 
 ## Trazabilidad de fuentes
@@ -36,3 +40,5 @@ flowchart TD
 - `AddGestionCorrespondenciaRespuesta(services: IServiceCollection, configuration: IConfiguration): IServiceCollection`.
 - `Apply(operation: OpenApiOperation, context: OperationFilterContext): void`.
 - `Apply(document: OpenApiDocument, context: DocumentFilterContext): void`.
+
+- `MiApp.Repository` / `Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs` (interfaces de lectura).

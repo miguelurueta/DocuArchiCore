@@ -1,0 +1,111 @@
+{
+    "issue":  "SCRUM-499",
+    "stage":  "refinement",
+    "observedAtUtc":  "2026-11-10T11:45:23.1122898Z",
+    "repositories":  [
+                         {
+                             "name":  "DocuArchiCore",
+                             "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                             "head":  "8a2291ed0ecdfd97929437527456d883c650b738",
+                             "changes":  [
+                                             " M Docs/OpenSpec_Contexto_Operativo.md",
+                                             " M openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/design.md",
+                                             " M openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/proposal.md",
+                                             " M openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/specs/jira-scrum-499/spec.md",
+                                             " M openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/tasks.md",
+                                             " M openspec/context/multi-repo-context.md",
+                                             "?? openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/evidence/",
+                                             "?? openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/refinement.md"
+                                         ]
+                         },
+                         {
+                             "name":  "DocuArchi.Api",
+                             "branch":  "main",
+                             "head":  "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+                             "changes":  [
+                                             " M Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+                                             " M DocuArchi.Api.csproj.user",
+                                             " M appsettings.Development.json"
+                                         ]
+                         },
+                         {
+                             "name":  "MiApp.Services",
+                             "branch":  "main",
+                             "head":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "name":  "MiApp.Repository",
+                             "branch":  "main",
+                             "head":  "bd0747f1ab29bd1ffa511ffee79d723974fb982a",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "name":  "MiApp.Models",
+                             "branch":  "main",
+                             "head":  "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+                             "changes":  [
+
+                                         ]
+                         },
+                         {
+                             "name":  "MiApp.DTOs",
+                             "branch":  "main",
+                             "head":  "e954ae77480ea308e302566c3bd25538b05ec545",
+                             "changes":  [
+
+                                         ]
+                         }
+                     ],
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                        "sha256":  "22fd87f46b696956aa7043517b5650f147c2806ae6c4948479d4491db16231bc"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                        "sha256":  "559063e28cccd719305226a4dfc9490e7b64bd716b0ed165518f55ab6e04ad70"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+                        "sha256":  "35826e5e8af9e78358a16a9e4be4d2b99055f89f569d719fa5ffb8e445fc3685"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowManagedDestinationRepository.cs",
+                        "sha256":  "b83ab4c2fe5087fc6d99fdf103c06d7eaab18aeae7c943a5ccb9c1f0c1680878"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Workflow/Terminar/WorkflowManagedDestinationResolver.cs",
+                        "sha256":  "0758c5d33057b1aed87c35b3c89a129a705f652d1b764cecf6b814b5a5f8db15"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+                        "sha256":  "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+                        "sha256":  "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+                        "sha256":  "8c77a8621da1c558a085ba4b6f7a74a236de0b788db5ed593b6280b9b3b198d4"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+                        "sha256":  "f2b8dfab4f291f22eea20922d709d6c08a233112a730bc3df7ff437c488b4f8b"
+                    },
+                    {
+                        "path":  "../MiApp.Models/Models/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/LecturasPreparacion.cs",
+                        "sha256":  "3459219368670808c54ca55a1d99e42859f3792c09a5c64c161daf35d4192bf7"
+                    },
+                    {
+                        "path":  "tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaTests.cs",
+                        "sha256":  "a62a7f583c9e68720a9624c13065ef795eba5780b1f6c15904c26f0b681e6a6f"
+                    }
+                ],
+    "note":  "Inspeccion de fuentes locales. No acredita despliegue ni pruebas de la correccion. Cambios API preexistentes se conservan."
+}

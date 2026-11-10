@@ -1,0 +1,517 @@
+{
+  "issueKey": "SCRUM-499",
+  "executedAtUtc": "2026-11-10T12:58:53.981Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "database": "mysql-real-isolated-synthetic",
+  "status": "passed",
+  "scenarios": [
+    {
+      "id": "E2E-01",
+      "status": "passed",
+      "owner": 10001,
+      "responsible": 10002
+    },
+    {
+      "id": "E2E-02",
+      "status": "passed"
+    },
+    {
+      "id": "E2E-03",
+      "status": "passed"
+    },
+    {
+      "id": "E2E-04",
+      "status": "passed"
+    },
+    {
+      "id": "E2E-05",
+      "status": "passed"
+    }
+  ],
+  "http": [
+    {
+      "operation": "login_A",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10001,
+      "workflowUserId": 11001
+    },
+    {
+      "operation": "login_B",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10002,
+      "workflowUserId": 11002
+    },
+    {
+      "operation": "login_C",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10003,
+      "workflowUserId": 11003
+    },
+    {
+      "operation": "login_SIN_PERMISO",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10004,
+      "workflowUserId": 11004
+    },
+    {
+      "operation": "login_OTRA_EMPRESA",
+      "method": "POST",
+      "route": "/api/accout/ValidaUserAplicacion",
+      "httpStatus": 200,
+      "actorId": 10005,
+      "workflowUserId": 11005
+    },
+    {
+      "operation": "policy_A",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "GET",
+      "route": "/api/radicacion/estados/20001/politica-terminacion",
+      "httpStatus": 200,
+      "success": true,
+      "code": "OK",
+      "requestId": "0HNPV59G8H7DL:00000001",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "complete_A_to_B",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "POST",
+      "route": "/api/workflow/tareas/20001/terminaciones",
+      "httpStatus": 200,
+      "success": true,
+      "code": "La tarea Workflow fue terminada.",
+      "requestId": "64a46f1682e7b0378382e0df4492b7be",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "prepare_B",
+      "actor": "B",
+      "actorId": 10002,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 200,
+      "success": true,
+      "code": "OK",
+      "requestId": "0HNPV59G8H7DN:00000001",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "deny_A",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 403,
+      "success": false,
+      "code": "PREPARACION_FORBIDDEN",
+      "requestId": "0HNPV59G8H7DO:00000001",
+      "errorCodes": [
+        "PREPARACION_FORBIDDEN"
+      ],
+      "diagnostic": {
+        "Stage": "preparacion",
+        "Operation": "Contexto",
+        "TechnicalDetail": "No tiene acceso a esta respuesta."
+      }
+    },
+    {
+      "operation": "deny_C",
+      "actor": "C",
+      "actorId": 10003,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 403,
+      "success": false,
+      "code": "PREPARACION_FORBIDDEN",
+      "requestId": "0HNPV59G8H7DP:00000001",
+      "errorCodes": [
+        "PREPARACION_FORBIDDEN"
+      ],
+      "diagnostic": {
+        "Stage": "preparacion",
+        "Operation": "Contexto",
+        "TechnicalDetail": "No tiene acceso a esta respuesta."
+      }
+    },
+    {
+      "operation": "prepare_equal",
+      "actor": "B",
+      "actorId": 10002,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20002/preparacion?idTareaWf=20002",
+      "httpStatus": 200,
+      "success": true,
+      "code": "OK",
+      "requestId": "0HNPV59G8H7DQ:00000001",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "prepare_B_reload",
+      "actor": "B",
+      "actorId": 10002,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 200,
+      "success": true,
+      "code": "OK",
+      "requestId": "0HNPV59G8H7DR:00000001",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "replay_A",
+      "actor": "A",
+      "actorId": 10001,
+      "method": "POST",
+      "route": "/api/workflow/tareas/20001/terminaciones",
+      "httpStatus": 200,
+      "success": true,
+      "code": "La tarea Workflow fue terminada.",
+      "requestId": "650f4c8c8ca74192c971d8eddf43fcbf",
+      "errorCodes": [],
+      "diagnostic": null
+    },
+    {
+      "operation": "invalid_SIN_PERMISO",
+      "actor": "SIN_PERMISO",
+      "actorId": 10004,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 403,
+      "success": false,
+      "code": "PREPARACION_FORBIDDEN",
+      "requestId": "0HNPV59G8H7DT:00000001",
+      "errorCodes": [
+        "PREPARACION_FORBIDDEN"
+      ],
+      "diagnostic": {
+        "Stage": "preparacion",
+        "Operation": "Contexto",
+        "TechnicalDetail": "No tiene acceso a esta respuesta."
+      }
+    },
+    {
+      "operation": "invalid_OTRA_EMPRESA",
+      "actor": "OTRA_EMPRESA",
+      "actorId": 10005,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20001",
+      "httpStatus": 403,
+      "success": false,
+      "code": "PREPARACION_FORBIDDEN",
+      "requestId": "0HNPV59G8H7DU:00000001",
+      "errorCodes": [
+        "PREPARACION_FORBIDDEN"
+      ],
+      "diagnostic": {
+        "Stage": "preparacion",
+        "Operation": "Contexto",
+        "TechnicalDetail": "No tiene acceso a esta respuesta."
+      }
+    },
+    {
+      "operation": "cross_task_B",
+      "actor": "B",
+      "actorId": 10002,
+      "method": "GET",
+      "route": "/api/gestion-correspondencia/respuestas/20001/preparacion?idTareaWf=20002",
+      "httpStatus": 409,
+      "success": false,
+      "code": "PREPARACION_CONTEXT_CONFLICT",
+      "requestId": "0HNPV59G8H7DV:00000001",
+      "errorCodes": [
+        "PREPARACION_CONTEXT_CONFLICT"
+      ],
+      "diagnostic": {
+        "Stage": "preparacion",
+        "Operation": "Contexto",
+        "TechnicalDetail": "La respuesta no corresponde a la tarea solicitada."
+      }
+    }
+  ],
+  "phase": "complete",
+  "fixtureRun": "1be480f3049e",
+  "before": {
+    "da": [
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 20001,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10001,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20001,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 20002,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10002,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20002,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 20001,
+          "id_tarea_workflow": 20001,
+          "estado": 0
+        },
+        {
+          "id_estado_radicado": 20002,
+          "id_tarea_workflow": 20002,
+          "estado": 0
+        }
+      ]
+    ],
+    "wf": [
+      [
+        {
+          "id_Estado": 20001,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11001,
+          "Id_Actividad": 9001,
+          "FECHA_FIN": null
+        },
+        {
+          "id_Estado": 20002,
+          "Inicio_Tareas_Workflow_id_Tarea": 20002,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ],
+      [
+        {
+          "Total": 0
+        }
+      ]
+    ],
+    "digest": "9fbbdb7876f3545404c37efe95ca137c93ea7fc3a19b05e54b34d501ac3c35f7"
+  },
+  "afterDelivery": {
+    "da": [
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 20001,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10001,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20001,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 20002,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10002,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20002,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 20001,
+          "id_tarea_workflow": 20001,
+          "estado": 2
+        },
+        {
+          "id_estado_radicado": 20002,
+          "id_tarea_workflow": 20002,
+          "estado": 0
+        }
+      ]
+    ],
+    "wf": [
+      [
+        {
+          "id_Estado": 20001,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11001,
+          "Id_Actividad": 9001,
+          "FECHA_FIN": "2026-11-10 07:59:18.000000"
+        },
+        {
+          "id_Estado": 20002,
+          "Inicio_Tareas_Workflow_id_Tarea": 20002,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        },
+        {
+          "id_Estado": 20003,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        }
+      ],
+      [
+        {
+          "Total": 1
+        }
+      ],
+      [
+        {
+          "Total": 1
+        }
+      ]
+    ],
+    "digest": "cdfb57d5414c5fa000a88f4893fd69690c09b5c9a71094fb9d35ef051965433b"
+  },
+  "after": {
+    "da": [
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 20001,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10001,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20001,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        },
+        {
+          "ID_RESPUESTA_RADICADO": 20002,
+          "ID_REMIT_DEST_INT": 10002,
+          "id_usuario_gestion_propietario": 10002,
+          "ID_AREA": 9002,
+          "ID_TAREA_WF": 20002,
+          "ID_RUTA_WF": 9001,
+          "ESTADO_RESPUESTA": 0,
+          "ESTADO_APROBACION": null
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 20001,
+          "id_tarea_workflow": 20001,
+          "estado": 2
+        },
+        {
+          "id_estado_radicado": 20002,
+          "id_tarea_workflow": 20002,
+          "estado": 0
+        }
+      ]
+    ],
+    "wf": [
+      [
+        {
+          "id_Estado": 20001,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11001,
+          "Id_Actividad": 9001,
+          "FECHA_FIN": "2026-11-10 07:59:18.000000"
+        },
+        {
+          "id_Estado": 20002,
+          "Inicio_Tareas_Workflow_id_Tarea": 20002,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        },
+        {
+          "id_Estado": 20003,
+          "Inicio_Tareas_Workflow_id_Tarea": 20001,
+          "Id_Usuario": 11002,
+          "Id_Actividad": 9002,
+          "FECHA_FIN": null
+        }
+      ],
+      [
+        {
+          "Total": 1
+        }
+      ],
+      [
+        {
+          "Total": 1
+        }
+      ]
+    ],
+    "digest": "cdfb57d5414c5fa000a88f4893fd69690c09b5c9a71094fb9d35ef051965433b"
+  },
+  "correlation": {
+    "verified": true,
+    "requestIds": [
+      "0HNPV59G8H7DN:00000001",
+      "0HNPV59G8H7DO:00000001",
+      "0HNPV59G8H7DP:00000001",
+      "0HNPV59G8H7DQ:00000001",
+      "0HNPV59G8H7DR:00000001",
+      "0HNPV59G8H7DT:00000001",
+      "0HNPV59G8H7DU:00000001",
+      "0HNPV59G8H7DV:00000001"
+    ]
+  },
+  "sources": [
+    {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "fc59157aeca3894b70afc0f64b8e5e641c28364f0ca8d7d795a8580cf870bf25"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "sha256": "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum499ContinuidadFixtures.cjs",
+      "sha256": "47bb2073c05be776a0ae053b19fa4b0b7b9e3ab253061e7328c776931e24f2dc"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum499ContinuidadAutorizacion.live.e2e.test.js",
+      "sha256": "8eb523f1af598f09b9bc15909c94dac3c20d045c8aeb8545773ff71a9ec21498"
+    }
+  ],
+  "binaries": [
+    {
+      "name": "DocuArchi.Api",
+      "sha256": "3bed2c795853b7719e800c0b5af20611d61d21efac6698d981c185559c2fd703"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha256": "aafdd5fd06d8e8855ecb8ac86cfe3e6ca45fda8a9d4e1464c340055484a29835"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha256": "d1a1f90001f312461d57bb3f3866b8c7446f947561e1f31a821871eeed772b1e"
+    }
+  ],
+  "apiStopped": true,
+  "retention": {
+    "resources": "owned_isolated_synthetic",
+    "cleanup": "pending_after_review",
+    "privateDirectory": ".tmp/scrum499-live",
+    "hostLogsDirectory": ".tmp/scrum485-1794315533974-849f50"
+  },
+  "completedAtUtc": "2026-11-10T13:00:23.690Z"
+}

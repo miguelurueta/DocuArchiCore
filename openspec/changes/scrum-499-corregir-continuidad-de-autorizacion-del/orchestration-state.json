@@ -1,0 +1,367 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-499",
+    "changeName":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+    "phase":  "publishing",
+    "flowRunId":  "42ef8c54bd3f43c78b78816669e1b913",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-11-10T11:00:49.6817063Z",
+    "updatedAtUtc":  "2026-11-10T19:15:49.3404190Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Claim Workflow del actor y composición DI modular de Preparación",
+                      "dependsOn":  [
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/259",
+                                 "number":  259,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "42879993753",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-10T19:02:40.447Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "e75ed6e48c0b8457a4071d0785386c220c923c32",
+                                    "mergedAtUtc":  "2026-11-10T19:02:45Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/766",
+                                 "number":  766,
+                                 "state":  "blocked"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "42860310112",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-10T17:37:13.089Z",
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "blocked"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Autorización por responsable y asignación Workflow; huella con propietario operativo",
+                      "dependsOn":  [
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/332",
+                                 "number":  332,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "42870301593",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-10T18:05:08.563Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+                                    "mergedAtUtc":  "2026-11-10T18:11:08Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/221",
+                                 "number":  221,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "42860282591",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-10T17:37:13.089Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "b70da7789961635878b96a7e2fddbcfd193d0124",
+                                    "mergedAtUtc":  "2026-11-10T17:41:35Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-499-corregir-continuidad-de-autorizacion-del",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-10T11:00:49.5955714Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                },
+    "planRevisions":  [
+                          {
+                              "revision":  1,
+                              "correctedAtUtc":  "2026-11-10T16:09:30.184Z",
+                              "source":  "explicit_user_instruction",
+                              "authorization":  "mejor corregir el tiket actual",
+                              "issueKey":  "SCRUM-499",
+                              "reason":  "Corregir en el ticket actual la clasificación inicial frente al alcance productivo ya autorizado y validado.",
+                              "previousStatePath":  "evidence/plan-inicial/orchestration-state.initial.json",
+                              "previousStateSha256":  "f2fbf2fbb8c45acf8bdbe1890d69d19a6169d7138f08ed1ffd4c2574be2ad470",
+                              "previousSyncPath":  "evidence/plan-inicial/sync.initial.md",
+                              "previousSyncSha256":  "d68d707b1910540f6770e183fcc0817741401d3c16898ef114ca244919aa7fee",
+                              "corrections":  [
+                                                  {
+                                                      "repo":  "MiApp.Repository",
+                                                      "before":  {
+                                                                     "impact":  "yes",
+                                                                     "impactType":  "traceability_only",
+                                                                     "dependsOn":  [
+
+                                                                                   ]
+                                                                 },
+                                                      "after":  {
+                                                                    "impact":  "yes",
+                                                                    "impactType":  "implementation_required",
+                                                                    "dependsOn":  [
+
+                                                                                  ]
+                                                                },
+                                                      "reason":  "D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Services",
+                                                      "before":  {
+                                                                     "impact":  "yes",
+                                                                     "impactType":  "traceability_only",
+                                                                     "dependsOn":  [
+
+                                                                                   ]
+                                                                 },
+                                                      "after":  {
+                                                                    "impact":  "yes",
+                                                                    "impactType":  "implementation_required",
+                                                                    "dependsOn":  [
+                                                                                      "MiApp.Repository"
+                                                                                  ]
+                                                                },
+                                                      "reason":  "Autorización por responsable y asignación Workflow; huella con propietario operativo"
+                                                  },
+                                                  {
+                                                      "repo":  "DocuArchi.Api",
+                                                      "before":  {
+                                                                     "impact":  "yes",
+                                                                     "impactType":  "traceability_only",
+                                                                     "dependsOn":  [
+
+                                                                                   ]
+                                                                 },
+                                                      "after":  {
+                                                                    "impact":  "yes",
+                                                                    "impactType":  "implementation_required",
+                                                                    "dependsOn":  [
+                                                                                      "MiApp.Services"
+                                                                                  ]
+                                                                },
+                                                      "reason":  "Claim Workflow del actor y composición DI modular de Preparación"
+                                                  }
+                                              ],
+                              "dependencyNote":  "dependsOn declara la secuencia de entrega pendiente. dependencyResolution original se conserva como evidencia de creación; no se atribuyen PRs/SHAs nuevos ni merges.",
+                              "evidence":  "evidence/scope-correction.json"
+                          }
+                      ],
+    "mergeAuthorization":  {
+                               "source":  "explicit_user_message",
+                               "text":  "autorizado",
+                               "conditions":  "Merge reviewed PRs in Repository -\u003e Services -\u003e API -\u003e Core sequence only after each PR CI is approved.",
+                               "deploymentAuthorized":  false,
+                               "recordedAtUtc":  "2026-11-10T17:44:08.742Z"
+                           }
+}

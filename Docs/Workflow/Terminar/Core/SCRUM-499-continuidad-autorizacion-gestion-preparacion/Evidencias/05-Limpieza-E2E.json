@@ -1,0 +1,21 @@
+{
+  "issueKey": "SCRUM-499",
+  "executedAtUtc": "2026-11-10T13:09:36.753Z",
+  "status": "passed",
+  "scope": "Only the two synthetic schemas created by this run; no source schema or incident row is changed.",
+  "schemas": [
+    {
+      "role": "WF",
+      "schema": "scrum499_wf_1be480f3049e",
+      "existedBefore": true,
+      "absentAfter": true
+    },
+    {
+      "role": "DA",
+      "schema": "scrum499_da_1be480f3049e",
+      "existedBefore": true,
+      "absentAfter": true
+    }
+  ],
+  "privateManifestArchived": true
+}

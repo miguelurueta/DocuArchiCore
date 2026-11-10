@@ -1,0 +1,112 @@
+{
+  "issueKey": "SCRUM-499",
+  "capturedAtUtc": "2026-11-10T17:37:11.339Z",
+  "status": "partially_published",
+  "repository": {
+    "url": "https://github.com/miguelurueta/MiApp.Repository/pull/221",
+    "head": "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+    "merged": false,
+    "checks": [
+      {
+        "name": "Multi Repo Backend Build",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42860282591/job/129984338996"
+      },
+      {
+        "name": "Detect Build-Relevant Changes",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42860282591/job/129984258855"
+      }
+    ]
+  },
+  "coordinator": {
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/766",
+    "head": "0aaa8a58a15863269809c2c1457c38d078c28852",
+    "merged": false,
+    "checks": [
+      {
+        "name": "CI flow summary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310112/job/129989030513"
+      },
+      {
+        "name": "Immutable validation gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310112/job/129988841383"
+      },
+      {
+        "name": "Validate submitted documentation without heavy build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310112/job/129984505773"
+      },
+      {
+        "name": "Validate immutable unit / Validate immutable multi-repo unit",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310112/job/129984502360"
+      },
+      {
+        "name": "Detect immutable validation plan",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310112/job/129984357607"
+      },
+      {
+        "name": "opsxj-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860310118/job/129984357163"
+      },
+      {
+        "name": "opsxj-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/42860294451/job/129984300702"
+      }
+    ]
+  },
+  "pending": [
+    "Explicit merge authorization for the reviewed dependency sequence",
+    "Services and API publication after dependencies are integrated",
+    "SCRUM-499 build manifest and final immutable validation"
+  ],
+  "coreCiDiagnostic": {
+    "observedManifest": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/build-manifest.json",
+    "failedStep": "Validate SCRUM-472 documentation against immutable sources",
+    "observedErrors": [
+      "CS0246: ContextoConfiableEnvioInicialRadicacion / ContextoRadicacionManual / IWorkflowRadicacionManualContextRepository missing",
+      "CS0117: WorkflowFailureCause members RadicacionPending / RadicacionInitialContextInvalid missing"
+    ],
+    "conclusion": "The CI workspace was reconstructed from an unrelated historical manifest; final validation must use an explicit current SCRUM-499 manifest. No pass is attributed to the coordinator.",
+    "privateLogSha256": "e3d42dd13d50c7c69b325ae424032093d352d7f6f7938441e39e839648590652"
+  },
+  "noMergesPerformed": true,
+  "noVisibilityChanges": true,
+  "noIncidentWrites": true,
+  "apiPreservation": {
+    "status": "restored",
+    "restoredAtUtc": "2026-11-10T16:59:46.1096391Z",
+    "files": [
+      {
+        "path": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        "sha256": "1ce7e9898882f9202e2b940f1d206562e0083e0e4d1a4c50014f9f07ba5d3e26",
+        "matchesOriginal": true
+      },
+      {
+        "path": "DocuArchi.Api.csproj.user",
+        "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+        "matchesOriginal": true
+      },
+      {
+        "path": "appsettings.Development.json",
+        "sha256": "a52e32031aee3a2cd218158810e07d110455b48c65e65641d8274887daf6b5a1",
+        "matchesOriginal": true
+      }
+    ]
+  }
+}

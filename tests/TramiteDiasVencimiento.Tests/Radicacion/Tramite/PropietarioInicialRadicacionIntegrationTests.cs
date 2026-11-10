@@ -94,10 +94,11 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         Assert.Equal(0, tarea.UsuarioFlujo);
         Assert.NotNull(tarea.Seleccion);
         Assert.Equal(0, tarea.Marcador);
-        var respuesta = await db.QuerySingleAsync<(int Destinatario, int Actor, int Radicador, long Tarea, int Ruta)>(
-            "SELECT ID_REMIT_DEST_INT,ID_USER,id_usuario_responsable,ID_TAREA_WF,ID_RUTA_WF FROM ra_respuesta_radicado");
+        var respuesta = await db.QuerySingleAsync<(int Destinatario, int PropietarioRespuesta, int Radicador, long Tarea, int Ruta)>(
+            "SELECT ID_REMIT_DEST_INT,id_usuario_gestion_propietario,id_usuario_responsable,ID_TAREA_WF,ID_RUTA_WF FROM ra_respuesta_radicado");
         Assert.Equal(33, respuesta.Destinatario);
-        Assert.Equal(10, respuesta.Actor);
+        Assert.Equal(33, respuesta.PropietarioRespuesta);
+        Assert.Equal(10, await db.ExecuteScalarAsync<int>("SELECT ID_USER FROM ra_log_respuesta_radicado"));
         Assert.Equal(55, respuesta.Radicador);
         Assert.True(respuesta.Tarea > 0);
         Assert.Equal(1, respuesta.Ruta);
