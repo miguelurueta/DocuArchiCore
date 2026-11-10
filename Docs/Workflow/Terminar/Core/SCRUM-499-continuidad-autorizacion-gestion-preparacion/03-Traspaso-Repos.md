@@ -1,6 +1,6 @@
 # SCRUM-499 — alcance y obligaciones entre repositorios
 
-Estado: implementación y pruebas focales completadas; E2E completa desde alta aprobada; correlación manual pendiente. Publicación pendiente de resolver el plan operativo inicial. El refinamiento y su matriz D/RQ están en openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/refinement.md. D-08 modifica la inicialización del propietario en el INSERT existente; no añade escrituras al GET ni a terminación.
+Estado: implementación y pruebas focales completadas; E2E completa desde alta aprobada; correlación manual pendiente. Plan operativo corregido expresamente dentro de SCRUM-499, conservando el estado inicial; publicación sujeta a validación manual y revisión pendientes. El refinamiento y su matriz D/RQ están en openspec/changes/scrum-499-corregir-continuidad-de-autorizacion-del/refinement.md. D-08 modifica la inicialización del propietario en el INSERT existente; no añade escrituras al GET ni a terminación.
 
 ## Fuentes revisadas y alcance
 

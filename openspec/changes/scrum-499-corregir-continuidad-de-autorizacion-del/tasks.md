@@ -4,6 +4,8 @@ Alcance y decisiones D-01..08: refinement.md. Requisitos RQ-01..10: specs/jira-s
 
 Ampliación explícita solicitada por el usuario tras revisar los consumidores del repo nuevo: conservar IdPropietario en Preparación y en la huella, pero reemplazar su fuente por el contenido de ID_REMIT_DEST_INT. No eliminar la propiedad ni su participación estructural en la referencia. Tareas 2.8, 2.9, 3.9, 3.10 y 5.8 completadas con evidencia propia 11/12/13; los resultados anteriores conservan su alcance histórico.
 
+Corrección operativa autorizada por el usuario: mantener SCRUM-499 y corregir su plan inicial, sin crear otro ticket. Estado, sync y PR Plan alineados; snapshots y comprobación real de funciones del publicador en evidence/scope-correction.json. Jira actualizado preservando su descripción y estado, con conciliación en evidence/jira-scope-update.json. Este ajuste no cierra por sí mismo 4.8, 5.7 ni 6.1.
+
 ## 1. Preparación y contrato
 
 - [x] 1.1 [S] Registrar bases, SHAs y cambios locales de los repos revisados antes de editar. Área/archivos: `evidence/baseline-repos.json`. Origen: D-01, RQ-09. Verificación: inventario fechado con rutas y hashes de las fuentes revisadas sin credenciales.

@@ -139,8 +139,12 @@ Prerrequisitos por verificar antes de ejecutar: conexión MySQL/almacenamiento a
 
 Secuencia propuesta: Services -> API -> integración Core. La compatibilidad declarada es del contrato HTTP; no afirmar compatibilidad binaria entre versiones cruzadas del constructor/actor internos. Construir y desplegar Services/API juntos desde el conjunto verificado; no desplegar un intermedio que omita el alias y rechace solicitudes legítimas. Revertir ambos binarios al conjunto previo si falla validación. No hay migraciones ni datos que revertir; la reversión devuelve el defecto original y debe declararse.
 
-El PR coordinador #766 existe por la creación inicial del cambio; este refinamiento no crea, publica ni aprueba nuevos PRs. La clasificación inicial traceability_only de los satélites debe reconciliarse mediante un procedimiento permitido antes de publicar: el publicador rechaza la reclasificación durante publish. El estado inicial de orquestación permanece planning; no se altera para evitar ese control.
+El PR coordinador #766 existe por la creación inicial del cambio; este refinamiento no crea, publica ni aprueba nuevos PRs. Por instrucción expresa posterior, el plan de este mismo ticket se corrigió antes de publish y conserva snapshot íntegro de la clasificación inicial. La función vigente del publicador comprueba la coincidencia estado/sync corregidos; no se modifica el gate. La fase sigue planning y las validaciones pendientes no se aprueban por corregir el alcance.
 
 ## Contraste legacy solicitado por el usuario
 
 La inspección de DocuArchiNet contradice la interpretación anterior del propietario como autor histórico del alta. Ver Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/07-Contraste-Con-Legado.md y Evidencias/08-Contraste-Legado.json. Se reabren D-01/D-05: preservar los resultados anteriores en su alcance, resolver la diferencia de escritura temprana del builder y exigir una E2E nueva desde el alta real aislada. No cambiar propietario al destinatario por inferencia, ni actualizar datos históricos para simular compatibilidad.
+
+## Corrección operativa vigente autorizada por el usuario
+
+«mejor corregir el tiket actual»: conservar SCRUM-499 y ajustar su plan inicial al alcance ya implementado. Repository/Services/API pasan a implementation_required con secuencia Repository -> Services -> API -> Core. DTOs/Models continúan sin diff productivo. Snapshot original y deltas auditables en evidence/plan-inicial/ y evidence/scope-correction.json. Se reemplaza la propuesta de otro ticket; no se desactivan gates ni se acreditan validación manual, PRs satélite o merges pendientes.

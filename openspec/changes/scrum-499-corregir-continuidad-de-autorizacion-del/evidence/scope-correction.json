@@ -1,0 +1,123 @@
+{
+    "issueKey":  "SCRUM-499",
+    "revision":  1,
+    "correctedAtUtc":  "2026-11-10T16:09:30.184Z",
+    "authorization":  {
+                          "source":  "user_message",
+                          "text":  "mejor corregir el tiket actual"
+                      },
+    "status":  "applied_and_scope_checked",
+    "newIssueCreated":  false,
+    "publishAttempted":  false,
+    "original":  {
+                     "flowRunId":  "42ef8c54bd3f43c78b78816669e1b913",
+                     "statePath":  "evidence/plan-inicial/orchestration-state.initial.json",
+                     "stateSha256":  "f2fbf2fbb8c45acf8bdbe1890d69d19a6169d7138f08ed1ffd4c2574be2ad470",
+                     "syncPath":  "evidence/plan-inicial/sync.initial.md",
+                     "syncSha256":  "d68d707b1910540f6770e183fcc0817741401d3c16898ef114ca244919aa7fee"
+                 },
+    "current":  {
+                    "statePath":  "orchestration-state.json",
+                    "stateSha256":  "f3f4d7efe207998c37cc95c8062dfcfde42c11896442bc3a4c9a88d944840fbf",
+                    "syncPath":  "sync.md",
+                    "syncSha256":  "97ed1c2eb853a2fa9b15fc897a3cd8d7147197fc7746200418f0d479abc04e1d"
+                },
+    "corrections":  [
+                        {
+                            "repo":  "MiApp.Repository",
+                            "before":  {
+                                           "impact":  "yes",
+                                           "impactType":  "traceability_only",
+                                           "dependsOn":  [
+
+                                                         ]
+                                       },
+                            "after":  {
+                                          "impact":  "yes",
+                                          "impactType":  "implementation_required",
+                                          "dependsOn":  [
+
+                                                        ]
+                                      },
+                            "reason":  "D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT"
+                        },
+                        {
+                            "repo":  "MiApp.Services",
+                            "before":  {
+                                           "impact":  "yes",
+                                           "impactType":  "traceability_only",
+                                           "dependsOn":  [
+
+                                                         ]
+                                       },
+                            "after":  {
+                                          "impact":  "yes",
+                                          "impactType":  "implementation_required",
+                                          "dependsOn":  [
+                                                            "MiApp.Repository"
+                                                        ]
+                                      },
+                            "reason":  "Autorización por responsable y asignación Workflow; huella con propietario operativo"
+                        },
+                        {
+                            "repo":  "DocuArchi.Api",
+                            "before":  {
+                                           "impact":  "yes",
+                                           "impactType":  "traceability_only",
+                                           "dependsOn":  [
+
+                                                         ]
+                                       },
+                            "after":  {
+                                          "impact":  "yes",
+                                          "impactType":  "implementation_required",
+                                          "dependsOn":  [
+                                                            "MiApp.Services"
+                                                        ]
+                                      },
+                            "reason":  "Claim Workflow del actor y composición DI modular de Preparación"
+                        }
+                    ],
+    "sequence":  [
+                     "MiApp.Repository",
+                     "MiApp.Services",
+                     "DocuArchi.Api",
+                     "DocuArchiCore"
+                 ],
+    "unchanged":  [
+                      "Jira issue identity and original flowRunId/createdAtUtc",
+                      "Original dependencyResolution snapshot",
+                      "Models/DTOs without production diffs",
+                      "Manual validation and final architecture/publication tasks remain pending",
+                      "Runtime product code, CI and all incident data"
+                  ],
+    "jiraUpdate":  {
+                       "status":  "passed",
+                       "scope":  "Append current scope correction preserving the original description; no status transition.",
+                       "evidence":  "evidence/jira-scope-update.json"
+                   },
+    "verification":  {
+                         "status":  "passed",
+                         "executedAtUtc":  "2026-11-10T16:18:36.2618946Z",
+                         "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum499-validar-correccion-plan.ps1",
+                         "checks":  [
+                                        "Read-OrchestrationState: schema valid",
+                                        "Get-PublishAuthorizedImpactEntries: current state and sync agree",
+                                        "Actual PR Composition parser: Repository -\u003e Services -\u003e API -\u003e Core",
+                                        "Original state/sync snapshots byte-hash verified",
+                                        "Original issue, flowRunId, createdAtUtc and dependencyResolution preserved"
+                                    ],
+                         "implementationRepositories":  [
+                                                            "DocuArchi.Api",
+                                                            "DocuArchiCore",
+                                                            "MiApp.Repository",
+                                                            "MiApp.Services"
+                                                        ],
+                         "contextRepositories":  [
+                                                     "MiApp.DTOs",
+                                                     "MiApp.Models"
+                                                 ],
+                         "publishExecuted":  false,
+                         "manualValidationApproved":  false
+                     }
+}

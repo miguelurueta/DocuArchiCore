@@ -271,18 +271,23 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build | none | Pruebas de autorización, causa y compatibilidad; sin desplegar el intermedio |
-| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Claims, DI y contrato HTTP Production; conjunto Services/API coherente |
-| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services + DocuArchi.Api | Reconstrucción del conjunto, E2E-01..05 reales y revisiones ERR/LEG/DOC vigentes |
+| 1 | MiApp.Repository | implementation | repo_build | none | Alta, proyección Contexto y persistencia aislada verificadas |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Autorización, causa y huella compatibles con Repository; conjunto sin desplegar el intermedio |
+| 3 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Claims, DI y contrato HTTP Production; conjunto Services/API coherente |
+| 4 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Repository + MiApp.Services + DocuArchi.Api | Reconstrucción del conjunto, E2E reales, correlación manual y revisión ERR/LEG/DOC |
 
 La secuencia conserva el contrato HTTP externo y exige despliegue conjunto de Services/API; no afirma compatibilidad binaria entre versiones internas cruzadas. No se introduce puente ni migración de datos. Los repos satélite permanecen sin PR hasta tener un diff real; consultar la distinción entre planificación y estado operativo en sync.md.
 
 ## Ajuste vigente de Radicación — D-08
 
-Regla explícita del usuario posterior al contraste legacy: en nuevas altas ID_REMIT_DEST_INT y propietario se inicializan con el mismo destinatario B; Q07 conserva al autor A. MiApp.Repository incorpora un diff productivo focal en RegistroSolicitudRespuestaBuilder, sin contrato nuevo ni escritura adicional. La regla de autorización continúa por responsable/asignación. Esta sección sustituye las exclusiones originales del alta para ese único ajuste. El plan operativo persistido requiere reconciliación antes de publicar; no se reescribe dependencyResolution para atribuir una autorización inexistente.
+Regla explícita del usuario posterior al contraste legacy: en nuevas altas ID_REMIT_DEST_INT y propietario se inicializan con el mismo destinatario B; Q07 conserva al autor A. MiApp.Repository incorpora un diff productivo focal en RegistroSolicitudRespuestaBuilder, sin contrato nuevo ni escritura adicional. La regla de autorización continúa por responsable/asignación. Esta sección sustituye las exclusiones originales del alta para ese único ajuste. El usuario autorizó después corregir el plan operativo del mismo SCRUM; dependencyResolution original se conserva sin atribuir nuevas resoluciones.
 
 ## Lectura y referencia operativa — tareas 2.8/2.9
 
 Contexto proyecta `ID_REMIT_DEST_INT AS IdResponsable` y `ID_REMIT_DEST_INT AS IdPropietario`. La huella conserva la propiedad IdPropietario y su posición/tipo dentro del contexto v1, usando `(int?)contexto.IdResponsable` como valor. Los otros 12 campos mantienen orden/tipos; no se serializa directamente el contexto recibido ni se lo modifica. Se mantiene contrato y referencia anterior para contextos ya coherentes. La sustitución no escribe la columna física. Pruebas y evidencia: Evidencias/11-Pruebas-Proyeccion.json de la carpeta técnica Gestión/Preparación SCRUM-499.
 
-El conjunto actualizado requiere Repository -> Services -> API -> integración Core. Repository tiene los dos ajustes focales de D-08; Models y DTOs conservan sus contratos. Esta secuencia sustituye la integración prevista antes de D-08 y exige reconstruir/desplegar el conjunto revisado. La matriz operativa inicial se conserva en sync.md y requiere resolución por el procedimiento permitido antes de publicar.
+El conjunto actualizado requiere Repository -> Services -> API -> integración Core. Repository tiene los dos ajustes focales de D-08; Models y DTOs conservan sus contratos. Esta secuencia sustituye la integración prevista antes de D-08 y exige reconstruir/desplegar el conjunto revisado. La matriz operativa inicial se conserva en evidence/plan-inicial; sync.md contiene la corrección autorizada del mismo ticket, comprobada con las funciones vigentes del publicador.
+
+## Corrección operativa autorizada del mismo SCRUM
+
+El usuario decidió corregir SCRUM-499, sin crear otro ticket. Revisión 1: estado/sync coincidentes con Repository, Services y API implementation_required; dependencias y PR Plan alineados. El plan inicial íntegro se conserva en evidence/plan-inicial/ y la autorización/deltas en evidence/scope-correction.json. Esta sección sustituye las instrucciones anteriores de mantener inalterada la clasificación inicial; no sustituye las pruebas ni la aprobación pendientes.

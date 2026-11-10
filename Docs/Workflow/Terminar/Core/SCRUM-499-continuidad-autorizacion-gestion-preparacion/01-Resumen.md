@@ -12,7 +12,7 @@ Antecedentes: [SCRUM-418](../SCRUM-418-terminar-tarea-completar-gestion/01-Resum
 - E2E-01..05 pasaron con API completa Production, MySQL real aislado y cinco logins sintéticos reales: entrega A a B, acceso de B, rechazo A/C, caso coincidente, repetición/replay y negativos. Evidencias/04-E2E-Real.json registra HTTP, correlación, snapshots y hashes.
 - La validación documental local vigente contrasta 100 símbolos, cuatro diagramas y tres casos de uso; no certifica cobertura UI ni comportamiento fuera del alcance.
 
-El usuario reportó que la prueba manual sigue fallando. La validación del recorrido manual está pendiente de correlacionar petición, sesión y entorno; la E2E aislada conserva su PASS dentro de su alcance. La revisión arquitectónica se reabrió y la publicación permanece pendiente. La publicación depende además del estado operativo de orquestación: su declaración inicial de Services/API como traceability_only debe resolverse mediante el flujo permitido; no se transforma en autorización de PR por tener pruebas aprobadas. El archivo y cierre requieren los merges correspondientes.
+El usuario reportó que la prueba manual sigue fallando. La validación del recorrido manual está pendiente de correlacionar petición, sesión y entorno; la E2E aislada conserva su PASS dentro de su alcance. La revisión arquitectónica se reabrió y la publicación permanece pendiente. El usuario autorizó corregir el plan dentro de SCRUM-499: Repository, Services y API figuran ahora como implementación, con snapshot inicial y revisión trazable. Este ajuste no aprueba la prueba manual ni la publicación. El archivo y cierre requieren los merges correspondientes.
 
 ## Entregables
 
