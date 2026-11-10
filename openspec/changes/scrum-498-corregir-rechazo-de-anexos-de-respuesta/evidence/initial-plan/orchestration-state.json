@@ -1,0 +1,286 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-498",
+    "changeName":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+    "phase":  "planning",
+    "flowRunId":  "dfc2c247a10c4a04b62c6f623d9cea12",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-11-10T20:12:50.8159804Z",
+    "updatedAtUtc":  "2026-11-10T20:12:50.8159804Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "planned"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "todo"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-10T20:12:50.7558767Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

@@ -1,0 +1,77 @@
+{
+  "issueKey": "SCRUM-498",
+  "phase": 4,
+  "status": "completed",
+  "recordedAtUtc": "2026-11-10T20:57:21.115Z",
+  "production": {
+    "repo": "MiApp.Services",
+    "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+    "baseCommit": "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+    "path": "Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs",
+    "sha256": "aa5d52ccfb4249b72fb36e84feaf0b613f70804d259ebada87747b667afc22f4",
+    "testedWorkingTree": true,
+    "committed": false
+  },
+  "changes": [
+    "EstadoRespuesta=0 es admisible con padre e ID válidos y aprobación no negativa o null.",
+    "Padre ausente, ID no positivo, estado negativo y aprobación negativa conservan sus rechazos.",
+    "Detalle de estado negativo no infiere anulación; aprobación restrictiva se describe incluso con estado null o 0.",
+    "ValidateParent conserva su firma pública; auxiliar privado DescribirRestriccionDelPadre y XML útil en tres miembros afectados."
+  ],
+  "tests": {
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~StorageAnexoRespuestaValidatorTests|FullyQualifiedName~StorageTransactionCoordinatorAnexoRespuestaTests|FullyQualifiedName~StorageAnexoRespuestaErrorTests\" --logger \"trx;LogFileName=fase4-focal.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+    "before": {
+      "total": 16,
+      "passed": 10,
+      "failed": 6,
+      "artifact": ".tmp/scrum498-tests/estado-inicial-before.trx",
+      "sha256": "36a682c442269cdf2f1929faa16c9cca09ad55bc4fbd053f9d58d466080593f2"
+    },
+    "after": {
+      "total": 60,
+      "passed": 60,
+      "failed": 0,
+      "skipped": 0,
+      "artifact": ".tmp/scrum498-tests/fase4-focal.trx",
+      "sha256": "d6189d74d70275be053a872bee07c970a1eeef1f11e15d6f63f4efb471ce5e0f"
+    },
+    "previouslyFailingCasesNowPassed": [
+      "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.AlmacenarAnexo_DebeInsertarUnaRelacionAntesDelCommit_SinAlterarElPadre(estadoRespuesta: 0, estadoAprobacion: 0)",
+      "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.AlmacenarAnexo_DebeInsertarUnaRelacionAntesDelCommit_SinAlterarElPadre(estadoRespuesta: 0, estadoAprobacion: null)",
+      "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.AlmacenarAnexo_DebeInsertarUnaRelacionAntesDelCommit_SinAlterarElPadre(estadoRespuesta: 0, estadoAprobacion: 7)",
+      "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaValidatorTests.ValidarPadre_DebeAdmitirPreparacionYConservarEstadosCompatibles(estadoRespuesta: 0, estadoAprobacion: 7)",
+      "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaValidatorTests.ValidarPadre_DebeAdmitirPreparacionYConservarEstadosCompatibles(estadoRespuesta: 0, estadoAprobacion: null)",
+      "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaValidatorTests.ValidarPadre_DebeAdmitirPreparacionYConservarEstadosCompatibles(estadoRespuesta: 0, estadoAprobacion: 0)"
+    ],
+    "testSources": [
+      {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaValidatorTests.cs",
+        "sha256": "45923bb409ec27bf58fd79a45cee05b29717db0d86ac3ed38766a5167916b556"
+      },
+      {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+        "sha256": "1d413d3ef41cde720e2aa9aa7ac9010b95b2a70b5c56fe9f9e9070218e8c3e55"
+      },
+      {
+        "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaErrorTests.cs",
+        "sha256": "8dd290be14059eb06c35db2dbb37457ca5b4aed28d0e5b3eed849629bb3c5c4e"
+      }
+    ]
+  },
+  "readability": {
+    "status": "passed",
+    "members": 3,
+    "findings": 0,
+    "evidence": "02-Legibilidad-Fase4.json"
+  },
+  "scopeLimits": [
+    "Las transacciones de esta fase se verifican con interfaces simuladas y el validador real; no son E2E.",
+    "Las cinco E2E Production, MySQL, disco y contrato HTTP serializado siguen pendientes en fase 6.",
+    "Sin cambios de status HTTP, catálogo, DTO, DI, Repository o React.",
+    "Sin carga ni escritura sobre el incidente original; sin publicación ni despliegue."
+  ],
+  "nextPhase": {
+    "number": 5,
+    "title": "Documentación técnica"
+  }
+}

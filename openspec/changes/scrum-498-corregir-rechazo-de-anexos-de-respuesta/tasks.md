@@ -1,61 +1,131 @@
-## 1. Discovery
+# Plan por fases — SCRUM-498
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-498 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Cada fase tiene su objetivo y criterio de cierre. Las tareas mantienen área, trazabilidad D/RQ, complejidad y verificación. Las fases de documentación y pruebas pueden prepararse antes del FIX; su cierre requiere validar el código final.
 
-## 2. Validacion Arquitectonica Inicial
+## Vista general
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+| Fase | Propósito | Estado actual |
+|---|---|---|
+| 1 | Descubrimiento | Completado |
+| 2 | Validación arquitectónica inicial | Análisis inicial completado |
+| 3 | Refinamiento y especificación | Refinado |
+| 4 | Implementación por repositorio | Completada; 60 pruebas focales y LEG verificados |
+| 5 | Documentación técnica | Completada; 61 símbolos, 4 casos y 4 diagramas validados |
+| 6 | Pruebas y E2E reales | Reproducción y fixtures ajustados; integración, HTTP Production y E2E pendientes |
+| 7 | Revisión arquitectónica antes de publicar | Pendiente |
+| 8 | Publicación y entrega local | Pendiente |
 
-## 3. Especificacion
+La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis reprodujeron el rechazo de estado 0. Ese resultado acredita el defecto, no la corrección ni las E2E reales. La fase 4 ya corrigió el validador: 60 pruebas focales pasan. Las E2E reales y la revisión final permanecen pendientes.
 
-- [ ] 3.1 Completar specs/jira-scrum-498/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+## 1. Descubrimiento
 
-## 4. Implementacion Por Repo
+**Objetivo:** Identificar causa, consumidores, antecedentes y recorrido reutilizable.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+**Criterio de cierre:** Bases y cambios locales registrados; recorrido moderno y legacy contrastados e inventario E2E disponible.
 
-## 5. Documentacion Tecnica
+- [x] 1.1 [S] Registrar bases y cambios locales antes de editar. Área/archivos: `evidence/baseline-repositories.json`. Origen: D-09, RQ-10. Verificación: SHAs reales y tres archivos API preexistentes identificados.
+- [x] 1.2 [M] Contrastar elegibilidad y consumidores modernos con las cuatro funciones legacy. Área/archivos: `refinement.md y evidencia de descubrimiento`. Origen: D-01/D-02/D-04, RQ-01/RQ-02/RQ-08. Verificación: Condición <=0 y ausencia de precondición de formalización identificadas, sin ejecutar incidente.
+- [x] 1.3 [S] Inventariar E2E y seleccionar recorrido reutilizable. Área/archivos: `Tools/e2e-agent y evidence/e2e-inventory.json`. Origen: D-06, RQ-07/RQ-08. Verificación: Inventario ejecutado y decisión de fixture aislado registrada.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+## 2. Validación arquitectónica inicial
 
-## 6. Pruebas
+**Objetivo:** Delimitar responsabilidades, compatibilidad y normas antes de modificar producción.
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+**Criterio de cierre:** Traspaso de Services definido y discrepancia HTTP H-01 caracterizada estáticamente; validación HTTP ejecutada pendiente en fase 6.
 
-## 7. Revision Arquitectonica Antes De Publish
+- [x] 2.1 [S] Preparar traspaso explícito de Services con normas y commits revisados. Área/archivos: `evidence/handoff-services.md`. Origen: D-08/D-09, RQ-09/RQ-10. Verificación: Enlaces LEG/ERR/DOC y estándar, alcance mínimo y fuentes/base reales.
+- [x] 2.2 [S] Caracterizar estáticamente la resolución HTTP y el contrato diagnóstico actual. Área/archivos: `Controller, UseCase y fábricas existentes`. Origen: D-05, RQ-05/RQ-06. Verificación: H-01 distingue catálogo de anexos de resolución efectiva y no cambia status.
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+## 3. Refinamiento y especificación
 
-## 8. Publicacion
+**Objetivo:** Convertir el ticket en decisiones, escenarios y tareas ejecutables.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+**Criterio de cierre:** D-01..D-10 y RQ-01..RQ-10 trazables, impacto Services/Core coherente y validación OpenSpec estricta correcta.
+
+- [x] 3.1 [M] Consolidar el refinamiento y los escenarios verificables del ticket. Área/archivos: `proposal.md`, `refinement.md`, `design.md` y `specs/jira-scrum-498/spec.md`. Origen: D-01..D-10, RQ-01..RQ-10. Verificación: diez decisiones y diez requisitos concretos, con matriz de estados y validación OpenSpec estricta correcta.
+- [x] 3.2 [S] Corregir el impacto operativo conforme al alcance real. Área/archivos: `orchestration-state.json`, `sync.md` y `evidence/initial-plan/`. Origen: D-09, RQ-10. Verificación: Services y Core requieren implementación, los demás repos mantienen contexto, se conserva flowRunId y queda preservado el plan inicial.
+
+## 4. Implementación por repositorio
+
+**Objetivo:** Corregir la elegibilidad y su detalle en Services.
+
+**Criterio de cierre:** Estado 0 aceptado, restricciones independientes conservadas, XML y compatibilidad de ValidateParent revisables.
+
+- [x] 4.1 [S] Permitir estado 0 preservando los otros predicados. Área/archivos: `MiApp.Services/.../Validation/StorageAnexoRespuestaValidator.cs:ValidateParent`. Origen: D-01/D-02, RQ-01/RQ-02. Verificación: La matriz pasa sin debilitar ID, padre o aprobación negativa.
+- [x] 4.2 [S] Describir restricciones reales sin llamar inactivo al estado inicial. Área/archivos: `StorageAnexoRespuestaValidator.cs:DescribirRestriccionDelPadre`. Origen: D-03, RQ-04. Verificación: Rechazos por aprobación y estado negativos tienen detalle controlado preciso.
+- [x] 4.3 [S] Documentar XML y justificar la firma pública compatible. Área/archivos: `StorageAnexoRespuestaValidator.cs interfaz y métodos afectados`. Origen: D-03/D-08, RQ-09. Verificación: XML exacto y excepción ValidateParent ligada a su consumidor, sin renombrado histórico general.
+
+## 5. Documentación técnica
+
+**Objetivo:** Documentar SCRUM-498 y mantener sus antecedentes por separado.
+
+**Criterio de cierre:** Documentos propios, enlaces históricos, inventario, casos y cuatro diagramas completos.
+
+- [x] 5.1 [M] Documentar implementación, funciones y contrato en carpeta propia. Área/archivos: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial`. Origen: D-08, RQ-09. Verificación: Archivos técnicos requeridos, matriz, límites HTTP y consumidores corresponden al código.
+- [x] 5.2 [S] Enlazar la corrección desde documentación previa preservando historia. Área/archivos: `Documentos SCRUM-250 y antecedentes SCRUM-330`. Origen: D-08, RQ-09. Verificación: Fuentes previas localizadas y enlazadas; evidencia propia separada.
+- [x] 5.3 [M] Crear inventario, casos y cuatro diagramas con contrato local. Área/archivos: `documentation-local.json y diagram-contract.json de SCRUM-498`. Origen: D-08, RQ-09. Verificación: Símbolos y firmas reales; estados distinguen existencia, preparación y elegibilidad.
+
+## 6. Pruebas y E2E reales
+
+**Objetivo:** Demostrar corrección, compatibilidad, atomicidad y persistencia real.
+
+**Criterio de cierre:** Regresiones y HTTP Production correctos; E2E-01..05 ejecutadas en recursos propios con snapshots, comprobación física y limpieza acreditados.
+
+### Reproducción previa a la corrección
+
+- [x] 6.1 [M] Agregar matriz focal de elegibilidad inicial y demostrar el fallo previo. Área/archivos: `StorageAnexoRespuestaValidatorTests.cs`. Origen: D-01/D-02, RQ-01/RQ-02. Verificación: 0/null, 0/0 y 0/positivo fallan por la condición antigua; controles independientes definidos.
+- [x] 6.2 [M] Agregar prueba de inserción y commit para estado inicial. Área/archivos: `StorageTransactionCoordinatorAnexoRespuestaTests.cs`. Origen: D-04, RQ-03. Verificación: Prueba previa falla; una inserción con misma conexión/transacción precede commit y no rollback.
+
+### Contrato, regresión e integración
+
+- [x] 6.3 [M] Caracterizar errores HTTP serializados en Production. Área/archivos: `AlmacenamientoDocumentalControllerTests.cs y pruebas de contrato`. Origen: D-05, RQ-05/RQ-06. Verificación: Captura real del host acredita status/cuerpo/requestId compatibles para rechazos y causa conocida/desconocida.
+- [x] 6.4 [M] Actualizar los fixtures antiguos que usan cero como rechazo. Área/archivos: `Pruebas Validator, Transaction y Error de AnexoRespuesta`. Origen: D-02/D-04, RQ-02/RQ-03/RQ-04. Verificación: Negativos emplean estados negativos; matriz y aserciones de duplicado/FK/rollback siguen pasando.
+- [x] 6.5 [M] Ejecutar regresión focal de StorageEngine y contrato. Área/archivos: `tests/TramiteDiasVencimiento.Tests`. Origen: D-04/D-05, RQ-03/RQ-05/RQ-06. Verificación: Resultados, comando, SHAs y skips diferenciados; payload sin AnexoRespuesta intacto.
+- [ ] 6.6 [M] Comprobar transacción de anexos con MySQL aislado real. Área/archivos: `StorageAnexoRespuestaMySqlIntegrationTests.cs o arnés propio reutilizado`. Origen: D-04/D-06, RQ-03/RQ-07. Verificación: Padre inicial bloqueado y relación real persisten una vez; fallos no dejan escrituras parciales.
+
+### E2E reales aisladas y limpieza
+
+- [ ] 6.7 [M] Preparar API Production, MySQL y disco propios con autenticación. Área/archivos: `Arnés SCRUM-498 sobre helpers existentes`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: Checkpoint local-delivery development verificado antes de arrancar la API; propiedad, alias, rutas y PDF sintéticos comprobados antes de escribir; trámite TUTELAS/Fallo o equivalente explícito.
+- [ ] 6.8 [M] Enlazar upload temporal y almacenamiento completo en un runner propio. Área/archivos: `Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js`. Origen: D-06, RQ-07. Verificación: Runner usa init/chunk/status/complete/POST reales sin fixture del incidente ni dependencia de Docker.
+- [ ] 6.9 [M] Ejecutar E2E-01 con estado 0 y aprobación null. Área/archivos: `Runner y evidencia E2E-01`. Origen: D-06, RQ-07. Verificación: HTTP éxito, relación única, gabinete/inventario y archivo físico; padre conserva estado 0.
+- [ ] 6.10 [M] Ejecutar E2E-02 con estado 0 y aprobación 0. Área/archivos: `Runner y evidencia E2E-02`. Origen: D-06, RQ-07. Verificación: Otro fixture acredita persistencia completa sin alterar el padre para habilitar la carga.
+- [ ] 6.11 [M] Ejecutar E2E-03 con estado positivo compatible. Área/archivos: `Runner y evidencia E2E-03`. Origen: D-06, RQ-07. Verificación: El caso positivo previo conserva contrato y persistencia física/transaccional.
+- [ ] 6.12 [M] Ejecutar E2E-04 con estado 0 y aprobación negativa. Área/archivos: `Runner y evidencia E2E-04`. Origen: D-02/D-06, RQ-02/RQ-07. Verificación: Rechazo independiente con HTTP/código/requestId y snapshots sin restos transaccionales.
+- [ ] 6.13 [M] Ejecutar E2E-05 con padre inexistente. Área/archivos: `Runner y evidencia E2E-05`. Origen: D-06, RQ-07. Verificación: NOT_FOUND real, status observado y ausencia de gabinete/inventario/relación parciales.
+- [ ] 6.14 [S] Limpiar exclusivamente recursos propios después de validar persistencia. Área/archivos: `Arnés y evidencia de limpieza SCRUM-498`. Origen: D-06/D-07, RQ-07/RQ-08. Verificación: IDs/esquemas/rutas propios eliminados, resultados sanitizados conservados y API propia detenida.
+
+## 7. Revisión arquitectónica antes de publicar
+
+**Objetivo:** Comprobar código, contratos y documentación con evidencia vigente.
+
+**Criterio de cierre:** DOC/LEG/ERR y revisión final aprobados por fuentes, pruebas y hashes; sin E2E omitidas declaradas como PASS.
+
+- [ ] 7.1 [M] Ejecutar DOC-01..08 y corregir hallazgos. Área/archivos: `local-documentation.json y evidencia documental`. Origen: D-08, RQ-09. Verificación: PASS local vigente por hashes y revisión semántica sin tareas nuevas CI.
+- [ ] 7.2 [M] Inventariar y aceptar miembros afectados con LEG-01..08. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-03/D-08, RQ-09. Verificación: Validador -Verify acepta miembros, XML y excepción compatible por ID/hash.
+- [ ] 7.3 [M] Registrar compatibilidad y diagnóstico por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-05/D-08, RQ-05/RQ-06/RQ-09. Verificación: Ocho entradas apoyadas en código, pruebas HTTP Production, sanitización/correlación y resultados reales.
+- [ ] 7.4 [S] Cerrar revisión arquitectónica después de E2E y documentación. Área/archivos: `architecture-review.json`. Origen: D-08/D-10, RQ-07/RQ-09/RQ-10. Verificación: Revisión ligada al commit, sin bloqueantes ni E2E omitidas convertidas en PASS.
+
+## 8. Publicación y entrega local
+
+**Objetivo:** Publicar el conjunto coherente y comprobarlo en los repositorios locales.
+
+**Criterio de cierre:** Manifiesto y checkpoints de entrega verificados; PRs reales publicados con revisión vigente y estado remoto reconciliado.
+
+- [ ] 8.1 [M] Preparar manifiesto de siete commits y verificar entrega final. Área/archivos: `build-manifest.json y checkpoint local-delivery`. Origen: D-09/D-10, RQ-10. Verificación: Referencias finales coherentes y recibo final verified en checkouts principales antes del cierre; el checkpoint development se exige en la preparación E2E de fase 6.
+- [ ] 8.2 [S] Publicar diffs reales de Services y Core con revisión vigente. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-09/D-10, RQ-10. Verificación: Solo repos de implementación, CI y estado remoto reconciliados sin PRs vacíos. <!-- opsxj:post-publish -->
+- [ ] 8.3 [S] Entregar evidencia, archivos y riesgos del cambio. Área/archivos: `Documentación SCRUM-498 y sync.md`. Origen: D-08/D-10, RQ-09/RQ-10. Verificación: Resultados distinguen implementación, pruebas, HTTP caracterizado y validación del incidente original. <!-- opsxj:post-publish -->
+
+## Evidencia y continuidad
+
+- Refinamiento: `refinement.md`; contrato: `specs/jira-scrum-498/spec.md`.
+- Bases: `evidence/baseline-repositories.json`; reproducción: `.tmp/scrum498-tests/estado-inicial-before.trx`.
+- El plan inicial del generador se conserva en `evidence/initial-plan/tasks.md`; la lista refinada anterior a esta organización está en `evidence/tasks-before-phase-layout.md`.
+- La numeración anterior y su correspondencia están en `evidence/phase-layout.json`.
+
+## Resultado de la fase 4
+
+Services modifica únicamente StorageAnexoRespuestaValidator.cs. Las seis reproducciones previamente fallidas ahora pasan dentro de 60 pruebas focales correctas; tres miembros cumplen LEG con excepción compatible documentada. Evidencia: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/01-Fase4-Implementacion.json`. La siguiente fase es documentación técnica; las pruebas HTTP Production, MySQL y E2E conservan su cierre independiente en fase 6.
+
+## Resultado de la fase 5
+
+Documentación propia contrastada con producción y consumidores; cuatro antecedentes de SCRUM-250 enlazados sin trasladar las evidencias de SCRUM-498. El control local pasó con 61 símbolos, cuatro casos y cuatro diagramas; hashes de contexto, producción y archivos API preexistentes verificados. Evidencia: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/05-Validacion-Documental-Fase5.json`. La siguiente fase es pruebas y E2E reales. La revisión DOC final de fase 7 permanece pendiente para incorporar los resultados de fase 6.

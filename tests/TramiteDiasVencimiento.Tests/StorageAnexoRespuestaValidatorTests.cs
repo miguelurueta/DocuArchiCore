@@ -101,8 +101,96 @@ namespace TramiteDiasVencimiento.Tests
         }
 
         [Theory]
+        [InlineData(0, null)]
+        [InlineData(0, 0)]
+        [InlineData(0, 7)]
+        [InlineData(null, null)]
+        [InlineData(null, 0)]
+        [InlineData(null, 7)]
+        [InlineData(1, null)]
+        [InlineData(1, 0)]
+        [InlineData(1, 7)]
+        public void ValidarPadre_DebeAdmitirPreparacionYConservarEstadosCompatibles(
+            int? estadoRespuesta, int? estadoAprobacion)
+        {
+            var parent = new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 55,
+                EstadoRespuesta = estadoRespuesta,
+                EstadoAprobacion = estadoAprobacion
+            };
+
+            Assert.Null(_validator.ValidateParent(parent));
+            Assert.Equal(estadoRespuesta, parent.EstadoRespuesta);
+            Assert.Equal(estadoAprobacion, parent.EstadoAprobacion);
+        }
+
+        [Theory]
+        [InlineData(-1, null)]
+        [InlineData(-1, 0)]
+        [InlineData(-1, 7)]
+        [InlineData(null, -1)]
+        [InlineData(0, -1)]
+        [InlineData(1, -1)]
+        public void ValidarPadre_DebeConservarRechazosPorRestriccionesIndependientes(
+            int? estadoRespuesta, int? estadoAprobacion)
+        {
+            var error = _validator.ValidateParent(new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 55,
+                EstadoRespuesta = estadoRespuesta,
+                EstadoAprobacion = estadoAprobacion
+            });
+
+            Assert.NotNull(error);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, error.Code);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void ValidarPadre_DebeDescribirLaAprobacionRestrictivaSinAtribuirInactividad(int? estadoRespuesta)
+        {
+            var error = _validator.ValidateParent(new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 55,
+                EstadoRespuesta = estadoRespuesta,
+                EstadoAprobacion = -1,
+                Radicado = "DATO-DOCUMENTAL-SINTETICO"
+            });
+
+            Assert.NotNull(error);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, error.Code);
+            Assert.Contains("estado de aprobacion que no permite anexos", error.Message);
+            Assert.DoesNotContain("inactiva", error.Message);
+            Assert.DoesNotContain("anulada", error.Message);
+            Assert.DoesNotContain("DATO-DOCUMENTAL-SINTETICO", error.Message);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData(0)]
+        [InlineData(7)]
+        public void ValidarPadre_DebeDescribirEstadoNegativoSinInferirAnulacion(int? estadoAprobacion)
+        {
+            var error = _validator.ValidateParent(new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 55,
+                EstadoRespuesta = -1,
+                EstadoAprobacion = estadoAprobacion
+            });
+
+            Assert.NotNull(error);
+            Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, error.Code);
+            Assert.Contains("El estado de la respuesta asociada no permite adjuntar documentos.", error.Message);
+            Assert.DoesNotContain("anulada", error.Message);
+        }
+
+        [Theory]
         [InlineData(0, 1, 1)]
-        [InlineData(1, 0, 1)]
+        [InlineData(-1, 1, 1)]
+        [InlineData(1, -1, 1)]
         [InlineData(1, 1, -1)]
         public void ValidateParent_ShouldReturnInactive_WhenParentStateIsNotEligible(
             long idRespuestaRadicado,

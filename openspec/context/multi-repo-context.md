@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-10 12:43:44 -05:00
+- Generated: 2026-11-10 15:18:10 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
-- Last commit: d1042af | 2026-11-10
+- Branch: main
+- Last commit: e75ed6e | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
-- Last commit: 5d225032 | 2026-11-10
+- Branch: scrum-498-corregir-rechazo-de-anexos-de-respuesta
+- Last commit: 4fa58c88 | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -340,8 +340,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
-- Last commit: 71c3d8a | 2026-11-10
+- Branch: main
+- Last commit: b70da77 | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -354,8 +354,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
-- Last commit: ce6cb5f | 2026-11-10
+- Branch: main
+- Last commit: fd3883e | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

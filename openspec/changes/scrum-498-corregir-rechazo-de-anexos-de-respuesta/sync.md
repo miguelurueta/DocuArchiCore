@@ -17,7 +17,7 @@ Use this template at the start of each Jira ticket (`SCRUM-498`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | D-01..03: corregir elegibilidad inicial y detalle del validador | pending | n/a | pending | todo |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
@@ -52,3 +52,7 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+## Refinamiento vigente SCRUM-498
+
+Decisiones D-01..10 y RQ-01..10. Services requiere implementación y Core integra pruebas, E2E y evidencia. API/Repository/Models/DTOs son contexto sin cambios productivos ni PRs vacíos. Estado/sync iniciales se conservan en evidence/initial-plan. Secuencia Services -> Core; no se atribuyen PRs satélite o merges inexistentes. H-01 (HTTP) se caracteriza sin reparar status. Entrega local development/final obligatoria.

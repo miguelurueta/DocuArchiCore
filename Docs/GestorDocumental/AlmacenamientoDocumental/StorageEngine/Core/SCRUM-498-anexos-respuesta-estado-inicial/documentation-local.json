@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "include": [
+        "Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs"
+      ],
+      "exclude": [],
+      "context": [
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorCatalog.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorDescriptor.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorCatalog.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorDescriptor.cs"
+      ],
+      "references": [
+        "bin/Debug/net10.0/MiApp.Models.dll",
+        "bin/Debug/net10.0/MiApp.DTOs.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq",
+        "System.Threading",
+        "System.Threading.Tasks"
+      ]
+    },
+    {
+      "name": "MiApp.Models",
+      "include": [
+        "Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaParentValidationRow.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaSchemaColumnRow.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Input/StorageAnexoRespuestaInputModel.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageError.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Enums/StoragePhase.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        "bin/Debug/net10.0/MiApp.Models.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic"
+      ]
+    }
+  ],
+  "contract": "diagram-contract.json",
+  "inventory": "04-Funciones.md",
+  "useCaseDocument": "02-Modelo-De-Requerimientos.md",
+  "requiredUseCases": [
+    "UC-ANEXO-01",
+    "UC-ANEXO-02",
+    "UC-ANEXO-03",
+    "UC-ANEXO-04"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Cambios-Tecnicos.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Traspaso-Repos.md",
+    "04-Funciones.md",
+    "05-Pruebas.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "08-Validacion-Documentacion.md"
+  ],
+  "requiredDiagrams": [],
+  "scopeExplanation": "Inventario completo de los dos archivos Services y cinco archivos Models incluidos; catálogos/fábrica genérica son contexto semántico. HTTP, coordinador, repositorio y React se contrastan manualmente con hashes en evidencia 03, sin declarar auditoría Roslyn integral de esos componentes."
+}

@@ -39,6 +39,49 @@ namespace TramiteDiasVencimiento.Tests
 {
     public sealed class StorageTransactionCoordinatorAnexoRespuestaTests
     {
+        [Theory]
+        [InlineData(0, null)]
+        [InlineData(0, 0)]
+        [InlineData(0, 7)]
+        [InlineData(null, 0)]
+        [InlineData(1, null)]
+        [InlineData(1, 0)]
+        [InlineData(1, 7)]
+        public async Task AlmacenarAnexo_DebeInsertarUnaRelacionAntesDelCommit_SinAlterarElPadre(
+            int? estadoRespuesta, int? estadoAprobacion)
+        {
+            var fixture = BuildFixture();
+            var parent = new StorageAnexoRespuestaParentValidationRow
+            {
+                IdRespuestaRadicado = 777,
+                EstadoRespuesta = estadoRespuesta,
+                EstadoAprobacion = estadoAprobacion
+            };
+            fixture.AnexoRepository
+                .Setup(x => x.ValidateRespuestaRadicadoAsync(777, fixture.Connection.Object, fixture.Transaction.Object))
+                .ReturnsAsync(parent);
+            var events = new List<string>();
+            fixture.AnexoRepository
+                .Setup(x => x.InsertAnexoRespuestaAsync(777, 16170, "Contabil", "documento-usuario.pdf",
+                    fixture.Connection.Object, fixture.Transaction.Object, "usr"))
+                .Callback(() => events.Add("insert"))
+                .ReturnsAsync(99);
+            fixture.Transaction.Setup(x => x.Commit()).Callback(() => events.Add("commit"));
+
+            var result = await fixture.Coordinator.ExecuteAsync(BuildContext(ValidAnexo()), BuildReservation());
+
+            Assert.True(result.Success);
+            Assert.True(result.AnexoRespuestaMutationReport!.AnexoRespuestaCreated);
+            Assert.Equal(99, result.AnexoRespuestaMutationReport.IdAnexoRespuesta);
+            Assert.Equal(new[] { "insert", "commit" }, events);
+            Assert.Equal(estadoRespuesta, parent.EstadoRespuesta);
+            Assert.Equal(estadoAprobacion, parent.EstadoAprobacion);
+            fixture.AnexoRepository.Verify(x => x.InsertAnexoRespuestaAsync(777, 16170, "Contabil", "documento-usuario.pdf",
+                fixture.Connection.Object, fixture.Transaction.Object, "usr"), Times.Once);
+            fixture.Transaction.Verify(x => x.Commit(), Times.Once);
+            fixture.Transaction.Verify(x => x.Rollback(), Times.Never);
+        }
+
         [Fact]
         public async Task ExecuteAsync_ShouldInsertAnexoRespuestaBeforeCommit_WhenMetadataIsValid()
         {
@@ -148,7 +191,7 @@ namespace TramiteDiasVencimiento.Tests
                 .ReturnsAsync(new StorageAnexoRespuestaParentValidationRow
                 {
                     IdRespuestaRadicado = 777,
-                    EstadoRespuesta = 0,
+                    EstadoRespuesta = -1,
                     EstadoAprobacion = 0
                 });
 
@@ -157,7 +200,7 @@ namespace TramiteDiasVencimiento.Tests
 
             Assert.Equal(StorageAnexoRespuestaErrorCatalog.Inactive, exception.Data["StorageAnexoRespuestaErrorCode"]);
             Assert.Equal(
-                "No se puede subir el anexo porque la respuesta asociada no permite anexos: La respuesta asociada esta inactiva o anulada. Verifica que la respuesta este activa antes de adjuntar documentos.",
+                "No se puede subir el anexo porque la respuesta asociada no permite anexos: El estado de la respuesta asociada no permite adjuntar documentos.",
                 exception.Message);
             fixture.Transaction.Verify(x => x.Rollback(), Times.Once);
             fixture.Transaction.Verify(x => x.Commit(), Times.Never);
