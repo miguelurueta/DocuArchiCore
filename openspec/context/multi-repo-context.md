@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-07 10:18:56 -05:00
+- Generated: 2026-11-10 10:24:45 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -10,8 +10,8 @@
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-- Branch: main
-- Last commit: e4966c4 | 2026-10-28
+- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
+- Last commit: d1042af | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchi.Api.git
 - Build artifacts:
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-490-be-01-corregir-el-contexto-documental-de
-- Last commit: 1bbe9edc | 2026-11-07
+- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
+- Last commit: 8a2291ed | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -313,8 +313,8 @@
 ### MiApp.DTOs
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-- Branch: scrum-430-agente-redactor-respuesta-integracion
-- Last commit: 373868c | 2026-10-27
+- Branch: main
+- Last commit: e954ae7 | 2026-11-07
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.DTOs.git
 - Build artifacts:
@@ -328,7 +328,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
 - Branch: main
-- Last commit: e4cc4bc | 2026-10-28
+- Last commit: 4bf5fd2 | 2026-11-06
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Models.git
 - Build artifacts:
@@ -340,8 +340,8 @@
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-- Branch: scrum-485-radicacion-coreecion-propietario-workflo
-- Last commit: 4976ad4 | 2026-10-30
+- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
+- Last commit: 71c3d8a | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -354,8 +354,8 @@
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-- Branch: scrum-485-radicacion-coreecion-propietario-workflo
-- Last commit: 2577b98 | 2026-10-30
+- Branch: scrum-499-corregir-continuidad-de-autorizacion-del
+- Last commit: ce6cb5f | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

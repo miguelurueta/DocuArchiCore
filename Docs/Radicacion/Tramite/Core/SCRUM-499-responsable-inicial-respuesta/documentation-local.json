@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "name": "MiApp.Repository",
+      "include": [
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs"
+      ],
+      "exclude": [],
+      "context": [],
+      "references": [
+        ".tmp/scrum499-doc-references/MiApp.DTOs.dll",
+        ".tmp/scrum499-doc-references/MiApp.Models.dll"
+      ],
+      "globalUsings": [
+        "System",
+        "System.Collections.Generic",
+        "System.Linq"
+      ]
+    }
+  ],
+  "contract": "diagram-contract.json",
+  "inventory": "04-Funciones.md",
+  "useCaseDocument": "02-Modelo-De-Requerimientos.md",
+  "requiredUseCases": [
+    "UC-ALTA-01"
+  ],
+  "requiredDocuments": [
+    "01-Resumen.md",
+    "02-Cambios-Tecnicos.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Traspaso-Repos.md",
+    "04-Funciones.md",
+    "05-Pruebas.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md"
+  ],
+  "requiredDiagrams": []
+}

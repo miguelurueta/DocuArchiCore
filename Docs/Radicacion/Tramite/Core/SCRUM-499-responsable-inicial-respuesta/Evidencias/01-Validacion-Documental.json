@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-10T14:05:36.055Z",
+  "fingerprint": "6e9e5c70ffae5a0b643587603fb75ae891848dbfd9c543af0c3b6f6cd9dd7535",
+  "sourceDigest": "5cedf8b101e989d1e39b51bee05ff3eec78177f67051b50c3bef45a17deb71fe",
+  "cached": false,
+  "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/documentation-local.json --repo-map .tmp/scrum499-tests/radicacion-documentation-map.json --report .tmp/scrum499-tests/radicacion-documentation-report.json",
+  "reviewEnvironment": "Clean local review copies with reviewed sources overlaid; source hashes compared with actual primary checkouts.",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Repository",
+      "head": "bd0747f1ab29bd1ffa511ffee79d723974fb982a"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Repository",
+      "sources": [
+        "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "sourceHashes": [
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4"
+    }
+  ],
+  "symbols": 18,
+  "diagrams": 4,
+  "useCases": 1,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.DTOs.dll",
+      "sha256": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/01-Resumen.md",
+      "sha256": "cadd31accb92d974c669f8d1cdb262f1949d432618fbc7a12c0c679545a3c70d"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/02-Cambios-Tecnicos.md",
+      "sha256": "79499bf4d3f84eab51a066b2f246b0fdf171050c5ac5aa4f42008fb27348890d"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/02-Modelo-De-Requerimientos.md",
+      "sha256": "261bbb0b1501fb221ca6007ab115d478caba03388dddf737672ea8ef76e78acd"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/03-Traspaso-Repos.md",
+      "sha256": "014d053a0bca0fb8c0cea5cc84b89835a6968476b0a6dec69a65f14d709d3425"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/04-Funciones.md",
+      "sha256": "d41260b22b8114c0d42f64be4f749a37a709ec640f948f30874f2217e0e55888"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/05-Contratos-Api.md",
+      "sha256": "1bd9c1fdaf3e04cee5cc2c2708d65af00a4c9053585356ead90fd890f4c4fe42"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/05-Pruebas.md",
+      "sha256": "ec8922b9e452b77805f4669eee7ab7dbf1105ca577b68c20d0c93500f431e1d9"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/06-Documento-Tecnico-Frontend.md",
+      "sha256": "9351fc8931277403b1ce7944788b4cc1703b388df8ab2c37dabbb24017624262"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/diagram-contract.json",
+      "sha256": "0e0e685cb87afee92c29020f856cd06b21639615c338d6f5c997a721aaf666e7"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "3561766c7fdef46547c9b991f149740a9387c5db9dbf0cb7e91f3da1c71146ae"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/Diagramas/02-Secuencia.md",
+      "sha256": "84bcba71aa62895e0be8731239327947079080a116ed2f0f57bdbab095df4520"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/Diagramas/03-Estados.md",
+      "sha256": "84b7764798ff8e22a7f96fd0d0865ccca1b3f1af4e5d668ba049069bcaa692f8"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/Diagramas/04-Clases.md",
+      "sha256": "1e34bdac62390234a937e7388eda0c920c36447e469b55eb8dcc9a5bc03a0dea"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-499-responsable-inicial-respuesta/documentation-local.json",
+      "sha256": "d27065700fa6b0228f3d73f09dc3e0a19bc20f520f45dbbc64fc1dfa90cc8ea7"
+    },
+    {
+      "path": "Tools/documentation-tests/package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "Tools/documentation-tests/source-contract/Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "Tools/documentation-tests/source-contract/SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-diagrams.mjs",
+      "sha256": "750746f3603ee64e92f09af797d7f2e0bb62971fd6efdb81a1b15d2223676762"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-local.mjs",
+      "sha256": "fe6072f6db249868949a2ac05fb7b5db2ed84ac8ae395dc3cca577efd6a88139"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ]
+}

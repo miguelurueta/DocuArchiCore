@@ -1,0 +1,115 @@
+{
+  "issueKey": "SCRUM-499",
+  "capturedAtUtc": "2026-11-10T13:26:35.378Z",
+  "mode": "read_only",
+  "scope": "Existing incident rows; no endpoint, write, termination or repair executed.",
+  "management": [
+    [
+      {
+        "ID_RESPUESTA_RADICADO": 636,
+        "RADICADO": "2500456700023",
+        "ID_REMIT_DEST_INT": 144,
+        "id_usuario_gestion_propietario": 144,
+        "ID_AREA": 45,
+        "ID_TAREA_WF": 924,
+        "ID_RUTA_WF": 9,
+        "ESTADO_RESPUESTA": 0
+      },
+      {
+        "ID_RESPUESTA_RADICADO": 758,
+        "RADICADO": "2600456700139",
+        "ID_REMIT_DEST_INT": 144,
+        "id_usuario_gestion_propietario": 144,
+        "ID_AREA": 45,
+        "ID_TAREA_WF": 1124,
+        "ID_RUTA_WF": 9,
+        "ESTADO_RESPUESTA": 0
+      }
+    ],
+    [
+      {
+        "id_Remit_Dest_Int": 141,
+        "Areas_Dep_Radicacion_id_Areas_Dep": 46,
+        "Empresa_Gestion_Documental_id_empresa": 2,
+        "Estado_Usuario": 1,
+        "estado_usuario_para_gestion_respuesta": 1
+      },
+      {
+        "id_Remit_Dest_Int": 144,
+        "Areas_Dep_Radicacion_id_Areas_Dep": 45,
+        "Empresa_Gestion_Documental_id_empresa": 2,
+        "Estado_Usuario": 1,
+        "estado_usuario_para_gestion_respuesta": 1
+      }
+    ]
+  ],
+  "workflow": [
+    [
+      {
+        "idU_suario": 135,
+        "Relacion_Gestion": 144,
+        "ESTADO_USUARIO": 1
+      },
+      {
+        "idU_suario": 137,
+        "Relacion_Gestion": 141,
+        "ESTADO_USUARIO": 1
+      }
+    ],
+    [
+      {
+        "id_Estado": 2424,
+        "Inicio_Tareas_Workflow_id_Tarea": 924,
+        "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+        "Id_Usuario": 137,
+        "Id_Actividad": 91,
+        "Estado_Tarea": 0,
+        "Fecha_Fin": "2025-02-25 08:25:49.000000"
+      },
+      {
+        "id_Estado": 2425,
+        "Inicio_Tareas_Workflow_id_Tarea": 924,
+        "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+        "Id_Usuario": 135,
+        "Id_Actividad": 115,
+        "Estado_Tarea": 0,
+        "Fecha_Fin": null
+      },
+      {
+        "id_Estado": 2812,
+        "Inicio_Tareas_Workflow_id_Tarea": 1124,
+        "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+        "Id_Usuario": 137,
+        "Id_Actividad": 91,
+        "Estado_Tarea": 0,
+        "Fecha_Fin": "2026-11-09 07:54:49.000000"
+      },
+      {
+        "id_Estado": 2824,
+        "Inicio_Tareas_Workflow_id_Tarea": 1124,
+        "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+        "Id_Usuario": 135,
+        "Id_Actividad": 115,
+        "Estado_Tarea": 0,
+        "Fecha_Fin": null
+      }
+    ]
+  ],
+  "status": "read_completed",
+  "environmentScope": "Local configured DA/WF aliases; not yet matched to the browser request reported by the user.",
+  "manualOutcome": {
+    "status": "user_reported_persists",
+    "reproducedWithSameSession": false,
+    "requestId": null,
+    "httpStatus": null,
+    "actor": null,
+    "required": "URL/environment, radicado and failing response/requestId; authenticated actor must be identified without exposing JWT."
+  },
+  "observations": [
+    "Response 758 now has historical owner=144 and operational responsible=144; the original documented snapshot had owner=141. No write was executed by this diagnostic.",
+    "Response 758 has area=45, task=1124, route=9; user 144 is active/enabled in company=2 and area=45; Workflow user 135 relates to management 144 and owns the single active state read for task1124.",
+    "Frontend .env proxy points to http://localhost:5022. No dotnet/DocuArchi.Api listener was observed during inspection; this does not establish which process handled the earlier manual attempt.",
+    "IIS /DocuArchiApi maps to C:/inetpub/DocuArchiApi; its assemblies are dated 2026-09-10. The browser target is still unconfirmed.",
+    "The isolated real E2E remains passed for its synthetic scenario; it does not resolve the newly reported manual failure."
+  ]
+}

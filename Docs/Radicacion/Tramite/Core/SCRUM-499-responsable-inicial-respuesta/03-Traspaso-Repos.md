@@ -1,0 +1,7 @@
+# Traspaso a MiApp.Repository
+
+Aplicar explícitamente [AGENTS.md](../../../../../AGENTS.md), [LEG-01..08](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR-01..08](../../../../Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [DOC-01..08](../../../../Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) y [estándar de revisión](../../../../Architecture/Core/Skills/backend-architecture-review-skill-draft.md). Estas obligaciones no se heredan automáticamente en el repo hermano.
+
+Base Repository bd0747f1ab29bd1ffa511ffee79d723974fb982a; commit local revisado 71c3d8a2b44162008f91e11b728d6e6da94fa689. Archivo de este alcance: Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs. El mismo commit incluye la proyección de PreparacionRespuestaRepository.Contexto, documentada separadamente en Gestión/Preparación. Ver hashes en Evidencias/09-Pruebas-Alta.json y Evidencias/11-Pruebas-Proyeccion.json del alcance Gestión/Preparación. No hay publicación ni aprobación global implícita.
+
+Conservar firmas Build por compatibilidad y XML útil; idUsuarioGestion no determina propiedad. Revisar semántica por miembro/hash antes de aprobar. Mantener parametrización y transacción, actor de auditoría y contratos HTTP. ERR: este ajuste no cambia contratos ni añade diagnóstico, pero la revisión global existing_api_errors conserva evidencia HTTP Production por ERR-01..08 para el lector afectado. No atribuir cumplimiento por compilación o prompt-review.

@@ -1,0 +1,2922 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-10T14:53:13.783Z",
+  "fingerprint": "053933ae83ce26176a9b881e0d395929d03ce306c6989031eb7c51a8adb23aff",
+  "sourceDigest": "ba2709938941981ea34a13d2f2f40a81ac1483e117a1d81361dbed5051a1a2b7",
+  "cached": false,
+  "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/documentation-local.json --repo-map .tmp/scrum499-tests/documentation-repo-map.json --report .tmp/scrum499-tests/documentation-proyeccion-report.json",
+  "scope": [
+    {
+      "repo": "MiApp.Services",
+      "sources": [
+        "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs"
+      ],
+      "contextSources": [
+        "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+        "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+        "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sources": [
+        "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+        "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs"
+      ],
+      "contextSources": [
+        "Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+        "Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sources": [
+        "DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sources": [
+        "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs"
+      ],
+      "contextSources": [
+        "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.cs"
+      ]
+    }
+  ],
+  "sourceHashes": [
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+      "sha256": "4bf4d0c5b69b8bc84db85eb5a91534288eeaa74f807d8fd1eb24ca75160c7655"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+      "sha256": "03ada543590d5ffe9fcb7b63c14458055cfc060ff683cd129568ea0afe5d911b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "sha256": "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+      "sha256": "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+      "sha256": "d9162f9720e20eae750cc1cf10346ffed3150914101ba96b6ad15defea4324e3"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs",
+      "sha256": "eecd88797246b135564c562aefd78af9026e5bb33f6c2f8267f1eaf254363534"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs",
+      "sha256": "bdfbee39ffbf24b068e634bafc406d0f334f91fd8fd2785c7c8bbbe05243e97b"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "sha256": "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+      "sha256": "5289287b84033e774e32539282e3120d380ffe40be0eeb619b9710ab91032b3f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+      "sha256": "557ec03fed05eb286d7621c38e2a3a4f4a253bbea4d49a77b1a45e8de0e1e4fe"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3055985e167dafb48e2e4e7d9a7ebbeba9fe6e1dbc3633c701203f7bec9044f4"
+    }
+  ],
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "head": "77395d2f05ac932acfca26b2d3911f79e6ebfc91"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "6c4789063f68fcabf0cd359adf3123dace3ae57d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "bd0747f1ab29bd1ffa511ffee79d723974fb982a"
+    }
+  ],
+  "symbols": 100,
+  "diagrams": 4,
+  "useCases": 3,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Azure.Communication.Email.dll",
+      "sha256": "2b13c8f4db02579ed78d432d785222d0c2127a5f4342a9ff462ca215dc377346"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Azure.Core.Amqp.dll",
+      "sha256": "d53d832629b76fcae7f0e0352788c43c79e13480247dba11e37961b60e52c142"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Azure.Core.dll",
+      "sha256": "d0773e2ebfc5dd9f478f82aff0f77f18f446268f22b95dc8201525dcd959d743"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Azure.Identity.dll",
+      "sha256": "af18f20be25b2895c912f3ba0a9f2901a82dda823edcad76e6a19eac9886a40f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Azure.Messaging.ServiceBus.dll",
+      "sha256": "f07a2a15b7a1276970e512e9486de8a2ea8b551833669b40f9c0117544191e5b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/BouncyCastle.Cryptography.dll",
+      "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/ClosedXML.dll",
+      "sha256": "ee486cd320cd25de70e9c210b437f4038fb6bf6efef411fd118f99d5c9a14806"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/ClosedXML.Parser.dll",
+      "sha256": "d63c63b69ee1eef7dcba04084b36564bf2d3fc7897c63365d4aea1659d3980f8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.dll",
+      "sha256": "5a0c237a7467dde85bce402d124b7a07777531607837eb59ee62a9a79905ff43"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.Framework.dll",
+      "sha256": "ddae1f34e78971a731193e459c3aed54314f93a54d51c2457e12ccc169bf5663"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/EntityFramework.dll",
+      "sha256": "22256671cc545f3f3cf3009d262fb40c4cd04571b8014ca883690f81f2ac9f35"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/EntityFramework.SqlServer.dll",
+      "sha256": "30ab1c4beb4cde48ceec73b8e6b16b0b2b300acfb20283d7028cd1a3074f2ce8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/ExcelNumberFormat.dll",
+      "sha256": "d7c45b8e4e1027831e2fc8cdf941faf51d28a66feacfcaaa737da73262e7b507"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Google.Protobuf.dll",
+      "sha256": "0580313cc4b0c4c37c455b04bcb17d1d23960aeb119b2e0a90f2516bbe040203"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.barcodes.dll",
+      "sha256": "c3246798a88abbea2bfcb57c1559edd846afbdd662b77413aad96cc269a57ac7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.bouncy-castle-adapter.dll",
+      "sha256": "f510ef7e51b04b5c0e3f0c72545d9edcfca47388e872c8166e8b21f744275187"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.bouncy-castle-connector.dll",
+      "sha256": "efcade392f4a296a89e60ea5eec03ab56a4f8575ac74289893c20da308d1b515"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.forms.dll",
+      "sha256": "c2f1093ff9503aa86eddab037b3842a34a7df7e85d49d8578f65fd25fcf1052f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.layout.dll",
+      "sha256": "3550db7fe0d2bd505d7c42f3e34c90d0ecf4d46f0e1caaf70beda8dd2e5599a2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.pdfa.dll",
+      "sha256": "56f2c56d8646a739d1a59c5432633778751ff3ae02a28c6c6864be299a2addf1"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.pdfua.dll",
+      "sha256": "40487fec2637c5fb771606e7a5ced087addcf7f44fc522c50f49108367c5f82b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.sign.dll",
+      "sha256": "9c510247a9043e364f5824989ffc132eba098be221a88b028a1009dfde19d2af"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.styledxmlparser.dll",
+      "sha256": "7571bce9d3283ba7b57dac382868a8034fec78eb2d25f4b7ed74b821afb40ce3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/itext.svg.dll",
+      "sha256": "fc0cd8731bf97982fc2dcaed4f7dc4279b8de0aceadfaff119f82d0ac3fcb583"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/K4os.Compression.LZ4.dll",
+      "sha256": "e282aadc2353b864fe95cd5fb525a1a093d99a30a5bf2530b7ab831d56179816"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/K4os.Compression.LZ4.Streams.dll",
+      "sha256": "b146cf3c769000cd5e4458cfed5da3c0e838b7b2da6dbe6dad458cd5a0e3ce41"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/K4os.Hash.xxHash.dll",
+      "sha256": "19d73fa58c1f6c12c61f30eaad91881bd06f50caf4b462b061bc1b45d0a577cd"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/MiApp.DTOs.dll",
+      "sha256": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/MiApp.Repository.dll",
+      "sha256": "3b7b0a5611eeb5deb7aa6bcb7011e489543360248d9f0974f5dbf60a155ecfda"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/MiApp.Services.dll",
+      "sha256": "e91575f2a60ac24981bdc98c52c8a4d3d1340aeb06bfb2418b467694ef3cee3e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Antiforgery.dll",
+      "sha256": "dea96230433ce4df11298664b174616bbd8ac4ed9d800367ddebbd0b99ddf22a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Abstractions.dll",
+      "sha256": "2866504209ee5032c5fc11b755be137fbd5be6dca24d65a27134513559adc2ee"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.BearerToken.dll",
+      "sha256": "87afe98c7950b4c0ca9a25ec0faefeb58bd024b3801363b0af3f1d453df2c926"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Cookies.dll",
+      "sha256": "93ed184eebd59b91fefedb984bab4e9be281ad2e0438d1c63d237914bae2674a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Core.dll",
+      "sha256": "2993a9cf479cb174acd540f2b463dd3a4ac954f8eba429b4b5624fbbf7e77d98"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.dll",
+      "sha256": "d63129e54414848823cd7a26122a6f5da27abbbb7f212225233f393e7b82c24b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.JwtBearer.dll",
+      "sha256": "898ffc6174d79544d120771f569c671a15bc8178f7973bc9e1c5039be5fe5a43"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.OAuth.dll",
+      "sha256": "d74cecbb29d7edc1fc2e009de029c6b08df385f8350d6382e061524f40618973"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "a8c4319bd68f46688cbdf96089c279a7d045a1ee381a6aa32ce476216212ebe8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "d1fdeba68fb932c1cbda0896ac145eabd87c3ef6a2ef69ec33c8f0d806df2a17"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Authorization.dll",
+      "sha256": "2e0049972b717aceb2875e10a9811aab88595ca55447009541de48c123e7c147"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.dll",
+      "sha256": "98fc3e22cd584b27a809062caf6ac9245c6b25af26466f910f309987f233c34b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Endpoints.dll",
+      "sha256": "c6592482ec4c23b72961467f133a2bc725c1b349bb397b578d24d54f23d7ac9d"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Forms.dll",
+      "sha256": "b9632ce175c6af913e00b47d74b2391ac534d7c0e19bdeb7a3e1a7ed5b2fc5a3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Server.dll",
+      "sha256": "943559ac1d8a7c561b70f044c890cd68e2ab1e28f3a65bdfe86039032a1e733a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Web.dll",
+      "sha256": "552cc1550f05b6559b00304921c956f5e237b061c1f07c9e00f081c1d6c2d659"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Connections.Abstractions.dll",
+      "sha256": "413cf005173a27f5afaa3ed297360b8b115e0a2ae6463308ac344a22fe331c89"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.CookiePolicy.dll",
+      "sha256": "76983bf49ba7b951084fa36fb5c76a13d320013281ea3520be919459e4966a53"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cors.dll",
+      "sha256": "76566f927c7a171f3878ea2d24ac21db11826088c7181627f7887be00a37e7ef"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.Internal.dll",
+      "sha256": "2cee54300a9d29368d494336ce9ef8365fa3126a138c5066a99e9816b4069b11"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll",
+      "sha256": "c60598c0309489ccca3d9c203c16cf04fb363e54606fc6c49b44f0539ebe6f16"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Abstractions.dll",
+      "sha256": "d718e9f3fd4cdb9fce6bcf6943bd31577f76b3cf5c04182e545e79077dc0961a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.dll",
+      "sha256": "48ceb1c0d2647596062cfa1d3846df12e5a5cb988c1db72eab5a8a0444241d94"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Extensions.dll",
+      "sha256": "099b64f4a339774a468c962fb164aa2431aa6c69ec58c497f1d3c6e500d084c7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.Abstractions.dll",
+      "sha256": "eefe58ad4dac0053687122da887415b11f38d4fee8dd0a8c71dc793f669bdc9a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.dll",
+      "sha256": "1aa300bac0d36eb9a35dadf36bb1de9f8eff42120f2b3d4a0bcd6258c272ee5c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll",
+      "sha256": "9ac490c9a1ed709351c1dec74cca336e0e71cb8bd94dcf0116071f002ba2868f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.dll",
+      "sha256": "325b54fd213c9aa4d5f59afd2ecbb3ef9d618a199644e52ae032aba58ab8db06"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HostFiltering.dll",
+      "sha256": "9864b60e1d78e48ea8c2081f69fd82c1079aeaede4bdb912aa3330b6445fbb5e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Abstractions.dll",
+      "sha256": "4027a0be490b0b392272bdded11cf6c7e67464de8063c4e3a74f3264394d54e9"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.dll",
+      "sha256": "cca2b06071baa9e65a8002e187fed1998e34899f9c7ca9f9edee430e1efc9fb8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll",
+      "sha256": "e48cb8e603fbc7939ad62c3d26c4fcd6d16399bdaeb92f2dfddfca4f6ea838d3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Html.Abstractions.dll",
+      "sha256": "df6d8be9fa6cc6890e157df0c3225b8396dceaa36508d8fa3cf5d62c131d112a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "e577b51de9e7be0d9602e8c5bb53fca51a72f907f16bda1c1ed7ae64f67d5dd4"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.Common.dll",
+      "sha256": "222f27686e19179b6186a60e3d6bc9aeec942bbccf3f994ba1a24c42fba2db1e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.dll",
+      "sha256": "7096cdbe5929fff5ec4d6c3641e87e3182b72e0881f73518ab94f7b0ff51f124"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.dll",
+      "sha256": "4d92c09646c0c15b2182bd618f1f38e5ebcbaf4528d5a4489d43a6f8462075de"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Extensions.dll",
+      "sha256": "a0070157ac874df669c897b896c2e626fa22e8e72c8ff0284fe5c7412a36658b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "f463a781eb5add80ce5d5ec4f1774f955ab1f75a6330c450d74d0d4f4a562b98"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Results.dll",
+      "sha256": "05e9fb601bef44fbc06bb2ab3a358523f31cbc25f3fbdfa9c02f76825c26170a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpLogging.dll",
+      "sha256": "cbbcabde0f6c30f4b88108987417ac2aeba8a6075aec3db883a19a517f368f23"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpOverrides.dll",
+      "sha256": "ec62405185c4d10057691b968d3dab5a06b0def7cbac27bacbfd37f316a3e517"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpsPolicy.dll",
+      "sha256": "1fd7cdacd62fd6e9c5b05bf870b3189bb519224c1f31b678bd8eb1b6072abb02"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Identity.dll",
+      "sha256": "a2422a11cdc1fa0b2436add270ec4676af8bdb1e0cf666e55f9f37e730b91db6"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.dll",
+      "sha256": "63b44d7cfaf5bce2965854c151a38d7140f33f0fe68d05ebf143d2726ad42e4c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.Routing.dll",
+      "sha256": "80d23efd2ab86b06782359324fc4f7b30aaf60a9d5fbd0e7096002f229126962"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Metadata.dll",
+      "sha256": "19bbfe19348560f87c7c7071d44b4bfa1b34a6976d8dcc6a038559df035f534a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Abstractions.dll",
+      "sha256": "6a9e03f7d85a79909d226e4f69ef63daeba11fdc07bcb353120700bd96b38a8c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ApiExplorer.dll",
+      "sha256": "7728d36076e65d4e00d7806fd47ab31105be7fe3562df30f733eb6b7b8cb46ed"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Core.dll",
+      "sha256": "67af82528607245feeea681c80196da16c719a61da3f8d736e6f5bcdc9633498"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Cors.dll",
+      "sha256": "6ae3853fb92edd7d08bd8d54e55b72e2f2cb6cb793a54146ea3601ecfcfd9f30"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.DataAnnotations.dll",
+      "sha256": "fe9ec32a3645a5d6ed054a80e0917a616948f4657adf6a075aa208520d9cf91c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.dll",
+      "sha256": "96d58fe462b3868269fba8172285f7561a0bae6e85fd548d25dc25ce36467c7c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Json.dll",
+      "sha256": "23d3564726689f603e129fd1857891f2ed72b1db018a26be7d60c365397634d0"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll",
+      "sha256": "0dd5e6dd3fa6d7b240d26722699de15468731a58482d19dbe87a3f30fdaf5e3f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Localization.dll",
+      "sha256": "6649e273dd7546b753d5e7f0908cbeaa91aece908f9db443f912c3ac08045b14"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Razor.dll",
+      "sha256": "eec83336a0e3252b59ef0f260f5b2a91b7561bba0f7efbbaee38e517aa1e89f7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.RazorPages.dll",
+      "sha256": "fbd46e9caeb40185504607ade475bba6755ebc3542a982ddf6e9e4882ae63880"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.TagHelpers.dll",
+      "sha256": "98a595d00bddf654593e8311d7d9084742b526dfa09fbb71ebc71fa5e2e9cce2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ViewFeatures.dll",
+      "sha256": "bf89f7fd2e187d576ac35a72cb49ddb737c0200f11b90006c6549c4bcd7cc58f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.OutputCaching.dll",
+      "sha256": "064affc2efcef4c9ad66803060d7c086cdb43cd5deb0449ddbf173f77fde8796"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RateLimiting.dll",
+      "sha256": "1f23e0e07d154afc0a735c68ada20e966d4b05f30f652c85c08254d3106cf190"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.dll",
+      "sha256": "60766a37ce75ac9108b115bc5a222f1127b4d12e09979f9ca23ce837aacc82c0"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.Runtime.dll",
+      "sha256": "e86aa0bdf91bc6b693876845eeffbd98cd8a854f2a851c78defb0ba44d8e9d0e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RequestDecompression.dll",
+      "sha256": "8c7e13241446206d92fa0d1dea6bda69fce685988eb003e0545ca9417dfcefa2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll",
+      "sha256": "1f3ccc3d4b84678f061c75c88fc5affab9f2c8cf5ea2e5c691cdf1b47d0137d4"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.dll",
+      "sha256": "3ce230bfc245fcae0d4a2681469ea8bbc8db387ea46400fa15a68d2afb6a4fba"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCompression.dll",
+      "sha256": "1010c8156b8a7c45a48979128a3d91d8564848741545014622df281a428c2788"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Rewrite.dll",
+      "sha256": "52fd58c35c4000ecd5c4c1e825a2fbe516275cb7c1bd8722a9c0f54bbe431ee5"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.Abstractions.dll",
+      "sha256": "889ae5e47625b403a53ed03795c317c8d87fbd5c34a5de419c99e89388ae338e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.dll",
+      "sha256": "2ac1f2954695017209025f40003829fb83f1f9c08b6b74fe4e07d547de8584c7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.HttpSys.dll",
+      "sha256": "23bc304b0eb8ad8e2e8bea354a52becadb0e0f9f69207ae787e33b9c1c95baf5"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IIS.dll",
+      "sha256": "755b38162ace5e13a518f7d6541cc3b9efb6d1f4e98e1bf1508058a17c552aa2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IISIntegration.dll",
+      "sha256": "b1afdb6fbc7d9146d5dcc3429f30b905beb39ce9137a193f6e302e59629c52a1"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Core.dll",
+      "sha256": "861805da2ea1da88ed262e593eb27670748b26cfa60f6d9ca19882b8b6502c54"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.dll",
+      "sha256": "47358faced86bf4bb3298b680c77705779518d2648494a4f4ea21d34dda2a39b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll",
+      "sha256": "529b00f49c208540a6ebe98b116e5bfddad018cca21dfe7802cec1fea3ae18d4"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll",
+      "sha256": "ea34e2b09b37f247c83305a9434775cacef6574201154499d146e4db4399442a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll",
+      "sha256": "60ce4941ae6d6d0589955ab49fd9d1681d1b32a49351a85060104db015e7fd0c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Session.dll",
+      "sha256": "e1437c8a4103f21e62e9411ae97a297e9ca6eb7a9a72f3e86723a9045f3e42bd"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Common.dll",
+      "sha256": "bc7f6880d033cb3ba8d32a7ccdda941cf38e91fa9df3c1e0e34381cd64fa6e3a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Core.dll",
+      "sha256": "92ad0239552da4e4241d7b0ee3fef18b7b68f0ef95a93162c6aac2afb2dfd3b0"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.dll",
+      "sha256": "601f726d1216903187c41decccca7d615b799ab439d909cb9323a1af98acdf2c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+      "sha256": "d5e085769ac516d53b27e4f462efd84c242f7dff3cc17d0b42c7ff51afb0b308"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticAssets.dll",
+      "sha256": "560b4ca690eba006fe15e778f88136bbd906224be7188c5bd316ba16491e5f80"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticFiles.dll",
+      "sha256": "b8c74ef9be055e6de6c1901f5c08f29d3af5522459f59ec517a0478c1c846b4e"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebSockets.dll",
+      "sha256": "243f75827848b2f5219490863e669e1493cba1344d8bfdeaa7df030d4006c5bf"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebUtilities.dll",
+      "sha256": "01e11405fe55d58ca7770318f96d4edc914cfcb7a9bc8911cfc4921583e86703"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Azure.Amqp.dll",
+      "sha256": "eb58a9058b6cde95081608e1921967cc704d6e411745436b20c68caa37389980"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "94805b8f147e2ace9fd058f5be82aa06dbcb92b8d6f5284dc2cc870905f0a870"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Bcl.Cryptography.dll",
+      "sha256": "009a27b8e3093fdd2960bba63e4acd48eab05c4f8f8a6d9fe8c24b4657f44c4f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Data.SqlClient.dll",
+      "sha256": "9a803503419ec4a6ad71d41698a2e98cdf038fc9bdf29a29f4c828a7c71b2fb8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.DotNet.PlatformAbstractions.dll",
+      "sha256": "37ee80029f7ab134202cd6291e995d904dabe639ccf1ff2fa95076d7f878ced7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha256": "dd437e076eee59ebc37c1670f13175c3c7e96a315f0ebd5704e311107a578adf"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Memory.dll",
+      "sha256": "d4eb4d8bc929414d2958635ea2d87f1475db456dc819ff7098b094f19ab3254a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "c2cddaeed43ba52930ac229d57ff2ece2c326e056e385624ad0335e2a4ad991a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Binder.dll",
+      "sha256": "e9073cb4d940abbf1d01d456f8feb21449bd45af165291124bbe2996390cefe2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.CommandLine.dll",
+      "sha256": "730fdaec050b2c276deea7f7eb46a400c41fe88947d1753a2323a41ab0ede42d"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.dll",
+      "sha256": "6ef3cf9e2afc270bdba2b4a4ff9284eef8c9ed05b996e96bfd0a6cc1f214df22"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+      "sha256": "59521224eb390234f62a687e4e07a509b77fa5778ede67b59f7259589b44dbdb"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.FileExtensions.dll",
+      "sha256": "75c5d27ec2520e78bf3bd14f77f2154f30807bfd59ab2edc82d52085330facf9"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Ini.dll",
+      "sha256": "3701c82f3465825a42b389ee2944500117a09b12eeaa3f588813c20f8b4576c8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Json.dll",
+      "sha256": "6d5502b20c8489fd58abee15ecc081486dc369ba8806ad4f836f78dc1c11f83b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.KeyPerFile.dll",
+      "sha256": "20eccdc605399f240a8fe80ac05bba7f97b58385bd34b7d856577467b211e5a8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.UserSecrets.dll",
+      "sha256": "d8da5473791f76eade0f9fd5fa9fd93febff43820efcebf8e15816b0f9bbd043"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Xml.dll",
+      "sha256": "b4c6b7a6d4d44c98b95ed3eb8a62288640a0592edf8117b656ed04706376a245"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "5d643a3fa49595c4b390a70f238a2ec0b64738c725fbb314e2aec85999eecda7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "0302ab907f2f9b476983f44c84ff12072c46e19e622d89e9e72c9565f9dfa377"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "3b46ab8821557fbcabc90b307ad4e2d462fcfe66def0aaeeb478206cef79babc"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha256": "66138011b83f44cb24e6cd325bd5d9bb2190e8b55eb8d73a1ff4f0a9c7131607"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.dll",
+      "sha256": "0bbc778bcbbbce2e8210f554e0c7e99fdf78b91e976b46fba8e077edf7712ef1"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+      "sha256": "77469d712b24ea70052a2eb5321c0e1251fde4d484bba980d3584140763c322b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+      "sha256": "9c70c1c76c82ca8bae367ee89468e6c0bc3fe981442c99710b56fb66855384d0"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Features.dll",
+      "sha256": "233814bdf9ebfaa718636d987c48bec924810a083c1919308ccca26352412f3c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha256": "7878194d0fe21fa7875897af7e0cf0ba36ef7dce3ffab1e2c4e290751778ff50"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Composite.dll",
+      "sha256": "ec64ad600e705bf78e43e6415f619018696981ff8fb4c381d0041b5543d10d8b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Embedded.dll",
+      "sha256": "f6d996096b2d2602ffd0b90111988dd332aa6a6c5bff17ebaa5b8d6498e98f03"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Physical.dll",
+      "sha256": "477586579c9615c8895e686c47eb519f72c66de37857e9eb11ad48ce3ae449a3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "sha256": "ca31a498ca5d5b6849431e77c2f7aa560f4eb12360e9b16885d83f4a4b64b4e0"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "9aed0db891f4fd37eb709364c6c1256bc5187a3157ec0e04ae1982aff476b339"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.dll",
+      "sha256": "1cbafd87183362c77f27cdb1aa5c4329ed139f1ce2d5bf846ce588f859e69941"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Http.dll",
+      "sha256": "04d79d2410e7206d39cd5d9d344204480fa4055ddd77e769da13463460d55ef1"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Core.dll",
+      "sha256": "6bb06a7b9e2cff41a887c456b399d03d174f83bb3e0ff705224998f0ad374c4a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Stores.dll",
+      "sha256": "652039e9d4d406b3836e18b1fcb5632efebd13763534d7fa3fb598038af999a1"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.Abstractions.dll",
+      "sha256": "da49a3288841674b523f69cf5cd476a6d811cd3d784f8af2373b884b4f13c014"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.dll",
+      "sha256": "93271a26c5d9c10651d309e3395680791d8fa48e128c76deeab90187be6c0022"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "258da9da176a11e691dc140b309595d63fa2f7b206bca8bd6f57682aa1f3edcb"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Configuration.dll",
+      "sha256": "68460252309e280c876bbd4eed750ee1ba20948078dae1ca6e61b680407dd401"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Console.dll",
+      "sha256": "5459c12345874417be4275723ad8de1448a2c0e961108b633b24ecbbfbf7c796"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Debug.dll",
+      "sha256": "dabb9305eae56983fe08285fb95d553248c28d04e36482efc0cbe85e1ec7fec9"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.dll",
+      "sha256": "01239ee1c65e9b63636447f840f32d9e7549c64329afdb79e35929a6410c4bb6"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventLog.dll",
+      "sha256": "40eed2168f14f8d1b459621a19d05b086ccd40aa33df66c481ea48e6ac1f7e69"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventSource.dll",
+      "sha256": "8d1a2e0e891e7559f8e37fb40ab1aed7b0c27829b003b90e9f7e879b8b8eaa4a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.TraceSource.dll",
+      "sha256": "f0427dc72035bd2dcec73a4e55da079a9ac7960f08ad13b559fc1a4846c101ce"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.ObjectPool.dll",
+      "sha256": "9f417d0036a840400948fd2f6aef0498a3e406e70ef9ad476eed4f0d5aa50ddc"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+      "sha256": "1869c2df0d3de21ba304042973c81aa6663a0a5c3e035ce2e2dc03dd0f55beb2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.DataAnnotations.dll",
+      "sha256": "7a20308e916374acd3b5f762bb3a07386385d44b1cdf147bcf729bac8a9218fa"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.dll",
+      "sha256": "ce57e2a39bd04aee51acedab6c08a3ac13f525eae19ac1d3dc6dfb198e196588"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Primitives.dll",
+      "sha256": "9ca2b622090a9cbcf9eab93e61bf94b734b61be36d4f54f3bc9cec9c63158c61"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.Validation.dll",
+      "sha256": "1c7bc0c9808b39becf330f427ce6c8eeff9b3b2bc760ebbac5c2301075d40102"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Extensions.WebEncoders.dll",
+      "sha256": "a9011438212e9ffee4a09b950d5cd6b794b48d2d5cb241a0fbd82e592da78fa5"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Identity.Client.dll",
+      "sha256": "f9bc295d0011112fe4d7d8a728a27a38627739df6cd144c8402b5dae03bf40af"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Identity.Client.Extensions.Msal.dll",
+      "sha256": "c870717a01751953d40376e1e662127626951871c592235dca806db23ca724e7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Abstractions.dll",
+      "sha256": "24e97b54b6b5c234a124a336757e3116617ac6c30b655cdae74517dc2ecb5746"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.JsonWebTokens.dll",
+      "sha256": "7761c80de8e9cb0f01d74ffcddd3fc620e1cc92bddc6f7fcacc342acfb0077d2"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Logging.dll",
+      "sha256": "3fe5d858fe4a698281cad38a9535b535ed626a874d060a6763c085544b1089ee"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.dll",
+      "sha256": "7c8702a7f6c019d962faf4b8af2da751dc32af9b6be998688e774394fb5f8730"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll",
+      "sha256": "d1f7dbbb71cbf69f5242a74e43b632610ff5dca913f164d1dcf53b2f6e0046ac"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Tokens.dll",
+      "sha256": "da667d128077d2ae0141a562e73871db157639747fbfa30d0ebdb693adce718a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.JSInterop.dll",
+      "sha256": "541f7ab5eab20f99675a31a47ba03f6d37301370e2ee9f77ec710d6615e861e9"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Net.Http.Headers.dll",
+      "sha256": "7a95114f5eb71bc63ae8fda936e363acfbd22cf70b17007c0862b597e90e9b71"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.OpenApi.dll",
+      "sha256": "a5bcc5a295e96f554e8dddba17026675f5ba3ac86cfadbc0d99f7cc008cb4a20"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.SqlServer.Server.dll",
+      "sha256": "a9dca1b42bc875f966b78b2c0880e62b838f0ed6567166d7f1f07ae4b76ec4bf"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Microsoft.Win32.SystemEvents.dll",
+      "sha256": "588de47daa52143496be1bca95181ec9e463d5fc06848cac7099e76e08b1b3b4"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Npgsql.dll",
+      "sha256": "9d8db086e9eda5ff20c4a7f83fa3eae7689198f57277ff9ceea1ee3526f5fcf8"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/QuestPDF.dll",
+      "sha256": "0bd54cbf80d918ebb72eec489b0c85511232bf24abf8fba63dd92106af1daebe"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/RBush.dll",
+      "sha256": "bec6872c8b012c7940d1e13ce4b2b8287dfa7eadf330339016f52935f39c3302"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/SixLabors.Fonts.dll",
+      "sha256": "e1e2f107e7c78fb859f1b23383107a125acd8b3a7470140850daa6f6f6c45d9f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.Swagger.dll",
+      "sha256": "a36df7b896c491dc382ae52468173a8050790b7207c98ec7d0f1bf5df6a54f77"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerGen.dll",
+      "sha256": "a425d555c4c1ff7a3eb4c387d5c2a34bb83ac5990b493aa982b14e6d263646b6"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerUI.dll",
+      "sha256": "785eb561bfab83ab4e9529b98de0b51e617d88154e610203185efa6a2788dded"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.ClientModel.dll",
+      "sha256": "b198eb70311e99edc2afabc101faff3228fb8be6af38386bd14b1d5a1d6ffae9"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.CodeDom.dll",
+      "sha256": "bfb75074ac26c7632bbe9ffc1063ceca9a56aae86ac4913481d6bba88c4c4a34"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Configuration.ConfigurationManager.dll",
+      "sha256": "08b618461d62fe65451bdac4dbc25f8ac8ab16a914a687f2dbe3923bf0e8b3e7"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Data.SqlClient.dll",
+      "sha256": "eb4c01207fb5882cbb29d285c8be55134b91d347d4221d522638d383e046c06a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.dll",
+      "sha256": "3efdeae837616edabf296c30d30be7e9e7357cb56db67c55685aaecbb9a3c316"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.Messages.dll",
+      "sha256": "7ec09e9d61fe2c2e8076fa6a3bfe6877cb4635dff0c731b387785e9ee6b2287a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Drawing.Common.dll",
+      "sha256": "0f192a22e54de0db67e20702735d4c219c825848dac0951007e5015e20370452"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Formats.Cbor.dll",
+      "sha256": "73973bf1f4d192f7801f4185132d7865d0fe97dfba541bb6964bcfacab98c02f"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.IdentityModel.Tokens.Jwt.dll",
+      "sha256": "83218e29958e265b4eebce62cda6d69d41e7bf1898b7fa21ed52102675f6dfe3"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.IO.Packaging.dll",
+      "sha256": "12ddc8bff279fad856551a74894dc52b80fa437d5d2b32722e70ae6899217b7c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Memory.Data.dll",
+      "sha256": "5864e9b77732b6210689e529e5bdaec8016f96c2e26f81f9800eaa23156907b6"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Private.Windows.Core.dll",
+      "sha256": "d9bd95281d15cc1121adda0abf80d1624a4568c2fc0985d391e42a610d72e324"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Private.Windows.GdiPlus.dll",
+      "sha256": "396743274f0e981573d176cccbbcfd0e84bc2abe51958689e385fefb5d03a6ba"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Security.Cryptography.Pkcs.dll",
+      "sha256": "d731acc06e6e221ec1869a0c6f639efbbb608a0cda2bc6978c2514e2add04b7c"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Security.Cryptography.ProtectedData.dll",
+      "sha256": "02321322ec85e0a68f28ad33e549213b1dbf3de0e66c3f7803f9ae32c0d00ffd"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Security.Cryptography.Xml.dll",
+      "sha256": "1be75158f4185802f68fd905ce26d0dc45cbec4f330087a23cbfad95f5002182"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Security.Permissions.dll",
+      "sha256": "ec27c1eea2ddd18929b07fc6094dd374ce38bc25d110a21dcc77b6373346f4ea"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Threading.RateLimiting.dll",
+      "sha256": "b795d65b10983b97d18c9721873aaca2270d1b47963c48897af1a7afaae9304a"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/System.Windows.Extensions.dll",
+      "sha256": "878f568d394cbba6e52404891a24e462c2e5bcfe9f33e0f3c1f30de8ca6d8348"
+    },
+    {
+      "path": "DocuArchi.Api/.tmp/scrum499-doc-references/ZstdSharp.dll",
+      "sha256": "213733a14b58ec1e0e19be2831fecf0299e8c6391b25413828b78e615106b669"
+    },
+    {
+      "path": "DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "sha256": "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+    },
+    {
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+      "sha256": "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b"
+    },
+    {
+      "path": "DocuArchi.Api/Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+      "sha256": "d9162f9720e20eae750cc1cf10346ffed3150914101ba96b6ad15defea4324e3"
+    },
+    {
+      "path": "DocuArchi.Api/Infrastructure/Swagger/PreparacionRespuestaOperationFilter.cs",
+      "sha256": "eecd88797246b135564c562aefd78af9026e5bb33f6c2f8267f1eaf254363534"
+    },
+    {
+      "path": "MiApp.DTOs/DTOs/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaDto.cs",
+      "sha256": "bdfbee39ffbf24b068e634bafc406d0f334f91fd8fd2785c7c8bbbe05243e97b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Azure.Communication.Email.dll",
+      "sha256": "2b13c8f4db02579ed78d432d785222d0c2127a5f4342a9ff462ca215dc377346"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Azure.Core.Amqp.dll",
+      "sha256": "d53d832629b76fcae7f0e0352788c43c79e13480247dba11e37961b60e52c142"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Azure.Core.dll",
+      "sha256": "d0773e2ebfc5dd9f478f82aff0f77f18f446268f22b95dc8201525dcd959d743"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Azure.Identity.dll",
+      "sha256": "af18f20be25b2895c912f3ba0a9f2901a82dda823edcad76e6a19eac9886a40f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Azure.Messaging.ServiceBus.dll",
+      "sha256": "f07a2a15b7a1276970e512e9486de8a2ea8b551833669b40f9c0117544191e5b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/BouncyCastle.Cryptography.dll",
+      "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/ClosedXML.dll",
+      "sha256": "ee486cd320cd25de70e9c210b437f4038fb6bf6efef411fd118f99d5c9a14806"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/ClosedXML.Parser.dll",
+      "sha256": "d63c63b69ee1eef7dcba04084b36564bf2d3fc7897c63365d4aea1659d3980f8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/DocuArchi.Api.dll",
+      "sha256": "5b324f48d2c31973e6747ef6ae23f2a71e0ea1b121946d185b04198b6ecbf5ce"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.dll",
+      "sha256": "5a0c237a7467dde85bce402d124b7a07777531607837eb59ee62a9a79905ff43"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.Framework.dll",
+      "sha256": "ddae1f34e78971a731193e459c3aed54314f93a54d51c2457e12ccc169bf5663"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/EntityFramework.dll",
+      "sha256": "22256671cc545f3f3cf3009d262fb40c4cd04571b8014ca883690f81f2ac9f35"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/EntityFramework.SqlServer.dll",
+      "sha256": "30ab1c4beb4cde48ceec73b8e6b16b0b2b300acfb20283d7028cd1a3074f2ce8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/ExcelNumberFormat.dll",
+      "sha256": "d7c45b8e4e1027831e2fc8cdf941faf51d28a66feacfcaaa737da73262e7b507"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Google.Protobuf.dll",
+      "sha256": "0580313cc4b0c4c37c455b04bcb17d1d23960aeb119b2e0a90f2516bbe040203"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.barcodes.dll",
+      "sha256": "c3246798a88abbea2bfcb57c1559edd846afbdd662b77413aad96cc269a57ac7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.bouncy-castle-adapter.dll",
+      "sha256": "f510ef7e51b04b5c0e3f0c72545d9edcfca47388e872c8166e8b21f744275187"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.bouncy-castle-connector.dll",
+      "sha256": "efcade392f4a296a89e60ea5eec03ab56a4f8575ac74289893c20da308d1b515"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.forms.dll",
+      "sha256": "c2f1093ff9503aa86eddab037b3842a34a7df7e85d49d8578f65fd25fcf1052f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.layout.dll",
+      "sha256": "3550db7fe0d2bd505d7c42f3e34c90d0ecf4d46f0e1caaf70beda8dd2e5599a2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.pdfa.dll",
+      "sha256": "56f2c56d8646a739d1a59c5432633778751ff3ae02a28c6c6864be299a2addf1"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.pdfua.dll",
+      "sha256": "40487fec2637c5fb771606e7a5ced087addcf7f44fc522c50f49108367c5f82b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.sign.dll",
+      "sha256": "9c510247a9043e364f5824989ffc132eba098be221a88b028a1009dfde19d2af"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.styledxmlparser.dll",
+      "sha256": "7571bce9d3283ba7b57dac382868a8034fec78eb2d25f4b7ed74b821afb40ce3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/itext.svg.dll",
+      "sha256": "fc0cd8731bf97982fc2dcaed4f7dc4279b8de0aceadfaff119f82d0ac3fcb583"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/K4os.Compression.LZ4.dll",
+      "sha256": "e282aadc2353b864fe95cd5fb525a1a093d99a30a5bf2530b7ab831d56179816"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/K4os.Compression.LZ4.Streams.dll",
+      "sha256": "b146cf3c769000cd5e4458cfed5da3c0e838b7b2da6dbe6dad458cd5a0e3ce41"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/K4os.Hash.xxHash.dll",
+      "sha256": "19d73fa58c1f6c12c61f30eaad91881bd06f50caf4b462b061bc1b45d0a577cd"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.DTOs.dll",
+      "sha256": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.Repository.dll",
+      "sha256": "3b7b0a5611eeb5deb7aa6bcb7011e489543360248d9f0974f5dbf60a155ecfda"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MiApp.Services.dll",
+      "sha256": "e91575f2a60ac24981bdc98c52c8a4d3d1340aeb06bfb2418b467694ef3cee3e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Antiforgery.dll",
+      "sha256": "dea96230433ce4df11298664b174616bbd8ac4ed9d800367ddebbd0b99ddf22a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Abstractions.dll",
+      "sha256": "2866504209ee5032c5fc11b755be137fbd5be6dca24d65a27134513559adc2ee"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.BearerToken.dll",
+      "sha256": "87afe98c7950b4c0ca9a25ec0faefeb58bd024b3801363b0af3f1d453df2c926"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Cookies.dll",
+      "sha256": "93ed184eebd59b91fefedb984bab4e9be281ad2e0438d1c63d237914bae2674a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Core.dll",
+      "sha256": "2993a9cf479cb174acd540f2b463dd3a4ac954f8eba429b4b5624fbbf7e77d98"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.dll",
+      "sha256": "d63129e54414848823cd7a26122a6f5da27abbbb7f212225233f393e7b82c24b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.JwtBearer.dll",
+      "sha256": "898ffc6174d79544d120771f569c671a15bc8178f7973bc9e1c5039be5fe5a43"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.OAuth.dll",
+      "sha256": "d74cecbb29d7edc1fc2e009de029c6b08df385f8350d6382e061524f40618973"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "a8c4319bd68f46688cbdf96089c279a7d045a1ee381a6aa32ce476216212ebe8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "d1fdeba68fb932c1cbda0896ac145eabd87c3ef6a2ef69ec33c8f0d806df2a17"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Authorization.dll",
+      "sha256": "2e0049972b717aceb2875e10a9811aab88595ca55447009541de48c123e7c147"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.dll",
+      "sha256": "98fc3e22cd584b27a809062caf6ac9245c6b25af26466f910f309987f233c34b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Endpoints.dll",
+      "sha256": "c6592482ec4c23b72961467f133a2bc725c1b349bb397b578d24d54f23d7ac9d"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Forms.dll",
+      "sha256": "b9632ce175c6af913e00b47d74b2391ac534d7c0e19bdeb7a3e1a7ed5b2fc5a3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Server.dll",
+      "sha256": "943559ac1d8a7c561b70f044c890cd68e2ab1e28f3a65bdfe86039032a1e733a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Web.dll",
+      "sha256": "552cc1550f05b6559b00304921c956f5e237b061c1f07c9e00f081c1d6c2d659"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Connections.Abstractions.dll",
+      "sha256": "413cf005173a27f5afaa3ed297360b8b115e0a2ae6463308ac344a22fe331c89"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.CookiePolicy.dll",
+      "sha256": "76983bf49ba7b951084fa36fb5c76a13d320013281ea3520be919459e4966a53"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cors.dll",
+      "sha256": "76566f927c7a171f3878ea2d24ac21db11826088c7181627f7887be00a37e7ef"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.Internal.dll",
+      "sha256": "2cee54300a9d29368d494336ce9ef8365fa3126a138c5066a99e9816b4069b11"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll",
+      "sha256": "c60598c0309489ccca3d9c203c16cf04fb363e54606fc6c49b44f0539ebe6f16"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Abstractions.dll",
+      "sha256": "d718e9f3fd4cdb9fce6bcf6943bd31577f76b3cf5c04182e545e79077dc0961a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.dll",
+      "sha256": "48ceb1c0d2647596062cfa1d3846df12e5a5cb988c1db72eab5a8a0444241d94"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Extensions.dll",
+      "sha256": "099b64f4a339774a468c962fb164aa2431aa6c69ec58c497f1d3c6e500d084c7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.Abstractions.dll",
+      "sha256": "eefe58ad4dac0053687122da887415b11f38d4fee8dd0a8c71dc793f669bdc9a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.dll",
+      "sha256": "1aa300bac0d36eb9a35dadf36bb1de9f8eff42120f2b3d4a0bcd6258c272ee5c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll",
+      "sha256": "9ac490c9a1ed709351c1dec74cca336e0e71cb8bd94dcf0116071f002ba2868f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.dll",
+      "sha256": "325b54fd213c9aa4d5f59afd2ecbb3ef9d618a199644e52ae032aba58ab8db06"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HostFiltering.dll",
+      "sha256": "9864b60e1d78e48ea8c2081f69fd82c1079aeaede4bdb912aa3330b6445fbb5e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Abstractions.dll",
+      "sha256": "4027a0be490b0b392272bdded11cf6c7e67464de8063c4e3a74f3264394d54e9"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.dll",
+      "sha256": "cca2b06071baa9e65a8002e187fed1998e34899f9c7ca9f9edee430e1efc9fb8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll",
+      "sha256": "e48cb8e603fbc7939ad62c3d26c4fcd6d16399bdaeb92f2dfddfca4f6ea838d3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Html.Abstractions.dll",
+      "sha256": "df6d8be9fa6cc6890e157df0c3225b8396dceaa36508d8fa3cf5d62c131d112a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "e577b51de9e7be0d9602e8c5bb53fca51a72f907f16bda1c1ed7ae64f67d5dd4"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.Common.dll",
+      "sha256": "222f27686e19179b6186a60e3d6bc9aeec942bbccf3f994ba1a24c42fba2db1e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.dll",
+      "sha256": "7096cdbe5929fff5ec4d6c3641e87e3182b72e0881f73518ab94f7b0ff51f124"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.dll",
+      "sha256": "4d92c09646c0c15b2182bd618f1f38e5ebcbaf4528d5a4489d43a6f8462075de"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Extensions.dll",
+      "sha256": "a0070157ac874df669c897b896c2e626fa22e8e72c8ff0284fe5c7412a36658b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "f463a781eb5add80ce5d5ec4f1774f955ab1f75a6330c450d74d0d4f4a562b98"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Results.dll",
+      "sha256": "05e9fb601bef44fbc06bb2ab3a358523f31cbc25f3fbdfa9c02f76825c26170a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpLogging.dll",
+      "sha256": "cbbcabde0f6c30f4b88108987417ac2aeba8a6075aec3db883a19a517f368f23"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpOverrides.dll",
+      "sha256": "ec62405185c4d10057691b968d3dab5a06b0def7cbac27bacbfd37f316a3e517"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpsPolicy.dll",
+      "sha256": "1fd7cdacd62fd6e9c5b05bf870b3189bb519224c1f31b678bd8eb1b6072abb02"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Identity.dll",
+      "sha256": "a2422a11cdc1fa0b2436add270ec4676af8bdb1e0cf666e55f9f37e730b91db6"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.dll",
+      "sha256": "63b44d7cfaf5bce2965854c151a38d7140f33f0fe68d05ebf143d2726ad42e4c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.Routing.dll",
+      "sha256": "80d23efd2ab86b06782359324fc4f7b30aaf60a9d5fbd0e7096002f229126962"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Metadata.dll",
+      "sha256": "19bbfe19348560f87c7c7071d44b4bfa1b34a6976d8dcc6a038559df035f534a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Abstractions.dll",
+      "sha256": "6a9e03f7d85a79909d226e4f69ef63daeba11fdc07bcb353120700bd96b38a8c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ApiExplorer.dll",
+      "sha256": "7728d36076e65d4e00d7806fd47ab31105be7fe3562df30f733eb6b7b8cb46ed"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Core.dll",
+      "sha256": "67af82528607245feeea681c80196da16c719a61da3f8d736e6f5bcdc9633498"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Cors.dll",
+      "sha256": "6ae3853fb92edd7d08bd8d54e55b72e2f2cb6cb793a54146ea3601ecfcfd9f30"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.DataAnnotations.dll",
+      "sha256": "fe9ec32a3645a5d6ed054a80e0917a616948f4657adf6a075aa208520d9cf91c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.dll",
+      "sha256": "96d58fe462b3868269fba8172285f7561a0bae6e85fd548d25dc25ce36467c7c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Json.dll",
+      "sha256": "23d3564726689f603e129fd1857891f2ed72b1db018a26be7d60c365397634d0"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll",
+      "sha256": "0dd5e6dd3fa6d7b240d26722699de15468731a58482d19dbe87a3f30fdaf5e3f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Localization.dll",
+      "sha256": "6649e273dd7546b753d5e7f0908cbeaa91aece908f9db443f912c3ac08045b14"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Razor.dll",
+      "sha256": "eec83336a0e3252b59ef0f260f5b2a91b7561bba0f7efbbaee38e517aa1e89f7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.RazorPages.dll",
+      "sha256": "fbd46e9caeb40185504607ade475bba6755ebc3542a982ddf6e9e4882ae63880"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.TagHelpers.dll",
+      "sha256": "98a595d00bddf654593e8311d7d9084742b526dfa09fbb71ebc71fa5e2e9cce2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ViewFeatures.dll",
+      "sha256": "bf89f7fd2e187d576ac35a72cb49ddb737c0200f11b90006c6549c4bcd7cc58f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.OutputCaching.dll",
+      "sha256": "064affc2efcef4c9ad66803060d7c086cdb43cd5deb0449ddbf173f77fde8796"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RateLimiting.dll",
+      "sha256": "1f23e0e07d154afc0a735c68ada20e966d4b05f30f652c85c08254d3106cf190"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.dll",
+      "sha256": "60766a37ce75ac9108b115bc5a222f1127b4d12e09979f9ca23ce837aacc82c0"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.Runtime.dll",
+      "sha256": "e86aa0bdf91bc6b693876845eeffbd98cd8a854f2a851c78defb0ba44d8e9d0e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RequestDecompression.dll",
+      "sha256": "8c7e13241446206d92fa0d1dea6bda69fce685988eb003e0545ca9417dfcefa2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll",
+      "sha256": "1f3ccc3d4b84678f061c75c88fc5affab9f2c8cf5ea2e5c691cdf1b47d0137d4"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.dll",
+      "sha256": "3ce230bfc245fcae0d4a2681469ea8bbc8db387ea46400fa15a68d2afb6a4fba"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCompression.dll",
+      "sha256": "1010c8156b8a7c45a48979128a3d91d8564848741545014622df281a428c2788"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Rewrite.dll",
+      "sha256": "52fd58c35c4000ecd5c4c1e825a2fbe516275cb7c1bd8722a9c0f54bbe431ee5"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.Abstractions.dll",
+      "sha256": "889ae5e47625b403a53ed03795c317c8d87fbd5c34a5de419c99e89388ae338e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.dll",
+      "sha256": "2ac1f2954695017209025f40003829fb83f1f9c08b6b74fe4e07d547de8584c7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.HttpSys.dll",
+      "sha256": "23bc304b0eb8ad8e2e8bea354a52becadb0e0f9f69207ae787e33b9c1c95baf5"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IIS.dll",
+      "sha256": "755b38162ace5e13a518f7d6541cc3b9efb6d1f4e98e1bf1508058a17c552aa2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IISIntegration.dll",
+      "sha256": "b1afdb6fbc7d9146d5dcc3429f30b905beb39ce9137a193f6e302e59629c52a1"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Core.dll",
+      "sha256": "861805da2ea1da88ed262e593eb27670748b26cfa60f6d9ca19882b8b6502c54"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.dll",
+      "sha256": "47358faced86bf4bb3298b680c77705779518d2648494a4f4ea21d34dda2a39b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll",
+      "sha256": "529b00f49c208540a6ebe98b116e5bfddad018cca21dfe7802cec1fea3ae18d4"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll",
+      "sha256": "ea34e2b09b37f247c83305a9434775cacef6574201154499d146e4db4399442a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll",
+      "sha256": "60ce4941ae6d6d0589955ab49fd9d1681d1b32a49351a85060104db015e7fd0c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Session.dll",
+      "sha256": "e1437c8a4103f21e62e9411ae97a297e9ca6eb7a9a72f3e86723a9045f3e42bd"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Common.dll",
+      "sha256": "bc7f6880d033cb3ba8d32a7ccdda941cf38e91fa9df3c1e0e34381cd64fa6e3a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Core.dll",
+      "sha256": "92ad0239552da4e4241d7b0ee3fef18b7b68f0ef95a93162c6aac2afb2dfd3b0"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.dll",
+      "sha256": "601f726d1216903187c41decccca7d615b799ab439d909cb9323a1af98acdf2c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+      "sha256": "d5e085769ac516d53b27e4f462efd84c242f7dff3cc17d0b42c7ff51afb0b308"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticAssets.dll",
+      "sha256": "560b4ca690eba006fe15e778f88136bbd906224be7188c5bd316ba16491e5f80"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticFiles.dll",
+      "sha256": "b8c74ef9be055e6de6c1901f5c08f29d3af5522459f59ec517a0478c1c846b4e"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebSockets.dll",
+      "sha256": "243f75827848b2f5219490863e669e1493cba1344d8bfdeaa7df030d4006c5bf"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebUtilities.dll",
+      "sha256": "01e11405fe55d58ca7770318f96d4edc914cfcb7a9bc8911cfc4921583e86703"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Azure.Amqp.dll",
+      "sha256": "eb58a9058b6cde95081608e1921967cc704d6e411745436b20c68caa37389980"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "94805b8f147e2ace9fd058f5be82aa06dbcb92b8d6f5284dc2cc870905f0a870"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Bcl.Cryptography.dll",
+      "sha256": "009a27b8e3093fdd2960bba63e4acd48eab05c4f8f8a6d9fe8c24b4657f44c4f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Data.SqlClient.dll",
+      "sha256": "9a803503419ec4a6ad71d41698a2e98cdf038fc9bdf29a29f4c828a7c71b2fb8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.DotNet.PlatformAbstractions.dll",
+      "sha256": "37ee80029f7ab134202cd6291e995d904dabe639ccf1ff2fa95076d7f878ced7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha256": "dd437e076eee59ebc37c1670f13175c3c7e96a315f0ebd5704e311107a578adf"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Memory.dll",
+      "sha256": "d4eb4d8bc929414d2958635ea2d87f1475db456dc819ff7098b094f19ab3254a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "c2cddaeed43ba52930ac229d57ff2ece2c326e056e385624ad0335e2a4ad991a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Binder.dll",
+      "sha256": "e9073cb4d940abbf1d01d456f8feb21449bd45af165291124bbe2996390cefe2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.CommandLine.dll",
+      "sha256": "730fdaec050b2c276deea7f7eb46a400c41fe88947d1753a2323a41ab0ede42d"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.dll",
+      "sha256": "6ef3cf9e2afc270bdba2b4a4ff9284eef8c9ed05b996e96bfd0a6cc1f214df22"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+      "sha256": "59521224eb390234f62a687e4e07a509b77fa5778ede67b59f7259589b44dbdb"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.FileExtensions.dll",
+      "sha256": "75c5d27ec2520e78bf3bd14f77f2154f30807bfd59ab2edc82d52085330facf9"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Ini.dll",
+      "sha256": "3701c82f3465825a42b389ee2944500117a09b12eeaa3f588813c20f8b4576c8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Json.dll",
+      "sha256": "6d5502b20c8489fd58abee15ecc081486dc369ba8806ad4f836f78dc1c11f83b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.KeyPerFile.dll",
+      "sha256": "20eccdc605399f240a8fe80ac05bba7f97b58385bd34b7d856577467b211e5a8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.UserSecrets.dll",
+      "sha256": "d8da5473791f76eade0f9fd5fa9fd93febff43820efcebf8e15816b0f9bbd043"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Xml.dll",
+      "sha256": "b4c6b7a6d4d44c98b95ed3eb8a62288640a0592edf8117b656ed04706376a245"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "5d643a3fa49595c4b390a70f238a2ec0b64738c725fbb314e2aec85999eecda7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "0302ab907f2f9b476983f44c84ff12072c46e19e622d89e9e72c9565f9dfa377"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "3b46ab8821557fbcabc90b307ad4e2d462fcfe66def0aaeeb478206cef79babc"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha256": "66138011b83f44cb24e6cd325bd5d9bb2190e8b55eb8d73a1ff4f0a9c7131607"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.dll",
+      "sha256": "0bbc778bcbbbce2e8210f554e0c7e99fdf78b91e976b46fba8e077edf7712ef1"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+      "sha256": "77469d712b24ea70052a2eb5321c0e1251fde4d484bba980d3584140763c322b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+      "sha256": "9c70c1c76c82ca8bae367ee89468e6c0bc3fe981442c99710b56fb66855384d0"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Features.dll",
+      "sha256": "233814bdf9ebfaa718636d987c48bec924810a083c1919308ccca26352412f3c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha256": "7878194d0fe21fa7875897af7e0cf0ba36ef7dce3ffab1e2c4e290751778ff50"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Composite.dll",
+      "sha256": "ec64ad600e705bf78e43e6415f619018696981ff8fb4c381d0041b5543d10d8b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Embedded.dll",
+      "sha256": "f6d996096b2d2602ffd0b90111988dd332aa6a6c5bff17ebaa5b8d6498e98f03"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Physical.dll",
+      "sha256": "477586579c9615c8895e686c47eb519f72c66de37857e9eb11ad48ce3ae449a3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "sha256": "ca31a498ca5d5b6849431e77c2f7aa560f4eb12360e9b16885d83f4a4b64b4e0"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "9aed0db891f4fd37eb709364c6c1256bc5187a3157ec0e04ae1982aff476b339"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.dll",
+      "sha256": "1cbafd87183362c77f27cdb1aa5c4329ed139f1ce2d5bf846ce588f859e69941"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Http.dll",
+      "sha256": "04d79d2410e7206d39cd5d9d344204480fa4055ddd77e769da13463460d55ef1"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Core.dll",
+      "sha256": "6bb06a7b9e2cff41a887c456b399d03d174f83bb3e0ff705224998f0ad374c4a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Stores.dll",
+      "sha256": "652039e9d4d406b3836e18b1fcb5632efebd13763534d7fa3fb598038af999a1"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.Abstractions.dll",
+      "sha256": "da49a3288841674b523f69cf5cd476a6d811cd3d784f8af2373b884b4f13c014"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.dll",
+      "sha256": "93271a26c5d9c10651d309e3395680791d8fa48e128c76deeab90187be6c0022"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "258da9da176a11e691dc140b309595d63fa2f7b206bca8bd6f57682aa1f3edcb"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Configuration.dll",
+      "sha256": "68460252309e280c876bbd4eed750ee1ba20948078dae1ca6e61b680407dd401"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Console.dll",
+      "sha256": "5459c12345874417be4275723ad8de1448a2c0e961108b633b24ecbbfbf7c796"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Debug.dll",
+      "sha256": "dabb9305eae56983fe08285fb95d553248c28d04e36482efc0cbe85e1ec7fec9"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.dll",
+      "sha256": "01239ee1c65e9b63636447f840f32d9e7549c64329afdb79e35929a6410c4bb6"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventLog.dll",
+      "sha256": "40eed2168f14f8d1b459621a19d05b086ccd40aa33df66c481ea48e6ac1f7e69"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventSource.dll",
+      "sha256": "8d1a2e0e891e7559f8e37fb40ab1aed7b0c27829b003b90e9f7e879b8b8eaa4a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.TraceSource.dll",
+      "sha256": "f0427dc72035bd2dcec73a4e55da079a9ac7960f08ad13b559fc1a4846c101ce"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.ObjectPool.dll",
+      "sha256": "9f417d0036a840400948fd2f6aef0498a3e406e70ef9ad476eed4f0d5aa50ddc"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+      "sha256": "1869c2df0d3de21ba304042973c81aa6663a0a5c3e035ce2e2dc03dd0f55beb2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.DataAnnotations.dll",
+      "sha256": "7a20308e916374acd3b5f762bb3a07386385d44b1cdf147bcf729bac8a9218fa"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.dll",
+      "sha256": "ce57e2a39bd04aee51acedab6c08a3ac13f525eae19ac1d3dc6dfb198e196588"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Primitives.dll",
+      "sha256": "9ca2b622090a9cbcf9eab93e61bf94b734b61be36d4f54f3bc9cec9c63158c61"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.Validation.dll",
+      "sha256": "1c7bc0c9808b39becf330f427ce6c8eeff9b3b2bc760ebbac5c2301075d40102"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Extensions.WebEncoders.dll",
+      "sha256": "a9011438212e9ffee4a09b950d5cd6b794b48d2d5cb241a0fbd82e592da78fa5"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Identity.Client.dll",
+      "sha256": "f9bc295d0011112fe4d7d8a728a27a38627739df6cd144c8402b5dae03bf40af"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Identity.Client.Extensions.Msal.dll",
+      "sha256": "c870717a01751953d40376e1e662127626951871c592235dca806db23ca724e7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Abstractions.dll",
+      "sha256": "24e97b54b6b5c234a124a336757e3116617ac6c30b655cdae74517dc2ecb5746"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.JsonWebTokens.dll",
+      "sha256": "7761c80de8e9cb0f01d74ffcddd3fc620e1cc92bddc6f7fcacc342acfb0077d2"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Logging.dll",
+      "sha256": "3fe5d858fe4a698281cad38a9535b535ed626a874d060a6763c085544b1089ee"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.dll",
+      "sha256": "7c8702a7f6c019d962faf4b8af2da751dc32af9b6be998688e774394fb5f8730"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll",
+      "sha256": "d1f7dbbb71cbf69f5242a74e43b632610ff5dca913f164d1dcf53b2f6e0046ac"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Tokens.dll",
+      "sha256": "da667d128077d2ae0141a562e73871db157639747fbfa30d0ebdb693adce718a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.JSInterop.dll",
+      "sha256": "541f7ab5eab20f99675a31a47ba03f6d37301370e2ee9f77ec710d6615e861e9"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Net.Http.Headers.dll",
+      "sha256": "7a95114f5eb71bc63ae8fda936e363acfbd22cf70b17007c0862b597e90e9b71"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.OpenApi.dll",
+      "sha256": "a5bcc5a295e96f554e8dddba17026675f5ba3ac86cfadbc0d99f7cc008cb4a20"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.SqlServer.Server.dll",
+      "sha256": "a9dca1b42bc875f966b78b2c0880e62b838f0ed6567166d7f1f07ae4b76ec4bf"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Microsoft.Win32.SystemEvents.dll",
+      "sha256": "588de47daa52143496be1bca95181ec9e463d5fc06848cac7099e76e08b1b3b4"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Npgsql.dll",
+      "sha256": "9d8db086e9eda5ff20c4a7f83fa3eae7689198f57277ff9ceea1ee3526f5fcf8"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/QuestPDF.dll",
+      "sha256": "0bd54cbf80d918ebb72eec489b0c85511232bf24abf8fba63dd92106af1daebe"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/RBush.dll",
+      "sha256": "bec6872c8b012c7940d1e13ce4b2b8287dfa7eadf330339016f52935f39c3302"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/SixLabors.Fonts.dll",
+      "sha256": "e1e2f107e7c78fb859f1b23383107a125acd8b3a7470140850daa6f6f6c45d9f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.Swagger.dll",
+      "sha256": "a36df7b896c491dc382ae52468173a8050790b7207c98ec7d0f1bf5df6a54f77"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerGen.dll",
+      "sha256": "a425d555c4c1ff7a3eb4c387d5c2a34bb83ac5990b493aa982b14e6d263646b6"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerUI.dll",
+      "sha256": "785eb561bfab83ab4e9529b98de0b51e617d88154e610203185efa6a2788dded"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.ClientModel.dll",
+      "sha256": "b198eb70311e99edc2afabc101faff3228fb8be6af38386bd14b1d5a1d6ffae9"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.CodeDom.dll",
+      "sha256": "bfb75074ac26c7632bbe9ffc1063ceca9a56aae86ac4913481d6bba88c4c4a34"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Configuration.ConfigurationManager.dll",
+      "sha256": "08b618461d62fe65451bdac4dbc25f8ac8ab16a914a687f2dbe3923bf0e8b3e7"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Data.SqlClient.dll",
+      "sha256": "eb4c01207fb5882cbb29d285c8be55134b91d347d4221d522638d383e046c06a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.dll",
+      "sha256": "3efdeae837616edabf296c30d30be7e9e7357cb56db67c55685aaecbb9a3c316"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.Messages.dll",
+      "sha256": "7ec09e9d61fe2c2e8076fa6a3bfe6877cb4635dff0c731b387785e9ee6b2287a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Drawing.Common.dll",
+      "sha256": "0f192a22e54de0db67e20702735d4c219c825848dac0951007e5015e20370452"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Formats.Cbor.dll",
+      "sha256": "73973bf1f4d192f7801f4185132d7865d0fe97dfba541bb6964bcfacab98c02f"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.IdentityModel.Tokens.Jwt.dll",
+      "sha256": "83218e29958e265b4eebce62cda6d69d41e7bf1898b7fa21ed52102675f6dfe3"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.IO.Packaging.dll",
+      "sha256": "12ddc8bff279fad856551a74894dc52b80fa437d5d2b32722e70ae6899217b7c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Memory.Data.dll",
+      "sha256": "5864e9b77732b6210689e529e5bdaec8016f96c2e26f81f9800eaa23156907b6"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Private.Windows.Core.dll",
+      "sha256": "d9bd95281d15cc1121adda0abf80d1624a4568c2fc0985d391e42a610d72e324"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Private.Windows.GdiPlus.dll",
+      "sha256": "396743274f0e981573d176cccbbcfd0e84bc2abe51958689e385fefb5d03a6ba"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Security.Cryptography.Pkcs.dll",
+      "sha256": "d731acc06e6e221ec1869a0c6f639efbbb608a0cda2bc6978c2514e2add04b7c"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Security.Cryptography.ProtectedData.dll",
+      "sha256": "02321322ec85e0a68f28ad33e549213b1dbf3de0e66c3f7803f9ae32c0d00ffd"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Security.Cryptography.Xml.dll",
+      "sha256": "1be75158f4185802f68fd905ce26d0dc45cbec4f330087a23cbfad95f5002182"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Security.Permissions.dll",
+      "sha256": "ec27c1eea2ddd18929b07fc6094dd374ce38bc25d110a21dcc77b6373346f4ea"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Threading.RateLimiting.dll",
+      "sha256": "b795d65b10983b97d18c9721873aaca2270d1b47963c48897af1a7afaae9304a"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/System.Windows.Extensions.dll",
+      "sha256": "878f568d394cbba6e52404891a24e462c2e5bcfe9f33e0f3c1f30de8ca6d8348"
+    },
+    {
+      "path": "MiApp.Repository/.tmp/scrum499-doc-references/ZstdSharp.dll",
+      "sha256": "213733a14b58ec1e0e19be2831fecf0299e8c6391b25413828b78e615106b669"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3055985e167dafb48e2e4e7d9a7ebbeba9fe6e1dbc3633c701203f7bec9044f4"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+      "sha256": "5289287b84033e774e32539282e3120d380ffe40be0eeb619b9710ab91032b3f"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+      "sha256": "557ec03fed05eb286d7621c38e2a3a4f4a253bbea4d49a77b1a45e8de0e1e4fe"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "sha256": "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Azure.Communication.Email.dll",
+      "sha256": "2b13c8f4db02579ed78d432d785222d0c2127a5f4342a9ff462ca215dc377346"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Azure.Core.Amqp.dll",
+      "sha256": "d53d832629b76fcae7f0e0352788c43c79e13480247dba11e37961b60e52c142"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Azure.Core.dll",
+      "sha256": "d0773e2ebfc5dd9f478f82aff0f77f18f446268f22b95dc8201525dcd959d743"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Azure.Identity.dll",
+      "sha256": "af18f20be25b2895c912f3ba0a9f2901a82dda823edcad76e6a19eac9886a40f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Azure.Messaging.ServiceBus.dll",
+      "sha256": "f07a2a15b7a1276970e512e9486de8a2ea8b551833669b40f9c0117544191e5b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/BouncyCastle.Cryptography.dll",
+      "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/ClosedXML.dll",
+      "sha256": "ee486cd320cd25de70e9c210b437f4038fb6bf6efef411fd118f99d5c9a14806"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/ClosedXML.Parser.dll",
+      "sha256": "d63c63b69ee1eef7dcba04084b36564bf2d3fc7897c63365d4aea1659d3980f8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/DocuArchi.Api.dll",
+      "sha256": "5b324f48d2c31973e6747ef6ae23f2a71e0ea1b121946d185b04198b6ecbf5ce"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/DocuArchiCore.Abstractions.dll",
+      "sha256": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.dll",
+      "sha256": "5a0c237a7467dde85bce402d124b7a07777531607837eb59ee62a9a79905ff43"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/DocumentFormat.OpenXml.Framework.dll",
+      "sha256": "ddae1f34e78971a731193e459c3aed54314f93a54d51c2457e12ccc169bf5663"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/EntityFramework.dll",
+      "sha256": "22256671cc545f3f3cf3009d262fb40c4cd04571b8014ca883690f81f2ac9f35"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/EntityFramework.SqlServer.dll",
+      "sha256": "30ab1c4beb4cde48ceec73b8e6b16b0b2b300acfb20283d7028cd1a3074f2ce8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/ExcelNumberFormat.dll",
+      "sha256": "d7c45b8e4e1027831e2fc8cdf941faf51d28a66feacfcaaa737da73262e7b507"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Google.Protobuf.dll",
+      "sha256": "0580313cc4b0c4c37c455b04bcb17d1d23960aeb119b2e0a90f2516bbe040203"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.barcodes.dll",
+      "sha256": "c3246798a88abbea2bfcb57c1559edd846afbdd662b77413aad96cc269a57ac7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.bouncy-castle-adapter.dll",
+      "sha256": "f510ef7e51b04b5c0e3f0c72545d9edcfca47388e872c8166e8b21f744275187"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.bouncy-castle-connector.dll",
+      "sha256": "efcade392f4a296a89e60ea5eec03ab56a4f8575ac74289893c20da308d1b515"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.forms.dll",
+      "sha256": "c2f1093ff9503aa86eddab037b3842a34a7df7e85d49d8578f65fd25fcf1052f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.layout.dll",
+      "sha256": "3550db7fe0d2bd505d7c42f3e34c90d0ecf4d46f0e1caaf70beda8dd2e5599a2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.pdfa.dll",
+      "sha256": "56f2c56d8646a739d1a59c5432633778751ff3ae02a28c6c6864be299a2addf1"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.pdfua.dll",
+      "sha256": "40487fec2637c5fb771606e7a5ced087addcf7f44fc522c50f49108367c5f82b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.sign.dll",
+      "sha256": "9c510247a9043e364f5824989ffc132eba098be221a88b028a1009dfde19d2af"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.styledxmlparser.dll",
+      "sha256": "7571bce9d3283ba7b57dac382868a8034fec78eb2d25f4b7ed74b821afb40ce3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/itext.svg.dll",
+      "sha256": "fc0cd8731bf97982fc2dcaed4f7dc4279b8de0aceadfaff119f82d0ac3fcb583"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/K4os.Compression.LZ4.dll",
+      "sha256": "e282aadc2353b864fe95cd5fb525a1a093d99a30a5bf2530b7ab831d56179816"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/K4os.Compression.LZ4.Streams.dll",
+      "sha256": "b146cf3c769000cd5e4458cfed5da3c0e838b7b2da6dbe6dad458cd5a0e3ce41"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/K4os.Hash.xxHash.dll",
+      "sha256": "19d73fa58c1f6c12c61f30eaad91881bd06f50caf4b462b061bc1b45d0a577cd"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/MiApp.DTOs.dll",
+      "sha256": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/MiApp.Repository.dll",
+      "sha256": "3b7b0a5611eeb5deb7aa6bcb7011e489543360248d9f0974f5dbf60a155ecfda"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Antiforgery.dll",
+      "sha256": "dea96230433ce4df11298664b174616bbd8ac4ed9d800367ddebbd0b99ddf22a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Abstractions.dll",
+      "sha256": "2866504209ee5032c5fc11b755be137fbd5be6dca24d65a27134513559adc2ee"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.BearerToken.dll",
+      "sha256": "87afe98c7950b4c0ca9a25ec0faefeb58bd024b3801363b0af3f1d453df2c926"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Cookies.dll",
+      "sha256": "93ed184eebd59b91fefedb984bab4e9be281ad2e0438d1c63d237914bae2674a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.Core.dll",
+      "sha256": "2993a9cf479cb174acd540f2b463dd3a4ac954f8eba429b4b5624fbbf7e77d98"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.dll",
+      "sha256": "d63129e54414848823cd7a26122a6f5da27abbbb7f212225233f393e7b82c24b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.JwtBearer.dll",
+      "sha256": "898ffc6174d79544d120771f569c671a15bc8178f7973bc9e1c5039be5fe5a43"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authentication.OAuth.dll",
+      "sha256": "d74cecbb29d7edc1fc2e009de029c6b08df385f8350d6382e061524f40618973"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.dll",
+      "sha256": "a8c4319bd68f46688cbdf96089c279a7d045a1ee381a6aa32ce476216212ebe8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Authorization.Policy.dll",
+      "sha256": "d1fdeba68fb932c1cbda0896ac145eabd87c3ef6a2ef69ec33c8f0d806df2a17"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Authorization.dll",
+      "sha256": "2e0049972b717aceb2875e10a9811aab88595ca55447009541de48c123e7c147"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.dll",
+      "sha256": "98fc3e22cd584b27a809062caf6ac9245c6b25af26466f910f309987f233c34b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Endpoints.dll",
+      "sha256": "c6592482ec4c23b72961467f133a2bc725c1b349bb397b578d24d54f23d7ac9d"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Forms.dll",
+      "sha256": "b9632ce175c6af913e00b47d74b2391ac534d7c0e19bdeb7a3e1a7ed5b2fc5a3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Server.dll",
+      "sha256": "943559ac1d8a7c561b70f044c890cd68e2ab1e28f3a65bdfe86039032a1e733a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Components.Web.dll",
+      "sha256": "552cc1550f05b6559b00304921c956f5e237b061c1f07c9e00f081c1d6c2d659"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Connections.Abstractions.dll",
+      "sha256": "413cf005173a27f5afaa3ed297360b8b115e0a2ae6463308ac344a22fe331c89"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.CookiePolicy.dll",
+      "sha256": "76983bf49ba7b951084fa36fb5c76a13d320013281ea3520be919459e4966a53"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cors.dll",
+      "sha256": "76566f927c7a171f3878ea2d24ac21db11826088c7181627f7887be00a37e7ef"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.Internal.dll",
+      "sha256": "2cee54300a9d29368d494336ce9ef8365fa3126a138c5066a99e9816b4069b11"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll",
+      "sha256": "c60598c0309489ccca3d9c203c16cf04fb363e54606fc6c49b44f0539ebe6f16"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Abstractions.dll",
+      "sha256": "d718e9f3fd4cdb9fce6bcf6943bd31577f76b3cf5c04182e545e79077dc0961a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.dll",
+      "sha256": "48ceb1c0d2647596062cfa1d3846df12e5a5cb988c1db72eab5a8a0444241d94"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.DataProtection.Extensions.dll",
+      "sha256": "099b64f4a339774a468c962fb164aa2431aa6c69ec58c497f1d3c6e500d084c7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.Abstractions.dll",
+      "sha256": "eefe58ad4dac0053687122da887415b11f38d4fee8dd0a8c71dc793f669bdc9a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.dll",
+      "sha256": "1aa300bac0d36eb9a35dadf36bb1de9f8eff42120f2b3d4a0bcd6258c272ee5c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll",
+      "sha256": "9ac490c9a1ed709351c1dec74cca336e0e71cb8bd94dcf0116071f002ba2868f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.dll",
+      "sha256": "325b54fd213c9aa4d5f59afd2ecbb3ef9d618a199644e52ae032aba58ab8db06"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HostFiltering.dll",
+      "sha256": "9864b60e1d78e48ea8c2081f69fd82c1079aeaede4bdb912aa3330b6445fbb5e"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Abstractions.dll",
+      "sha256": "4027a0be490b0b392272bdded11cf6c7e67464de8063c4e3a74f3264394d54e9"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.dll",
+      "sha256": "cca2b06071baa9e65a8002e187fed1998e34899f9c7ca9f9edee430e1efc9fb8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll",
+      "sha256": "e48cb8e603fbc7939ad62c3d26c4fcd6d16399bdaeb92f2dfddfca4f6ea838d3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Html.Abstractions.dll",
+      "sha256": "df6d8be9fa6cc6890e157df0c3225b8396dceaa36508d8fa3cf5d62c131d112a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Abstractions.dll",
+      "sha256": "e577b51de9e7be0d9602e8c5bb53fca51a72f907f16bda1c1ed7ae64f67d5dd4"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.Common.dll",
+      "sha256": "222f27686e19179b6186a60e3d6bc9aeec942bbccf3f994ba1a24c42fba2db1e"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Connections.dll",
+      "sha256": "7096cdbe5929fff5ec4d6c3641e87e3182b72e0881f73518ab94f7b0ff51f124"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.dll",
+      "sha256": "4d92c09646c0c15b2182bd618f1f38e5ebcbaf4528d5a4489d43a6f8462075de"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Extensions.dll",
+      "sha256": "a0070157ac874df669c897b896c2e626fa22e8e72c8ff0284fe5c7412a36658b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Features.dll",
+      "sha256": "f463a781eb5add80ce5d5ec4f1774f955ab1f75a6330c450d74d0d4f4a562b98"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Http.Results.dll",
+      "sha256": "05e9fb601bef44fbc06bb2ab3a358523f31cbc25f3fbdfa9c02f76825c26170a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpLogging.dll",
+      "sha256": "cbbcabde0f6c30f4b88108987417ac2aeba8a6075aec3db883a19a517f368f23"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpOverrides.dll",
+      "sha256": "ec62405185c4d10057691b968d3dab5a06b0def7cbac27bacbfd37f316a3e517"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.HttpsPolicy.dll",
+      "sha256": "1fd7cdacd62fd6e9c5b05bf870b3189bb519224c1f31b678bd8eb1b6072abb02"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Identity.dll",
+      "sha256": "a2422a11cdc1fa0b2436add270ec4676af8bdb1e0cf666e55f9f37e730b91db6"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.dll",
+      "sha256": "63b44d7cfaf5bce2965854c151a38d7140f33f0fe68d05ebf143d2726ad42e4c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Localization.Routing.dll",
+      "sha256": "80d23efd2ab86b06782359324fc4f7b30aaf60a9d5fbd0e7096002f229126962"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Metadata.dll",
+      "sha256": "19bbfe19348560f87c7c7071d44b4bfa1b34a6976d8dcc6a038559df035f534a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Abstractions.dll",
+      "sha256": "6a9e03f7d85a79909d226e4f69ef63daeba11fdc07bcb353120700bd96b38a8c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ApiExplorer.dll",
+      "sha256": "7728d36076e65d4e00d7806fd47ab31105be7fe3562df30f733eb6b7b8cb46ed"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Core.dll",
+      "sha256": "67af82528607245feeea681c80196da16c719a61da3f8d736e6f5bcdc9633498"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Cors.dll",
+      "sha256": "6ae3853fb92edd7d08bd8d54e55b72e2f2cb6cb793a54146ea3601ecfcfd9f30"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.DataAnnotations.dll",
+      "sha256": "fe9ec32a3645a5d6ed054a80e0917a616948f4657adf6a075aa208520d9cf91c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.dll",
+      "sha256": "96d58fe462b3868269fba8172285f7561a0bae6e85fd548d25dc25ce36467c7c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Json.dll",
+      "sha256": "23d3564726689f603e129fd1857891f2ed72b1db018a26be7d60c365397634d0"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll",
+      "sha256": "0dd5e6dd3fa6d7b240d26722699de15468731a58482d19dbe87a3f30fdaf5e3f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Localization.dll",
+      "sha256": "6649e273dd7546b753d5e7f0908cbeaa91aece908f9db443f912c3ac08045b14"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.Razor.dll",
+      "sha256": "eec83336a0e3252b59ef0f260f5b2a91b7561bba0f7efbbaee38e517aa1e89f7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.RazorPages.dll",
+      "sha256": "fbd46e9caeb40185504607ade475bba6755ebc3542a982ddf6e9e4882ae63880"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.TagHelpers.dll",
+      "sha256": "98a595d00bddf654593e8311d7d9084742b526dfa09fbb71ebc71fa5e2e9cce2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Mvc.ViewFeatures.dll",
+      "sha256": "bf89f7fd2e187d576ac35a72cb49ddb737c0200f11b90006c6549c4bcd7cc58f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.OutputCaching.dll",
+      "sha256": "064affc2efcef4c9ad66803060d7c086cdb43cd5deb0449ddbf173f77fde8796"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RateLimiting.dll",
+      "sha256": "1f23e0e07d154afc0a735c68ada20e966d4b05f30f652c85c08254d3106cf190"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.dll",
+      "sha256": "60766a37ce75ac9108b115bc5a222f1127b4d12e09979f9ca23ce837aacc82c0"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Razor.Runtime.dll",
+      "sha256": "e86aa0bdf91bc6b693876845eeffbd98cd8a854f2a851c78defb0ba44d8e9d0e"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.RequestDecompression.dll",
+      "sha256": "8c7e13241446206d92fa0d1dea6bda69fce685988eb003e0545ca9417dfcefa2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll",
+      "sha256": "1f3ccc3d4b84678f061c75c88fc5affab9f2c8cf5ea2e5c691cdf1b47d0137d4"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCaching.dll",
+      "sha256": "3ce230bfc245fcae0d4a2681469ea8bbc8db387ea46400fa15a68d2afb6a4fba"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.ResponseCompression.dll",
+      "sha256": "1010c8156b8a7c45a48979128a3d91d8564848741545014622df281a428c2788"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Rewrite.dll",
+      "sha256": "52fd58c35c4000ecd5c4c1e825a2fbe516275cb7c1bd8722a9c0f54bbe431ee5"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.Abstractions.dll",
+      "sha256": "889ae5e47625b403a53ed03795c317c8d87fbd5c34a5de419c99e89388ae338e"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Routing.dll",
+      "sha256": "2ac1f2954695017209025f40003829fb83f1f9c08b6b74fe4e07d547de8584c7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.HttpSys.dll",
+      "sha256": "23bc304b0eb8ad8e2e8bea354a52becadb0e0f9f69207ae787e33b9c1c95baf5"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IIS.dll",
+      "sha256": "755b38162ace5e13a518f7d6541cc3b9efb6d1f4e98e1bf1508058a17c552aa2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.IISIntegration.dll",
+      "sha256": "b1afdb6fbc7d9146d5dcc3429f30b905beb39ce9137a193f6e302e59629c52a1"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Core.dll",
+      "sha256": "861805da2ea1da88ed262e593eb27670748b26cfa60f6d9ca19882b8b6502c54"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.dll",
+      "sha256": "47358faced86bf4bb3298b680c77705779518d2648494a4f4ea21d34dda2a39b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll",
+      "sha256": "529b00f49c208540a6ebe98b116e5bfddad018cca21dfe7802cec1fea3ae18d4"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll",
+      "sha256": "ea34e2b09b37f247c83305a9434775cacef6574201154499d146e4db4399442a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll",
+      "sha256": "60ce4941ae6d6d0589955ab49fd9d1681d1b32a49351a85060104db015e7fd0c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.Session.dll",
+      "sha256": "e1437c8a4103f21e62e9411ae97a297e9ca6eb7a9a72f3e86723a9045f3e42bd"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Common.dll",
+      "sha256": "bc7f6880d033cb3ba8d32a7ccdda941cf38e91fa9df3c1e0e34381cd64fa6e3a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Core.dll",
+      "sha256": "92ad0239552da4e4241d7b0ee3fef18b7b68f0ef95a93162c6aac2afb2dfd3b0"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.dll",
+      "sha256": "601f726d1216903187c41decccca7d615b799ab439d909cb9323a1af98acdf2c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+      "sha256": "d5e085769ac516d53b27e4f462efd84c242f7dff3cc17d0b42c7ff51afb0b308"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticAssets.dll",
+      "sha256": "560b4ca690eba006fe15e778f88136bbd906224be7188c5bd316ba16491e5f80"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.StaticFiles.dll",
+      "sha256": "b8c74ef9be055e6de6c1901f5c08f29d3af5522459f59ec517a0478c1c846b4e"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebSockets.dll",
+      "sha256": "243f75827848b2f5219490863e669e1493cba1344d8bfdeaa7df030d4006c5bf"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.AspNetCore.WebUtilities.dll",
+      "sha256": "01e11405fe55d58ca7770318f96d4edc914cfcb7a9bc8911cfc4921583e86703"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Azure.Amqp.dll",
+      "sha256": "eb58a9058b6cde95081608e1921967cc704d6e411745436b20c68caa37389980"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "94805b8f147e2ace9fd058f5be82aa06dbcb92b8d6f5284dc2cc870905f0a870"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Bcl.Cryptography.dll",
+      "sha256": "009a27b8e3093fdd2960bba63e4acd48eab05c4f8f8a6d9fe8c24b4657f44c4f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Data.SqlClient.dll",
+      "sha256": "9a803503419ec4a6ad71d41698a2e98cdf038fc9bdf29a29f4c828a7c71b2fb8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.DotNet.PlatformAbstractions.dll",
+      "sha256": "37ee80029f7ab134202cd6291e995d904dabe639ccf1ff2fa95076d7f878ced7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha256": "dd437e076eee59ebc37c1670f13175c3c7e96a315f0ebd5704e311107a578adf"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Caching.Memory.dll",
+      "sha256": "d4eb4d8bc929414d2958635ea2d87f1475db456dc819ff7098b094f19ab3254a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "c2cddaeed43ba52930ac229d57ff2ece2c326e056e385624ad0335e2a4ad991a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Binder.dll",
+      "sha256": "e9073cb4d940abbf1d01d456f8feb21449bd45af165291124bbe2996390cefe2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.CommandLine.dll",
+      "sha256": "730fdaec050b2c276deea7f7eb46a400c41fe88947d1753a2323a41ab0ede42d"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.dll",
+      "sha256": "6ef3cf9e2afc270bdba2b4a4ff9284eef8c9ed05b996e96bfd0a6cc1f214df22"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+      "sha256": "59521224eb390234f62a687e4e07a509b77fa5778ede67b59f7259589b44dbdb"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.FileExtensions.dll",
+      "sha256": "75c5d27ec2520e78bf3bd14f77f2154f30807bfd59ab2edc82d52085330facf9"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Ini.dll",
+      "sha256": "3701c82f3465825a42b389ee2944500117a09b12eeaa3f588813c20f8b4576c8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Json.dll",
+      "sha256": "6d5502b20c8489fd58abee15ecc081486dc369ba8806ad4f836f78dc1c11f83b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.KeyPerFile.dll",
+      "sha256": "20eccdc605399f240a8fe80ac05bba7f97b58385bd34b7d856577467b211e5a8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.UserSecrets.dll",
+      "sha256": "d8da5473791f76eade0f9fd5fa9fd93febff43820efcebf8e15816b0f9bbd043"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Configuration.Xml.dll",
+      "sha256": "b4c6b7a6d4d44c98b95ed3eb8a62288640a0592edf8117b656ed04706376a245"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "5d643a3fa49595c4b390a70f238a2ec0b64738c725fbb314e2aec85999eecda7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "0302ab907f2f9b476983f44c84ff12072c46e19e622d89e9e72c9565f9dfa377"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "3b46ab8821557fbcabc90b307ad4e2d462fcfe66def0aaeeb478206cef79babc"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha256": "66138011b83f44cb24e6cd325bd5d9bb2190e8b55eb8d73a1ff4f0a9c7131607"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.dll",
+      "sha256": "0bbc778bcbbbce2e8210f554e0c7e99fdf78b91e976b46fba8e077edf7712ef1"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+      "sha256": "77469d712b24ea70052a2eb5321c0e1251fde4d484bba980d3584140763c322b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+      "sha256": "9c70c1c76c82ca8bae367ee89468e6c0bc3fe981442c99710b56fb66855384d0"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Features.dll",
+      "sha256": "233814bdf9ebfaa718636d987c48bec924810a083c1919308ccca26352412f3c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha256": "7878194d0fe21fa7875897af7e0cf0ba36ef7dce3ffab1e2c4e290751778ff50"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Composite.dll",
+      "sha256": "ec64ad600e705bf78e43e6415f619018696981ff8fb4c381d0041b5543d10d8b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Embedded.dll",
+      "sha256": "f6d996096b2d2602ffd0b90111988dd332aa6a6c5bff17ebaa5b8d6498e98f03"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.FileProviders.Physical.dll",
+      "sha256": "477586579c9615c8895e686c47eb519f72c66de37857e9eb11ad48ce3ae449a3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "sha256": "ca31a498ca5d5b6849431e77c2f7aa560f4eb12360e9b16885d83f4a4b64b4e0"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "9aed0db891f4fd37eb709364c6c1256bc5187a3157ec0e04ae1982aff476b339"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Hosting.dll",
+      "sha256": "1cbafd87183362c77f27cdb1aa5c4329ed139f1ce2d5bf846ce588f859e69941"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Http.dll",
+      "sha256": "04d79d2410e7206d39cd5d9d344204480fa4055ddd77e769da13463460d55ef1"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Core.dll",
+      "sha256": "6bb06a7b9e2cff41a887c456b399d03d174f83bb3e0ff705224998f0ad374c4a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Identity.Stores.dll",
+      "sha256": "652039e9d4d406b3836e18b1fcb5632efebd13763534d7fa3fb598038af999a1"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.Abstractions.dll",
+      "sha256": "da49a3288841674b523f69cf5cd476a6d811cd3d784f8af2373b884b4f13c014"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Localization.dll",
+      "sha256": "93271a26c5d9c10651d309e3395680791d8fa48e128c76deeab90187be6c0022"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "258da9da176a11e691dc140b309595d63fa2f7b206bca8bd6f57682aa1f3edcb"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Configuration.dll",
+      "sha256": "68460252309e280c876bbd4eed750ee1ba20948078dae1ca6e61b680407dd401"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Console.dll",
+      "sha256": "5459c12345874417be4275723ad8de1448a2c0e961108b633b24ecbbfbf7c796"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.Debug.dll",
+      "sha256": "dabb9305eae56983fe08285fb95d553248c28d04e36482efc0cbe85e1ec7fec9"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.dll",
+      "sha256": "01239ee1c65e9b63636447f840f32d9e7549c64329afdb79e35929a6410c4bb6"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventLog.dll",
+      "sha256": "40eed2168f14f8d1b459621a19d05b086ccd40aa33df66c481ea48e6ac1f7e69"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.EventSource.dll",
+      "sha256": "8d1a2e0e891e7559f8e37fb40ab1aed7b0c27829b003b90e9f7e879b8b8eaa4a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Logging.TraceSource.dll",
+      "sha256": "f0427dc72035bd2dcec73a4e55da079a9ac7960f08ad13b559fc1a4846c101ce"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.ObjectPool.dll",
+      "sha256": "9f417d0036a840400948fd2f6aef0498a3e406e70ef9ad476eed4f0d5aa50ddc"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+      "sha256": "1869c2df0d3de21ba304042973c81aa6663a0a5c3e035ce2e2dc03dd0f55beb2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.DataAnnotations.dll",
+      "sha256": "7a20308e916374acd3b5f762bb3a07386385d44b1cdf147bcf729bac8a9218fa"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Options.dll",
+      "sha256": "ce57e2a39bd04aee51acedab6c08a3ac13f525eae19ac1d3dc6dfb198e196588"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Primitives.dll",
+      "sha256": "9ca2b622090a9cbcf9eab93e61bf94b734b61be36d4f54f3bc9cec9c63158c61"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.Validation.dll",
+      "sha256": "1c7bc0c9808b39becf330f427ce6c8eeff9b3b2bc760ebbac5c2301075d40102"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Extensions.WebEncoders.dll",
+      "sha256": "a9011438212e9ffee4a09b950d5cd6b794b48d2d5cb241a0fbd82e592da78fa5"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Identity.Client.dll",
+      "sha256": "f9bc295d0011112fe4d7d8a728a27a38627739df6cd144c8402b5dae03bf40af"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Identity.Client.Extensions.Msal.dll",
+      "sha256": "c870717a01751953d40376e1e662127626951871c592235dca806db23ca724e7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Abstractions.dll",
+      "sha256": "24e97b54b6b5c234a124a336757e3116617ac6c30b655cdae74517dc2ecb5746"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.JsonWebTokens.dll",
+      "sha256": "7761c80de8e9cb0f01d74ffcddd3fc620e1cc92bddc6f7fcacc342acfb0077d2"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Logging.dll",
+      "sha256": "3fe5d858fe4a698281cad38a9535b535ed626a874d060a6763c085544b1089ee"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.dll",
+      "sha256": "7c8702a7f6c019d962faf4b8af2da751dc32af9b6be998688e774394fb5f8730"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll",
+      "sha256": "d1f7dbbb71cbf69f5242a74e43b632610ff5dca913f164d1dcf53b2f6e0046ac"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.IdentityModel.Tokens.dll",
+      "sha256": "da667d128077d2ae0141a562e73871db157639747fbfa30d0ebdb693adce718a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.JSInterop.dll",
+      "sha256": "541f7ab5eab20f99675a31a47ba03f6d37301370e2ee9f77ec710d6615e861e9"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Net.Http.Headers.dll",
+      "sha256": "7a95114f5eb71bc63ae8fda936e363acfbd22cf70b17007c0862b597e90e9b71"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.OpenApi.dll",
+      "sha256": "a5bcc5a295e96f554e8dddba17026675f5ba3ac86cfadbc0d99f7cc008cb4a20"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.SqlServer.Server.dll",
+      "sha256": "a9dca1b42bc875f966b78b2c0880e62b838f0ed6567166d7f1f07ae4b76ec4bf"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Microsoft.Win32.SystemEvents.dll",
+      "sha256": "588de47daa52143496be1bca95181ec9e463d5fc06848cac7099e76e08b1b3b4"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Npgsql.dll",
+      "sha256": "9d8db086e9eda5ff20c4a7f83fa3eae7689198f57277ff9ceea1ee3526f5fcf8"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/QuestPDF.dll",
+      "sha256": "0bd54cbf80d918ebb72eec489b0c85511232bf24abf8fba63dd92106af1daebe"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/RBush.dll",
+      "sha256": "bec6872c8b012c7940d1e13ce4b2b8287dfa7eadf330339016f52935f39c3302"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/SixLabors.Fonts.dll",
+      "sha256": "e1e2f107e7c78fb859f1b23383107a125acd8b3a7470140850daa6f6f6c45d9f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.Swagger.dll",
+      "sha256": "a36df7b896c491dc382ae52468173a8050790b7207c98ec7d0f1bf5df6a54f77"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerGen.dll",
+      "sha256": "a425d555c4c1ff7a3eb4c387d5c2a34bb83ac5990b493aa982b14e6d263646b6"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/Swashbuckle.AspNetCore.SwaggerUI.dll",
+      "sha256": "785eb561bfab83ab4e9529b98de0b51e617d88154e610203185efa6a2788dded"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.ClientModel.dll",
+      "sha256": "b198eb70311e99edc2afabc101faff3228fb8be6af38386bd14b1d5a1d6ffae9"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.CodeDom.dll",
+      "sha256": "bfb75074ac26c7632bbe9ffc1063ceca9a56aae86ac4913481d6bba88c4c4a34"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Configuration.ConfigurationManager.dll",
+      "sha256": "08b618461d62fe65451bdac4dbc25f8ac8ab16a914a687f2dbe3923bf0e8b3e7"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Data.SqlClient.dll",
+      "sha256": "eb4c01207fb5882cbb29d285c8be55134b91d347d4221d522638d383e046c06a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.dll",
+      "sha256": "3efdeae837616edabf296c30d30be7e9e7357cb56db67c55685aaecbb9a3c316"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Diagnostics.EventLog.Messages.dll",
+      "sha256": "7ec09e9d61fe2c2e8076fa6a3bfe6877cb4635dff0c731b387785e9ee6b2287a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Drawing.Common.dll",
+      "sha256": "0f192a22e54de0db67e20702735d4c219c825848dac0951007e5015e20370452"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Formats.Cbor.dll",
+      "sha256": "73973bf1f4d192f7801f4185132d7865d0fe97dfba541bb6964bcfacab98c02f"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.IdentityModel.Tokens.Jwt.dll",
+      "sha256": "83218e29958e265b4eebce62cda6d69d41e7bf1898b7fa21ed52102675f6dfe3"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.IO.Packaging.dll",
+      "sha256": "12ddc8bff279fad856551a74894dc52b80fa437d5d2b32722e70ae6899217b7c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Memory.Data.dll",
+      "sha256": "5864e9b77732b6210689e529e5bdaec8016f96c2e26f81f9800eaa23156907b6"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Private.Windows.Core.dll",
+      "sha256": "d9bd95281d15cc1121adda0abf80d1624a4568c2fc0985d391e42a610d72e324"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Private.Windows.GdiPlus.dll",
+      "sha256": "396743274f0e981573d176cccbbcfd0e84bc2abe51958689e385fefb5d03a6ba"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Security.Cryptography.Pkcs.dll",
+      "sha256": "d731acc06e6e221ec1869a0c6f639efbbb608a0cda2bc6978c2514e2add04b7c"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Security.Cryptography.ProtectedData.dll",
+      "sha256": "02321322ec85e0a68f28ad33e549213b1dbf3de0e66c3f7803f9ae32c0d00ffd"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Security.Cryptography.Xml.dll",
+      "sha256": "1be75158f4185802f68fd905ce26d0dc45cbec4f330087a23cbfad95f5002182"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Security.Permissions.dll",
+      "sha256": "ec27c1eea2ddd18929b07fc6094dd374ce38bc25d110a21dcc77b6373346f4ea"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Threading.RateLimiting.dll",
+      "sha256": "b795d65b10983b97d18c9721873aaca2270d1b47963c48897af1a7afaae9304a"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/System.Windows.Extensions.dll",
+      "sha256": "878f568d394cbba6e52404891a24e462c2e5bcfe9f33e0f3c1f30de8ca6d8348"
+    },
+    {
+      "path": "MiApp.Services/.tmp/scrum499-doc-references/ZstdSharp.dll",
+      "sha256": "213733a14b58ec1e0e19be2831fecf0299e8c6391b25413828b78e615106b669"
+    },
+    {
+      "path": "MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs",
+      "sha256": "4bf4d0c5b69b8bc84db85eb5a91534288eeaa74f807d8fd1eb24ca75160c7655"
+    },
+    {
+      "path": "MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs",
+      "sha256": "03ada543590d5ffe9fcb7b63c14458055cfc060ff683cd129568ea0afe5d911b"
+    },
+    {
+      "path": "MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0"
+    },
+    {
+      "path": "MiApp.Services/Service/Workflow/Terminar/Errors/WorkflowTerminationDiagnostics.cs",
+      "sha256": "751ddd3b4be51660b0f648abc991f80912233457c17f5e0947a7a13098e4a872"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/01-Resumen.md",
+      "sha256": "d6ed001d6d3eb92b5f9de763d775af869016210fb80a35c7d9e3242ef063d07b"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/02-Cambios-Tecnicos.md",
+      "sha256": "e6a837a54879687a111df406503828b8bec9cafffce9720eb1a16e2a17438e0b"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/02-Modelo-De-Requerimientos.md",
+      "sha256": "1971fe26ba5a81bd875d1f9846062b108c337f4ff76a04036449cc3def4f0609"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/03-Traspaso-Repos.md",
+      "sha256": "fd31517525209a1855b1365b39189442e7769b0f2dc8f0f52961e79bb6ed9c8e"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/04-Funciones.md",
+      "sha256": "74ec8dbb2a126e7c7d2fe7ea84652dffc2622a4dabecae948153716aedd4678a"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/05-Contratos-Api.md",
+      "sha256": "8d81743e0beaf1e7cc37bcfac55f7c65a7fc64727284e3ff5f164f1775c9a6a6"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/05-Pruebas.md",
+      "sha256": "35d2386bf44fd1d6c9ff62d5f70d95bd42b3748635a2fe5744361048ce52ce08"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/06-Documento-Tecnico-Frontend.md",
+      "sha256": "d413011d3a641f398ce3429aa5ae768a70e21b19726a51da7a0a92be69bcb741"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/07-Contraste-Con-Legado.md",
+      "sha256": "8935b177cb7fda386235d392ecaaad1842b5311bcf977c4ad0fa1e2e1dcca153"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/diagram-contract.json",
+      "sha256": "65de383a97d27d778c7d07602a7bef11d71982bc6480f064265c95cc770bbac3"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "41b4215e7d7aa07481e18aac226cd6048642afcce355119aa435b965ebce203e"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Diagramas/02-Secuencia.md",
+      "sha256": "5d6df1baa951ada18759ac7826794fccd3640af209ecb36d6770f7a61536cba6"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Diagramas/03-Estados.md",
+      "sha256": "1970154df436e6e200f0f7a63340d950f39d049b3007dcc9ab6b41127dcd697e"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Diagramas/04-Clases.md",
+      "sha256": "6ddc23a6cf0ae4250821ad3087cc8ad6b4573aca2ff204859354df27bda228e0"
+    },
+    {
+      "path": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/documentation-local.json",
+      "sha256": "33b09f5d6436473ffd88c079d186efb7b6d3dde16f73f1ec117a5ea1934fb679"
+    },
+    {
+      "path": "Tools/documentation-tests/package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "Tools/documentation-tests/source-contract/Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "Tools/documentation-tests/source-contract/SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-diagrams.mjs",
+      "sha256": "750746f3603ee64e92f09af797d7f2e0bb62971fd6efdb81a1b15d2223676762"
+    },
+    {
+      "path": "Tools/documentation-tests/validate-local.mjs",
+      "sha256": "fe6072f6db249868949a2ac05fb7b5db2ed84ac8ae395dc3cca577efd6a88139"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ],
+  "reviewEnvironment": "Local clean review copies; all included and contextual source hashes compared with actual primary checkouts. Compiled references refreshed from tested binaries."
+}

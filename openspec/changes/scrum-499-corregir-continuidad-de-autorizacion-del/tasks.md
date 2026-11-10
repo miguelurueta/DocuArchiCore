@@ -1,61 +1,68 @@
-## 1. Discovery
+# SCRUM-499 — plan de implementación atómico
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-499 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Alcance y decisiones D-01..08: refinement.md. Requisitos RQ-01..10: specs/jira-scrum-499/spec.md. Ninguna tarea de implementación está acreditada por la compilación o el Swagger del baseline.
 
-## 2. Validacion Arquitectonica Inicial
+Ampliación explícita solicitada por el usuario tras revisar los consumidores del repo nuevo: conservar IdPropietario en Preparación y en la huella, pero reemplazar su fuente por el contenido de ID_REMIT_DEST_INT. No eliminar la propiedad ni su participación estructural en la referencia. Tareas 2.8, 2.9, 3.9, 3.10 y 5.8 completadas con evidencia propia 11/12/13; los resultados anteriores conservan su alcance histórico.
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+## 1. Preparación y contrato
 
-## 3. Especificacion
+- [x] 1.1 [S] Registrar bases, SHAs y cambios locales de los repos revisados antes de editar. Área/archivos: `evidence/baseline-repos.json`. Origen: D-01, RQ-09. Verificación: inventario fechado con rutas y hashes de las fuentes revisadas sin credenciales.
+- [x] 1.2 [M] Crear pruebas que reproduzcan el rechazo de B por la prioridad del propietario A. Área/archivos: `tests/TramiteDiasVencimiento.Tests/PreparacionRespuestaContinuidadTests.cs`. Origen: D-02, RQ-01. Verificación: la prueba falla por la autorización actual y usa identidades sintéticas.
+- [x] 1.3 [S] Verificar los alias y permisos usados por el consumidor sin modificar React. Área/archivos: `PreparacionRespuestaController.cs`, `CurrentUserService` y documentación del contrato. Origen: D-03, RQ-03. Verificación: matriz de claims y consumidor identifica origen servidor de defaulaliaswf y pareja respuesta/tarea.
 
-- [ ] 3.1 Completar specs/jira-scrum-499/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+## 2. Autorización y composición
 
-## 4. Implementacion Por Repo
+- [x] 2.1 [M] Sustituir la prioridad del propietario por responsabilidad operativa conservando permiso/identidad/empresa/área. Área/archivos: `MiApp.Services/.../Preparacion/PreparacionRespuestaService.cs:Preparar`. Origen: D-01, D-02, RQ-01, RQ-02. Verificación: B supera acceso y A/C no lo obtienen por propiedad o área.
+- [x] 2.2 [M] Verificar relación Gestión/Workflow y estado activo únicos con los lectores existentes. Área/archivos: `MiApp.Services/.../Preparacion/PreparacionRespuestaService.cs`. Origen: D-03, RQ-03. Verificación: asignación válida permite; inexistente/ajena deniega; ambigua/contexto cruzado devuelve conflicto tras acreditar acceso.
+- [x] 2.3 [S] Transportar el alias Workflow del claim al actor interno sin añadir parámetros HTTP. Área/archivos: `DocuArchi.Api/.../Preparacion/PreparacionRespuestaController.cs`. Origen: D-03, RQ-03, RQ-04. Verificación: el servicio recibe defaulaliaswf del servidor y no acepta un alias del payload.
+- [x] 2.4 [S] Registrar los lectores reutilizados mediante DI modular respetando registros previos. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs`. Origen: D-05, RQ-08. Verificación: resolución scoped del servicio con ambos órdenes de módulos sin editar Program.cs.
+- [x] 2.5 [M] Registrar motivos internos controlados y preservar la causa de lecturas Workflow fallidas. Área/archivos: `MiApp.Services/.../Preparacion/PreparacionRespuestaService.cs`. Origen: D-04, RQ-05. Verificación: log correlacionado distingue rechazo y fallo; el fallo no se convierte en 403 ni expone texto de proveedor.
+- [x] 2.6 [S] Completar XML y nombres españoles de miembros afectados con excepciones compatibles justificadas. Área/archivos: servicio, interfaz, actor interno, controlador y extensión DI afectados. Origen: D-04, RQ-08. Verificación: inventario LEG sin documentación ausente y justificación individual de firmas conservadas.
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [x] 2.7 [M] Aplicar D-08 del usuario: el alta utiliza el mismo destinatario para ID_REMIT_DEST_INT y propietario; el actor queda en Q07. Área/archivos: RegistroSolicitudRespuestaBuilder, refinamiento y pruebas de alta. Origen: regla explícita posterior al contraste legacy, RQ-10. Verificación: 308 pruebas aprobadas, INSERT real aislado con responsable33/propietario33/área12/autor10, LEG de 14 miembros y documentación focal de 18 símbolos. Sin reparación de datos históricos.
 
-## 5. Documentacion Tecnica
+- [x] 2.8 [S] Reemplazar la fuente de IdPropietario en Contexto por ID_REMIT_DEST_INT, conservando la propiedad y su coincidencia con IdResponsable. Área/archivos: `MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs:Contexto`. Origen: D-08, RQ-01, RQ-10 y aclaración explícita del usuario sobre esta función. Verificación: la consulta proyecta `ID_REMIT_DEST_INT AS IdResponsable` y `ID_REMIT_DEST_INT AS IdPropietario`; no toma el valor de la columna física id_usuario_gestion_propietario. Conservar los demás datos operativos, manejo de fallos y consulta sin escrituras.
+- [x] 2.9 [M] Construir el contexto de la huella conservando IdPropietario y reemplazando su valor por contexto.IdResponsable, obtenido de ID_REMIT_DEST_INT. Área/archivos: `MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:ComponerPreparacionAsync`. Origen: D-08, RQ-04, RQ-10 y aclaración explícita del usuario sobre esta función. Verificación: una proyección explícita conserva la estructura y los datos relevantes de la referencia, incluido `IdPropietario = contexto.IdResponsable`, sin usar el valor anterior de contexto.IdPropietario. Mantener política, solicitudes, correo, firmantes, catálogo y versión documental; revisar compatibilidad sin eliminar la propiedad, añadir escrituras ni debilitar autorización.
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+## 3. Pruebas focales y contrato HTTP
 
-## 6. Pruebas
+- [x] 3.1 [M] Cubrir matriz de propietario/responsable/tercero y ausencia de responsable. Área/archivos: `PreparacionRespuestaContinuidadTests.cs`. Origen: D-02, RQ-01. Verificación: A distinto de B, misma área, coincidentes y legado incompleto tienen el resultado definido.
+- [x] 3.2 [M] Cubrir por separado permiso, identidad inactiva/no habilitada, empresa y área. Área/archivos: pruebas de servicio y repository de Preparación. Origen: D-02, RQ-02. Verificación: cada condición deniega antes de consultas de composición y las lecturas filtran estados vigentes.
+- [x] 3.3 [M] Cubrir alias ausente, relación/estado inexistentes, asignación ajena, ambigüedad y cruces de tarea/ruta. Área/archivos: `PreparacionRespuestaContinuidadTests.cs`. Origen: D-03, RQ-03. Verificación: 403/409 respetan el orden antienumeración y un fallo técnico conserva 500.
+- [x] 3.4 [M] Verificar el contrato HTTP serializado de acceso y rechazo en Production. Área/archivos: harness HTTP de Preparación y pruebas de continuidad. Origen: D-04, RQ-04, RQ-05. Verificación: 200/400/401/403/409, Code/UserMessage, no-store y X-Request-Id compatibles, sin contexto ajeno.
+- [x] 3.5 [M] Verificar lectura fallida, causas conocidas/desconocidas y sanitización observable en Production. Área/archivos: pruebas HTTP de Preparación y lectores reutilizados. Origen: D-04, RQ-05. Verificación: 500 con correlación y etapa/operación; Success=false sin excepción conserva fallo; secretos/SQL/rutas no aparecen.
+- [x] 3.6 [M] Verificar preparación repetida sin escrituras y con bloqueos funcionales preservados. Área/archivos: pruebas de Preparación. Origen: D-02, D-04, RQ-04. Verificación: referencia estable, ninguna llamada de escritura/estructura y puedeConfirmar=false.
+- [x] 3.7 [M] Ejecutar regresiones focales de terminación gestionada/normal, idempotencia y concurrencia. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/`. Origen: D-06, RQ-06. Verificación: resultados y aserciones registran preview, locks, replay/conflicto/token y sucesor único; suites que escriban usan infraestructura aislada.
+- [x] 3.8 [S] Compilar la solución con los checkouts del cambio y ejecutar las pruebas focales anteriores. Área/archivos: `DocuArchiCore.sln` y proyecto de pruebas. Origen: D-06, RQ-08. Verificación: comandos, SHAs, resultados y skips explícitos corresponden al diff implementado.
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [x] 3.9 [M] Probar que IdResponsable e IdPropietario se obtienen ambos de ID_REMIT_DEST_INT. Área/archivos: pruebas focales de `PreparacionRespuestaRepository.Contexto` en `tests/TramiteDiasVencimiento.Tests/`; integración MySQL en esquema sintético propio. Origen: D-08, RQ-01, RQ-10; verifica 2.8. Verificación: con responsable B y columna física de propietario null/0/A/B, la proyección devuelve siempre IdResponsable=B e IdPropietario=B, con área y vínculos correctos; el GET conserva controles y no repara ni escribe datos.
+- [x] 3.10 [M] Probar que la huella conserva IdPropietario con el contenido del responsable, independientemente del valor previo recibido. Área/archivos: `PreparacionRespuestaTests.cs` y `PreparacionRespuestaContinuidadTests.cs`. Origen: D-08, RQ-04, RQ-10; verifica 2.9. Verificación: con responsable B y los demás datos/versiones estables, contexto.IdPropietario null/0/A/B produce una referencia igual a la proyección canónica que conserva IdPropietario=B; el caso que omite la propiedad no se considera equivalente. Cambios en radicado, vencimiento o contenido documental relevante siguen cambiando la referencia. Conservar rechazos de A/C, respuesta sin escrituras y contrato serializado Production.
 
-## 7. Revision Arquitectonica Antes De Publish
+## 4. E2E real aislada
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [x] 4.1 [M] Verificar y reutilizar MySQL/almacenamiento aislados existentes y el arranque Production con fixtures A/B/C, provisionando solo faltantes. Área/archivos: `Tools/e2e-agent/src/workflowLiveFixtures.js`, `scrum421ManagedFixtures.js`, `run-scrum485-real.cjs:startApi` y entorno propio de SCRUM-499. Origen: D-06, RQ-07. Verificación: overrides apuntan al entorno aislado, tres logins reales funcionan y workers/envíos están aislados; Docker no es prerrequisito del arnés.
+- [x] 4.2 [M] Enlazar y ejecutar E2E-01 reutilizando política/POST gestionado de SCRUM-418/421 y GET de Preparación de SCRUM-472 con sesión de B antes de limpiar el fixture. Área/archivos: `Tools/e2e-agent/test/scrum499ContinuidadAutorizacion.live.e2e.test.js`, `src/scrum421Managed.js`, `src/scrum421ManagedFixtures.js` y aserciones SCRUM-472. Origen: D-06, RQ-01, RQ-07. Verificación: propietario A y responsable B se fijan antes del POST; HTTP 200 de B y snapshots prueban entrega y GET sin escrituras; no importar tests live como helpers ni reparar datos después de terminar.
+- [x] 4.3 [M] Extender el escenario reutilizado para ejecutar E2E-02 con sesiones reales separadas de A y C. Área/archivos: escenario E2E SCRUM-499, `src/auth.js`, `src/config.js` y antecedente `loginAsDestination` de SCRUM-418. Origen: D-06, RQ-01, RQ-07. Verificación: A/C son rechazados sin divulgar contexto ni sumar permisos; una credencial ausente deja pendiente la E2E en vez de heredar el login opcional histórico.
+- [x] 4.4 [M] Reutilizar las aserciones del GET SCRUM-472 para ejecutar E2E-03 con propietario y responsable coincidentes en Production. Área/archivos: escenario E2E SCRUM-499 y `test/scrum472PreparacionRespuesta.live.e2e.test.js` como antecedente de contrato. Origen: D-06, RQ-04, RQ-07. Verificación: fixture independiente conserva acceso y controles, con ejecución Production propia acreditada.
+- [x] 4.5 [M] Enlazar las aserciones de repetición SCRUM-472 y replay SCRUM-418/421 para ejecutar E2E-04. Área/archivos: escenario E2E SCRUM-499 y `src/scrum421Managed.js` como base reutilizable. Origen: D-06, RQ-06, RQ-07. Verificación: GET repetido conserva snapshots y replay reconcilia sin sucesor adicional antes de cleanup; resultado incierto se lee antes de reintentar.
+- [x] 4.6 [M] Ampliar los negativos de contexto SCRUM-472 y la autenticación existente para ejecutar E2E-05 de permiso, empresa y pareja respuesta/tarea inválidos. Área/archivos: escenario E2E SCRUM-499, `src/auth.js` y `src/httpClient.js`. Origen: D-06, RQ-02, RQ-03, RQ-07. Verificación: tres fronteras devuelven sus status/códigos sin enumeración y con correlación, usando identidades reales sintéticas.
+- [x] 4.7 [S] Consolidar capturas sanitizadas, snapshots, binarios y limpieza de recursos propios. Área/archivos: carpeta técnica `Evidencias/` de SCRUM-499. Origen: D-06, RQ-07, RQ-09. Verificación: cada E2E tiene fecha UTC, actor sintético, HTTP, requestId, hashes y resultado real; pendientes permanecen pendientes.
 
-## 8. Publicacion
+- [ ] 4.8 [M] Correlacionar la prueba manual reportada como fallida con URL, binario, actor y RequestId; reproducir la petición exacta sin escrituras ni reparaciones del incidente, corregir la causa acreditada y registrar el resultado. Área/archivos: diagnóstico SCRUM-499 y pruebas focales. Origen: reporte manual del usuario, D-02..06, RQ-01..07. Verificación: respuesta HTTP y motivo interno corresponden al mismo entorno/sesión; la E2E sintética no sustituye este contraste.
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 4.9 [M] Ejecutar una E2E real adicional desde POST de alta aislada, pasando por el builder productivo antes de terminar y preparar con B; no prefijar el propietario para dar por válida la asignación. Área/archivos: arneses existentes de alta/terminación y E2E SCRUM-499. Origen: hallazgo LEGACY-05, RQ-07/RQ-09. Verificación: persistencia inicial y posterior conforme a D-08 del usuario, con actor A y destinatario B distintos y limpieza propia acreditada.
+
+## 5. Documentación y revisión local
+
+- [x] 5.1 [M] Documentar matriz de autoridad, cambios, contrato y frontend sin cambios de cliente. Área/archivos: `Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/`. Origen: D-01, D-04, D-07, RQ-09. Verificación: resumen, cambios, requerimientos, funciones, pruebas, contratos y documento frontend describen la regla efectiva y sus límites.
+- [x] 5.2 [S] Enlazar la nueva corrección desde los antecedentes sin trasladar evidencia histórica. Área/archivos: resumen de SCRUM-418 y SCRUM-472. Origen: D-07, RQ-09. Verificación: enlaces resuelven a carpeta propia y ninguna evidencia de otros tickets se presenta como SCRUM-499.
+- [x] 5.3 [M] Contrastar los cuatro diagramas canónicos, inventario y casos de uso con símbolos reales. Área/archivos: `Diagramas/`, `04-Funciones.md`, `documentation-local.json`, `diagram-contract.json` y `local-documentation.json` del cambio. Origen: D-07, RQ-09. Verificación: actores A/B, IDs Gestión/Workflow, entrega y lectura corresponden a firmas/código y fuentes declaradas.
+- [x] 5.4 [M] Registrar revisión ERR-01..08 con código, pruebas, resultados y SHA256 vigentes. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-04, D-07, RQ-05, RQ-09. Verificación: ocho entradas distinguen comportamiento observado, compatibilidad y pruebas Production sin convertir pendientes en passed.
+- [x] 5.5 [M] Ejecutar inventario LEG y aceptar semánticamente cada miembro afectado. Área/archivos: `architecture-review.json.codeReadabilityReview` y request de code-readability. Origen: D-04, D-07, RQ-08. Verificación: validador con -Verify acepta hashes/miembros y las excepciones de nombres están justificadas.
+- [x] 5.6 [M] Ejecutar validación documental local y corregir los hallazgos del alcance. Área/archivos: `documentation-local.json` de SCRUM-499. Origen: D-07, RQ-09. Verificación: reporte vigente por hashes, sin pendientes y sin añadir tareas CI.
+- [ ] 5.7 [S] Cerrar revisión arquitectónica vinculada a commits y traspasos de repos hermanos. Área/archivos: `architecture-review.json`, `sync.md` y traspasos SCRUM-499. Origen: D-05, D-07, RQ-08, RQ-09. Verificación: enlaces LEG/ERR/DOC/estándar, fuentes/consumidores y commits revisados explícitos; no hay aprobaciones basadas solo en build.
+- [x] 5.8 [M] Documentar que IdPropietario se conserva en Preparación y en la huella, con su contenido reemplazado por ID_REMIT_DEST_INT. Área/archivos: `Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/`, inventario, diagramas y contratos documentales locales. Origen: D-07, D-08, RQ-09, RQ-10; depende de 2.8 y 2.9. Verificación: ejecutar DOC-01..08 con fuentes y hashes posteriores a ambas correcciones, reflejando el reemplazo de fuente y la conservación de la propiedad, sin presentar los PASS anteriores como evidencia de esta ampliación.
+
+## 6. Publicación posterior a validación
+
+- [ ] 6.1 [S] Publicar únicamente diffs reales con revisión vigente y E2E-01..05 aprobadas. Área/archivos: flujo `opsxj:orchestrate:publish` y `sync.md`. Origen: D-07, RQ-07, RQ-09. Verificación: sin PRs satélite vacíos ni overrides de evidencia/tareas; estado final y riesgos entregados. <!-- opsxj:post-publish -->

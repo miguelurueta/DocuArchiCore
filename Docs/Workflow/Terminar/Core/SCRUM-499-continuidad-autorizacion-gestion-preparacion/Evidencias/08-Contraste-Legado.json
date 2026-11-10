@@ -1,0 +1,95 @@
+{
+  "issueKey": "SCRUM-499",
+  "reviewedAtUtc": "2026-11-10T13:37:02.328Z",
+  "mode": "source_read_only",
+  "legacyHead": "06296e29109e414ac1f2190eadf8a5fc94246e91",
+  "files": [
+    {
+      "repo": "DocuArchiNet",
+      "path": "radicador/ClassRadicador.vb",
+      "sha256": "3ab0fe4e048bb44ce2b270d948820f9e47ac1e2d5271298244fc1ffa97e3f0fc"
+    },
+    {
+      "repo": "DocuArchiNet",
+      "path": "RadicadorSimplificado/Class_ra_radicacion_simplificada.vb",
+      "sha256": "51fe7fcc5f0738dc1766873e2e179018974e469c9ea5ec4e7a0366dc63c6fc57"
+    },
+    {
+      "repo": "DocuArchiNet",
+      "path": "radicador/ClassRaConsultaRadicados.vb",
+      "sha256": "a1f7342a30b49aceafbd5b2591a8b43196c999f0ed41cd1bb05cf6b7e9c32bb2"
+    },
+    {
+      "repo": "DocuArchiNet",
+      "path": "Gestion/Classgestionrespuesta.vb",
+      "sha256": "004687bb03ee3e331a6ec3041605c8dde4a7181c0982072be3ce441d7dc49c9b"
+    },
+    {
+      "repo": "DocuArchiNet",
+      "path": "radicador/WebFormRespuestaRadicado.aspx.vb",
+      "sha256": "31add1aee1f09abe705a4d3665ea3135f293cd0b57158a9a625ee6712088b041"
+    }
+  ],
+  "modernSources": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "fc59157aeca3894b70afc0f64b8e5e641c28364f0ca8d7d795a8580cf870bf25"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum499ContinuidadFixtures.cjs",
+      "sha256": "47bb2073c05be776a0ae053b19fa4b0b7b9e3ab253061e7328c776931e24f2dc"
+    }
+  ],
+  "findings": [
+    {
+      "id": "LEGACY-01",
+      "observation": "Legacy INSERT omits id_usuario_gestion_propietario; operational recipient is inserted as ID_REMIT_DEST_INT.",
+      "references": [
+        "radicador/ClassRadicador.vb:1446",
+        "radicador/ClassRadicador.vb:1752",
+        "RadicadorSimplificado/Class_ra_radicacion_simplificada.vb:453"
+      ]
+    },
+    {
+      "id": "LEGACY-02",
+      "observation": "Operational ownership check compares ID_REMIT_DEST_INT with authenticated management user.",
+      "references": [
+        "Gestion/Classgestionrespuesta.vb:9507",
+        "radicador/WebFormRespuestaRadicado.aspx.vb:450"
+      ]
+    },
+    {
+      "id": "LEGACY-03",
+      "observation": "Response/confirmation updates write id_usuario_gestion_propietario from the actor performing that later operation.",
+      "references": [
+        "Gestion/Classgestionrespuesta.vb:2656",
+        "Gestion/Classgestionrespuesta.vb:5563"
+      ]
+    },
+    {
+      "id": "LEGACY-04",
+      "observation": "Modern builder writes creator into the field during the initial insert; this differs from the legacy code reviewed.",
+      "references": [
+        "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs:92"
+      ]
+    },
+    {
+      "id": "LEGACY-05",
+      "observation": "Passed real E2E started with synthetic response rows and did not execute the real radicacion creation endpoint; its outcome does not validate the builder."
+    }
+  ],
+  "conclusions": {
+    "historicalCreatorAssumption": "disproved_as_legacy_semantics",
+    "readerCorrection": "consistent_with_legacy_responsible_check",
+    "modernCreationParity": "requires_review_and_new_real_creation_test",
+    "manualRequest": "not_correlated"
+  },
+  "limits": [
+    "Source comparison only; database defaults/triggers and runtime of legacy not verified.",
+    "No writes or authenticated endpoints executed in legacy or incident data."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+    "status":  "failed",
+    "repositories":  [
+                         {
+                             "name":  "MiApp.Services",
+                             "baseSha":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91",
+                             "head":  "77395d2f05ac932acfca26b2d3911f79e6ebfc91"
+                         },
+                         {
+                             "name":  "DocuArchi.Api",
+                             "baseSha":  "6c4789063f68fcabf0cd359adf3123dace3ae57d",
+                             "head":  "6c4789063f68fcabf0cd359adf3123dace3ae57d"
+                         }
+                     ],
+    "members":  [
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.ActorPreparacion.primary(:int,:int,:string,:bool)",
+                        "sourceHash":  "fd080db6298ae3639ba50873e7a660d3cdd1b2df2ba247b6af0b64216f38b147",
+                        "nombre":  "ActorPreparacion",
+                        "line":  24
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken)",
+                        "sourceHash":  "f1e9edb33353ce10228392e8bc040f454554ef33ee9b5f259d4f4aa4e7961725",
+                        "nombre":  "Preparar",
+                        "line":  38
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.primary(:IPreparacionRespuestaRepository,:ISolicitaCorreoElectronicoRemitenteRepository,:ISolicitaListaFirmasAutorizadasDocumentoRepository,:ISolicitaListaTiposRespuestaRepository,:IPoliticaPreparacionRespuesta,:ILogger\u003cPreparacionRespuestaService\u003e,:IWorkflowPreviewIdentityRepository,:IWorkflowTaskPreviewRepository)",
+                        "sourceHash":  "3a264d43126e35d06af2d0ae65e5e91e23eef9406f82e5e86c0212fcbc053ad8",
+                        "nombre":  "PreparacionRespuestaService",
+                        "line":  51
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken)",
+                        "sourceHash":  "3ea162d12b94198ea7e786540aa80e215cb9051cacdfe802bf491632409028a7",
+                        "nombre":  "Preparar",
+                        "line":  67
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.ValidarAsignacionWorkflowAsync`0(:ContextoPreparacionRow,:ActorPreparacion,:CancellationToken)",
+                        "sourceHash":  "03958860c9aedd7dc1a9d1553327ffca6f75221fad9a0929f38647c6aff122e8",
+                        "nombre":  "ValidarAsignacionWorkflowAsync",
+                        "line":  150
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.ComponerPreparacionAsync`0(:ContextoPreparacionRow,:IdentidadPreparacionRow,:ActorPreparacion,:string,:CancellationToken)",
+                        "sourceHash":  "0362d54ca165ae30fe338ba97a09b126e7b62bdb8261d9b2f653742e3813710f",
+                        "nombre":  "ComponerPreparacionAsync",
+                        "line":  177
+                    },
+                    {
+                        "id":  "MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.LeerOperacionConocidaAsync`1(:LecturaPreparacion,:Func\u003cTask\u003cT\u003e\u003e)",
+                        "sourceHash":  "b21fe078ec6a3a190051f1deebf6e5582f2b0172cddc5f0c5118996b806a1726",
+                        "nombre":  "LeerOperacionConocidaAsync",
+                        "line":  270
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.primary(:IPreparacionRespuestaService,:ICurrentUserService)",
+                        "sourceHash":  "6c5bdfee9fa70f9fe5b2ea881502d8c7a0d63714bf8d9bfd90eb34e6ceed2ad8",
+                        "nombre":  "PreparacionRespuestaController",
+                        "line":  15
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.Get`0(:long,:long,:CancellationToken)",
+                        "sourceHash":  "bb2f4bf6c0a9ad935dcfdf3bc7c0e6fe0fde4ef53059be39c3ebb98b1f4c2522",
+                        "nombre":  "Get",
+                        "line":  29
+                    },
+                    {
+                        "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.GestionCorrespondenciaRespuestaServiceCollectionExtensions.AddGestionCorrespondenciaRespuesta`0(this:IServiceCollection,:IConfiguration)",
+                        "sourceHash":  "84985d0d64b6b2f0fd525ec781ca42d70f675f882b10e580f37618be60b49bb3",
+                        "nombre":  "AddGestionCorrespondenciaRespuesta",
+                        "line":  18
+                    }
+                ],
+    "exclusions":  [
+
+                   ],
+    "findings":  [
+                     "NAME_ACTION_OBJECT: MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+                     "ASYNC_SUFFIX: MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.IPreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken): alinear Async con la firma asíncrona.",
+                     "NAME_ACTION_OBJECT: MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+                     "ASYNC_SUFFIX: MiApp.Services:Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs:MiApp.Services.Service.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaService.Preparar`0(:long,:long,:ActorPreparacion,:string,:CancellationToken): alinear Async con la firma asíncrona.",
+                     "NAME_ACTION_OBJECT: DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.Get`0(:long,:long,:CancellationToken): usar verbo en español y objeto/finalidad o justificar nombre impuesto.",
+                     "ASYNC_SUFFIX: DocuArchi.Api:Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs:DocuArchi.Api.Controllers.GestionCorrespondencia.GestionRespuesta.Core.Preparacion.PreparacionRespuestaController.Get`0(:long,:long,:CancellationToken): alinear Async con la firma asíncrona."
+                 ]
+}

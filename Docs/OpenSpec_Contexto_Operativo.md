@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-11-07 10:19:49 -05:00
+- Updated: 2026-11-10 10:26:06 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -19,7 +19,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 - DocuArchi.Api
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: main
+  - Branch: scrum-499-corregir-continuidad-de-autorizacion-del
   - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
 - DocuArchi.Api.scrum205-local
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
@@ -27,7 +27,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: scrum-490-be-01-corregir-el-contexto-documental-de
+  - Branch: scrum-499-corregir-continuidad-de-autorizacion-del
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
@@ -39,7 +39,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
-  - Branch: scrum-430-agente-redactor-respuesta-integracion
+  - Branch: main
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
@@ -47,11 +47,11 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: scrum-485-radicacion-coreecion-propietario-workflo
+  - Branch: scrum-499-corregir-continuidad-de-autorizacion-del
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: scrum-485-radicacion-coreecion-propietario-workflo
+  - Branch: scrum-499-corregir-continuidad-de-autorizacion-del
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias

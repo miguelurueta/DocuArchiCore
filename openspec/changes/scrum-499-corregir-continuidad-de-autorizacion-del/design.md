@@ -1,5 +1,7 @@
 ## Context
 
+Refinamiento vigente: [refinement.md](refinement.md). Contiene decisiones D-01..07, autoridad por campo/actor, contratos, alternativas, responsabilidades, compatibilidad y prerrequisitos E2E. Requisitos RQ-01..09 en specs/jira-scrum-499/spec.md y 32 tareas atómicas en tasks.md. Estado: preparado para revisión; no implementado ni aprobado para publicación. El texto Jira bajo Problem Statement se conserva como antecedente y requisitos de origen.
+
 - Jira issue key: SCRUM-499
 - Jira summary: Corregir continuidad de autorizacion del responsable tras Terminar por Gestion
 - Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-499
@@ -231,6 +233,10 @@ Entregar ticket/OpenSpec propios, decision y matriz de autoridad por campo/actor
 
 ## Approach
 
+Decisiones ejecutables D-01..07: [refinement.md](refinement.md), contrastadas con escritores/lectores actuales. Prevalecen sobre el plan genérico; se conserva íntegro el contexto Jira anterior.
+
+La estrategia E2E vigente es la matriz de reutilización de D-06: SCRUM-418/421 (entrega/asignación/replay), SCRUM-472 (Preparación/snapshot), helpers exportados y startApi de SCRUM-485. Añadir la unión A -> B -> Preparación antes de cleanup y controles A/C. Comprobar primero MySQL/almacenamiento aislados existentes mediante overrides; no exigir Docker ni construir otro arnés. El inventario por nombre de ticket no sustituye esta búsqueda por recorrido. Evidencia de inspección: evidence/e2e-reuse-inventory.md.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
@@ -242,7 +248,7 @@ Entregar ticket/OpenSpec propios, decision y matriz de autoridad por campo/actor
 
 ## PR Composition Strategy
 
-Strategy: pending
+Strategy: multi_repo_compatible_sequence
 
 Topology template: none
 
@@ -257,12 +263,26 @@ Allowed values:
 - multi_repo_compatible_sequence
 - multi_repo_breaking_sequence
 
-Final integration PR: pending
+Final integration PR: DocuArchiCore (#766 como coordinador; integración final tras los satélites reales)
 
-Full reconstruct policy: pending
+Full reconstruct policy: final_pr_only
 
 PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+| 1 | MiApp.Services | implementation | repo_build | none | Pruebas de autorización, causa y compatibilidad; sin desplegar el intermedio |
+| 2 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Claims, DI y contrato HTTP Production; conjunto Services/API coherente |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services + DocuArchi.Api | Reconstrucción del conjunto, E2E-01..05 reales y revisiones ERR/LEG/DOC vigentes |
+
+La secuencia conserva el contrato HTTP externo y exige despliegue conjunto de Services/API; no afirma compatibilidad binaria entre versiones internas cruzadas. No se introduce puente ni migración de datos. Los repos satélite permanecen sin PR hasta tener un diff real; consultar la distinción entre planificación y estado operativo en sync.md.
+
+## Ajuste vigente de Radicación — D-08
+
+Regla explícita del usuario posterior al contraste legacy: en nuevas altas ID_REMIT_DEST_INT y propietario se inicializan con el mismo destinatario B; Q07 conserva al autor A. MiApp.Repository incorpora un diff productivo focal en RegistroSolicitudRespuestaBuilder, sin contrato nuevo ni escritura adicional. La regla de autorización continúa por responsable/asignación. Esta sección sustituye las exclusiones originales del alta para ese único ajuste. El plan operativo persistido requiere reconciliación antes de publicar; no se reescribe dependencyResolution para atribuir una autorización inexistente.
+
+## Lectura y referencia operativa — tareas 2.8/2.9
+
+Contexto proyecta `ID_REMIT_DEST_INT AS IdResponsable` y `ID_REMIT_DEST_INT AS IdPropietario`. La huella conserva la propiedad IdPropietario y su posición/tipo dentro del contexto v1, usando `(int?)contexto.IdResponsable` como valor. Los otros 12 campos mantienen orden/tipos; no se serializa directamente el contexto recibido ni se lo modifica. Se mantiene contrato y referencia anterior para contextos ya coherentes. La sustitución no escribe la columna física. Pruebas y evidencia: Evidencias/11-Pruebas-Proyeccion.json de la carpeta técnica Gestión/Preparación SCRUM-499.
+
+El conjunto actualizado requiere Repository -> Services -> API -> integración Core. Repository tiene los dos ajustes focales de D-08; Models y DTOs conservan sus contratos. Esta secuencia sustituye la integración prevista antes de D-08 y exige reconstruir/desplegar el conjunto revisado. La matriz operativa inicial se conserva en sync.md y requiere resolución por el procedimiento permitido antes de publicar.
