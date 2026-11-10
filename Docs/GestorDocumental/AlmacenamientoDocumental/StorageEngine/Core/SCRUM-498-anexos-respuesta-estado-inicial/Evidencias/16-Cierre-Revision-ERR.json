@@ -1,0 +1,126 @@
+{
+  "issueKey": "SCRUM-498",
+  "phase": 7,
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-10T23:09:35.421Z",
+  "reviewedCommits": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "7ff1a7dd4bb24cb88542c2367b30321d898df705"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "cad8c999bac32503bee6d97273d19bec14ac9cc4"
+    }
+  ],
+  "results": {
+    "httpProduction": {
+      "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+      "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+    },
+    "e2e": {
+      "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json",
+      "sha256": "f4e50d88966a5493dc62c374ffe95e877561dd1f2727ebbfc7192da5dd136daa"
+    },
+    "leg": {
+      "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/15-Validacion-LEG-Revision-ERR.json",
+      "sha256": "4b500259981dc9f8d2c22fff50ec018f38e4b40f5f985550abadd66fbc64487c"
+    },
+    "doc": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/14-Validacion-DOC-Revision-ERR.json"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-498",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "7ff1a7dd4bb24cb88542c2367b30321d898df705",
+        "digest": "7145b0d5591ca613e41e3c9b0eccad7dc9f3793d05c0884829abe8de40277130"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+        "digest": "2caaeb02c59cd235131d435a5f1642718d821ec34f7fb8f69826b64c5822935d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+        "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2",
+        "digest": "3ab3102f1fc341d7d51de798f39ea0a257cb334a4da0f08f5b6a9e595ff0f112"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
+        "digest": "3fbb1137e55866728e279c02696149d257cd4ba1ff6b7c526623d4b057908b3b"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "preexistingApiFilesUnchanged": true,
+  "scenarios": [
+    {
+      "id": "E2E-01",
+      "http": 200,
+      "status": "passed"
+    },
+    {
+      "id": "E2E-02",
+      "http": 200,
+      "status": "passed"
+    },
+    {
+      "id": "E2E-03",
+      "http": 200,
+      "status": "passed"
+    },
+    {
+      "id": "E2E-04",
+      "http": 500,
+      "status": "passed"
+    },
+    {
+      "id": "E2E-05",
+      "http": 500,
+      "status": "passed"
+    }
+  ],
+  "publication": "pending"
+}

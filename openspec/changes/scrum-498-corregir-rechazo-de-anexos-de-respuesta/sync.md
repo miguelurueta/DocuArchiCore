@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-498`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/768 | pending | in_review |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
@@ -55,4 +55,4 @@ Source: opsxj:orchestrate:new
 
 ## Refinamiento vigente SCRUM-498
 
-Decisiones D-01..10 y RQ-01..10. Services requiere implementación y Core integra pruebas, E2E y evidencia. API/Repository/Models/DTOs son contexto sin cambios productivos ni PRs vacíos. Estado/sync iniciales se conservan en evidence/initial-plan. Secuencia Services -> Core; no se atribuyen PRs satélite o merges inexistentes. H-01 (HTTP) se caracteriza sin reparar status. Entrega local development/final obligatoria.
+Las decisiones iniciales y su trazabilidad se conservan en evidence/initial-plan. D-11 actualiza la secuencia a Repository → Services → Core y mantiene la resolución HTTP observada en H-01. El informe de fase 7 vincula los commits revisados, la entrega development y las pruebas. [Revisión de implementación](architecture-review.json).

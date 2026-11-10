@@ -14,7 +14,7 @@
 
 El coordinador lee el padre mediante `ValidateRespuestaRadicadoAsync` usando la conexión y transacción existentes. El repositorio conserva `QueryLockMode.ForUpdate` y `OptionForUpdate: true`. Después de validar padre y esquema se consulta duplicado y se inserta una relación antes del commit. Fallos independientes mantienen rollback y su reporte; la fase física y su compensación permanecen en la orquestación existente.
 
-Este SCRUM conserva coordinador, repositorio y esquema de producción. Las pruebas focales verificaron la interacción transaccional con interfaces simuladas. La [fase 6](Evidencias/08-Cierre-Fase6.json) comprobó persistencia y rollback con MySQL y disco aislados.
+El coordinador y el repositorio conservan la secuencia transaccional y el esquema de producción. D-11 preserva el diagnóstico interno y registra fallos con códigos y detalle controlados. El rollback y la compensación se informan por separado. Las pruebas HTTP inyectaron fallos de persistencia y las E2E confirmaron persistencia y rollback con MySQL y disco aislados. [Fase 6](Evidencias/08-Cierre-Fase6.json), [revisión ERR](Evidencias/16-Cierre-Revision-ERR.json).
 
 ## H-01 — resolución HTTP
 

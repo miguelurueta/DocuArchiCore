@@ -27,7 +27,7 @@ El DTO no declara atributos required ni validadores de esas propiedades; obligat
 
 D-11 añade `meta.Metadata.Stage`, `Operation`, `TechnicalCode` y `TechnicalDetail` en fallos de anexos. `RollbackFailed` y `CompensationFailed` distinguen fallos secundarios. Se conserva el fallback HTTP 500, los códigos de anexos y sus mensajes funcionales. El detalle de validación procede del coordinador. El proveedor aporta solo causas reconocidas mediante código y descripción controlada.
 
-Se conserva `AppResponses`, `success`, `message`, `data`, `errors[].Code`, `errors[].UserMessage` y `meta.RequestId`. La fábrica de anexos conserva detalle sanitizado en `message` y el campo `anexoRespuesta`; no se declara implementada aquí una metadata Stage/Operation/TechnicalCode/TechnicalDetail nueva. Su equivalencia y las causas/logs se revisarán en ERR-01..08 con HTTP Production en fases 6/7.
+El envelope conserva `AppResponses`, `success`, `message`, `data`, `errors[].Code`, `errors[].UserMessage` y `meta.RequestId`. `message` incluye el mensaje técnico del catálogo y el detalle controlado de validación cuando está disponible. El evento del caso de uso usa el mismo código público y requestId que la respuesta.
 
 | Condición | Código del componente | Declaración del catálogo de anexos | Resolución del controlador inspeccionada |
 |---|---|---|---|

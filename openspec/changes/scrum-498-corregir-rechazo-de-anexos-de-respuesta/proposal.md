@@ -18,6 +18,6 @@ El validador de anexos de StorageEngine rechaza una respuesta existente cuyo EST
 
 ## Impact
 
-Services: StorageAnexoRespuestaValidator.cs. Core: pruebas, arnés, documentación y evidencia. API/Repository/DTOs/Models: contexto sin cambios productivos.
+Repository conserva la causa de persistencia. Services corrige la elegibilidad y controla el diagnóstico y los logs de anexos. Core contiene las pruebas, el arnés y la evidencia. API, DTOs, Models y Abstractions aportan contexto.
 
 Ticket: https://contasoftcompany.atlassian.net/browse/SCRUM-498. Diseño: design.md; decisiones: refinement.md.

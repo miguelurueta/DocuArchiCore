@@ -1,0 +1,190 @@
+{
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "root": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services",
+      "baseRef": "fd3883eeffffe0f238d001cb9a4360fbb9716487"
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Repository",
+      "baseRef": "b70da7789961635878b96a7e2fddbcfd193d0124"
+    }
+  ],
+  "review": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T23:03:58.530Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.ExecuteAsync`0(:AlmacenarDocumentoRequest,:string,:string,:int,:string?)",
+        "sourceHash": "79663bec46e12dee54389aa21054775e66e16cdf2d955ad4254deb04c94f6fac",
+        "status": "passed",
+        "explanation": "Mantiene el contrato de almacenamiento y traduce fallos de anexos al envelope correlacionado con diagnóstico técnico controlado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IAlmacenarDocumentoUseCase.ExecuteAsync, que usa AlmacenamientoDocumentalController."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.RegistrarErrorDeAlmacenamiento`0(:string,:int,:string?,:string,:string,:long,:string?)",
+        "sourceHash": "a7abdac26b66792543d4eaa42eab236f002693185a5d3b7aca4dd6ddbdf4dc14",
+        "status": "passed",
+        "explanation": "Registra código público, estado, etapa, operación, usuario, duración y requestId. Omite excepción y detalle del proveedor."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.ExecuteAsync`0(:StorageCompensationDbPlan)",
+        "sourceHash": "d7525b8f1650e19166d4ed7594618969f7e07a333fa13d40093b6ab192981e10",
+        "status": "passed",
+        "explanation": "Ejecuta la compensación y devuelve su estado. Registra errores de sus pasos mediante códigos controlados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IStorageDbCompensationService.ExecuteAsync, que usa DocumentStorageOrchestrator."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.RegistrarAuditoriaDeCompensacionAsync`0(:StorageCompensationDbPlan,:StorageCompensationDbResult)",
+        "sourceHash": "34ed90c6e2661d92d8acd268143f8cd5c3021eae8507fc367a8103161119bbff",
+        "status": "passed",
+        "explanation": "Persiste el resultado controlado. Si falla la auditoría registra la etapa y un código conocido o controlado."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.EjecutarPasoDeCompensacionAsync`0(:string,:string,:Func<Task<bool>>,:List<string>)",
+        "sourceHash": "262f02b5a2273e4375b7f79384cde10b76111098efc13576895a58dcd7f887f5",
+        "status": "passed",
+        "explanation": "Ejecuta el paso y devuelve si aplicó una reversión. En fallo añade al resultado un código controlado y registra el requestId."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors.StorageErrorResponseFactory.KnownCause`0(:Exception)",
+        "sourceHash": "28584dcdf3e39ca14f14e8920c8978b42b584164916bd71176a138d4af8cfeec",
+        "status": "passed",
+        "explanation": "Busca causas tipadas en la cadena y proyecta solo códigos y detalles reconocidos. MySQL 1452 identifica clave foránea.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Método público compartido por las proyecciones de diagnóstico de almacenamiento. Se conserva la firma vigente de sus consumidores."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ExecuteAsync`0(:StorageContext,:StorageIdentityReservationResult)",
+        "sourceHash": "5f37209dddd3714cc8e58e39e84a5723f47d211546c8a7193307d2477bc2c5be",
+        "status": "passed",
+        "explanation": "Coordina la transacción documental. Conserva la causa primaria si rollback falla y señala el fallo secundario por separado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IStorageTransactionCoordinator.ExecuteAsync, que usa DocumentStorageOrchestrator."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync`0(:StorageContext,:StorageIdentityReservationResult,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "c19106621867e7d73c6f14f8a406f6d1feadeefd2fdfde4e8064fea794dc44a6",
+        "status": "passed",
+        "explanation": "Valida esquema, padre y duplicados antes de insertar. Usa la conexión y transacción del documento y etiqueta el fallo con su etapa."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ResolverNombreDeArchivoDelAnexo`0(:StorageContext)",
+        "sourceHash": "b10e732049fdbc9285478cd0cac2696f10364b9b1141bd96a5c52ad96fee542f",
+        "status": "passed",
+        "explanation": "Normaliza el nombre para persistencia, limita su longitud y rechaza un nombre ausente."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarRollbackDeAnexo`0(:StorageContext,:StorageIdentityReservationResult,:Exception,:StorageAnexoRespuestaMutationReport?,:long)",
+        "sourceHash": "397fb6f1cadb6f9dc06e26270673c05f8fd8408faecd07f7c487f523978ad933",
+        "status": "passed",
+        "explanation": "Registra la reversión con correlación y códigos. Omite el nombre del archivo y la excepción."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.CrearFalloDeAnexo`0(:string,:string,:string?,:StorageAnexoRespuestaMutationReport?,:Exception?)",
+        "sourceHash": "083153af2d9a16648af603cc484c53923aed200c4585805b4c7b624f79be3555",
+        "status": "passed",
+        "explanation": "Conserva en memoria la causa de persistencia y marca el detalle controlado de validación y la etapa."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.EsFalloDeClaveForanea`0(:Exception)",
+        "sourceHash": "af6f39eaf52acf2be458a684676fc177c35e810d3640daa43e4e3dbcb56aa729",
+        "status": "passed",
+        "explanation": "Reconoce la causa tipada y conserva el fallback textual histórico en memoria."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.IStorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "0a64ab87dc8a302283b2718c1bb106dec7c5c1b42c2e459e33c9079b41ad441b",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "5ce3eca80ffee49a21a7a8bd6b36407e8d1e89f354696cda608bf58544ec52eb",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.DescribirRestriccionDelPadre`0(:StorageAnexoRespuestaParentValidationRow)",
+        "sourceHash": "483759fa2ad2ccc8d52ab8b25bdb6e1beebc5646ea12d25b21f51a41ba10700d",
+        "status": "passed",
+        "explanation": "Nombre español describe la construcción de detalle controlado del padre. Comprueba primero ID, después estado negativo y finalmente aprobación negativa; no llama inactivo al estado 0/null ni expone datos del radicado. XML describe parámetro y retorno sin escrituras ni excepciones inventadas."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.cs:MiApp.Repository.DataAccess.DapperCrudEngine.InsertBeginTrandAsync`1(:QueryOptions,:T,:string,:IDbConnection,:IDbTransaction,:bool,:string)",
+        "sourceHash": "4e45bbe8fa0a57b6ffaf34d927f7994b60a5e8194395080554b0444613ee6eba",
+        "status": "passed",
+        "explanation": "Conserva la causa interna al devolver un resultado fallido. Mantiene la firma, el SQL y los campos públicos del resultado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IDapperCrudEngine consumida por los repositorios de almacenamiento y otros módulos."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateRespuestaRadicadoAsync`0(:long,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "f2ae0fb17020ef9667a8b0a6b7ebcf50f98febf39dd4ae2cdff7e0fb201ad531",
+        "status": "passed",
+        "explanation": "Lee y bloquea el padre de la relación. Distingue ausencia de fila de fallo del motor y conserva la causa interna.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ExistsAnexoRespuestaAsync`0(:long,:long,:string,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "940a04bdda9f7e3103723e5345d97dd487e6a889d10e4a00a538ec6df9a0890c",
+        "status": "passed",
+        "explanation": "Busca la relación en la transacción del llamador. Diferencia ausencia de relación de fallo de la consulta.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.InsertAnexoRespuestaAsync`0(:long,:long,:string,:string,:IDbConnection,:IDbTransaction,:string)",
+        "sourceHash": "e8c8c7f4da7b8df66c21ccd493f27f95f3b2cc636f4d55fc7efbf4f1c2049c35",
+        "status": "passed",
+        "explanation": "Inserta la relación en la transacción recibida y conserva la causa disponible cuando el motor devuelve un fallo.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateSourceOfTruthAsync`0(:IDbConnection,:IDbTransaction)",
+        "sourceHash": "cfab79ac29ec0866ad51966a7ec15719dfe11316187e691b64a872c9158c3e14",
+        "status": "passed",
+        "explanation": "Lee columnas de la tabla para validación de esquema y conserva la causa interna de consulta.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.CrearFalloDePersistencia`0(:string,:Exception?)",
+        "sourceHash": "846086c17c3e93781ee145efc31e65795cddd8cc35be195d9f429ab46305a6b0",
+        "status": "passed",
+        "explanation": "Registra operación y causa opcional en DatabaseOperationDiagnostics. Devuelve una excepción con mensaje controlado."
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-10T23:11:45.736Z",
+  "fingerprint": "e018cdd811020134d5f5e70f38c716cf8898e0f41e81218a4dfed691cf8d8138",
+  "sourceDigest": "5003276bc18466593c303cf0b0fa159c72c06140c79a805b0f348f5f8dc3ee1f",
+  "cached": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4"
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "head": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sources": [
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs"
+      ],
+      "contextSources": [
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorCatalog.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorDescriptor.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorCatalog.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorDescriptor.cs",
+        "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "sources": [
+        "Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaParentValidationRow.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaSchemaColumnRow.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Core/StorageError.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Enums/StoragePhase.cs",
+        "Models/GestorDocumental/AlmacenamientoDocumental/Input/StorageAnexoRespuestaInputModel.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "exclusions": [],
+  "symbols": 61,
+  "diagrams": 4,
+  "useCases": 4,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\01-Resumen.md",
+      "sha256": "65109bcd92be71f908645d2902f0740df84a9a997a30a663552c5b86787a34f9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\02-Cambios-Tecnicos.md",
+      "sha256": "5ac28d4b0886859d741da9ab7a090ac45f0198ff30512da9e80bd321d0cbc86f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\02-Modelo-De-Requerimientos.md",
+      "sha256": "f2d1870755815744d24b2f839fd1728507bc9cbcc0a183c424e186f1dd2739de"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\03-Traspaso-Repos.md",
+      "sha256": "72412ee52217aa7582c3b0a2c15bc35bc267de24cf2cc058ff055328195c670e"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\04-Funciones.md",
+      "sha256": "a3288e64c722f91819d15da6be8327519c7f3db892484640fe8a1e878a3b09d9"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\05-Contratos-Api.md",
+      "sha256": "46086adfd55043c325290ade8083485fd5caab812e6cab5bb0afb72e371b7bc8"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\05-Pruebas.md",
+      "sha256": "2f2dbb9a25717f85cf1fab190f5fa7222b8997263530ae8476f6f82edf724d66"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\06-Documento-Tecnico-Frontend.md",
+      "sha256": "29b638855308e86284e3216320f8525cdbcf76f6c21f3e6e674fad0d1db6c717"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\08-Validacion-Documentacion.md",
+      "sha256": "da546ab43df8922ad775b4148bc525a0c0f4cad41c72f2ac013fdbfb9069b980"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\architecture-review.json",
+      "sha256": "cae32e1b8cd8015d6b8f87a855d7747891eb7cfe9d034a775467de8a95e398f5"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\diagram-contract.json",
+      "sha256": "a5b465214be3c2ac97efd4ad8976f96794d32afe193829f338aaa3821ff54039"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\Diagramas\\01-Casos-De-Uso.md",
+      "sha256": "1b9456e74d30858a8fb785c6f795be41459128d39264b8e726db91c8c3eadf97"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\Diagramas\\02-Secuencia.md",
+      "sha256": "b45ea0e181bf6132e1f90c31a0d825714b94cb23220467cf364444eb931d9c52"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\Diagramas\\03-Estados.md",
+      "sha256": "3e0771bdee9f1f11d3561a37e8126340547d5c47046c59863fd60cb925ae08e3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\Diagramas\\04-Clases.md",
+      "sha256": "c1153c557d246da60f2752f24771d1fcd58529a6e5d529450f1adb3a13b8c0fe"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\GestorDocumental\\AlmacenamientoDocumental\\StorageEngine\\Core\\SCRUM-498-anexos-respuesta-estado-inicial\\documentation-local.json",
+      "sha256": "536857f084b894866b3bed20e829c7c317cde0caab69929090e948467a9c258b"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-diagrams.mjs",
+      "sha256": "750746f3603ee64e92f09af797d7f2e0bb62971fd6efdb81a1b15d2223676762"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\documentation-tests\\validate-local.mjs",
+      "sha256": "fe6072f6db249868949a2ac05fb7b5db2ed84ac8ae395dc3cca577efd6a88139"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\bin\\Debug\\net10.0\\MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\AlmacenamientoDocumental\\AnexosRespuesta\\StorageAnexoRespuestaParentValidationRow.cs",
+      "sha256": "8bb07f95538ffe87d0ff8f04c235a9d69ed5a3af53e03fb5cdf3bc59a183de69"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\AlmacenamientoDocumental\\AnexosRespuesta\\StorageAnexoRespuestaSchemaColumnRow.cs",
+      "sha256": "1f5d2c4fb3e9d14259465f3e62b431a8cc50c64d3d09b49df2d7e89b3b392247"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\AlmacenamientoDocumental\\Core\\StorageError.cs",
+      "sha256": "4fae31098200da6c0aa3fce46047200f9c755a3d6c70195caa95b17de778cb92"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\AlmacenamientoDocumental\\Enums\\StoragePhase.cs",
+      "sha256": "034114489cdd8038e55fddb4cbc493ba2b657feca10e0604a2fc878244815b26"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models\\Models\\GestorDocumental\\AlmacenamientoDocumental\\Input\\StorageAnexoRespuestaInputModel.cs",
+      "sha256": "fb625207440903ac7d7bbca4f3901a69577b6a0e654c8e4b9e10dc5a60217a4f"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.DTOs.dll",
+      "sha256": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\bin\\Debug\\net10.0\\MiApp.Models.dll",
+      "sha256": "1646979b266b461e4eebd99de4f884b319d583668af38c60157f6fa609cf42be"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageAnexoRespuestaErrorCatalog.cs",
+      "sha256": "9ea099bf59875e4f059bb39a01e6464c7921ea7a753e7ae8b791167dfafcac95"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageAnexoRespuestaErrorDescriptor.cs",
+      "sha256": "0d2ab9ca88443ea9d86032ffa69a2d6c32d84d1ddd242e44de65de311feef4c3"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageAnexoRespuestaErrorFactory.cs",
+      "sha256": "a1d2a155fce16c690057d030ff4d33b1c116e11205ae09123c5296ce35b00527"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageErrorCatalog.cs",
+      "sha256": "d9fc94ee1533a8776f7d78c4ac0e6216a84d0795fade3a1be3eef9cb34b6d1ae"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageErrorDescriptor.cs",
+      "sha256": "18fb0e161c4fec61212659959a66e41f6283db18a51811a869fc8fcb88ab329a"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Errors\\StorageErrorResponseFactory.cs",
+      "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+    },
+    {
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services\\Service\\GestorDocumental\\AlmacenamientoDocumental\\Validation\\StorageAnexoRespuestaValidator.cs",
+      "sha256": "aa5d52ccfb4249b72fb36e84feaf0b613f70804d259ebada87747b667afc22f4"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ]
+}

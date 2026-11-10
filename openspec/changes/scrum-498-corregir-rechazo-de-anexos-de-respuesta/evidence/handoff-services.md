@@ -11,3 +11,6 @@ Normas explícitas del coordinador (no se hereda AGENTS automáticamente):
 LEG: XML útil, nombres privados españoles y excepción por firma pública documentada por miembro/hash. ERR: inspeccionar consumidor/serializador, preservar causa y sanitización antes de truncar; pruebas HTTP serializadas, correlación y Production, sin cambio de status no aprobado. DOC: inventario/diagramas/casos y revisión local vigente. Evidencia propia en Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/ y architecture-review.json del cambio.
 
 No tocar datos del incidente, React, catálogo/status global, DI ni interfaces intactas. No crear PR de contexto. Registrar commit real al implementar y hashes de código/prueba/resultado en apiErrorReview/codeReadabilityReview.
+# Ampliación D-11
+
+Services recibe el diagnóstico interno de Repository y emite causas conocidas mediante códigos y descripciones controladas. El coordinador y la compensación registran eventos correlacionados. Los resultados del host Production y del recorrido real se vinculan a los commits revisados por ERR y LEG. [Traspaso Repository](handoff-repository.md), [revisión del cambio](../architecture-review.json).

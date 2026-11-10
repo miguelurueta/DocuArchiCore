@@ -12,7 +12,7 @@ Cada fase tiene su objetivo y criterio de cierre. Las tareas mantienen área, tr
 | 4 | Implementación por repositorio | Completada; 60 pruebas focales y LEG verificados |
 | 5 | Documentación técnica | Completada; 61 símbolos, 4 casos y 4 diagramas validados |
 | 6 | Pruebas y E2E reales | Completada; 483 regresiones, 7 HTTP Production y 5 E2E aprobadas |
-| 7 | Revisión arquitectónica antes de publicar | DOC y LEG aprobados. Aprobación pendiente por hallazgos ERR |
+| 7 | Revisión arquitectónica antes de publicar | Completada con DOC, LEG y ERR aprobados sobre D-11 |
 | 8 | Publicación y entrega local | Pendiente |
 
 La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis reprodujeron el rechazo de estado 0. La fase 4 corrigió el validador y verificó 60 pruebas focales. La fase 6 ejecutó cinco E2E reales con fixtures propios. Quedan la revisión final y la publicación.
@@ -102,11 +102,11 @@ La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis repro
 
 - [x] 7.1 [M] Ejecutar DOC-01..08 y corregir hallazgos. Área/archivos: `local-documentation.json y evidencia documental`. Origen: D-08, RQ-09. Verificación: PASS local vigente por hashes y revisión semántica sin tareas nuevas CI.
 - [x] 7.2 [M] Inventariar y aceptar miembros afectados con LEG-01..08. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-03/D-08, RQ-09. Verificación: Validador -Verify acepta miembros, XML y excepción compatible por ID/hash.
-- [ ] 7.3 [M] Registrar compatibilidad y diagnóstico por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-05/D-08, RQ-05/RQ-06/RQ-09. Verificación: Ocho entradas apoyadas en código, pruebas HTTP Production, sanitización/correlación y resultados reales.
+- [x] 7.3 [M] Registrar compatibilidad y diagnóstico por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-05/D-08, RQ-05/RQ-06/RQ-09. Verificación: Ocho entradas apoyadas en código, pruebas HTTP Production, sanitización/correlación y resultados reales.
 - [x] 7.3a [M] Preservar la causa disponible de persistencia de anexos en Repository. Origen D-11 y RQ-06.
 - [x] 7.3b [M] Proyectar diagnóstico controlado y correlacionar los fallos de transacción y compensación en Services. Origen D-11 y RQ-06.
-- [ ] 7.3c [M] Revalidar contrato HTTP, entrega development y las cinco E2E reales con los commits corregidos. Origen D-10/D-11 y RQ-05/RQ-07.
-- [ ] 7.4 [S] Cerrar revisión arquitectónica después de E2E y documentación. Área/archivos: `architecture-review.json`. Origen: D-08/D-10, RQ-07/RQ-09/RQ-10. Verificación: Revisión ligada al commit, sin bloqueantes ni E2E omitidas convertidas en PASS.
+- [x] 7.3c [M] Revalidar contrato HTTP, entrega development y las cinco E2E reales con los commits corregidos. Origen D-10/D-11 y RQ-05/RQ-07.
+- [x] 7.4 [S] Cerrar revisión arquitectónica después de E2E y documentación. Área/archivos: `architecture-review.json`. Origen: D-08/D-10, RQ-07/RQ-09/RQ-10. Verificación: Revisión ligada al commit, sin bloqueantes ni E2E omitidas convertidas en PASS.
 
 ## 8. Publicación y entrega local
 
@@ -114,8 +114,8 @@ La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis repro
 
 **Criterio de cierre:** Manifiesto y checkpoints de entrega verificados; PRs reales publicados con revisión vigente y estado remoto reconciliado.
 
-- [ ] 8.1 [M] Preparar manifiesto de siete commits y verificar entrega final. Área/archivos: `build-manifest.json y checkpoint local-delivery`. Origen: D-09/D-10, RQ-10. Verificación: Referencias finales coherentes y recibo final verified en checkouts principales antes del cierre; el checkpoint development se exige en la preparación E2E de fase 6.
-- [ ] 8.2 [S] Publicar diffs reales de Services y Core con revisión vigente. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-09/D-10, RQ-10. Verificación: Solo repos de implementación, CI y estado remoto reconciliados sin PRs vacíos. <!-- opsxj:post-publish -->
+- [ ] 8.1 [M] Fijar los siete commits integrados y verificar entrega final. Área/archivos: `build-manifest.json y checkpoint local-delivery`. Origen: D-09/D-10, RQ-10. Verificación: El verificador final exige que cada SHA esté incluido en la rama base remota. Guardar el recibo final verified en checkouts principales antes del cierre. <!-- opsxj:post-publish -->
+- [ ] 8.2 [S] Publicar los diffs de Repository, Services y Core en el orden del PR Plan con revisión vigente. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-09/D-10, RQ-10. Verificación: Solo repos de implementación, CI y estado remoto reconciliados. <!-- opsxj:post-publish -->
 - [ ] 8.3 [S] Entregar evidencia, archivos y riesgos del cambio. Área/archivos: `Documentación SCRUM-498 y sync.md`. Origen: D-08/D-10, RQ-09/RQ-10. Verificación: Resultados distinguen implementación, pruebas, HTTP caracterizado y validación del incidente original. <!-- opsxj:post-publish -->
 
 ## Evidencia y continuidad
@@ -137,6 +137,10 @@ Documentación propia contrastada con producción y consumidores; cuatro anteced
 
 Entrega local development verificada en siete checkouts antes de la API. Regresión: 483 aprobadas, cero fallidas y 30 omitidas; contrato HTTP Production: siete aprobadas. Cinco E2E reales con login, MySQL y disco aislados: tres persistencias completas y dos rechazos HTTP 500 sin restos transaccionales. Schemas y rutas propias eliminados después de comprobar persistencia. Evidencia: `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/08-Cierre-Fase6.json`. Sigue fase 7, revisión DOC/LEG/ERR con evidencia vigente.
 
-## Resultado de la fase 7
+## Resultado de la primera revisión de fase 7
 
 DOC aprobó 61 símbolos, cuatro diagramas y cuatro casos de uso. LEG validó los tres miembros del commit de Services probado en fase 6. Las entradas ERR detallan la pérdida de causa y la exposición de detalle del proveedor. El informe registra las correcciones necesarias para aprobar la publicación. Evidencia en `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json`.
+
+## Cierre de fase 7 con D-11
+
+ERR aprobó sus ocho requisitos con doce pruebas de contrato HTTP Production y cinco E2E reales. La regresión aprobó 495 casos y registró 30 omitidos. LEG validó 21 miembros y DOC revisó 61 símbolos, cuatro diagramas y cuatro casos. La entrega development quedó verificada en siete repositorios y se confirmó la limpieza de los fixtures. Evidencia en `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json`.

@@ -70,5 +70,6 @@ PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Services | implementation | repo_build | none | Matriz, transacción y contrato compatibles; revisión LEG/ERR vigente |
-| 2 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services | Cinco E2E reales, revisión DOC/LEG/ERR, conjunto coherente y entrega local verificada |
+| 1 | MiApp.Repository | implementation | repo_build | none | Resultado fallido conserva la causa interna. Revisión LEG y ERR vigente |
+| 2 | MiApp.Services | implementation | repo_build | MiApp.Repository | Elegibilidad, transacción y contrato compatibles. Revisión LEG y ERR vigente |
+| 3 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services | Cinco E2E reales, revisión DOC/LEG/ERR, conjunto coherente y entrega local verificada |
