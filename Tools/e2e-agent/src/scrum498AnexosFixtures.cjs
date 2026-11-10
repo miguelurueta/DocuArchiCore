@@ -79,7 +79,7 @@ function prepareEnvironment(){
   add('WF','rutas_workflow',{id_Ruta:9001,Nombre_Ruta:'SCRUM498',Descripcion_Ruta:'Equivalente aislado TUTELAS',Estado_Ruta:1,Fecha_Creacion:'2026-11-10 00:00:00'});
   add('WF','listado_actividades_workflow',{Id_Actividad:9001,Rutas_Workflow_id_Ruta:9001,Nombre_Actividad:'SCRUM498 preparacion',actividad_final:0});
   add('WF','grupos_workflow',{Id_Grupo:9001,Rutas_Workflow_id_Ruta:9001,Nombre_Grupo:'SCRUM498',Estado_Grupo:1,id_Actividad:9001,Fecha_Creacion:'2026-11-10 00:00:00'});
-  add('DA','system1',{NOMBRE:e.cabinet,DISCO:1,PROXID:1,TAMDISC:'1000000',NUMCARP:1,NUMPAG_CARP:0,INVENTARIO_DOCUMENTAL:1,APLICA_TRD:0,ASIGNA_UNIDAD:0});
+  add('DA','system1',{NOMBRE:e.cabinet,DISCO:1,PROXID:1,TAMDISC:'572523149',NUMCARP:1,NUMPAG_CARP:0,INVENTARIO_DOCUMENTAL:1,APLICA_TRD:0,ASIGNA_UNIDAD:0});
   add('DA','detalle_gabienete',{GABINETE:e.cabinet,IDENTI:1,CAMPO:'ASUNTO',TIPO:'VARCHAR',ESTADO:0,VISIBLE:1,IS_REQUIRED_BACKEND:0});
   add('DA','system1rut',{gabinete:e.cabinet,Est_rut:'1',tipo_rut:1,ruta_gabi:e.files,orden_rut:1});
   add('DA','disco_detalle',{GABINETE:e.cabinet,DISCO:1,'TAMAÑO':'1000000',CANTIDAD_CARPETA:1,ULTICARP:1,NUMERO_IMAGENES:0,NUMPAG_CARP:0});
