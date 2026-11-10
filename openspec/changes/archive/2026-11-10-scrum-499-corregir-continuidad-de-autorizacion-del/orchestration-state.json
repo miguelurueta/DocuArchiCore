@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-499",
     "changeName":  "scrum-499-corregir-continuidad-de-autorizacion-del",
@@ -6,7 +6,7 @@
     "flowRunId":  "42ef8c54bd3f43c78b78816669e1b913",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-10T11:00:49.6817063Z",
-    "updatedAtUtc":  "2026-11-10T19:15:49.3404190Z",
+    "updatedAtUtc":  "2026-11-10T19:42:06.798Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -53,24 +53,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/766",
                                  "number":  766,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "42860310112",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-10T17:37:13.089Z",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "runId":  "42883523434",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "DocuArchi.Api=e75ed6e48c0b8457a4071d0785386c220c923c32;MiApp.Repository=b70da7789961635878b96a7e2fddbcfd193d0124;MiApp.Services=fd3883eeffffe0f238d001cb9a4360fbb9716487",
+                                         "lastCheckedAtUtc":  "2026-11-10T19:39:02.518Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "6151d7aac2a1e7518852058fc496932113cc4e01",
+                                    "mergedAtUtc":  "2026-11-10T19:39:27Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -275,15 +275,15 @@
                           "final":  "pending"
                       },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-499-corregir-continuidad-de-autorizacion-del",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-499",
+                    "preparedAtUtc":  "2026-11-10T19:53:12.4381461Z"
                 },
     "planRevisions":  [
                           {
@@ -363,5 +363,14 @@
                                "conditions":  "Merge reviewed PRs in Repository -\u003e Services -\u003e API -\u003e Core sequence only after each PR CI is approved.",
                                "deploymentAuthorized":  false,
                                "recordedAtUtc":  "2026-11-10T17:44:08.742Z"
-                           }
+                           },
+    "publication":  {
+                        "status":  "merged",
+                        "completedAtUtc":  "2026-11-10T19:42:06.798Z",
+                        "implementationTasks":  {
+                                                    "complete":  40,
+                                                    "total":  40
+                                                },
+                        "deploymentPerformed":  false
+                    }
 }
