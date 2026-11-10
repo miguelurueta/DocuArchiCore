@@ -13,12 +13,12 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | integración final, pruebas y evidencia de SCRUM-499 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | todo |
+| DocuArchiCore | yes | implementation_required | integración final, pruebas y evidencia de SCRUM-499 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | ci_failed |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | ready_to_merge |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -100,3 +100,6 @@ El usuario confirmó validación manual completada con radicado 2600456700156, d
 ## Revisión local final
 
 Tarea 5.7 aprobada con controles DOC/LEG/ERR reales sobre checkouts principales, revisión de fuentes y evidencia 19. MiApp.DTOs se declara explícitamente como contexto limpio fijado a SHA, sin promoción ni PR vacío. La aceptación manual sigue atribuida al usuario. Pendiente 6.1: publicación por dependencias y comprobaciones remotas, sin certificar merges inexistentes.
+## Primera publicación efectiva
+
+Repository PR #221 publicado con exactamente dos archivos y CI aprobado en 71c3d8a2b44162008f91e11b728d6e6da94fa689. Core PR #766 actualizado; sus pruebas de tooling pasaron, pero la unidad inmutable falló tras seleccionar el manifiesto histórico de SCRUM-242. Evidencia: evidence/publication-first-pass.json. Se requiere manifiesto explícito de SCRUM-499 con las fuentes finales entregadas. Services/API esperan la integración de dependencias; no se hicieron merges, cambios de visibilidad ni despliegues. Los tres archivos API preexistentes se restauraron con hashes idénticos. Tarea 6.1 permanece pendiente hasta completar la entrega; aprobación local 5.7 conservada.

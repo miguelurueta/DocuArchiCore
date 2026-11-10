@@ -2,11 +2,11 @@
   "schemaVersion": "1.1",
   "issueKey": "SCRUM-499",
   "changeName": "scrum-499-corregir-continuidad-de-autorizacion-del",
-  "phase": "planning",
+  "phase": "publishing",
   "flowRunId": "42ef8c54bd3f43c78b78816669e1b913",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-10T11:00:49.6817063Z",
-  "updatedAtUtc": "2026-11-10T16:09:30.184Z",
+  "updatedAtUtc": "2026-11-10T17:37:13.089Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -53,16 +53,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/766",
         "number": 766,
-        "state": "pr_created"
+        "state": "ci_failed"
       },
       "validation": {
         "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "42860310112",
+        "conclusion": "failure",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "lastCheckedAtUtc": "2026-11-10T17:37:13.089Z",
+        "errorCode": "OPSXJ_CI_FAILED",
+        "nextAction": "Validate the final SCRUM-499 unit with an explicit current manifest after dependency source SHAs are available."
       },
       "merge": {
         "sha": "",
@@ -70,7 +70,7 @@
       },
       "opsNew": "pending",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "ci_failed"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -198,26 +198,26 @@
       "dependsOn": [],
       "branch": "scrum-499-corregir-continuidad-de-autorizacion-del",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/221",
+        "number": 221,
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "42860282591",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-10T17:37:13.089Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Await explicit merge authorization; CI is approved for the exact PR head."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "ready_to_merge"
     },
     {
       "name": "MiApp.Models",
