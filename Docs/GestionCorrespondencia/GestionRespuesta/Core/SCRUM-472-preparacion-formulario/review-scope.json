@@ -143,6 +143,15 @@
       "repo": "MiApp.Models",
       "file": "Models/Workflow/Terminar/WorkflowTerminationDiagnostic.cs",
       "review": "Contrato diagnóstico reutilizado; ninguna operación Workflow se ejecuta desde preparación."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs",
+      "review": "Mantenimiento por SCRUM-499: interfaces de lectura reutilizadas para identidad/asignación; otras interfaces e implementaciones de preview/terminación fuera del alcance.",
+      "types": [
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowPreviewIdentityRepository",
+        "MiApp.Repository.Repositorio.Workflow.Terminar.IWorkflowTaskPreviewRepository"
+      ]
     }
   ]
 }

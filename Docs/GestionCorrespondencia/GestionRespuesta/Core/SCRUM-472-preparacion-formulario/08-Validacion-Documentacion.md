@@ -2,7 +2,7 @@
 
 ## Alcance y convención
 
-El manifiesto [review-scope.json](review-scope.json) delimita 24 archivos de API, Services, Repository, DTOs y Models. Cada entrada indica revisión completa o frontera seleccionada por tipos/métodos. El [inventario técnico](07-Inventario-Tecnico.md) incluye los símbolos declarados dentro de esas fronteras; no atribuye una auditoría completa a todos los repositorios. React se revisa como consumidor externo legacy; sus referencias manuales y límites están en el documento frontend.
+El manifiesto [review-scope.json](review-scope.json) delimita 25 archivos de API, Services, Repository, DTOs y Models. Cada entrada indica revisión completa o frontera seleccionada por tipos/métodos. El [inventario técnico](07-Inventario-Tecnico.md) incluye los símbolos declarados dentro de esas fronteras; no atribuye una auditoría completa a todos los repositorios. React se revisa como consumidor externo legacy; sus referencias manuales y límites están en el documento frontend.
 
 - `code_...`, etiqueta `[code]`: clase, interfaz, record o enum real; nombre completo, repositorio y archivo en `diagram-contract.json`. Resolución semántica Roslyn obligatoria.
 - `external_...`, etiqueta `[external]`: actor o sistema externo. No representa una clase y queda excluido únicamente de la resolución contra C#.
@@ -49,3 +49,7 @@ Resultados de esta ejecución: [evidencia de revisión](Evidencias/13-Revision-D
 ## Límites de la prueba
 
 Esta prueba valida existencia, sintaxis y correspondencia estructural. No demuestra por sí sola fidelidad completa del comportamiento ni cobertura de todos los casos de uso. No acredita la UI React, operación de correo, firma, confirmación, autenticación del host en cada ambiente, atomicidad entre lecturas o esquema Production. Las dependencias excluidas del inventario exhaustivo están enumeradas en `review-scope.json` y `07-Inventario-Tecnico.md`. ERR-01 a ERR-08 no implican rediseño de APIs aquí: esta corrección solo modifica documentación, pruebas documentales y CI; conserva los contratos y evidencias históricas existentes.
+
+## Mantenimiento por SCRUM-499
+
+Se contrastaron las firmas, las dependencias y la autorización vigentes: responsable operativo y asignación Workflow. El alcance se amplía a las dos interfaces lectoras reutilizadas. Resultado local: 9 pruebas correctas, 0 fallidas y 0 omitidas; 379 símbolos en 25 fuentes y seis diagramas. La evidencia de esta revisión se conserva en [SCRUM-499, evidencia 21](../../../../Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/21-Mantenimiento-Contrato-Documental-Preparacion.json), separada de los resultados históricos de esta carpeta.

@@ -1,11 +1,13 @@
 # Secuencia real de preparación
 
-Firmas declaradas exactas con parámetros, tipos y retorno; las flechas de llamadas muestran el contrato de la operación asíncrona, no un nuevo tipo de mensaje HTTP. Las implementaciones concretas representan servicios resueltos por sus interfaces. 401 sucede en el host antes del controlador; model binding inválido se resuelve en el filtro. La rama de excepción es transversal, no una segunda ejecución de Failure después de un resultado correcto. ReadKnown envuelve los errores legacy; no todas las cancelaciones legacy preservan OperationCanceledException.
+Firmas declaradas exactas con parámetros, tipos y retorno; las flechas de llamadas muestran el contrato de la operación asíncrona, no un nuevo tipo de mensaje HTTP. Las implementaciones concretas representan servicios resueltos por sus interfaces. 401 sucede en el host antes del controlador; model binding inválido se resuelve en el filtro. La rama de excepción es transversal, no una segunda ejecución de Failure después de un resultado correcto. LeerOperacionConocidaAsync envuelve los errores legacy; no todas las cancelaciones legacy preservan OperationCanceledException.
 
 Convención: [code] es un tipo real resuelto con Roslyn; [external] es actor externo; [concept] es estado, dato o decisión conceptual. Los conceptos no son clases ni enums. Véase [convención y alcance](../08-Validacion-Documentacion.md).
 
 ```mermaid
 sequenceDiagram
+    participant code_IWorkflowPreviewIdentityRepository as IWorkflowPreviewIdentityRepository [code]
+    participant code_IWorkflowTaskPreviewRepository as IWorkflowTaskPreviewRepository [code]
     participant external_Cliente as Cliente HTTP [external]
     participant code_PreparacionRespuestaController as PreparacionRespuestaController [code]
     participant code_PreparacionRespuestaService as PreparacionRespuestaService [code]
@@ -26,12 +28,20 @@ sequenceDiagram
     Note over code_PreparacionRespuestaService: 403 sin consultar contexto [concept]
     else Identidad válida
     code_PreparacionRespuestaService->>code_PreparacionRespuestaRepository: Contexto(respuestaId: long, alias: string, ct: CancellationToken): Task<ContextoPreparacionRow?>
-    alt Empresa, área o propietario no autorizado
+    alt Empresa, área o responsable no autorizado
     Note over code_PreparacionRespuestaService: 403 PREPARACION_FORBIDDEN [concept]
     else Tarea, ruta o radicado inconsistente
     Note over code_PreparacionRespuestaService: 409 PREPARACION_CONTEXT_CONFLICT [concept]
     else Contexto válido
-    code_PreparacionRespuestaService->>code_PreparacionRespuestaService: Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>
+    code_PreparacionRespuestaService->>code_PreparacionRespuestaService: ValidarAsignacionWorkflowAsync(contexto: ContextoPreparacionRow, actor: ActorPreparacion, ct: CancellationToken): Task<(string? Codigo, string Motivo)>
+    code_PreparacionRespuestaService->>code_IWorkflowPreviewIdentityRepository: FindByManagementUserAsync(managementUserId: int, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewIdentityRow>>
+    code_PreparacionRespuestaService->>code_IWorkflowTaskPreviewRepository: FindActiveAsync(taskId: long, workflowAlias: string, cancellationToken: CancellationToken): Task<IReadOnlyList<WorkflowPreviewTaskRow>>
+    alt Relación ausente o asignación ajena
+    Note over code_PreparacionRespuestaService: 403 PREPARACION_FORBIDDEN [concept]
+    else Relación, estado ambiguos o tarea y ruta inconsistentes
+    Note over code_PreparacionRespuestaService: 409 PREPARACION_CONTEXT_CONFLICT [concept]
+    else Asignación acreditada
+    code_PreparacionRespuestaService->>code_PreparacionRespuestaService: ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>
     code_PreparacionRespuestaService->>code_PreparacionRespuestaRepository: Politica(contexto: ContextoPreparacionRow, empresaId: int, alias: string, ct: CancellationToken): Task<PoliticaPreparacionRow?>
     code_PreparacionRespuestaService->>code_PoliticaPreparacionRespuesta: Resolver(fuente: PoliticaPreparacionRow?): (PoliticaPreparacionDto Politica, IReadOnlyList<BloqueoPreparacionDto> Bloqueos)
     code_PreparacionRespuestaService->>code_PreparacionRespuestaRepository: Solicitudes(respuestaId: long, alias: string, ct: CancellationToken): Task<IReadOnlyList<SolicitudPreparacionRow>>
@@ -50,6 +60,7 @@ sequenceDiagram
     code_PreparacionRespuestaService->>code_PreparacionRespuestaRepository: Documentos(respuestaId: long, alias: string, ct: CancellationToken): Task<IReadOnlyList<RaEditorDocument>>
     Note over code_PreparacionRespuestaService: Catálogo vacío o borrador no unívoco agregan bloqueos, hash SHA256 con prefijo v1 [concept]
     code_PreparacionRespuestaService-->>code_PreparacionRespuestaController: HTTP 200, datos con bloqueos, puedeConfirmar false [concept]
+    end
     end
     end
     end
@@ -72,3 +83,7 @@ sequenceDiagram
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PoliticaPreparacionRespuesta.cs`.
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaErrorResponseFactory.cs`.
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs`.
+
+- `MiApp.Repository` / `Repositorio/Workflow/Terminar/WorkflowPreviewRepositories.cs` (interfaces de lectura).
+
+Las lecturas Workflow son secuenciales y condicionales: sin alias o relación válida no se consulta el estado; si hay más de una identidad se devuelve 409. Solo una asignación acreditada permite componer la preparación.

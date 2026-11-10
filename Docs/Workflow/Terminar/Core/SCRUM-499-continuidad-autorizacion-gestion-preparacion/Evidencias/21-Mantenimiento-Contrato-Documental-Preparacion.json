@@ -1,0 +1,73 @@
+{
+  "issueKey": "SCRUM-499",
+  "recordedAtUtc": "2026-11-10T18:12:17.955Z",
+  "scope": "Mantenimiento del contrato documental previo SCRUM-472 conforme a fuentes productivas SCRUM-499; evidencia histórica conservada.",
+  "sources": 25,
+  "symbols": 379,
+  "diagrams": 6,
+  "test": {
+    "name": "Scrum472DocumentationContractTests",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "artifact": ".tmp/scrum499-tests/scrum499-scrum472-doc-final-2.trx",
+    "method": "dotnet test --no-build --no-restore --filter FullyQualifiedName~Scrum472DocumentationContractTests"
+  },
+  "productionCommits": {
+    "Repository": "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+    "Services": "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5",
+    "API": "d1042afa543ae3fba72212aac11dc140dd12378c"
+  },
+  "notes": [
+    "Exportación de candidatos falla deliberadamente; el PASS corresponde a ejecución sin SCRUM472_DOC_EXPORT.",
+    "Sin cambios a pruebas, contrato HTTP ni comportamiento productivo.",
+    "Las interfaces reutilizadas incluyen otros métodos declarados: se inventarían sus firmas, no se atribuye su ejecución a Preparación."
+  ],
+  "priorHashes": [
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/review-scope.json",
+      "sha256": "efba351394efe950ea87bc98fb71faf6bc98b124b19d6e3dd9ff34b41ad1fd32",
+      "gitBlob": "4b1c5629387c8750c9ba57d4b712dd8d7cd9efeb"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/diagram-contract.json",
+      "sha256": "3c4732c32b82fcce60e2b1454af113cce5bcebc3f509668e416f880cf92e98ae",
+      "gitBlob": "a018ccdf13009adeaddbec9eb144db975a972e48"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/07-Inventario-Tecnico.md",
+      "sha256": "be5cfa6b458a0decb565d1c37888f8ff6c2b34efa16863b9099d48508718983f",
+      "gitBlob": "f883441ac05fe0bb245d89ced2fed00c389b380d"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "dc57563e0535fa74101179879faf59d52f8265c877e7df0bcbf552026038bd89",
+      "gitBlob": "7e0f8956a84de3e35283d01efffac25e76f1e221"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/02-Secuencia.md",
+      "sha256": "be4ae0f192debb9fb38a06437cc0ec587f74beee4b3848c8304f1a06ff8be83f",
+      "gitBlob": "b2dd9a49b3bdf0558807853b0da56a4bd0f02f90"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/03-Estados.md",
+      "sha256": "a8b812986887ab88b79670e93d706112cd1846be697b025940f2ba3dc3718d60",
+      "gitBlob": "90ef15fdc5a0189838f69095d752ff30e413a554"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/04-Clases.md",
+      "sha256": "a5dbbed3a64761ab8329623afbfc306b7d72ceb2156005de0aab34e1468c86d3",
+      "gitBlob": "79d39de767fa221fc4faaeaf5938aca9b4ac216a"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/05-Lecturas-Y-Diagnostico.md",
+      "sha256": "a3540576e1cfe5fb769a401e5dae1ae066e4ebcce14279c845a657ac37d94b4a",
+      "gitBlob": "ac468708412a8b7d8d5e7d88b01c1d14f903793a"
+    },
+    {
+      "path": "Docs/GestionCorrespondencia/GestionRespuesta/Core/SCRUM-472-preparacion-formulario/Diagramas/06-Composicion.md",
+      "sha256": "76a12ad1bf7359a7f27fd0221ef297b1da409681e2e5f64954ca0fb04b7a0779",
+      "gitBlob": "8de506d1337aa50c5e6853ff0626b250cd90d375"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ JWT requerido y permiso existente `ra.gestion.respuesta`. Claims del servidor: u
 
 | HTTP | Comportamiento |
 |---|---|
-| 200 | Consulta correcta; message OK, datos y bloqueos funcionales. El DTO admite meta.Status blocked/success, pero Assemble siempre agrega un bloqueo de aprobación: el resultado actual es blocked. |
+| 200 | Consulta correcta; message OK, datos y bloqueos funcionales. El DTO admite meta.Status blocked/success, pero ComponerPreparacionAsync siempre agrega un bloqueo de aprobación: el resultado actual es blocked. |
 | 400 | IDs/claims requeridos inválidos; también model binding de tarea no numérica usa AppResponses. |
 | 401 | Autenticación requerida, comportamiento estándar del host. |
 | 403 | Permiso/empresa/área/propiedad no autorizados o respuesta no accesible, sin divulgar existencia/datos. |

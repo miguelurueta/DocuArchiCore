@@ -1,6 +1,6 @@
 # Estados observables y condiciones reales
 
-Son estados conceptuales observables, no un enum de UI implementado. No se dibuja éxito sin bloqueos: Assemble siempre añade un bloqueo de aprobación. La restricción de ruta :long puede rechazar una URL antes de esta frontera, normalmente como 404 del host. Cancelación no garantiza aborto del SQL en curso.
+Son estados conceptuales observables, no un enum de UI implementado. No se dibuja éxito sin bloqueos: ComponerPreparacionAsync siempre añade un bloqueo de aprobación. La restricción de ruta :long puede rechazar una URL antes de esta frontera, normalmente como 404 del host. Cancelación no garantiza aborto del SQL en curso.
 
 Convención: [code] es un tipo real resuelto con Roslyn; [external] es actor externo; [concept] es estado, dato o decisión conceptual. Los conceptos no son clases ni enums. Véase [convención y alcance](../08-Validacion-Documentacion.md).
 
@@ -40,5 +40,5 @@ flowchart TD
 - `MiApp.Services` / `Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs`.
 
 - `Preparar(respuestaId: long, tareaId: long, actor: ActorPreparacion, requestId: string, ct: CancellationToken = default): Task<AppResponses<PreparacionRespuestaDto?>>`.
-- `Assemble(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>`.
+- `ComponerPreparacionAsync(contexto: ContextoPreparacionRow, identidad: IdentidadPreparacionRow, actor: ActorPreparacion, requestId: string, ct: CancellationToken): Task<AppResponses<PreparacionRespuestaDto?>>`.
 - `OnActionExecuting(context: ActionExecutingContext): void`.
