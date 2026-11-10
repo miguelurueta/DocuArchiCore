@@ -18,7 +18,7 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT | pending | n/a | pending | todo |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | in_review |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
