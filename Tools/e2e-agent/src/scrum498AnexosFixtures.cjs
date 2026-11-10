@@ -5,7 +5,7 @@ const {executeSql}=require('./workflowLiveFixtures');
 const root=path.resolve(__dirname,'../../..'),directory=path.join(root,'.tmp/scrum498-live');
 const manifestPath=path.join(directory,'environment-private.json');
 const identifier=value=>{if(!/^[\p{L}_][\p{L}\p{N}_]{0,63}$/u.test(value))throw Error('SCRUM498_IDENTIFIER_INVALID');return '`'+value+'`';};
-const literal=value=>value==null?'NULL':typeof value==='number'?String(value):'CONVERT(0x'+Buffer.from(String(value),'utf8').toString('hex')+' USING utf8)';
+const literal=value=>value==null?'NULL':value===''?"''":typeof value==='number'?String(value):'CONVERT(0x'+Buffer.from(String(value),'utf8').toString('hex')+' USING utf8)';
 const save=e=>{fs.mkdirSync(directory,{recursive:true});fs.writeFileSync(manifestPath,JSON.stringify(e,null,2),{mode:0o600});};
 const replaceDatabase=(connection,database)=>{if(!/(?:^|;)\s*database\s*=/i.test(connection))throw Error('SCRUM498_DATABASE_REQUIRED');return connection.replace(/((?:^|;)\s*database\s*=)[^;]*/i,(_,prefix)=>prefix+database);};
 function assertOwned(e){

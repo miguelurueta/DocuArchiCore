@@ -24,6 +24,8 @@ test('SCRUM-498: cinco recorridos Production con login, upload, MySQL y disco pr
     evidence.step='prepare';save();e=prepareEnvironment();assertOwned(e);
     evidence.fixture={run:e.id,schemas:e.schemas,cabinet:e.cabinet,sourceRowsCopied:0,schemaDifferences:e.schemaDifferences,
       equivalent:'Gabinete sintético clonado de CORRESPO, con inventario y tipo Fallo sintético; permite comprobar la elegibilidad del padre sin usar catálogos ni expedientes TUTELAS del incidente.'};
+    const [existing]=readBatch(e.connections.DA,['SELECT COUNT(*) AS Total FROM ra_anexos_respuesta']);
+    assert.equal(Number(existing[0].Total),0,'Reconciliar los anexos de un intento anterior antes de repetir cualquier POST');
     const delivery=cp.spawnSync(process.execPath,[path.join(root,'Tools/jira-open/local-delivery.cjs'),'verify',root,'SCRUM-498','development'],{encoding:'utf8',windowsHide:true});
     const receipt=JSON.parse(delivery.stdout);assert.equal(receipt.state,'verified','Checkpoint development requerido antes de arrancar API');
     evidence.localDelivery=receipt;
