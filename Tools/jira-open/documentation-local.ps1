@@ -17,6 +17,29 @@ function Obtener-RepositoriosDocumentacionLocal {
         }
         $result[$name] = $root
     }
+    # El contexto documental se declara aparte: no autoriza ramas, commits ni PRs.
+    $policyPath = Join-Path $RepoRoot "openspec/changes/$ChangeName/local-documentation.json"
+    if (Test-Path -LiteralPath $policyPath) {
+        $policy = Get-Content -LiteralPath $policyPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $declared = @(Get-SyncImpactEntries -RepoRoot $RepoRoot -ChangeName $ChangeName)
+        foreach ($context in @($policy.contextRepositories | Where-Object { $null -ne $_ })) {
+            $name = [string]$context.name
+            if ($name -notmatch '^[\w.-]+$' -or [string]::IsNullOrWhiteSpace([string]$context.reason) -or
+                [string]$context.commitSha -notmatch '^[0-9a-fA-F]{40}$') { throw 'DOC_LOCAL_CONTEXT: declarar nombre, motivo y commitSha exacto del contexto.' }
+            if ($result.ContainsKey($name)) { throw "DOC_LOCAL_CONTEXT: contexto duplicado o de implementacion: $name." }
+            $entry = @($declared | Where-Object { $_.repo -eq $name })
+            if ($entry.Count -ne 1 -or $entry[0].impact -ne 'yes' -or $entry[0].impactType -ne 'traceability_only') {
+                throw "DOC_LOCAL_CONTEXT: $name debe estar declarado como traceability_only en sync.md."
+            }
+            $contextRoot = Resolve-RepoRootForCatalogName -WorkspaceRoot $workspace -RepoName $name
+            $head = Invoke-GitAtRepoRoot -RepoRoot $contextRoot -CliArgs @('rev-parse', 'HEAD')
+            $dirty = Invoke-GitAtRepoRoot -RepoRoot $contextRoot -CliArgs @('status', '--porcelain')
+            if ($head.Trim() -ne [string]$context.commitSha -or -not [string]::IsNullOrWhiteSpace($dirty)) {
+                throw "DOC_LOCAL_CONTEXT: $name no coincide con el commit limpio declarado; revisar antes de validar."
+            }
+            $result[$name] = $contextRoot
+        }
+    }
     return $result
 }
 

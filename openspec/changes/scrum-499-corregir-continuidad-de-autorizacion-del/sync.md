@@ -96,3 +96,7 @@ Autorización explícita: «mejor corregir el tiket actual». Revisión 1 conser
 ## Aceptación manual posterior
 
 El usuario confirmó validación manual completada con radicado 2600456700156, desde radicación y envío a Gestión, todo OK. Tarea 4.8 cerrada por esa aceptación explícita; evidencia 17 de Gestión/Preparación. Los párrafos anteriores conservan el contexto del pendiente previo. No se afirma correlación del fallo histórico ni captura HTTP. Pendientes actuales: revisión final 5.7 y publicación 6.1.
+
+## Revisión local final
+
+Tarea 5.7 aprobada con controles DOC/LEG/ERR reales sobre checkouts principales, revisión de fuentes y evidencia 19. MiApp.DTOs se declara explícitamente como contexto limpio fijado a SHA, sin promoción ni PR vacío. La aceptación manual sigue atribuida al usuario. Pendiente 6.1: publicación por dependencias y comprobaciones remotas, sin certificar merges inexistentes.

@@ -1,0 +1,35 @@
+{
+  "issueKey": "SCRUM-499",
+  "recordedAtUtc": "2026-11-10T16:44:32.526Z",
+  "status": "passed",
+  "command": "node --test Tools/documentation-tests/test-local-gate.mjs",
+  "nodeTestsPassed": 1,
+  "nodeTestsFailed": 0,
+  "coveredScenarios": {
+    "historicalGate": 10,
+    "contextBoundaries": 6
+  },
+  "contextChecks": [
+    "Pin SHA and clean declared traceability-only checkout accepted",
+    "Undeclared context rejected",
+    "Different SHA rejected",
+    "Dirty context rejected",
+    "Duplicate context rejected",
+    "Missing reason rejected"
+  ],
+  "sources": [
+    {
+      "path": "Tools/jira-open/documentation-local.ps1",
+      "sha256": "d2f1db8760e661bcbf970dab3a57d65a795ba23714348265ba07bbfd72789160"
+    },
+    {
+      "path": "Tools/documentation-tests/test-local-gate.ps1",
+      "sha256": "353faf2d51877f55ec7e245a2b06c00f11ebc91fffedb995fdc689b63e848abb"
+    },
+    {
+      "path": "Tools/documentation-tests/test-local-gate.mjs",
+      "sha256": "2f7e42527be11bd7b01cf391d49d081b52ab23d32b59e0eab6f1dd95847d2a96"
+    }
+  ],
+  "limits": "Runner Node simulado; Git y gate reales. Documentación y comportamiento del producto se acreditan por separado."
+}

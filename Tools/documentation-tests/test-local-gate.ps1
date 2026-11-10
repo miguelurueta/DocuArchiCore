@@ -8,7 +8,11 @@ $functionNode = $ast.Find({ param($n) $n -is [Management.Automation.Language.Fun
 . ([scriptblock]::Create($functionNode.Extent.Text))
 function Get-ArchitectureReviewGateMode { 'required' }
 function Get-OrchestratorWorkspaceRoot { Split-Path $root -Parent }
-function Get-SyncImpactEntries { [pscustomobject]@{ repo='DocuArchiCore'; impact='yes'; impactType='implementation_required' } }
+function Get-SyncImpactEntries {
+    [pscustomobject]@{ repo='DocuArchiCore'; impact='yes'; impactType='implementation_required' }
+    if ($global:contextImpact) { $global:contextImpact }
+}
+function Resolve-RepoRootForCatalogName { param($WorkspaceRoot,$RepoName) Join-Path $root ".context/$RepoName" }
 function Get-ToolConfig { @{ gitBaseBranch='main' } }
 function Get-OrchestratedRepoBaseRef { 'main' }
 function Invoke-GitAtRepoRoot {
@@ -79,3 +83,37 @@ Remove-Item -LiteralPath (Join-Path $root 'Module/Servicio.cs')
 @{ schemaVersion=1; notApplicable=@{kind='tooling';reason='Solo herramientas sin codigo de aplicacion'} } | ConvertTo-Json | Set-Content (Join-Path $change 'local-documentation.json')
 Ejecutar-GatePrueba
 Write-Output 'PASS: 10 escenarios del gate local; Node simulado, Git y gate reales.'
+
+# Contexto sin implementación: Git real, pin exacto y limpieza obligatorios.
+$contextRoot=Join-Path $root '.context/MiApp.DTOs'
+New-Item -ItemType Directory -Path $contextRoot -Force | Out-Null
+foreach($arguments in @(@('init','-q'),@('config','user.name','doc-test'),@('config','user.email','doc-test@example.com'),@('config','core.autocrlf','false'))) {
+    & git -C $contextRoot @arguments
+    if($LASTEXITCODE -ne 0){throw 'Git contexto fallo'}
+}
+Set-Content (Join-Path $contextRoot 'Contrato.cs') 'class Contrato {}'
+& git -C $contextRoot add Contrato.cs
+& git -C $contextRoot commit -qm base
+& git -C $contextRoot branch -M main
+$contextHead=(& git -C $contextRoot rev-parse HEAD).Trim()
+$context=@{name='MiApp.DTOs';reason='Contrato existente sin entrega';commitSha=$contextHead}
+@{schemaVersion=1;scopes=@($scope);contextRepositories=@($context)} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $change 'local-documentation.json')
+@{repositories=@(@{name='DocuArchiCore';include=@('Module')},@{name='MiApp.DTOs';include=@('Contrato.cs')})} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $root $scope)
+$global:nodeFailure=$false
+Comprobar-Bloqueo 'DOC_LOCAL_CONTEXT.*traceability_only'
+$global:contextImpact=[pscustomobject]@{repo='MiApp.DTOs';impact='yes';impactType='traceability_only'}
+Ejecutar-GatePrueba
+$context.commitSha='1111111111111111111111111111111111111111'
+@{schemaVersion=1;scopes=@($scope);contextRepositories=@($context)} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $change 'local-documentation.json')
+Comprobar-Bloqueo 'DOC_LOCAL_CONTEXT.*commit limpio'
+$context.commitSha=$contextHead
+@{schemaVersion=1;scopes=@($scope);contextRepositories=@($context)} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $change 'local-documentation.json')
+Set-Content (Join-Path $contextRoot 'Contrato.cs') 'class Contrato { public int Cambio; }'
+Comprobar-Bloqueo 'DOC_LOCAL_CONTEXT.*commit limpio'
+& git -C $contextRoot restore -- Contrato.cs
+@{schemaVersion=1;scopes=@($scope);contextRepositories=@($context,$context)} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $change 'local-documentation.json')
+Comprobar-Bloqueo 'DOC_LOCAL_CONTEXT.*duplicado'
+$context.reason=''
+@{schemaVersion=1;scopes=@($scope);contextRepositories=@($context)} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $change 'local-documentation.json')
+Comprobar-Bloqueo 'DOC_LOCAL_CONTEXT.*motivo'
+Write-Output 'PASS: 6 escenarios de contexto documental, sin promocion ni PR vacio.'

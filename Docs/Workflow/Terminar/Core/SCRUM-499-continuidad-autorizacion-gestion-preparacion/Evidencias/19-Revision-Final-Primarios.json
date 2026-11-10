@@ -1,0 +1,40 @@
+{
+  "executedAtUtc": "2026-11-10T16:43:01.6918903Z",
+  "findings": {
+    "documentation": [],
+    "readability": [],
+    "apiErrors": []
+  },
+  "mode": "actual_primary_checkouts",
+  "issueKey": "SCRUM-499",
+  "status": "passed",
+  "publishExecuted": false,
+  "scope": "Actual primary implementation checkouts and explicitly pinned unchanged DTO context; API unrelated working changes temporarily preserved privately.",
+  "productionSourceHashes": [
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+      "sha256": "6f02cb8e7794035f7b53d1b4a47bb0aef15154091ebab5d5f346671f24a3bed4"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+      "sha256": "e13c5ccaf5f394656f0ba1d5ef301eb47ef0e60012afedfe0fee0f2d7779a177"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+      "sha256": "f03bf7a3c0187566584af09ab2512c24decc73a7a8abddd382ef4f1605d22cb0"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaController.cs",
+      "sha256": "6139e9edd05ae471d77bee0ecafd48d411ad8a6ba9512cebf7f90962d05a9a04"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/GestionCorrespondenciaRespuestaServiceCollectionExtensions.cs",
+      "sha256": "cf52a5fece354575d80e8ae9eddd5ca630444c58bac37d1f257610b005b41b8b"
+    }
+  ],
+  "localManualEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/17-Validacion-Manual-Usuario.json",
+  "e2eEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
+  "toolingTestEvidence": "Docs/Architecture/Core/SCRUM-499-publicacion/Evidencias/01-Contexto-Documental.json",
+  "sourceCodeReinspected": true,
+  "publicationOrMergeCertified": false
+}

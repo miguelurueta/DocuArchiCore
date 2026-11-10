@@ -291,3 +291,7 @@ El conjunto actualizado requiere Repository -> Services -> API -> integración C
 ## Corrección operativa autorizada del mismo SCRUM
 
 El usuario decidió corregir SCRUM-499, sin crear otro ticket. Revisión 1: estado/sync coincidentes con Repository, Services y API implementation_required; dependencias y PR Plan alineados. El plan inicial íntegro se conserva en evidence/plan-inicial/ y la autorización/deltas en evidence/scope-correction.json. Esta sección sustituye las instrucciones anteriores de mantener inalterada la clasificación inicial; no sustituye las pruebas ni la aprobación pendientes.
+
+## Contexto documental de publicación
+
+local-documentation.json declara MiApp.DTOs como contextRepositories con motivo y SHA exacto, conservando traceability_only y checkout limpio. El resolver documental lo inspecciona sin crear ramas ni PRs; rechaza contexto no declarado, alterado o duplicado. Ajuste de tooling sin cambios C# productivos ni CI, documentado en Docs/Architecture/Core/SCRUM-499-publicacion. La revisión final usa los repos principales, con cambios API ajenos temporalmente resguardados y restaurados al terminar.

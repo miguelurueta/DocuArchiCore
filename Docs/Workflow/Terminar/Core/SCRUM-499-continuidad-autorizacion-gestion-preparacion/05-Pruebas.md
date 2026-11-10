@@ -35,3 +35,7 @@ Los intentos fallidos y sus conciliaciones/limpiezas permanecen en Evidencias/Hi
 ## Validación manual confirmada por el usuario
 
 El usuario reportó haber completado satisfactoriamente el recorrido del radicado 2600456700156 desde radicación, con envío a Gestión y resultado «todo OK». Evidencias/17-Validacion-Manual-Usuario.json conserva su declaración y la procedencia del resultado. La tarea 4.8 se cierra por esta aceptación expresa posterior; no se inventan URL, identidad autenticada, HTTP, RequestId, binario ni correlación del fallo histórico. La E2E automatizada sigue siendo evidencia separada de sus cinco escenarios y controles. El asistente no reejecutó el radicado, no reparó datos ni realizó un despliegue.
+
+## Revisión final en repos principales
+
+Evidencia 19: controles DOC/LEG/ERR reales sobre los checkouts principales, con contexto DTO explícito fijado al commit revisado. Se inspeccionaron los diffs productivos y se comprobaron sus hashes contra la E2E completa y las pruebas focales. Los cambios API ajenos se resguardan y restauran sin publicarlos. El ajuste de tooling y sus fronteras se documentan separadamente en Docs/Architecture/Core/SCRUM-499-publicacion. La aprobación local no acredita publicación, CI ni merges remotos.
