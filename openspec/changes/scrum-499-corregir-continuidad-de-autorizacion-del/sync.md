@@ -12,13 +12,13 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | integración final, pruebas y evidencia de SCRUM-499 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | ci_failed |
+| DocuArchi.Api | yes | implementation_required | Claim Workflow del actor y composición DI modular de Preparación | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/766 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | merged |
+| MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | done | https://github.com/miguelurueta/MiApp.Services/pull/332 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | D-08: propietario inicial igual al destinatario y proyección Contexto desde ID_REMIT_DEST_INT | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | merged |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -60,15 +60,6 @@ Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
 
 - Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
 
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
-
 ## Implementación comprobada y bloqueo operativo
 
 - MiApp.Services: `ce6cb5f3c58bd2bb129572dd18c6ced230009aa5`, sobre `6382302eb362712c47aa60700d539e19325df48d`; commits locales, sin PR satélite publicado.
@@ -107,3 +98,12 @@ Repository PR #221 publicado con exactamente dos archivos y CI aprobado en 71c3d
 ## Integración autorizada
 
 El usuario autorizó la secuencia de merges condicionada a CI aprobado, sin despliegues. Repository #221 integrado en b70da7789961635878b96a7e2fddbcfd193d0124. Services es la siguiente entrega publicable; API y Core conservan sus dependencias. Registro actual: evidence/integration-progress.json.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
