@@ -410,12 +410,12 @@
   "documentaryReview": {
     "scope": "documentation-local.json",
     "status": "passed",
-    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/14-Validacion-DOC-Revision-ERR.json",
-    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/documentation-local.json -ReportPath .tmp/scrum498-doc-err-final.json -Refresh",
-    "symbols": 61,
+    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/18-Cobertura-Documental-Publicacion.json",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/documentation-local.json -ReportPath .tmp/scrum498-doc-publicacion.json -Refresh",
+    "symbols": 77,
     "diagrams": 4,
     "useCases": 4,
-    "sourceDigest": "5003276bc18466593c303cf0b0fa159c72c06140c79a805b0f348f5f8dc3ee1f"
+    "sourceDigest": "610407869ef371a381a29b40ee256b3732e6701497c5ae43a2b38a1db3a4ff0c"
   },
   "findings": [
     {

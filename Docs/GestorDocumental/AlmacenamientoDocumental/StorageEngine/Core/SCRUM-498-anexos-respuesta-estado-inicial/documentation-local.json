@@ -7,7 +7,24 @@
         "Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs",
         "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs"
       ],
-      "exclude": [],
+      "exclude": [
+        {
+          "path": "Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "reason": "Caso de uso compartido por almacenamiento con y sin anexos. La sección D-11 de Cambios Técnicos y LEG documentan ExecuteAsync y su evento correlacionado."
+        },
+        {
+          "path": "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+          "reason": "La fábrica genérica se usa como contexto semántico. D-11 y LEG documentan el cambio de KnownCause sin inventariar las demás respuestas del motor."
+        },
+        {
+          "path": "Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+          "reason": "Coordinador compartido con mutaciones de disco, expediente e inventario. D-11 documenta los miembros afectados y LEG conserva las firmas y hashes de cada uno."
+        },
+        {
+          "path": "Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs",
+          "reason": "Servicio compartido por la compensación documental. D-11 documenta los tres miembros modificados y las pruebas HTTP verifican su diagnóstico y auditoría."
+        }
+      ],
       "context": [
         "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorCatalog.cs",
         "Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorDescriptor.cs",
@@ -26,6 +43,24 @@
         "System.Threading",
         "System.Threading.Tasks"
       ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "include": [
+        "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs"
+      ],
+      "exclude": [
+        {
+          "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+          "reason": "Motor genérico de múltiples módulos. D-11 cambia la conservación de la causa interna en InsertBeginTrandAsync. Se documenta ese miembro por firma y hash en LEG y se verifica el resultado fallido con el motor real en el host Production."
+        }
+      ],
+      "context": [],
+      "references": [
+        "bin/Debug/net10.0/MiApp.Models.dll",
+        "bin/Debug/net10.0/MiApp.Repository.dll"
+      ],
+      "globalUsings": []
     },
     {
       "name": "MiApp.Models",
@@ -68,5 +103,5 @@
     "08-Validacion-Documentacion.md"
   ],
   "requiredDiagrams": [],
-  "scopeExplanation": "Inventario de dos archivos Services y cinco archivos Models. Los catálogos y la fábrica genérica aportan contexto semántico. La evidencia 03 registra el contraste inicial de HTTP, transacción, repositorio y React. architecture-review.json y la evidencia 15 registran los hashes y la revisión de los miembros afectados por D-11."
+  "scopeExplanation": "Inventario del validador, fábrica de anexos, repositorio de relación y modelos consumidos. Los catálogos y la fábrica genérica aportan contexto semántico. D-11 documenta los miembros modificados en los archivos compartidos. architecture-review.json y la evidencia 15 conservan sus firmas, hashes y revisión."
 }
