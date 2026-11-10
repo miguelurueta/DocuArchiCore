@@ -2,9 +2,9 @@
 
 Fecha de exploración: 2026-10-28.
 
-Última consolidación: 2026-11-04. Se integra el requisito de reasignación administrativa desde otro módulo, incluso sin política configurada, además de la distinción entre permiso del actor y disponibilidad del destinatario.
+Última consolidación: 2026-11-09. Se registran la aprobación explícita del recorrido administrativo, el correo obligatorio asíncrono sin espera de confirmación, la revisión de preparación de prompts y la ejecución supervisada de cambios SQL. Se conserva la consolidación del 2026-11-04 sobre administración desde otro módulo y distinción entre permiso del actor y disponibilidad del destinatario.
 
-Estado: exploración de código con integración arquitectónica aprobada por el usuario el 2026-11-03. Permanecen propuestas y decisiones funcionales pendientes señaladas expresamente. No constituye implementación, contrato HTTP definitivo ni certificación de pruebas.
+Estado: exploración de código con integración arquitectónica aprobada por el usuario el 2026-11-03 y recorrido administrativo aprobado el 2026-11-09. Permanecen propuestas y decisiones funcionales pendientes señaladas expresamente. No constituye implementación, contrato HTTP definitivo ni certificación de pruebas.
 
 ## 1. Objetivo y alcance
 
@@ -510,6 +510,10 @@ Dictamen: opción recomendable para un primer alcance si el negocio autoriza dis
 
 ### 5.8. Requisito confirmado: reasignación administrativa desde otro módulo, incluso sin política
 
+**Estado de la decisión: APROBADA por el usuario el 2026-11-09 («aprobada»).** El administrador puede reasignar sin política, sin restricción de áreas de política y sin ser el responsable actual, con autorización administrativa explícita sobre la tarea y su ámbito. Se mantienen la misma ruta, destinatario activo y habilitado con capacidad de continuar el trabajo, transferencia completa de asignación, cierre y creación de estado, transacción atómica y auditoría de administrador, motivo y responsables anterior/nuevo. La aprobación se refiere a este recorrido administrativo; no aprueba automáticamente los modos, asignación ni versionado propuestos para la política ordinaria, ni fija nombres de permisos o endpoints.
+
+La aclaración funcional del usuario exige cambiar los datos de asignación necesarios para que el destinatario siga trabajando. Si existe respuesta, transferir sus datos de responsabilidad y resolver coherentemente la autorización operativa, incluido el uso actual de `id_usuario_gestion_propietario`; actualizar solo el estado Workflow o el nombre del responsable no cumple el requisito. La semántica y adaptación física de ese campo siguen pendientes de diseño y pruebas según 5.7 y 7.5. La ausencia comprobada de respuesta sigue admitida y no exige crear una artificial.
+
 El usuario aclaró que la función se liberará para que un administrador desde otro módulo pueda reasignar inclusive sin políticas. Este requisito amplía el caso ordinario: la política configurable deja de ser dependencia universal del mecanismo de asignación. No exige que el administrador sea el responsable actual; debe tener autorización administrativa explícita sobre la tarea y su ámbito.
 
 | Aspecto | Recorrido ordinario | Recorrido administrativo requerido |
@@ -560,7 +564,7 @@ La consulta administrativa no debe depender de una política, de su asignación 
 
 Construcción del plan y ejecución deben recibir un contexto de autorización confiable emitido en servidor que distinga operación ordinaria/administrativa. Al bloquear la tarea, comprobar propietario/versión esperados como datos de concurrencia, pero no exigir que propietario sea igual al actor en modo administrativo. Esto impide reutilizar íntegramente `CompleteWorkflowTaskService`, cuyo recorrido actual verifica igualdad de actor/propietario; reutilizar sus componentes inferiores compatibles.
 
-Auditoría e idempotencia deben distinguir el modo para impedir que una key de operación ordinaria se repita como administrativa con efectos distintos. Registrar política no aplicada/ausente de forma explícita; no fabricar ID ni versión de política. El responsable anterior y el administrador son identidades diferentes. El motivo obligatorio se recomienda como parte del contrato administrativo, pendiente de concretar límites/formato.
+Auditoría e idempotencia deben distinguir el modo para impedir que una key de operación ordinaria se repita como administrativa con efectos distintos. Registrar política no aplicada/ausente de forma explícita; no fabricar ID ni versión de política. El responsable anterior y el administrador son identidades diferentes. El motivo es obligatorio en el recorrido administrativo aprobado; sus límites y formato quedan por concretar.
 
 «Sin política» no autoriza por inferencia omitir bloqueos documentales, reasignar tareas cerradas, invalidar aprobaciones, permitir autoasignación, cambiar empresa/ruta o reparar datos automáticamente. Esas excepciones no han sido solicitadas. La autorización operativa posterior del nuevo responsable, incluido el conflicto de `id_usuario_gestion_propietario` descrito en 5.7, sigue siendo condición de habilitación.
 
@@ -911,7 +915,7 @@ Replay idempotente → no duplicar estado, log de respuesta ni auditoría.
 
 El `WorkflowRadicacionTransitionRepository` de terminación no cubre lo anterior: actualiza estado de Radicación y puede vincular `ID_RUTA_WF`/`ID_TAREA_WF`, pero no transfiere esos cinco campos ni inserta el log de reasignación de respuesta. Por tanto se requieren escritores focales dentro del scope compartido.
 
-Pruebas requeridas: cinco valores corresponden a Gestión/área del destino, ID Workflow no se confunde con ID Gestión, propietario histórico permanece, tarea/ruta se conservan, fecha/estado/vencimiento de respuesta no cambian implícitamente, inserción de log compatible con sus lectores, fallo del log revierte todo, dos responsables sucesivos conservan historia, replay no duplica registros y rama sin respuesta conserva auditoría Workflow sin inventar log de respuesta. Inspeccionar además consumidores de UPDATED_AT y contexto histórico para evitar información desactualizada o acceso con responsable previo.
+Pruebas requeridas: cinco valores corresponden a Gestión/área del destino, ID Workflow no se confunde con ID Gestión, propiedad operativa resuelta según 5.7 y 5.8 para permitir continuidad al destinatario conservando la historia en auditoría, tarea/ruta se conservan, fecha/estado/vencimiento de respuesta no cambian implícitamente, inserción de log compatible con sus lectores, fallo del log revierte todo, dos responsables sucesivos conservan historia, replay no duplica registros y rama sin respuesta conserva auditoría Workflow sin inventar log de respuesta. No fijar como aceptación que el campo de propietario permanezca intacto sin haber resuelto su semántica. Inspeccionar además consumidores de UPDATED_AT y contexto histórico para evitar información desactualizada o acceso con responsable previo.
 
 ## 8. Diagrama completo propuesto
 
@@ -1382,6 +1386,12 @@ Esta garantía debe probarse junto con respuesta y aprobaciones concurrentes. Co
 
 La notificación por correo forma parte del recorrido funcional de la reasignación antigua. En la propuesta nueva debe conservarse como responsabilidad explícita posterior al commit, reutilizando el servicio de correo existente. No se debe considerar terminada la integración por mostrar una advertencia genérica o por declarar un dispatcher en DI.
 
+**Requisito confirmado por el usuario el 2026-11-09: enviar un correo de asignación al nuevo responsable.** Es obligatorio para la reasignación ordinaria y administrativa, incluso sin política o sin respuesta relacionada. Registrar la intención durable en la transacción de reasignación y efectuar el despacho después del commit. Un servicio deshabilitado, correo inválido o fallo de despacho deja una incidencia visible y notificación pendiente de recuperación; no convierte el correo en opcional ni acredita envío. La reasignación ya confirmada se conserva y recuperar el correo no debe repetirla. La fuente oficial del correo, configuración operativa y mecanismo de recuperación siguen pendientes de diseño y prueba.
+
+**Aclaración del usuario del 2026-11-09: la confirmación del correo no es obligatoria para confirmar la reasignación.** Tras el commit de la asignación y su intención durable de notificación, la API confirma el negocio con correo pendiente; no espera publicación en cola, aceptación del proveedor, entrega, lectura ni confirmación del destinatario. El envío se procesa de forma asíncrona reutilizando los workers de correo existentes. Un fallo posterior pertenece al seguimiento/recuperación de la notificación y no bloquea al nuevo responsable ni exige repetir o aceptar la reasignación. Un fallo al guardar la intención dentro de la transacción sí impide su commit, conforme a 5.9.
+
+Infraestructura real revalidada el 2026-11-09: `EmailDispatchWorkerHostedService` ejecuta el consumidor de correo; `ProcesadorMensajeCorreo` procesa el outbox e invoca al proveedor; `EmailOutboxRecoveryWorker` ejecuta la recuperación. Sus fuentes están en `MiApp.Services/Service/Email/Queue/`. `DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs` registra ambos workers cuando `EmailDispatch:Broker:UseAzureServiceBus` está habilitado; el modo local registra `NoOpConsumidorMensajes`. Antecedente: [SCRUM-245, despacho y workers de correo](../../../../Email/Despacho/Core/SCRUM-245-mensaje-cola/01-Resumen.md). La existencia de esos componentes no demuestra que estén activos en el entorno ni que consuman la nueva intención de reasignación: falta diseñar e implementar ese enlace durable sin ventana de pérdida y sin crear otro motor general de correo.
+
 #### Comportamiento antiguo y diferencias que deben resolverse
 
 `Classgestionrespuesta.Reasigna_respuesta_envia_tarea_usuario_batch(...)` obtiene el correo del nuevo usuario de gestión mediante `Class_remit_dest_interno.Solicita_correo_usuario_gestion(...)`, consulta el detalle con `Retorna_detalle_respuesta_radicado(...)` y llama a `ClassCorreo.Envio_Correo_notificacion_asignacion(...)` después del commit.
@@ -1410,7 +1420,7 @@ El lector moderno `WorkflowTaskNotificationRecipientRepository.ResolveIndividual
 
 Fuentes adicionales inspeccionadas en `MiApp.Services/Service/Workflow/Terminar/`, `MiApp.Repository/Repositorio/Workflow/Terminar/`, `MiApp.Services/Service/Email/ServicioDespachoCorreo.cs` y `MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs`.
 
-#### Diagrama del correo, desde el commit hasta la respuesta
+#### Diagrama del correo: confirmación de negocio y procesamiento asíncrono
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -1420,18 +1430,23 @@ Fuentes adicionales inspeccionadas en `MiApp.Services/Service/Workflow/Terminar/
 │ Intención durable de notificación confirmada en el mismo commit.     │
 │ No mantener bloqueos/transacción mientras se solicita el correo.     │
 └───────────────────────────────────┬──────────────────────────────────┘
+                                    ├──► API: reasignación confirmada;
+                                    │    notificación pendiente de envío.
+                                    │    El usuario asignado puede continuar.
+                                    │
+                                    │ Procesamiento asíncrono independiente
                                     ▼
                     ┌──────────────────────────────────┐
-                    │ ¿Notificación requerida/habilitada│
-                    │ y servicio operativo configurado?│
+                    │ ¿Servicio de correo configurado   │
+                    │ y disponible para el despacho?    │
                     └─────────────────┬────────────────┘
                                       │
-       No requerida ──────────────────┼──► NotRequested; no afirmar envío
-       Requerida, no disponible ──────┼──► Advertencia + recuperación definida
+       NO ────────────────────────────┼──► Advertencia + intención pendiente
+                                      │    de recuperación; no afirmar envío
                                       │ SÍ
                                       ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│ ORQUESTACIÓN DE REASIGNACIÓN [NUEVA]                                 │
+│ PROCESAMIENTO ASÍNCRONO DE LA NOTIFICACIÓN [INTEGRACIÓN NUEVA]        │
 │ Solicitar correo para el evento confirmado, no para una selección    │
 │ de navegador ni para el responsable actual leído sin contexto.       │
 │                                                                      │
@@ -1491,11 +1506,11 @@ Fuentes adicionales inspeccionadas en `MiApp.Services/Service/Workflow/Terminar/
 └───────────────────────────────────┬──────────────────────────────────┘
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│ RESULTADO A REASIGNACIÓN / CLIENTE                                  │
+│ RESULTADO DE NOTIFICACIÓN / SEGUIMIENTO                              │
 │ WorkflowTaskNotificationResult: NotRequested / Accepted / Warning     │
 │ Puede incluir IdEmailOutbox, MessageId, CorrelationId, estado y replay.│
 │                                                                      │
-│ Reasignación confirmada → HTTP 200 de negocio.                        │
+│ HTTP de negocio ya confirmado tras el commit, sin esperar el correo.│
 │ Correo fallido/pendiente → advertencia funcional y seguimiento.       │
 │ No ejecutar rollback de negocio ni devolver “reasignación fallida”.  │
 │ Accepted / EN_COLA no significan enviado ni entregado.                │
@@ -1508,12 +1523,13 @@ Fuentes adicionales inspeccionadas en `MiApp.Services/Service/Workflow/Terminar/
 
 #### Configuración, idempotencia y recuperación pendientes
 
-- DI de Workflow selecciona el dispatcher real cuando `EmailDispatch:EnableDispatchService` está activo. En otro caso registra `DisabledWorkflowTaskNotificationDispatcher`, que no hace I/O y devuelve `NotRequested`. Definir expresamente cómo informar ese estado si el correo de reasignación es obligatorio; no confundir deshabilitado con envío exitoso ni cambiar por ello la respuesta de terminación actual.
-- En terminación, el flag funcional depende de `EmailNotificationEnabled` y de la preparación/conector. Reasignación necesita su propia regla de notificación; no inventar un conector para heredar ese flag.
+- DI de Workflow selecciona el dispatcher real cuando `EmailDispatch:EnableDispatchService` está activo. En otro caso registra `DisabledWorkflowTaskNotificationDispatcher`, que no hace I/O y devuelve `NotRequested`. Para reasignación, cuyo correo es obligatorio, ese resultado no satisface la notificación: conservar intención pendiente, advertencia visible y recuperación. Concretar y probar su tratamiento sin cambiar por ello la respuesta de terminación actual.
+- En terminación, el flag funcional depende de `EmailNotificationEnabled` y de la preparación/conector. Reasignación requiere siempre correo de asignación en ambos modos, sin depender de ese flag ni inventar un conector para heredarlo.
 - La fábrica actual usa `workflow-task-email:v1:{taskId}:state:{stateId}` como key y `workflow-task:{taskId}:state:{stateId}` como correlación. Si la reasignación mantiene StateId o comparte evento con una notificación existente, reutilizar esas claves puede colisionar o suprimir correos. Definir identidad estable del evento de reasignación y clave diferenciada, también en las referencias funcionales.
 - El mensaje debe corresponder al destino y actor del evento confirmado. Una reasignación posterior no debe redirigir el reintento del correo de la anterior. Resolver snapshot o referencia durable suficiente, compatible con retención y privacidad.
 - Respuesta opcional: obtener contexto del correo desde el trámite/Workflow cuando no exista. No condicionar el despacho a una fila de respuesta ni crearla para completar la plantilla. Probar esta rama explícitamente.
 - El requisito de 5.9 exige guardar la intención durable de notificación en la transacción de reasignación y recuperarla después: la llamada post-commit por sí sola deja una ventana de pérdida. El outbox del servicio de correo protege solo después de su propio registro; no sustituye la intención atómica con el negocio. Implementar y probar recuperación/reconciliación; no declarar recuperación automática implementada por esta exploración.
+- La respuesta de reasignación no debe aguardar al dispatcher, broker ni proveedor. El procesamiento posterior debe enlazar la intención durable con el motor de SCRUM-245 y conservar identidad del evento/destinatario e idempotencia. Reutilizar sus workers y definir el enlace; no asumir que `EmailOutboxRecoveryWorker` ya lee intenciones de otro dominio o que registrar una tarea en memoria garantiza recuperación.
 - El outbox genérico de eventos Workflow está registrado con implementación deshabilitada en el DI inspeccionado; no basta señalar esa interfaz para afirmar que cierra la ventana anterior.
 - `ApplyNotificationAfterCommitAsync` de terminación contempla repetición con aviso pendiente, pero la persistencia y recuperación del resultado de notificación de reasignación requieren diseño propio. Un reintento de correo no debe volver a ejecutar la transferencia de responsabilidad.
 - El dispatcher actual pasa `workflowAlias` al servicio de correo. Verificar que catálogos/remitentes/outbox de correo estén disponibles en ese alias para esta integración; no asumir que alias Workflow y DA son intercambiables.
@@ -1524,6 +1540,10 @@ Fuentes adicionales inspeccionadas en `MiApp.Services/Service/Workflow/Terminar/
 El dispatcher actual contempla `EMAIL_NOTIFICATION_CONTEXT_UNAVAILABLE`, `EMAIL_NOTIFICATION_NO_RECIPIENT`, `EMAIL_PARTIAL_SUCCESS`, `EMAIL_DISPATCH_PERSISTED_WARNING` y `EMAIL_DISPATCH_REJECTED`, entre otros códigos devueltos por el servicio. La orquestación de terminación también contempla `EMAIL_NOTIFICATION_NOT_CONFIGURED` y `EMAIL_NOTIFICATION_ERROR`. Su reutilización no acredita que sean ya el contrato público de reasignación.
 
 Probar al implementar: destinatario real y fuente de correo acordada; usuario sin correo/inactivo; contexto ambiguo; remitente de empresa ausente/ambiguo; HTML codificado y actor correcto; configuración deshabilitada; fallo antes de persistir correo; fallo de cola después de persistir; caída entre commit y despacho; reintento idempotente; dos reasignaciones sucesivas; ausencia de doble correo por terminación/reasignación; resultado de negocio exitoso con advertencia; trazabilidad requestId ↔ evento ↔ MessageId/CorrelationId. No registrar contenido documental ni correos personales en logs técnicos.
+
+Verificar además las cuatro combinaciones ordinaria/administrativa con/sin respuesta: cada reasignación confirmada registra su intención de correo al destinatario del evento. Ausencia de política en el modo administrativo o `NotRequested` del dispatcher no deben suprimirla. Fallo al registrar la intención revierte toda la reasignación; fallo posterior al commit conserva negocio e intención recuperable. Son pruebas requeridas, no ejecutadas en esta exploración.
+
+Probar un worker detenido, broker no disponible y proveedor lento: con asignación e intención ya confirmadas, la API devuelve éxito de negocio sin esperar esas dependencias y el nuevo responsable puede continuar. Al restablecer el procesamiento, recuperar la notificación sin repetir la reasignación. No exigir confirmación o lectura del destinatario. Son requisitos pendientes de implementación y prueba, no garantías del recorrido actual.
 
 Pruebas existentes que deben revisarse y reutilizarse donde corresponda: `WorkflowTaskNotificationRecipientRepositoryTests`, `WorkflowTaskNotificationContextRepositoryTests`, `WorkflowTaskNotificationMessageComposerTests`, `WorkflowTaskEmailDispatchRequestFactoryTests` y `WorkflowTaskNotificationDispatcherTests`, en `tests/TramiteDiasVencimiento.Tests/Workflow/Terminar/`. No se ejecutaron en esta exploración.
 
@@ -1558,7 +1578,7 @@ Además, coordinar respuesta y aprobaciones: compartir el bloqueo WF no basta si
 
 ## 10. Verificación requerida y evidencia disponible
 
-Se inspeccionaron código y aserciones existentes. No se ejecutaron pruebas, build, E2E ni operaciones de base de datos durante esta exploración. La existencia de tests no demuestra que pasen en este checkout ni cubre el caso nuevo.
+Hasta la consolidación del 2026-11-04 se inspeccionaron código y aserciones existentes sin ejecutar operaciones de base de datos. La revisión adicional del 2026-11-09 incluye consultas SELECT de metadatos y catálogo de permisos sobre los alias locales DA/WF; véase 14 y su evidencia. No se ejecutaron pruebas funcionales, build, E2E, reasignaciones ni cambios DDL/DML. La existencia de tests no demuestra que pasen en este checkout ni cubre el caso nuevo.
 
 Referencias de pruebas existentes en el coordinador:
 
@@ -1611,13 +1631,90 @@ Durante implementación registrar evidencia por requisito en `architecture-revie
 |---|---|
 | Mapeo y cierre del nuevo estado obligatorio | La creación de otro estado ya está decidida; precisar actividad, flujo, prioridad, selección y marcadores, y verificar efectos de CloseAsync sin regresión. |
 | Configuración del alcance entre áreas | Ruta fija y fuente de área por Workflow → Gestión → área confirmadas. Acordar modos y activación/versionado de políticas de reasignación. |
-| Propiedad y excepciones administrativas | Evitar bypass por nombre de rol y distinguir reasignar de asumir. |
+| Autorización administrativa concreta | El recorrido sin política ni restricción de áreas de política ya está aprobado en 5.8. Definir permiso y frontera explícitos, alcance por objeto/empresa y distinguir reasignar de asumir. |
+| Transferencia de propiedad operativa | Transferir la asignación para que el destinatario continúe trabajando es obligatorio. Resolver la semántica de `id_usuario_gestion_propietario` y sus consumidores, conservando historia y autorización coherente. |
 | Vigencia/revocación de permiso | Un claim emitido no garantiza autorización actual. |
 | Candidato opaco y versión | Definir propósito, expiración, contexto y revalidación; Data Protection es mecanismo reutilizable, no contrato listo. |
 | Idempotencia/auditoría específicas | Los contratos actuales están acoplados a terminación. |
 | Balanceo | El resolvedor ordinario actual puede devolver BalancingDeferred; no declarar balanceo implementado. |
 | Colaboraciones | Precisar propietarios/cardinalidad y protocolo transaccional. |
 | Concurrencia con respuesta/aprobaciones | Necesita coordinación con esos escritores, no solo bloqueo Workflow. |
-| Notificación y habilitación | Reusar infraestructura sin suponer configuración ni entrega operativa. |
+| Notificación y habilitación | Correo al nuevo responsable obligatorio, asíncrono y sin esperar confirmación para reasignar, según 8.6. Definir fuente oficial, enlace durable con workers de SCRUM-245, configuración, recuperación y seguimiento; no suponer entrega operativa. |
 
 La recomendación es implementar un caso de uso focal de reasignación sobre el núcleo transaccional existente de Workflow, con búsqueda contextual propia y evidencia de regresión. No se ha autorizado ni realizado la implementación por guardar esta consolidación.
+
+## 13. Restricción confirmada: cambios de base de datos mediante SQL supervisado
+
+Instrucción expresa del usuario del 2026-11-09: las modificaciones de base de datos deben entregarse como archivos SQL para que el equipo las ejecute bajo su supervisión. Los futuros prompts backend/frontend y sus traspasos deben conservar esta obligación. No ejecutar automáticamente DDL, migraciones al iniciar la API, cargas de configuración/permisos, correcciones de datos ni reparaciones de fixtures sobre las bases existentes.
+
+Antes de redactar SQL de modificación, contrastar esquema real, motor/versión, índices, restricciones, claves y consumidores. El entorno local consultado usa MySQL 5.1.37; no introducir sintaxis de versiones posteriores ni afirmar compatibilidad de otros proveedores sin verificarlos. Los esquemas, nombres de objetos nuevos y permisos de la nueva capacidad requieren diseño explícito, no se deducen de nombres conceptuales de esta exploración.
+
+El paquete de implementación debe incluir archivos SQL separados para: preflight de solo lectura, cambios de esquema justificados, datos de configuración/permisos explícitamente acordados, verificación posterior y reversión/recuperación con precondiciones y límites documentados. Identificar alias/base objetivo, dependencias, orden de ejecución, impacto, respaldo y comportamiento ante objetos preexistentes incompatibles. La repetición no debe ocultar incompatibilidades ni borrar datos. No asignar políticas o privilegios a usuarios reales por defecto. Guardar scripts y evidencia en la carpeta propia del SCRUM cuando se asigne.
+
+La ejecución supervisada de esos cambios de despliegue es distinta de las escrituras funcionales de una reasignación solicitada en la aplicación: estas últimas deben realizarse mediante el caso de uso autorizado y su transacción, sin ejecutar ni cambiar registros reales durante esta exploración.
+
+## 14. Revisión de preparación para prompts backend/frontend — 2026-11-09
+
+Dictamen: existe base suficiente para preparar el diseño y la distribución de trabajo, pero todavía no para declarar cerrados prompts de implementación sin decisiones pendientes. No convertir contratos propuestos en APIs existentes ni características del código en garantías operativas. La aprobación registrada en 5.8 corresponde al recorrido administrativo; no acredita aprobación automática del catálogo/versionado y modos de política ordinaria propuestos.
+
+Evidencia local de esta revisión:
+
+- [Reporte y hashes de 14 fuentes inspeccionadas](Evidencias/2026-11-09-readiness-review.json).
+- [Consultas SELECT ejecutadas](Evidencias/2026-11-09-consultas-readonly.json).
+- [Metadatos observados en DA/WF](Evidencias/2026-11-09-schema-readonly.json).
+
+Alcance de base: conexiones resueltas desde archivos locales del checkout normal de DocuArchi.Api, sin publicar credenciales ni datos personales. No representa overrides del host en ejecución ni otros entornos. Se observaron MySQL 5.1.37 e InnoDB en tablas participantes inspeccionadas, incluyendo estado Workflow, respuesta, log y colaboraciones. Esto no demuestra privilegios cruzados, elegibilidad de todos los participantes ni rollback compartido. `ra_email_outbox` no apareció en los esquemas actuales consultados DA/WF; no se afirma ausencia en otros esquemas o despliegues. Tampoco se encontraron códigos con `reasign` en el catálogo `adm_permiso` consultado; esto no niega los claims Workflow construidos desde perfiles legacy.
+
+| Área | Hecho contrastado | Cierre requerido antes de un prompt definitivo |
+|---|---|---|
+| Continuidad del responsable | `RegistroSolicitudRespuestaBuilder` prepara `ID_USER`/`id_usuario_gestion_propietario` desde el actor de alta y `ID_REMIT_DEST_INT` desde el destinatario. `PreparacionRespuestaService` prioriza el propietario para autorizar. | Definir transferencia/autorización operativa y revisar consumidores; probar que el destinatario puede continuar. No borrar la identidad histórica del actor de alta por equiparar columnas. |
+| Nuevo estado | `IWorkflowStateRepository.CreateStateAsync` conserva TaskId; el cierre compartido calcula duración, completa selección ausente y cambia `ESTADO_ACTIVIDA_MODULO_RAD`. | Fijar mapeo de selección, prioridad, recuperación, flujo y marcador; justificar reutilización del cierre y probar regresión. |
+| Atomicidad | El gate existente revisa un conjunto de tablas propio de terminación/contexto inicial; no cubre por sí solo respuesta, log, colaboraciones, nueva auditoría e intención de reasignación. | Diseñar el conjunto completo y su protocolo de bloqueo, incluida concurrencia con respuesta/aprobaciones; demostrar rollback por cada escritor. |
+| Idempotencia y auditoría | La idempotencia existente serializa `CompleteWorkflowTaskResult`; la auditoría compartida escribe `operacion = Termina`. | Contratos específicos o adaptación compatible explícita; registrar reasignación y modos sin cambiar el significado histórico de terminación. |
+| Política ordinaria | Hay propuestas de asignación por tipo/versionado y dos modos recomendados, pero no implementación acreditada. | Cerrar diseño efectivo y aprobación de reglas; definir esquema y administración sin inventar una configuración existente. |
+| Administración | Recorrido sin política ni restricción de áreas aprobado; permiso y frontera concretos siguen sin definir. React tiene `/dashboard/workflow/asignacion`, cuya vista `WorkflowAsignacion` es un placeholder. | Identificar módulo/pantalla de entrada definitivos y autorización por objeto/empresa; no asumir que el placeholder ya cumple el requisito. |
+| Contrato frontend/backend | `ReasignarRespuestaModal` usa sugerencias fijas y `onSubmit: () => void`; el padre solo cierra el modal. La bandeja ya publica `reasignar_tramite` con `id_tarea` y dispone de refetch. | Acordar rutas, DTOs, búsqueda/paginación, referencia de candidato, versión, idempotencia, errores y resultado con correo pendiente. Integrar éxito real y refresco de bandeja sin duplicar componentes existentes. |
+| Correo | Workers de SCRUM-245 existentes; recuperación lee outbox de correo. `RegistrarDespachoAtomicoAsync` registra su propio despacho y no recibe `WorkflowTransitionScope`. | Resolver fuente oficial del correo y enlace durable desde la transacción de reasignación al worker. Verificar esquema y configuración efectivos mediante SQL supervisado y pruebas; respuesta de negocio sin esperar broker/proveedor. |
+| Colaboraciones e índices | Existe `ra_cd_documentos_compartidos` con responsable, radicado y tipo; no se encontró escritor específico de transferencia en el código moderno inspeccionado. Los índices observados de respuesta no incluyen `ID_TAREA_WF`; los de colaboraciones no incluyen `RADICADO_RELACIONADO`. | Precisar filas/cardinalidad y exclusión concurrente; justificar índices con consulta y plan antes de preparar SQL. No copiar un UPDATE amplio por radicado ni crear índices sin análisis. |
+
+La definición de nombres técnicos nuevos, DTOs y estrategia de persistencia corresponde al diseño backend; no requiere que el usuario invente detalles del código. Las decisiones funcionales abiertas deben quedar identificadas y acordadas, especialmente alcance de política y módulo administrativo. Redactar backend y frontend desde un contrato compartido, con pruebas de integración A→B que incluyan consulta/preparación y continuidad documental del destinatario, concurrencia con TerminarTarea, rollback, repetición y correo asíncrono. Aplicar ERR-01..08 a APIs nuevas y cambios afectados, LEG-01..08 al C# nuevo/modificado y la validación documental local aplicable. No declarar implementación, pruebas ejecutadas, despliegue ni cumplimiento runtime por esta revisión.
+
+## 15. Tareas de exploración para retomar y cerrar los prompts
+
+Registro solicitado por el usuario el 2026-11-09. Todas las tareas siguientes están pendientes. Son instrucciones de exploración y diseño para preparar prompts ejecutables; no autorizan implementación, despliegue, asignación de permisos ni cambios de datos. No marcar una tarea como completada por redactar una intención: incorporar su resultado verificable y enlazar evidencia. Al retomarla, empezar por EX-R01 y avanzar según las dependencias indicadas.
+
+### 15.1. Reglas que debe conservar el siguiente análisis
+
+- Trabajar sobre la aplicación, esquema y frontend existentes; contrastar cada punto de extensión con archivos y símbolos reales. Separar hechos observados, propuestas nuevas y decisiones aprobadas. Conservar antecedentes de esta exploración, sin reemplazar sus decisiones por las restricciones anteriores del Prompt 08.
+- Mantener tarea y ruta; cerrar el estado actual y crear otro de la misma tarea. La respuesta puede no existir; cuando exista, transferir obligatoriamente los datos de responsabilidad y la autorización operativa necesaria para continuar el trabajo. No crear respuestas artificiales.
+- Mantener el recorrido administrativo aprobado: sin política ni restricción de áreas de política y sin exigir que el administrador sea el propietario, con autorización explícita por tarea/ámbito y destinatario elegible de la misma ruta. No inferir acceso global por nombre de rol.
+- Conservar una sola transacción para todas las escrituras requeridas, incluida intención durable de correo. Enviar al nuevo responsable de forma asíncrona, reutilizando los workers de correo, sin esperar broker, proveedor, entrega, lectura o aceptación del destinatario para confirmar la reasignación.
+- Entregar archivos SQL para ejecución del equipo bajo su supervisión, según 13. Las consultas de exploración son de solo lectura; no ejecutar migraciones, seeds, reparaciones ni reasignaciones de registros reales.
+- Revalidar hashes, commits, conexiones efectivas y documentación al retomar. La evidencia del 2026-11-09 no demuestra estado futuro ni operación desplegada. Conservar trabajo local ajeno y no mezclarlo en cambios propios.
+
+### 15.2. Lista ejecutable de tareas pendientes
+
+| Estado / ID | Trabajo que debe realizarse | Entregable y criterio de cierre | Dependencias |
+|---|---|---|---|
+| [ ] EX-R01 | Revalidar los checkouts normales de coordinador, API, Services, Repository, DTOs, Models, Abstractions y React: HEAD, modificaciones locales y fuentes de 14. Revisar antecedentes posteriores que afecten continuidad de respuesta, adjuntos o terminación. | Inventario fechado de fuentes/commits, diferencias frente a evidencia y exclusiones justificadas. No asumir que un prompt posterior ya está implementado. | Ninguna. |
+| [ ] EX-R02 | Confirmar proveedor, versión y alias efectivos del entorno objetivo sin exponer secretos; consultar tablas, columnas, índices, motores y privilegios requeridos mediante lecturas autorizadas. Localizar esquema de correo y relación persistida tarea/tipo/plantilla. | Preflight reproducible, con resultados presentes/ausentes/incompatibles diferenciados y alcance de entorno explícito. No extrapolar los alias locales a producción ni exigir respuesta para resolver el tipo. | EX-R01. |
+| [ ] EX-R03 | Cerrar las reglas de política ordinaria: evaluar las propuestas `AreasDestinoPermitidas` y `TodaLaRuta`, asignación por ID concreto de tipo de trámite, origen libre para la lista de destinos, activación y versionado. Contrastar ausencia de política y tareas históricas. | Decisión funcional explícita, con aprobación identificable, ejemplos permitido/bloqueado y esquema conceptual consistente. No convertir la aprobación administrativa en aprobación de estas propuestas. | EX-R01, EX-R02. |
+| [ ] EX-R04 | Definir el permiso administrativo concreto, ámbito por empresa/objeto, separación respecto de la operación ordinaria y mecanismo de vigencia/revocación. Identificar el módulo/pantalla administrativa solicitado. | Matriz actor/objeto/modo y entrada frontend acordada. Revisar el placeholder WorkflowAsignacion sin atribuirle funcionalidad. No conceder privilegios ni crear menú automáticamente. | EX-R01; el comportamiento sin política de 5.8 ya está aprobado. |
+| [ ] EX-R05 | Resolver la semántica de `ID_USER`, `id_usuario_gestion_propietario`, `ID_REMIT_DEST_INT`, área y nombres/cargo. Rastrear lectores/escritores de consulta, preparación, edición, adjuntos y terminación, además de contexto histórico. | Tabla por columna: significado, origen, valor tras reasignar, consumidor y tratamiento de auditoría. Definir autorización operativa del nuevo responsable y acceso del anterior por asignación, preservando permisos independientes e historia. No igualar columnas por semejanza de nombres. | EX-R01, EX-R02. |
+| [ ] EX-R06 | Precisar el plan del nuevo estado y los efectos del cierre reutilizado: usuario/grupo/actividad, flujo, selección, prioridad, recuperación, duración y marcador de Radicación. Revisar todos los consumidores compartidos. | Mapeo campo a campo con fuente backend y justificación de conservación/recalculo; escenarios con/sin flujo y tarea no seleccionada. Identificar adaptación focal y regresión requerida de TerminarTarea. | EX-R01, EX-R02, EX-R05. |
+| [ ] EX-R07 | Inventariar colaboraciones transferibles y logs: relación con tarea/radicado/respuesta, tipo, estado, propietario, cardinalidad y registros excluidos. Revisar consultas e índices con planes de ejecución cuando corresponda. | Predicados exactos de lectura/escritura y cardinalidades esperadas; distinguir ausencia válida de inconsistencia o fallo. Propuestas de índices justificadas, sin UPDATE masivo por radicado ni SQL de modificación ejecutado. | EX-R02, EX-R05. |
+| [ ] EX-R08 | Diseñar el scope transaccional completo y su gate de elegibilidad: estados, respuesta/log si existen, colaboraciones, auditoría, idempotencia e intención de correo. Coordinar bloqueos con terminación, modificación/creación de respuesta y aprobaciones. | Matriz de participantes, conexión/transacción/orden de bloqueo y fallos que abortan. Identificar qué ampliar del gate actual. Un resultado fallido no debe permitir commit; no afirmar atomicidad por observar InnoDB. | EX-R02, EX-R05, EX-R06, EX-R07. |
+| [ ] EX-R09 | Definir identidad de operación, resultado canónico, hash/key y replay específicos de reasignación ordinaria/administrativa; resolver auditoría sin usar semántica `Termina` ni alterar idempotencia existente. | Contrato de idempotencia/auditoría con eventos sucesivos, mismo key con payload diferente, resultado de commit indeterminado e interacción con TerminarTarea. Registrar actor, responsables, estados, motivo y política aplicada/ausente. | EX-R04, EX-R08. |
+| [ ] EX-R10 | Resolver fuente oficial de correo Gestión/Workflow y contexto del mensaje. Diseñar el enlace durable entre el commit de reasignación y el motor/worker de SCRUM-245, con destinatario del evento, deduplicación, recuperación y seguimiento. | Diagrama y contrato de persistencia/procesamiento para ambos modos con/sin respuesta. No ventana de pérdida entre commit y registro del correo; API independiente de latencia/disponibilidad del broker/proveedor. Los resultados inciertos requieren conciliación y no reenvío ciego. | EX-R02, EX-R08, EX-R09. |
+| [ ] EX-R11 | Cerrar el contrato compartido de búsqueda/confirmación y, si aplica, seguimiento: rutas de ambos modos, DTOs, paginación/orden, referencia protegida de candidato, expiración, versión, idempotencia, autorización, estados HTTP, errores y correo pendiente. | Contrato final con ejemplos coherentes y compatibilidad de APIs afectadas. Resolver el actor y contexto en servidor; no aceptar alias, grupo, actividad o un flag cliente como autorización. Aplicar ERR-01..08 y distinguir contratos nuevos de adaptaciones existentes. | EX-R03, EX-R04, EX-R05, EX-R06, EX-R09, EX-R10. |
+| [ ] EX-R12 | Fijar la integración frontend sobre componentes existentes: reemplazar sugerencias fijas, selección de un candidato real, envío asíncrono, errores/conflictos, versión e idempotencia, doble clic, cierre/éxito y refresco de bandeja/contextos. Incorporar la entrada administrativa acordada. | Matriz de archivos y estados UI ligada al contrato. Mostrar éxito solo después de confirmar la reasignación, sin esperar correo; conservar borrador ante fallo recuperable y evitar ocultar una operación confirmada. No duplicar el modal ni inventar una pantalla administrativa existente. | EX-R04, EX-R11. |
+| [ ] EX-R13 | Diseñar el paquete SQL a partir del esquema contrastado y de los objetos nuevos realmente necesarios: preflight, esquema, configuración/permisos acordados, verificación y recuperación/reversión condicionada. | Especificación de cada script, alias objetivo, orden, impacto, respaldo y compatibilidad MySQL 5.1 observada. La creación de SQL ejecutable corresponde al paquete de implementación del SCRUM; su ejecución queda al equipo bajo supervisión. No seeds de usuarios/políticas por defecto ni migración automática al arrancar. | EX-R02, EX-R03, EX-R04, EX-R07, EX-R08, EX-R09, EX-R10. |
+| [ ] EX-R14 | Definir pruebas de aceptación y fixtures aislados, incluyendo continuidad A→B, campos históricos, misma tarea/ruta, ambos modos con/sin respuesta, permisos, flujo, concurrencia, replay, rollback por escritor, correo diferido y regresión Normal/Final/gestionada. Incluir HTTP serializado y Production según ERR. | Matriz requisito→prueba→estado persistido/HTTP/UI esperado, comandos reales por repo y precondiciones SQL. No ejecutar mutaciones E2E sobre registros reales ni marcar pruebas planificadas como aprobadas. | EX-R05, EX-R06, EX-R07, EX-R08, EX-R09, EX-R10, EX-R11, EX-R12, EX-R13. |
+| [ ] EX-R15 | Identificar el SCRUM de implementación y preparar el cambio spec driven con proposal/design/specs/tasks, alcance multirrepo y documentación técnica propia; enlazar esta exploración y conservar su evidencia histórica. | Trazabilidad decisiones→requisitos→tareas y carpetas definitivas por SCRUM. No inventar ni crear un ticket Jira ni publicar mensajes a terceros sin instrucción. Los pendientes funcionales no pasan a aprobados por crear artefactos. | EX-R03, EX-R04, EX-R11, EX-R13, EX-R14. |
+| [ ] EX-R16 | Redactar los prompts definitivos backend y frontend a partir de contratos y decisiones cerrados, separando ejecución backend, adaptación UI y aplicación supervisada de SQL. Revisar el paquete conjuntamente contra la aplicación existente. | Prompts con rutas reales, interfaces reutilizadas, modificaciones permitidas, dependencias, contratos, pruebas, SQL y límites explícitos. Incluir enlaces a AGENTS y normas ERR/LEG/DOC en traspasos a repos hermanos; prompt-review no certifica runtime. No dejar decisiones críticas bajo «según corresponda». | EX-R01..EX-R15 cerradas o exclusión explícita justificada y acordada. |
+
+### 15.3. Condición de salida y punto de reanudación
+
+La siguiente sesión debe comenzar revisando EX-R01 y la evidencia de 14; actualizar el estado de cada tarea con fecha, resultado y referencias. Las decisiones de negocio pendientes deben resolverse con el usuario; los detalles técnicos nuevos deben proponerse y justificarse desde código/esquema, sin pedir al usuario que invente nombres de tablas o clases. Conservar cualquier bloqueo o exclusión explícitamente, sin suplirlos con defaults permisivos.
+
+El cierre de estas tareas significa que el paquete de prompts es concreto y revisable. No significa que la capacidad esté implementada ni probada. La fase de implementación posterior deberá producir sus propios scripts, código, documentación y resultados reales; los SQL de modificación se aplicarán por el equipo bajo su supervisión antes de las pruebas que los requieran.

@@ -1,0 +1,152 @@
+﻿{
+    "schemaVersion":  1,
+    "reviewedAtUtc":  "2026-11-09T20:02:42.8775555Z",
+    "scope":  "Exploracion de reasignacion: preparacion de prompts, no implementacion",
+    "databaseScope":  "Alias DA/WF resueltos desde archivos locales de configuracion del checkout normal de DocuArchi.Api; no acredita otros entornos ni overrides runtime",
+    "databaseOperations":  "SELECT de version e information_schema y lectura acotada de codigos adm_permiso; sin DDL/DML",
+    "command":  "node .tmp/diagnostico-maria-menu.cjs .tmp/reasignar-readiness-queries.json .tmp/reasignar-readiness-schema.json",
+    "queryOutcome":  "completed_exit_0",
+    "functionalTestsRun":  false,
+    "sharedTransactionProven":  false,
+    "emailWorkerOperationProven":  false,
+    "implementationReady":  false,
+    "tables":  [
+                   {
+                       "alias":  "DA",
+                       "providerVersion":  "5.1.37-community",
+                       "tables":  [
+                                      {
+                                          "TABLE_NAME":  "adm_permiso",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "adm_usuario_perfil",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "ra_cd_documentos_compartidos",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "ra_log_respuesta_radicado",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "ra_rad_estados_modulo_radicacion",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "ra_respuesta_radicado",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "remit_dest_interno",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "tipo_doc_entrante",
+                                          "ENGINE":  "InnoDB"
+                                      }
+                                  ]
+                   },
+                   {
+                       "alias":  "WF",
+                       "providerVersion":  "5.1.37-community",
+                       "tables":  [
+                                      {
+                                          "TABLE_NAME":  "estados_tarea_workflow",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "grupos_workflow",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "usuario_workflow",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "wf_log_workflow",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "workflow_event_outbox",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "workflow_notas_idempotencia",
+                                          "ENGINE":  "InnoDB"
+                                      },
+                                      {
+                                          "TABLE_NAME":  "workflow_terminaciones_idempotencia",
+                                          "ENGINE":  "InnoDB"
+                                      }
+                                  ]
+                   }
+               ],
+    "sources":  [
+                    {
+                        "path":  "../MiApp.Services/Service/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaService.cs",
+                        "sha256":  "22fd87f46b696956aa7043517b5650f147c2806ae6c4948479d4491db16231bc"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/Preparacion/PreparacionRespuestaRepository.cs",
+                        "sha256":  "559063e28cccd719305226a4dfc9490e7b64bd716b0ed165518f55ab6e04ad70"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroSolicitudRespuestaBuilder.cs",
+                        "sha256":  "f92cdb2b1399367dc6bade8119d9bad54a6715b7871852e9f4dd45217587a99f"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowAtomicTopologyGate.cs",
+                        "sha256":  "1a7d48dfc641eb8b844c206617806f8029be87a829fdb48891d29f57dc1eb76a"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowSuccessorTaskRepository.cs",
+                        "sha256":  "2692717e4bf8429dbae79f24b6b5f9c4b03f61817594da15af595843a801ba93"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/DapperCrudWorkflowTransitionStores.cs",
+                        "sha256":  "07b4f1f2e3b0bb5181b3986d4ec7b16e22fc2de664ccde563884c7c14362b2f5"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Workflow/Terminar/WorkflowIdempotencyRepository.cs",
+                        "sha256":  "952adce6f295e4953d44d5c69e7afe3b3a1872f2e764167bc0186f48961f979f"
+                    },
+                    {
+                        "path":  "../MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs",
+                        "sha256":  "645dccbfe904e025dbd614e7fb5d7c181d148fb144c980c54c062367d79f80b4"
+                    },
+                    {
+                        "path":  "../MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs",
+                        "sha256":  "fd5056f6e3e909bf7ab2fad80c2081d68ae06a74034c4059130da63277b68320"
+                    },
+                    {
+                        "path":  "../DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+                        "sha256":  "16aa911254708252b97522e0d54916df497cb61dfdc2e6542b08ef7e4fa65a6c"
+                    },
+                    {
+                        "path":  "../../DocuArchiCore.react/src/modules/gestionCorrespondencia/pages/GestionCorrespondencia.tsx",
+                        "sha256":  "43b3333f024ecce30ed3fbc27eb73790a67219420ba1a04fa8abcab2523bf816"
+                    },
+                    {
+                        "path":  "../../DocuArchiCore.react/src/modules/gestionCorrespondencia/components/modalReasignarRespuesta/ReasignarRespuestaModal.tsx",
+                        "sha256":  "ec8ac60c644aa789bd48f3fa0997fdddcb91aaf7f507b2f9af584a8f27203ba1"
+                    },
+                    {
+                        "path":  "../../DocuArchiCore.react/src/modules/Workflow/pages/WorkflowAsignacion.tsx",
+                        "sha256":  "a0fa0a5671409060e3c52e916c3e71b60a8ab93575fc95ac369ec16cba4f8b9e"
+                    },
+                    {
+                        "path":  "../../DocuArchiCore.react/src/app/routes/routes.tsx",
+                        "sha256":  "e20351c1d965c34c3b24047d5113744a6cad1c0c1f192d1894f7b39e5ed991a2"
+                    }
+                ],
+    "limitations":  [
+                        "Metadatos no prueban privilegios cruzados, topologia elegible ni rollback",
+                        "ra_email_outbox no observado en los esquemas actuales DA/WF; no se afirma ausencia en otros esquemas o entornos",
+                        "Contrato y permiso administrativo, propiedad operativa, politica ordinaria, correo y enlace durable pendientes",
+                        "UI administrativa localizada es un placeholder; modulo definitivo no confirmado"
+                    ],
+    "databaseChangeRule":  "Entregar archivos SQL para revision y ejecucion por el usuario bajo su supervision; no autoejecutar DDL ni DML de configuracion o reparacion"
+}

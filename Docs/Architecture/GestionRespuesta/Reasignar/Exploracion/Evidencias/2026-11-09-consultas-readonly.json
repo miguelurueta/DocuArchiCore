@@ -1,0 +1,14 @@
+[
+  {"alias":"DA","queries":[
+    "SELECT VERSION() AS provider_version",
+    "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME IN ('ra_respuesta_radicado','ra_log_respuesta_radicado','ra_cd_documentos_compartidos','remit_dest_interno','usuario_workflow','tipo_doc_entrante','ra_rad_estados_modulo_radicacion','ra_email_outbox','adm_permiso','adm_usuario_perfil') OR TABLE_NAME LIKE '%reasign%' OR TABLE_NAME LIKE '%politica%') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_respuesta_radicado','ra_log_respuesta_radicado','ra_cd_documentos_compartidos','tipo_doc_entrante','ra_rad_estados_modulo_radicacion','ra_email_outbox') ORDER BY TABLE_NAME,ORDINAL_POSITION LIMIT 400",
+    "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('ra_respuesta_radicado','ra_cd_documentos_compartidos','ra_rad_estados_modulo_radicacion','ra_email_outbox') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX LIMIT 150",
+    "SELECT codigo,modulo,activo FROM adm_permiso WHERE codigo LIKE '%reasign%' ORDER BY codigo LIMIT 40"
+  ]},
+  {"alias":"WF","queries":[
+    "SELECT VERSION() AS provider_version",
+    "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND (TABLE_NAME IN ('estados_tarea_workflow','tareas_workflow','usuario_workflow','grupos_workflow','wf_log_workflow') OR TABLE_NAME LIKE '%idemp%' OR TABLE_NAME LIKE '%outbox%' OR TABLE_NAME LIKE '%reasign%') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('estados_tarea_workflow','usuario_workflow','grupos_workflow','wf_log_workflow') ORDER BY TABLE_NAME,ORDINAL_POSITION LIMIT 220"
+  ]}
+]

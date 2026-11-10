@@ -1,0 +1,1750 @@
+[
+  {
+    "alias": "DA",
+    "results": [
+      {
+        "rows": [
+          {
+            "provider_version": "5.1.37-community"
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "TABLE_NAME": "adm_permiso",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "adm_usuario_perfil",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "remit_dest_interno",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "ENGINE": "InnoDB"
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ID_RA_CD_DOCUMENTOS_COMPARTIDOS",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "FECHA_REGISTRO_SOLICITUD",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "TIPO_REGISTRO_COMPARTIDO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "DESCRIPCION_TIPO_COMPARTIDO",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "FECHA_REGISTRO_APROBACION",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ESTADO_APROBACION",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "DESCRIPCION_ESTADO_APROBACION",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "TIEMPO_RESPUESTA_APROBACION",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ESTADO_PRIORIDAD",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "NOTA_SOLICITUD",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "FECHA_LIMITE_RESPUESTA",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ASUNTO_DOCUMENTO",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "RADICADO_RELACIONADO",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ESTADO_ELIMINADO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "COLUMN_NAME": "ESTADO_CONFIRMACION_COLABORACION",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "id_tran",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "desc_op",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "USER_OPER",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "ID_USER",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "DATE_TRANS",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "ID_RESPUESTA_RADICADO",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "CAMPOS",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "IP_TRANS",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "HORA_REGISTRO",
+            "COLUMN_TYPE": "varchar(50)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "MODULO_REGISTRO",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "id_usuario_gestion_afectado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_log_respuesta_radicado",
+            "COLUMN_NAME": "SEND_CORREO_ELECTRONICO",
+            "COLUMN_TYPE": "text",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "id_estado_radicado",
+            "COLUMN_TYPE": "bigint(20) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "system_plantilla_radicado_id_Plantilla",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "id_radicado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "consecutivo_radicado",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "fecha_registro",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "estado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "remitente",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "id_usuario_radicado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "id_tarea_workflow",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "tipo_plantilla_radicado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "COLUMN_NAME": "log_error_wf_asing",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_RESPUESTA_RADICADO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_REMIT_DEST_INT",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_AREA",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "system_plantilla_radicado_id_plantilla",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "RADICADO",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_RUTA_WF",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_TAREA_WF",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_REGISTRO",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_VENCE",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_RESPUETA",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "HORA_RESPUESTA",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TIEMPO_RESPUESTA",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "RADICADO_RESPUESTA",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "MEDIO_ENVIO",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "EMPRESA_ENVIO",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "GUIA_ENVIO",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_ENVIO",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "HORA_ENVIO",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_USUARIO_RADICADO",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_IMAGEN",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "GABINETE",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "NOTA_RESPUESTA",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_RECIBO_FISICO",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "HORA_RECIBO_FISICO",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "DESTINATARIO",
+            "COLUMN_TYPE": "varchar(250)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "DIRECCION_DESTINATARIO",
+            "COLUMN_TYPE": "varchar(250)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TRAMITE_DOCUMENTO",
+            "COLUMN_TYPE": "varchar(250)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ESTADO_ENVIO",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ESTADO_RESPUESTA",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "id_usuario_gestion_propietario",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "codigo_dest_externo",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ASUNTO",
+            "COLUMN_TYPE": "varchar(240)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "AREA_RESPONSABLE",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "CARGO_RESPONSABLE",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "USUARIO_RESPONSABLE",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_IMAGEN_RESPUESTA",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "GABINETE_RESPUESTA",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_USUARIO_GESTION_ENVIA",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_USUARIO_GESTION_ARCHIVA",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "Numero_Guia_Interna",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "estado_envio_correo",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TIPO_RESPUESTA_ELAB_USUARIO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ESTADO_APROBACION",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TIEMPO_RESPUESTA_APROBACION",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "NOTA_SOLICITUD",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "DESCRIPCION_ESTADO_APROBACION",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_REGISTRO_SOLICITUD",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_REGISTRO_APROBACION",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_SOLICITUDES_APROBACION_RESP",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "ID_TIPO_DOC_RESPUESTA",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_REGISTRO_EVIO_CORREO",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "CORREO_NOTIFICACION",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "FECHA_CONFIRMACION_CORREO_RECIBIDO",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "IP_CONFIRMACION_CORREO_RECIBIDO",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "HUELLA_CORREO_RECIBIDO",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TIPO_RESPUESTA",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "TipoRadicado",
+            "COLUMN_TYPE": "varchar(30)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "IdTipoRadicado",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "COLUMN_NAME": "UPDATED_AT",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "id_Tipo_Doc_Entrante",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "Descripcion_Doc",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "system_plantilla_radicado_id_plantilla",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "numero_dias_vence",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "estado_tipo_documento",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "flow_tipo",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "requiere_respuesta",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "codigo_gabinete_workflow",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "nombre_gabinete_workflow",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "tipo_activo_pqr",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "obliga_respuesta_radicado_tramite",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "resp_correo_fisico_electronico",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "id_ruta",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "ID_RA_WF_GRUPOS_WORKFLOW_TRAMITE",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "ID_WF_FLUJOS_TRABAJO",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "tipo_activo_rad_interno",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "nombre_tramite",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "tipo_registro",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "descripcion_tramite",
+            "COLUMN_TYPE": "varchar(255)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "tipo_tramite",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "estado_ruta_open_close",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "obliga_exp_radicado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "activo_modulo_respuesta",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_tipo_modulo_envio",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_producion_documental",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "tipo_tramite_entrante_saliente",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "wf_copia_doc_expediente_actualiza_exped_gabinete",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "wf_auto_vincula_doc_expediente_actualiza_exped_gabinete",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "wf_copia_doc_expediente_produc_actualiza_exped_gabinete",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_auto_vincula_migracion",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "id_gabinete",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_radicacion_simple",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_nivel_padre_auto_vincula",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_opcion_auto_vincula",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_Estado_Crea_ExpedienteSII",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_Estado_Multiple_expedienteSII",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "Id_ser_servicioIntegracion",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_envio_correo_certificado",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_firma_digital_protocolo_respuesta",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "tipo_doc_entrante",
+            "COLUMN_NAME": "util_agrega_digital_protocolo_respuesta",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "ID_RA_CD_DOCUMENTOS_COMPARTIDOS"
+          },
+          {
+            "TABLE_NAME": "ra_cd_documentos_compartidos",
+            "INDEX_NAME": "RA_CD_DOCUMENTOS_COMPARTIDOS_FKIndex1",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int"
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "id_estado_radicado"
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "INDEX_NAME": "ra_rad_estados_modulo_radicacion_FKIndex1",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "system_plantilla_radicado_id_Plantilla"
+          },
+          {
+            "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+            "INDEX_NAME": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "tipo_doc_entrante_id_Tipo_Doc_Entrante"
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "INDEX_NAME": "ix_ra_respuesta_radicado_updated_at",
+            "NON_UNIQUE": 1,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "UPDATED_AT"
+          },
+          {
+            "TABLE_NAME": "ra_respuesta_radicado",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "SEQ_IN_INDEX": 1,
+            "COLUMN_NAME": "ID_RESPUESTA_RADICADO"
+          }
+        ]
+      },
+      {
+        "rows": []
+      }
+    ]
+  },
+  {
+    "alias": "WF",
+    "results": [
+      {
+        "rows": [
+          {
+            "provider_version": "5.1.37-community"
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "workflow_event_outbox",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "workflow_notas_idempotencia",
+            "ENGINE": "InnoDB"
+          },
+          {
+            "TABLE_NAME": "workflow_terminaciones_idempotencia",
+            "ENGINE": "InnoDB"
+          }
+        ]
+      },
+      {
+        "rows": [
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "id_Estado",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Inicio_Tareas_Workflow_id_Tarea",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Id_Actividad",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Id_Usuario",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Fecha_Inicio",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Fecha_Seleccion",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Fecha_Fin",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Duracion_Inicio_Seleccion",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Duracion_Seleccion_Fin",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Estado_Prioridad",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "Estado_Tarea",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "ID_FLUJO_TRABAJO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "ID_ACTIVIDAD_FLUJO_TRABAJO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "ESTADO_RECUPERACION_FLUJO_TRABAJO",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "ESTADO_ACTIVIDA_MODULO_RAD",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "estados_tarea_workflow",
+            "COLUMN_NAME": "TOTAL_DURACION_ACTIVIDAD",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "Id_Grupo",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "Rutas_Workflow_id_Ruta",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "Nombre_Grupo",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "Fecha_Creacion",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "Estado_Grupo",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "grupos_workflow",
+            "COLUMN_NAME": "id_Actividad",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "idU_suario",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Grupos_Workflow_Rutas_Workflow_id_Ruta",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Grupos_Workflow_Id_Grupo",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "login_Usuario",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "UNI",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Pasword_Usuario",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Nombre_Usuario",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Cargo_Usuario",
+            "COLUMN_TYPE": "varchar(100)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Telefono_Usuario",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Area_Usuario",
+            "COLUMN_TYPE": "varchar(45)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Correo_Usuario",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Firma_Usuario",
+            "COLUMN_TYPE": "longblob",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Fecha_Creacion",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Cambio_Clave",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Intervalo_Usuario",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "pasw_encript",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "numerodias_pasw",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Relacion_Gestion",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Relacion_Gestion_Login",
+            "COLUMN_TYPE": "varchar(120)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "ESTADO_USUARIO",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Permiso_precausar",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "Permiso_registrar_pago",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "estado_envio_correo",
+            "COLUMN_TYPE": "int(10)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "estado_balanceo_grupo",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "UTIL_ASIGNA_TAREA",
+            "COLUMN_TYPE": "int(11)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "usuario_workflow",
+            "COLUMN_NAME": "fecha_limite_acceso",
+            "COLUMN_TYPE": "date",
+            "IS_NULLABLE": "YES",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "id_log_workflow",
+            "COLUMN_TYPE": "bigint(20) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "PRI",
+            "EXTRA": "auto_increment"
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "usuario_workflow_idU_suario",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "fecha_hora",
+            "COLUMN_TYPE": "datetime",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "operacion",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "ID_TAREA_WORKFLOW",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "MUL",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "datos_operacion",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "opcion",
+            "COLUMN_TYPE": "int(10) unsigned",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "descripcion_opcion",
+            "COLUMN_TYPE": "varchar(40)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "ip_transacion",
+            "COLUMN_TYPE": "longtext",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          },
+          {
+            "TABLE_NAME": "wf_log_workflow",
+            "COLUMN_NAME": "id_operacion",
+            "COLUMN_TYPE": "bigint(20)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_KEY": "",
+            "EXTRA": ""
+          }
+        ]
+      }
+    ]
+  }
+]
