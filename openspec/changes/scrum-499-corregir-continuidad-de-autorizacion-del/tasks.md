@@ -67,4 +67,4 @@ Corrección operativa autorizada por el usuario: mantener SCRUM-499 y corregir s
 
 ## 6. Publicación posterior a validación
 
-- [ ] 6.1 [S] Publicar únicamente diffs reales con revisión vigente y E2E-01..05 aprobadas. Área/archivos: flujo `opsxj:orchestrate:publish` y `sync.md`. Origen: D-07, RQ-07, RQ-09. Verificación: sin PRs satélite vacíos ni overrides de evidencia/tareas; estado final y riesgos entregados. <!-- opsxj:post-publish -->
+- [x] 6.1 [S] Publicar únicamente diffs reales con revisión vigente y E2E-01..05 aprobadas. Área/archivos: flujo `opsxj:orchestrate:publish` y `sync.md`. Origen: D-07, RQ-07, RQ-09. Verificación: sin PRs satélite vacíos ni overrides de evidencia/tareas; estado final y riesgos entregados. <!-- opsxj:post-publish -->
