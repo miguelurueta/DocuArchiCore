@@ -6,7 +6,7 @@
   "flowRunId": "42ef8c54bd3f43c78b78816669e1b913",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-10T11:00:49.6817063Z",
-  "updatedAtUtc": "2026-11-10T17:37:13.089Z",
+  "updatedAtUtc": "2026-11-10T17:44:08.742Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -200,7 +200,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/221",
         "number": 221,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -209,15 +209,15 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-11-10T17:37:13.089Z",
         "errorCode": "",
-        "nextAction": "Await explicit merge authorization; CI is approved for the exact PR head."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+        "mergedAtUtc": "2026-11-10T17:41:35Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "status": "merged"
     },
     {
       "name": "MiApp.Models",
@@ -336,5 +336,12 @@
       "dependencyNote": "dependsOn declara la secuencia de entrega pendiente. dependencyResolution original se conserva como evidencia de creación; no se atribuyen PRs/SHAs nuevos ni merges.",
       "evidence": "evidence/scope-correction.json"
     }
-  ]
+  ],
+  "mergeAuthorization": {
+    "source": "explicit_user_message",
+    "text": "autorizado",
+    "conditions": "Merge reviewed PRs in Repository -> Services -> API -> Core sequence only after each PR CI is approved.",
+    "deploymentAuthorized": false,
+    "recordedAtUtc": "2026-11-10T17:44:08.742Z"
+  }
 }

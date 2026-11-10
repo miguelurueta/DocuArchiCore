@@ -18,7 +18,7 @@ Use this template at the start of each Jira ticket (`SCRUM-499`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | Autorización por responsable y asignación Workflow; huella con propietario operativo | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | ready_to_merge |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/221 | pending | merged |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 
 ## Operating Rule
@@ -103,3 +103,7 @@ Tarea 5.7 aprobada con controles DOC/LEG/ERR reales sobre checkouts principales,
 ## Primera publicación efectiva
 
 Repository PR #221 publicado con exactamente dos archivos y CI aprobado en 71c3d8a2b44162008f91e11b728d6e6da94fa689. Core PR #766 actualizado; sus pruebas de tooling pasaron, pero la unidad inmutable falló tras seleccionar el manifiesto histórico de SCRUM-242. Evidencia: evidence/publication-first-pass.json. Se requiere manifiesto explícito de SCRUM-499 con las fuentes finales entregadas. Services/API esperan la integración de dependencias; no se hicieron merges, cambios de visibilidad ni despliegues. Los tres archivos API preexistentes se restauraron con hashes idénticos. Tarea 6.1 permanece pendiente hasta completar la entrega; aprobación local 5.7 conservada.
+
+## Integración autorizada
+
+El usuario autorizó la secuencia de merges condicionada a CI aprobado, sin despliegues. Repository #221 integrado en b70da7789961635878b96a7e2fddbcfd193d0124. Services es la siguiente entrega publicable; API y Core conservan sus dependencias. Registro actual: evidence/integration-progress.json.

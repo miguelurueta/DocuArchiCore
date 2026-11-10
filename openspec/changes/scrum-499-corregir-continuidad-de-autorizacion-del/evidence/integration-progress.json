@@ -1,0 +1,37 @@
+{
+  "issueKey": "SCRUM-499",
+  "recordedAtUtc": "2026-11-10T17:44:08.742Z",
+  "authorization": {
+    "source": "explicit_user_message",
+    "text": "autorizado",
+    "conditions": "Merge reviewed PRs in Repository -> Services -> API -> Core sequence only after each PR CI is approved.",
+    "deploymentAuthorized": false,
+    "recordedAtUtc": "2026-11-10T17:44:08.742Z"
+  },
+  "repositories": [
+    {
+      "repo": "MiApp.Repository",
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/221",
+      "number": 221,
+      "head": "71c3d8a2b44162008f91e11b728d6e6da94fa689",
+      "mergeSha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+      "mergedAtUtc": "2026-11-10T17:41:35Z",
+      "merged": true,
+      "ciApprovedBeforeMerge": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "state": "next_to_publish"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "state": "waiting_services"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "pr": 766,
+      "state": "waiting_final_manifest_and_ci"
+    }
+  ],
+  "deploymentPerformed": false
+}

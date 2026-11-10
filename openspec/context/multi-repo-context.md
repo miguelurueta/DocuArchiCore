@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-10 11:37:41 -05:00
+- Generated: 2026-11-10 12:43:44 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -44,7 +44,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
 - Branch: scrum-499-corregir-continuidad-de-autorizacion-del
-- Last commit: 0bca16ff | 2026-11-10
+- Last commit: 5d225032 | 2026-11-10
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
