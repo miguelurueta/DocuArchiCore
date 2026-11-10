@@ -148,3 +148,7 @@ La inspección de DocuArchiNet contradice la interpretación anterior del propie
 ## Corrección operativa vigente autorizada por el usuario
 
 «mejor corregir el tiket actual»: conservar SCRUM-499 y ajustar su plan inicial al alcance ya implementado. Repository/Services/API pasan a implementation_required con secuencia Repository -> Services -> API -> Core. DTOs/Models continúan sin diff productivo. Snapshot original y deltas auditables en evidence/plan-inicial/ y evidence/scope-correction.json. Se reemplaza la propuesta de otro ticket; no se desactivan gates ni se acreditan validación manual, PRs satélite o merges pendientes.
+
+## Aceptación manual del usuario
+
+Confirmación expresa posterior: radicado 2600456700156 desde radicación y envío a Gestión, todo OK. La aceptación manual cierra 4.8 y sustituye su demanda anterior de reproducir el fallo histórico como prerrequisito. Evidencia 17 atribuida al usuario; sin inventar URL, actor, HTTP, RequestId ni causa del intento previo. Revisión final y publicación conservan sus comprobaciones pendientes.

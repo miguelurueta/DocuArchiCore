@@ -1,0 +1,46 @@
+{
+  "issueKey": "SCRUM-499",
+  "recordedAtUtc": "2026-11-10T16:22:34.879Z",
+  "status": "passed",
+  "source": "explicit_user_report",
+  "executedBy": "user",
+  "observedDirectlyByAssistant": false,
+  "radicado": "2600456700156",
+  "userStatement": "la validuacion manual ya la hice con este radicado 2600456700156 desde la radicacion con el envio a gestion y todo ok",
+  "reportedScope": [
+    "Radicación",
+    "Envío a Gestión",
+    "Recorrido reportado por el usuario como todo OK"
+  ],
+  "acceptance": {
+    "task": "4.8",
+    "resolution": "User confirms completion and successful outcome of the current manual flow; accepted as manual validation for this change.",
+    "supersedes": "Pending manual acceptance and demand to reproduce the earlier failed request as a release prerequisite."
+  },
+  "notProvided": {
+    "url": null,
+    "authenticatedActor": null,
+    "httpStatus": null,
+    "requestId": null,
+    "binaryHash": null,
+    "exactExecutionTime": null
+  },
+  "historicalFailure": {
+    "evidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/07-Diagnostico-Manual-Solo-Lectura.json",
+    "exactOriginalRequestCorrelationEstablished": false,
+    "preserved": true
+  },
+  "automatedEvidence": "Docs/Workflow/Terminar/Core/SCRUM-499-continuidad-autorizacion-gestion-preparacion/Evidencias/14-E2E-Desde-Alta-Real.json",
+  "limitations": [
+    "Manual result is attributed to the user; it is not represented as an HTTP capture or an assistant-executed test.",
+    "Original failed-request identity/URL/cause and individual browser actions were not independently established.",
+    "Automated authorization negatives, correlation and no-write assertions retain their separate E2E/test evidence."
+  ],
+  "assistantActions": {
+    "incidentEndpointInvoked": false,
+    "databaseWrite": false,
+    "terminationOrReplay": false,
+    "repair": false,
+    "deployment": false
+  }
+}

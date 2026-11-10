@@ -92,3 +92,7 @@ Tarea 4.9 completada: POST real de A para B, persistencia responsable/propietari
 ## Corrección del plan dentro del ticket actual
 
 Autorización explícita: «mejor corregir el tiket actual». Revisión 1 conservando flowRunId y fecha de creación. Estado inicial y sync originales: evidence/plan-inicial/. Detalle antes/después: evidence/scope-correction.json. Secuencia actual: Repository -> Services -> API -> Core. PR #766 confirmado existente; ningún PR satélite o merge se declara realizado. El ajuste no cierra 4.8, 5.7 ni 6.1.
+
+## Aceptación manual posterior
+
+El usuario confirmó validación manual completada con radicado 2600456700156, desde radicación y envío a Gestión, todo OK. Tarea 4.8 cerrada por esa aceptación explícita; evidencia 17 de Gestión/Preparación. Los párrafos anteriores conservan el contexto del pendiente previo. No se afirma correlación del fallo histórico ni captura HTTP. Pendientes actuales: revisión final 5.7 y publicación 6.1.
