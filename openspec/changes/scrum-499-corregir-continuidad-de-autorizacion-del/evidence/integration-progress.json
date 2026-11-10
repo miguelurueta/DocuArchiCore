@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-499",
-  "recordedAtUtc": "2026-11-10T17:44:08.742Z",
+  "recordedAtUtc": "2026-11-10T18:12:17.955Z",
   "authorization": {
     "source": "explicit_user_message",
     "text": "autorizado",
@@ -21,11 +21,30 @@
     },
     {
       "repo": "MiApp.Services",
-      "state": "next_to_publish"
+      "number": 332,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/332",
+      "merged": true,
+      "mergeSha": "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+      "mergedAtUtc": "2026-11-10T18:11:08Z",
+      "head": "ce6cb5f3c58bd2bb129572dd18c6ced230009aa5",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42870301593/job/130019551851"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/42870301593/job/130019476413"
+        }
+      ],
+      "checkedAt": "2026-11-10T18:05:08.563Z",
+      "ciApprovedBeforeMerge": true
     },
     {
       "repo": "DocuArchi.Api",
-      "state": "waiting_services"
+      "state": "next_to_publish"
     },
     {
       "repo": "DocuArchiCore",
