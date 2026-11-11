@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "dfc2c247a10c4a04b62c6f623d9cea12",
+    "issueKey":  "SCRUM-498",
+    "changeName":  "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+    "capturedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-10T20:12:50.8159804Z",
+                                    "completedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-10T20:12:50.8159804Z",
+                                       "completedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                                    "completedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-11T11:22:31.1249031Z",
+                                   "completedAtUtc":  "2026-11-11T11:25:43.4963868Z",
+                                   "durationMs":  192371,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

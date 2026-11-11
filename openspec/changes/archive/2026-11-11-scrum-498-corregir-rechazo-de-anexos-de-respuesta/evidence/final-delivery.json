@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-498",
+  "recordedAtUtc": "2026-11-11T11:22:29.881Z",
+  "status": "passed",
+  "command": "node Tools/jira-open/local-delivery.cjs deliver . SCRUM-498 final",
+  "verificationCommand": "node Tools/jira-open/local-delivery.cjs verify . SCRUM-498 final",
+  "receipt": {
+    "state": "verified",
+    "stage": "final",
+    "issueKey": "SCRUM-498",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "a60d2116d85fbf1bf1ede2d313df46759c622714",
+        "digest": "fcb500c611beb6bbe55af85c735c796ef05bc410886e765cef15947c1cd2b41a"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+        "digest": "2caaeb02c59cd235131d435a5f1642718d821ec34f7fb8f69826b64c5822935d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+        "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "digest": "3ab3102f1fc341d7d51de798f39ea0a257cb334a4da0f08f5b6a9e595ff0f112"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "digest": "3fbb1137e55866728e279c02696149d257cd4ba1ff6b7c526623d4b057908b3b"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "catalogVersion": "2026.06.07",
+    "solution": "DocuArchiCore.sln",
+    "coordinator": {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "sha": "890db02f7c4b7cfbd553dfd3580c42f5eb3be988",
+      "snapshotKind": "functional_commit"
+    },
+    "repositories": [
+      {
+        "repo": "DocuArchi.Api",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+      },
+      {
+        "repo": "MiApp.Models",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "f828ad0e0e69bd16c65c06c23366891d1910ba58"
+      },
+      {
+        "repo": "MiApp.Services",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38"
+      }
+    ],
+    "validationProfiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ]
+  },
+  "integratedCore": {
+    "number": 768,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
+    "merged": true,
+    "head": "1460cdcde89dc03ecc0001fec72f1c84fc3bc0fa",
+    "mergeSha": "a60d2116d85fbf1bf1ede2d313df46759c622714",
+    "mergedAtUtc": "2026-11-11T11:08:47Z",
+    "mergeMethod": "merge",
+    "authorization": "autorizado, en respuesta a integrar Core #768 mediante merge y ejecutar entrega final"
+  },
+  "preexistingUserChanges": [
+    {
+      "path": "Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+      "sha256": "1ce7e9898882f9202e2b940f1d206562e0083e0e4d1a4c50014f9f07ba5d3e26",
+      "status": "preserved"
+    },
+    {
+      "path": "DocuArchi.Api.csproj.user",
+      "sha256": "7e8e8b9ed737465091f51058e256c51e1ae9b40a366eea4d6b60e186a6ca7788",
+      "status": "preserved"
+    },
+    {
+      "path": "appsettings.Development.json",
+      "sha256": "a52e32031aee3a2cd218158810e07d110455b48c65e65641d8274887daf6b5a1",
+      "status": "preserved"
+    }
+  ],
+  "regressions": {
+    "passed": 495,
+    "failed": 0,
+    "skipped": 30,
+    "productionHttpCases": 12
+  },
+  "realE2E": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json"
+  },
+  "coreCi": {
+    "runId": "43006694839",
+    "conclusion": "success",
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43006694839"
+  },
+  "limits": {
+    "isolatedSyntheticFixtures": true,
+    "approvalNegativeFixtureColumn": "signed",
+    "observedInactiveAndMissingParentHttp": 500,
+    "originalIncidentReplayed": false
+  },
+  "deploymentPerformed": false
+}

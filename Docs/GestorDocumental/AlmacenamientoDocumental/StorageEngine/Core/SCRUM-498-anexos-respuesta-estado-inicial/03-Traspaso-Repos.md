@@ -2,7 +2,7 @@
 
 Repository preserva la causa interna en el resultado de Dapper. Services proyecta el diagnóstico del anexo y Core conserva pruebas, documentación y evidencia. La secuencia de integración es Repository → Services → Core. API, DTOs y Models aportan contexto.
 
-[traspaso Services con bases y normas](../../../../../../openspec/changes/scrum-498-corregir-rechazo-de-anexos-de-respuesta/evidence/handoff-services.md); [bases de todos los repos](../../../../../../openspec/changes/scrum-498-corregir-rechazo-de-anexos-de-respuesta/evidence/baseline-repositories.json). El trabajo productivo está en la rama `scrum-498-corregir-rechazo-de-anexos-de-respuesta`, commit local de Services `c7009ddf8322f68f5fac5c944642365b41eac62f`. La API de las E2E usó el ensamblado compilado de los checkouts principales con [entrega development verificada](Evidencias/08-Cierre-Fase6.json).
+[traspaso Services con bases y normas](../../../../../../openspec/changes/archive/2026-11-11-scrum-498-corregir-rechazo-de-anexos-de-respuesta/evidence/handoff-services.md); [bases de todos los repos](../../../../../../openspec/changes/archive/2026-11-11-scrum-498-corregir-rechazo-de-anexos-de-respuesta/evidence/baseline-repositories.json). El trabajo productivo está en la rama `scrum-498-corregir-rechazo-de-anexos-de-respuesta`, commit local de Services `c7009ddf8322f68f5fac5c944642365b41eac62f`. La API de las E2E usó el ensamblado compilado de los checkouts principales con [entrega development verificada](Evidencias/08-Cierre-Fase6.json).
 
 Normas explícitas del coordinador, no heredadas automáticamente por repos hermanos:
 

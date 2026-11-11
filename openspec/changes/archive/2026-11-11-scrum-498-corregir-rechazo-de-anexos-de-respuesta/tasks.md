@@ -114,9 +114,9 @@ La reproducción previa ejecutó 16 casos: diez compatibles pasaron y seis repro
 
 **Criterio de cierre:** Manifiesto y checkpoints de entrega verificados; PRs reales publicados con revisión vigente y estado remoto reconciliado.
 
-- [ ] 8.1 [M] Fijar los siete commits integrados y verificar entrega final. Área/archivos: `build-manifest.json y checkpoint local-delivery`. Origen: D-09/D-10, RQ-10. Verificación: El verificador final exige que cada SHA esté incluido en la rama base remota. Guardar el recibo final verified en checkouts principales antes del cierre. <!-- opsxj:post-publish -->
-- [ ] 8.2 [S] Publicar los diffs de Repository, Services y Core en el orden del PR Plan con revisión vigente. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-09/D-10, RQ-10. Verificación: Solo repos de implementación, CI y estado remoto reconciliados. <!-- opsxj:post-publish -->
-- [ ] 8.3 [S] Entregar evidencia, archivos y riesgos del cambio. Área/archivos: `Documentación SCRUM-498 y sync.md`. Origen: D-08/D-10, RQ-09/RQ-10. Verificación: Resultados distinguen implementación, pruebas, HTTP caracterizado y validación del incidente original. <!-- opsxj:post-publish -->
+- [x] 8.1 [M] Fijar los siete commits integrados y verificar entrega final. Área/archivos: `build-manifest.json y checkpoint local-delivery`. Origen: D-09/D-10, RQ-10. Verificación: El verificador final exige que cada SHA esté incluido en la rama base remota. Guardar el recibo final verified en checkouts principales antes del cierre. <!-- opsxj:post-publish -->
+- [x] 8.2 [S] Publicar los diffs de Repository, Services y Core en el orden del PR Plan con revisión vigente. Área/archivos: `opsxj:orchestrate:publish y sync.md`. Origen: D-09/D-10, RQ-10. Verificación: Solo repos de implementación, CI y estado remoto reconciliados. <!-- opsxj:post-publish -->
+- [x] 8.3 [S] Entregar evidencia, archivos y riesgos del cambio. Área/archivos: `Documentación SCRUM-498 y sync.md`. Origen: D-08/D-10, RQ-09/RQ-10. Verificación: Resultados distinguen implementación, pruebas, HTTP caracterizado y validación del incidente original. <!-- opsxj:post-publish -->
 
 ## Evidencia y continuidad
 
@@ -144,3 +144,7 @@ DOC aprobó 61 símbolos, cuatro diagramas y cuatro casos de uso. LEG validó lo
 ## Cierre de fase 7 con D-11
 
 ERR aprobó sus ocho requisitos con doce pruebas de contrato HTTP Production y cinco E2E reales. La regresión aprobó 495 casos y registró 30 omitidos. LEG validó 21 miembros y DOC revisó 61 símbolos, cuatro diagramas y cuatro casos. La entrega development quedó verificada en siete repositorios y se confirmó la limpieza de los fixtures. Evidencia en `Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json`.
+
+## Cierre de fase 8
+
+Los tres PR de implementación están integrados y la entrega final quedó verified en siete repositorios con compilación correcta. La evidencia final enlaza el manifiesto, los commits, las pruebas focales, las cinco E2E reales y la preservación de los archivos locales de la API. [Entrega final](evidence/final-delivery.json).
