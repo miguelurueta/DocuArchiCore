@@ -6,7 +6,7 @@
   "flowRunId": "dfc2c247a10c4a04b62c6f623d9cea12",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-10T20:12:50.8159804Z",
-  "updatedAtUtc": "2026-11-11T10:12:47.066Z",
+  "updatedAtUtc": "2026-11-11T10:30:28.953Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -165,26 +165,26 @@
       ],
       "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "waiting_dependencies"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/333",
+        "number": 333,
+        "state": "ready_to_merge"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "runId": "43003156152",
+        "conclusion": "success",
+        "dependencySha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "lastCheckedAtUtc": "2026-11-11T10:30:28.953Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Integrar el PR #333 con la autorización correspondiente a D-10."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "in_review"
     },
     {
       "name": "MiApp.Repository",
@@ -205,7 +205,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-11-11T10:12:47.063Z",
         "errorCode": "",
-        "nextAction": "Publicar Services con la dependencia Repository integrada."
+        "nextAction": ""
       },
       "merge": {
         "sha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
@@ -287,23 +287,21 @@
   ],
   "localProgress": {
     "phase": 8,
-    "status": "publishing_services",
+    "status": "waiting_services_merge",
     "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json",
     "productionPublished": false,
     "lastCompletedPhase": 7,
     "publication": {
-      "checkedAtUtc": "2026-11-10T23:34:51.864Z",
+      "checkedAtUtc": "2026-11-11T10:30:28.953Z",
       "repository": {
         "url": "https://github.com/miguelurueta/MiApp.Repository/pull/222",
         "number": 222,
         "head": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2",
         "base": "main",
         "state": "closed",
-        "mergeable": true,
         "merged": true,
         "mergeSha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
-        "mergedAtUtc": "2026-11-11T10:11:14Z",
-        "authorization": "continua, en respuesta a la solicitud de integrar el PR #222"
+        "mergedAtUtc": "2026-11-11T10:11:14Z"
       },
       "coordinator": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
@@ -326,6 +324,46 @@
             "conclusion": "success"
           }
         ]
+      },
+      "services": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/333",
+        "number": 333,
+        "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
+        "base": "main",
+        "state": "open",
+        "mergeable": true
+      },
+      "servicesCi": {
+        "runId": "43003156152",
+        "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/43003156152",
+        "status": "completed",
+        "conclusion": "success",
+        "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "duplicateRepositoryPr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/223",
+        "number": 223,
+        "state": "closed",
+        "merged": false,
+        "reason": "Duplicado generado por el publicador tras squash del PR #222. Árbol integrado idéntico al revisado."
+      },
+      "evidenceNormalization": {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+        "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d",
+        "lineEndings": "LF",
+        "reason": "Restauración de los bytes revisados tras conversión automática de Git a CRLF."
       }
     }
   }
