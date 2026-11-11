@@ -1,0 +1,148 @@
+{
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/legibilidad-err-request.json -Verify",
+  "result": {
+    "status": "passed",
+    "repositories": [
+      {
+        "name": "MiApp.Services",
+        "baseSha": "fd3883eeffffe0f238d001cb9a4360fbb9716487",
+        "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "baseSha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+        "head": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2"
+      }
+    ],
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.ExecuteAsync`0(:AlmacenarDocumentoRequest,:string,:string,:int,:string?)",
+        "sourceHash": "79663bec46e12dee54389aa21054775e66e16cdf2d955ad4254deb04c94f6fac",
+        "nombre": "ExecuteAsync",
+        "line": 100
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.RegistrarErrorDeAlmacenamiento`0(:string,:int,:string?,:string,:string,:long,:string?)",
+        "sourceHash": "a7abdac26b66792543d4eaa42eab236f002693185a5d3b7aca4dd6ddbdf4dc14",
+        "nombre": "RegistrarErrorDeAlmacenamiento",
+        "line": 551
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.ExecuteAsync`0(:StorageCompensationDbPlan)",
+        "sourceHash": "d7525b8f1650e19166d4ed7594618969f7e07a333fa13d40093b6ab192981e10",
+        "nombre": "ExecuteAsync",
+        "line": 60
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.RegistrarAuditoriaDeCompensacionAsync`0(:StorageCompensationDbPlan,:StorageCompensationDbResult)",
+        "sourceHash": "34ed90c6e2661d92d8acd268143f8cd5c3021eae8507fc367a8103161119bbff",
+        "nombre": "RegistrarAuditoriaDeCompensacionAsync",
+        "line": 332
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.EjecutarPasoDeCompensacionAsync`0(:string,:string,:Func<Task<bool>>,:List<string>)",
+        "sourceHash": "262f02b5a2273e4375b7f79384cde10b76111098efc13576895a58dcd7f887f5",
+        "nombre": "EjecutarPasoDeCompensacionAsync",
+        "line": 362
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors.StorageErrorResponseFactory.KnownCause`0(:Exception)",
+        "sourceHash": "28584dcdf3e39ca14f14e8920c8978b42b584164916bd71176a138d4af8cfeec",
+        "nombre": "KnownCause",
+        "line": 117
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ExecuteAsync`0(:StorageContext,:StorageIdentityReservationResult)",
+        "sourceHash": "5f37209dddd3714cc8e58e39e84a5723f47d211546c8a7193307d2477bc2c5be",
+        "nombre": "ExecuteAsync",
+        "line": 136
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync`0(:StorageContext,:StorageIdentityReservationResult,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "c19106621867e7d73c6f14f8a406f6d1feadeefd2fdfde4e8064fea794dc44a6",
+        "nombre": "RegistrarAnexoDeRespuestaAsync",
+        "line": 366
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ResolverNombreDeArchivoDelAnexo`0(:StorageContext)",
+        "sourceHash": "b10e732049fdbc9285478cd0cac2696f10364b9b1141bd96a5c52ad96fee542f",
+        "nombre": "ResolverNombreDeArchivoDelAnexo",
+        "line": 601
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarRollbackDeAnexo`0(:StorageContext,:StorageIdentityReservationResult,:Exception,:StorageAnexoRespuestaMutationReport?,:long)",
+        "sourceHash": "397fb6f1cadb6f9dc06e26270673c05f8fd8408faecd07f7c487f523978ad933",
+        "nombre": "RegistrarRollbackDeAnexo",
+        "line": 624
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.CrearFalloDeAnexo`0(:string,:string,:string?,:StorageAnexoRespuestaMutationReport?,:Exception?)",
+        "sourceHash": "083153af2d9a16648af603cc484c53923aed200c4585805b4c7b624f79be3555",
+        "nombre": "CrearFalloDeAnexo",
+        "line": 658
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.EsFalloDeClaveForanea`0(:Exception)",
+        "sourceHash": "af6f39eaf52acf2be458a684676fc177c35e810d3640daa43e4e3dbcb56aa729",
+        "nombre": "EsFalloDeClaveForanea",
+        "line": 706
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.IStorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "0a64ab87dc8a302283b2718c1bb106dec7c5c1b42c2e459e33c9079b41ad441b",
+        "nombre": "ValidateParent",
+        "line": 39
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "5ce3eca80ffee49a21a7a8bd6b36407e8d1e89f354696cda608bf58544ec52eb",
+        "nombre": "ValidateParent",
+        "line": 100
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.DescribirRestriccionDelPadre`0(:StorageAnexoRespuestaParentValidationRow)",
+        "sourceHash": "483759fa2ad2ccc8d52ab8b25bdb6e1beebc5646ea12d25b21f51a41ba10700d",
+        "nombre": "DescribirRestriccionDelPadre",
+        "line": 218
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.cs:MiApp.Repository.DataAccess.DapperCrudEngine.InsertBeginTrandAsync`1(:QueryOptions,:T,:string,:IDbConnection,:IDbTransaction,:bool,:string)",
+        "sourceHash": "4e45bbe8fa0a57b6ffaf34d927f7994b60a5e8194395080554b0444613ee6eba",
+        "nombre": "InsertBeginTrandAsync",
+        "line": 306
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateRespuestaRadicadoAsync`0(:long,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "f2ae0fb17020ef9667a8b0a6b7ebcf50f98febf39dd4ae2cdff7e0fb201ad531",
+        "nombre": "ValidateRespuestaRadicadoAsync",
+        "line": 66
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ExistsAnexoRespuestaAsync`0(:long,:long,:string,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "940a04bdda9f7e3103723e5345d97dd487e6a889d10e4a00a538ec6df9a0890c",
+        "nombre": "ExistsAnexoRespuestaAsync",
+        "line": 116
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.InsertAnexoRespuestaAsync`0(:long,:long,:string,:string,:IDbConnection,:IDbTransaction,:string)",
+        "sourceHash": "e8c8c7f4da7b8df66c21ccd493f27f95f3b2cc636f4d55fc7efbf4f1c2049c35",
+        "nombre": "InsertAnexoRespuestaAsync",
+        "line": 181
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateSourceOfTruthAsync`0(:IDbConnection,:IDbTransaction)",
+        "sourceHash": "cfab79ac29ec0866ad51966a7ec15719dfe11316187e691b64a872c9158c3e14",
+        "nombre": "ValidateSourceOfTruthAsync",
+        "line": 225
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.CrearFalloDePersistencia`0(:string,:Exception?)",
+        "sourceHash": "846086c17c3e93781ee145efc31e65795cddd8cc35be195d9f429ab46305a6b0",
+        "nombre": "CrearFalloDePersistencia",
+        "line": 264
+      }
+    ],
+    "exclusions": [],
+    "findings": []
+  }
+}

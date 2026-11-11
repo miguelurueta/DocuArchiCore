@@ -1,0 +1,180 @@
+{
+  "issueKey": "SCRUM-498",
+  "phase": 6,
+  "status": "completed",
+  "recordedAtUtc": "2026-11-10T22:36:11.486Z",
+  "regression": {
+    "passed": 483,
+    "failed": 0,
+    "skipped": 30
+  },
+  "httpProduction": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "host": "Kestrel Production con dobles de autenticación/orquestador"
+  },
+  "e2e": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "result": {
+      "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/07-E2E-Reales-Fase6.json",
+      "sha256": "fa870ea9458b57dc70cdc233b82ccbf2227270d7cc5ebc771028286342fe82d3"
+    },
+    "cases": [
+      {
+        "id": "E2E-01",
+        "state": 0,
+        "approval": null,
+        "http": 200,
+        "code": null,
+        "requestId": "scrum498-34f2592b8750-1",
+        "persisted": {
+          "responseId": 20001,
+          "idAlmacen": 2,
+          "uniqueRelation": true,
+          "pdfHashVerified": true
+        },
+        "rollbackVerified": false
+      },
+      {
+        "id": "E2E-02",
+        "state": 0,
+        "approval": 0,
+        "http": 200,
+        "code": null,
+        "requestId": "scrum498-34f2592b8750-2",
+        "persisted": {
+          "responseId": 20002,
+          "idAlmacen": 3,
+          "uniqueRelation": true,
+          "pdfHashVerified": true
+        },
+        "rollbackVerified": false
+      },
+      {
+        "id": "E2E-03",
+        "state": 1,
+        "approval": 1,
+        "http": 200,
+        "code": null,
+        "requestId": "scrum498-34f2592b8750-3",
+        "persisted": {
+          "responseId": 20003,
+          "idAlmacen": 4,
+          "uniqueRelation": true,
+          "pdfHashVerified": true
+        },
+        "rollbackVerified": false
+      },
+      {
+        "id": "E2E-04",
+        "state": 0,
+        "approval": -1,
+        "http": 500,
+        "code": "STORAGE_ANEXO_RESPUESTA_INACTIVE",
+        "requestId": "scrum498-34f2592b8750-4",
+        "persisted": null,
+        "rollbackVerified": true
+      },
+      {
+        "id": "E2E-05",
+        "state": null,
+        "approval": null,
+        "http": 500,
+        "code": "STORAGE_ANEXO_RESPUESTA_NOT_FOUND",
+        "requestId": "scrum498-34f2592b8750-5",
+        "persisted": null,
+        "rollbackVerified": true
+      }
+    ],
+    "command": "$env:RUN_SCRUM498_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-498",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "aefe62794026158893bb8820b89b9f8e6f30caca",
+        "digest": "4d16302d91515f312ff776d0725f18103b8e9cc198b95f47478750a9a98c807b"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+        "digest": "2caaeb02c59cd235131d435a5f1642718d821ec34f7fb8f69826b64c5822935d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+        "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+        "digest": "a24beeac6d3083dfa0178cfd896b69f0653022fbd5dbf61ffb563949d7ede27f"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "c7009ddf8322f68f5fac5c944642365b41eac62f",
+        "digest": "0c196098cf0304aeca77e8e0e1626f00ed14c37fe638af28fc3e0eaccabfa072"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "cleanup": {
+    "database": {
+      "status": "passed",
+      "schemas": [
+        {
+          "role": "WF",
+          "name": "scrum498_wf_34f2592b8750",
+          "absentAfter": true
+        },
+        {
+          "role": "DA",
+          "name": "scrum498_da_34f2592b8750",
+          "absentAfter": true
+        }
+      ]
+    },
+    "disk": {
+      "paths": [
+        {
+          "absentAfter": true,
+          "path": ".tmp/scrum498-live/files-34f2592b8750"
+        },
+        {
+          "absentAfter": true,
+          "path": ".tmp/scrum498-live/uploads-34f2592b8750"
+        }
+      ],
+      "executedAtUtc": "2026-11-10T22:36:11.3757838Z",
+      "retained": "Logs y configuración sintética privados en .tmp, excluidos de Git.",
+      "status": "passed"
+    },
+    "apiStopped": true
+  },
+  "preexistingApiFilesUnchanged": true,
+  "apiServicesAssemblyMatchesPrimary": true,
+  "limits": [
+    "Los casos son fixtures sintéticos. El caso negativo usa aprobación signed solo en su copia aislada.",
+    "H-01 se observó en los rechazos reales con HTTP 500, sin cambiar el contrato.",
+    "Incidente original sin replay ni escrituras; aprobación DOC/LEG/ERR de fase 7 y publicación pendientes."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "issueKey": "SCRUM-498",
+  "recordedAtUtc": "2026-11-10T21:17:20.772Z",
+  "scope": "Contraste manual de consumidores y frontera; independiente del inventario Roslyn acotado.",
+  "sources": [
+    {
+      "repo": "DocuArchi.Api",
+      "file": "Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+      "reason": "Frontera HTTP, claims, feature flag y resolución de status; contexto manual completo del POST final, sin inventario integral del controlador de uploads.",
+      "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8",
+      "head": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+      "reason": "Construcción del contexto y traducción de StorageTransactionException a la fábrica de anexos.",
+      "sha256": "b3c8acd37aa5dab64dc4c551fc2388b0be369a978cc8715f24508d0e6a52d6e1",
+      "head": "fd3883eeffffe0f238d001cb9a4360fbb9716487"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+      "reason": "Bloqueo, llamada al validador, duplicados, FK, commit y rollback; no se modifica su implementación.",
+      "sha256": "bc873ce782d9536acf11b0c1719a6963825916a7829595667299336a2c9d4650",
+      "head": "fd3883eeffffe0f238d001cb9a4360fbb9716487"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs",
+      "reason": "Lectura FOR UPDATE e inserción en la conexión/transacción recibidas; no se audita todo Dapper.",
+      "sha256": "99262bda3e7276301903fdddafff8bc1e42839373081a85c71214fb375f8d455",
+      "head": "b70da7789961635878b96a7e2fddbcfd193d0124"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestorDocumental/AlmacenamientoDocumental/AnexoRespuestaStorageDto.cs",
+      "reason": "Contrato opcional de entrada con cuatro propiedades sin atributos de validación declarados.",
+      "sha256": "b2201da68500e84868215d901daf1ebcd25bbd87dbf3f8952e5f18cc63f65687",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoRequest.cs",
+      "reason": "Body general del POST; otros subcontratos se remiten a la documentación previa.",
+      "sha256": "d428e82ca7f77b077012d63e4dd50845671457db3a18b30c0ec78cd5b009b24d",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoResponse.cs",
+      "reason": "Respuesta existente; el flujo prepara AnexoRespuesta desde el reporte de mutación.",
+      "sha256": "38048c56270b566b3d642a923a3c56af298d819519cfdd0c8dad04b1ee423754",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "DocuArchiCore.react",
+      "file": "src/modules/almacenamientoDocumental/services/almacenamientoDocumentalUpload.service.ts",
+      "reason": "Consumidor inspeccionado estáticamente: mapea AnexoRespuesta y exige Created=true en respuestas que traen ese bloque; no se ejecuta ni modifica UI.",
+      "sha256": "75305582e85052da34117180359f4a7ae217cbee6d9e4ab9c2fc602894b31afb"
+    }
+  ],
+  "precedent": {
+    "repo": "MiApp.Services",
+    "commit": "29713b5a82ad9c07707b900118c1b1991a431e49",
+    "issueKey": "SCRUM-330",
+    "finding": "Amplió detalle de no elegibilidad sin cambiar EstadoRespuesta <= 0; se conserva el antecedente por commit y la fuente del prompt."
+  },
+  "productionChangesThisPhase": false
+}

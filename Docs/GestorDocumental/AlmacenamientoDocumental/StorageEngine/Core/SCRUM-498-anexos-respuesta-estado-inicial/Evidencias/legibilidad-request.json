@@ -1,0 +1,41 @@
+{
+  "repositories": [
+    {
+      "name": "MiApp.Services",
+      "root": "D:/imagenesda/GestorDocumental/DocuArchiCore/MiApp.Services",
+      "baseRef": "fd3883eeffffe0f238d001cb9a4360fbb9716487"
+    }
+  ],
+  "review": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T20:55:06.892Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.IStorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "0a64ab87dc8a302283b2718c1bb106dec7c5c1b42c2e459e33c9079b41ad441b",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "5ce3eca80ffee49a21a7a8bd6b36407e8d1e89f354696cda608bf58544ec52eb",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.DescribirRestriccionDelPadre`0(:StorageAnexoRespuestaParentValidationRow)",
+        "sourceHash": "483759fa2ad2ccc8d52ab8b25bdb6e1beebc5646ea12d25b21f51a41ba10700d",
+        "status": "passed",
+        "explanation": "Nombre español describe la construcción de detalle controlado del padre. Comprueba primero ID, después estado negativo y finalmente aprobación negativa; no llama inactivo al estado 0/null ni expone datos del radicado. XML describe parámetro y retorno sin escrituras ni excepciones inventadas."
+      }
+    ]
+  }
+}

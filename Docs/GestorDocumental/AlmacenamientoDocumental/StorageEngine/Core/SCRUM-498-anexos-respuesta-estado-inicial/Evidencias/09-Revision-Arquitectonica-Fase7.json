@@ -1,0 +1,145 @@
+{
+  "issueKey": "SCRUM-498",
+  "reviewedAtUtc": "2026-11-10T22:45:23.841Z",
+  "status": "blocked",
+  "reviewedCommits": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "aefe62794026158893bb8820b89b9f8e6f30caca"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "b70da7789961635878b96a7e2fddbcfd193d0124"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "c7009ddf8322f68f5fac5c944642365b41eac62f"
+    }
+  ],
+  "e2e": {
+    "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/07-E2E-Reales-Fase6.json",
+    "sha256": "fa870ea9458b57dc70cdc233b82ccbf2227270d7cc5ebc771028286342fe82d3"
+  },
+  "httpProduction": {
+    "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/06-Regresion-Y-Http-Production.json",
+    "sha256": "10b5a483124e6d01157ff2ddd557e5496a0a0be3425335198ff8d8e666e4d105"
+  },
+  "inspection": [
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageAnexoRespuestaErrorFactory.cs",
+      "sha256": "a1d2a155fce16c690057d030ff4d33b1c116e11205ae09123c5296ce35b00527"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+      "sha256": "6956963797b6d5a5aa9c916cdb994fec8635b69ed841bae65571322e7a3ac420"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+      "sha256": "b3c8acd37aa5dab64dc4c551fc2388b0be369a978cc8715f24508d0e6a52d6e1"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+      "sha256": "bc873ce782d9536acf11b0c1719a6963825916a7829595667299336a2c9d4650"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs",
+      "sha256": "99262bda3e7276301903fdddafff8bc1e42839373081a85c71214fb375f8d455"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+      "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3055985e167dafb48e2e4e7d9a7ebbeba9fe6e1dbc3633c701203f7bec9044f4"
+    }
+  ],
+  "probe": {
+    "command": "dotnet run --project .tmp/scrum498-err-probe/Probe.csproj --verbosity quiet",
+    "source": {
+      "path": ".tmp/scrum498-err-probe/Program.cs",
+      "sha256": "40933707818cbabce00af6b20616355e3329cf0a56e845fd435886b3f6c7d3d5"
+    },
+    "input": "Detalle sintético con formato Duplicate entry y marcador documental. Segunda entrada con password reconocible junto al límite de 300 caracteres.",
+    "coverage": "Doble sanitización y serialización de la fábrica de anexos sobre binarios revisados.",
+    "observed": {
+      "documentMarkerSurvivesSerialization": true,
+      "metadataAvailable": false,
+      "recognizedSecretRemovedBeforeTruncation": true,
+      "sanitizedLength": 300
+    }
+  },
+  "controls": {
+    "documentation": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/10-Validacion-Documental-Fase7.json",
+    "readability": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/11-Legibilidad-Fase7.json",
+    "localDelivery": {
+      "state": "verified",
+      "stage": "development",
+      "issueKey": "SCRUM-498",
+      "repos": [
+        {
+          "name": "DocuArchiCore",
+          "sha": "aefe62794026158893bb8820b89b9f8e6f30caca",
+          "digest": "4d16302d91515f312ff776d0725f18103b8e9cc198b95f47478750a9a98c807b"
+        },
+        {
+          "name": "DocuArchi.Api",
+          "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+          "digest": "2caaeb02c59cd235131d435a5f1642718d821ec34f7fb8f69826b64c5822935d"
+        },
+        {
+          "name": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+        },
+        {
+          "name": "MiApp.DTOs",
+          "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+          "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+        },
+        {
+          "name": "MiApp.Models",
+          "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+          "digest": "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+        },
+        {
+          "name": "MiApp.Repository",
+          "sha": "b70da7789961635878b96a7e2fddbcfd193d0124",
+          "digest": "a24beeac6d3083dfa0178cfd896b69f0653022fbd5dbf61ffb563949d7ede27f"
+        },
+        {
+          "name": "MiApp.Services",
+          "sha": "c7009ddf8322f68f5fac5c944642365b41eac62f",
+          "digest": "0c196098cf0304aeca77e8e0e1626f00ed14c37fe638af28fc3e0eaccabfa072"
+        }
+      ],
+      "build": {
+        "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+        "exitCode": 0
+      }
+    }
+  },
+  "pending": [
+    "Proyectar etapa, operación y causa conocida de anexos mediante los mecanismos existentes, conservando códigos, mensajes funcionales y resolución HTTP.",
+    "Preservar diagnóstico tipado desde los resultados fallidos de persistencia y separar la causa primaria del fallo secundario.",
+    "Usar detalles controlados para fallos de proveedor y retirar excepciones crudas del registro de rollback en este recorrido.",
+    "Ejecutar pruebas Production con el recorrido de anexos y los puntos de fallo de persistencia, sanitización y compensación."
+  ],
+  "scope": "D-04 y D-09 acotan la implementación al validador y dejan fuera cambios productivos de coordinador y Repository. El tratamiento de las brechas requiere ampliar explícitamente ese alcance en SCRUM-498."
+}

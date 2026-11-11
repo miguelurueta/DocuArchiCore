@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-498",
+  "changeName": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+  "phase": "implementation",
+  "flowRunId": "dfc2c247a10c4a04b62c6f623d9cea12",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-11-10T20:12:50.8159804Z",
+  "updatedAtUtc": "2026-11-11T11:04:27.643Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "orquestador openspec central",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
+        "number": 768,
+        "state": "ready_to_merge"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "43006694839",
+        "conclusion": "success",
+        "dependencySha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "lastCheckedAtUtc": "2026-11-11T11:04:27.643Z",
+        "errorCode": "",
+        "nextAction": "Integrar el PR #768 con autorización, mediante merge para conservar el snapshot del manifiesto."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "in_review"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "D-01 a D-03 y D-11. Elegibilidad y diagnóstico controlado de anexos",
+      "dependsOn": [
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/333",
+        "number": 333,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "43003156152",
+        "conclusion": "success",
+        "dependencySha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "lastCheckedAtUtc": "2026-11-11T10:30:28.953Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "mergedAtUtc": "2026-11-11T10:45:12Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "D-11. Conservar causa disponible de la persistencia de anexos",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/222",
+        "number": 222,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "42923801145",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-11T10:12:47.063Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "mergedAtUtc": "2026-11-11T10:11:14Z"
+      },
+      "opsNew": "done",
+      "opsArchive": "pending",
+      "status": "merged"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-11-10T20:12:50.7558767Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "verified",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "planRevisions": [
+    {
+      "revision": 1,
+      "source": "explicit_jira_scope_and_user_continuation",
+      "authorization": "continua",
+      "reason": "El prompt de SCRUM-498 autoriza expresamente corregir el validador de Services; sustituye clasificación automática inicial de solo trazabilidad.",
+      "previousStatePath": "evidence/initial-plan/orchestration-state.json",
+      "previousStateSha256": "83ec27baee501f6c0cab55ba0607b8fd9a6eaec2f75eabbcdc1a899e0de814bb",
+      "previousSyncPath": "evidence/initial-plan/sync.md",
+      "flowRunIdPreserved": "dfc2c247a10c4a04b62c6f623d9cea12",
+      "productionRepos": [
+        "MiApp.Services",
+        "DocuArchiCore"
+      ]
+    }
+  ],
+  "localProgress": {
+    "phase": 8,
+    "status": "waiting_core_merge",
+    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json",
+    "productionPublished": false,
+    "lastCompletedPhase": 7,
+    "publication": {
+      "checkedAtUtc": "2026-11-11T10:30:28.953Z",
+      "repository": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/222",
+        "number": 222,
+        "head": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2",
+        "base": "main",
+        "state": "closed",
+        "merged": true,
+        "mergeSha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "mergedAtUtc": "2026-11-11T10:11:14Z"
+      },
+      "coordinator": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
+        "validatedHeadSha": "f7c6c96e8e34499c76d6e50b23317ebe558c4187",
+        "integrationMethod": "merge",
+        "reason": "La entrega final exige que el snapshot funcional del manifiesto sea ancestro de main."
+      },
+      "ci": {
+        "state": "ready_to_merge",
+        "conclusion": "success",
+        "runId": "42923801145",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42923801145",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "services": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/333",
+        "number": 333,
+        "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
+        "base": "main",
+        "state": "closed",
+        "mergeable": true,
+        "merged": true,
+        "mergeSha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "mergedAtUtc": "2026-11-11T10:45:12Z",
+        "authorization": "autorizado, en respuesta a la solicitud de integrar Services PR #333"
+      },
+      "servicesCi": {
+        "runId": "43003156152",
+        "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/43003156152",
+        "status": "completed",
+        "conclusion": "success",
+        "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "duplicateRepositoryPr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/223",
+        "number": 223,
+        "state": "closed",
+        "merged": false,
+        "reason": "Duplicado generado por el publicador tras squash del PR #222. Árbol integrado idéntico al revisado."
+      },
+      "evidenceNormalization": {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+        "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d",
+        "lineEndings": "LF",
+        "reason": "Restauración de los bytes revisados tras conversión automática de Git a CRLF."
+      },
+      "coordinatorCi": {
+        "checkedAtUtc": "2026-11-11T11:04:27.643Z",
+        "runId": "43006694839",
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43006694839",
+        "head": "f7c6c96e8e34499c76d6e50b23317ebe558c4187",
+        "status": "completed",
+        "conclusion": "success",
+        "manifestDigest": "sha256:ae5d66c6549b1f6f0c38d4790f4789cdf99f4ce1142bfd90aba71fb37c15099c",
+        "functionalSha": "890db02f7c4b7cfbd553dfd3580c42f5eb3be988",
+        "validationUnitId": "sha256:fc6c451c413faec0411873689a8af9edc853ae51b8dd7c95350118cbcc3d61e0",
+        "profiles": [
+          "backend",
+          "docs",
+          "e2e-node"
+        ],
+        "jobs": [
+          {
+            "id": 130475830585,
+            "name": "Detect immutable validation plan",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Resolve explicit event SHAs and changed paths",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Create plan and locate a compatible remote attestation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout repository",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 130475931535,
+            "name": "Validate immutable unit / Validate immutable multi-repo unit",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Enable long Git paths",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout DocuArchiCore",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup .NET",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install OpenSpec CLI",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Materialize normalized validation plan",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Configure private repository access",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Reconstruct manifest workspace",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run canonical local preflight",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Build backend profile",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate SCRUM-242, SCRUM-244 and SCRUM-245 documentation references",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate SCRUM-472 documentation against immutable sources",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run OPSXJ profile",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Run Node E2E profile",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run documentation structure profile",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate documentation diagrams against compiled code",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Publish immutable remote attestation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Upload validation attestation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Upload validation reports",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node.js",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup .NET",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout DocuArchiCore",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 130475932901,
+            "name": "Validate submitted documentation without heavy build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "steps": []
+          },
+          {
+            "id": 130480231922,
+            "name": "Immutable validation gate",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Require documentation contract result",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "name": "Checkout gate implementation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Materialize validation-gate inputs",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Download current immutable attestation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Evaluate immutable validation gate",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout gate implementation",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 130480356174,
+            "name": "CI flow summary",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Publish validation summary",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ],
+        "attestation": {
+          "id": 13848269240,
+          "name": "validation-attestation-fc6c451c413faec0411873689a8af9edc853ae51b8dd7c95350118cbcc3d61e0",
+          "expired": false
+        }
+      }
+    }
+  }
+}

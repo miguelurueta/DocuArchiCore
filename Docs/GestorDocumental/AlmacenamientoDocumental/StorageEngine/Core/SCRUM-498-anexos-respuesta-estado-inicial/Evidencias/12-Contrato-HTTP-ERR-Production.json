@@ -1,0 +1,106 @@
+{
+  "issueKey": "SCRUM-498",
+  "recordedAtUtc": "2026-11-10T23:09:35.421Z",
+  "status": "passed",
+  "reviewedCommits": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "7ff1a7dd4bb24cb88542c2367b30321d898df705"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "cad8c999bac32503bee6d97273d19bec14ac9cc4"
+    }
+  ],
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+  "result": {
+    "path": ".tmp/scrum498-tests/fase7-err-correccion.trx",
+    "sha256": "d966c69f0b1ed723d722c8d833eb6e12e5cabffff8d50519a00ce91afc84b9c2"
+  },
+  "tests": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+      "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+      "sha256": "bfe3f19a0f9912ba8933430186a2104fab78e53c9de03b636e9a19b368e818dc"
+    }
+  ],
+  "cases": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;STORAGE_ANEXO_RESPUESTA_INACTIVE&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.HttpProduction_AnexoConservaCausaSinExponerDatos(caso: &quot;conocida&quot;, fallaRollback: False, fallaCompensacion: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;compensacion&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;STORAGE_ANEXO_RESPUESTA_DUPLICATED&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.HttpProduction_AnexoConservaCausaSinExponerDatos(caso: &quot;conocida&quot;, fallaRollback: True, fallaCompensacion: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;STORAGE_ANEXO_RESPUESTA_NOT_FOUND&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;conocida&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.HttpProduction_AnexoConservaCausaSinExponerDatos(caso: &quot;desconocida&quot;, fallaRollback: False, fallaCompensacion: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.HttpProduction_AnexoConservaCausaSinExponerDatos(caso: &quot;resultado_sin_causa&quot;, fallaRollback: False, fallaCompensacion: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_ConservaContratoCausaYCorrelacion(caso: &quot;desconocida&quot;)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageTransactionCoordinatorAnexoRespuestaTests.HttpProduction_AnexoConservaCausaSinExponerDatos(caso: &quot;conocida&quot;, fallaRollback: False, fallaCompensacion: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.StorageAnexoRespuestaHttpProductionTests.HttpProduction_SinAnexoConservaExito",
+      "outcome": "Passed"
+    }
+  ],
+  "regression": {
+    "passed": 495,
+    "failed": 0,
+    "skipped": 30
+  },
+  "scope": "Kestrel Production, controlador, caso de uso, coordinador, repositorio y manejo del resultado de Dapper. Los fallos del proveedor se inyectaron con una conexión de prueba. La compensación del escenario secundario ejecuta el servicio real con una conexión que devuelve fallo."
+}

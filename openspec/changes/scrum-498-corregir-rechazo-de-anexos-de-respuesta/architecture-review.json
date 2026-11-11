@@ -1,0 +1,490 @@
+{
+  "issueKey": "SCRUM-498",
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "phase": 7,
+  "reason": "D-11 corrige los hallazgos de causa, sanitización y logs. Se verificaron DOC, LEG, HTTP Production y cinco E2E reales.",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json",
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Diagnóstico de anexos en almacenamiento existente. Se conservan códigos públicos, envelope y resolución HTTP.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Las respuestas Kestrel conservan success, data nulo, Code, UserMessage, message técnico y requestId. El caso sin anexo mantiene HTTP 200.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+          "sha256": "bfe3f19a0f9912ba8933430186a2104fab78e53c9de03b636e9a19b368e818dc"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": []
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "La respuesta de inserción expone etapa insert y operación StoreDocument. MySQL 1062 aporta código y detalle controlado. Causa desconocida y resultado sin causa conservan campos nulos.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+          "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": [
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+            "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+          },
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+            "sha256": "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+          }
+        ]
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Dapper devuelve Success=false con causa interna. El repositorio conserva la causa y el coordinador la mantiene al construir el fallo. Los casos de rollback y compensación conservan MYSQL_1062 como causa primaria y sus indicadores secundarios por separado.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs",
+          "sha256": "f52f370c29a87fb3fae36233065d3a63b85d9428037cb569646ac48440c868bd"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+          "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": [
+          {
+            "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+            "sha256": "ac1e773c60a27543fe3bbecbb25d7115b0464a4ae08a6e95401a4410fb99b4c7"
+          },
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+            "sha256": "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+          },
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs",
+            "sha256": "6ed2368c9f86e4893166a7a3d9846387253dcbbb25533caf985f40f1fd08be2a"
+          }
+        ]
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "El marcador documental del mensaje Duplicate entry y el nombre sintético se excluyen del cuerpo y los logs. El flujo proyecta el catálogo y las causas reconocidas. El sanitizador existente redacta antes del límite de 300 caracteres.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+          "sha256": "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+          "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": [
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+            "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+          },
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs",
+            "sha256": "ab2e0497d5c5111b7e0cabc371cf9c7ac27a1eb5aa2655e1e264ee42e9ecba38"
+          }
+        ]
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "El evento del caso de uso coincide con requestId y Code del JSON e incluye etapa, operación, estado, duración y usuario. Las aserciones revisan ausencia de excepción y marcador en los logs del coordinador y la compensación.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+          "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": [
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs",
+            "sha256": "4b3d8d5ff3e8e6c58e9d2d5384d54c875cd74ecc106fa1ef911123397d6b51e1"
+          },
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs",
+            "sha256": "6ed2368c9f86e4893166a7a3d9846387253dcbbb25533caf985f40f1fd08be2a"
+          }
+        ]
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "La API Production real serializó dos rechazos con requestId, etapa parent_validation, operación y detalle controlado. El host de contrato comprobó además fallos de persistencia conocidos, desconocidos y secundarios.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+          "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js",
+          "sha256": "c482ab6653942d97516c5e937fb1674919db70aeac8be1b0316fd4663229da06"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json",
+          "sha256": "f4e50d88966a5493dc62c374ffe95e877561dd1f2727ebbfc7192da5dd136daa"
+        },
+        "testCommand": "$env:RUN_SCRUM498_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js",
+        "testOutcome": "passed",
+        "relatedCode": [
+          {
+            "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+            "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+          }
+        ]
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Los rechazos de aprobación y padre inexistente conservan HTTP 500 y sus códigos. Los tres casos permitidos devuelven 200 y mantienen persistencia. El consumidor usa el envelope existente y los diagnósticos se agregan en meta.Metadata.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/GestorDocumental/AlmacenamientoDocumental/AlmacenamientoDocumentalController.cs",
+          "sha256": "ff68f5959d5a6633f5600f113979dd19d6a95108367a580664aa72e8fa70eca8"
+        },
+        "test": {
+          "path": "Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js",
+          "sha256": "c482ab6653942d97516c5e937fb1674919db70aeac8be1b0316fd4663229da06"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json",
+          "sha256": "f4e50d88966a5493dc62c374ffe95e877561dd1f2727ebbfc7192da5dd136daa"
+        },
+        "testCommand": "$env:RUN_SCRUM498_LIVE_E2E='1'; node --test Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js",
+        "testOutcome": "passed",
+        "relatedCode": []
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Los doce casos HTTP Production verifican envelope, causa, sanitización y correlación. Las cinco E2E reales verifican compatibilidad, persistencia, rollback y limpieza sobre los commits registrados.",
+        "code": {
+          "path": "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs",
+          "sha256": "faf864de5cd4e642c058f7be4c085e57ae136abf60769c2505f9d87bbf074d7e"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/StorageTransactionCoordinatorAnexoRespuestaTests.cs",
+          "sha256": "f2c8f048626d18f8c983e27b3579cc9df3cd9e216b6d05287381e976d9529f38"
+        },
+        "result": {
+          "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+          "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase7-err-correccion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+        "testOutcome": "passed",
+        "relatedCode": []
+      }
+    ],
+    "supplementalEvidence": [
+      {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/13-E2E-Reales-Revision-ERR.json",
+        "sha256": "f4e50d88966a5493dc62c374ffe95e877561dd1f2727ebbfc7192da5dd136daa"
+      },
+      {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json",
+        "sha256": "fce3b009265cf7ccb3a5e8a13f2f21de3d10dfb1c24ae8e9d257c631dcde082d"
+      },
+      {
+        "path": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json",
+        "sha256": "d4026ded818b4e5f7488c79ef13323a44238dec88a5861287fd2982832d6ef0f"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-10T23:03:58.530Z",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.ExecuteAsync`0(:AlmacenarDocumentoRequest,:string,:string,:int,:string?)",
+        "sourceHash": "79663bec46e12dee54389aa21054775e66e16cdf2d955ad4254deb04c94f6fac",
+        "status": "passed",
+        "explanation": "Mantiene el contrato de almacenamiento y traduce fallos de anexos al envelope correlacionado con diagnóstico técnico controlado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IAlmacenarDocumentoUseCase.ExecuteAsync, que usa AlmacenamientoDocumentalController."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/AlmacenarDocumentoUseCase.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.AlmacenarDocumentoUseCase.RegistrarErrorDeAlmacenamiento`0(:string,:int,:string?,:string,:string,:long,:string?)",
+        "sourceHash": "a7abdac26b66792543d4eaa42eab236f002693185a5d3b7aca4dd6ddbdf4dc14",
+        "status": "passed",
+        "explanation": "Registra código público, estado, etapa, operación, usuario, duración y requestId. Omite excepción y detalle del proveedor."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.ExecuteAsync`0(:StorageCompensationDbPlan)",
+        "sourceHash": "d7525b8f1650e19166d4ed7594618969f7e07a333fa13d40093b6ab192981e10",
+        "status": "passed",
+        "explanation": "Ejecuta la compensación y devuelve su estado. Registra errores de sus pasos mediante códigos controlados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IStorageDbCompensationService.ExecuteAsync, que usa DocumentStorageOrchestrator."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.RegistrarAuditoriaDeCompensacionAsync`0(:StorageCompensationDbPlan,:StorageCompensationDbResult)",
+        "sourceHash": "34ed90c6e2661d92d8acd268143f8cd5c3021eae8507fc367a8103161119bbff",
+        "status": "passed",
+        "explanation": "Persiste el resultado controlado. Si falla la auditoría registra la etapa y un código conocido o controlado."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Compensation/IStorageDbCompensationService.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Compensation.StorageDbCompensationService.EjecutarPasoDeCompensacionAsync`0(:string,:string,:Func<Task<bool>>,:List<string>)",
+        "sourceHash": "262f02b5a2273e4375b7f79384cde10b76111098efc13576895a58dcd7f887f5",
+        "status": "passed",
+        "explanation": "Ejecuta el paso y devuelve si aplicó una reversión. En fallo añade al resultado un código controlado y registra el requestId."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Errors/StorageErrorResponseFactory.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Errors.StorageErrorResponseFactory.KnownCause`0(:Exception)",
+        "sourceHash": "28584dcdf3e39ca14f14e8920c8978b42b584164916bd71176a138d4af8cfeec",
+        "status": "passed",
+        "explanation": "Busca causas tipadas en la cadena y proyecta solo códigos y detalles reconocidos. MySQL 1452 identifica clave foránea.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Método público compartido por las proyecciones de diagnóstico de almacenamiento. Se conserva la firma vigente de sus consumidores."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ExecuteAsync`0(:StorageContext,:StorageIdentityReservationResult)",
+        "sourceHash": "5f37209dddd3714cc8e58e39e84a5723f47d211546c8a7193307d2477bc2c5be",
+        "status": "passed",
+        "explanation": "Coordina la transacción documental. Conserva la causa primaria si rollback falla y señala el fallo secundario por separado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa IStorageTransactionCoordinator.ExecuteAsync, que usa DocumentStorageOrchestrator."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync`0(:StorageContext,:StorageIdentityReservationResult,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "c19106621867e7d73c6f14f8a406f6d1feadeefd2fdfde4e8064fea794dc44a6",
+        "status": "passed",
+        "explanation": "Valida esquema, padre y duplicados antes de insertar. Usa la conexión y transacción del documento y etiqueta el fallo con su etapa."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.ResolverNombreDeArchivoDelAnexo`0(:StorageContext)",
+        "sourceHash": "b10e732049fdbc9285478cd0cac2696f10364b9b1141bd96a5c52ad96fee542f",
+        "status": "passed",
+        "explanation": "Normaliza el nombre para persistencia, limita su longitud y rechaza un nombre ausente."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.RegistrarRollbackDeAnexo`0(:StorageContext,:StorageIdentityReservationResult,:Exception,:StorageAnexoRespuestaMutationReport?,:long)",
+        "sourceHash": "397fb6f1cadb6f9dc06e26270673c05f8fd8408faecd07f7c487f523978ad933",
+        "status": "passed",
+        "explanation": "Registra la reversión con correlación y códigos. Omite el nombre del archivo y la excepción."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.CrearFalloDeAnexo`0(:string,:string,:string?,:StorageAnexoRespuestaMutationReport?,:Exception?)",
+        "sourceHash": "083153af2d9a16648af603cc484c53923aed200c4585805b4c7b624f79be3555",
+        "status": "passed",
+        "explanation": "Conserva en memoria la causa de persistencia y marca el detalle controlado de validación y la etapa."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Transaction/StorageTransactionCoordinator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Transaction.StorageTransactionCoordinator.EsFalloDeClaveForanea`0(:Exception)",
+        "sourceHash": "af6f39eaf52acf2be458a684676fc177c35e810d3640daa43e4e3dbcb56aa729",
+        "status": "passed",
+        "explanation": "Reconoce la causa tipada y conserva el fallback textual histórico en memoria."
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.IStorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "0a64ab87dc8a302283b2718c1bb106dec7c5c1b42c2e459e33c9079b41ad441b",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.ValidateParent`0(:StorageAnexoRespuestaParentValidationRow?)",
+        "sourceHash": "5ce3eca80ffee49a21a7a8bd6b36407e8d1e89f354696cda608bf58544ec52eb",
+        "status": "passed",
+        "explanation": "Firma compatible de validación del padre. XML identifica padre nulo, ID no positivo y estados negativos; el estado 0 y los nulos sin otra restricción permiten continuar sin modificar el objeto ni formalizarlo. Se contrastó con la implementación y StorageTransactionCoordinator.RegistrarAnexoDeRespuestaAsync.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Se conserva la firma pública IStorageAnexoRespuestaValidator.ValidateParent(StorageAnexoRespuestaParentValidationRow?) y su implementación, consumidas por StorageTransactionCoordinator.TryInsertAnexoRespuestaAsync y los tests existentes. D-03 y la sección LEG-EXCEPCIONES del prompt aprobado permiten justificar la conservación coordinada del contrato; solo se renombra el auxiliar privado modificado."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs:MiApp.Services.Service.GestorDocumental.AlmacenamientoDocumental.Validation.StorageAnexoRespuestaValidator.DescribirRestriccionDelPadre`0(:StorageAnexoRespuestaParentValidationRow)",
+        "sourceHash": "483759fa2ad2ccc8d52ab8b25bdb6e1beebc5646ea12d25b21f51a41ba10700d",
+        "status": "passed",
+        "explanation": "Nombre español describe la construcción de detalle controlado del padre. Comprueba primero ID, después estado negativo y finalmente aprobación negativa; no llama inactivo al estado 0/null ni expone datos del radicado. XML describe parámetro y retorno sin escrituras ni excepciones inventadas."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.cs:MiApp.Repository.DataAccess.DapperCrudEngine.InsertBeginTrandAsync`1(:QueryOptions,:T,:string,:IDbConnection,:IDbTransaction,:bool,:string)",
+        "sourceHash": "4e45bbe8fa0a57b6ffaf34d927f7994b60a5e8194395080554b0444613ee6eba",
+        "status": "passed",
+        "explanation": "Conserva la causa interna al devolver un resultado fallido. Mantiene la firma, el SQL y los campos públicos del resultado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IDapperCrudEngine consumida por los repositorios de almacenamiento y otros módulos."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateRespuestaRadicadoAsync`0(:long,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "f2ae0fb17020ef9667a8b0a6b7ebcf50f98febf39dd4ae2cdff7e0fb201ad531",
+        "status": "passed",
+        "explanation": "Lee y bloquea el padre de la relación. Distingue ausencia de fila de fallo del motor y conserva la causa interna.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ExistsAnexoRespuestaAsync`0(:long,:long,:string,:IDbConnection,:IDbTransaction)",
+        "sourceHash": "940a04bdda9f7e3103723e5345d97dd487e6a889d10e4a00a538ec6df9a0890c",
+        "status": "passed",
+        "explanation": "Busca la relación en la transacción del llamador. Diferencia ausencia de relación de fallo de la consulta.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.InsertAnexoRespuestaAsync`0(:long,:long,:string,:string,:IDbConnection,:IDbTransaction,:string)",
+        "sourceHash": "e8c8c7f4da7b8df66c21ccd493f27f95f3b2cc636f4d55fc7efbf4f1c2049c35",
+        "status": "passed",
+        "explanation": "Inserta la relación en la transacción recibida y conserva la causa disponible cuando el motor devuelve un fallo.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.ValidateSourceOfTruthAsync`0(:IDbConnection,:IDbTransaction)",
+        "sourceHash": "cfab79ac29ec0866ad51966a7ec15719dfe11316187e691b64a872c9158c3e14",
+        "status": "passed",
+        "explanation": "Lee columnas de la tabla para validación de esquema y conserva la causa interna de consulta.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Implementa la firma de IRespuestaRadicadoAnexoWriteRepository consumida por StorageTransactionCoordinator."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/GestionCorrespondencia/GestionRespuesta/Core/RespuestaRadicadoAnexoWriteRepository.cs:MiApp.Repository.Repositorio.GestionCorrespondencia.GestionRespuesta.Core.RespuestaRadicadoAnexoWriteRepository.CrearFalloDePersistencia`0(:string,:Exception?)",
+        "sourceHash": "846086c17c3e93781ee145efc31e65795cddd8cc35be195d9f429ab46305a6b0",
+        "status": "passed",
+        "explanation": "Registra operación y causa opcional en DatabaseOperationDiagnostics. Devuelve una excepción con mensaje controlado."
+      }
+    ]
+  },
+  "documentaryReview": {
+    "scope": "documentation-local.json",
+    "status": "passed",
+    "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/18-Cobertura-Documental-Publicacion.json",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/documentation-local.json -ReportPath .tmp/scrum498-doc-publicacion.json -Refresh",
+    "symbols": 77,
+    "diagrams": 4,
+    "useCases": 4,
+    "sourceDigest": "610407869ef371a381a29b40ee256b3732e6701497c5ae43a2b38a1db3a4ff0c"
+  },
+  "findings": [
+    {
+      "id": "H-01",
+      "status": "documented_unmodified",
+      "explanation": "Catálogo de anexos y resolución HTTP del controlador difieren; no se modifica el status en este FIX."
+    },
+    {
+      "id": "ERR-ANEXO-CAUSA",
+      "severity": "resolved",
+      "blocking": false,
+      "requirements": [
+        "ERR-02",
+        "ERR-03"
+      ],
+      "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json",
+      "status": "resolved",
+      "resolutionEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json"
+    },
+    {
+      "id": "ERR-ANEXO-SANITIZACION",
+      "severity": "resolved",
+      "blocking": false,
+      "requirements": [
+        "ERR-04",
+        "ERR-05"
+      ],
+      "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/09-Revision-Arquitectonica-Fase7.json",
+      "status": "resolved",
+      "resolutionEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/12-Contrato-HTTP-ERR-Production.json"
+    }
+  ],
+  "limitations": [
+    "Los fallos de proveedor se inyectan en las pruebas de contrato HTTP Production. Las cinco E2E reales ejecutan el recorrido con MySQL y disco aislados.",
+    "El caso de aprobación negativa usa una columna signed en su esquema sintético.",
+    "El incidente original permanece fuera del recorrido de prueba. H-01 conserva HTTP 500 en los rechazos verificados."
+  ],
+  "reviewedAtUtc": "2026-11-10T23:09:35.421Z",
+  "commitSha": "37f4d7d543a77439125ed4765b5e0b22524abe7d",
+  "reviewedRepositories": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "7ff1a7dd4bb24cb88542c2367b30321d898df705"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "cad8c999bac32503bee6d97273d19bec14ac9cc4"
+    }
+  ],
+  "codeReadabilityEvidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/15-Validacion-LEG-Revision-ERR.json",
+  "reviewedImplementationCommitSha": "7ff1a7dd4bb24cb88542c2367b30321d898df705"
+}

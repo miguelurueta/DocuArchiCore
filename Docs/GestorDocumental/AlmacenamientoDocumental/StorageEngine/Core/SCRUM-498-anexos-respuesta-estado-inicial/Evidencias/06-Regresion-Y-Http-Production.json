@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-498",
+  "recordedAtUtc": "2026-11-10T22:06:33.572Z",
+  "results": {
+    "regression": {
+      "path": ".tmp/scrum498-tests/fase6-regresion.trx",
+      "sha256": "5f256151d180b335d2ad79425ca75ec93b23fdc0f28a60edea8b9fb192fbfb4b",
+      "counts": {
+        "total": 513,
+        "executed": 483,
+        "passed": 483,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    },
+    "http": {
+      "path": ".tmp/scrum498-tests/fase6-http-production.trx",
+      "sha256": "fee79b8145734cbfa0115132e747134c9c474a0a24a415eabce1ee00b6b09aff",
+      "counts": {
+        "total": 7,
+        "executed": 7,
+        "passed": 7,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    }
+  },
+  "commands": {
+    "regression": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter \"FullyQualifiedName~Storage|FullyQualifiedName~AlmacenamientoDocumentalControllerTests\" --logger \"trx;LogFileName=fase6-regresion.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet",
+    "http": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-restore --filter FullyQualifiedName~StorageAnexoRespuestaHttpProductionTests --logger \"trx;LogFileName=fase6-http-production.trx\" --results-directory .tmp/scrum498-tests --verbosity quiet"
+  },
+  "testSource": {
+    "path": "tests/TramiteDiasVencimiento.Tests/StorageAnexoRespuestaHttpProductionTests.cs",
+    "sha256": "3f55f85563eb3d312ade566c3898966e508a08c2d31adde813b483cb169ef2e3"
+  },
+  "scope": [
+    "Kestrel Production y serialización reales con orquestador y autenticación dobles; no E2E de persistencia.",
+    "NOT_FOUND, INACTIVE y DUPLICATED conservan fallback HTTP 500 H-01.",
+    "Causa conocida, desconocida y fallo secundario conservan diagnóstico seguro y requestId correlacionado en logs.",
+    "Solicitud sin AnexoRespuesta conserva éxito.",
+    "483 pruebas de regresión aprobadas; las 30 omitidas no cuentan como cobertura ejecutada."
+  ],
+  "e2eStatus": "pending"
+}

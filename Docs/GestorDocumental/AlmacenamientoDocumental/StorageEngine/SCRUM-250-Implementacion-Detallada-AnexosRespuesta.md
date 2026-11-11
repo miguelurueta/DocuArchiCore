@@ -1,5 +1,12 @@
 # SCRUM-250 Implementacion Detallada Anexos de Respuesta
 
+## Continuidad del contrato — SCRUM-498
+
+La corrección de [SCRUM-498](Core/SCRUM-498-anexos-respuesta-estado-inicial/01-Resumen.md) permite anexos con padre existente, ID positivo y estado de respuesta inicial `0`, sin exigir formalización ni documento definitivo. Los estados negativos y la aprobación negativa conservan su rechazo independiente; un estado nulo conserva la compatibilidad previa. Esta precisión sustituye la equivalencia entre estado inicial e inactividad en el contrato vigente.
+
+Los resultados y evidencias originales de este documento se conservan como historial de SCRUM-250; no representan una reejecución de SCRUM-498. Las pruebas, contratos, diagramas y resultados de la corrección tienen su propia carpeta técnica enlazada. La discrepancia H-01 de catálogo/status se caracteriza allí y no se repara implícitamente.
+
+
 ## Resumen funcional
 
 Cuando el frontend almacena un documento y ademas envia `AnexoRespuesta`, el backend crea una fila en `ra_anexos_respuesta` para asociar el documento almacenado con `ra_respuesta_radicado.ID_RESPUESTA_RADICADO`.
@@ -115,7 +122,7 @@ Representa la tabla real `ra_anexos_respuesta`.
 Ruta:
 
 ```text
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/StorageAnexoRespuestaParentValidationRow.cs
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaParentValidationRow.cs
 ```
 
 Transporta la lectura bloqueada de `ra_respuesta_radicado` para validar existencia y estado.
@@ -125,7 +132,7 @@ Transporta la lectura bloqueada de `ra_respuesta_radicado` para validar existenc
 Ruta:
 
 ```text
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/StorageAnexoRespuestaExistingRow.cs
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaExistingRow.cs
 ```
 
 Transporta el duplicado existente en `ra_anexos_respuesta`.
@@ -135,7 +142,7 @@ Transporta el duplicado existente en `ra_anexos_respuesta`.
 Ruta:
 
 ```text
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/StorageAnexoRespuestaSchemaColumnRow.cs
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaSchemaColumnRow.cs
 ```
 
 Transporta columnas de `information_schema.COLUMNS` para comparar contra la fuente de verdad.
@@ -145,7 +152,7 @@ Transporta columnas de `information_schema.COLUMNS` para comparar contra la fuen
 Ruta:
 
 ```text
-MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/StorageAnexoRespuestaMutationReport.cs
+MiApp.Models/Models/GestorDocumental/AlmacenamientoDocumental/AnexosRespuesta/StorageAnexoRespuestaMutationReport.cs
 ```
 
 Campos principales:
@@ -372,3 +379,7 @@ Cambios relacionados al flujo:
 - Testcontainers queda omitido si Docker Desktop no esta disponible.
 - E2E real requiere API local arriba, Swagger accesible, credenciales validas y fixture de respuesta padre.
 - La tabla no almacena `TipoAdjunto` ni `Observacion`.
+
+## Antecedente de diagnóstico SCRUM-330
+
+El commit `29713b5a82ad9c07707b900118c1b1991a431e49` de MiApp.Services amplió el detalle de no elegibilidad de anexos conservando entonces `EstadoRespuesta <= 0`. SCRUM-498 corrige ese límite y el auxiliar privado; la firma pública ValidateParent y los catálogos existentes permanecen. El antecedente se registra por historial Git, no como validación ejecutada de una carga.

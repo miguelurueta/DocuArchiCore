@@ -1,0 +1,2483 @@
+{
+    "issueKey":  "SCRUM-498",
+    "phase":  6,
+    "status":  "passed",
+    "startedAtUtc":  "2026-11-10T22:32:48.023Z",
+    "environment":  "Production",
+    "transport":  "http-kestrel",
+    "persistence":  "mysql-real-isolated",
+    "scenarios":  [
+                      {
+                          "id":  "E2E-01",
+                          "state":  0,
+                          "approval":  null,
+                          "status":  "passed",
+                          "httpStatus":  200,
+                          "body":  {
+                                       "success":  true,
+                                       "message":  "OK",
+                                       "data":  {
+                                                    "Documento":  {
+                                                                      "IdAlmacen":  2,
+                                                                      "IdRegistroProduccionDocumental":  1,
+                                                                      "NombreArchivoFinal":  "DIG00000002.pdf"
+                                                                  },
+                                                    "AnexoRespuesta":  {
+                                                                           "IdAnexoRespuesta":  1,
+                                                                           "IdRespuestaRadicado":  20001,
+                                                                           "IdAlmacen":  2,
+                                                                           "NombreGabinete":  "S49834f259",
+                                                                           "NombreArchivo":  "scrum498-1.pdf",
+                                                                           "Created":  true
+                                                                       },
+                                                    "Indice":  null,
+                                                    "Workflow":  null
+                                                },
+                                       "meta":  {
+                                                    "Total":  0,
+                                                    "Page":  0,
+                                                    "PageSize":  0,
+                                                    "Status":  "success",
+                                                    "RequestId":  "scrum498-34f2592b8750-1",
+                                                    "ResponseVersion":  "1.1",
+                                                    "RetryAfterMs":  null,
+                                                    "Metadata":  null
+                                                },
+                                       "errors":  [
+
+                                                  ]
+                                   },
+                          "before":  {
+                                         "parents":  [
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20001,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  null
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20002,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  0
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20003,
+                                                             "ESTADO_RESPUESTA":  1,
+                                                             "ESTADO_APROBACION":  1
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20004,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  -1
+                                                         }
+                                                     ],
+                                         "relations":  [
+
+                                                       ],
+                                         "cabinet":  [
+
+                                                     ],
+                                         "inventory":  [
+
+                                                       ],
+                                         "disk":  [
+                                                      {
+                                                          "DISCO":  1,
+                                                          "NUMERO_IMAGENES":  1,
+                                                          "ULTICARP":  1
+                                                      }
+                                                  ]
+                                     },
+                          "after":  {
+                                        "parents":  [
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20001,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  null
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20002,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  0
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20003,
+                                                            "ESTADO_RESPUESTA":  1,
+                                                            "ESTADO_APROBACION":  1
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20004,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  -1
+                                                        }
+                                                    ],
+                                        "relations":  [
+                                                          {
+                                                              "id_anexo_respuesta":  1,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                              "id_imagen_gabinete":  2,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-1.pdf"
+                                                          }
+                                                      ],
+                                        "cabinet":  [
+                                                        {
+                                                            "ID":  2,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        }
+                                                    ],
+                                        "inventory":  [
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000001",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          }
+                                                      ],
+                                        "disk":  [
+                                                     {
+                                                         "DISCO":  1,
+                                                         "NUMERO_IMAGENES":  2,
+                                                         "ULTICARP":  1
+                                                     }
+                                                 ]
+                                    },
+                          "physicalBefore":  [
+
+                                             ],
+                          "physicalAfter":  [
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                    "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                }
+                                            ],
+                          "persisted":  {
+                                            "responseId":  20001,
+                                            "idAlmacen":  2,
+                                            "uniqueRelation":  true,
+                                            "pdfHashVerified":  true
+                                        }
+                      },
+                      {
+                          "id":  "E2E-02",
+                          "state":  0,
+                          "approval":  0,
+                          "status":  "passed",
+                          "httpStatus":  200,
+                          "body":  {
+                                       "success":  true,
+                                       "message":  "OK",
+                                       "data":  {
+                                                    "Documento":  {
+                                                                      "IdAlmacen":  3,
+                                                                      "IdRegistroProduccionDocumental":  2,
+                                                                      "NombreArchivoFinal":  "DIG00000003.pdf"
+                                                                  },
+                                                    "AnexoRespuesta":  {
+                                                                           "IdAnexoRespuesta":  2,
+                                                                           "IdRespuestaRadicado":  20002,
+                                                                           "IdAlmacen":  3,
+                                                                           "NombreGabinete":  "S49834f259",
+                                                                           "NombreArchivo":  "scrum498-2.pdf",
+                                                                           "Created":  true
+                                                                       },
+                                                    "Indice":  null,
+                                                    "Workflow":  null
+                                                },
+                                       "meta":  {
+                                                    "Total":  0,
+                                                    "Page":  0,
+                                                    "PageSize":  0,
+                                                    "Status":  "success",
+                                                    "RequestId":  "scrum498-34f2592b8750-2",
+                                                    "ResponseVersion":  "1.1",
+                                                    "RetryAfterMs":  null,
+                                                    "Metadata":  null
+                                                },
+                                       "errors":  [
+
+                                                  ]
+                                   },
+                          "before":  {
+                                         "parents":  [
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20001,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  null
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20002,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  0
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20003,
+                                                             "ESTADO_RESPUESTA":  1,
+                                                             "ESTADO_APROBACION":  1
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20004,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  -1
+                                                         }
+                                                     ],
+                                         "relations":  [
+                                                           {
+                                                               "id_anexo_respuesta":  1,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                               "id_imagen_gabinete":  2,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-1.pdf"
+                                                           }
+                                                       ],
+                                         "cabinet":  [
+                                                         {
+                                                             "ID":  2,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         }
+                                                     ],
+                                         "inventory":  [
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000001",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           }
+                                                       ],
+                                         "disk":  [
+                                                      {
+                                                          "DISCO":  1,
+                                                          "NUMERO_IMAGENES":  2,
+                                                          "ULTICARP":  1
+                                                      }
+                                                  ]
+                                     },
+                          "after":  {
+                                        "parents":  [
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20001,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  null
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20002,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  0
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20003,
+                                                            "ESTADO_RESPUESTA":  1,
+                                                            "ESTADO_APROBACION":  1
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20004,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  -1
+                                                        }
+                                                    ],
+                                        "relations":  [
+                                                          {
+                                                              "id_anexo_respuesta":  1,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                              "id_imagen_gabinete":  2,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-1.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  2,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                              "id_imagen_gabinete":  3,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-2.pdf"
+                                                          }
+                                                      ],
+                                        "cabinet":  [
+                                                        {
+                                                            "ID":  2,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  3,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        }
+                                                    ],
+                                        "inventory":  [
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000001",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000002",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          }
+                                                      ],
+                                        "disk":  [
+                                                     {
+                                                         "DISCO":  1,
+                                                         "NUMERO_IMAGENES":  3,
+                                                         "ULTICARP":  1
+                                                     }
+                                                 ]
+                                    },
+                          "physicalBefore":  [
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                     "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                 }
+                                             ],
+                          "physicalAfter":  [
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                    "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                    "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                }
+                                            ],
+                          "persisted":  {
+                                            "responseId":  20002,
+                                            "idAlmacen":  3,
+                                            "uniqueRelation":  true,
+                                            "pdfHashVerified":  true
+                                        }
+                      },
+                      {
+                          "id":  "E2E-03",
+                          "state":  1,
+                          "approval":  1,
+                          "status":  "passed",
+                          "httpStatus":  200,
+                          "body":  {
+                                       "success":  true,
+                                       "message":  "OK",
+                                       "data":  {
+                                                    "Documento":  {
+                                                                      "IdAlmacen":  4,
+                                                                      "IdRegistroProduccionDocumental":  3,
+                                                                      "NombreArchivoFinal":  "DIG00000004.pdf"
+                                                                  },
+                                                    "AnexoRespuesta":  {
+                                                                           "IdAnexoRespuesta":  3,
+                                                                           "IdRespuestaRadicado":  20003,
+                                                                           "IdAlmacen":  4,
+                                                                           "NombreGabinete":  "S49834f259",
+                                                                           "NombreArchivo":  "scrum498-3.pdf",
+                                                                           "Created":  true
+                                                                       },
+                                                    "Indice":  null,
+                                                    "Workflow":  null
+                                                },
+                                       "meta":  {
+                                                    "Total":  0,
+                                                    "Page":  0,
+                                                    "PageSize":  0,
+                                                    "Status":  "success",
+                                                    "RequestId":  "scrum498-34f2592b8750-3",
+                                                    "ResponseVersion":  "1.1",
+                                                    "RetryAfterMs":  null,
+                                                    "Metadata":  null
+                                                },
+                                       "errors":  [
+
+                                                  ]
+                                   },
+                          "before":  {
+                                         "parents":  [
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20001,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  null
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20002,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  0
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20003,
+                                                             "ESTADO_RESPUESTA":  1,
+                                                             "ESTADO_APROBACION":  1
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20004,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  -1
+                                                         }
+                                                     ],
+                                         "relations":  [
+                                                           {
+                                                               "id_anexo_respuesta":  1,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                               "id_imagen_gabinete":  2,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-1.pdf"
+                                                           },
+                                                           {
+                                                               "id_anexo_respuesta":  2,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                               "id_imagen_gabinete":  3,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-2.pdf"
+                                                           }
+                                                       ],
+                                         "cabinet":  [
+                                                         {
+                                                             "ID":  2,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         },
+                                                         {
+                                                             "ID":  3,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         }
+                                                     ],
+                                         "inventory":  [
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000001",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           },
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000002",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           }
+                                                       ],
+                                         "disk":  [
+                                                      {
+                                                          "DISCO":  1,
+                                                          "NUMERO_IMAGENES":  3,
+                                                          "ULTICARP":  1
+                                                      }
+                                                  ]
+                                     },
+                          "after":  {
+                                        "parents":  [
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20001,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  null
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20002,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  0
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20003,
+                                                            "ESTADO_RESPUESTA":  1,
+                                                            "ESTADO_APROBACION":  1
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20004,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  -1
+                                                        }
+                                                    ],
+                                        "relations":  [
+                                                          {
+                                                              "id_anexo_respuesta":  1,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                              "id_imagen_gabinete":  2,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-1.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  2,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                              "id_imagen_gabinete":  3,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-2.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  3,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20003,
+                                                              "id_imagen_gabinete":  4,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-3.pdf"
+                                                          }
+                                                      ],
+                                        "cabinet":  [
+                                                        {
+                                                            "ID":  2,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  3,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  4,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        }
+                                                    ],
+                                        "inventory":  [
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000001",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000002",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  3,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000004.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  4,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000003",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          }
+                                                      ],
+                                        "disk":  [
+                                                     {
+                                                         "DISCO":  1,
+                                                         "NUMERO_IMAGENES":  4,
+                                                         "ULTICARP":  1
+                                                     }
+                                                 ]
+                                    },
+                          "physicalBefore":  [
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                     "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                     "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                 }
+                                             ],
+                          "physicalAfter":  [
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000004.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                    "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                    "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000004.xml",
+                                                    "sha256":  "4cd0a80e1398f1bc7de860f48c2e0ffb3886e49b0bcbca06b177dc33f133453a"
+                                                }
+                                            ],
+                          "persisted":  {
+                                            "responseId":  20003,
+                                            "idAlmacen":  4,
+                                            "uniqueRelation":  true,
+                                            "pdfHashVerified":  true
+                                        }
+                      },
+                      {
+                          "id":  "E2E-04",
+                          "state":  0,
+                          "approval":  -1,
+                          "status":  "passed",
+                          "httpStatus":  500,
+                          "body":  {
+                                       "success":  false,
+                                       "message":  "No se puede subir el anexo porque la respuesta asociada no permite anexos: La respuesta asociada tiene un estado de aprobacion que no permite anexos. Verifica o actualiza la aprobacion antes de adjuntar documentos.",
+                                       "data":  null,
+                                       "meta":  {
+                                                    "Total":  0,
+                                                    "Page":  0,
+                                                    "PageSize":  0,
+                                                    "Status":  "business",
+                                                    "RequestId":  "scrum498-34f2592b8750-4",
+                                                    "ResponseVersion":  null,
+                                                    "RetryAfterMs":  null,
+                                                    "Metadata":  null
+                                                },
+                                       "errors":  [
+                                                      {
+                                                          "Type":  "Business",
+                                                          "Code":  "STORAGE_ANEXO_RESPUESTA_INACTIVE",
+                                                          "Message":  "No se puede subir el anexo porque la respuesta asociada no permite anexos",
+                                                          "UserMessage":  "No se puede subir el anexo porque la respuesta asociada no permite anexos",
+                                                          "Field":  "anexoRespuesta"
+                                                      }
+                                                  ]
+                                   },
+                          "before":  {
+                                         "parents":  [
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20001,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  null
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20002,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  0
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20003,
+                                                             "ESTADO_RESPUESTA":  1,
+                                                             "ESTADO_APROBACION":  1
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20004,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  -1
+                                                         }
+                                                     ],
+                                         "relations":  [
+                                                           {
+                                                               "id_anexo_respuesta":  1,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                               "id_imagen_gabinete":  2,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-1.pdf"
+                                                           },
+                                                           {
+                                                               "id_anexo_respuesta":  2,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                               "id_imagen_gabinete":  3,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-2.pdf"
+                                                           },
+                                                           {
+                                                               "id_anexo_respuesta":  3,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20003,
+                                                               "id_imagen_gabinete":  4,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-3.pdf"
+                                                           }
+                                                       ],
+                                         "cabinet":  [
+                                                         {
+                                                             "ID":  2,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         },
+                                                         {
+                                                             "ID":  3,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         },
+                                                         {
+                                                             "ID":  4,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         }
+                                                     ],
+                                         "inventory":  [
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000001",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           },
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000002",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           },
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  3,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000004.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  4,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000003",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           }
+                                                       ],
+                                         "disk":  [
+                                                      {
+                                                          "DISCO":  1,
+                                                          "NUMERO_IMAGENES":  4,
+                                                          "ULTICARP":  1
+                                                      }
+                                                  ]
+                                     },
+                          "after":  {
+                                        "parents":  [
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20001,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  null
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20002,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  0
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20003,
+                                                            "ESTADO_RESPUESTA":  1,
+                                                            "ESTADO_APROBACION":  1
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20004,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  -1
+                                                        }
+                                                    ],
+                                        "relations":  [
+                                                          {
+                                                              "id_anexo_respuesta":  1,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                              "id_imagen_gabinete":  2,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-1.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  2,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                              "id_imagen_gabinete":  3,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-2.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  3,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20003,
+                                                              "id_imagen_gabinete":  4,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-3.pdf"
+                                                          }
+                                                      ],
+                                        "cabinet":  [
+                                                        {
+                                                            "ID":  2,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  3,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  4,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        }
+                                                    ],
+                                        "inventory":  [
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000001",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000002",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  3,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000004.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  4,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000003",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          }
+                                                      ],
+                                        "disk":  [
+                                                     {
+                                                         "DISCO":  1,
+                                                         "NUMERO_IMAGENES":  4,
+                                                         "ULTICARP":  1
+                                                     }
+                                                 ]
+                                    },
+                          "physicalBefore":  [
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000004.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                     "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                     "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000004.xml",
+                                                     "sha256":  "4cd0a80e1398f1bc7de860f48c2e0ffb3886e49b0bcbca06b177dc33f133453a"
+                                                 }
+                                             ],
+                          "physicalAfter":  [
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000004.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                    "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                    "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000004.xml",
+                                                    "sha256":  "4cd0a80e1398f1bc7de860f48c2e0ffb3886e49b0bcbca06b177dc33f133453a"
+                                                }
+                                            ]
+                      },
+                      {
+                          "id":  "E2E-05",
+                          "state":  null,
+                          "approval":  null,
+                          "status":  "passed",
+                          "httpStatus":  500,
+                          "body":  {
+                                       "success":  false,
+                                       "message":  "Parent response-radicado was not found: No existe ra_respuesta_radicado para el identificador recibido",
+                                       "data":  null,
+                                       "meta":  {
+                                                    "Total":  0,
+                                                    "Page":  0,
+                                                    "PageSize":  0,
+                                                    "Status":  "business",
+                                                    "RequestId":  "scrum498-34f2592b8750-5",
+                                                    "ResponseVersion":  null,
+                                                    "RetryAfterMs":  null,
+                                                    "Metadata":  null
+                                                },
+                                       "errors":  [
+                                                      {
+                                                          "Type":  "Business",
+                                                          "Code":  "STORAGE_ANEXO_RESPUESTA_NOT_FOUND",
+                                                          "Message":  "No se encontro la respuesta asociada al anexo",
+                                                          "UserMessage":  "No se encontro la respuesta asociada al anexo",
+                                                          "Field":  "anexoRespuesta"
+                                                      }
+                                                  ]
+                                   },
+                          "before":  {
+                                         "parents":  [
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20001,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  null
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20002,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  0
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20003,
+                                                             "ESTADO_RESPUESTA":  1,
+                                                             "ESTADO_APROBACION":  1
+                                                         },
+                                                         {
+                                                             "ID_RESPUESTA_RADICADO":  20004,
+                                                             "ESTADO_RESPUESTA":  0,
+                                                             "ESTADO_APROBACION":  -1
+                                                         }
+                                                     ],
+                                         "relations":  [
+                                                           {
+                                                               "id_anexo_respuesta":  1,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                               "id_imagen_gabinete":  2,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-1.pdf"
+                                                           },
+                                                           {
+                                                               "id_anexo_respuesta":  2,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                               "id_imagen_gabinete":  3,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-2.pdf"
+                                                           },
+                                                           {
+                                                               "id_anexo_respuesta":  3,
+                                                               "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20003,
+                                                               "id_imagen_gabinete":  4,
+                                                               "nombre_gabinete":  "S49834f259",
+                                                               "nombre_archivo":  "scrum498-3.pdf"
+                                                           }
+                                                       ],
+                                         "cabinet":  [
+                                                         {
+                                                             "ID":  2,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         },
+                                                         {
+                                                             "ID":  3,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         },
+                                                         {
+                                                             "ID":  4,
+                                                             "DISC":  1,
+                                                             "PAG":  1,
+                                                             "DBT":  -1,
+                                                             "IDEX":  1
+                                                         }
+                                                     ],
+                                         "inventory":  [
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000001",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           },
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000002",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           },
+                                                           {
+                                                               "ID_REGISTRO_PRODUCION_DOCUMENTAL":  3,
+                                                               "remit_dest_interno_idremit_dest_interno":  10001,
+                                                               "ID_USUARIO_GESTION":  10001,
+                                                               "FECHA_DOCUMENTO":  "2026-11-10",
+                                                               "ID_AREA_DEPARTAMENTO":  null,
+                                                               "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                               "ID_SERIE_DOCUMENTO":  null,
+                                                               "SERIE_DOCUMENTO":  null,
+                                                               "ID_SUBSERIE_DOCUMENTO":  null,
+                                                               "SUBSERIE_DOCUMENTO":  null,
+                                                               "ID_TIPO_DOCUMENTO":  9001,
+                                                               "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                               "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                               "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000004.pdf",
+                                                               "ASUNTO_DOCUMENTO":  null,
+                                                               "TEMA_DOCUMENTO":  null,
+                                                               "FULTEXT_DOCUMENTO":  "",
+                                                               "UBICACION_ARCHIVO":  null,
+                                                               "UBICACION_CARPETA":  null,
+                                                               "UBICACION_CAJA":  null,
+                                                               "UBICACION_STAN":  null,
+                                                               "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  4,
+                                                               "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                               "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                               "NOMBRE_GABINETE":  "S49834f259",
+                                                               "RADICADO_DOCUMENTO":  "9994980000003",
+                                                               "ID_PLANTILLA_RADICADO":  null,
+                                                               "NUMERO_FOLIOS":  1,
+                                                               "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                               "CONSECUTIVO_DOCUMENTO":  null,
+                                                               "EXPEDIENTE":  null,
+                                                               "ID_TIPO_EXPEDIENTE":  null,
+                                                               "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                               "ID_UNIDAD_CONSERVACION":  null,
+                                                               "UNIDADCONSERVA":  null,
+                                                               "ID_CLASE_DOCUMENTO":  null,
+                                                               "CLASEDOCUMENTO":  null,
+                                                               "FECHA_ELABORACION":  "2026-11-10",
+                                                               "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                               "ID_EMPRESA_DOCUMENTO":  9001,
+                                                               "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                               "FORMATO":  ".PDF",
+                                                               "TAMANO":  "1,23 Kb",
+                                                               "ORIGEN":  null,
+                                                               "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                               "ESTADO_META_DATO":  0,
+                                                               "TEXT_META_DATO":  null,
+                                                               "id_sistema_meta_datos":  0,
+                                                               "ESTADO_FIRMA_DIGITAL":  0,
+                                                               "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                               "FECHA_FIRMA_DIGITAL":  null,
+                                                               "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                               "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                           }
+                                                       ],
+                                         "disk":  [
+                                                      {
+                                                          "DISCO":  1,
+                                                          "NUMERO_IMAGENES":  4,
+                                                          "ULTICARP":  1
+                                                      }
+                                                  ]
+                                     },
+                          "after":  {
+                                        "parents":  [
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20001,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  null
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20002,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  0
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20003,
+                                                            "ESTADO_RESPUESTA":  1,
+                                                            "ESTADO_APROBACION":  1
+                                                        },
+                                                        {
+                                                            "ID_RESPUESTA_RADICADO":  20004,
+                                                            "ESTADO_RESPUESTA":  0,
+                                                            "ESTADO_APROBACION":  -1
+                                                        }
+                                                    ],
+                                        "relations":  [
+                                                          {
+                                                              "id_anexo_respuesta":  1,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20001,
+                                                              "id_imagen_gabinete":  2,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-1.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  2,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20002,
+                                                              "id_imagen_gabinete":  3,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-2.pdf"
+                                                          },
+                                                          {
+                                                              "id_anexo_respuesta":  3,
+                                                              "ra_respuesta_radicado_ID_RESPUESTA_RADICADO":  20003,
+                                                              "id_imagen_gabinete":  4,
+                                                              "nombre_gabinete":  "S49834f259",
+                                                              "nombre_archivo":  "scrum498-3.pdf"
+                                                          }
+                                                      ],
+                                        "cabinet":  [
+                                                        {
+                                                            "ID":  2,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  3,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        },
+                                                        {
+                                                            "ID":  4,
+                                                            "DISC":  1,
+                                                            "PAG":  1,
+                                                            "DBT":  -1,
+                                                            "IDEX":  1
+                                                        }
+                                                    ],
+                                        "inventory":  [
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  1,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000002.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  2,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000001",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  2,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000003.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  3,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000002",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          },
+                                                          {
+                                                              "ID_REGISTRO_PRODUCION_DOCUMENTAL":  3,
+                                                              "remit_dest_interno_idremit_dest_interno":  10001,
+                                                              "ID_USUARIO_GESTION":  10001,
+                                                              "FECHA_DOCUMENTO":  "2026-11-10",
+                                                              "ID_AREA_DEPARTAMENTO":  null,
+                                                              "NOMBRE_AREA_DEPARTAMENTO":  null,
+                                                              "ID_SERIE_DOCUMENTO":  null,
+                                                              "SERIE_DOCUMENTO":  null,
+                                                              "ID_SUBSERIE_DOCUMENTO":  null,
+                                                              "SUBSERIE_DOCUMENTO":  null,
+                                                              "ID_TIPO_DOCUMENTO":  9001,
+                                                              "CONSECUTIVO_TIPO_DOCUMENTO":  null,
+                                                              "DESCRIPCION_TIPO_DOCUMENTO":  "Fallo sintetico SCRUM498",
+                                                              "SEGUNDO_NOMBRE_DOCUMENTO":  "DIG00000004.pdf",
+                                                              "ASUNTO_DOCUMENTO":  null,
+                                                              "TEMA_DOCUMENTO":  null,
+                                                              "FULTEXT_DOCUMENTO":  "",
+                                                              "UBICACION_ARCHIVO":  null,
+                                                              "UBICACION_CARPETA":  null,
+                                                              "UBICACION_CAJA":  null,
+                                                              "UBICACION_STAN":  null,
+                                                              "ID_DOCUMENTO_DOCUARCHI_ALMACEN":  4,
+                                                              "ID_DOCUMENTO_DOCUARCHI_TEMPORAL":  0,
+                                                              "ESTADO_DOCUMENTO_ARCHIVO":  1,
+                                                              "NOMBRE_GABINETE":  "S49834f259",
+                                                              "RADICADO_DOCUMENTO":  "9994980000003",
+                                                              "ID_PLANTILLA_RADICADO":  null,
+                                                              "NUMERO_FOLIOS":  1,
+                                                              "EXPEDIENTE_ARCHIVO_ID_EXPEDIENTE":  null,
+                                                              "CONSECUTIVO_DOCUMENTO":  null,
+                                                              "EXPEDIENTE":  null,
+                                                              "ID_TIPO_EXPEDIENTE":  null,
+                                                              "ID_TIPO_UNIDAD_CONSERVACION":  null,
+                                                              "ID_UNIDAD_CONSERVACION":  null,
+                                                              "UNIDADCONSERVA":  null,
+                                                              "ID_CLASE_DOCUMENTO":  null,
+                                                              "CLASEDOCUMENTO":  null,
+                                                              "FECHA_ELABORACION":  "2026-11-10",
+                                                              "ID_TIPO_UNIDAD_DOCUMENTAL":  null,
+                                                              "ID_EMPRESA_DOCUMENTO":  9001,
+                                                              "DOCUMENTO_PRODUCION_DOCUMENTAL":  0,
+                                                              "FORMATO":  ".PDF",
+                                                              "TAMANO":  "1,23 Kb",
+                                                              "ORIGEN":  null,
+                                                              "ESTADO_ELIMINA_PRODUCION_DOCUMENTAL":  0,
+                                                              "ESTADO_META_DATO":  0,
+                                                              "TEXT_META_DATO":  null,
+                                                              "id_sistema_meta_datos":  0,
+                                                              "ESTADO_FIRMA_DIGITAL":  0,
+                                                              "CERTIFICADO_FIRMA_DIGITAL":  0,
+                                                              "FECHA_FIRMA_DIGITAL":  null,
+                                                              "ID_REGISTRO_FIRMA_DIGITAL":  0,
+                                                              "ESTADO_ELIMINA_ERROR_ALMACENAMIENTO":  0
+                                                          }
+                                                      ],
+                                        "disk":  [
+                                                     {
+                                                         "DISCO":  1,
+                                                         "NUMERO_IMAGENES":  4,
+                                                         "ULTICARP":  1
+                                                     }
+                                                 ]
+                                    },
+                          "physicalBefore":  [
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/DIG00000004.pdf",
+                                                     "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                     "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                     "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                 },
+                                                 {
+                                                     "relative":  "S49834f2591/00001/FXL00000004.xml",
+                                                     "sha256":  "4cd0a80e1398f1bc7de860f48c2e0ffb3886e49b0bcbca06b177dc33f133453a"
+                                                 }
+                                             ],
+                          "physicalAfter":  [
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000002.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000003.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/DIG00000004.pdf",
+                                                    "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000002.xml",
+                                                    "sha256":  "d24195f1f139bf776d10382651892e024eb781eb0b2fa6bbc404e9f71749da68"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000003.xml",
+                                                    "sha256":  "c0a777fc095ab3b7966f21262d051f9b12a519e244da3b993d16fa93eeb6a56c"
+                                                },
+                                                {
+                                                    "relative":  "S49834f2591/00001/FXL00000004.xml",
+                                                    "sha256":  "4cd0a80e1398f1bc7de860f48c2e0ffb3886e49b0bcbca06b177dc33f133453a"
+                                                }
+                                            ]
+                      }
+                  ],
+    "http":  [
+                 {
+                     "operation":  "real_login",
+                     "httpStatus":  200,
+                     "actorId":  10001
+                 },
+                 {
+                     "scenario":  "E2E-01",
+                     "operation":  "init",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-01",
+                     "operation":  "chunk",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-01",
+                     "operation":  "status",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-01",
+                     "operation":  "complete",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-02",
+                     "operation":  "init",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-02",
+                     "operation":  "chunk",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-02",
+                     "operation":  "status",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-02",
+                     "operation":  "complete",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-03",
+                     "operation":  "init",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-03",
+                     "operation":  "chunk",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-03",
+                     "operation":  "status",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-03",
+                     "operation":  "complete",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-04",
+                     "operation":  "init",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-04",
+                     "operation":  "chunk",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-04",
+                     "operation":  "status",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-04",
+                     "operation":  "complete",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-05",
+                     "operation":  "init",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-05",
+                     "operation":  "chunk",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-05",
+                     "operation":  "status",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 },
+                 {
+                     "scenario":  "E2E-05",
+                     "operation":  "complete",
+                     "httpStatus":  200,
+                     "classification":  "passed"
+                 }
+             ],
+    "step":  "complete",
+    "fixture":  {
+                    "run":  "34f2592b8750",
+                    "schemas":  {
+                                    "DA":  "scrum498_da_34f2592b8750",
+                                    "WF":  "scrum498_wf_34f2592b8750"
+                                },
+                    "cabinet":  "S49834f259",
+                    "sourceRowsCopied":  0,
+                    "schemaDifferences":  [
+                                              {
+                                                  "table":  "ra_respuesta_radicado",
+                                                  "column":  "ESTADO_APROBACION",
+                                                  "source":  "int unsigned nullable",
+                                                  "fixture":  "int signed nullable",
+                                                  "reason":  "Ejercitar el predicado negativo existente con un valor representable por el modelo C#; no modifica el esquema fuente."
+                                              }
+                                          ],
+                    "equivalent":  "Gabinete sintético clonado de CORRESPO, con inventario y tipo Fallo sintético; permite comprobar la elegibilidad del padre sin usar catálogos ni expedientes TUTELAS del incidente."
+                },
+    "localDelivery":  {
+                          "state":  "verified",
+                          "stage":  "development",
+                          "issueKey":  "SCRUM-498",
+                          "repos":  [
+                                        {
+                                            "name":  "DocuArchiCore",
+                                            "sha":  "aefe62794026158893bb8820b89b9f8e6f30caca",
+                                            "digest":  "4d16302d91515f312ff776d0725f18103b8e9cc198b95f47478750a9a98c807b"
+                                        },
+                                        {
+                                            "name":  "DocuArchi.Api",
+                                            "sha":  "e75ed6e48c0b8457a4071d0785386c220c923c32",
+                                            "digest":  "2caaeb02c59cd235131d435a5f1642718d821ec34f7fb8f69826b64c5822935d"
+                                        },
+                                        {
+                                            "name":  "DocuArchiCore.Abstractions",
+                                            "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                                            "digest":  "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+                                        },
+                                        {
+                                            "name":  "MiApp.DTOs",
+                                            "sha":  "e954ae77480ea308e302566c3bd25538b05ec545",
+                                            "digest":  "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+                                        },
+                                        {
+                                            "name":  "MiApp.Models",
+                                            "sha":  "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+                                            "digest":  "ece9683a6948acd6a885f8af22dc4df9435293e4a7f5f62a28232725e854012f"
+                                        },
+                                        {
+                                            "name":  "MiApp.Repository",
+                                            "sha":  "b70da7789961635878b96a7e2fddbcfd193d0124",
+                                            "digest":  "a24beeac6d3083dfa0178cfd896b69f0653022fbd5dbf61ffb563949d7ede27f"
+                                        },
+                                        {
+                                            "name":  "MiApp.Services",
+                                            "sha":  "c7009ddf8322f68f5fac5c944642365b41eac62f",
+                                            "digest":  "0c196098cf0304aeca77e8e0e1626f00ed14c37fe638af28fc3e0eaccabfa072"
+                                        }
+                                    ],
+                          "build":  {
+                                        "command":  "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+                                        "exitCode":  0
+                                    }
+                      },
+    "syntheticPdf":  {
+                         "size":  231,
+                         "sha256":  "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+                     },
+    "sources":  [
+                    {
+                        "file":  "../MiApp.Services/Service/GestorDocumental/AlmacenamientoDocumental/Validation/StorageAnexoRespuestaValidator.cs",
+                        "sha256":  "aa5d52ccfb4249b72fb36e84feaf0b613f70804d259ebada87747b667afc22f4"
+                    },
+                    {
+                        "file":  "Tools/e2e-agent/src/scrum498AnexosFixtures.cjs",
+                        "sha256":  "d66c77efb6f52426caa50985910c3aee5548eab9bdeba09346851bbe31cbee0a"
+                    },
+                    {
+                        "file":  "Tools/e2e-agent/test/scrum498AnexosEstadoInicial.live.e2e.test.js",
+                        "sha256":  "f25e7edd560120a5c45c996d80e45a58821eb03e16b23883aeec6b5cc1ee742c"
+                    }
+                ],
+    "binaries":  [
+                     {
+                         "name":  "DocuArchi.Api",
+                         "sha256":  "f32056f1c5cc4bb4af6cd6aee14d169ad9459a736941ecd8db63bc299a24089d"
+                     },
+                     {
+                         "name":  "MiApp.Services",
+                         "sha256":  "fa2af578ebe6c1ae923b9d19f2e8d269e5fd48eb80c1d967ef660e7dbbfe81f0"
+                     },
+                     {
+                         "name":  "MiApp.Repository",
+                         "sha256":  "a1b45d385f7dc2c85821ab7a6086fd907f2f714f3bd3cc6e87a7f30dee1b727a"
+                     }
+                 ],
+    "apiStopped":  true,
+    "databaseCleanup":  {
+                            "status":  "passed",
+                            "schemas":  [
+                                            {
+                                                "role":  "WF",
+                                                "name":  "scrum498_wf_34f2592b8750",
+                                                "absentAfter":  true
+                                            },
+                                            {
+                                                "role":  "DA",
+                                                "name":  "scrum498_da_34f2592b8750",
+                                                "absentAfter":  true
+                                            }
+                                        ]
+                        },
+    "diskCleanup":  "passed",
+    "completedAtUtc":  "2026-11-10T22:35:39.219Z",
+    "diskCleanupReceipt":  {
+                               "paths":  [
+                                             {
+                                                 "absentAfter":  true,
+                                                 "path":  ".tmp/scrum498-live/files-34f2592b8750"
+                                             },
+                                             {
+                                                 "absentAfter":  true,
+                                                 "path":  ".tmp/scrum498-live/uploads-34f2592b8750"
+                                             }
+                                         ],
+                               "executedAtUtc":  "2026-11-10T22:36:11.3757838Z",
+                               "retained":  "Logs y configuración sintética privados en .tmp, excluidos de Git.",
+                               "status":  "passed"
+                           }
+}
