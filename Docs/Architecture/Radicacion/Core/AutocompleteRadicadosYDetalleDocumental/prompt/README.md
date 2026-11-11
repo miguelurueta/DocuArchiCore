@@ -10,12 +10,12 @@ Los cinco archivos de Frontend son autocontenidos y se ejecutarán en el workspa
 
 | Prompt | Responsabilidad | Dependencia |
 |---|---|---|
-| [BE-01 — Resolución documental compartida](Backend/BE-01-resolucion-documental-compartida.md) | Resolver tabla e identidad documental con pertenencia y garantías de conexión/transacción. | Inspección de configuración y resolver actuales. |
+| [BE-01 — Resolución documental compartida](Backend/BE-01-resolucion-documental-compartida.md) | Resolver tabla e identidad documental explícita e histórica; consumir el selector operativo compartido. | BE-06, SCRUM-496. |
 | [BE-02 — Corrección de consultas de Consulta Previa](Backend/BE-02-consultas-consulta-previa.md) | Corregir listado, conteo, detalle y autocomplete de campos, preservando contratos. | BE-01. |
 | [BE-03 — Corrección de anexar expediente y relacionar radicados](Backend/BE-03-anexar-y-relacionar.md) | Corregir anexar/relacionar y sus escrituras/transacciones. | BE-01. |
 | [BE-04 — Corrección de identidades al copiar datos](Backend/BE-04-identidades-copiar-datos.md) | Corregir origen semántico de IDs al preparar copia de remitente/destinatario. | BE-01, BE-02; coordinación con FE-04. |
 | [BE-05 — API nueva de autocomplete, contrato y errores](Backend/BE-05-autocomplete-radicados.md) | Crear autocomplete independiente con contrato, validación y errores. | BE-01; contrato v1. |
-| [BE-06 — Corrección de plantilla predeterminada por dirección](Backend/BE-06-correccion-plantilla-predeterminada.md) | Corregir selector default y diez servicios consumidores del flujo entrante actual, sin nuevos parámetros HTTP ni cambios frontend. | Política 7.1 y auditoría; coordinación con BE-01, sin exigir ejecución previa si el selector usa infraestructura actual. |
+| [BE-06 — Corrección de plantilla predeterminada por dirección](Backend/BE-06-correccion-plantilla-predeterminada.md) | Corregir el selector único por dirección y sus diez consumidores; entregar contrato interno a BE-01. | Política 7.1 y auditoría; se ejecuta primero. |
 | [FE-01 — Integración del autocomplete de radicados](Frontend/FE-01-integracion-autocomplete.md) | Conectar transporte/hook y AppInputTags con el endpoint nuevo. | BE-05; coordinación con FE-02/05. |
 | [FE-02 — Presentación y administración de relaciones](Frontend/FE-02-presentacion-y-relaciones.md) | Presentar sugerencias y administrar relaciones, IDs, eliminación y modalidad existente. | FE-01, BE-05; coordinación con FE-03/05. |
 | [FE-03 — Consulta y presentación del detalle existente](Frontend/FE-03-detalle-radicado.md) | Incorporar Ver detalle y normalizar Campos del contrato existente. | BE-02; selección de FE-02. |
@@ -39,9 +39,11 @@ Proyecto Jira: DocuAchiCore (SCRUM). Sprint: CORRECION-RADICACION, ID 1892. Regi
 
 La [evidencia de registro](Revision/registro-jira-backend.json) conserva hashes, claves, revisión textual, destino y resultado de verificación. BE-01 bloquea BE-02/03/04/05; BE-02 también bloquea BE-04. BE-06 conserva su independencia declarada. Se agregaron dependencias explícitas en metadata local, sin inferirlas por numeración. BE-06 se compactó para el límite ADF del publicador, manteniendo intactas las matrices PD/E2E por servicio y conservando sus cuatro escenarios transversales.
 
+El 2026-11-11 el usuario acordó ejecutar primero BE-06 (SCRUM-496) y después BE-01 (SCRUM-491). BE-06 entrega el selector operativo único por dirección y BE-01 reutiliza su contrato interno para esa selección; su resolución por ID explícito conserva tabla, identidad e históricos. La dependencia adicional SCRUM-496 → SCRUM-491 y las actualizaciones verificadas de ambos tickets se documentan en la [evidencia de coordinación](Revision/actualizacion-jira-be01-be06-2026-11-11.json). El registro inicial conserva sus cinco vínculos históricos.
+
 ## Reglas de coordinación
 
-1. BE-01 entrega resolución/documentación interna reutilizable. Sus consumidores conservan transacciones, identidad y comportamiento propio; no duplicar resolvedores por endpoint.
+1. BE-01 entrega resolución/documentación interna reutilizable de tabla e identidad explícita e histórica. Para selección operativa consume el contrato de BE-06, ejecutado previamente. Sus consumidores conservan transacciones, identidad y comportamiento propio; no duplicar resolvedores por endpoint.
 2. BE-02 entrega el detalle corregido manteniendo ruta, parámetros y JSON públicos. FE-03 lo adapta en React. No crear otra API de detalle.
 3. BE-04 y FE-04 acuerdan referencias y whitelists antes de aceptar el recorrido de copia. No aplicar una inversión de columnas universal ni inferir IDs de nombres.
 4. BE-05 entrega contrato HTTP y muestras reales a FE-01/02. React puede preparar trabajo independiente con fixtures fieles, sin declarar integración real ni poner mocks en producción.

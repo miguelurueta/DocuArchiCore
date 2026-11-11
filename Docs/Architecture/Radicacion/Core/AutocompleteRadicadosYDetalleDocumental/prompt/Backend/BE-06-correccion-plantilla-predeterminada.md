@@ -24,7 +24,7 @@ Leer el [índice](../README.md), la [política 7.1](../../Exploracion/01-Explora
 
 Puntos iniciales: MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs; MiApp.Models/Models/Radicacion/PlantillaRadicado/SystemPlantillaRadicado.cs; MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/TipologiasDocumentalesContextStrategies.cs y su TipologiasDocumentalesDireccion.TryParse. Revisar los controllers PlantillaRadicacionController, RadicacionController, RadicacionPendientesController y TramiteController, sus servicios, repositorios y composición DI real.
 
-Coordinar con [BE-01](BE-01-resolucion-documental-compartida.md), responsable de tabla/identidad documental. BE-06 corrige selector default y diez consumidores; puede usar infraestructura actual sin esperar BE-01. Reutilizar capacidad común y documentarla; evitar selectores divergentes.
+BE-06 (SCRUM-496) se ejecuta primero y entrega el selector único por dirección, contrato interno, DI y garantías transaccionales. [BE-01](BE-01-resolucion-documental-compartida.md) (SCRUM-491) depende de esa entrega y reutiliza el selector para selección operativa; desarrolla tabla e identidad documental explícita e histórica.
 
 ## CONTRATOS Y CONSUMIDORES A CORREGIR
 
@@ -59,7 +59,7 @@ El usuario confirmó que el flujo actual es entrante; el nombre genérico de una
 ## TAREAS
 
 1. Capturar baseline de firmas HTTP, DTOs, JSON serializado, HTTP status, códigos, mensajes y comportamiento vacío/error de cada endpoint. Inventariar consumidores actuales y sus cambios locales; identificar qué evidencia de React está disponible. Una copia fechada no se considera checkout vigente sin evidencia.
-2. Diseñar el contrato interno de dirección y resultados de resolución, reutilizando modelos y diagnóstico existentes; documentar responsabilidades por capa y evitar duplicar infraestructura de BE-01. Prohibido introducir parámetros HTTP o cambios frontend como solución.
+2. Diseñar el contrato interno de dirección y resultados de resolución, reutilizando modelos y diagnóstico existentes; entregar ese contrato y sus garantías de conexión/transacción a BE-01. Prohibido introducir parámetros HTTP o cambios frontend como solución.
 3. Corregir el selector compartido con cardinalidad/estado/tipo/marca, validación de tabla y preservación de causa. Identificar todas las llamadas y actualizar los diez servicios del cuadro; no dejar variantes globales sin resolver.
 4. Adaptar fuentes de contexto según el cuadro, contrastar identidad de trámite/estado y conservar reglas transaccionales. No renombrar DTOs públicos ni cambiar serialización global.
 5. Autocomplete token, lista de pendientes y fecha límite deben propagar configuración inválida/fallo de proveedor como error y conservar vacío legítimo con configuración válida. Reutilizar política HTTP/códigos/mensajes existentes cuando expresen el caso. Documentar nuevos rechazos de configuración preservando el manejo de error del consumidor.
