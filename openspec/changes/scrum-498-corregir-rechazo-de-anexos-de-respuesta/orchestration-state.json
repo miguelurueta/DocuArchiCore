@@ -6,7 +6,7 @@
   "flowRunId": "dfc2c247a10c4a04b62c6f623d9cea12",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-10T20:12:50.8159804Z",
-  "updatedAtUtc": "2026-11-11T10:30:28.953Z",
+  "updatedAtUtc": "2026-11-11T10:48:20.914Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -49,16 +49,16 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
         "number": 768,
-        "state": "waiting_dependencies"
+        "state": "ci_pending"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
-        "dependencySha": "",
+        "dependencySha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Validar el manifiesto propio y la reconstrucción completa del PR #768."
       },
       "merge": {
         "sha": "",
@@ -167,7 +167,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Services/pull/333",
         "number": 333,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
@@ -176,15 +176,15 @@
         "dependencySha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
         "lastCheckedAtUtc": "2026-11-11T10:30:28.953Z",
         "errorCode": "",
-        "nextAction": "Integrar el PR #333 con la autorización correspondiente a D-10."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "mergedAtUtc": "2026-11-11T10:45:12Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review"
+      "status": "merged"
     },
     {
       "name": "MiApp.Repository",
@@ -287,7 +287,7 @@
   ],
   "localProgress": {
     "phase": 8,
-    "status": "waiting_services_merge",
+    "status": "validating_core_integration",
     "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json",
     "productionPublished": false,
     "lastCompletedPhase": 7,
@@ -330,8 +330,12 @@
         "number": 333,
         "head": "cad8c999bac32503bee6d97273d19bec14ac9cc4",
         "base": "main",
-        "state": "open",
-        "mergeable": true
+        "state": "closed",
+        "mergeable": true,
+        "merged": true,
+        "mergeSha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+        "mergedAtUtc": "2026-11-11T10:45:12Z",
+        "authorization": "autorizado, en respuesta a la solicitud de integrar Services PR #333"
       },
       "servicesCi": {
         "runId": "43003156152",
