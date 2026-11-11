@@ -1,4 +1,4 @@
-<!-- opsxj: {"dependsOn":[]} -->
+<!-- opsxj: {"dependsOn":["SCRUM-496"]} -->
 
 # Prompt BE-01 — Resolución documental compartida
 
@@ -10,15 +10,19 @@ Actúa como arquitecto y desarrollador senior .NET. Trabaja en los repositorios 
 
 ## OBJETIVO
 
-Implementar una capacidad interna reutilizable que resuelva la tabla de una plantilla y contraste la identidad de un documento existente en su contexto autenticado, conservando las garantías de lectura y transacción de sus consumidores.
+Implementar una capacidad interna reutilizable que resuelva la tabla de una plantilla por ID explícito y contraste la identidad de un documento existente en su contexto autenticado, conservando las garantías de lectura y transacción de sus consumidores. La selección operativa reutiliza el selector compartido entregado por BE-06 (SCRUM-496).
 
 ## ALCANCE
 
 Crear o modificar funciones C# internas de resolución en MiApp.Repository/MiApp.Services y los contratos internos/DI necesarios. No crear endpoint público ni implementar en este prompt las consultas, acciones o autocomplete que corresponden a BE-02..05.
 
+BE-06 (SCRUM-496) entrega el selector único de plantilla predeterminada por dirección y la adaptación de sus diez servicios consumidores. BE-01 (SCRUM-491) consume su contrato interno cuando requiere selección operativa y concentra su implementación en tabla, pertenencia e identidad documental explícita e histórica.
+
 ## FUENTES Y DEPENDENCIAS
 
 Leer la [exploración, secciones 6 y 7](../../Exploracion/01-Exploracion-Consolidada.md) y el [contrato de autocomplete](../../Exploracion/02-Contrato-Autocomplete-Radicados.md). Este prompt habilita [BE-02](BE-02-consultas-consulta-previa.md), [BE-03](BE-03-anexar-y-relacionar.md), [BE-04](BE-04-identidades-copiar-datos.md) y [BE-05](BE-05-autocomplete-radicados.md). Compartir la capacidad y sus garantías; no exigir acoplamiento a la clase concreta del alta.
+
+Orden de ejecución acordado con el usuario el 2026-11-11. Primero [BE-06](BE-06-correccion-plantilla-predeterminada.md), SCRUM-496; después BE-01, SCRUM-491. Adoptar el contrato interno, DI, diagnóstico y garantías transaccionales del selector entregado antes de cerrar la integración de BE-01.
 
 Inspeccionar repos hermanos desde el coordinador: MiApp.Repository/Repositorio/Radicador/Tramite/ConsultaRadicadosRelacionados.cs, PlantillaRadicado/SystemPlantillaRadicadoR.cs y ConsultaPrevia; MiApp.Services/Service/Radicacion/Tramite/ValidacionRadicadosRelacionadosService.cs; DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs. Contrastar el registro general y la configuración real; las rutas son puntos iniciales, no sustituyen buscar consumidores actuales.
 
@@ -31,7 +35,7 @@ Inspeccionar repos hermanos desde el coordinador: MiApp.Repository/Repositorio/R
 - Contrastar consecutivo completo, ID documental e ID de plantilla. Distinguir ausencia, ambigüedad, referencia huérfana, IDs cruzados, tabla/esquema incompatibles y fallo técnico. No reparar IDs contradictorios ni devolver el primer duplicado.
 - Cuando un consumidor opere dentro de transacción, respetar su conexión y transacción y los bloqueos aplicables. No abrir una conexión independiente que invalide la revalidación Q04 del alta. Las lecturas del autocomplete no necesitan bloqueos de escritura.
 - Aplicar la política aprobada de la exploración 7.1: system_plantilla_radicado.Tipo_Plantilla distingue RADICACION ENTRANTE y RADICACION SALIENTE; Estado_Plantilla=1 identifica activas y util_default_radicado=1 la predeterminada. Contrastar los valores del entorno con el modelo y TipologiasDocumentalesDireccion.TryParse. No usar Tipo_radicado_plantilla, interna/externa o el nombre de una tabla como sustitutos.
-- Separar selección operativa y resolución histórica. Para una selección operativa validar una única activa por dirección, incluso si solo una de dos activas tiene la marca default; la única activa debe estar marcada. Cero activas, duplicidad o marca incoherente producen error de configuración. Verificar cardinalidad con hasta dos activas sin filtrar la marca; no resolver por mayor ID ni sustituir el idPlantilla seleccionado. Al ofrecer resolución predeterminada validar la dirección resuelta internamente, estado y marca. Documentos históricos de plantillas inactivas conservan su resolución según reglas existentes.
+- Separar selección operativa y resolución histórica. BE-06 implementa la selección de única activa por dirección, coherente con la marca default, y sus rechazos por cero activas, duplicidad, dirección, estado y marca. BE-01 reutiliza ese selector mediante su contrato interno, conserva la conexión/transacción del llamador y comprueba la propagación de sus resultados. La pertenencia e identidad del ID explícito se contrastan con la plantilla persistida; documentos históricos de plantillas inactivas conservan su resolución según reglas existentes. Mantener el idPlantilla seleccionado y la identidad documental durante ese contraste.
 - Preservar los contratos HTTP de las APIs existentes; adoptar esta política mediante cambios exclusivamente backend. Prohibido agregar tipoPlantilla, tipo u otro parámetro público, tanto requerido como no requerido, o modificar DTOs públicos para propagarlo. La dirección puede ser parámetro interno de servicio/repositorio cuando backend la obtenga de identidad, trámite, plantilla persistida o contexto funcional comprobado. Documentar la fuente real por consumidor; no asumir entrante, deducirla de modalidad/módulo ni usar el nombre de una ruta genérica como evidencia. Si falta información inequívoca, registrar ese consumidor pendiente y su impedimento concreto; no declarar corrección completa ni tratar una entrante y una saliente válidas como duplicidad del mismo tipo. El tipo ya diseñado para la API nueva de autocomplete conserva su alcance propio.
 - Entregar esta garantía compartida a sus consumidores; la migración de alta, pendientes y mantenimiento administrativo de configuración requiere alcance propio y no se agrega incidentalmente a este prompt. No reparar datos reales desde las lecturas. Documentar que el mantenimiento de activación debe preservar exclusividad de forma atómica y resistente a concurrencia.
 - Mantener la misma habilitación documental de Consulta Previa, los claims/contextos existentes y la revalidación final del alta.
@@ -42,7 +46,7 @@ Aclaración funcional del usuario: el destino es entrante y saliente, pero el fl
 
 1. Inventariar configuración, resolución de identidad, consumidores y operaciones transaccionales existentes; identificar qué se reutiliza y qué requiere una abstracción interna.
 2. Documentar entradas, salidas, motivos de rechazo y propiedad de conexión/transacción antes de implementar.
-3. Implementar el resolver con mínima infraestructura adicional, cancelación y propagación de causa.
+3. Implementar el resolver de tabla e identidad con mínima infraestructura adicional, cancelación y propagación de causa. Reutilizar el contrato del selector de BE-06 para selección operativa; la lógica de cardinalidad/default pertenece a ese selector único.
 4. Registrar DI y contratos internos con consumidores de prueba representativos; entregar instrucciones de adopción a BE-02..05.
 5. Comprobar que el alta mantiene prevalidación y revalidación transaccional existentes. Si se requiere cambiarlo, justificar el delta y ejecutar su regresión; no migrarlo de forma incidental.
 
@@ -54,11 +58,11 @@ Observar que conexión/transacción del llamador se conservan y que los bloqueos
 
 Entregar contrato interno, evidencia de la fuente de tabla/dirección y resultados por garantía. El resolver aislado no certifica los endpoints: coordinar pruebas HTTP al integrarse en sus consumidores.
 
-Probar una activa por cada dirección; cero y dos activas del mismo tipo; dos activas con una sola marca default; default inactiva; activa sin marca; selección incompatible y resolución histórica de plantilla inactiva. Mantener fixtures de tablas distintas/compartidas compatibles con la política y usar las configuraciones inválidas como casos de rechazo. La exclusividad concurrente al mantener configuración se verifica en su implementación propia, sin declarar cubierta esa administración por pruebas del resolver.
+Verificar mediante integración con el selector entregado por BE-06 una activa por cada dirección; cero y dos activas del mismo tipo; dos activas con una sola marca default; default inactiva; activa sin marca y selección incompatible. BE-01 acredita la reutilización y propagación del contrato, y la resolución histórica de plantilla inactiva. Mantener fixtures de tablas distintas/compartidas compatibles con la política y usar las configuraciones inválidas como casos de rechazo. La exclusividad concurrente al mantener configuración se verifica en su implementación propia, sin declarar cubierta esa administración por pruebas del resolver.
 
 Al integrar consumidores existentes, verificar contratos HTTP sin parámetros nuevos, muestras fieles de sus requests actuales, respuestas serializadas y comportamiento del consumidor. Identificar qué APIs tienen una fuente interna de dirección acreditada y cuáles siguen pendientes. Conservar diagnóstico y compatibilidad según ERR-01..08; las pruebas del resolver aislado no acreditan integración React ni autorizan cambios de contrato.
 
-Con una activa entrante y una activa saliente configuradas, probar que el flujo entrante actual obtiene la entrante mediante contexto interno, sin recibir tipo desde HTTP. Verificar separadamente la resolución interna saliente con fixtures; esa prueba no acredita un flujo saliente implementado. Conservar las pruebas de identidad documental/trámite y de históricos sin sustituir sus IDs por la default actual.
+Con una activa entrante y una activa saliente configuradas, probar la integración con el selector de BE-06 y que el consumidor entrante obtiene la entrante mediante contexto interno, sin recibir tipo desde HTTP. Verificar separadamente el consumo interno saliente con fixtures; esa prueba no acredita un flujo saliente implementado. Conservar las pruebas de identidad documental/trámite y de históricos sin sustituir sus IDs por la default actual.
 
 ## RESTRICCIONES CRÍTICAS Y ARQUITECTURA
 

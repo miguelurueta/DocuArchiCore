@@ -1,22 +1,21 @@
-{
-  "kind": "jira_batch_backend_prompt_review",
-  "status": "pass",
-  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
-  "sourceSha256": "2a6893517e7272bb9729dbb70defdbb2034e8e2b4272965b8d109c69f442dabb",
-  "planId": "060a043a-2c3e-44d6-81d6-5c23c33e106d",
-  "planPath": ".opsxj/jira-batch/060a043a-2c3e-44d6-81d6-5c23c33e106d.plan.json",
-  "review": {
-    "passed": true,
-    "mode": "backend",
-    "at": "2026-11-06T22:49:24.8328335Z",
-    "reportHash": "8657775ec4ddf9819540c9110fbb5de0f104e6ffdd0dbff660a6a77539a35151",
-    "summary": {
-      "blockers": 0,
-      "major": 0,
-      "minor": 0,
-      "info": 1
-    }
-  },
-  "command": "npm.cmd --prefix Tools/jira-open run opsxj:jira-batch -- plan Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend --project SCRUM --issue-type 10003 --assignee-id 712020:732ab59e-d67e-4437-8550-baa2c88a2d97 --sprint-id 1892 --labels backend,radicacion --review backend",
-  "limitations": "Revisión textual congelada por jira-batch; no acredita implementación ni E2E."
+﻿{
+    "status":  "pass",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\AutocompleteRadicadosYDetalleDocumental\\prompt\\Backend\\BE-06-correccion-plantilla-predeterminada.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-11-11T12:41:03.0575692Z",
+    "summary":  {
+                    "blockers":  0,
+                    "major":  0,
+                    "minor":  0,
+                    "info":  1
+                },
+    "findings":  [
+                     {
+                         "severity":  "INFO",
+                         "code":  "MANUAL_REVIEW_RECOMMENDED",
+                         "message":  "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.",
+                         "expected":  "Revision humana del prompt.",
+                         "evidence":  ""
+                     }
+                 ]
 }

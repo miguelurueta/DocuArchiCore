@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-11-11T12:47:28.966Z",
+  "status": "verified",
+  "authorization": "puedes actualizar los tiket por mi",
+  "validationScope": "prompt_text_and_existing_jira_issue_update",
+  "executionOrder": [
+    "SCRUM-496",
+    "SCRUM-491"
+  ],
+  "responsibilities": {
+    "SCRUM-496": "Selector operativo único por dirección y diez servicios consumidores.",
+    "SCRUM-491": "Tabla, pertenencia e identidad documental explícita e histórica; reutiliza el selector de SCRUM-496."
+  },
+  "tickets": [
+    {
+      "key": "SCRUM-491",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-491",
+      "planId": "24534eb6-fb40-4beb-bbd4-2e157a7a2dea",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md",
+      "sourceSha256": "d2ccb327a77b903cbd8776bc602adbd3910bde1c54e01d7fc3e875ab9eccf33c",
+      "descriptionSha256": "e4f6c2e7c2795b173ab69317b93b3a4c611a27de022660031dec019703912f83",
+      "descriptionCharacters": 23193,
+      "previousDescriptionSha256": "e08e3385b43d19374e963686573f3678e09f43be787ecdd3aed12b727e03ca0e",
+      "status": "Por hacer",
+      "preservedFields": [
+        "summary",
+        "status",
+        "project",
+        "issuetype",
+        "labels",
+        "assignee",
+        "priority",
+        "customfield_10020"
+      ],
+      "review": "BE-01-resolucion-documental-compartida.jira-plan-review.json",
+      "reviewResult": "pass",
+      "blockers": 0,
+      "major": 0
+    },
+    {
+      "key": "SCRUM-496",
+      "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-496",
+      "planId": "149264b1-db3c-4358-8186-b065068bb1fb",
+      "source": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
+      "sourceSha256": "54b89c7dbcc2855cc234202f614eaf19b2ef713877d1d8fb32c8e93a30f84e8a",
+      "descriptionSha256": "7b5dabe9e9e24387678e47d1cd36081b4484091d03c599d67e843faa8a3998c7",
+      "descriptionCharacters": 32632,
+      "previousDescriptionSha256": "1feafe180cd5a3830c04fe2738d9a1e592a5717bac3a4b18566f267e1ae66091",
+      "status": "Por hacer",
+      "preservedFields": [
+        "summary",
+        "status",
+        "project",
+        "issuetype",
+        "labels",
+        "assignee",
+        "priority",
+        "customfield_10020"
+      ],
+      "review": "BE-06-correccion-plantilla-predeterminada.jira-plan-review.json",
+      "reviewResult": "pass",
+      "blockers": 0,
+      "major": 0
+    }
+  ],
+  "links": [
+    {
+      "from": "SCRUM-491",
+      "to": "SCRUM-492",
+      "id": "10102"
+    },
+    {
+      "from": "SCRUM-491",
+      "to": "SCRUM-493",
+      "id": "10103"
+    },
+    {
+      "from": "SCRUM-491",
+      "to": "SCRUM-494",
+      "id": "10104"
+    },
+    {
+      "from": "SCRUM-491",
+      "to": "SCRUM-495",
+      "id": "10106"
+    },
+    {
+      "from": "SCRUM-492",
+      "to": "SCRUM-494",
+      "id": "10105"
+    },
+    {
+      "from": "SCRUM-496",
+      "to": "SCRUM-491",
+      "id": "10113"
+    }
+  ],
+  "newDependency": {
+    "from": "SCRUM-496",
+    "to": "SCRUM-491",
+    "id": "10113"
+  },
+  "previousLinksPreserved": 5,
+  "previousRecord": "registro-jira-backend.json",
+  "history": "Historico-antes-delimitar-BE01-BE06-2026-11-11",
+  "createdIssues": 0,
+  "statusTransitions": 0,
+  "backendImplementationExecuted": false,
+  "runtimeTestsExecuted": false,
+  "acceptancePreservation": {
+    "be06AcceptanceMatrixUnchanged": true,
+    "errLegDocInstructionsUnchanged": true
+  },
+  "reconciliation": {
+    "linkResponse": "initially_unconfirmed_then_confirmed_by_verify_and_resume",
+    "finalJournalStates": "confirmed"
+  }
+}
