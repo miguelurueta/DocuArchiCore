@@ -6,7 +6,7 @@
   "flowRunId": "dfc2c247a10c4a04b62c6f623d9cea12",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-10T20:12:50.8159804Z",
-  "updatedAtUtc": "2026-11-10T23:20:40.207Z",
+  "updatedAtUtc": "2026-11-11T10:12:47.066Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -167,7 +167,7 @@
       "pr": {
         "url": "n/a",
         "number": null,
-        "state": "planned"
+        "state": "waiting_dependencies"
       },
       "validation": {
         "mode": "repo_build",
@@ -194,26 +194,26 @@
       "dependsOn": [],
       "branch": "scrum-498-corregir-rechazo-de-anexos-de-respuesta",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/222",
+        "number": 222,
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "42923801145",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-11T10:12:47.063Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Publicar Services con la dependencia Repository integrada."
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "mergedAtUtc": "2026-11-11T10:11:14Z"
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "todo"
+      "status": "merged"
     },
     {
       "name": "MiApp.Models",
@@ -287,9 +287,46 @@
   ],
   "localProgress": {
     "phase": 8,
-    "status": "in_progress",
+    "status": "publishing_services",
     "evidence": "Docs/GestorDocumental/AlmacenamientoDocumental/StorageEngine/Core/SCRUM-498-anexos-respuesta-estado-inicial/Evidencias/16-Cierre-Revision-ERR.json",
     "productionPublished": false,
-    "lastCompletedPhase": 7
+    "lastCompletedPhase": 7,
+    "publication": {
+      "checkedAtUtc": "2026-11-10T23:34:51.864Z",
+      "repository": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/222",
+        "number": 222,
+        "head": "02d6ef2531a1fbf31bb729c4bafe35f568354ed2",
+        "base": "main",
+        "state": "closed",
+        "mergeable": true,
+        "merged": true,
+        "mergeSha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+        "mergedAtUtc": "2026-11-11T10:11:14Z",
+        "authorization": "continua, en respuesta a la solicitud de integrar el PR #222"
+      },
+      "coordinator": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/768",
+        "head": "255f1ea329ddbb726221ba8005b48be2f26a3e2a"
+      },
+      "ci": {
+        "state": "ready_to_merge",
+        "conclusion": "success",
+        "runId": "42923801145",
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/42923801145",
+        "checks": [
+          {
+            "name": "Multi Repo Backend Build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Detect Build-Relevant Changes",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    }
   }
 }
