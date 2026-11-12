@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process'),test=require('node:test');
-const fx=require(path.join(process.cwd(),'Tools/e2e-agent/src/scrum496Fixtures.cjs'));
-const {startApi,detenerApisPropias,owned}=require(path.join(process.cwd(),'Tools/e2e-agent/run-scrum485-real.cjs'));
-const {createHttpClient}=require(path.join(process.cwd(),'Tools/e2e-agent/src/httpClient'));
-const {login}=require(path.join(process.cwd(),'Tools/e2e-agent/src/auth'));
-const {first,decodeClaims}=require(path.join(process.cwd(),'Tools/e2e-agent/src/workflowLiveFixtures'));
+const fx=require('../src/scrum496Fixtures.cjs');
+const {startApi,detenerApisPropias,owned}=require('../run-scrum485-real.cjs');
+const {createHttpClient}=require('../src/httpClient');
+const {login}=require('../src/auth');
+const {first,decodeClaims}=require('../src/workflowLiveFixtures');
 const folder=path.join(fx.root,'Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias');
 const reportPath=path.join(folder,'e2e-concurrencia.json');
 const hash=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
