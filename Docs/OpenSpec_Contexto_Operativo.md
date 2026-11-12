@@ -2,7 +2,7 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-11-10 15:18:57 -05:00
+- Updated: 2026-11-11 11:03:40 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
 - Repositories found: 9
@@ -27,7 +27,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Remote(origin): D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/..\DocuArchi.Api
 - DocuArchiCore
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-  - Branch: scrum-498-corregir-rechazo-de-anexos-de-respuesta
+  - Branch: scrum-496-prompt-be-06-correcci-n-de-plantilla-pre
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.git
 - DocuArchiCore.Abstractions
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions

@@ -1,0 +1,32 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-02",
+  "reviewedAtUtc": "2026-11-12T12:51:33.026427+00:00",
+  "status": "passed",
+  "structureResult": "passed",
+  "validationMetadataResult": "passed",
+  "httpStatus": 200,
+  "durationMs": 157,
+  "returnedControls": 13,
+  "passedChecks": 34,
+  "httpEvidence": "02-listaPlantilla-2026-11-12T12-48-30-531Z.json",
+  "httpEvidenceSha256": "5ed8077d5cdf0188d1115458c902680e502f58b47ccfd3d62231813773e6c1b4",
+  "sameHarnessFailureBeforeFix": "02-listaPlantilla-2026-11-12T12-43-45-463Z.json",
+  "sameHarnessFailureSha256": "aaf86480321f991418bd892168fd6839f909523aa93a8082cbc337cafe1c6b34",
+  "harnessSha256": "263b94c2561d72fd1e1472e5105b06afade8f4a81ad18406c91e0895d39c600f",
+  "servicesCommit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+  "relationComparisons": [
+    {
+      "scriptId": 794,
+      "sourceControl": "REMITENTE_COR",
+      "validationSource": "IDENTIFICACION",
+      "destination": "IDENTIFICACION_REMITENTE",
+      "passed": true
+    }
+  ],
+  "databaseMutationsByHarness": 0,
+  "seededRows": 0,
+  "scope": "REAL-02 estructura HTTP real, pertenencia y metadata frente a relaciones persistidas; login real y API completa Production",
+  "pendingTask": "FE-REAL-02",
+  "limits": "No ejecuta asignar-campos ni interacción en navegador. No certifica despliegue IIS, otras APIs o aceptación completa de SCRUM-496."
+}

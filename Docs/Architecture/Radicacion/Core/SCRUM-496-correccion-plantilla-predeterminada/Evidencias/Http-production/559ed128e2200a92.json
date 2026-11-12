@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:17:28.7553792Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "GET",
+  "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=302\u0026fechaBase=2026-11-01",
+  "scenario": "sin-activa",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-dae8b89a91be4ee480011d95e70090f3",
+  "body": {
+    "success": false,
+    "message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-dae8b89a91be4ee480011d95e70090f3",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+        "TechnicalDetail": "No existe una plantilla activa para la direcci\u00F3n solicitada."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+        "Message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "UserMessage": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-dae8b89a91be4ee480011d95e70090f3",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-10 15:18:10 -05:00
+- Generated: 2026-11-11 11:02:48 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Repositories found: 9
@@ -43,8 +43,8 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-498-corregir-rechazo-de-anexos-de-respuesta
-- Last commit: 4fa58c88 | 2026-11-10
+- Branch: scrum-496-prompt-be-06-correcci-n-de-plantilla-pre
+- Last commit: abc18342 | 2026-11-11
 - Remotes:
   - origin	https://github.com/miguelurueta/DocuArchiCore.git
 - Build artifacts:
@@ -341,7 +341,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
 - Branch: main
-- Last commit: b70da77 | 2026-11-10
+- Last commit: f828ad0 | 2026-11-11
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Repository.git
 - Build artifacts:
@@ -355,7 +355,7 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
 - Branch: main
-- Last commit: fd3883e | 2026-11-10
+- Last commit: bf9927e | 2026-11-11
 - Remotes:
   - origin	https://github.com/miguelurueta/MiApp.Services.git
 - Build artifacts:

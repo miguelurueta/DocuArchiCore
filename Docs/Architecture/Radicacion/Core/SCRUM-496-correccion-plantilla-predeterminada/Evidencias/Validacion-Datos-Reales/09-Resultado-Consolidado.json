@@ -1,0 +1,120 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-09",
+  "reviewedAtUtc": "2026-11-12T16:03:14.039217+00:00",
+  "status": "passed",
+  "registrationPosts": 1,
+  "created": {
+    "idRadicado": 1050,
+    "idEstadoRadicado": 328,
+    "consecutivoRadicado": "2600466700158",
+    "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 0,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "idTareaWorkflow": 1140
+  },
+  "initialHttpStatus": 200,
+  "initialDurationMs": 415,
+  "initialPassedChecks": 53,
+  "initialInvalidAssertion": "STORED_SENDER_ID_AND_IDENTIFICATION_MATCH_EXISTING_SOURCE",
+  "readOnlyVerificationChecks": 40,
+  "registrationEvidence": "09-registro-entrante-2026-11-12T15-54-43-141Z.json",
+  "registrationEvidenceSha256": "24d56481516c28d0671f6e45701f083683ba13b73dc80fe9d09ee29e73a92b03",
+  "verificationEvidence": "09-verificacion-registro-2026-11-12T16-00-24-393Z.json",
+  "verificationEvidenceSha256": "b271a929a2ab737589df82edc0cf5b5200de168d12ec0806ac7238181b5a6410",
+  "mappingReview": {
+    "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+    "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf",
+    "baseCommit": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+    "unchangedSinceBase": true,
+    "physicalToFunctional": {
+      "Destinatario_Externo_id_Dest_Ext": "Destinatario interno: remit_dest_interno.id_Remit_Dest_Int",
+      "Remit_Dest_Interno_id_Remit_Dest_Int": "Remitente externo: destinatario_externo.id_Dest_Ext"
+    },
+    "existingTest": {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "a3049b1dfbee209c062f8f1441c0119c9169be9f60cdae42a19a5b2581743cb6",
+      "scope": "Fuente revisada: asserts del mapeo en líneas92/93; no se afirma ejecución nueva de esa prueba unitaria."
+    }
+  },
+  "withdrawnFinding": "Se retira el supuesto dato faltante del ID136 y el fallo de remitente en REAL-09: la interpretación del arnés era incorrecta. RegistroPlantillaBuilder conserva desde antes de SCRUM-496 el mapeo físico histórico: Destinatario_Externo_id_Dest_Ext guarda destinatario interno; Remit_Dest_Interno_id_Remit_Dest_Int guarda remitente externo. El radicado anterior2600466700157 tiene remitente externo7 y destinatario interno136, ambos existentes, con identificación y nombre coherentes. No se repararon datos ni se cambió producción.",
+  "before": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "157",
+        "Consecutivo_CodBarra": "157"
+      }
+    ],
+    "documents": 941,
+    "states": 307,
+    "general": 1127,
+    "responses": 667,
+    "outgoing": 436,
+    "pending": 131,
+    "workflowTasks": 858
+  },
+  "after": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "158",
+        "Consecutivo_CodBarra": "158"
+      }
+    ],
+    "documents": 942,
+    "states": 308,
+    "general": 1128,
+    "responses": 668,
+    "outgoing": 436,
+    "pending": 131,
+    "workflowTasks": 859,
+    "markedDocuments": [
+      {
+        "id_Radicado": 1050,
+        "Consecutivo_Rad": "2600466700158"
+      }
+    ]
+  },
+  "activeVerified": {
+    "httpStatus": 200,
+    "durationMs": 104,
+    "requestId": "scrum496-real-09-verify-active-9f61ea0e8bb2",
+    "responseSha256": "a6ea29850a1249341c91b841700851b7e9fe6927ca7595bd8a5dd0ad7f20de10",
+    "data": {
+      "TieneActivoEstado0": true,
+      "IdEstadoRadicado": 328,
+      "IdRadicado": 1050,
+      "ConsecutivoRadicado": "2600466700158",
+      "IdTareaWorkflow": 1140,
+      "IdRutaWorkflow": 9,
+      "EstadoActual": 0,
+      "PlantillaId": 67,
+      "TipoPlantillaId": 1,
+      "RequiereGestionDocumental": true,
+      "TieneTramiteDocumentalActivoEstado0": true,
+      "DestinoPostRegistro": "documentos",
+      "ContextoDocumental": {
+        "IdGabinete": 0,
+        "IdTipoTramite": 1,
+        "TipoPlantillaTramite": "RADICACION ENTRANTE",
+        "IdRutaWorkflow": 9,
+        "IdRutaWorkflowConfigurada": 9
+      }
+    }
+  },
+  "keepCreatedFor": [
+    "REAL-10",
+    "REAL-11"
+  ],
+  "sqlWritesByHarness": 0,
+  "automaticRegistrationRetries": 0,
+  "limits": "Entidad de prueba conservada. Calendario2026 y prueba visual React pendientes. La ejecución directa API no certifica la UI/IIS ni carga de documentos; gabinete0 se conserva según configuración."
+}

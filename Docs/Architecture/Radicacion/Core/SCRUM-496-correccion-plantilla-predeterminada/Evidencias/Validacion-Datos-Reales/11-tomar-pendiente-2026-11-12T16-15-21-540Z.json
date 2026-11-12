@@ -1,0 +1,953 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-11",
+  "startedAtUtc": "2026-11-12T16:15:21.541Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "POST",
+    "route": "/api/radicacion/pendientes/328/tomar"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXPLICIT_TAKE_WRITE_OPT_IN",
+      "passed": true
+    },
+    {
+      "name": "TARGET_IS_OWN_REAL09_TEST_RECORD",
+      "passed": true
+    },
+    {
+      "name": "REAL10_CONFIRMS_SAME_RECORD_WAS_SENT_PENDING",
+      "passed": true
+    },
+    {
+      "name": "WORKFLOW_CONNECTION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "DEFAULT_TEMPLATE_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "TARGET_PENDING_OWN_TEMPLATE_AND_DOCUMENT",
+      "passed": true
+    },
+    {
+      "name": "TARGET_TEST_MARKER_MATCHES_REAL09",
+      "passed": true
+    },
+    {
+      "name": "NO_OTHER_OWN_ACTIVE_BEFORE_TAKING",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_WORKFLOW_TASK_ROUTE_ALREADY_EXISTS",
+      "passed": true
+    },
+    {
+      "name": "COUNTER_BEFORE_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "BEFORE_COUNTER_MATCHES_PERSISTED_ROWS",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_BEFORE_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "NO_ACTIVE_BEFORE_TAKING",
+      "passed": true
+    },
+    {
+      "name": "UNAUTHENTICATED_REJECTED_401",
+      "passed": true
+    },
+    {
+      "name": "TAKE_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "TAKE_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "TAKE_RESPONSE_SAME_ID_AND_STRICT_TRANSITION",
+      "passed": true
+    },
+    {
+      "name": "TAKE_RESPONSE_COMPATIBLE_DESTINATION",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_WORKFLOW_TASK_REUSED_WITHOUT_CREATION",
+      "passed": true
+    },
+    {
+      "name": "TAKE_OPERATIONAL_METADATA_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "TAKE_CONTEXT_CONCRETE_PROCEDURE_AND_CONFIGURED_ROUTE",
+      "passed": true
+    },
+    {
+      "name": "PERSISTED_STATE_IS_ACTIVE_ZERO",
+      "passed": true
+    },
+    {
+      "name": "EXACTLY_TARGET_STATE_COLUMN_CHANGED",
+      "passed": true
+    },
+    {
+      "name": "PENDING_COUNT_DECREASES_EXACTLY_ONE",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_SEQUENCES_GENERAL_AND_RESPONSE_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_ACTOR_AND_WORKFLOW_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "COUNTER_AFTER_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "AFTER_COUNTER_EQUALS_DATABASE_MINUS_ONE",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_AFTER_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "CREATED_RECORD_ACTIVE_AFTER_TAKE",
+      "passed": true
+    },
+    {
+      "name": "LIST_PENDING_AFTER_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "TAKEN_RECORD_REMOVED_FROM_PENDING_LIST",
+      "passed": true
+    },
+    {
+      "name": "DELIBERATE_REPEAT_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "REPEAT_REJECTED_HTTP400_ALREADY_ACTIVE",
+      "passed": true
+    },
+    {
+      "name": "REJECTION_AND_READS_HAVE_NO_ADDITIONAL_DATABASE_EFFECTS",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealTomarPendiente.cjs",
+    "sha256": "ebba99fd1eb8b68fcca340080cb5098be27b6e4aca900ff4a15d5d1823042381"
+  },
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:47861"
+  },
+  "target": {
+    "idRadicado": 1050,
+    "idEstadoRadicado": 328,
+    "consecutivoRadicado": "2600466700158",
+    "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 0,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "idTareaWorkflow": 1140
+  },
+  "precedingEvidence": {
+    "path": "Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Validacion-Datos-Reales\\09-Resultado-Consolidado.json",
+    "sha256": "8f198b307cb80fc691354ef39d301cebe22a287954d9c9768d1717faf3e83c9a"
+  },
+  "precedingSendEvidence": {
+    "path": "Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Validacion-Datos-Reales\\10-enviar-pendiente-2026-11-12T16-08-56-607Z.json",
+    "sha256": "05792465317886daa339ec59129730ba5eb3291a5a8819b0bc58d1766644b590"
+  },
+  "before": {
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 1,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "pending": 132,
+    "sequence": [
+      {
+        "Consecutivo_Rad": "158",
+        "Consecutivo_CodBarra": "158"
+      }
+    ],
+    "documents": 942,
+    "states": 308,
+    "general": 1128,
+    "responses": 668,
+    "workflow": [
+      [
+        {
+          "id_Tarea": 1140,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      [
+        {
+          "Id_Usuario": 137,
+          "Id_Actividad": 91,
+          "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+          "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0
+        }
+      ],
+      [
+        {
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1140
+        }
+      ],
+      [
+        {
+          "Tasks": 859
+        }
+      ],
+      [
+        {
+          "WorkflowStates": 2658
+        }
+      ],
+      [
+        {
+          "RouteRows": 843
+        }
+      ]
+    ]
+  },
+  "databaseQueries": {
+    "da": [
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int=141",
+      "SELECT id_estado_radicado,id_radicado,consecutivo_radicado,estado,id_usuario_radicado,id_tarea_workflow,system_plantilla_radicado_id_Plantilla,tipo_plantilla_radicado,tipo_doc_entrante_id_Tipo_Doc_Entrante FROM ra_rad_estados_modulo_radicacion ORDER BY id_estado_radicado",
+      "SELECT id_Radicado,Consecutivo_Rad,Asunto,System_Plantilla_Radicado_id_Plantilla,Destinatario_Externo_id_Dest_Ext,Remit_Dest_Interno_id_Remit_Dest_Int FROM RAD_GESTION WHERE id_Radicado=1050",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documents FROM RAD_GESTION",
+      "SELECT COUNT(*) AS General FROM ra_registro_general_radicacion",
+      "SELECT COUNT(*) AS Responses FROM ra_respuesta_radicado",
+      "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_RUTA_WF,ID_TAREA_WF,codigo_dest_externo FROM ra_respuesta_radicado WHERE RADICADO='2600466700158'",
+      "SELECT COUNT(*) AS Pending FROM ra_rad_estados_modulo_radicacion WHERE estado=1 AND id_usuario_radicado=27 AND system_plantilla_radicado_id_Plantilla=67"
+    ],
+    "workflow": [
+      "SELECT id_Tarea,Rutas_Workflow_id_Ruta FROM INICIO_TAREAS_WORKFLOW WHERE id_Tarea=1140",
+      "SELECT Id_Usuario,Id_Actividad,Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta,ID_USUARIO_WORKFLOW_FLUJO_TRABAJO FROM ESTADOS_TAREA_WORKFLOW WHERE Inicio_Tareas_Workflow_id_Tarea=1140",
+      "SELECT INICIO_TAREAS_WORKFLOW_ID_TAREA FROM dat_adic_tarCONTABILIDADCCV WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=1140",
+      "SELECT COUNT(*) AS Tasks FROM INICIO_TAREAS_WORKFLOW",
+      "SELECT COUNT(*) AS WorkflowStates FROM ESTADOS_TAREA_WORKFLOW",
+      "SELECT COUNT(*) AS RouteRows FROM dat_adic_tarCONTABILIDADCCV"
+    ]
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019",
+    "MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs": "97480b9d58298c1aa515b90f600dcc7b61c025ee602a42f73e922664ca71408c",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/TomarRadicadoPendienteRepository.cs": "9265c75072ceeee343a0532f5f7a6097167d3315aadbb57761b7d0492cfd0206",
+    "MiApp.DTOs/DTOs/Radicacion/Tramite/TomarRadicadoPendienteDtos.cs": "6ea923c367c89faef20018c8c4bc91d58cdff244179cb654684584e73d673d26"
+  },
+  "requests": [
+    {
+      "name": "COUNTER_BEFORE",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "http": {
+        "status": 200,
+        "durationMs": 68,
+        "requestId": "scrum496-real-11-COUNTER_BEFORE-fa283ef1ff69",
+        "responseSha256": "ff48f6cc5471decc5dd010e14532674b397501b5225ba41c3ded2c7d6c06560b",
+        "bodyProjection": {
+          "success": true,
+          "message": "YES",
+          "data": {
+            "TotalPendientes": 132
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-11-COUNTER_BEFORE-fa283ef1ff69",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "ACTIVE_BEFORE",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "http": {
+        "status": 200,
+        "durationMs": 39,
+        "requestId": "scrum496-real-11-ACTIVE_BEFORE-1f03939d975b",
+        "responseSha256": "a8a8ba946ac7fa1aee9feb997edadeed1dccf0820de5defb0cb04d2471f70244",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "TieneActivoEstado0": false,
+            "IdEstadoRadicado": null,
+            "IdRadicado": null,
+            "ConsecutivoRadicado": null,
+            "IdTareaWorkflow": null,
+            "IdRutaWorkflow": null,
+            "EstadoActual": null,
+            "PlantillaId": null,
+            "TipoPlantillaId": null,
+            "RequiereGestionDocumental": false,
+            "TieneTramiteDocumentalActivoEstado0": false,
+            "DestinoPostRegistro": "resumen",
+            "ContextoDocumental": null
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-11-ACTIVE_BEFORE-1f03939d975b",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/328/tomar",
+      "requestBody": {},
+      "http": {
+        "status": 401,
+        "durationMs": 4,
+        "requestId": null,
+        "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "bodyProjection": ""
+      }
+    },
+    {
+      "name": "TAKE",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/328/tomar",
+      "requestBody": {},
+      "http": {
+        "status": 200,
+        "durationMs": 78,
+        "requestId": "scrum496-real-11-TAKE-eebdbb5127df",
+        "responseSha256": "3f55c5afccf033aacbd1fb73ea69c93f64d6b8b951758ce25fcfb0d8662a6b7e",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdEstadoRadicado": 328,
+            "IdRadicado": 1050,
+            "ConsecutivoRadicado": "2600466700158",
+            "IdTareaWorkflow": 1140,
+            "EstadoAnterior": 1,
+            "EstadoActual": 0,
+            "RequiereGestionDocumental": true,
+            "TieneTramiteDocumentalActivoEstado0": true,
+            "DestinoPostRegistro": "documentos",
+            "ContextoDocumental": {
+              "IdGabinete": 0,
+              "IdTipoTramite": 1,
+              "TipoPlantillaTramite": "RADICACION ENTRANTE",
+              "UtilEstadoPendienteRad": true,
+              "IdRutaWorkflow": null,
+              "IdRutaWorkflowConfigurada": 9
+            },
+            "MetadataOperativa": {
+              "WorkflowFueCreado": false,
+              "MetaStatus": "ok",
+              "DurationMs": 43,
+              "RequestId": "scrum496-real-11-TAKE-eebdbb5127df"
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-11-TAKE-eebdbb5127df",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "COUNTER_AFTER",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "http": {
+        "status": 200,
+        "durationMs": 11,
+        "requestId": "scrum496-real-11-COUNTER_AFTER-31b57d7a1961",
+        "responseSha256": "49449e661189fee2af5af9232e03eef17b63040b369e122849c5f059abb3cb28",
+        "bodyProjection": {
+          "success": true,
+          "message": "YES",
+          "data": {
+            "TotalPendientes": 131
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-11-COUNTER_AFTER-31b57d7a1961",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "ACTIVE_AFTER",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "http": {
+        "status": 200,
+        "durationMs": 17,
+        "requestId": "scrum496-real-11-ACTIVE_AFTER-947b4e97cc4e",
+        "responseSha256": "ffb4cee8616c51ad6469977c68d64cedd4374fd32fb092071fb9d40d981ba28f",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "TieneActivoEstado0": true,
+            "IdEstadoRadicado": 328,
+            "IdRadicado": 1050,
+            "ConsecutivoRadicado": "2600466700158",
+            "IdTareaWorkflow": 1140,
+            "IdRutaWorkflow": 9,
+            "EstadoActual": 0,
+            "PlantillaId": 67,
+            "TipoPlantillaId": 1,
+            "RequiereGestionDocumental": true,
+            "TieneTramiteDocumentalActivoEstado0": true,
+            "DestinoPostRegistro": "documentos",
+            "ContextoDocumental": {
+              "IdGabinete": 0,
+              "IdTipoTramite": 1,
+              "TipoPlantillaTramite": "RADICACION ENTRANTE",
+              "UtilEstadoPendienteRad": true,
+              "IdRutaWorkflow": 9,
+              "IdRutaWorkflowConfigurada": 9
+            }
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-11-ACTIVE_AFTER-947b4e97cc4e",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "LIST_PENDING_AFTER",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "requestBody": {
+        "SearchType": 1,
+        "Search": "2600466700158",
+        "SortField": "id_estado_radicado",
+        "SortDir": "DESC",
+        "Page": 1,
+        "PageSize": 10,
+        "IncludeConfig": true
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 53,
+        "requestId": "scrum496-real-11-LIST_PENDING_AFTER-79814dc9f6ca",
+        "responseSha256": "7b78ae991f4273e35de62a307b6362ff11bc5a60623495f2e81e897d00a79ab3",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "TableId": "lista-radicados-pendientes",
+            "Title": "lista-radicados-pendientes",
+            "Columns": [
+              {
+                "Key": "id_estado_radicado",
+                "ColumnName": "id_estado_radicado",
+                "DataIndex": "id_estado_radicado",
+                "Field": "id_estado_radicado",
+                "HeaderName": "IdEstadoRadicado",
+                "Title": "IdEstadoRadicado",
+                "DataType": "number",
+                "RenderType": "hidden",
+                "Visible": false,
+                "Sortable": false,
+                "Order": 1,
+                "Width": 0,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "select",
+                "AgGridFilterType": "agSetColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "id_tarea_workflow",
+                "ColumnName": "id_tarea_workflow",
+                "DataIndex": "id_tarea_workflow",
+                "Field": "id_tarea_workflow",
+                "HeaderName": "IdTareaWorkflow",
+                "Title": "IdTareaWorkflow",
+                "DataType": "number",
+                "RenderType": "hidden",
+                "Visible": false,
+                "Sortable": false,
+                "Order": 2,
+                "Width": 0,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "select",
+                "AgGridFilterType": "agSetColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "consecutivo_radicado",
+                "ColumnName": "consecutivo_radicado",
+                "DataIndex": "consecutivo_radicado",
+                "Field": "consecutivo_radicado",
+                "HeaderName": "Numero Radicado",
+                "Title": "Numero Radicado",
+                "DataType": "text",
+                "RenderType": "grid_text",
+                "Visible": true,
+                "Sortable": true,
+                "Order": 3,
+                "Width": 180,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "text",
+                "AgGridFilterType": "agTextColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "remitente",
+                "ColumnName": "remitente",
+                "DataIndex": "remitente",
+                "Field": "remitente",
+                "HeaderName": "Remitente",
+                "Title": "Remitente",
+                "DataType": "text",
+                "RenderType": "grid_text",
+                "Visible": true,
+                "Sortable": true,
+                "Order": 4,
+                "Width": 220,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "text",
+                "AgGridFilterType": "agTextColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "tramite",
+                "ColumnName": "tramite",
+                "DataIndex": "tramite",
+                "Field": "tramite",
+                "HeaderName": "Tramite",
+                "Title": "Tramite",
+                "DataType": "text",
+                "RenderType": "grid_text",
+                "Visible": true,
+                "Sortable": true,
+                "Order": 5,
+                "Width": 220,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "text",
+                "AgGridFilterType": "agTextColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "fecha_registro",
+                "ColumnName": "fecha_registro",
+                "DataIndex": "fecha_registro",
+                "Field": "fecha_registro",
+                "HeaderName": "Fecha",
+                "Title": "Fecha",
+                "DataType": "date",
+                "RenderType": "grid_date",
+                "Visible": true,
+                "Sortable": true,
+                "Order": 6,
+                "Width": 140,
+                "Align": "left",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": false,
+                "Filterable": true,
+                "FilterType": "date",
+                "AgGridFilterType": "agDateColumnFilter",
+                "FilterOptions": null
+              },
+              {
+                "Key": "actions",
+                "ColumnName": "actions",
+                "DataIndex": "actions",
+                "Field": "actions",
+                "HeaderName": "Opciones",
+                "Title": "Opciones",
+                "DataType": "custom",
+                "RenderType": "custom",
+                "Visible": true,
+                "Sortable": false,
+                "Order": 7,
+                "Width": 140,
+                "Align": "center",
+                "Pinned": null,
+                "LockPinned": null,
+                "IsActionColumn": true,
+                "Filterable": false,
+                "FilterType": "none",
+                "AgGridFilterType": "none",
+                "FilterOptions": null
+              }
+            ],
+            "Rows": [],
+            "ToolbarActions": [],
+            "BulkActions": [],
+            "RowActions": [],
+            "MenuActions": [],
+            "CellActions": [
+              {
+                "ColumnKey": "actions",
+                "Action": {
+                  "ActionId": "asignacion-tarea",
+                  "Label": "asignacion de tarea",
+                  "Placement": "row",
+                  "Presentation": "button",
+                  "Behavior": "client_event",
+                  "BehaviorConfig": null,
+                  "Request": {
+                    "RowIdField": "id_estado_radicado",
+                    "PayloadFields": {
+                      "id_estado_radicado": "id_estado_radicado",
+                      "id_tarea_workflow": "id_tarea_workflow",
+                      "consecutivo_radicado": "consecutivo_radicado"
+                    }
+                  },
+                  "Icon": null,
+                  "Tone": "primary",
+                  "RequiresConfirm": false,
+                  "ConfirmTitle": null,
+                  "ConfirmMessage": null,
+                  "IsDivider": false,
+                  "Children": null,
+                  "RequiredClaimsAny": null,
+                  "RequiredClaimsAll": null,
+                  "ClaimKey": null,
+                  "Rules": null
+                }
+              }
+            ],
+            "Pagination": {
+              "Page": 1,
+              "PageSize": 10,
+              "Total": 0
+            },
+            "Sorting": {
+              "SortField": "id_estado_radicado",
+              "SortDir": "desc"
+            }
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "DELIBERATE_REPEAT",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/328/tomar",
+      "requestBody": {},
+      "http": {
+        "status": 400,
+        "durationMs": 18,
+        "requestId": "scrum496-real-11-DELIBERATE_REPEAT-e8b3b56f5ab4",
+        "responseSha256": "be3d9cb461f0142cfe042ea25895e66700ed9c0b55e13277df1bed268fa3dea5",
+        "bodyProjection": {
+          "success": false,
+          "message": "El radicado ya esta activo para gestion documental. Code=RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE; requestId=scrum496-real-11-DELIBERATE_REPEAT-e8b3b56f5ab4",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ERROR",
+            "RequestId": "scrum496-real-11-DELIBERATE_REPEAT-e8b3b56f5ab4",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validation",
+              "Operation": "take-pending",
+              "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE",
+              "TechnicalDetail": "El radicado ya esta activo para gestion documental."
+            }
+          },
+          "errors": [
+            {
+              "Type": "Error",
+              "Code": "RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE",
+              "Message": "El radicado ya esta activo para gestion documental.",
+              "UserMessage": "El radicado ya esta activo para gestion documental.",
+              "Field": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "after": {
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 0,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "pending": 131,
+    "sequence": [
+      {
+        "Consecutivo_Rad": "158",
+        "Consecutivo_CodBarra": "158"
+      }
+    ],
+    "documents": 942,
+    "states": 308,
+    "general": 1128,
+    "responses": 668,
+    "workflow": [
+      [
+        {
+          "id_Tarea": 1140,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      [
+        {
+          "Id_Usuario": 137,
+          "Id_Actividad": 91,
+          "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+          "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0
+        }
+      ],
+      [
+        {
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1140
+        }
+      ],
+      [
+        {
+          "Tasks": 859
+        }
+      ],
+      [
+        {
+          "WorkflowStates": 2658
+        }
+      ],
+      [
+        {
+          "RouteRows": 843
+        }
+      ]
+    ]
+  },
+  "mutationOutcome": {
+    "successfulTransitions": 1,
+    "deliberateRejectedRepeat": 1,
+    "sqlWritesByHarness": 0,
+    "registrationPosts": 0,
+    "finalState": 0,
+    "pendingBefore": 132,
+    "pendingAfter": 131,
+    "keptFor": "review_active_test_record"
+  },
+  "observations": [
+    "Solo cambia el estado328 de1 a0; se conserva documento1050/radicado2600466700158 y tarea1140.",
+    "El body vacío demuestra resolución de tarea desde el vínculo persistido; WorkflowFueCreado:false y conteos Workflow estables.",
+    "La repetición es deliberada y posterior a la reconciliación; no hay reintentos automáticos ni SQL de escritura del arnés.",
+    "Queda activo el registro marcado como prueba. No certifica otra modalidad, provisión de tarea ausente, competencia concurrente ni interfaz React/IIS."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T16:16:41.645Z"
+}

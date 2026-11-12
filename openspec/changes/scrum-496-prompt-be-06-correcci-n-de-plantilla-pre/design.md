@@ -1,258 +1,150 @@
 ## Context
 
-- Jira issue key: SCRUM-496
-- Jira summary: Prompt BE-06 — Corrección de plantilla predeterminada por dirección
-- Jira URL: https://contasoftcompany.atlassian.net/browse/SCRUM-496
+SCRUM-496 / BE-06. Motivación y alcance en [proposal.md](proposal.md); requisitos en [specs/jira-scrum-496/spec.md](specs/jira-scrum-496/spec.md). Se sustituye el scaffolding de `abc18342`, conservado en Git. La [fuente BE-06](../../../Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md) conserva las matrices PD-01..10 y E2E-PD-01..14 completas.
+
+Inspección estática de checkouts locales del 2026-11-11; HEAD, rutas y hashes en `refinement-source-review.json`. No se consultó una base real ni se acreditó despliegue. DocuArchi.Api tiene cambios locales previos en `RadicationCompletionPolicyController.cs`, `.csproj.user` y `appsettings.Development.json`: conservarlos y aislar la implementación si siguen presentes. No copiar configuración ni credenciales a evidencia.
+
+| Fuente inspeccionada | Hallazgo | Consecuencia |
+|---|---|---|
+| `MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs` | Dos sobrecargas default; filtro por marca, ID DESC, Limit=1. La consulta explícita por ID es distinta. | Dirección interna obligatoria y selección separada de históricos. |
+| `MiApp.Models/Models/Radicacion/PlantillaRadicado/SystemPlantillaRadicado.cs` | Ya existen Tipo_Plantilla, Estado_Plantilla y util_default_radicado. | No requiere columna ni migración. |
+| `TipologiasDocumentalesContextStrategies.cs` | TryParse normaliza y reconoce los dos textos; EsEntranteCompatible admite desconocidos. | Reutilizar semántica estricta, sin fallback permisivo. |
+| Autocomplete token, fecha límite, lista de pendientes | Fallo de selector convertido en éxito vacío. | Separar ausencia legítima y error. |
+| `PlantillaRadicacionDefaultService` y otros consumidores | Fallos reducidos a mensajes genéricos/catch sin causa. | Propagación interna y diagnóstico seguro en frontera. |
+| `DatabaseOperationDiagnostics`, `TomarRadicadoPendienteErrors` | Captura primaria/secundaria y metadata; la fábrica de tomar concatena diagnóstico en message. | Reutilizar captura/proyección compatibles, sin copiar esa concatenación para el delta. |
+| `RegistrarRadicacionEntranteRepository` | Transacción, bloqueo de secuencia Q01, escrituras Q02/Q03 y relaciones Q04. | Revalidar selección antes de consumir/escribir, no confundirlo con Q04. |
+| `IDapperCrudEngine` | GetAllAsync y GetAllBeginTransAsync con conexión, transacción y FOR UPDATE. | Reutilizar lectura bloqueante existente. |
+| Composición API | Registros históricos en Program.cs y default service en AddRadicacionCore. | DI modular del componente, sin reorganización general. |
 
 ## Context Reference
 
 <!-- code-readability-policy: v1 -->
 <!-- documentation-local-policy: v1 -->
-- Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08)
-- Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08): validacion local al cierre, sin tareas nuevas en CI.
-- openspec/context/multi-repo-context.md
-- openspec/context/OPSXJ_BACKEND_RULES.md
-- Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
 
-## Problem Statement
+- `openspec/context/multi-repo-context.md`, regenerado para el refinamiento; inventario operativo, no prueba de compatibilidad entre commits.
+- `openspec/context/OPSXJ_BACKEND_RULES.md` y `Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md`: capas, interfaces, contratos y revisión. En DI prevalece la instrucción específica BE-06: extensión modular, Program.cs solo invoca composición.
+- [Exploración y política 7.1](../../../Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/01-Exploracion-Consolidada.md#71-política-aprobada-de-plantilla-activa-por-dirección), con auditoría histórica enlazada. Revalidar valores, constraints y proveedor al implementar.
+- SCRUM-496 entrega primero el selector; SCRUM-491 reutiliza su contrato y desarrolla tabla/identidad explícita e histórica. No existe dependencia inversa.
+- Los satélites siguen `traceability_only` operativamente hasta existir diff real; el impacto previsto no autoriza PRs vacíos ni editar sync.md sin reconciliar orchestration-state.json mediante tooling.
 
-OPSXJ-MANAGED-BEGIN:opsxj-prompt-6924ff660b0ea46adb6a14c789542f5e Fuente: Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md <!-- opsxj: {"dependsOn":[]} -->
+## Goals / Non-Goals
 
-# Prompt BE-06 — Corrección de plantilla predeterminada por dirección
+**Goals:** selector único por dirección; diez consumidores entrantes coherentes; rechazo de incoherencias antes de efectos; diagnóstico seguro; contrato reutilizable por BE-01; compatibilidad HTTP demostrada.
 
-Fecha: 2026-11-06. Estado: prompt de implementación preparado, pendiente de ejecución. Su redacción no acredita implementación, compatibilidad runtime ni pruebas ejecutadas.
+**Non-Goals:** flujo saliente completo, administración/activación o reparación de plantillas/datos, BE-01..05, nuevas rutas/parámetros HTTP, cambios React, migración general de errores/nombres/DI o autorización ampliada sobre históricos.
 
-## ROL ESPERADO
+## Decisions
 
-Actúa como arquitecto y desarrollador senior .NET. Bajo D:/imagenesda/GestorDocumental/DocuArchiCore, trabajar en los checkouts afectados: DocuArchi.Api, MiApp.Repository, MiApp.Services, MiApp.DTOs y MiApp.Models; DocuArchiCore coordina documentación/pruebas. Inspeccionar AGENTS, estado y cambios locales; preservar trabajo ajeno y contratos HTTP.
+### D-01 — Dirección interna explícita
 
-## OBJETIVO
+Crear `DireccionPlantillaRadicacion` en `MiApp.Models/Models/Radicacion/PlantillaRadicado/`, con Entrante y Saliente y correspondencia estricta a RADICACION ENTRANTE/SALIENTE. El valor predeterminado o desconocido se rechaza: no significa Entrante implícito. Normalizar como TryParse, sin trasladar dependencias desde Repository a Services ni cambiar tipologías incidentalmente.
 
-Corregir la selección de la plantilla predeterminada en el flujo entrante implementado: utilizar la única plantilla activa de su dirección, coherente con la marca default, y adaptar sus consumidores sin parámetros HTTP nuevos ni cambios frontend. El mecanismo interno debe admitir ambas direcciones; el flujo saliente todavía no está implementado según aclaración funcional del usuario.
+Evolucionar `ISystemPlantillaRadicadoR` con nombres propuestos `ConsultarPlantillaPredeterminadaPorDireccionAsync` y `RevalidarPlantillaPredeterminadaPorDireccionAsync`. Ambos exigen dirección; el segundo recibe conexión/transacción del llamador e ID esperado. Reutilizar AppResponses y diagnóstico interno. Conservar cancelación donde el mecanismo la soporte, sin prometerla para operaciones que no la reciben. Actualizar llamadas y dobles; retirar/adaptar las dos sobrecargas globales sin dejar camino productivo sin dirección. La consulta explícita por ID mantiene su semántica histórica.
 
-## ALCANCE
+Alternativa descartada: bool/dirección opcional o global; admite omisiones y confusión con interna/externa o modalidad.
 
-Crear o modificar funciones C# del selector compartido de plantilla y de sus diez servicios consumidores actuales, con cambios de contratos internos, DI y pruebas pertinentes. Preservar rutas, verbos, parámetros públicos, DTOs HTTP, casing JSON, claims y políticas de autorización existentes. Prohibido incorporar tipoPlantilla, tipo u otro argumento público para esta corrección, tanto requerido como no requerido. Conservar el significado de respuestas y el comportamiento de solicitudes válidas con configuración válida.
+### D-02 — Cardinalidad antes de marca
 
-No implementar saliente, activar/desactivar plantillas ni migrar datos reales. No ampliar autorizaciones sobre pendientes históricos. Las seis operaciones de Consulta Previa con rad_gestion fija conservan sus correcciones BE-02..04; esta selección de default no reemplaza su resolución documental. El autocomplete documental nuevo y su contrato propio corresponden a BE-05; sus campos públicos no se trasladan a APIs existentes.
+En el alias autenticado consultar hasta dos activas (Estado_Plantilla=1) de la dirección solicitada, sin filtrar primero util_default_radicado. Cero rechaza configuración; dos detectan duplicidad aunque solo una esté marcada; una exige marca=1. El orden no determina ganador. Validar ID y nombre de tabla de metadata persistida con reglas existentes y valores parametrizados; no aceptar tabla/alias cliente ni fallback a rad_gestion.
 
-## FUENTES Y DEPENDENCIAS
+Compartir criterios y evaluación entre GetAllAsync y GetAllBeginTransAsync para evitar divergencias. Revalidar collation/normalización del proveedor en fixtures. Si QueryOptions no expresa la comparación requerida, justificar Dapper parametrizado y probarlo; no concatenar datos cliente. Una consulta por marca primero es insuficiente aunque use Limit=2.
 
-Leer el [índice](../README.md), la [política 7.1](../../Exploracion/01-Exploracion-Consolidada.md#71-política-aprobada-de-plantilla-activa-por-dirección) y la [auditoría con fuentes/hashes](../../Exploracion/Evidencias/AuditoriaDefault-2026-11-06/informe-auditoria.json). Revalidar código actual; esa auditoría local no acredita despliegue.
+Distinguir cero activas, duplicidad, marca incoherente, dirección desconocida, metadata inválida y fallo técnico. Capturar causa disponible incluso con Success=false sin excepción. Reutilizar códigos públicos por endpoint desde baseline; no imponer un catálogo global nuevo.
 
-Puntos iniciales: MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs; MiApp.Models/Models/Radicacion/PlantillaRadicado/SystemPlantillaRadicado.cs; MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/TipologiasDocumentalesContextStrategies.cs y su TipologiasDocumentalesDireccion.TryParse. Revisar los controllers PlantillaRadicacionController, RadicacionController, RadicacionPendientesController y TramiteController, sus servicios, repositorios y composición DI real.
+### D-03 — Diez consumidores y once pares HTTP
 
-BE-06 (SCRUM-496) se ejecuta primero y entrega el selector único por dirección, contrato interno, DI y garantías transaccionales. [BE-01](BE-01-resolucion-documental-compartida.md) (SCRUM-491) depende de esa entrega y reutiliza el selector para selección operativa; desarrolla tabla e identidad documental explícita e histórica.
+Rutas de servicios relativas a `MiApp.Services/Service/Radicacion/`. La fuente de dirección es el contexto funcional entrante confirmado en BE-06, no el nombre genérico de la ruta. El frontend no aporta un tipo nuevo. Contradicciones con identidad persistida se rechazan sin sustituir IDs.
 
-## CONTRATOS Y CONSUMIDORES A CORREGIR
-
-Inventariar de nuevo todas las llamadas a SolicitaEstructuraPlantillaRadicacionDefault y comprobar las dos sobrecargas actuales. La lista inicial comprende diez servicios y once combinaciones HTTP:
-
-| Método y ruta existente | Servicio actual | Regla de integración |
+| Servicio / archivo | Verbo y ruta existente | Integración |
 |---|---|---|
-| GET /api/PlantillaRadicado/plantilla-default | PlantillaRadicacionDefaultService | El servicio del flujo entrante actual aporta dirección interna Entrante. |
-| GET /api/PlantillaRadicado/listaPlantilla | PlantillaRadicacionL | Mantener estructura/controles y resolver la activa entrante de la operación actual. |
-| POST /api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado | SolicitaAutoCompleteTokenRadicadoService | Buscar en la tabla de la activa entrante resuelta por backend; conservar el contrato rowTomSelect y los límites existentes. |
-| POST /api/radicacion/registrar-entrante | RegistrarRadicacionEntranteService | Dirección entrante explícita de operación; validar coherencia del trámite con la plantilla antes de consumir consecutivos o escribir. |
-| GET /api/tramite/tramites/solicitaFechaLimiteRespuesta | FechaLimiteRespuestaService | Contrastar la plantilla asociada al idTipoTramite existente y la configuración operativa entrante; conservar fechaBase y algoritmo de cálculo. |
-| GET /api/radicacion/pendientes/estado-activo | RadicacionPendienteEstadoActivoService | Resolver ámbito entrante internamente y mantener permisos/contrato de reentrada. |
-| GET /api/radicacion/pendientes/contador | RadicacionPendientesContadorService | Mismo ámbito entrante y usuario del listado. |
-| GET y POST /api/tramite/tramites/apListaRadicadosPendientes | ListaRadicadosPendientesService | Mantener paginación, búsqueda y conteo en el mismo ámbito entrante; conservar el body actual. |
-| POST /api/radicacion/pendientes/{idEstadoRadicado:long}/enviar-pendiente | EnviarRadicadoPendienteService | Resolver identidad/plantilla persistida del estado y contrastarla con la operativa entrante, conservando controles de usuario, estado y filas afectadas. |
-| POST /api/radicacion/pendientes/{idEstadoRadicado:long}/tomar | TomarRadicadoPendienteService | Mismo contraste; conservar exclusión de activo, coordinación Workflow, transacciones, compensaciones y concurrencia existentes. |
+| PlantillaRadicado/PlantillaRadicacionDefaultService.cs | GET /api/PlantillaRadicado/plantilla-default | ID/nombre/tipo de la activa entrante. |
+| PlantillaRadicado/PlantillaRadicacionL.cs | GET /api/PlantillaRadicado/listaPlantilla | Estructura/campos/metadatos de esa plantilla. |
+| PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs | POST /api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado | Tabla backend validada; rowTomSelect/límites y consulta histórica admitida. |
+| Tramite/RegistrarRadicacionEntranteService.cs | POST /api/radicacion/registrar-entrante | Dirección explícita de operación; trámite coherente; IdPlantilla backend conserva JsonIgnore. |
+| Tramite/FechaLimiteRespuestaService.cs | GET /api/tramite/tramites/solicitaFechaLimiteRespuesta | Contrastar idTipoTramite con la operativa entrante; conservar fechaBase/calendario. |
+| Tramite/RadicacionPendienteEstadoActivoService.cs | GET /api/radicacion/pendientes/estado-activo | Ámbito entrante, usuario/alias, permisos y contexto de reentrada vigentes. |
+| Tramite/RadicacionPendientesContadorService.cs | GET /api/radicacion/pendientes/contador | Mismo usuario/plantilla/ámbito del listado sin búsqueda. |
+| Tramite/ListaRadicadosPendientesService.cs | GET y POST /api/tramite/tramites/apListaRadicadosPendientes | Paginación, búsqueda, orden, total y body actuales. |
+| Tramite/EnviarRadicadoPendienteService.cs | POST /api/radicacion/pendientes/{idEstadoRadicado:long}/enviar-pendiente | Identidad/propietario/estado/plantilla persistidos frente a operativa; transición 0→1. |
+| Tramite/TomarRadicadoPendienteService.cs | POST /api/radicacion/pendientes/{idEstadoRadicado:long}/tomar | Mismo contraste; transición 1→0, exclusión, Workflow y compensación. |
 
-El usuario confirmó que el flujo actual es entrante; el nombre genérico de una ruta no lo demuestra. Registrar ámbito y llamadas por consumidor. Preservar identidades persistidas de documento/estado/trámite, sin reemplazarlas por IDs de la default.
+Descartado: corregir solo plantilla-default; deja nueve consumidores con selección global o error silenciado.
 
-## POLÍTICA Y GARANTÍAS
+### D-04 — Conexión, transacción e identidad
 
-1. En el contexto autenticado existente, Tipo_Plantilla reconoce RADICACION ENTRANTE y RADICACION SALIENTE; Estado_Plantilla=1 indica activa y util_default_radicado=1 la predeterminada. Reutilizar normalización/validación ya implementada cuando sea compatible. La dirección no es interna/externa, módulo ni Nuevo/Anexo/Relacionado.
-2. Para la dirección interna solicitada, consultar hasta dos activas sin filtrar primero la marca default. Debe existir exactamente una y esa misma fila debe tener util_default_radicado=1. Una activa entrante y otra saliente es válido; dos activas del mismo tipo son inválidas aunque solo una tenga la marca. No resolver por mayor ID ni devolver el primer duplicado.
-3. Distinguir cero/varias activas, activa sin marca, marca solo inactiva, dirección desconocida, tabla inválida y fallo de proveedor. Inactivas no son candidatas; no reparar marcas ni ignorar incoherencias. Validar contexto/identificadores backend y parametrizar valores; prohibido tabla/alias cliente o fallback a rad_gestion.
-4. Resolver ambas direcciones internamente; los consumidores entrantes aportan contexto explícito. Prohibido Entrante implícito global o una sobrecarga que seleccione por ID descendente. Revisar todos los consumidores al cambiar firmas; conservar DatabaseOperationDiagnostics y su propagación de causa.
-5. Para alta y cálculo de fecha, el trámite recibido debe existir y pertenecer a la plantilla operativa validada; reutilizar relaciones backend del tipo de trámite. Rechazar contradicción antes de escrituras. IdPlantilla del alta conserva JsonIgnore y su asignación backend. Mantener los cálculos de vencimiento y las modalidades implementadas.
-6. Enviar/tomar conservan rechazos por usuario, estado y plantilla distinta de la operativa; resolver un histórico no habilita su transición. Mantener IDs, filtros, exactamente una fila y bloqueos/transacciones. La lectura/relación histórica conserva su capacidad y no recibe un filtro global de activa.
-7. Revalidar la plantilla operativa en la conexión/transacción del alta que protege consecutivos y escrituras ante cambios concurrentes. Conservar bloqueo de plantilla/control de activo; una lectura previa en otra conexión no basta. Documentar consistencia y constraints realmente observados.
-8. Activación administrativa/exclusividad persistente requieren entrega propia. BE-06 detecta configuración inválida; no certifica otros escritores. Prohibido activar, desactivar o reparar datos reales para pasar pruebas.
+Tras abrir la transacción del alta y antes de Q02/Q03 u otro consumo/escritura, revalidar dirección e ID esperado con la conexión/transacción existente. Si Q01 debe seguir siendo primer bloqueo por orden de concurrencia, documentar y probar el orden; leer/bloquear secuencia no equivale a consumirla. Conservar orden consistente respecto de plantilla/activo para evitar inversión de locks.
 
-## TAREAS
+Probar lectura bloqueante, aislamiento, índices y visibilidad del conjunto que determina cardinalidad; bloquear únicamente la fila elegida no demuestra exclusividad frente a otra activación. BE-06 impide escribir con selección contradictoria en el instante protegido; no certifica escritores administrativos no cooperantes ni implementa exclusividad persistente. Una lectura previa en otra conexión es insuficiente.
 
-1. Capturar baseline de firmas HTTP, DTOs, JSON serializado, HTTP status, códigos, mensajes y comportamiento vacío/error de cada endpoint. Inventariar consumidores actuales y sus cambios locales; identificar qué evidencia de React está disponible. Una copia fechada no se considera checkout vigente sin evidencia.
-2. Diseñar el contrato interno de dirección y resultados de resolución, reutilizando modelos y diagnóstico existentes; entregar ese contrato y sus garantías de conexión/transacción a BE-01. Prohibido introducir parámetros HTTP o cambios frontend como solución.
-3. Corregir el selector compartido con cardinalidad/estado/tipo/marca, validación de tabla y preservación de causa. Identificar todas las llamadas y actualizar los diez servicios del cuadro; no dejar variantes globales sin resolver.
-4. Adaptar fuentes de contexto según el cuadro, contrastar identidad de trámite/estado y conservar reglas transaccionales. No renombrar DTOs públicos ni cambiar serialización global.
-5. Autocomplete token, lista de pendientes y fecha límite deben propagar configuración inválida/fallo de proveedor como error y conservar vacío legítimo con configuración válida. Reutilizar política HTTP/códigos/mensajes existentes cuando expresen el caso. Documentar nuevos rechazos de configuración preservando el manejo de error del consumidor.
-6. Ejecutar pruebas focales por servicio, integración de repositorio, contrato HTTP y la matriz E2E obligatoria completa de este prompt; comprobar DI/serialización y regresión de alta/pendientes/Workflow según impacto. Registrar compatibilidad por endpoint y el comportamiento de requests existentes sin nuevos campos.
-7. Documentar el SCRUM real. Ante consumidor ajeno al flujo entrante o incompatibilidad, registrar el impedimento y continuar trabajo independiente; prohibido resolverlo con un argumento público, reinterpretar la solicitud o aceptar con pendientes.
+Conservar Q04, identidades, control de activo y filas afectadas. En enviar/tomar mantener predicados transaccionales de estado/propietario/plantilla y coordinar la selección validada con esos controles. Mantener causa primaria y secundarias de rollback/compensación. No introducir transacción distribuida ni nuevas reglas de Workflow.
 
-## PRUEBAS OBLIGATORIAS Y CRITERIOS DE ACEPTACIÓN
+### D-05 — Baseline y respuestas compatibles
 
-Estos IDs PD identifican pruebas de este prompt, no tickets ni pruebas ya ejecutadas.
+Antes de editar, capturar para once pares HTTP request válido, ausencia y errores funcional/técnico; inspeccionar binding, serializadores, HTTP status real, message/errors y consumidor React vigente. Varios controllers retornan Ok(result) y otros BadRequest(result): no uniformar status por conveniencia.
 
-| ID | Escenario | Resultado exigido |
-|---|---|---|
-| PD-01 | Una activa entrante y una saliente; mayor ID saliente. | El flujo entrante obtiene entrante sin tipo en HTTP. Resolver interno saliente funciona mediante fixture, sin declarar flujo saliente implementado. |
-| PD-02 | Dos activas del mismo tipo con una o ambas marcadas default. | Error de configuración; nunca primera/mayor ID. |
-| PD-03 | Cero activas, marca inactiva y activa sin marca. | Rechazos diferenciados sin reparación, fallback ni éxito vacío. |
-| PD-04 | Dos contextos autenticados distintos y metadata malformada. | Aislamiento y error controlado; tabla de fuente backend validada. |
-| PD-05 | Los diez consumidores y once combinaciones HTTP. | Requests existentes y cuerpos válidos sin cambios de ruta, campos, casing o argumentos públicos; DI correcta. |
-| PD-06 | Configuración válida con cero coincidencias y fallo de selector/proveedor. | Conservar vacío legítimo; error correlacionado para configuración/fallo técnico, también en los tres consumidores que lo ocultaban. |
-| PD-07 | Alta/trámite/fecha base y plantilla contradictorios. | Rechazo antes de consumo/escritura; algoritmos, contrato JsonIgnore y resultados válidos compatibles. |
-| PD-08 | Enviar/tomar propio/ajeno, activo/pendiente y plantilla distinta/inactiva. | Mantener autorizaciones, rechazos y transiciones; no reasignar IDs ni ampliar históricos. |
-| PD-09 | Cambio concurrente de configuración, competencia por activo y fallos durante alta/tomar. | Vigencia contrastada con transacción pertinente; mantener bloqueos, rollback/compensación y causa principal/secundaria. |
-| PD-10 | Fallos conocidos/desconocidos, resultado fallido sin excepción y Production. | HTTP serializado, sanitización, propagación, correlación y compatibilidad ERR-01..08 con evidencia ejecutada. |
+Con configuración válida conservar resultados y ausencia legítima. Con fallo de selector, autocomplete token, fecha y listado devuelven fallo correlacionado, sin éxito vacío. Documentar esos rechazos nuevos y su efecto en consumidores, reutilizando códigos/estados cuando expresen el caso. Mantener significado de campos, DTOs públicos, casing, claims, autorización, parámetros y serialización global. No requerir cambios frontend.
 
-Las pruebas deben observar opciones/parámetros reales y tablas objetivo, no imponer una default global histórica en sus mocks. Mantener casos válidos previos; adaptar aserciones que exigían ID descendente/Limit=1. Un test que retorna anticipadamente por falta de Docker no acredita integración ejecutada. Usar esquemas/fixtures autorizados; no mutar registros históricos ni ejecutar arneses live por defecto.
+### D-06 — Errores y observabilidad
 
-## E2E OBLIGATORIAS PARA LOS DIEZ SERVICIOS
+Tipo: API existente; alcance de implementación `existing_api_errors`. Aplicar [ERR-01..08](../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md): conservar errors[].Code, errors[].UserMessage, significado de message y meta.RequestId. Publicar Stage, Operation, TechnicalCode y TechnicalDetail disponibles en meta.Metadata, o justificar equivalencia existente con evidencia; no inventar causa desconocida.
 
-Ejecutar E2E de los diez servicios y once combinaciones HTTP, incluidos GET/POST del listado: autenticación, DI/servicios/repositorios de producción y proveedor de base real, en entorno aislado. Mocks, llamadas directas C#, contratos aislados e inventario no son E2E. Conservar requests sin cambiar frontend; navegador React es cobertura distinta.
+Conservar DatabaseOperationDiagnostics y cadena interna repositorio/servicio/frontera, incluido resultado fallido sin excepción. Reutilizar catálogo/fábrica/proyección seguros cuando sean compatibles; nunca adjuntar el objeto interno al response. Sanitizar antes de truncar; preferir códigos/descripciones controlados. Prohibir ex.Message crudo, ex.ToString(), SQL, rutas, stack traces, secretos y datos personales/documentales en respuesta y logs.
 
-### Inventario y reutilización comprobables
+Correlacionar logs/respuesta por requestId, con stage, operation, errorCode, metaStatus, durationMs y usuarioId pertinente. Separar causa principal y fallos secundarios de rollback, compensación, limpieza o logging. Diagnóstico seguro disponible en Production/Network, sin depender de stdout/Development; Console exige prueba frontend distinta.
 
-Antes de crear o extender runners, ejecutar el inventario local de Tools/e2e-agent y conservar su salida:
+No copiar al delta la concatenación de Code/requestId a message observada en la fábrica de tomar, ni cambiar globalmente esa fábrica histórica. Preservar mensajes existentes y añadir metadata por el mecanismo compatible verificado.
 
-```powershell
-npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope radicacion --format json
-npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope "fecha limite" --format json
-```
+### D-07 — Capas, composición y entrega a BE-01
 
-Estos comandos generan un inventario de archivos locales; no ejecutan las APIs. El inventario realizado al preparar este prompt encontró los siguientes precedentes, que deben revalidarse al implementar: test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js para predeterminada; test/scrum341ValidacionDinamicaRadicacion.live.e2e.test.js para estructura; test/scrum340FechaLimiteFechaBase.live.e2e.test.js para fecha; test/scrum326ModuloRegistroRadicacion.live.e2e.test.js, test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js y test/scrum485PropietarioInicialRadicacion.live.e2e.test.js para alta; test/scrum318PendientesRadicacion.live.e2e.test.js, test/scrum319EstadoActivoRadicacion.live.e2e.test.js, test/scrum320ContadorPendientesRadicacion.live.e2e.test.js, test/scrum321EnviarPendienteRadicacion.live.e2e.test.js y test/scrum322TomarPendienteRadicacion.live.e2e.test.js para pendientes. Las rutas son relativas a Tools/e2e-agent. Su existencia no demuestra cobertura de la política nueva ni ejecución satisfactoria.
+MiApp.Models contiene el tipo interno; Repository consulta/revalida; Services orquesta contexto y errores; API compone y serializa. MiApp.DTOs se inspecciona por compatibilidad y conserva contratos públicos; no se fuerza un diff. No SQL en controllers/services ni Entity Framework nuevo.
 
-Reutilizar runners/helpers/escenarios según Tools/e2e-agent/README.md; documentar extensiones. No se encontró runner dedicado a solicitaAutoCompleteTokenRadicado: verificar y cubrir E2E-PD-03. Identificar casos nuevos por SCRUM real, conservando evidencia histórica. Inspeccionar mutaciones/configuración/fixtures antes de ejecutar runners live; encontrar sus nombres no autoriza ejecutarlos todos.
+Reutilizar `DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs` y `RadicacionPendientesServiceCollectionExtensions.cs`. Registros nuevos/sustituidos del componente van allí; eliminar únicamente duplicados que impidan DI inequívoca. Program.cs conserva llamadas de alto nivel y registros ajenos.
 
-### Fixtures, autenticación y alcance de la observación
+Cada traspaso incluye diseño/spec, archivos/commits revisados, AGENTS del coordinador y enlaces explícitos a [LEG](../../../Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md), [ERR](../../../Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md) y [DOC](../../../Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md): no se heredan automáticamente. BE-01 recibe firmas finales, DI, motivos de rechazo y propiedad de conexión/transacción/cancelación realmente soportada, sin selector paralelo.
 
-Usar bases/esquemas desechables y perfiles de prueba. Sembrar una activa por dirección, ambas marcadas y mayor ID saliente; tablas/registros distinguibles, activo y pendientes propios/ajenos/de otra plantilla, históricos inactivos y trámite/calendario conocidos. Registrar claims/alias y baseline sin secretos ni datos personales. Sembrar configuraciones inválidas solo allí; no alterar datos del usuario ni implementar administración.
+### D-08 — Verificación funcional y E2E
 
-Autenticar y verificar JWT/claims con el pipeline real, sin bypass de autorización. Contrastar persistencia mediante conexión independiente de los repositorios bajo prueba; HTTP 200 no basta. Las lecturas preservan documentos/consecutivos; distinguir escrituras técnicas de autenticación/auditoría y de negocio.
+Conservar completas PD-01..10 y E2E-PD-01..14 de BE-06. Inventariar `Tools/e2e-agent` con scopes radicacion y "fecha limite"; inventario no ejecuta APIs. Reutilizar runners SCRUM-318..322, 326, 329, 340, 341, 345 y 485 tras revisar sus mutaciones/opt-in. Agregar E2E dedicada del autocomplete token si sigue ausente. Registrar comandos reproducibles de suite/caso que existan realmente al implementar.
 
-### Matriz E2E por servicio
+Pruebas focales e integración cubren direcciones, cardinalidad/marca, aislamiento, metadata, vacío/fallo, trámite/fecha, permisos/identidad, bloqueo/concurrencia y primaria/secundarias. Las pruebas HTTP Production de los once pares observan serialización, causa conocida/desconocida, resultado fallido sin excepción, sanitización antes de truncar y correlación/compatibilidad.
 
-| ID E2E | Servicio y ruta | Verificación positiva y de estado real |
-|---|---|---|
-| E2E-PD-01 | PlantillaRadicacionDefaultService — GET /api/PlantillaRadicado/plantilla-default | Sin dirección nueva en HTTP, devuelve exactamente el ID/nombre/tipo de la activa entrante del fixture aunque saliente tenga mayor ID; comparar con configuración persistida y contrato serializado baseline. |
-| E2E-PD-02 | PlantillaRadicacionL — GET /api/PlantillaRadicado/listaPlantilla | La estructura, campos y metadatos pertenecen a la entrante correcta; usar campos sintéticos que distingan plantillas y verificar contrato de controles sin cambios documentales/consecutivos. |
-| E2E-PD-03 | SolicitaAutoCompleteTokenRadicadoService — POST /api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado | Request actual; devuelve consecutivos inequívocos de la tabla entrante y no los sembrados exclusivamente en otra tabla saliente, conserva rowTomSelect/límite y acredita vacío legítimo con configuración válida. Preservar la consultabilidad histórica ya admitida dentro del alcance; este caso no introduce un filtro documental nuevo por estado activo. |
-| E2E-PD-04 | RegistrarRadicacionEntranteService — POST /api/radicacion/registrar-entrante | Un alta controlada crea el documento y las referencias generales/estado/respuesta aplicables con el ID de plantilla entrante y el mismo consecutivo; verificar incremento exacto de la secuencia correspondiente y ausencia de escritura en la tabla/secuencia saliente. Conservar JsonIgnore y las ramas actuales de modalidad/módulo aplicables al fixture. |
-| E2E-PD-05 | FechaLimiteRespuestaService — GET /api/tramite/tramites/solicitaFechaLimiteRespuesta | Trámite de la plantilla operativa, fechaBase explícita y omitida, calendario con fin de semana/feriado y resultado esperado fijado en el fixture; contrastar días/plantilla persistidos. Un trámite contradictorio se rechaza; no recalcular el esperado llamando al mismo servicio. |
-| E2E-PD-06 | RadicacionPendienteEstadoActivoService — GET /api/radicacion/pendientes/estado-activo | Tras el alta propia devuelve la misma identidad activa; los estados salientes, ajenos e históricos del fixture no contaminan el ámbito. Comprobar también ausencia legítima de activo después de enviarlo a pendiente. |
-| E2E-PD-07 | RadicacionPendientesContadorService — GET /api/radicacion/pendientes/contador | Total exacto contra los pendientes propios entrantes sembrados; excluir otros usuarios/plantillas/estados. Comprobar variaciones +1 al enviar y -1 al tomar sobre la misma base aislada. |
-| E2E-PD-08 | ListaRadicadosPendientesService — GET y POST /api/tramite/tramites/apListaRadicadosPendientes | Cubrir ambos verbos por separado, paginación/búsqueda/orden vigentes y total contra filas persistidas con el mismo filtro. Sin filtro de búsqueda, total y contador coinciden; con búsqueda, contrastar el subconjunto esperado sin confundirlo con el contador global. |
-| E2E-PD-09 | EnviarRadicadoPendienteService — POST /api/radicacion/pendientes/{idEstadoRadicado:long}/enviar-pendiente | Transición propia 0→1 sobre exactamente el registro indicado; activo/lista/contador reflejan el resultado. Segundo envío, usuario ajeno, estado incompatible y plantilla distinta/inactiva conservan sus rechazos y no cambian identidades ni otros registros. |
-| E2E-PD-10 | TomarRadicadoPendienteService — POST /api/radicacion/pendientes/{idEstadoRadicado:long}/tomar | Transición propia 1→0 con la misma identidad; verificar activo/lista/contador, ausencia de otro activo y coordinación Workflow real cuando la configuración la exige. Repetición, usuario ajeno, plantilla distinta/inactiva y competencia por activo mantienen reglas y dejan un único estado activo, sin vínculos Workflow duplicados. |
+E2E-PD-01..10: diez servicios con GET/POST de PD-08 separados; PD-11 configuración/aislamiento/JWT; PD-12 recorrido encadenado; PD-13 concurrencia por barreras; PD-14 errores Production. Autenticación y pipeline productivos, base real aislada y persistencia por conexión independiente; dobles de fallos no reemplazan E2E positivas. No flags públicos ni sleeps arbitrarios.
 
-Registrar GET/POST del listado separadamente y variantes reales de permisos/error/ausencia. Conservar contratos; no inventar cuerpos ni homogeneizarlos para facilitar pruebas.
+Fixtures: una activa por dirección con mayor ID saliente, tablas/datos distinguibles, calendario/trámites conocidos, estados propios/ajenos/de otra plantilla e históricos inactivos. Configuración inválida solo allí. Guardar evidencia antes de destruir el esquema y limpiar únicamente datos propios sin rebobinar secuencias compartidas. El usuario autorizó el servidor de base de datos local el 11 de noviembre de 2026: utilizar esquemas propios allí, sin requerir Docker ni modificar sus datos existentes. Credenciales, host o Workflow faltantes se registran como impedimento/skipped, nunca PASS.
 
-### Escenarios transversales y recorrido integrado
+### D-09 — Legibilidad de métodos
 
-- E2E-PD-11 — Configuración y aislamiento en once pares HTTP: con perfiles/requests/estados/trámites válidos, probar cero activas, dos entrantes con una/ambas marcas, activa sin marca, default solo inactiva y metadata incompatible. Exigir rechazo correlacionado, sin fallback saliente, escrituras documentales ni consumo de secuencia. Repetir con dos contextos/alias; comprobar ausencia de JWT y claims insuficientes con contratos vigentes. No confundir una activa por tipo con duplicidad ni ocultar el selector tras errores de body/propiedad.
-- E2E-PD-12 — Diez servicios encadenados: login → predeterminada → estructura → autocomplete antiguo presembrado → fecha → alta con identidad nueva → activo → enviar → contador → listado GET/POST → tomar → activo/lista/contador finales. Asertar identidad/estado entre pasos y persistencia independiente final; HTTP exitosos sin esas comprobaciones no bastan.
-- E2E-PD-13 — Concurrencia/transacciones: con barreras, coordinar cambio de configuración en la revalidación del alta y competencia por pendientes del mismo usuario/plantilla. Verificar decisión coherente, escrituras exactas, exclusión de activo y rollback/compensación vigentes. Fallos solo en entorno aislado; sin esperas arbitrarias ni flags públicos de prueba.
-- E2E-PD-14 — Production en once pares HTTP: después de autenticar/resolver contexto, inducir fallo del selector/proveedor, resultado fallido sin excepción y causas secundarias aplicables; acreditar etapa real. Verificar HTTP, sanitización antes de truncar, correlación y compatibilidad ERR-01..08. Stubs que sustituyan la cadena real cuentan como integración de fallos, sin reemplazar E2E positivas HTTP/base real.
+Aplicar LEG-01..08 a métodos nuevos/modificados, interfaces y constructores públicos/privados/primarios: nombres españoles con acción y objeto, Async cuando corresponda y XML útil con summary, parámetros reales y returns incluso Task/ValueTask. Excepciones de nombre por framework/dependencia/compatibilidad requieren justificación por miembro. Sin renombrado general histórico.
 
-### Ejecución y evidencia exigidas
+Revisar comportamiento, efectos y errores por miembro/hash; registrar reviewedBy, reviewedAtUtc, id, sourceHash y explicación en architecture-review.json.codeReadabilityReview. Ejecutar validador -Verify antes de publicar. XML válido/compilación no certifican significado.
 
-Entregar comandos reproducibles de suite y por servicio, existentes en package/runner, con host/configuración no secreta, perfiles, commits/hashes y fixtures. Conservar opt-in/controles del runner. Inventario, discovery, dry-run y muestras no acreditan ejecución. Credenciales fuera de Git y reportes.
+### D-10 — Documentación y evidencia propia
 
-Por E2E-PD-01..14/subcaso, registrar en 05-Pruebas.md y JSON sanitizado: servicio, verbo/ruta, perfil, precondición/configuración, request, HTTP status/body, requestId, aserciones, verificación independiente de persistencia, duración, resultado y limpieza. Vincular PD-01..10, apiErrorReview y commits ejecutados; separar fallos principales/secundarios.
+Crear `Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/`, enlazando exploración y antecedentes SCRUM-345/346, 318..322, 340 y 416. Conservar índices y evidencias históricas; no acumular esta implementación en la exploración ni reescribir resultados históricos como actuales.
 
-Limpiar solo datos propios del esquema de prueba, también ante fallos; no rebobinar secuencias compartidas. Guardar evidencia antes de destruirlo. Omitidos/skipped/bloqueados por Docker, credenciales, host, base o Workflow requieren motivo; retorno anticipado no es PASS. Aceptación completa exige diez servicios, once pares HTTP y transversales ejecutados. Saliente solo prueba selección interna con fixtures PD-01.
+Entregar 01-Resumen, 02-Cambios-Tecnicos, 02-Modelo-De-Requerimientos, 04-Funciones, 05-Pruebas, 05-Contratos-Api y 06-Documento-Tecnico-Frontend. Este último documenta compatibilidad actual sin exigir React nuevo. Diagramas de casos de uso, secuencia, estados y clases, más los aplicables, se contrastan con símbolos, firmas, DTOs, autorización y validaciones reales.
 
-## RESTRICCIONES CRÍTICAS Y ARQUITECTURA
+Aplicar DOC-01..08 con documentation-local.json, diagram-contract.json/revisión ligada a sourceDigest y local-documentation.json del cambio. Ejecutar validación documental local al cierre con comando, resultado, alcance, exclusiones y hashes; sin jobs nuevos CI. Consistencia estructural no certifica fidelidad funcional completa.
 
-Cuando el alcance afecte frontera HTTP, conservar [ApiController], [Authorize] y AppResponses<T>, AppMeta/AppError, claims defaulalias/usuarioid, requestId y atributos existentes. El controller debe delegar a service/use case: no SQL ni acceso directo a repositorios; servicios orquestan reglas y repositorios consultan/persisten. Reutilizar DapperCrudEngine + QueryOptions para lecturas; operaciones transaccionales conservan conexión/Dapper cuando el engine no expresa sus garantías. No introducir Entity Framework ni SQL sensible concatenado desde el cliente.
+La revisión de implementación registra architecture-review.json.apiErrorReview con existing_api_errors y ocho requisitos ERR-01..08: explicación, rutas/hashes de código/prueba/resultado, comando real, outcome y commits por repo. No crear passed provisional. Este refinamiento acredita solo inspección estática y validación de artefactos.
 
-Mantener responsabilidad por capa y rutas canónicas del componente. Para piezas nuevas, usar estos patrones y concretar el dominio/subcarpeta desde el módulo actual antes de editar:
+### D-11 — Ejecución y entrega local
 
-    DocuArchi.Api/Controllers/<Dominio>/<Componente>/
-    MiApp.DTOs/DTOs/<Dominio>/<Componente>/
-    MiApp.Models/Models/<Dominio>/<Componente>/
-    MiApp.Services/Service/<Dominio>/<Componente>/
-    MiApp.Repository/Repositorio/<Dominio>/<Componente>/
+Orden: contrato/selector → revalidación → consumidores/DI → pruebas/documentación → entrega local de desarrollo antes de pruebas API gestionadas → revisión vigente/publicación. Usar `opsxj:orchestrate:local-delivery -- SCRUM-496 -Stage development -NonInteractive` según el estado real y conservar cambios ajenos/configuración local; revalidar evidencia sobre el checkout ejecutado.
 
-Reutilizar PlantillaRadicado y Tramite existentes, dominio Radicacion en servicios/API/DTOs/modelos y Radicador en Repository; no mover componentes históricos para cumplir este prompt. Si hay cambios DI, usar extensión modular en DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs. Program.cs se limita a la llamada de alto nivel builder.Services.Add<Modulo>(builder.Configuration); no agregar registros individuales de servicios allí. Mantener Swagger/OpenAPI fiel al contrato existente y conservar PropertyNamingPolicy global.
+Publicar solo después de las tareas y revisión con `opsxj:orchestrate:publish -- SCRUM-496 -NonInteractive`; merge y archivo son pasos posteriores. La excepción de CI del merge documental no acredita una futura implementación. Este refinamiento no publica ni modifica Jira, ejecuta CI/workflows o APIs live.
 
-## DOCUMENTACIÓN TÉCNICA
+## Risks / Trade-offs
 
-Ubicar documentación existente y actualizar documentación existente de los componentes en sus índices/enlaces y contratos afectados, conservando antecedentes y evidencias históricas. Crear la carpeta propia del SCRUM real conforme a Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto; para el área actual, concretar Docs/Architecture/Radicacion/Core/SCRUM-000-correccion-plantilla-predeterminada/. Sustituir el marcador por el ticket asignado antes de implementar, sin inventarlo ni acumular esta entrega en la carpeta de otro SCRUM.
+- Configuración antes tolerada pasará a rechazo → casos inválidos y comunicación del rechazo, sin reparar producción.
+- Locks/collation dependen de proveedor/índices/aislamiento → pruebas con barreras y observación real; no afirmar exclusividad administrativa universal.
+- Tres consumidores cambian su salida ante fallo → baseline y verificación HTTP/React, manteniendo vacío válido.
+- HEAD satélites/changelog local pueden variar → revalidar hashes antes de editar/ejecutar y aislar el delta del ticket.
+- Pruebas compartidas pueden no compilar con fuentes incompatibles, como el fallo CI previo de SCRUM-472 → reconstruir unidad compatible y registrar impedimentos; no declarar PASS ni ocultarlo cambiando workflows.
+- Saliente carece de flujo implementado → probar selección interna con fixtures sin atribuir recorrido completo.
 
-Entregar 01-Resumen.md, 02-Cambios-Tecnicos.md, 05-Pruebas.md, 05-Contratos-Api.md y 06-Documento-Tecnico-Frontend.md, o nombres equivalentes explícitamente mapeados si la estructura existente los impone. Incluir inventario de funciones/parámetros/retornos/errores, DTOs, autorización, validaciones y compatibilidad del transporte actual sin cambios React. Mantener Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md, Diagramas/03-Estados.md y Diagramas/04-Clases.md, más los aplicables, ligados a símbolos y firmas reales según DOC-01..08.
+## Migration Plan
 
-## ENTREGABLE FINAL
+Sin migración de esquema/datos autorizada. Entregar conjuntamente modelos internos, Repository, Services y composición compatibles. Probar en esquema aislado y conservar appsettings del usuario. Diagnosticar mediante lectura autorizada configuraciones inválidas de otros entornos y remitir su corrección al responsable administrativo.
 
-Ejecutar build y pruebas unitarias, focales, HTTP serializado, DI, repositorio/transacción según impacto, y E2E-PD-01..14 de diez servicios/once pares HTTP en entorno aislado. Inventario selecciona runner, sin sustituir ejecución; evitar live por defecto o E2E atribuidas a mocks. Entregar comandos/resultados, compatibilidad, commits/checkouts y pendientes por criterio. Parcial, compilación o prompt-review no acreditan aceptación.
-
-## LEGIBILIDAD DE FUNCIONES
-
-LEG-NORMA: Aplicar [LEG-01 a LEG-08](../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md), fuente Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.
-LEG-NOMBRES: Exigir nombres descriptivos en español, con verbo y objeto/finalidad del dominio, coherentes con el comportamiento real.
-LEG-ALCANCE: Aplicar a funciones C# de producción nuevas y modificadas, públicas y privadas, interfaces y constructores; conservar Async, sin renombrado general del histórico intacto.
-LEG-XML: Documentar con XML útil encima de métodos, firmas de interfaces y constructores, incluidos primarios. Exigir summary del propósito, param reales no vacíos y returns significativo cuando corresponde; describir errores y efectos reales.
-LEG-EXCEPCIONES: Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible; mantener XML obligatorio y verificar consumidores antes de cambiar firmas.
-LEG-EVIDENCIA: Inspeccionar el código y registrar revisión semántica por miembro y SHA256 vigente en architecture-review.json.codeReadabilityReview. Un PASS textual no acredita significado ni cumplimiento del código.
-
-## DOCUMENTACIÓN Y ENTREGA
-
-Aplicar [AGENTS del coordinador](../../../../../../../AGENTS.md), [ERR-01..08](../../../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Incluir estos enlaces y obligaciones explícitamente en cada traspaso a DocuArchi.Api, MiApp.DTOs, MiApp.Models, MiApp.Services y MiApp.Repository: AGENTS del coordinador no se hereda allí. Leer también sus instrucciones propias.
-
-Para documentación-local-policy: v1, contrastar documentación existente con código, DTOs, autorización y validación. Ejecutar validación local DOC-01..08 con alcance, exclusiones, comandos, resultados, hashes y evidencia vigente. Conservar antecedentes y commits/checkouts revisados, incluido estado local relevante. No añadir trabajo a CI ni atribuir fidelidad funcional al validador. Documentos, diagramas y pruebas obligatorios constan en sus secciones; no publicar ni modificar Jira al ejecutar este prompt.
-
-## APLICABILIDAD / CONTRATO DE ERRORES
-
-Tipo: API existente. Alcance: errores de selección de plantilla, configuración, contraste de identidad y propagación hacia las once combinaciones HTTP enumeradas, incluyendo los tres servicios que convierten fallos en vacío exitoso. No crear API nueva ni cambiar parámetros HTTP. Registrar apiErrorReview.scope=existing_api_errors para el delta implementado y comprobar compatibilidad por endpoint.
-
-Antes de implementar, inspeccionar contrato HTTP serializado, consumidores, serializadores, resolución de HTTP status y puntos donde se pierde la causa. Reutilizar ErrorCatalog/ErrorDescriptor/ErrorResponseFactory, diagnóstico y logging existentes cuando sean compatibles. Conservar el significado de message, códigos, estados y manejo de los casos existentes; documentar los rechazos nuevos por configuración inválida. No migrar globalmente APIs ni copiar diagnóstico concatenado en message.
-
-ERR-01/02: Publicar en respuesta HTTP diagnóstico sanitizado con etapa Stage, operación Operation, código técnico TechnicalCode y detalle TechnicalDetail disponibles. Separar errors[].Code estable, errors[].UserMessage funcional y diagnóstico técnico; conservar el significado de message y meta.RequestId. Usar meta.Metadata o identificar un contrato existente equivalente con evidencia; no inventar causas desconocidas.
-
-ERR-03: Preservar causa y cadena interna entre repositorio, servicio y frontera HTTP, incluido resultado fallido Success=false sin excepción. Distinguir causa principal de fallos secundarios de rollback, compensación, limpieza o logging; no sustituirla por un mensaje genérico ni silenciar esos fallos.
-
-ERR-04: Exigir sanitización antes de truncar. Prohibir ex.Message crudo, ex.ToString(), SQL, secretos, rutas absolutas, stack traces y datos personales/documentales en respuesta. Preferir descripciones controladas cuando no se garantice limpieza del proveedor.
-
-ERR-05: Correlacionar respuesta y logs por requestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible, tampoco mediante excepciones crudas.
-
-ERR-06: Mantener diagnóstico público seguro disponible en Production y visible en Network sin depender de stdout, Development o páginas de excepción. Console requiere comportamiento frontend verificado y no se promete automáticamente.
-
-ERR-07: Inspeccionar consumidores, serializadores y resolución de HTTP status; conservar significado de message, códigos y estados de APIs existentes. Exigir evidencia y pruebas de compatibilidad del transporte actual sin cambios React; identificar diagnóstico alternativo equivalente si ya existe. Una corrección interna no autoriza migración general de contratos.
-
-ERR-08: Ejecutar pruebas de contrato, sanitización, propagación, compatibilidad y correlación observable. Incluir HTTP serializado, causa conocida/desconocida, resultado fallido sin excepción, fallos secundarios cuando apliquen, sanitización antes de truncado y correlación con logs en Production. Usar dobles controlados y fixtures autorizados para persistencia/transacciones; no afectar servicios compartidos.
-
-Registrar evidencia ejecutada por ERR-01..08 en architecture-review.json.apiErrorReview conforme a la norma: explicación por requisito, referencias y hashes vigentes de código/pruebas/resultado, comando real, resultado y commits revisados por repositorio. Mantener los ocho requisitos, sin marcar passed con pendientes ni atribuir ejecución a ejemplos. Trasladar estas obligaciones, rutas de evidencia y commits revisados a cada repo hermano. OPSXJ-MANAGED-END:opsxj-prompt-6924ff660b0ea46adb6a14c789542f5e
-
-## Approach
-
-- Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
-- Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
-- Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
-- Nombrar metodos C# nuevos/modificados con verbo en espanol y objeto/finalidad; XML util encima de metodos, interfaces y constructores incluidos primarios: summary, param reales no vacios y returns cuando aplica. Conservar Async y justificar nombres impuestos por framework/dependencia/contrato compatible. Sin renombrado general historico.
-- Validar codigo afectado y registrar revision semantica por miembro/hash en architecture-review.json.codeReadabilityReview; incluir norma LEG-01..08 y AGENTS.md explicitamente en traspasos a repos hermanos.
-- Al construir APIs, implementar y probar ERR-01..08 de Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md; incluir estas obligaciones en traspasos a repos hermanos.
-- Definir alcance y no-alcance antes de implementar.
-- Validar con openspec.cmd validate scrum-496-prompt-be-06-correcci-n-de-plantilla-pre.
-
-## PR Composition Strategy
-
-Strategy: pending
-
-Topology template: none
-
-Allowed topology templates:
-- none
-- dto-service-api-core
-
-Allowed values:
-- docs_only
-- single_repo
-- multi_repo_independent
-- multi_repo_compatible_sequence
-- multi_repo_breaking_sequence
-
-Final integration PR: pending
-
-Full reconstruct policy: pending
-
-PR Plan:
-
-| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
-|---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
+Rollback coordinado de commits del ticket, sin alterar documentos/estados/secuencias para acomodarlo. Volver a la selección global reintroduce el defecto y se registra como riesgo. Versiones y procedimiento ejecutados se documentan al implementar; aquí no se ejecuta despliegue.

@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T18:12:56.596885+00:00",
+  "scope": "alta_transaction_unit_tests_with_connection_doubles",
+  "result": "passed",
+  "finalRun": {
+    "trx": {
+      "path": ".tmp/scrum496-baseline/alta-transacciones-v4.trx",
+      "sha256": "1e4f5a070c3becdc1ec20d1826f19ff6c0dc940e42c630cd62e3552e02017fe6"
+    },
+    "log": {
+      "path": ".tmp/scrum496-baseline/alta-transacciones-v4.log",
+      "sha256": "cf2f406a8005eeb2d978f029fe55ad19fb86a96ac3ae9a8555eceebf0e4a1b9b"
+    },
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sources": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "a3049b1dfbee209c062f8f1441c0119c9169be9f60cdae42a19a5b2581743cb6"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "b3b31e157a0eab0ef653bacf6579f69f1371488bf101d3ab18e380d5dea89d03"
+    }
+  ],
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter 'FullyQualifiedName~RegistrarRadicacionEntranteRepositoryTransactionTests' --logger 'trx;LogFileName=alta-transacciones-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+  "observations": [
+    "Los dos nuevos subcasos rechazan cambio de identidad/tabla tras Q01 y antes de Q02/Q03, conservando metadata y rollback.",
+    "La prueba verifica conexión/transacción recibidas e IsolationLevel.RepeatableRead solicitado por el alta.",
+    "Se mantuvo el constructor público de siete parámetros y la consulta histórica por ID.",
+    "El arnés de lectura de plantilla se actualizó con metadata válida para la revalidación añadida.",
+    "Una expectativa previa del builder asumía ID_USER=actor 77; el código intacto de SCRUM-485 asigna al destinatario 9 (long). Se corrigió exclusivamente la expectativa del test."
+  ],
+  "previousRun": {
+    "trx": {
+      "path": ".tmp/scrum496-baseline/alta-transacciones.trx",
+      "sha256": "ce72933d987b6b31d4f48ee8e57415018749ac0e858d15fd2b465f9696a3088b"
+    },
+    "log": {
+      "path": ".tmp/scrum496-baseline/alta-transacciones.log",
+      "sha256": "49ba82ee069faaf760c77131573afb3487b9048c85879d08c6db182c76f4b4b1"
+    },
+    "total": 24,
+    "passed": 23,
+    "failed": 1,
+    "skipped": 0
+  },
+  "limitations": [
+    "Conexión y transacción simuladas; no acredita alta con proveedor real, HTTP ni E2E."
+  ]
+}

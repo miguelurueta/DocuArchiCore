@@ -1,0 +1,213 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-05",
+  "startedAtUtc": "2026-11-12T14:37:08.849Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "execution_failed",
+  "request": {
+    "method": "GET",
+    "route": "/api/radicacion/pendientes/estado-activo"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "unauthenticated_REQUEST_CORRELATED",
+      "passed": false
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "phase": "request_unauthenticated",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:38384"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT DATABASE() AS BaseDeDatos,VERSION() AS VersionMotor",
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado,util_estado_pendiente_rad FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int=141",
+      "SELECT id_estado_radicado,id_radicado,consecutivo_radicado,id_tarea_workflow,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla,tipo_plantilla_radicado,tipo_doc_entrante_id_Tipo_Doc_Entrante FROM ra_rad_estados_modulo_radicacion WHERE estado=0 AND id_usuario_radicado=27 AND system_plantilla_radicado_id_Plantilla=67 ORDER BY id_estado_radicado ASC",
+      "SELECT id_estado_radicado,id_radicado,consecutivo_radicado,id_tarea_workflow,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla FROM ra_rad_estados_modulo_radicacion WHERE consecutivo_radicado='2600466700157' ORDER BY id_estado_radicado",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documentos FROM RAD_GESTION",
+      "SELECT COUNT(*) AS Estados FROM ra_rad_estados_modulo_radicacion",
+      "SELECT COUNT(*) AS OtherOwnerActive FROM ra_rad_estados_modulo_radicacion WHERE estado=0 AND id_usuario_radicado<>27 AND system_plantilla_radicado_id_Plantilla=67"
+    ],
+    "ownerActor": {
+      "id_Remit_Dest_Int": 141,
+      "Relacion_Id_Usuario_Radicacion": 27
+    },
+    "ownActiveStates": [],
+    "referenceDocumentStates": [
+      {
+        "id_estado_radicado": 327,
+        "id_radicado": 1049,
+        "consecutivo_radicado": "2600466700157",
+        "id_tarea_workflow": 1139,
+        "estado": 2,
+        "id_usuario_radicado": 27,
+        "system_plantilla_radicado_id_Plantilla": 67
+      }
+    ],
+    "otherOwnerActiveCount": 0,
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    }
+  },
+  "expected": {
+    "branch": "no_own_active",
+    "selectedState": null,
+    "activeCount": 0,
+    "rule": "Propietario autenticado, plantilla67 y estado0; si hay varios se conserva el contrato previo de mayor ID y advertencia."
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019",
+    "MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs": "bdb1a90045f690bb6d138aa78e46da7c09866463a40b1a908fb79baaf850dccc",
+    "MiApp.Services/Service/Radicacion/Tramite/ContextoDocumentalRadicacionMapper.cs": "cf71e5d489ee2ec6d3edfa5a37dcd8837a85272c6c019935c2303ede67066258",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendienteEstadoActivoRepository.cs": "be957763691155673f4d990f6af53156227d2f414653de65c36a1a5796fcf7ea",
+    "MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs": "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53",
+    "MiApp.Repository/Repositorio/Workflow/RutaTrabajo/WorkflowRouteLookupRepository.cs": "1de88dc5bbb235ab7725c681296daded748f27358cd2e227ba8a692b84dd3704",
+    "MiApp.DTOs/DTOs/Radicacion/Tramite/RadicacionPendienteEstadoActivoDto.cs": "ac19ea3275f8f1f65a9caff3641eb43dee84df0a426965a496f025b8fef2516d"
+  },
+  "requests": [
+    {
+      "name": "unauthenticated",
+      "authenticated": false,
+      "http": {
+        "status": 401,
+        "durationMs": 13,
+        "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "bodyProjection": null
+      }
+    }
+  ],
+  "failureCode": "SCRUM496_REAL_ACTIVE_EXECUTION_FAILED",
+  "failureType": "Error",
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T14:37:32.585Z"
+}

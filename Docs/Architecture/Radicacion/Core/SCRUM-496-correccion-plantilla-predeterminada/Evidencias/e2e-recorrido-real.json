@@ -1,0 +1,2180 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-12T00:19:29.439Z",
+  "environment": "Production",
+  "scope": "real_login_full_api_real_mysql_owned_schemas",
+  "status": "passed",
+  "http": [
+    {
+      "operation": "default",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 200,
+      "durationMs": 65,
+      "requestId": "scrum496-c2c73286363f-0",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "IdPlantillaRadicado": 9001,
+          "NombrePlantilla": "scrum496_tramite",
+          "TipoPlantilla": "RADICACION ENTRANTE"
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "OK",
+          "RequestId": "scrum496-c2c73286363f-0",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "structure",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 200,
+      "durationMs": 115,
+      "requestId": "scrum496-c2c73286363f-1",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": [
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": "",
+            "Place_Holder": null,
+            "control_input_class": "form-control-drow",
+            "name_campo": "Descripcion_Documento",
+            "atrib_campo_n": null,
+            "aleas_campo": "Támite",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 120,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 0,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "tipo_doc_entrante",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "div_datos_registro_tramite",
+            "event_control": null,
+            "onChangeAction": "cargargenerico",
+            "ilist_row_drowlist": [
+              {
+                "idValue": null,
+                "Value": "Seleccionar"
+              },
+              {
+                "idValue": 9001,
+                "Value": "SCRUM496 tramite"
+              }
+            ],
+            "config_service_drowlis": [
+              {
+                "defaultAlias": "DA",
+                "name_dbs_auto": "DA",
+                "name_table_auto": "ra_relacion_tramite_flujo_wokflow",
+                "name_campo_value": "NOMBRE_FLUJO_TRABAJO",
+                "name_campo_condicion": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+                "name_campo_orden": "NOMBRE_FLUJO_TRABAJO",
+                "tipo_orden": "ASC",
+                "value_condicion": null,
+                "value_default": null,
+                "limit_rows": 30,
+                "name_campo_primary": "ID_WF_FLUJO_TRABAJO",
+                "addd_seleccion": 0,
+                "value_seleccion": null,
+                "campo_estado_auto_lista": 0
+              }
+            ],
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": "RE_flujo_trabajo",
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione el tipo de tramite a radicar para su documento",
+            "Tipo_script": null,
+            "id_escript": 0,
+            "name_plantilla_validacion": null,
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": null,
+            "campo_primary_plantilla_val": null,
+            "url_class_service_control_plantilla": null,
+            "service_control_plantilla": null,
+            "Tom_alow": null,
+            "Tom_option": null,
+            "Tom_item": null,
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": null,
+            "apiMethod": null,
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CLASIFIC",
+            "ComportamientoCampo": "SELECCION",
+            "dataClear": null,
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": "",
+            "Place_Holder": null,
+            "control_input_class": "form-control-drow",
+            "name_campo": "TipoRadicado",
+            "atrib_campo_n": null,
+            "aleas_campo": "Tipo de Radicado",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 30,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 0,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "ra_rad_tipo_radicacion",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": [
+              {
+                "idValue": 1,
+                "Value": "EXTERNA"
+              }
+            ],
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": "",
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione el tipo de radicación",
+            "Tipo_script": null,
+            "id_escript": 0,
+            "name_plantilla_validacion": null,
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": null,
+            "campo_primary_plantilla_val": null,
+            "url_class_service_control_plantilla": null,
+            "service_control_plantilla": null,
+            "Tom_alow": null,
+            "Tom_option": null,
+            "Tom_item": null,
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": null,
+            "apiMethod": null,
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CRECEPCION",
+            "ComportamientoCampo": null,
+            "dataClear": null,
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": "",
+            "Place_Holder": null,
+            "control_input_class": "form-control-drow",
+            "name_campo": "RE_flujo_trabajo",
+            "atrib_campo_n": null,
+            "aleas_campo": "Flujo tramite",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 120,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 1,
+            "alow_tipo_value": 1,
+            "campo_tip": 0,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "div_datos_registro_tramite",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": [
+              {
+                "defaultAlias": "DA",
+                "name_dbs_auto": "DA",
+                "name_table_auto": "ra_relacion_tramite_flujo_wokflow",
+                "name_campo_value": "NOMBRE_FLUJO_TRABAJO",
+                "name_campo_condicion": "tipo_doc_entrante_id_Tipo_Doc_Entrante",
+                "name_campo_orden": "NOMBRE_FLUJO_TRABAJO",
+                "tipo_orden": "ASC",
+                "value_condicion": null,
+                "value_default": null,
+                "limit_rows": 30,
+                "name_campo_primary": "ID_WF_FLUJO_TRABAJO",
+                "addd_seleccion": 0,
+                "value_seleccion": null,
+                "campo_estado_auto_lista": 0
+              }
+            ],
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": "",
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione el tipo de flujo de trabajo del tramite",
+            "Tipo_script": null,
+            "id_escript": 0,
+            "name_plantilla_validacion": null,
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": null,
+            "campo_primary_plantilla_val": null,
+            "url_class_service_control_plantilla": null,
+            "service_control_plantilla": null,
+            "Tom_alow": null,
+            "Tom_option": null,
+            "Tom_item": null,
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": null,
+            "apiMethod": null,
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CLASIFIC",
+            "ComportamientoCampo": "SELECCION",
+            "dataClear": null,
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": null,
+            "Place_Holder": "",
+            "control_input_class": null,
+            "name_campo": "ASUNTO",
+            "atrib_campo_n": null,
+            "aleas_campo": "Asunto",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 80,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 1,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "div_datos_registro_tramite",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": null,
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Digite el asunto en una descripción breve no mas de 60 caracteres",
+            "Tipo_script": null,
+            "id_escript": 0,
+            "name_plantilla_validacion": null,
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": null,
+            "campo_primary_plantilla_val": null,
+            "url_class_service_control_plantilla": null,
+            "service_control_plantilla": null,
+            "Tom_alow": null,
+            "Tom_option": null,
+            "Tom_item": null,
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": "Radicacion",
+            "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CLASIFIC",
+            "ComportamientoCampo": "AUTOCOMPLETE",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": null,
+            "Place_Holder": "Digita y valida nombre del solicitante",
+            "control_input_class": null,
+            "name_campo": "REMITENTE_COR",
+            "atrib_campo_n": null,
+            "aleas_campo": "Solicitante",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 120,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 15,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "div_datos_registro_tramite",
+            "event_control": null,
+            "onChangeAction": "selectTipo",
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": null,
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Gestione o agregue el solicitante del tramite",
+            "Tipo_script": "SQL",
+            "id_escript": 9001,
+            "name_plantilla_validacion": "destinatario_externo",
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": "NOMBRE_DEST",
+            "campo_primary_plantilla_val": "ID_DEST_EXT",
+            "url_class_service_control_plantilla": "../webservice/WebService_radicacion_Simplificada.asmx",
+            "service_control_plantilla": "Service_Solicita_datos_auto_complete_externo",
+            "Tom_alow": "1",
+            "Tom_option": "solicitante",
+            "Tom_item": "solicitante",
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": {
+              "defaultDbAlias": "DA",
+              "NombrePlantillaValidacion": "destinatario_externo",
+              "NombreCampo": "NOMBRE_DEST",
+              "NameCampoPrimary": "ID_DEST_EXT",
+              "ValueAuto": null,
+              "id_escript": 9001,
+              "CamposTomSelect": [
+                {
+                  "NombreCampoTomSlect": "NOMBRE_DEST"
+                },
+                {
+                  "NombreCampoTomSlect": "ID_DEST_EXT"
+                }
+              ],
+              "CamposTomList": [
+                {
+                  "NameCampo": null,
+                  "NombreCampoTomList": "NOMBRE_DEST"
+                },
+                {
+                  "NameCampo": null,
+                  "NombreCampoTomList": "ID_DEST_EXT"
+                }
+              ],
+              "onItemAddAction": "editarRegistro",
+              "onItemRemoveAction": "eliminarRegistro",
+              "IdTipoRestriccion": 0,
+              "IdRestriccion": 0
+            },
+            "serviceName": "Radicacion",
+            "apiMethod": "ServiceSolicitaDatosAutoCompleteTerceroPlantilla",
+            "case_Option": "solicitante",
+            "case_Item": "solicitante",
+            "placeholder": "Digita y valida nombre del solicitante",
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CREMIT",
+            "ComportamientoCampo": "TOMSELECT",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": null,
+            "Place_Holder": "Digita y valida nombre del responsable",
+            "control_input_class": null,
+            "name_campo": "Destinatario_Cor",
+            "atrib_campo_n": null,
+            "aleas_campo": "Responsable del tramite",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 120,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 15,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "div_datos_registro_tramite",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": null,
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione el responsable del tramite",
+            "Tipo_script": "",
+            "id_escript": 0,
+            "name_plantilla_validacion": "remit_dest_interno",
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": "",
+            "campo_primary_plantilla_val": "id_Remit_Dest_Int",
+            "url_class_service_control_plantilla": "../webservice/WebService_radicacion_Simplificada.asmx",
+            "service_control_plantilla": "Service_Solicita_datos_auto_complete_interno",
+            "Tom_alow": "1",
+            "Tom_option": "",
+            "Tom_item": "",
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": {
+              "defaultDbAlias": "DA",
+              "NombrePlantillaValidacion": "remit_dest_interno",
+              "NombreCampo": "Nombre_Remitente",
+              "NameCampoPrimary": "id_Remit_Dest_Int",
+              "ValueAuto": null,
+              "id_escript": 0,
+              "CamposTomSelect": [
+                {
+                  "NombreCampoTomSlect": "Nombre_Remitente"
+                },
+                {
+                  "NombreCampoTomSlect": "Cargo_Remite"
+                }
+              ],
+              "CamposTomList": [
+                {
+                  "NameCampo": null,
+                  "NombreCampoTomList": "Nombre_Remitente"
+                },
+                {
+                  "NameCampo": null,
+                  "NombreCampoTomList": "Cargo_Remite"
+                }
+              ],
+              "onItemAddAction": "",
+              "onItemRemoveAction": "",
+              "IdTipoRestriccion": 0,
+              "IdRestriccion": 0
+            },
+            "serviceName": "Radicacion",
+            "apiMethod": "ServiceSolicitaAutoCompleteCamposDinamicos",
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CRDEST",
+            "ComportamientoCampo": "TOMSELECT",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": null,
+            "Place_Holder": "yyyy-mm-dd",
+            "control_input_class": null,
+            "name_campo": "FECHALIMITERESPUESTA",
+            "atrib_campo_n": null,
+            "aleas_campo": "Fecha Límite Respuesta",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 12,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 15,
+            "control_tip_correo": 0,
+            "tipo_campo": "DATE",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": null,
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione la fecha límite de respuesta",
+            "Tipo_script": "",
+            "id_escript": 0,
+            "name_plantilla_validacion": "",
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": "",
+            "campo_primary_plantilla_val": "",
+            "url_class_service_control_plantilla": "",
+            "service_control_plantilla": "",
+            "Tom_alow": "0",
+            "Tom_option": "",
+            "Tom_item": "",
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": null,
+            "apiMethod": null,
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CLASIFIC",
+            "ComportamientoCampo": "DATE",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": null,
+            "Place_Holder": "Describe el anexo",
+            "control_input_class": null,
+            "name_campo": "ANEXOS_COR",
+            "atrib_campo_n": null,
+            "aleas_campo": "Anexos del Radicado",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 80,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 15,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": null,
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Descripcion de los enexos del radicado",
+            "Tipo_script": "",
+            "id_escript": 0,
+            "name_plantilla_validacion": "",
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": "",
+            "campo_primary_plantilla_val": "",
+            "url_class_service_control_plantilla": "",
+            "service_control_plantilla": "",
+            "Tom_alow": "0",
+            "Tom_option": "",
+            "Tom_item": "",
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": "Radicacion",
+            "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CRECEPCION",
+            "ComportamientoCampo": "AUTOCOMPLETE",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          },
+          {
+            "Tupcae_label": "",
+            "label_input_class_font": "",
+            "Place_Holder": null,
+            "control_input_class": "form-control-drow",
+            "name_campo": "ASUNTO",
+            "atrib_campo_n": null,
+            "aleas_campo": "SCRUM496 ENTRANTE",
+            "tipo_control": null,
+            "value_campo": "",
+            "value_campo_old": null,
+            "texto_campo": null,
+            "value_campo_beetwen": null,
+            "texto_campo_beetwen": null,
+            "campo_beetwen": 0,
+            "max_leng_campo": 30,
+            "obligatorio_campo": 1,
+            "disable_campo": 0,
+            "name_space_campo": "",
+            "alow_null": 0,
+            "alow_tipo_value": 1,
+            "campo_tip": 1,
+            "control_tip_correo": 0,
+            "tipo_campo": "VARCHAR",
+            "error_gestion": "YES",
+            "dbms_control": "DA",
+            "tbl_control": "scrum496_tramite",
+            "dms_id_registro": 0,
+            "name_campo_id": null,
+            "clas_service_control": "NA",
+            "service_control": null,
+            "result_service_control": null,
+            "atrib_chek": 0,
+            "campo_unico": 0,
+            "valida_capital_text": 0,
+            "name_clase_general": null,
+            "name_tab_control": "",
+            "event_control": null,
+            "onChangeAction": null,
+            "ilist_row_drowlist": null,
+            "config_service_drowlis": null,
+            "config_service_drowlis_destino": null,
+            "config_service_boton_atributes_awsome": null,
+            "config_service_controls_error": null,
+            "drow_name_controls_destino": "",
+            "drow_name_padre_control": null,
+            "drow_name_control_id": null,
+            "title_control": null,
+            "type_cells_alow_control": "group",
+            "tooltipAyuda": "Seleccione el tipo",
+            "Tipo_script": null,
+            "id_escript": 0,
+            "name_plantilla_validacion": null,
+            "id_plantilla": 0,
+            "campo_nombre_plantilla_val": null,
+            "campo_primary_plantilla_val": null,
+            "url_class_service_control_plantilla": null,
+            "service_control_plantilla": null,
+            "Tom_alow": null,
+            "Tom_option": null,
+            "Tom_item": null,
+            "Item_Tom_Select": null,
+            "Item_Tom_row": null,
+            "TomPParameterTomSelelect": null,
+            "serviceName": "Radicacion",
+            "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+            "case_Option": null,
+            "case_Item": null,
+            "placeholder": null,
+            "CamposUpdateIndiceBach": null,
+            "TagSesion": "CESPECIAL",
+            "ComportamientoCampo": "AUTOCOMPLETE",
+            "dataClear": "YES",
+            "validacionDinamicaDestino": false,
+            "validacionDinamicaOrigen": null,
+            "idScriptOrigen": 0
+          }
+        ],
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Auto complete",
+            "Code": null,
+            "Message": "YES",
+            "UserMessage": null,
+            "Field": "DetallePlantillaRadicado.SolicitaEstructuraCamposRadicacio"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "token",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 200,
+      "durationMs": 34,
+      "requestId": "scrum496-c2c73286363f-2",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "idValue": 0,
+            "texValue": "SCRUM496-ENTRANTE-HISTORICO",
+            "textValueDescritipo": ""
+          }
+        ],
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "operation": "date_explicit",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 200,
+      "durationMs": 34,
+      "requestId": "scrum496-c2c73286363f-3",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTipoTramite": 9001,
+          "IdPlantilla": 9001,
+          "DiasVencimiento": 10,
+          "FechaLimiteRespuesta": "2026-11-17"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "operation": "date_foreign_procedure",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9999&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 17,
+      "requestId": "scrum496-c2c73286363f-4",
+      "body": {
+        "success": false,
+        "message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-4",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "validate-da-procedure-template",
+            "TechnicalCode": "PLANTILLA_TRAMITE_INCOMPATIBLE",
+            "TechnicalDetail": "El trámite no pertenece a la plantilla operativa validada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Validation",
+            "Code": "PLANTILLA_RADICACION_TRAMITE_INCOMPATIBLE",
+            "Message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+            "UserMessage": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+            "Field": "idTipoTramite"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "active_before",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 200,
+      "durationMs": 32,
+      "requestId": "scrum496-c2c73286363f-5",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TieneActivoEstado0": false,
+          "IdEstadoRadicado": null,
+          "IdRadicado": null,
+          "ConsecutivoRadicado": null,
+          "IdTareaWorkflow": null,
+          "IdRutaWorkflow": null,
+          "EstadoActual": null,
+          "Tramite": null,
+          "Remitente": null,
+          "PlantillaId": null,
+          "TipoPlantillaId": null,
+          "RequiereGestionDocumental": false,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "ContextoDocumental": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-5",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "counter_before",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 22,
+      "requestId": "scrum496-c2c73286363f-6",
+      "body": {
+        "success": true,
+        "message": "Sin pendientes",
+        "data": {
+          "TotalPendientes": 0
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-6",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "register",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 200,
+      "durationMs": 323,
+      "requestId": "scrum496-c2c73286363f-7",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "ConsecutivoRadicado": "269001900100001",
+          "ReturnRegistraRadicacion": {
+            "ConsecutivoRadicado": "269001900100001",
+            "IdRadicado": 30002,
+            "IdEstadoRadicado": 20003
+          },
+          "EstadoAsignacion": "Registrado",
+          "Alertas": [],
+          "MetadataOperativa": {
+            "dbAlias": "DA",
+            "idUsuarioRadicador": 10001,
+            "idUsuarioGestion": 10001,
+            "tipoModuloRadicacion": 1,
+            "moduloRegistro": "RADICACION",
+            "q09Ejecutado": false,
+            "idRadicado": 30002,
+            "idEstadoRadicado": 20003
+          },
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": 9001,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "PlantillaId": 9001,
+          "TipoPlantillaId": 1,
+          "EstadoActual": 0,
+          "IdTareaWorkflow": 20003,
+          "IdRutaWorkflow": 9001,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "operation": "active_registered",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 200,
+      "durationMs": 23,
+      "requestId": "scrum496-c2c73286363f-8",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TieneActivoEstado0": true,
+          "IdEstadoRadicado": 20003,
+          "IdRadicado": 30002,
+          "ConsecutivoRadicado": "269001900100001",
+          "IdTareaWorkflow": 20003,
+          "IdRutaWorkflow": 9001,
+          "EstadoActual": 0,
+          "Tramite": "SCRUM496 tramite",
+          "Remitente": "Peticionario sintetico SCRUM496",
+          "PlantillaId": 9001,
+          "TipoPlantillaId": 1,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": 9001,
+            "IdRutaWorkflowConfigurada": 9001
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-8",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "send",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 200,
+      "durationMs": 33,
+      "requestId": "scrum496-c2c73286363f-9",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 20003,
+          "ConsecutivoRadicado": "269001900100001",
+          "EstadoAnterior": 0,
+          "EstadoActual": 1,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "Mensaje": "Radicado enviado a pendiente correctamente."
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-9",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "counter_pending",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 7,
+      "requestId": "scrum496-c2c73286363f-10",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "TotalPendientes": 1
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-10",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "list_get",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 49,
+      "requestId": "scrum496-c2c73286363f-11",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 20003,
+                "consecutivo_radicado": "269001900100001",
+                "remitente": "Peticionario sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 20003,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 20003,
+                "consecutivo_radicado": "269001900100001",
+                "remitente": "Peticionario sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 20003,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 1,
+            "PageSize": 1,
+            "Total": 1
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "operation": "list_post",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 21,
+      "requestId": "scrum496-c2c73286363f-12",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 20003,
+                "consecutivo_radicado": "269001900100001",
+                "remitente": "Peticionario sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 20003,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 20003,
+                "consecutivo_radicado": "269001900100001",
+                "remitente": "Peticionario sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 20003,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 1,
+            "PageSize": 1,
+            "Total": 1
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "operation": "take",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 200,
+      "durationMs": 35,
+      "requestId": "scrum496-c2c73286363f-13",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 20003,
+          "IdRadicado": 30002,
+          "ConsecutivoRadicado": "269001900100001",
+          "IdTareaWorkflow": 20003,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 16,
+            "RequestId": "scrum496-c2c73286363f-13"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-13",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "operation": "counter_taken",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-14",
+      "body": {
+        "success": true,
+        "message": "Sin pendientes",
+        "data": {
+          "TotalPendientes": 0
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-14",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "checks": [
+    {
+      "code": "LOCAL_DELIVERY_VERIFIED",
+      "passed": true
+    },
+    {
+      "code": "AUTHENTICATED_ACTOR",
+      "passed": true
+    },
+    {
+      "code": "AUTHENTICATED_ALIAS",
+      "passed": true
+    },
+    {
+      "code": "NO_BLIND_REGISTRATION_RETRY",
+      "passed": true
+    },
+    {
+      "code": "DEFAULT_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "DEFAULT_INCOMING_NOT_HIGHER_OUTGOING",
+      "passed": true
+    },
+    {
+      "code": "STRUCTURE_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "STRUCTURE_INCOMING_METADATA",
+      "passed": true
+    },
+    {
+      "code": "TOKEN_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "TOKEN_INCOMING_EXCLUSIVE",
+      "passed": true
+    },
+    {
+      "code": "DATE_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "DATE_KNOWN_CALENDAR",
+      "passed": true
+    },
+    {
+      "code": "FOREIGN_PROCEDURE_REJECTED",
+      "passed": true
+    },
+    {
+      "code": "ACTIVE_BEFORE_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_BEFORE_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "READS_DONT_CONSUME_OR_WRITE",
+      "passed": true
+    },
+    {
+      "code": "REGISTER_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "REGISTRATION_IDENTITIES",
+      "passed": true
+    },
+    {
+      "code": "ONE_DOCUMENT_INCOMING",
+      "passed": true
+    },
+    {
+      "code": "NO_DOCUMENT_OUTGOING",
+      "passed": true
+    },
+    {
+      "code": "GLOBAL_SEQUENCE_EXACTLY_ONE_INCREMENT",
+      "passed": true
+    },
+    {
+      "code": "BACKEND_TEMPLATE_AND_OWNER",
+      "passed": true
+    },
+    {
+      "code": "ACTIVE_REGISTERED_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "ACTIVE_SAME_ID",
+      "passed": true
+    },
+    {
+      "code": "SEND_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_PENDING_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_PLUS_ONE",
+      "passed": true
+    },
+    {
+      "code": "LIST_GET_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "LIST_GET_CONTAINS_SAME_CONSECUTIVE",
+      "passed": true
+    },
+    {
+      "code": "LIST_POST_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "LIST_POST_FILTERED_CONSECUTIVE",
+      "passed": true
+    },
+    {
+      "code": "TAKE_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "TAKE_SAME_ID",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_TAKEN_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_MINUS_ONE",
+      "passed": true
+    },
+    {
+      "code": "FINAL_STATE_ACTIVE",
+      "passed": true
+    },
+    {
+      "code": "TRANSITIONS_DONT_CONSUME_SEQUENCE",
+      "passed": true
+    },
+    {
+      "code": "NO_DUPLICATED_WORKFLOW_ON_TAKE",
+      "passed": true
+    }
+  ],
+  "sourceRowsCopied": 0,
+  "phase": "complete",
+  "fixtureRun": "c2c73286363f",
+  "schemas": {
+    "DA": "scrum496_da_c2c73286363f",
+    "WF": "scrum496_wf_c2c73286363f"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-496",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "abc18342013f62ca6022ea4df29acfa6407b0835",
+        "digest": "06cffe182d29a186c9946027e1869ae6812321a3b06396fc61b08aae376342eb"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "digest": "b7bfeb12a63d59b250e87c846a936d4dc1ddbbdca47ed8447dfd0df3e120b62d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "digest": "734f743271d4da1150bf6a1d6b6b9eade4ca92efdcf04a1077c949363f358197"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "digest": "361cf3901378fd6591ef6c05162690b5a05a35f5244dbf08d8f42e67c3f5bb9c"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+        "digest": "5104f8a7861a92b156adabead7cd9c99d13447f8bab08f7df7c50dc65da22d8d"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "login": {
+    "httpStatus": 200,
+    "actorId": 10001,
+    "realLogin": true
+  },
+  "before": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "0",
+        "Consecutivo_CodBarra": "0"
+      }
+    ],
+    "incoming": [
+      {
+        "id_Radicado": 20002,
+        "Consecutivo_Rad": "9994990000002",
+        "Asunto": null
+      },
+      {
+        "id_Radicado": 30001,
+        "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+        "Asunto": "SCRUM496 token entrante"
+      }
+    ],
+    "outgoing": [
+      {
+        "id_Radicado": 30002,
+        "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+      }
+    ],
+    "states": [
+      {
+        "id_estado_radicado": 20002,
+        "system_plantilla_radicado_id_Plantilla": 9001,
+        "id_radicado": 20002,
+        "consecutivo_radicado": "9994990000002",
+        "estado": 0,
+        "id_usuario_radicado": 10002,
+        "id_tarea_workflow": 20002
+      }
+    ],
+    "responses": [
+      {
+        "ID_RESPUESTA_RADICADO": 20002,
+        "RADICADO": "9994990000002",
+        "ID_TAREA_WF": 20002,
+        "ID_REMIT_DEST_INT": 10002,
+        "id_usuario_gestion_propietario": 10002
+      }
+    ],
+    "general": [],
+    "tasks": [
+      {
+        "id_Tarea": 20002,
+        "Rutas_Workflow_id_Ruta": 9001
+      }
+    ]
+  },
+  "created": {
+    "stateId": 20003,
+    "consecutive": "269001900100001"
+  },
+  "afterRegistration": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "1",
+        "Consecutivo_CodBarra": "1"
+      }
+    ],
+    "incoming": [
+      {
+        "id_Radicado": 20002,
+        "Consecutivo_Rad": "9994990000002",
+        "Asunto": null
+      },
+      {
+        "id_Radicado": 30001,
+        "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+        "Asunto": "SCRUM496 token entrante"
+      },
+      {
+        "id_Radicado": 30002,
+        "Consecutivo_Rad": "269001900100001",
+        "Asunto": "SCRUM496-ALTA-c2c73286363f"
+      }
+    ],
+    "outgoing": [
+      {
+        "id_Radicado": 30002,
+        "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+      }
+    ],
+    "states": [
+      {
+        "id_estado_radicado": 20002,
+        "system_plantilla_radicado_id_Plantilla": 9001,
+        "id_radicado": 20002,
+        "consecutivo_radicado": "9994990000002",
+        "estado": 0,
+        "id_usuario_radicado": 10002,
+        "id_tarea_workflow": 20002
+      },
+      {
+        "id_estado_radicado": 20003,
+        "system_plantilla_radicado_id_Plantilla": 9001,
+        "id_radicado": 30002,
+        "consecutivo_radicado": "269001900100001",
+        "estado": 0,
+        "id_usuario_radicado": 10001,
+        "id_tarea_workflow": 20003
+      }
+    ],
+    "responses": [
+      {
+        "ID_RESPUESTA_RADICADO": 20002,
+        "RADICADO": "9994990000002",
+        "ID_TAREA_WF": 20002,
+        "ID_REMIT_DEST_INT": 10002,
+        "id_usuario_gestion_propietario": 10002
+      },
+      {
+        "ID_RESPUESTA_RADICADO": 20003,
+        "RADICADO": "269001900100001",
+        "ID_TAREA_WF": 20003,
+        "ID_REMIT_DEST_INT": 10001,
+        "id_usuario_gestion_propietario": 10001
+      }
+    ],
+    "general": [
+      {
+        "id_registro_general_radicado": 1,
+        "System_Plantilla_Radicado_id_Plantilla": 9001,
+        "id_Radicado_plantilla": 30002,
+        "Nombre_plantilla_radicado": "scrum496_tramite",
+        "Consecutivo_Rad": "269001900100001",
+        "Consecutivo_CodBarra": "269001900100001",
+        "Flag_Flow": 0
+      }
+    ],
+    "tasks": [
+      {
+        "id_Tarea": 20002,
+        "Rutas_Workflow_id_Ruta": 9001
+      },
+      {
+        "id_Tarea": 20003,
+        "Rutas_Workflow_id_Ruta": 9001
+      }
+    ]
+  },
+  "final": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "1",
+        "Consecutivo_CodBarra": "1"
+      }
+    ],
+    "incoming": [
+      {
+        "id_Radicado": 20002,
+        "Consecutivo_Rad": "9994990000002",
+        "Asunto": null
+      },
+      {
+        "id_Radicado": 30001,
+        "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+        "Asunto": "SCRUM496 token entrante"
+      },
+      {
+        "id_Radicado": 30002,
+        "Consecutivo_Rad": "269001900100001",
+        "Asunto": "SCRUM496-ALTA-c2c73286363f"
+      }
+    ],
+    "outgoing": [
+      {
+        "id_Radicado": 30002,
+        "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+      }
+    ],
+    "states": [
+      {
+        "id_estado_radicado": 20002,
+        "system_plantilla_radicado_id_Plantilla": 9001,
+        "id_radicado": 20002,
+        "consecutivo_radicado": "9994990000002",
+        "estado": 0,
+        "id_usuario_radicado": 10002,
+        "id_tarea_workflow": 20002
+      },
+      {
+        "id_estado_radicado": 20003,
+        "system_plantilla_radicado_id_Plantilla": 9001,
+        "id_radicado": 30002,
+        "consecutivo_radicado": "269001900100001",
+        "estado": 0,
+        "id_usuario_radicado": 10001,
+        "id_tarea_workflow": 20003
+      }
+    ],
+    "responses": [
+      {
+        "ID_RESPUESTA_RADICADO": 20002,
+        "RADICADO": "9994990000002",
+        "ID_TAREA_WF": 20002,
+        "ID_REMIT_DEST_INT": 10002,
+        "id_usuario_gestion_propietario": 10002
+      },
+      {
+        "ID_RESPUESTA_RADICADO": 20003,
+        "RADICADO": "269001900100001",
+        "ID_TAREA_WF": 20003,
+        "ID_REMIT_DEST_INT": 10001,
+        "id_usuario_gestion_propietario": 10001
+      }
+    ],
+    "general": [
+      {
+        "id_registro_general_radicado": 1,
+        "System_Plantilla_Radicado_id_Plantilla": 9001,
+        "id_Radicado_plantilla": 30002,
+        "Nombre_plantilla_radicado": "scrum496_tramite",
+        "Consecutivo_Rad": "269001900100001",
+        "Consecutivo_CodBarra": "269001900100001",
+        "Flag_Flow": 0
+      }
+    ],
+    "tasks": [
+      {
+        "id_Tarea": 20002,
+        "Rutas_Workflow_id_Ruta": 9001
+      },
+      {
+        "id_Tarea": 20003,
+        "Rutas_Workflow_id_Ruta": 9001
+      }
+    ]
+  },
+  "limitations": [
+    "Este recorrido no sustituye las matrices negativas y de concurrencia pendientes. No hay prueba de navegador."
+  ],
+  "apiStopped": true,
+  "cleanupStatus": "schemas_retained_for_review_and_remaining_scenarios",
+  "completedAtUtc": "2026-11-12T00:21:14.410Z"
+}

@@ -1,0 +1,329 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-12T02:00:25.648018+00:00",
+  "result": "passed",
+  "scope": "required_BE06_matrix_by_executed_subcase",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Models",
+      "baseSha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Models/Radicacion/PlantillaRadicado/DireccionPlantillaRadicacion.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Models.patch",
+      "patchSha256": "229454857ea067ea58200140587cdd26150a133fd3751e404da7fca10d94fea2"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Repository",
+      "baseSha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+      "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+        "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs",
+        "Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs",
+        "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Repository.patch",
+      "patchSha256": "66f760936fb059d7659f10ee3d3c79c4794566898672bd3b3bf7be3e64041181"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Services",
+      "baseSha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+      "sha": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs",
+        "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs",
+        "Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs",
+        "Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs",
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+        "Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+        "Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs",
+        "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Services.patch",
+      "patchSha256": "1199dece3e6ea88179a1786ae6dfcc4fd58664544102b902031590b7a0836e16"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\DocuArchi.Api",
+      "baseSha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs",
+        "Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/DocuArchi.Api.patch",
+      "patchSha256": "fc37a792fcfe84c39cca9491c9a99052e8959b08430306ece74ed322eefc99d2"
+    }
+  ],
+  "cases": [
+    {
+      "id": "E2E-PD-01",
+      "result": "passed",
+      "observed": "Entrante 9001 frente a saliente mayor 9999; contexto CTX 19001 frente a 19999, alias desde login real.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/comparacion-http-compatible.json",
+          "sha256": "f430ce236e45f31d023375dcb6edaa453a5f435d57e3f398b7eca08cb0d39c55"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-02",
+      "result": "passed",
+      "observed": "Controles/metadatos entrantes distintos de saliente; lecturas sin consumo y comparación serializada.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/comparacion-http-compatible.json",
+          "sha256": "f430ce236e45f31d023375dcb6edaa453a5f435d57e3f398b7eca08cb0d39c55"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-03",
+      "result": "passed",
+      "observed": "Histórico de tabla entrante consultable, saliente exclusivo ausente, vacío legítimo null y límite real de 50 entre 60 tokens ordenados; rowTomSelect conservado.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-04",
+      "result": "passed",
+      "observed": "Alta EXTERNA/NUEVO y módulo técnico 1 con Workflow tipo 2: documento/general/estado/respuesta y secuencia global +1; IdPlantilla JSON 9999 ignorado y backend 9001. Las ramas históricas adicionales tienen regresión focal, sin afirmar E2E de todas las modalidades.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-concurrencia.json",
+          "sha256": "3c90b9131793b10025a10984ef9ba204bb171bf224f12bee95972c3853cdecfb"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-05",
+      "result": "passed",
+      "observed": "Fecha base domingo/feriado fija produce 2026-11-17; fecha omitida usa calendario independiente; cero días es ausencia válida; trámite saliente rechazado.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-06",
+      "result": "passed",
+      "observed": "Activo con identidad del alta; ausencia después de enviar; estados activos saliente/histórico inactivo no contaminan el entrante y el actor C vacío permanece independiente.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-07",
+      "result": "passed",
+      "observed": "Dos pendientes propios persistidos, excluye B/otras plantillas/estados; +1 al enviar y -1 al tomar; C total cero.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-08",
+      "result": "passed",
+      "observed": "GET/POST separados; páginas de una fila, DESC, búsqueda con total filtrado 1 frente al contador 2, comparación con IDs persistidos y vacíos reales distintos por verbo.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-09",
+      "result": "passed",
+      "observed": "0→1 y repetición, propietario B, estado 2 e histórica/saliente rechazados sin efectos; mismo ID/consecutivo.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-10",
+      "result": "passed",
+      "observed": "1→0, repetición, propietario y plantilla prohibidos; Workflow real reutilizado y competencia con un activo único sin tareas duplicadas.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-concurrencia.json",
+          "sha256": "3c90b9131793b10025a10984ef9ba204bb171bf224f12bee95972c3853cdecfb"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-11",
+      "result": "passed",
+      "observed": "Cinco perfiles inválidos en once pares por cada uno de dos contextos autenticados; el perfil sin activa conserva la marca histórica inactiva en DA. JWT ausente y claims incompletos se distinguen de positivos con login real.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-principal.json",
+          "sha256": "005966eac589b2e19609743a0193d1c02f54efb61efc441ea774fca8d16fe008"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-contexto-resto.json",
+          "sha256": "fbf402f42e02172feb47548f8b80362a29a3f4b45177fcbe3e73be171949f8bf"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-12",
+      "result": "passed",
+      "observed": "Cadena real de diez servicios más comprobación posterior de activo/listados/contador e identidad, con persistencia independiente y datos adicionales de fixture explícitos.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-recorrido-real.json",
+          "sha256": "bfb5c5d5375dd3e5c377ab85662add247bfaa02e92aa9f933dd5abb33298a16b"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-complementarios.json",
+          "sha256": "c269f73531c33570dd19419de48e69b2288f5f39953590f96e034f757d8197c1"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-13",
+      "result": "passed",
+      "observed": "LOCK WAIT observado para Q01 y Q03, actualización administrativa bloqueada hasta commit, fallo MySQL 1062 en Q05 con rollback y dos tomas simultáneas con exclusión.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-concurrencia.json",
+          "sha256": "3c90b9131793b10025a10984ef9ba204bb171bf224f12bee95972c3853cdecfb"
+        }
+      ]
+    },
+    {
+      "id": "E2E-PD-14",
+      "result": "passed",
+      "observed": "Once fallos MySQL 1146 reales en Production, más 72 pruebas HTTP de integración con datos simulados para causas conocidas/desconocidas/sin excepción, sanitización y secundarias. Los dobles se declaran como integración y no reemplazan positivos reales.",
+      "evidence": [
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-transversales-principal.json",
+          "sha256": "005966eac589b2e19609743a0193d1c02f54efb61efc441ea774fca8d16fe008"
+        },
+        {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "core": {
+      "http": 15,
+      "checks": 38
+    },
+    "main": {
+      "http": 66,
+      "wholePreviousRunStatus": "failed"
+    },
+    "correctedContextAndRemaining": {
+      "http": 109,
+      "checks": 180
+    },
+    "complementary": {
+      "http": 10,
+      "checks": 23
+    },
+    "concurrency": {
+      "http": 8,
+      "checks": 18
+    }
+  },
+  "limitations": [
+    "MySQL 5.1.37-community/InnoDB local; no se certifican otros proveedores/índices.",
+    "13 opt-in de regresión histórica permanecen omitidos y no se suman a los PASS.",
+    "Revisión React estática; no se ejecutó navegador ni se promete Console Production.",
+    "El baseline anterior se reconstruyó desde commits previos; normaliza solo RequestId y DurationMs operativo de tomar.",
+    "Las suites fallidas por preparación/assert de vacío se preservan; la aceptación identifica subcasos y repeticiones reales.",
+    "Limpieza se registra separadamente antes de publicar."
+  ]
+}

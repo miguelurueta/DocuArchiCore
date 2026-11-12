@@ -25,7 +25,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     {
         // Servicio y controlador reales; configuración de calendario doblada, sin Docker.
         var plantilla = new Mock<ISystemPlantillaRadicadoR>();
-        plantilla.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+        plantilla.Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true,
                 data = new() { id_Plantilla = 67, Nombre_Plantilla_Radicado = "PRUEBA", Tipo_Plantilla = "GEN" } });
         var configuracion = new Mock<ITotalDiasVencimientoTramiteRepository>();

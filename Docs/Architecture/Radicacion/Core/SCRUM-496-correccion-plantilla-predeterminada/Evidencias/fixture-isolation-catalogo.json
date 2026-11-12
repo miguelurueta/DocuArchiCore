@@ -1,0 +1,27 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-12T01:46:18.355Z",
+  "status": "prepared",
+  "fixtureRun": "c2c73286363f",
+  "context": "scrum496_ctx_c2c73286363f",
+  "rows": [
+    {
+      "id_Tipo_Doc_Entrante": 9001,
+      "system_plantilla_radicado_id_plantilla": 19001
+    },
+    {
+      "id_Tipo_Doc_Entrante": 9999,
+      "system_plantilla_radicado_id_plantilla": 19999
+    }
+  ],
+  "sourceBusinessRowsCopied": 0,
+  "ownSyntheticCatalogRowsCopied": true,
+  "documentRowsCopied": 0,
+  "siteId": 9002,
+  "companyId": 9002,
+  "actorId": 10005,
+  "sources": [
+    "Fixtures/03-catalogo-contexto-sintetico.sql",
+    "Fixtures/04-sede-contexto-sintetico.sql"
+  ]
+}

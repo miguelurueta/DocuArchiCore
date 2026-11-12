@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T16:58:27.6833278Z",
+  "scope": "pre_change_focal_tests",
+  "result": "failed",
+  "name": "baseline-inicial",
+  "total": 309,
+  "passed": 295,
+  "failed": 1,
+  "notExecuted": 0,
+  "trx": ".tmp/scrum496-baseline/baseline.trx",
+  "trxSha256": "38a5afaf72f65bbc3e493385e84bc391b51d75323f10796de6ba70dc638c5562",
+  "log": ".tmp/scrum496-baseline/baseline.log",
+  "logSha256": "7dfa2f87238b52d8ed2109a770d7a24ca56ef5c51cbe529e28e5a71bbddbc420",
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter 'FullyQualifiedName~PlantillaRadicacionDefaultServiceTests|FullyQualifiedName~FechaLimiteRespuestaServiceTests|FullyQualifiedName~ListaRadicadosPendientesServiceTests|FullyQualifiedName~RadicacionPendientesContadorServiceTests|FullyQualifiedName~RadicacionPendienteEstadoActivoServiceTests|FullyQualifiedName~EnviarRadicadoPendienteServiceTests|FullyQualifiedName~TomarRadicadoPendienteServiceTests|FullyQualifiedName~RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~PlantillaRadicacionControllerTokenRadicadoContractTests|FullyQualifiedName~RadicacionPendientesControllerTests|FullyQualifiedName~RadicacionControllerContractTests' --logger 'trx;LogFileName=baseline.trx' --results-directory .tmp/scrum496-baseline",
+  "baselineHeads": [
+    {
+      "repo": "DocuArchi.Api",
+      "head": "e75ed6e48c0b8457a4071d0785386c220c923c32"
+    },
+    {
+      "repo": "MiApp.Models",
+      "head": "4bf5fd2c3d554521a2728625894d386538a5c1ff"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "f828ad0e0e69bd16c65c06c23366891d1910ba58"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ],
+  "limitations": [
+    "Un fallo previo: RegistrarEntrante_CuandoServiceLanzaExcepcion_Retorna500Controlado, invocación directa sin HttpContext.",
+    "Trece omitidas no acreditan integración real."
+  ],
+  "skipped": 13
+}

@@ -1,0 +1,3455 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-12T01:56:22.351Z",
+  "status": "passed",
+  "http": [
+    {
+      "name": "revalidate_changed",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 400,
+      "requestId": "scrum496-c2c73286363f-c0",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-c0",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "revalidate-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "q05_failure",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 400,
+      "requestId": "scrum496-c2c73286363f-c1",
+      "body": {
+        "success": false,
+        "message": "No fue posible completar el registro de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-c1",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "transaction",
+            "Operation": "registrar-radicacion-Q05",
+            "TechnicalCode": "WORKFLOW_RADICACION_UPDATE_FAILED",
+            "TechnicalDetail": "No fue posible actualizar el estado de Radicación. La operación encontró una restricción de unicidad incompatible."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Technical",
+            "Code": "RAD_TXN_Q05",
+            "Message": "No fue posible completar el registro de radicacion.",
+            "UserMessage": "No fue posible completar el registro de radicacion.",
+            "Field": "RAD_TXN_Q05"
+          }
+        ]
+      }
+    },
+    {
+      "name": "protected_commit",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 200,
+      "requestId": "scrum496-c2c73286363f-c2",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "ConsecutivoRadicado": "269001900100002",
+          "ReturnRegistraRadicacion": {
+            "ConsecutivoRadicado": "269001900100002",
+            "IdRadicado": 50061,
+            "IdEstadoRadicado": 40007
+          },
+          "EstadoAsignacion": "Registrado",
+          "Alertas": [],
+          "MetadataOperativa": {
+            "dbAlias": "DA",
+            "idUsuarioRadicador": 10003,
+            "idUsuarioGestion": 10003,
+            "tipoModuloRadicacion": 1,
+            "moduloRegistro": "RADICACION",
+            "q09Ejecutado": false,
+            "idRadicado": 50061,
+            "idEstadoRadicado": 40007
+          },
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": 9001,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "PlantillaId": 9001,
+          "TipoPlantillaId": 1,
+          "EstadoActual": 0,
+          "IdTareaWorkflow": 20004,
+          "IdRutaWorkflow": 9001,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "send_first",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 200,
+      "requestId": "scrum496-c2c73286363f-c3",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 20003,
+          "ConsecutivoRadicado": "269001900100001",
+          "EstadoAnterior": 0,
+          "EstadoActual": 1,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "Mensaje": "Radicado enviado a pendiente correctamente."
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-c3",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "second_pending",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatus": 200,
+      "requestId": "scrum496-c2c73286363f-c4",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "ConsecutivoRadicado": "269001900100003",
+          "ReturnRegistraRadicacion": {
+            "ConsecutivoRadicado": "269001900100003",
+            "IdRadicado": 50062,
+            "IdEstadoRadicado": 40008
+          },
+          "EstadoAsignacion": "Registrado",
+          "Alertas": [],
+          "MetadataOperativa": {
+            "dbAlias": "DA",
+            "idUsuarioRadicador": 10001,
+            "idUsuarioGestion": 10001,
+            "tipoModuloRadicacion": 1,
+            "moduloRegistro": "RADICACION",
+            "q09Ejecutado": false,
+            "idRadicado": 50062,
+            "idEstadoRadicado": 40008
+          },
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": 9001,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "PlantillaId": 9001,
+          "TipoPlantillaId": 1,
+          "EstadoActual": 0,
+          "IdTareaWorkflow": 20005,
+          "IdRutaWorkflow": 9001,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "send_second",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40008/enviar-pendiente",
+      "httpStatus": 200,
+      "requestId": "scrum496-c2c73286363f-c5",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 40008,
+          "ConsecutivoRadicado": "269001900100003",
+          "EstadoAnterior": 0,
+          "EstadoActual": 1,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "Mensaje": "Radicado enviado a pendiente correctamente."
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-c5",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "competing_take_first",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "requestId": "scrum496-c2c73286363f-c6",
+      "body": {
+        "success": false,
+        "message": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion. Code=RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS; requestId=scrum496-c2c73286363f-c6",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-c6",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS",
+            "TechnicalDetail": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_ACTIVE_EXISTS",
+            "Message": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion.",
+            "UserMessage": "Tarea asignada para gestion y asignacion, debe terminar la tarea actual o subirla a estado pendiente para continuar con la asignacion.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "competing_take_second",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40008/tomar",
+      "httpStatus": 200,
+      "requestId": "scrum496-c2c73286363f-c7",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 40008,
+          "IdRadicado": 50062,
+          "ConsecutivoRadicado": "269001900100003",
+          "IdTareaWorkflow": 20005,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 208,
+            "RequestId": "scrum496-c2c73286363f-c7"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-c7",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "checks": [
+    {
+      "code": "LOCAL_DELIVERY_VERIFIED",
+      "passed": true
+    },
+    {
+      "code": "REAL_LOGIN_A",
+      "passed": true
+    },
+    {
+      "code": "REAL_LOGIN_C",
+      "passed": true
+    },
+    {
+      "code": "C_HAS_NO_ACTIVE",
+      "passed": true
+    },
+    {
+      "code": "CONTRADICTION_REJECTS_BEFORE_WRITES",
+      "passed": true
+    },
+    {
+      "code": "CONTRADICTION_ROLLS_BACK_ALL_DA_WF",
+      "passed": true
+    },
+    {
+      "code": "Q05_PROVIDER_FAILURE_HTTP400",
+      "passed": true
+    },
+    {
+      "code": "Q05_ROLLBACK_NO_SEQUENCE_DOCUMENT_STATE_OR_WF_PARTIALS",
+      "passed": true
+    },
+    {
+      "code": "VALID_TRANSACTION_COMMITS_BEFORE_ADMIN_CHANGE",
+      "passed": true
+    },
+    {
+      "code": "PROTECTED_COMMIT_EXACT_ONE_DOCUMENT_AND_INCREMENT",
+      "passed": true
+    },
+    {
+      "code": "FIRST_REAL_PENDING",
+      "passed": true
+    },
+    {
+      "code": "SECOND_REAL_REGISTRATION",
+      "passed": true
+    },
+    {
+      "code": "SECOND_DISTINCT_ID",
+      "passed": true
+    },
+    {
+      "code": "SECOND_REAL_PENDING",
+      "passed": true
+    },
+    {
+      "code": "ONLY_ONE_COMPETING_TAKE_SUCCEEDS",
+      "passed": true
+    },
+    {
+      "code": "PERSISTED_EXACTLY_ONE_ACTIVE_FOR_OWNER",
+      "passed": true
+    },
+    {
+      "code": "NO_DUPLICATED_DOCUMENTS_SEQUENCE_OR_WF_TASKS",
+      "passed": true
+    },
+    {
+      "code": "OTHER_STATES_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "barriers": [
+    {
+      "case": "revalidation",
+      "state": "ready",
+      "sequenceWaits": 1,
+      "documentInsertWaits": 0,
+      "templateReadWaits": 0,
+      "templateUpdateWaits": 0
+    },
+    {
+      "case": "protected_commit",
+      "insertObserved": {
+        "state": "ready",
+        "sequenceWaits": 0,
+        "documentInsertWaits": 1,
+        "templateReadWaits": 0,
+        "templateUpdateWaits": 0
+      },
+      "updateObserved": {
+        "state": "ready",
+        "sequenceWaits": 0,
+        "documentInsertWaits": 1,
+        "templateReadWaits": 0,
+        "templateUpdateWaits": 1
+      }
+    },
+    {
+      "case": "two_take",
+      "state": "ready",
+      "sequenceWaits": 0,
+      "documentInsertWaits": 0,
+      "templateReadWaits": 2,
+      "templateUpdateWaits": 0
+    }
+  ],
+  "scope": "Production_real_login_real_mysql_external_lock_barriers",
+  "fixtureRun": "c2c73286363f",
+  "transversalAcceptance": "66 main cases plus corrected context and remaining cases; original failed suite retained",
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-496",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "abc18342013f62ca6022ea4df29acfa6407b0835",
+        "digest": "753e3d359feff43c88ab056e7dce9a6d60d1bcda144b62b4a08ca9e2a3ef831a"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "digest": "b7bfeb12a63d59b250e87c846a936d4dc1ddbbdca47ed8447dfd0df3e120b62d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "digest": "734f743271d4da1150bf6a1d6b6b9eade4ca92efdcf04a1077c949363f358197"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "digest": "361cf3901378fd6591ef6c05162690b5a05a35f5244dbf08d8f42e67c3f5bb9c"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+        "digest": "5104f8a7861a92b156adabead7cd9c99d13447f8bab08f7df7c50dc65da22d8d"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "phase": "complete",
+  "rollback": {
+    "expectedProviderCode": "MYSQL_1062",
+    "observedTechnicalCode": "WORKFLOW_RADICACION_UPDATE_FAILED"
+  },
+  "protectedCommit": {
+    "before": {
+      "da": [
+        [
+          {
+            "id_consecutivo_radicado": 1,
+            "Consecutivo_Rad": "1",
+            "Consecutivo_CodBarra": "1",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "anualidad": ""
+          }
+        ],
+        [
+          {
+            "id_Radicado": 20002,
+            "Consecutivo_Rad": "9994990000002",
+            "Asunto": null
+          },
+          {
+            "id_Radicado": 30001,
+            "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+            "Asunto": "SCRUM496 token entrante"
+          },
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "269001900100001",
+            "Asunto": "SCRUM496-ALTA-c2c73286363f"
+          },
+          {
+            "id_Radicado": 40003,
+            "Consecutivo_Rad": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40004,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-1",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40005,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-2",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40006,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-AJENO",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 50000,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-000",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50001,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-001",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50002,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-002",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50003,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-003",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50004,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-004",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50005,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-005",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50006,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-006",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50007,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-007",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50008,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-008",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50009,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-009",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50010,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-010",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50011,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-011",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50012,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-012",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50013,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-013",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50014,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-014",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50015,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-015",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50016,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-016",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50017,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-017",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50018,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-018",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50019,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-019",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50020,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-020",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50021,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-021",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50022,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-022",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50023,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-023",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50024,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-024",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50025,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-025",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50026,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-026",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50027,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-027",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50028,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-028",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50029,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-029",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50030,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-030",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50031,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-031",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50032,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-032",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50033,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-033",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50034,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-034",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50035,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-035",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50036,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-036",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50037,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-037",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50038,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-038",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50039,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-039",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50040,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-040",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50041,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-041",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50042,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-042",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50043,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-043",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50044,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-044",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50045,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-045",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50046,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-046",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50047,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-047",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50048,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-048",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50049,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-049",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50050,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-050",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50051,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-051",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50052,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-052",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50053,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-053",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50054,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-054",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50055,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-055",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50056,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-056",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50057,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-057",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50058,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-058",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50059,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-059",
+            "Asunto": "Fixture limite token SCRUM496"
+          }
+        ],
+        [
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+          },
+          {
+            "id_Radicado": 40002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-PENDIENTE"
+          }
+        ],
+        [
+          {
+            "id_estado_radicado": 20002,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 20002,
+            "consecutivo_radicado": "9994990000002",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "estado": 0,
+            "remitente": "",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 20002,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 20003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 30002,
+            "consecutivo_radicado": "269001900100001",
+            "fecha_registro": "2026-11-11 19:20:30.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20003,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40001,
+            "system_plantilla_radicado_id_Plantilla": 8999,
+            "id_radicado": 40001,
+            "consecutivo_radicado": "SCRUM496-HISTORICO-INACTIVO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40002,
+            "system_plantilla_radicado_id_Plantilla": 9999,
+            "id_radicado": 40002,
+            "consecutivo_radicado": "SCRUM496-SALIENTE-PENDIENTE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40003,
+            "consecutivo_radicado": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 2,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40004,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40004,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40005,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40005,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40006,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40006,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-AJENO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          }
+        ],
+        [
+          {
+            "id_registro_general_radicado": 1,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 30002,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100001",
+            "Consecutivo_CodBarra": "269001900100001",
+            "Flag_Flow": 0
+          }
+        ],
+        [
+          {
+            "ID_RESPUESTA_RADICADO": 20002,
+            "ID_REMIT_DEST_INT": 10002,
+            "ID_AREA": 9002,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "9994990000002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20002,
+            "FECHA_REGISTRO": "2026-11-10 00:00:00.000000",
+            "FECHA_VENCE": "2099-01-01",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": null,
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": null,
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10002,
+            "codigo_dest_externo": 0,
+            "ASUNTO": null,
+            "AREA_RESPONSABLE": null,
+            "CARGO_RESPONSABLE": null,
+            "USUARIO_RESPONSABLE": null,
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 0,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 0,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "NO DEFINIDO",
+            "IdTipoRadicado": 0,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20003,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100001",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20003,
+            "FECHA_REGISTRO": "2026-11-11 19:20:30.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-ALTA-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          }
+        ]
+      ],
+      "wf": [
+        [
+          {
+            "id_Tarea": 20002,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20003,
+            "Rutas_Workflow_id_Ruta": 9001
+          }
+        ]
+      ],
+      "digest": "696426a8e73241bc0062da67f4e5c301d7d32122a60f88cebeaaddffbbe6d7f1"
+    },
+    "after": {
+      "da": [
+        [
+          {
+            "id_consecutivo_radicado": 1,
+            "Consecutivo_Rad": "2",
+            "Consecutivo_CodBarra": "2",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "anualidad": ""
+          }
+        ],
+        [
+          {
+            "id_Radicado": 20002,
+            "Consecutivo_Rad": "9994990000002",
+            "Asunto": null
+          },
+          {
+            "id_Radicado": 30001,
+            "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+            "Asunto": "SCRUM496 token entrante"
+          },
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "269001900100001",
+            "Asunto": "SCRUM496-ALTA-c2c73286363f"
+          },
+          {
+            "id_Radicado": 40003,
+            "Consecutivo_Rad": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40004,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-1",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40005,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-2",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40006,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-AJENO",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 50000,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-000",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50001,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-001",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50002,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-002",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50003,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-003",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50004,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-004",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50005,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-005",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50006,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-006",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50007,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-007",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50008,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-008",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50009,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-009",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50010,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-010",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50011,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-011",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50012,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-012",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50013,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-013",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50014,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-014",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50015,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-015",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50016,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-016",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50017,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-017",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50018,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-018",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50019,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-019",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50020,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-020",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50021,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-021",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50022,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-022",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50023,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-023",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50024,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-024",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50025,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-025",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50026,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-026",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50027,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-027",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50028,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-028",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50029,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-029",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50030,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-030",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50031,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-031",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50032,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-032",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50033,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-033",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50034,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-034",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50035,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-035",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50036,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-036",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50037,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-037",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50038,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-038",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50039,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-039",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50040,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-040",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50041,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-041",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50042,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-042",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50043,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-043",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50044,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-044",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50045,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-045",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50046,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-046",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50047,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-047",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50048,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-048",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50049,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-049",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50050,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-050",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50051,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-051",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50052,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-052",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50053,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-053",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50054,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-054",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50055,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-055",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50056,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-056",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50057,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-057",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50058,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-058",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50059,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-059",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50061,
+            "Consecutivo_Rad": "269001900100002",
+            "Asunto": "SCRUM496-CONC-protected_commit-c2c73286363f"
+          }
+        ],
+        [
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+          },
+          {
+            "id_Radicado": 40002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-PENDIENTE"
+          }
+        ],
+        [
+          {
+            "id_estado_radicado": 20002,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 20002,
+            "consecutivo_radicado": "9994990000002",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "estado": 0,
+            "remitente": "",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 20002,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 20003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 30002,
+            "consecutivo_radicado": "269001900100001",
+            "fecha_registro": "2026-11-11 19:20:30.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20003,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40001,
+            "system_plantilla_radicado_id_Plantilla": 8999,
+            "id_radicado": 40001,
+            "consecutivo_radicado": "SCRUM496-HISTORICO-INACTIVO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40002,
+            "system_plantilla_radicado_id_Plantilla": 9999,
+            "id_radicado": 40002,
+            "consecutivo_radicado": "SCRUM496-SALIENTE-PENDIENTE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40003,
+            "consecutivo_radicado": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 2,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40004,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40004,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40005,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40005,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40006,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40006,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-AJENO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40007,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 50061,
+            "consecutivo_radicado": "269001900100002",
+            "fecha_registro": "2026-11-11 20:58:41.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10003,
+            "id_tarea_workflow": 20004,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          }
+        ],
+        [
+          {
+            "id_registro_general_radicado": 1,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 30002,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100001",
+            "Consecutivo_CodBarra": "269001900100001",
+            "Flag_Flow": 0
+          },
+          {
+            "id_registro_general_radicado": 2,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 50061,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100002",
+            "Consecutivo_CodBarra": "269001900100002",
+            "Flag_Flow": 0
+          }
+        ],
+        [
+          {
+            "ID_RESPUESTA_RADICADO": 20002,
+            "ID_REMIT_DEST_INT": 10002,
+            "ID_AREA": 9002,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "9994990000002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20002,
+            "FECHA_REGISTRO": "2026-11-10 00:00:00.000000",
+            "FECHA_VENCE": "2099-01-01",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": null,
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": null,
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10002,
+            "codigo_dest_externo": 0,
+            "ASUNTO": null,
+            "AREA_RESPONSABLE": null,
+            "CARGO_RESPONSABLE": null,
+            "USUARIO_RESPONSABLE": null,
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 0,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 0,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "NO DEFINIDO",
+            "IdTipoRadicado": 0,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20003,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100001",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20003,
+            "FECHA_REGISTRO": "2026-11-11 19:20:30.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-ALTA-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20004,
+            "ID_REMIT_DEST_INT": 10003,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20004,
+            "FECHA_REGISTRO": "2026-11-11 20:58:41.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10003,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-CONC-protected_commit-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico C",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          }
+        ]
+      ],
+      "wf": [
+        [
+          {
+            "id_Tarea": 20002,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20003,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20004,
+            "Rutas_Workflow_id_Ruta": 9001
+          }
+        ]
+      ],
+      "digest": "d7411c26cd39e5a81255c7a08db61565119dd92d5b2c0eed8dc88cdfc69b57ee"
+    }
+  },
+  "competingTake": {
+    "ids": [
+      20003,
+      40008
+    ],
+    "before": {
+      "da": [
+        [
+          {
+            "id_consecutivo_radicado": 1,
+            "Consecutivo_Rad": "3",
+            "Consecutivo_CodBarra": "3",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "anualidad": ""
+          }
+        ],
+        [
+          {
+            "id_Radicado": 20002,
+            "Consecutivo_Rad": "9994990000002",
+            "Asunto": null
+          },
+          {
+            "id_Radicado": 30001,
+            "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+            "Asunto": "SCRUM496 token entrante"
+          },
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "269001900100001",
+            "Asunto": "SCRUM496-ALTA-c2c73286363f"
+          },
+          {
+            "id_Radicado": 40003,
+            "Consecutivo_Rad": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40004,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-1",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40005,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-2",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40006,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-AJENO",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 50000,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-000",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50001,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-001",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50002,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-002",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50003,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-003",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50004,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-004",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50005,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-005",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50006,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-006",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50007,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-007",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50008,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-008",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50009,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-009",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50010,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-010",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50011,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-011",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50012,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-012",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50013,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-013",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50014,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-014",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50015,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-015",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50016,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-016",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50017,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-017",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50018,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-018",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50019,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-019",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50020,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-020",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50021,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-021",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50022,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-022",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50023,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-023",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50024,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-024",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50025,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-025",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50026,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-026",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50027,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-027",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50028,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-028",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50029,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-029",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50030,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-030",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50031,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-031",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50032,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-032",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50033,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-033",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50034,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-034",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50035,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-035",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50036,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-036",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50037,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-037",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50038,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-038",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50039,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-039",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50040,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-040",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50041,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-041",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50042,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-042",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50043,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-043",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50044,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-044",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50045,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-045",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50046,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-046",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50047,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-047",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50048,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-048",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50049,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-049",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50050,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-050",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50051,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-051",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50052,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-052",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50053,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-053",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50054,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-054",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50055,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-055",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50056,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-056",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50057,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-057",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50058,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-058",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50059,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-059",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50061,
+            "Consecutivo_Rad": "269001900100002",
+            "Asunto": "SCRUM496-CONC-protected_commit-c2c73286363f"
+          },
+          {
+            "id_Radicado": 50062,
+            "Consecutivo_Rad": "269001900100003",
+            "Asunto": "SCRUM496-CONC-second_pending-c2c73286363f"
+          }
+        ],
+        [
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+          },
+          {
+            "id_Radicado": 40002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-PENDIENTE"
+          }
+        ],
+        [
+          {
+            "id_estado_radicado": 20002,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 20002,
+            "consecutivo_radicado": "9994990000002",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "estado": 0,
+            "remitente": "",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 20002,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 20003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 30002,
+            "consecutivo_radicado": "269001900100001",
+            "fecha_registro": "2026-11-11 19:20:30.000000",
+            "estado": 1,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20003,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40001,
+            "system_plantilla_radicado_id_Plantilla": 8999,
+            "id_radicado": 40001,
+            "consecutivo_radicado": "SCRUM496-HISTORICO-INACTIVO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40002,
+            "system_plantilla_radicado_id_Plantilla": 9999,
+            "id_radicado": 40002,
+            "consecutivo_radicado": "SCRUM496-SALIENTE-PENDIENTE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40003,
+            "consecutivo_radicado": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 2,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40004,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40004,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40005,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40005,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40006,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40006,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-AJENO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40007,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 50061,
+            "consecutivo_radicado": "269001900100002",
+            "fecha_registro": "2026-11-11 20:58:41.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10003,
+            "id_tarea_workflow": 20004,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40008,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 50062,
+            "consecutivo_radicado": "269001900100003",
+            "fecha_registro": "2026-11-11 20:59:15.000000",
+            "estado": 1,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20005,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          }
+        ],
+        [
+          {
+            "id_registro_general_radicado": 1,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 30002,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100001",
+            "Consecutivo_CodBarra": "269001900100001",
+            "Flag_Flow": 0
+          },
+          {
+            "id_registro_general_radicado": 2,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 50061,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100002",
+            "Consecutivo_CodBarra": "269001900100002",
+            "Flag_Flow": 0
+          },
+          {
+            "id_registro_general_radicado": 3,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 50062,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100003",
+            "Consecutivo_CodBarra": "269001900100003",
+            "Flag_Flow": 0
+          }
+        ],
+        [
+          {
+            "ID_RESPUESTA_RADICADO": 20002,
+            "ID_REMIT_DEST_INT": 10002,
+            "ID_AREA": 9002,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "9994990000002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20002,
+            "FECHA_REGISTRO": "2026-11-10 00:00:00.000000",
+            "FECHA_VENCE": "2099-01-01",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": null,
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": null,
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10002,
+            "codigo_dest_externo": 0,
+            "ASUNTO": null,
+            "AREA_RESPONSABLE": null,
+            "CARGO_RESPONSABLE": null,
+            "USUARIO_RESPONSABLE": null,
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 0,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 0,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "NO DEFINIDO",
+            "IdTipoRadicado": 0,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20003,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100001",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20003,
+            "FECHA_REGISTRO": "2026-11-11 19:20:30.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-ALTA-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20004,
+            "ID_REMIT_DEST_INT": 10003,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20004,
+            "FECHA_REGISTRO": "2026-11-11 20:58:41.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10003,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-CONC-protected_commit-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico C",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20005,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100003",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20005,
+            "FECHA_REGISTRO": "2026-11-11 20:59:15.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-CONC-second_pending-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          }
+        ]
+      ],
+      "wf": [
+        [
+          {
+            "id_Tarea": 20002,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20003,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20004,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20005,
+            "Rutas_Workflow_id_Ruta": 9001
+          }
+        ]
+      ],
+      "digest": "f9e2cb8aa4744cc94398136fd2128951d26ce610c1877c87c1f397d6cb5a041c"
+    },
+    "after": {
+      "da": [
+        [
+          {
+            "id_consecutivo_radicado": 1,
+            "Consecutivo_Rad": "3",
+            "Consecutivo_CodBarra": "3",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "anualidad": ""
+          }
+        ],
+        [
+          {
+            "id_Radicado": 20002,
+            "Consecutivo_Rad": "9994990000002",
+            "Asunto": null
+          },
+          {
+            "id_Radicado": 30001,
+            "Consecutivo_Rad": "SCRUM496-ENTRANTE-HISTORICO",
+            "Asunto": "SCRUM496 token entrante"
+          },
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "269001900100001",
+            "Asunto": "SCRUM496-ALTA-c2c73286363f"
+          },
+          {
+            "id_Radicado": 40003,
+            "Consecutivo_Rad": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40004,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-1",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40005,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-2",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 40006,
+            "Consecutivo_Rad": "SCRUM496-PENDIENTE-AJENO",
+            "Asunto": "Fixture transversal SCRUM496"
+          },
+          {
+            "id_Radicado": 50000,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-000",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50001,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-001",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50002,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-002",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50003,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-003",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50004,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-004",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50005,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-005",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50006,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-006",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50007,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-007",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50008,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-008",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50009,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-009",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50010,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-010",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50011,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-011",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50012,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-012",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50013,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-013",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50014,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-014",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50015,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-015",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50016,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-016",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50017,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-017",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50018,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-018",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50019,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-019",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50020,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-020",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50021,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-021",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50022,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-022",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50023,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-023",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50024,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-024",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50025,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-025",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50026,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-026",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50027,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-027",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50028,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-028",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50029,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-029",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50030,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-030",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50031,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-031",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50032,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-032",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50033,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-033",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50034,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-034",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50035,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-035",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50036,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-036",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50037,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-037",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50038,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-038",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50039,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-039",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50040,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-040",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50041,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-041",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50042,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-042",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50043,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-043",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50044,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-044",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50045,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-045",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50046,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-046",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50047,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-047",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50048,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-048",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50049,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-049",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50050,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-050",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50051,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-051",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50052,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-052",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50053,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-053",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50054,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-054",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50055,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-055",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50056,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-056",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50057,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-057",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50058,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-058",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50059,
+            "Consecutivo_Rad": "SCRUM496-LIMITE-059",
+            "Asunto": "Fixture limite token SCRUM496"
+          },
+          {
+            "id_Radicado": 50061,
+            "Consecutivo_Rad": "269001900100002",
+            "Asunto": "SCRUM496-CONC-protected_commit-c2c73286363f"
+          },
+          {
+            "id_Radicado": 50062,
+            "Consecutivo_Rad": "269001900100003",
+            "Asunto": "SCRUM496-CONC-second_pending-c2c73286363f"
+          }
+        ],
+        [
+          {
+            "id_Radicado": 30002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-EXCLUSIVO"
+          },
+          {
+            "id_Radicado": 40002,
+            "Consecutivo_Rad": "SCRUM496-SALIENTE-PENDIENTE"
+          }
+        ],
+        [
+          {
+            "id_estado_radicado": 20002,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 20002,
+            "consecutivo_radicado": "9994990000002",
+            "fecha_registro": "2026-11-10 00:00:00.000000",
+            "estado": 0,
+            "remitente": "",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 20002,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 20003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 30002,
+            "consecutivo_radicado": "269001900100001",
+            "fecha_registro": "2026-11-11 19:20:30.000000",
+            "estado": 1,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20003,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40001,
+            "system_plantilla_radicado_id_Plantilla": 8999,
+            "id_radicado": 40001,
+            "consecutivo_radicado": "SCRUM496-HISTORICO-INACTIVO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40002,
+            "system_plantilla_radicado_id_Plantilla": 9999,
+            "id_radicado": 40002,
+            "consecutivo_radicado": "SCRUM496-SALIENTE-PENDIENTE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 0,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40003,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40003,
+            "consecutivo_radicado": "SCRUM496-ESTADO-INCOMPATIBLE",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 2,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40004,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40004,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40005,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40005,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40006,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 40006,
+            "consecutivo_radicado": "SCRUM496-PENDIENTE-AJENO",
+            "fecha_registro": "2026-11-11 00:00:00.000000",
+            "estado": 1,
+            "remitente": "Sintetico SCRUM496",
+            "id_usuario_radicado": 10002,
+            "id_tarea_workflow": 0,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": null
+          },
+          {
+            "id_estado_radicado": 40007,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 50061,
+            "consecutivo_radicado": "269001900100002",
+            "fecha_registro": "2026-11-11 20:58:41.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10003,
+            "id_tarea_workflow": 20004,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          },
+          {
+            "id_estado_radicado": 40008,
+            "system_plantilla_radicado_id_Plantilla": 9001,
+            "id_radicado": 50062,
+            "consecutivo_radicado": "269001900100003",
+            "fecha_registro": "2026-11-11 20:59:15.000000",
+            "estado": 0,
+            "remitente": "Peticionario sintetico SCRUM496",
+            "id_usuario_radicado": 10001,
+            "id_tarea_workflow": 20005,
+            "tipo_doc_entrante_id_Tipo_Doc_Entrante": 9001,
+            "tipo_plantilla_radicado": 1,
+            "log_error_wf_asing": ""
+          }
+        ],
+        [
+          {
+            "id_registro_general_radicado": 1,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 30002,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100001",
+            "Consecutivo_CodBarra": "269001900100001",
+            "Flag_Flow": 0
+          },
+          {
+            "id_registro_general_radicado": 2,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 50061,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100002",
+            "Consecutivo_CodBarra": "269001900100002",
+            "Flag_Flow": 0
+          },
+          {
+            "id_registro_general_radicado": 3,
+            "System_Plantilla_Radicado_id_Plantilla": 9001,
+            "id_Radicado_plantilla": 50062,
+            "Nombre_plantilla_radicado": "scrum496_tramite",
+            "Consecutivo_Rad": "269001900100003",
+            "Consecutivo_CodBarra": "269001900100003",
+            "Flag_Flow": 0
+          }
+        ],
+        [
+          {
+            "ID_RESPUESTA_RADICADO": 20002,
+            "ID_REMIT_DEST_INT": 10002,
+            "ID_AREA": 9002,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "9994990000002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20002,
+            "FECHA_REGISTRO": "2026-11-10 00:00:00.000000",
+            "FECHA_VENCE": "2099-01-01",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": null,
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": null,
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10002,
+            "codigo_dest_externo": 0,
+            "ASUNTO": null,
+            "AREA_RESPONSABLE": null,
+            "CARGO_RESPONSABLE": null,
+            "USUARIO_RESPONSABLE": null,
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 0,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 0,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "NO DEFINIDO",
+            "IdTipoRadicado": 0,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20003,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100001",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20003,
+            "FECHA_REGISTRO": "2026-11-11 19:20:30.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-ALTA-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20004,
+            "ID_REMIT_DEST_INT": 10003,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100002",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20004,
+            "FECHA_REGISTRO": "2026-11-11 20:58:41.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10003,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-CONC-protected_commit-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico C",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          },
+          {
+            "ID_RESPUESTA_RADICADO": 20005,
+            "ID_REMIT_DEST_INT": 10001,
+            "ID_AREA": 9001,
+            "system_plantilla_radicado_id_plantilla": 9001,
+            "RADICADO": "269001900100003",
+            "ID_RUTA_WF": 9001,
+            "ID_TAREA_WF": 20005,
+            "FECHA_REGISTRO": "2026-11-11 20:59:15.000000",
+            "FECHA_VENCE": "2026-11-17",
+            "FECHA_RESPUETA": null,
+            "HORA_RESPUESTA": null,
+            "TIEMPO_RESPUESTA": null,
+            "RADICADO_RESPUESTA": null,
+            "MEDIO_ENVIO": null,
+            "EMPRESA_ENVIO": null,
+            "GUIA_ENVIO": null,
+            "FECHA_ENVIO": null,
+            "HORA_ENVIO": null,
+            "ID_USUARIO_RADICADO": null,
+            "ID_IMAGEN": null,
+            "GABINETE": null,
+            "NOTA_RESPUESTA": null,
+            "FECHA_RECIBO_FISICO": null,
+            "HORA_RECIBO_FISICO": null,
+            "DESTINATARIO": "Peticionario sintetico SCRUM496",
+            "DIRECCION_DESTINATARIO": null,
+            "TRAMITE_DOCUMENTO": "SCRUM496 tramite",
+            "ESTADO_ENVIO": 0,
+            "ESTADO_RESPUESTA": 0,
+            "id_usuario_gestion_propietario": 10001,
+            "codigo_dest_externo": 9001,
+            "ASUNTO": "SCRUM496-CONC-second_pending-c2c73286363f",
+            "AREA_RESPONSABLE": "SCRUM496 area 9001",
+            "CARGO_RESPONSABLE": "Gestor sintetico",
+            "USUARIO_RESPONSABLE": "Sintetico A",
+            "ID_IMAGEN_RESPUESTA": null,
+            "GABINETE_RESPUESTA": null,
+            "ID_USUARIO_GESTION_ENVIA": null,
+            "ID_USUARIO_GESTION_ARCHIVA": null,
+            "Numero_Guia_Interna": null,
+            "estado_envio_correo": 0,
+            "TIPO_RESPUESTA_ELAB_USUARIO": 1,
+            "ESTADO_APROBACION": null,
+            "TIEMPO_RESPUESTA_APROBACION": null,
+            "NOTA_SOLICITUD": null,
+            "DESCRIPCION_ESTADO_APROBACION": "POR CONFIRMAR",
+            "FECHA_REGISTRO_SOLICITUD": null,
+            "FECHA_REGISTRO_APROBACION": null,
+            "ID_SOLICITUDES_APROBACION_RESP": null,
+            "ID_TIPO_DOC_RESPUESTA": 1,
+            "FECHA_REGISTRO_EVIO_CORREO": null,
+            "CORREO_NOTIFICACION": null,
+            "FECHA_CONFIRMACION_CORREO_RECIBIDO": null,
+            "IP_CONFIRMACION_CORREO_RECIBIDO": null,
+            "HUELLA_CORREO_RECIBIDO": null,
+            "TIPO_RESPUESTA": "Sin decisión",
+            "TipoRadicado": "EXTERNA",
+            "IdTipoRadicado": 1,
+            "UPDATED_AT": null
+          }
+        ]
+      ],
+      "wf": [
+        [
+          {
+            "id_Tarea": 20002,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20003,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20004,
+            "Rutas_Workflow_id_Ruta": 9001
+          },
+          {
+            "id_Tarea": 20005,
+            "Rutas_Workflow_id_Ruta": 9001
+          }
+        ]
+      ],
+      "digest": "10afeb0d81b95d9e897a59a53376f6a9b741eef37717c2d3e287dd6b6362959a"
+    }
+  },
+  "apiStopped": true,
+  "completedAtUtc": "2026-11-12T02:00:11.093Z",
+  "cleanupStatus": "schemas_retained_until_evidence_consolidation"
+}

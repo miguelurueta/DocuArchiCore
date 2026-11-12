@@ -1,0 +1,52 @@
+{
+  "case": "manual_radicacion_2600466700157",
+  "checkedAtUtc": "2026-11-12T14:15:19.367Z",
+  "scope": "read_only_existing_local_database",
+  "documents": [
+    {
+      "id_Radicado": 1049,
+      "Consecutivo_Rad": "2600466700157",
+      "PlantillaId": 67,
+      "Fecha_Radicado": "2026-11-12 09:11:06.000000",
+      "Nombre_Plantilla_Radicado": "RAD_GESTION",
+      "Tipo_Plantilla": "RADICACION ENTRANTE",
+      "EmpresaId": 2,
+      "RemitentePresente": 1,
+      "IdentificacionPresente": 1,
+      "TerceroId": 136
+    }
+  ],
+  "states": [
+    {
+      "id_estado_radicado": 327,
+      "PlantillaId": 67,
+      "id_radicado": 1049,
+      "consecutivo_radicado": "2600466700157",
+      "fecha_registro": "2026-11-12 09:11:06.000000",
+      "estado": 0,
+      "id_tarea_workflow": 1139
+    }
+  ],
+  "thirdPartyCheck": [
+    {
+      "TerceroExiste": 0,
+      "IdentificacionCoincideConTercero": 0
+    }
+  ],
+  "validationSource": [
+    {
+      "Nombre_Plantilla": "destinatario_externo",
+      "ClaveConfigurada": "id_dest_ext"
+    }
+  ],
+  "identificationSourceCheck": [
+    {
+      "IdentificacionExisteEnFuente": 1
+    }
+  ],
+  "userReportedApiUse": true,
+  "databaseMutationsByHarness": 0,
+  "limits": "El usuario reporta uso real de API; la lectura acredita persistencia y presencia de identificación. La correspondencia con el registro fuente se informa separadamente. No captura HTTP ni observa bloqueo, limpieza o cambio de origen en navegador.",
+  "status": "persisted_with_source_reference_mismatch",
+  "pending": "Revisar payload y resolución del ID remitente: ID136 guardado no existe en destinatario_externo por clave configurada id_dest_ext, aunque la identificación sí existe en esa tabla. No se modificaron datos."
+}

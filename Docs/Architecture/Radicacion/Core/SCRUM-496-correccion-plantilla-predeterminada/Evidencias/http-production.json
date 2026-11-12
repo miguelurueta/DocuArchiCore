@@ -1,0 +1,446 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T23:21:58.433135+00:00",
+  "result": "passed",
+  "scope": "http_integration_real_controllers_services_selector_with_data_doubles",
+  "environment": "Production",
+  "total": 72,
+  "passed": 72,
+  "failed": 0,
+  "skipped": 0,
+  "coverage": {
+    "routeFailureCases": 55,
+    "unauthorizedCases": 11,
+    "legitimateEmptyCases": 4,
+    "rollbackSecondaryCase": 1,
+    "loggingSecondaryCase": 1
+  },
+  "command": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+  "trx": {
+    "path": ".tmp/scrum496-baseline/http-production-v4.trx",
+    "sha256": "03540786ec96508a95db1ca220c9c9cda3722534860326360ddda1f04c88508c"
+  },
+  "log": {
+    "path": ".tmp/scrum496-baseline/http-production-v4.log",
+    "sha256": "7053858db737e5104c5e98fd8a6be38c941c5abdc9255de3d0a9efbcba3a7fd3"
+  },
+  "sources": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+      "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/DocuArchi.Api/Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs",
+      "sha256": "a7fc4a0ef88562d60248efb323601148be0a0f27c3c41fd66dc44f6c3aa9d1b0"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Services/Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+      "sha256": "97f77a06def0fd9cbfa48d846f289815b4fa88314e76f314fab1367502d382b3"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs",
+      "sha256": "922058cfaef916f8a5951225e67b4d57bfdd00a25dd5cadeec9a717443c92c08"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs",
+      "sha256": "3e6f2167a420be44ef470e5cf35ac2fb21980c059d8972243a78d64b2a16b59d"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+      "userMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+      "userMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "configurationFailureStatus": 400,
+      "publicCode": "RADICACION_CONTADOR_VALIDATION",
+      "message": "No fue posible resolver la plantilla default de radicacion.",
+      "userMessage": "No fue posible resolver la plantilla default de radicacion.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "configurationFailureStatus": 400,
+      "publicCode": "RADICACION_ACTIVO_VALIDATION",
+      "message": "No fue posible resolver la plantilla default de radicacion.",
+      "userMessage": "No fue posible resolver la plantilla default de radicacion.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No fue posible validar la plantilla de radicación.",
+      "userMessage": "No fue posible validar la plantilla de radicación.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=302&fechaBase=2026-11-01",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No fue posible validar la plantilla de radicación.",
+      "userMessage": "No fue posible validar la plantilla de radicación.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No fue posible validar la plantilla de radicación.",
+      "userMessage": "No fue posible validar la plantilla de radicación.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/99/enviar-pendiente",
+      "configurationFailureStatus": 400,
+      "publicCode": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+      "message": "No fue posible resolver la plantilla default de radicacion.",
+      "userMessage": "No fue posible validar la plantilla de radicacion.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/99/tomar",
+      "configurationFailureStatus": 400,
+      "publicCode": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+      "message": "No fue posible validar la plantilla de radicacion.",
+      "userMessage": "No fue posible validar la plantilla de radicacion.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+      "userMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+      "failureScenariosPassed": 5
+    },
+    {
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "configurationFailureStatus": 400,
+      "publicCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "message": "No fue posible validar la plantilla de radicación.",
+      "userMessage": "No fue posible validar la plantilla de radicación.",
+      "failureScenariosPassed": 5
+    }
+  ],
+  "cases": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/0017b376a77a4e04.json",
+      "sha256": "84b3e0df8330182d43cdf13a4aab2691404eb6de48a646ccb650102da930abc5"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/00502092e77d69f0.json",
+      "sha256": "0da24c9cc042b8c0981b9798f184ea2772473b0dd6071070c5d5ff58ac0bb668"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/1437179363777ee2.json",
+      "sha256": "b064778e8072baec811e1973923823a4fbac69d6869bacedeedea9ed14e9e3a8"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/144a4fe74ae0aac0.json",
+      "sha256": "4766aed4858a6e251049e65c7252109868955b00e47f482d473db325745b5718"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/15f59854d338205c.json",
+      "sha256": "a7920344f8539c21472741ac63fbcec516a54fd652fcb7f0a05b4bae0f57a6fe"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/177584a4f81c84a9.json",
+      "sha256": "32cbfb8dcc7519dbaf8c1010c834a4a9451c7ad37029efd5882ba5882e49ad2e"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/1abe6cbebaadf4cc.json",
+      "sha256": "eb6ea4858e47edce8d44a5391cc233a54fc05853be464eba1c5408018d564fee"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/27739fa244f6ba4a.json",
+      "sha256": "8a3b97a89366392d38066b03b18ece9510df3e71b391f167edcdda30ab57ffeb"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/31eb899cb7512f04.json",
+      "sha256": "419a4dea9c3c4fff4d28b2c1e5626bb0d97cda314bd99642147630874bb972d2"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/32e3da93e543fd77.json",
+      "sha256": "f5f004ce3733ad480aa509cee96042afb9a7a17d34bfdd4f1d1e2121ec6dcdd4"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/347f7008cf0ca000.json",
+      "sha256": "5db9f355fdef518e32a13723ab6b273ca1049ae55a69db05ddf26d907385906d"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/35aa67ddeaebc449.json",
+      "sha256": "cd74199f2e28176bacd82bf4c878572555f811a2363dd09ee19f5384cc00255b"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/35af64b6c4b26a95.json",
+      "sha256": "bea613565246e00720f71f0984410563b628849788e85c2b7b361d5a6c0d49ef"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/396493fea9e70208.json",
+      "sha256": "f9a2d0f9c9d17e75f07e692fd80fc37b04fd554fca58f0465569e5cc4a05a4ad"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/3be04684d4bc28ad.json",
+      "sha256": "218bc392ffb018a208051687a366f2a87da10cd0ed67f4257ad423f3700b1125"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/3f48e78dfd49b1b0.json",
+      "sha256": "e9e4c9126770dd6900cf4da530ed4986663b44eb1cc770d93a6ae8e14d4757a5"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/4770660e1734757a.json",
+      "sha256": "07b3be551db22cf79a5321d8e6dcb0fdfb3ff0beac31984e12ce81176b701799"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/4a068f37d62173c2.json",
+      "sha256": "c12d7081db95f25bbdcfc75430db0cf90907ccfd53a18c00ccf708497652dba1"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/4bb2c855d5a338fa.json",
+      "sha256": "b3553e9b42aedd3bc6b79afcfa9e5011a7dd0f3e7a6d6e962ef7e14ee6ecdba4"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/4d683f42c936ce5b.json",
+      "sha256": "3ee74225b4bde2c9001dc956a42736e06eba925e9b9010a4a12edf0c6f8d7421"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/559ed128e2200a92.json",
+      "sha256": "c2797f3fb9bcca5b92c52f78144b6939859617ba0011a70f319c557fea42ada5"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/566205f50d46241f.json",
+      "sha256": "17660a7aaa480c4f5627ab4bf1660bf911e6b08b0d60e077a40c606197124206"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/6424f6778eeb7595.json",
+      "sha256": "504fbe3e89599f95649c4d4f5af5d14507b8f832a9c8d0e753d080355cbb675d"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/6d8c59a3c167fe30.json",
+      "sha256": "f44f6814d95cefdcd099824fe52f51673ec2fe0981c11f20b6b9d458a1bcf8e9"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/733705849c4ecda3.json",
+      "sha256": "0aa1ba79b7336b8dfc87732c537f3ea553ea07ad4f3598b4ad9222bd7007e3c5"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/73fe78b2ab123f4d.json",
+      "sha256": "221b56d0bc94f13a895dfd651806bf287cea70c5606087c7e47968478b52965c"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/7d63bb90c7e55cc6.json",
+      "sha256": "fc72c48fb4e6f795ea4102c3bc391baf7045b80d9c09c61dfc28c4c74593bed6"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/7e0d26131a6774c7.json",
+      "sha256": "5f122c594843d7c08b3546f86682fb20f050ec2a8962471cd9ffc20a15048951"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/8061cca79f62b6ee.json",
+      "sha256": "94092ba31d1087ac6eda4d41e0ba16078dad0a868ca1d5c8fe7873fa5ecfd8a9"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/82fda7457edeaef0.json",
+      "sha256": "36dad27a45673b9e34ab039d116b0028cc463c7a546559d24dc0b86be02053ec"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/85398a70e98f6823.json",
+      "sha256": "b98d1c13357bf50ed24f82d6a5b807d12a0c595fd03edf99f93d257ca9a81401"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/864ab24f34d362ec.json",
+      "sha256": "ae2347d9e0aa208d4d42c1fd9c076de6d88219dce711223610f8b8d5ad14af02"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/89368a5dba429db6.json",
+      "sha256": "1ebecdc99c2a6b794f40e922eaf0556d1ad420457bd5d1a4cb3c9b41f34ae021"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/8adb026b716a0c54.json",
+      "sha256": "f0561c496cb5bb77d21aac35dc7fd0a68802e447077dd8bbe2eb142382c5172d"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/8d614962d438e0c7.json",
+      "sha256": "ce8f79141fd2f4ce6f3e2a573f07f0561ea0a53ec7977c896be0c04faaf93349"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/90631dfd8ea494a1.json",
+      "sha256": "cdb10e4a3677d672472a672bd5105d0dcb1be7034ba9d27f4aacbca701b0cb3a"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/98b75d0a04fd1f61.json",
+      "sha256": "c57a4bd05ac0816174812911444de5871ee596a457f9cc7d9e0c49454727a216"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/9aaf3548b3f0bc52.json",
+      "sha256": "32d7451211d8e714d875b64f809f430337f098eae0a96e06bb865062b635c408"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/9b340ed71699489a.json",
+      "sha256": "112e984ef54703c441abee9ed552286f96a2d2ebad2b20f76944c2eada431d82"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/9f98f1abe562467a.json",
+      "sha256": "968d20ae590dcc3c3b519212331e062fda8a8db8d8cd04dbbf41fd93fd0eb9ae"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/a043b09ecf240bc8.json",
+      "sha256": "b4e61f11a05e0081db461943050277db8bede5dac007924d511d529c13175a12"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/a0bb6838892bafd1.json",
+      "sha256": "87020b2b1d50ca8779e3abe60d9694766973ad9cbde8c1ebcbf781921de6fc67"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/a5366905004f1f30.json",
+      "sha256": "1a78b509d2f64138b2c2c961b3c6a82a03f4b5b36136f5e64b742226b8d30793"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/a9c2f21b6566196c.json",
+      "sha256": "275cb7a36b605cb217e987c14342734f4a445317bc119e0313f74cdaea1e82b2"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/ad3656e68f13c251.json",
+      "sha256": "9ea1e2fa8da3cb450b7ef337695699799efbe6df9e24f9a4d74b7cfe64790800"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b1f68b796c7d5083.json",
+      "sha256": "2041a97e553e77122652190ac9f074157d4d2e47aae196b42d4306a0dbcca099"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b57d6a2a3a052640.json",
+      "sha256": "1b0211cae1428430a6704bec1a86560439c9804510dd96d2063e8e61fead3e6d"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b65f442f1dc222f9.json",
+      "sha256": "2e58460e74b1e87b8f92a66b3ba23c7417512afb63f5e462f5d6ec8009eff5c0"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b66df4f7a5c14459.json",
+      "sha256": "4e56118188b2d00d2b8fff6ca2af375ef561c0bb623a23b0d8394df875e9b5e8"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b987aec087d2d3df.json",
+      "sha256": "4350e4e9198ecb6c8eebb89d04a63e5a3ed4a57744cb0e0905e9bccdf5cafdf5"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/b9d56dad7e1d6561.json",
+      "sha256": "584505b26b827924b3a17981c081a4ef85d21a75cfea577a52c3788eacb26d8f"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/c5c860f63862439b.json",
+      "sha256": "95b33dd4ab7ecda26593784a30a55d4ee8f70f0beee1f96e34d0243269ee01fd"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/c5f6211a9644c8c5.json",
+      "sha256": "2f4c0466cea70fdb3e4e69a0fe1bdfa5282a968d29ea33e18b88607592a87530"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/c63dd16fdf35eb18.json",
+      "sha256": "7f4b0a608812b400c3c371435a9b992f2d24b2460f5cfde56f8cffade683320a"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/c6831b99e09c607d.json",
+      "sha256": "2a7cf94466ed34621de82505fcfd0309793eda48f09d2e03495fec5eb479b765"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/ca82444442fb8708.json",
+      "sha256": "3ee417dd25a25e152dd1ecdff80395b03c272cd9ff52b97d177f3abd80a1a3ac"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/cd5d1989b384ad37.json",
+      "sha256": "50807dc625b327a21ae23e4058a8515bfc12faa126c1fb2d7493ec6a2fc912c3"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/ce4b344e9bd45c42.json",
+      "sha256": "11aae8333926be751c0b7b21d838026b04531cfa0d18e7534b9c4f9cb67ad790"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/d1deeeaa6127eac3.json",
+      "sha256": "3f6ef8fafeb16fb618f3a18eee81bc179f4a527658439952eae3ae415632aa2b"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/d40afa0631f6d97c.json",
+      "sha256": "d72b523677b75c44b3ea064ff5f5597b06b21f6a1d31f7617d377230165b77cf"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/d4cb0946537a06da.json",
+      "sha256": "9963eac60e7409c1364a73e651f90e2b18e70e66f670152ce07dab8cbd33c242"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/e02da0e6bc51dd83.json",
+      "sha256": "0621acc85a122e4c98eabafa681a26c2da76f749b7f9153cba60dda50fa4cfb3"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/e0b0480f1464b42f.json",
+      "sha256": "265eac549018f43935ce5df5fcfcc975f4282e06cbb96f769cd55aca4f87e248"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/e729a807c390914b.json",
+      "sha256": "f77d2f72ec1f0453796afbf752d28ec06765bd290762f31b211583f224457e3d"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/e8732963064774aa.json",
+      "sha256": "f06a73e2494faebd83203723fcc7f8d6e1463a33e3f75b8216259f0c1c60faee"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/ebf2a529ab0807b2.json",
+      "sha256": "2734ac7e29888815c8aaf0e29b1648c99d28606d72d8de942298587c8f717a1c"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/f4191ce0ee5df690.json",
+      "sha256": "c381a750d143e06e9cc58c1d276c683ed3bfec0f258e90ac0360bc68b020113b"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/f759014ae6cbbd87.json",
+      "sha256": "65cdbead973e5ea38c48ac290ba1d3df87496532ccf0ab7095ef1c0522b673fe"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/f7ebcfb8c1109bff.json",
+      "sha256": "141f29882f6e7091ee029203b7804ecd98ab4606ebe7180541fd74f90fbc3083"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/f8a127dfa9c7ff08.json",
+      "sha256": "c19eea94a8b50d495c7d377caff7c4af63df7d664a561f7b1fa97487a93ef10f"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/fcf691fac46f1044.json",
+      "sha256": "065906f000616973af1600b2bc3072ef8043299fb762557b64baa0c47b31f6d9"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Http-production/feac05da49b07319.json",
+      "sha256": "268107afe18da2d1674dea758044570aab57caf1dfbbb926d6adb5a263d76b1a"
+    }
+  ],
+  "limitations": [
+    "JWT sintético firmado y validado por JwtBearer; no ejecuta login real.",
+    "Los servicios/controllers/selector son productivos; el motor de datos y otras dependencias están doblados.",
+    "No demuestra E2E con persistencia ni baseline positivo de once pares; estas tareas continúan pendientes.",
+    "La cobertura de errores se limita al selector/revalidación modificados; no aprueba todos los errores históricos de los controllers."
+  ]
+}

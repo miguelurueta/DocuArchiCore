@@ -1,0 +1,78 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:18:38.1516513Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "POST",
+  "route": "/api/radicacion/registrar-entrante",
+  "scenario": "rollback-fallido",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-72d50effad4b4a9d8a9388f80414d08d",
+  "body": {
+    "success": false,
+    "message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-72d50effad4b4a9d8a9388f80414d08d",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "validation",
+        "Operation": "revalidate-da-template",
+        "TechnicalCode": "PLANTILLA_CONSULTA_TIMEOUT",
+        "TechnicalDetail": "Se agot\u00F3 el tiempo de consulta de la configuraci\u00F3n de plantillas.",
+        "SecondaryErrors": [
+          {
+            "Operation": "rollback-radicacion",
+            "TechnicalCode": "PLANTILLA_FALLO_SECUNDARIO",
+            "TechnicalDetail": "Fall\u00F3 una operaci\u00F3n secundaria de rollback o limpieza; se conserva el rechazo principal."
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+        "Message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "UserMessage": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "RequestId": "scrum496-72d50effad4b4a9d8a9388f80414d08d",
+      "Stage": "policy",
+      "Operation": "resolver-respuesta-soporte",
+      "ErrorCode": "RADICACION_SOPORTE_RESPUESTA_OMITIDA",
+      "MetaStatus": "WARNING",
+      "DurationMs": 21,
+      "UsuarioId": 10,
+      "IdPlantilla": 100,
+      "IdTipoTramite": 302,
+      "ConfiguredRequiresResponse": true,
+      "EffectiveRequiresResponse": false,
+      "{OriginalFormat}": "Radicacion RequestId {RequestId} Stage {Stage} Operation {Operation} ErrorCode {ErrorCode} MetaStatus {MetaStatus} DurationMs {DurationMs} UsuarioId {UsuarioId} IdPlantilla {IdPlantilla} IdTipoTramite {IdTipoTramite} ConfiguredRequiresResponse {ConfiguredRequiresResponse} EffectiveRequiresResponse {EffectiveRequiresResponse}"
+    },
+    {
+      "Stage": "validation",
+      "Operation": "revalidate-da-template",
+      "ErrorCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "MetaStatus": "ERROR",
+      "DurationMs": 15,
+      "RequestId": "scrum496-72d50effad4b4a9d8a9388f80414d08d",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": true,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

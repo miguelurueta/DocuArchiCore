@@ -1,0 +1,50 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-05",
+  "reviewedAtUtc": "2026-11-12T14:42:22.239955+00:00",
+  "status": "passed_combined_real_branches",
+  "technicalChecksStatus": "passed",
+  "technicalChecks": 34,
+  "userManagementId": 141,
+  "radicadorId": 27,
+  "activeCount": 0,
+  "referenceRadicado": "2600466700157",
+  "referenceStateId": 327,
+  "referenceCurrentState": 2,
+  "requests": [
+    {
+      "name": "unauthenticated",
+      "httpStatus": 401,
+      "durationMs": 10
+    },
+    {
+      "name": "real_authenticated_owner",
+      "httpStatus": 200,
+      "durationMs": 94
+    },
+    {
+      "name": "repeat_read_only",
+      "httpStatus": 200,
+      "durationMs": 12
+    }
+  ],
+  "evidence": "05-estado-activo-2026-11-12T14-39-26-933Z.json",
+  "sha256": "3fbe71d39e0569ea6a66f5d6fca4d2297480b25f28a065f8bd1806c6d9c250dc",
+  "initialHarnessFailure": "05-estado-activo-2026-11-12T14-37-08-848Z.json",
+  "initialHarnessFailureSha256": "02cf99156eeaafb28617fce719cc0f88df254223d1ece4bc23d537dc19b91a28",
+  "initialHarnessSource": "Fuentes/REAL-05-arnes-inicial.cjs",
+  "scopeCorrection": "El primer arnés exigía indebidamente X-Correlation-ID al rechazo401 global y se detuvo antes del GET autenticado. Se conserva ese fallo y su fuente inicial. Program.cs ejecuta autenticación/autorización antes de MVC, y FiltroDiagnosticoSeleccionPlantilla resuelve la correlación dentro del filtro de acción;401 no ejecuta esa frontera. La repetición exige401 para el rechazo y correlación para ambas respuestas autenticadas, registrando la ausencia de correlación global como observación no certificada. No se modificó código productivo para cambiar ese comportamiento.",
+  "unexecutedBranches": [
+    "Aislamiento frente a activos simultáneos de otros propietarios no observado con estos datos"
+  ],
+  "databaseMutationsByHarness": 0,
+  "seededRows": 0,
+  "pendingTask": null,
+  "initialHarnessSourceSha256": "d54f71e3d93c396475dabfb2a53309209e41c4185e04fe998175082bc888a00d",
+  "currentHarnessSource": "Tools/e2e-agent/src/scrum496RealEstadoActivo.cjs",
+  "currentHarnessSourceSha256AtReview": "048e6de13bfcf54f5c4d5ebd13b46ecd06f61fd37490d339d282b4bdd48afad4",
+  "positiveBranchEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-verificacion-registro-2026-11-12T16-00-24-393Z.json",
+  "positiveBranchEvidenceSha256": "b271a929a2ab737589df82edc0cf5b5200de168d12ec0806ac7238181b5a6410",
+  "positiveStateId": 328,
+  "positiveRadicado": "2600466700158"
+}

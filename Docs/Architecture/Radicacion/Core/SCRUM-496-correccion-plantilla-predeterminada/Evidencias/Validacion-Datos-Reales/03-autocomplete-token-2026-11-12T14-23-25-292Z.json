@@ -1,0 +1,711 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-03",
+  "startedAtUtc": "2026-11-12T14:23:25.296Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "POST",
+    "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REAL_REFERENCE_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "PARTIAL_SEARCH_HAS_REAL_RESULTS",
+      "passed": true
+    },
+    {
+      "name": "REAL_DATA_EXERCISES_LIMIT_50",
+      "passed": true
+    },
+    {
+      "name": "ABSENT_QUERY_CONFIRMED_IN_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "exact_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "exact_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "exact_MATCHES_INDEPENDENT_DATABASE_RESULT",
+      "passed": true
+    },
+    {
+      "name": "exact_EXISTING_ROWTOMSELECT_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "exact_NO_DUPLICATES_AND_MAX_50",
+      "passed": true
+    },
+    {
+      "name": "exact_MESSAGE_OK",
+      "passed": true
+    },
+    {
+      "name": "suffix_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "suffix_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "suffix_MATCHES_INDEPENDENT_DATABASE_RESULT",
+      "passed": true
+    },
+    {
+      "name": "suffix_EXISTING_ROWTOMSELECT_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "suffix_NO_DUPLICATES_AND_MAX_50",
+      "passed": true
+    },
+    {
+      "name": "suffix_MESSAGE_OK",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_MATCHES_INDEPENDENT_DATABASE_RESULT",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_EXISTING_ROWTOMSELECT_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_NO_DUPLICATES_AND_MAX_50",
+      "passed": true
+    },
+    {
+      "name": "prefix_limit_MESSAGE_OK",
+      "passed": true
+    },
+    {
+      "name": "empty_result_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "empty_result_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "empty_result_MATCHES_INDEPENDENT_DATABASE_RESULT",
+      "passed": true
+    },
+    {
+      "name": "empty_result_LEGACY_NULL_EMPTY_SEMANTICS",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEQUENCES_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_AND_STATE_COUNTS_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEARCH_EXPECTATIONS_STILL_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA"
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:50062"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT DATABASE() AS BaseDeDatos,VERSION() AS VersionMotor",
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documentos FROM RAD_GESTION",
+      "SELECT COUNT(*) AS Estados FROM ra_rad_estados_modulo_radicacion",
+      "SELECT COUNT(*) AS Matches FROM RAD_GESTION WHERE consecutivo_rad LIKE '%2600466700157%'",
+      "SELECT consecutivo_rad AS token FROM RAD_GESTION WHERE consecutivo_rad LIKE '%2600466700157%' ORDER BY consecutivo_rad DESC LIMIT 50",
+      "SELECT COUNT(*) AS Matches FROM RAD_GESTION WHERE consecutivo_rad LIKE '%6700157%'",
+      "SELECT consecutivo_rad AS token FROM RAD_GESTION WHERE consecutivo_rad LIKE '%6700157%' ORDER BY consecutivo_rad DESC LIMIT 50",
+      "SELECT COUNT(*) AS Matches FROM RAD_GESTION WHERE consecutivo_rad LIKE '%26%'",
+      "SELECT consecutivo_rad AS token FROM RAD_GESTION WHERE consecutivo_rad LIKE '%26%' ORDER BY consecutivo_rad DESC LIMIT 50",
+      "SELECT COUNT(*) AS Matches FROM RAD_GESTION WHERE consecutivo_rad LIKE '%SIN-COINCIDENCIA-fed645f616addb6614ee%'",
+      "SELECT consecutivo_rad AS token FROM RAD_GESTION WHERE consecutivo_rad LIKE '%SIN-COINCIDENCIA-fed645f616addb6614ee%' ORDER BY consecutivo_rad DESC LIMIT 50"
+    ],
+    "templateId": 67,
+    "table": "RAD_GESTION",
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    },
+    "after": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    }
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce",
+    "MiApp.Services/Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs": "964d812df6a6e1869bdc8af4359eda05d19817bc1f824167206bf85a5b074c5a",
+    "MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoRepository.cs": "1e97ad8f35082ed91330c1f0717535c6c52b472a5df97f7b658edf83c3a5a9d5",
+    "MiApp.DTOs/DTOs/General/GeneralDtos.cs": "c53fa8f4997c65ff36fe981052f5157c39f5e582550645ddd500e6c24043f79d"
+  },
+  "cases": [
+    {
+      "name": "exact",
+      "request": {
+        "method": "POST",
+        "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+        "body": {
+          "TextoBuscado": "2600466700157"
+        }
+      },
+      "databaseMatchCount": 1,
+      "expectedTokens": [
+        "2600466700157"
+      ],
+      "http": {
+        "status": 200,
+        "durationMs": 71,
+        "requestId": "scrum496-real-03-exact-890114f6c8ce",
+        "responseSha256": "94198f9e20dfa5bfcc55bfb188f0bdf710bfc349eb933cac87dc463c87b7078f",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": [
+            {
+              "idValue": 0,
+              "texValue": "2600466700157",
+              "textValueDescritipo": ""
+            }
+          ],
+          "errors": []
+        }
+      },
+      "returnedCount": 1
+    },
+    {
+      "name": "suffix",
+      "request": {
+        "method": "POST",
+        "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+        "body": {
+          "TextoBuscado": "6700157"
+        }
+      },
+      "databaseMatchCount": 1,
+      "expectedTokens": [
+        "2600466700157"
+      ],
+      "http": {
+        "status": 200,
+        "durationMs": 17,
+        "requestId": "scrum496-real-03-suffix-0554eac8793c",
+        "responseSha256": "94198f9e20dfa5bfcc55bfb188f0bdf710bfc349eb933cac87dc463c87b7078f",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": [
+            {
+              "idValue": 0,
+              "texValue": "2600466700157",
+              "textValueDescritipo": ""
+            }
+          ],
+          "errors": []
+        }
+      },
+      "returnedCount": 1
+    },
+    {
+      "name": "prefix_limit",
+      "request": {
+        "method": "POST",
+        "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+        "body": {
+          "TextoBuscado": "26"
+        }
+      },
+      "databaseMatchCount": 149,
+      "expectedTokens": [
+        "2600576700127",
+        "2600576700124",
+        "2600576700118",
+        "2600576700116",
+        "2600576700092",
+        "2600576700091",
+        "2600576700090",
+        "2600576700089",
+        "2600576700088",
+        "2600576700087",
+        "2600576700086",
+        "2600576700085",
+        "2600576700084",
+        "2600576700083",
+        "2600576700082",
+        "2600576700081",
+        "2600576700077",
+        "2600576700068",
+        "2600576700055",
+        "2600576700054",
+        "2600576700018",
+        "2600576700017",
+        "2600576700002",
+        "2600576700001",
+        "2600506700066",
+        "2600496700151",
+        "2600496700150",
+        "2600496700144",
+        "2600496700131",
+        "2600496700128",
+        "2600496700117",
+        "2600496700105",
+        "2600496700104",
+        "2600496700096",
+        "2600496700095",
+        "2600496700094",
+        "2600496700093",
+        "260046673342",
+        "260046673",
+        "2600466700157",
+        "2600466700149",
+        "2600466700148",
+        "2600466700147",
+        "2600466700146",
+        "2600466700143",
+        "2600466700132",
+        "2600466700130",
+        "2600466700129",
+        "2600466700126"
+      ],
+      "http": {
+        "status": 200,
+        "durationMs": 24,
+        "requestId": "scrum496-real-03-prefix_limit-95f7224f1fd4",
+        "responseSha256": "3c58993cbaedf09c6955a6b616f2bc1364595ac8f292ec6e85f1a9007f809da0",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": [
+            {
+              "idValue": 0,
+              "texValue": "2600576700127",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700124",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700118",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700116",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700092",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700091",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700090",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700089",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700088",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700087",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700086",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700085",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700084",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700083",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700082",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700081",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700077",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700068",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700055",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700054",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700018",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700017",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700002",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600576700001",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600506700066",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700151",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700150",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700144",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700131",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700128",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700117",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700105",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700104",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700096",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700095",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700094",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600496700093",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "260046673342",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "260046673",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700157",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700149",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700148",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700147",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700146",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700143",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700132",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700130",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700129",
+              "textValueDescritipo": ""
+            },
+            {
+              "idValue": 0,
+              "texValue": "2600466700126",
+              "textValueDescritipo": ""
+            }
+          ],
+          "errors": []
+        }
+      },
+      "returnedCount": 49
+    },
+    {
+      "name": "empty_result",
+      "request": {
+        "method": "POST",
+        "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+        "body": {
+          "TextoBuscado": "SIN-COINCIDENCIA-fed645f616addb6614ee"
+        }
+      },
+      "databaseMatchCount": 0,
+      "expectedTokens": [],
+      "http": {
+        "status": 200,
+        "durationMs": 7,
+        "requestId": "scrum496-real-03-empty_result-08dcd98c7fab",
+        "responseSha256": "4dfcb769b31c39ee2b30926118d3676339e38ea3c541670c653b17b42b124775",
+        "bodyProjection": {
+          "success": true,
+          "message": "Sin resultados",
+          "data": null,
+          "errors": []
+        }
+      },
+      "returnedCount": 0
+    }
+  ],
+  "observations": [
+    "Requests de consulta actuales, sin parámetros nuevos, JWT de login real y oráculos SQL independientes.",
+    "Los resultados corresponden a la tabla entrante67; no se altera estado de documentos ni se insertan datos.",
+    "La lista vacía conserva data:null y message:Sin resultados.",
+    "No se certifica interfaz React, despliegue IIS ni otros endpoints; los efectos ordinarios del login no equivalen a escrituras SQL del arnés."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T14:23:49.850Z"
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-496",
+  "scope": "planning_static_inspection",
+  "recordedAtUtc": "2026-11-11T16:14:28.9184258Z",
+  "reviewedBy": "Codex",
+  "limitations": [
+    "Inspección estática focal: selectores y sus llamadas, fragmentos de orquestación/transacción, errores, atributos HTTP y composición; un hash de archivo no acredita revisión exhaustiva de sus líneas.",
+    "No se ejecutaron bases, APIs, pruebas unitarias/integración/E2E, CI, workflows ni despliegues.",
+    "La evidencia histórica BE-06 permanece separada; estos hashes describen los checkouts locales, no el despliegue IIS.",
+    "MiApp.DTOs se inventaría como dependencia; la inspección completa de DTOs/serializadores y consumidores React queda exigida en el baseline de implementación."
+  ],
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "head": "abc18342013f62ca6022ea4df29acfa6407b0835",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "head": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "branch": "main",
+      "dirtyPaths": [
+        " M Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        " M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ]
+    },
+    {
+      "name": "MiApp.Models",
+      "head": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "branch": "main",
+      "dirtyPaths": []
+    },
+    {
+      "name": "MiApp.Repository",
+      "head": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+      "branch": "main",
+      "dirtyPaths": []
+    },
+    {
+      "name": "MiApp.Services",
+      "head": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+      "branch": "main",
+      "dirtyPaths": []
+    },
+    {
+      "name": "MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "dirtyPaths": []
+    }
+  ],
+  "sources": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-06-correccion-plantilla-predeterminada.md",
+      "sha256": "54b89c7dbcc2855cc234202f614eaf19b2ef713877d1d8fb32c8e93a30f84e8a"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/01-Exploracion-Consolidada.md",
+      "sha256": "fb9ecd6886151f5e7547009c29c9f96dc8c0591ee6578615ba4f0722e8c3eea5"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "738628b31b258b295aa042b03fc3e6f6099aea79c61a05d8cfa7ffd087f04f35"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoRepository.cs",
+      "sha256": "1e97ad8f35082ed91330c1f0717535c6c52b472a5df97f7b658edf83c3a5a9d5"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "sha256": "c1c3c5a0ed0d7b8a4de8d61d6d64baacb5b4b7dc361396f926180009255bfd8a"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "ac1e773c60a27543fe3bbecbb25d7115b0464a4ae08a6e95401a4410fb99b4c7"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/PlantillaRadicado/SystemPlantillaRadicado.cs",
+      "sha256": "a91c8e94546eb9decf7419fcdc8655abe523cc5b8c07b38434a587a1b69b2b73"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/TipologiasDocumentales/TipologiasDocumentalesContextStrategies.cs",
+      "sha256": "9dc195cd31f9d98ccaab6443d9a818b93bcea0c1a01a8584634b4ad020e31712"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+      "sha256": "d77fad2b5c369ddaae58c1269bab85d1976b31de7cccd0e3bb6195d9f79ce8a7"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/PlantillaRadicado/PlantillaRadicacionController.cs",
+      "sha256": "89f961589b7ddc537d49f84e04dbd6a91c5031804d4257ad9c2657c0db37a3ce"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionController.cs",
+      "sha256": "febc20a70e4cdde665d7a444dfc0b8b9980ef478d9be4b677c2e57c8dea419b0"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/TramiteController.cs",
+      "sha256": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs",
+      "sha256": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs",
+      "sha256": "9394c4e46dfbd4eb9551ec38814eea99c5f55cdf129497faf7ca215db2141e86"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/RadicacionPendientesServiceCollectionExtensions.cs",
+      "sha256": "9dd9496690408b97d62e6c54e1c28d81bcba0baf4d6d5ab88b1e22ccd51bd2b4"
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "95224474fb0fe798fdec4575479440b56f4366fc2004559f963cccfda06e7e6a"
+    },
+    {
+      "path": "Docs/Radicacion/Validacion/Core/SCRUM-345-plantilla-default-radicacion/01-Resumen.md",
+      "sha256": "aa226f7481e13e3edd496429527d18ebc4cd79635ebc25c9d01e2a64b3bff4f5"
+    },
+    {
+      "path": "Docs/Radicacion/Tramite/Core/SCRUM-340-actualizacion-api-fecha-limite/01-Resumen.md",
+      "sha256": "2993aac3561fa33cec772eea0f719a785fa0d1a96efed62973d91ce4a6e3b702"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs",
+      "sha256": "662ef3f373a97286da83869dc03cac4d18649881ca632c674de39f39ce2482d9"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs",
+      "sha256": "0d22e3832e200783fb94c644842ff716f5560addf289ce64b45544e0b2a2c213"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs",
+      "sha256": "6318452decfcd9dcddf766a3bf3751dc1927ff13a41783df2c3ad23b6d89d2eb"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "sha256": "8d5640dea04b39d282f38ad0e36a0cae0aebe47aa1b64525c69e2504dff6894c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+      "sha256": "35800b3f5fd1fb2f96f80c26d701f5aa2360200ce4deeeda64fc4da486a2151c"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+      "sha256": "f86c60bda1f5c5632271763b37327704d266b855b3fb4339a2bdd304cbdbfaf5"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs",
+      "sha256": "29581296054e759304d20ada9dd7d47396e2757ccd1aaec125a970982353ba6f"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+      "sha256": "d99c93e74aa734ef00b1659312b24576afef867d27a631e15955383aab64fdaf"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs",
+      "sha256": "f14113e686f569f7e921d20498d5b59ad52817daa56692ddf622c350ffb6a733"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+      "sha256": "0b6865e4521a8df61dbc3201a621747805186c33d9ee7933ac6823eed4666bb6"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-01",
+      "source": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "finding": "Dos sobrecargas default: filtro por marca, orden descendente y límite uno; no filtra dirección/estado."
+    },
+    {
+      "id": "OBS-02",
+      "source": "../MiApp.Services/Service/Radicacion",
+      "finding": "Diez archivos consumidores mediante búsqueda de usos; token, fecha y listado convierten fallo del selector en éxito vacío."
+    },
+    {
+      "id": "OBS-03",
+      "source": "../MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "finding": "GetAllBeginTransAsync recibe conexión/transacción y soporta FOR UPDATE; no es necesario inventar otra conexión."
+    },
+    {
+      "id": "OBS-04",
+      "source": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "finding": "Q01 bloquea secuencia; Q02/Q03 escriben antes de relaciones Q04; falta revalidación por dirección en ese tramo inspeccionado."
+    },
+    {
+      "id": "OBS-05",
+      "source": "../MiApp.Services/Service/Radicacion/Tramite/Errors/TomarRadicadoPendienteErrors.cs",
+      "finding": "Hay proyección controlada y primaria/secundarias; message concatena Code/requestId, comportamiento que no debe copiarse al delta."
+    }
+  ],
+  "runtimeCompliance": "not_assessed"
+}

@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:18:29.4603205Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "GET",
+  "route": "/api/radicacion/pendientes/estado-activo",
+  "scenario": "sin-excepcion",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-93663b49990248df83d5564f76f711b0",
+  "body": {
+    "success": false,
+    "message": "No fue posible resolver la plantilla default de radicacion.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-93663b49990248df83d5564f76f711b0",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "PLANTILLA_CONSULTA_SIN_CAUSA_TECNICA",
+        "TechnicalDetail": "No fue posible consultar la configuraci\u00F3n; no hay una causa t\u00E9cnica disponible."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "RADICACION_ACTIVO_VALIDATION",
+        "Message": "No fue posible resolver la plantilla default de radicacion.",
+        "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+        "Field": "plantilla"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "RADICACION_ACTIVO_VALIDATION",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-93663b49990248df83d5564f76f711b0",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

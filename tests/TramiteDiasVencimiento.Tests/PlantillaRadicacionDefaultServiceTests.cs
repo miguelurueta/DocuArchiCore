@@ -26,7 +26,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
     {
         var repository = new Mock<ISystemPlantillaRadicadoR>();
         repository
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -53,7 +53,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
     {
         var repository = new Mock<ISystemPlantillaRadicadoR>();
         repository
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = false,
@@ -82,7 +82,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
 
         Assert.False(result.success);
         Assert.Equal(PlantillaRadicacionDefaultService.ClaimRequiredCode, result.meta?.Status);
-        repository.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
+        repository.Verify(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync(It.IsAny<string>(), MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public sealed class PlantillaRadicacionDefaultServiceTests
     {
         var repository = new Mock<ISystemPlantillaRadicadoR>();
         repository
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ThrowsAsync(new InvalidOperationException("server=secret; password=123"));
 
         var service = new PlantillaRadicacionDefaultService(repository.Object);

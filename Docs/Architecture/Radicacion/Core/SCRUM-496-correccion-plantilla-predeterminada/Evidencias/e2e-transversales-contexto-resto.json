@@ -1,0 +1,5028 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-12T01:47:25.765Z",
+  "environment": "Production",
+  "scope": "real_api_real_login_corrected_second_context_and_remaining_cases",
+  "status": "passed",
+  "http": [
+    {
+      "name": "second_context_default",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default?defaultDbAlias=DA&tipoPlantilla=SALIENTE",
+      "httpStatus": 200,
+      "durationMs": 68,
+      "requestId": "scrum496-c2c73286363f-x0",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "IdPlantillaRadicado": 19001,
+          "NombrePlantilla": "scrum496_ctx_entrante",
+          "TipoPlantilla": "RADICACION ENTRANTE"
+        },
+        "meta": {
+          "Total": 1,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "OK",
+          "RequestId": "scrum496-c2c73286363f-x0",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "second_context_token",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 200,
+      "durationMs": 25,
+      "requestId": "scrum496-c2c73286363f-x1",
+      "body": {
+        "success": true,
+        "message": "Sin resultados",
+        "data": null,
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 25,
+      "requestId": "scrum496-c2c73286363f-x2",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+          "RequestId": "scrum496-c2c73286363f-x2",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "NotFound",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 24,
+      "requestId": "scrum496-c2c73286363f-x3",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x3",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "Estrcutura"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x4",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x4",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 66,
+      "requestId": "scrum496-c2c73286363f-x5",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x5",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 21,
+      "requestId": "scrum496-c2c73286363f-x6",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x6",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 25,
+      "requestId": "scrum496-c2c73286363f-x7",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x7",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ACTIVO_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 14,
+      "requestId": "scrum496-c2c73286363f-x8",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x8",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_CONTADOR_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 28,
+      "requestId": "scrum496-c2c73286363f-x9",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x9",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 22,
+      "requestId": "scrum496-c2c73286363f-x10",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x10",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 23,
+      "requestId": "scrum496-c2c73286363f-x11",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x11",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-activa",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 19,
+      "requestId": "scrum496-c2c73286363f-x12",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x12",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_SIN_ACTIVA",
+            "TechnicalDetail": "No existe una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible validar la plantilla de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x13",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+          "RequestId": "scrum496-c2c73286363f-x13",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "NotFound",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x14",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x14",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "Estrcutura"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 4,
+      "requestId": "scrum496-c2c73286363f-x15",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x15",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 12,
+      "requestId": "scrum496-c2c73286363f-x16",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x16",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x17",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x17",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x18",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x18",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ACTIVO_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x19",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x19",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_CONTADOR_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x20",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x20",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x21",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x21",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x22",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x22",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_sin-marca",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x23",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x23",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_MARCA_INCOHERENTE",
+            "TechnicalDetail": "La única plantilla activa no está marcada como predeterminada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible validar la plantilla de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x24",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+          "RequestId": "scrum496-c2c73286363f-x24",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "NotFound",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x25",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x25",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "Estrcutura"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x26",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x26",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 22,
+      "requestId": "scrum496-c2c73286363f-x27",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x27",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 4,
+      "requestId": "scrum496-c2c73286363f-x28",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x28",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x29",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x29",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ACTIVO_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x30",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x30",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_CONTADOR_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x31",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x31",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x32",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x32",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x33",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x33",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_metadata-invalida",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x34",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x34",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_METADATA_INVALIDA",
+            "TechnicalDetail": "La identidad o tabla configurada para la plantilla es inválida."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible validar la plantilla de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x35",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+          "RequestId": "scrum496-c2c73286363f-x35",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "NotFound",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 4,
+      "requestId": "scrum496-c2c73286363f-x36",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x36",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "Estrcutura"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x37",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x37",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 9,
+      "requestId": "scrum496-c2c73286363f-x38",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x38",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x39",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x39",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x40",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x40",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ACTIVO_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x41",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x41",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_CONTADOR_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x42",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x42",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x43",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x43",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x44",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x44",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-una-marcada",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x45",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x45",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible validar la plantilla de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x46",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+          "RequestId": "scrum496-c2c73286363f-x46",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "NotFound",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 4,
+      "requestId": "scrum496-c2c73286363f-x47",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x47",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "Estrcutura"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x48",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x48",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 10,
+      "requestId": "scrum496-c2c73286363f-x49",
+      "body": {
+        "success": false,
+        "message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x49",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "UserMessage": "No se pudo encontrar la plantilla de radicación por defecto. Por favor, contacte a su administrador.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x50",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x50",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x51",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x51",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ACTIVO_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x52",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x52",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_CONTADOR_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x53",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x53",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x54",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x54",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+            "Message": "No fue posible validar la plantilla de radicación.",
+            "UserMessage": "No fue posible validar la plantilla de radicación.",
+            "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x55",
+      "body": {
+        "success": false,
+        "message": "No fue posible resolver la plantilla default de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x55",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible resolver la plantilla default de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context_config_dos-marcadas",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x56",
+      "body": {
+        "success": false,
+        "message": "No fue posible validar la plantilla de radicacion.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x56",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "lookup",
+            "Operation": "read-da-template",
+            "TechnicalCode": "PLANTILLA_ACTIVAS_MULTIPLES",
+            "TechnicalDetail": "Existe más de una plantilla activa para la dirección solicitada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+            "Message": "No fue posible validar la plantilla de radicacion.",
+            "UserMessage": "No fue posible validar la plantilla de radicacion.",
+            "Field": "plantilla"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 401,
+      "durationMs": 3,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatus": 400,
+      "durationMs": 4,
+      "requestId": "scrum496-c2c73286363f-x58",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x60",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x62",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 401,
+      "durationMs": 1,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x64",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x65",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 401,
+      "durationMs": 1,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x67",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x69",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x70",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x72",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x73",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x75",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x76",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x78",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 400,
+      "durationMs": 3,
+      "requestId": "scrum496-c2c73286363f-x79",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x81",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'defaulalias'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'defaulalias' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "defaulalias"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x82",
+      "body": {
+        "success": false,
+        "message": "No se encontró el claim 'usuarioid'.",
+        "data": null,
+        "meta": null,
+        "errors": [
+          {
+            "Type": "Claim",
+            "Code": null,
+            "Message": "El claim 'usuarioid' es requerido para continuar.",
+            "UserMessage": null,
+            "Field": "usuarioid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no_jwt",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 401,
+      "durationMs": 2,
+      "body": ""
+    },
+    {
+      "name": "missing_alias_claim",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 9,
+      "requestId": "scrum496-c2c73286363f-x84",
+      "body": {
+        "success": false,
+        "message": "No fue posible identificar el usuario autenticado. Code=RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID; requestId=scrum496-c2c73286363f-x84",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x84",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID",
+            "TechnicalDetail": "No fue posible identificar el usuario autenticado."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID",
+            "Message": "No fue posible identificar el usuario autenticado.",
+            "UserMessage": "No fue posible identificar el usuario autenticado.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_user_claim",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 2,
+      "requestId": "scrum496-c2c73286363f-x85",
+      "body": {
+        "success": false,
+        "message": "No fue posible identificar el usuario autenticado. Code=RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID; requestId=scrum496-c2c73286363f-x85",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x85",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID",
+            "TechnicalDetail": "No fue posible identificar el usuario autenticado."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_CLAIM_INVALID",
+            "Message": "No fue posible identificar el usuario autenticado.",
+            "UserMessage": "No fue posible identificar el usuario autenticado.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign_owner_enviar-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 10,
+      "requestId": "scrum496-c2c73286363f-x86",
+      "body": {
+        "success": false,
+        "message": "El radicado no pertenece al usuario radicador relacionado.. Code=RADICACION_ENVIAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x86",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x86",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_FORBIDDEN",
+            "Message": "El radicado no pertenece al usuario radicador relacionado.",
+            "UserMessage": "No tiene permisos para enviar este radicado a pendiente.",
+            "Field": "idEstadoRadicado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign_owner_tomar",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 403,
+      "durationMs": 11,
+      "requestId": "scrum496-c2c73286363f-x87",
+      "body": {
+        "success": false,
+        "message": "No tiene permisos para tomar este radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x87",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x87",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "TechnicalDetail": "No tiene permisos para tomar este radicado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "Message": "No tiene permisos para tomar este radicado pendiente.",
+            "UserMessage": "No tiene permisos para tomar este radicado pendiente.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40001_enviar-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40001/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 7,
+      "requestId": "scrum496-c2c73286363f-x88",
+      "body": {
+        "success": false,
+        "message": "El radicado no pertenece a la plantilla default de radicacion.. Code=RADICACION_ENVIAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x88",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x88",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_FORBIDDEN",
+            "Message": "El radicado no pertenece a la plantilla default de radicacion.",
+            "UserMessage": "No tiene permisos para enviar este radicado a pendiente.",
+            "Field": "idEstadoRadicado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40001_tomar",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40001/tomar",
+      "httpStatus": 403,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x89",
+      "body": {
+        "success": false,
+        "message": "No tiene permisos para tomar este radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x89",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x89",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "TechnicalDetail": "No tiene permisos para tomar este radicado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "Message": "No tiene permisos para tomar este radicado pendiente.",
+            "UserMessage": "No tiene permisos para tomar este radicado pendiente.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40002_enviar-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40002/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x90",
+      "body": {
+        "success": false,
+        "message": "El radicado no pertenece a la plantilla default de radicacion.. Code=RADICACION_ENVIAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x90",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x90",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_FORBIDDEN",
+            "Message": "El radicado no pertenece a la plantilla default de radicacion.",
+            "UserMessage": "No tiene permisos para enviar este radicado a pendiente.",
+            "Field": "idEstadoRadicado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40002_tomar",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40002/tomar",
+      "httpStatus": 403,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x91",
+      "body": {
+        "success": false,
+        "message": "No tiene permisos para tomar este radicado pendiente. Code=RADICACION_TOMAR_PENDIENTE_FORBIDDEN; requestId=scrum496-c2c73286363f-x91",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x91",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "TechnicalDetail": "No tiene permisos para tomar este radicado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_FORBIDDEN",
+            "Message": "No tiene permisos para tomar este radicado pendiente.",
+            "UserMessage": "No tiene permisos para tomar este radicado pendiente.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40003_enviar-pendiente",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 5,
+      "requestId": "scrum496-c2c73286363f-x92",
+      "body": {
+        "success": false,
+        "message": "El radicado no esta en estado activo.. Code=RADICACION_ENVIAR_PENDIENTE_INVALID_STATE; requestId=scrum496-c2c73286363f-x92",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x92",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_INVALID_STATE",
+            "Message": "El radicado no esta en estado activo.",
+            "UserMessage": "Solo se pueden enviar a pendiente radicados activos.",
+            "Field": "estado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_direction_state_40003_tomar",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/40003/tomar",
+      "httpStatus": 400,
+      "durationMs": 7,
+      "requestId": "scrum496-c2c73286363f-x93",
+      "body": {
+        "success": false,
+        "message": "Solo se pueden tomar radicados en estado pendiente. Code=RADICACION_TOMAR_PENDIENTE_INVALID_STATE; requestId=scrum496-c2c73286363f-x93",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x93",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_INVALID_STATE",
+            "TechnicalDetail": "Solo se pueden tomar radicados en estado pendiente."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_INVALID_STATE",
+            "Message": "Solo se pueden tomar radicados en estado pendiente.",
+            "UserMessage": "Solo se pueden tomar radicados en estado pendiente.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "foreign_procedure_registration",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante",
+      "httpStatus": 400,
+      "durationMs": 10,
+      "requestId": "scrum496-c2c73286363f-x94",
+      "body": {
+        "success": false,
+        "message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x94",
+          "ResponseVersion": null,
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "validate-da-procedure-template",
+            "TechnicalCode": "PLANTILLA_TRAMITE_INCOMPATIBLE",
+            "TechnicalDetail": "El trámite no pertenece a la plantilla operativa validada."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Validation",
+            "Code": "PLANTILLA_RADICACION_TRAMITE_INCOMPATIBLE",
+            "Message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+            "UserMessage": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+            "Field": "tipo_doc_entrante"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty_token",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatus": 200,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x95",
+      "body": {
+        "success": true,
+        "message": "Sin resultados",
+        "data": null,
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "date_without_base",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001",
+      "httpStatus": 200,
+      "durationMs": 19,
+      "requestId": "scrum496-c2c73286363f-x96",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdTipoTramite": 9001,
+          "IdPlantilla": 9001,
+          "DiasVencimiento": 10,
+          "FechaLimiteRespuesta": "2026-11-25"
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "counter_fixture",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 9,
+      "requestId": "scrum496-c2c73286363f-x97",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "TotalPendientes": 2
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x97",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "list_page1",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 37,
+      "requestId": "scrum496-c2c73286363f-x98",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 40005,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 40005,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 1,
+            "PageSize": 1,
+            "Total": 2
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "list_page2",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 8,
+      "requestId": "scrum496-c2c73286363f-x99",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 2,
+            "PageSize": 1,
+            "Total": 2
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "list_search",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 7,
+      "requestId": "scrum496-c2c73286363f-x100",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 1,
+            "PageSize": 1,
+            "Total": 1
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "list_get_own",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatus": 200,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x101",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TableId": "lista-radicados-pendientes",
+          "Title": "lista-radicados-pendientes",
+          "Columns": [
+            {
+              "Key": "id_estado_radicado",
+              "ColumnName": "id_estado_radicado",
+              "DataIndex": "id_estado_radicado",
+              "Field": "id_estado_radicado",
+              "HeaderName": "IdEstadoRadicado",
+              "Title": "IdEstadoRadicado",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 1,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "id_tarea_workflow",
+              "ColumnName": "id_tarea_workflow",
+              "DataIndex": "id_tarea_workflow",
+              "Field": "id_tarea_workflow",
+              "HeaderName": "IdTareaWorkflow",
+              "Title": "IdTareaWorkflow",
+              "DataType": "number",
+              "RenderType": "hidden",
+              "Visible": false,
+              "Sortable": false,
+              "Order": 2,
+              "Width": 0,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "select",
+              "AgGridFilterType": "agSetColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "consecutivo_radicado",
+              "ColumnName": "consecutivo_radicado",
+              "DataIndex": "consecutivo_radicado",
+              "Field": "consecutivo_radicado",
+              "HeaderName": "Numero Radicado",
+              "Title": "Numero Radicado",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 3,
+              "Width": 180,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "remitente",
+              "ColumnName": "remitente",
+              "DataIndex": "remitente",
+              "Field": "remitente",
+              "HeaderName": "Remitente",
+              "Title": "Remitente",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 4,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "tramite",
+              "ColumnName": "tramite",
+              "DataIndex": "tramite",
+              "Field": "tramite",
+              "HeaderName": "Tramite",
+              "Title": "Tramite",
+              "DataType": "text",
+              "RenderType": "grid_text",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 5,
+              "Width": 220,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "text",
+              "AgGridFilterType": "agTextColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "fecha_registro",
+              "ColumnName": "fecha_registro",
+              "DataIndex": "fecha_registro",
+              "Field": "fecha_registro",
+              "HeaderName": "Fecha",
+              "Title": "Fecha",
+              "DataType": "date",
+              "RenderType": "grid_date",
+              "Visible": true,
+              "Sortable": true,
+              "Order": 6,
+              "Width": 140,
+              "Align": "left",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": false,
+              "Filterable": true,
+              "FilterType": "date",
+              "AgGridFilterType": "agDateColumnFilter",
+              "FilterOptions": null
+            },
+            {
+              "Key": "actions",
+              "ColumnName": "actions",
+              "DataIndex": "actions",
+              "Field": "actions",
+              "HeaderName": "Opciones",
+              "Title": "Opciones",
+              "DataType": "custom",
+              "RenderType": "custom",
+              "Visible": true,
+              "Sortable": false,
+              "Order": 7,
+              "Width": 140,
+              "Align": "center",
+              "Pinned": null,
+              "LockPinned": null,
+              "IsActionColumn": true,
+              "Filterable": false,
+              "FilterType": "none",
+              "AgGridFilterType": "none",
+              "FilterOptions": null
+            }
+          ],
+          "Rows": [
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 40005,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 40005,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-2",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Meta": null
+            },
+            {
+              "Id": "",
+              "RowId": "",
+              "Values": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Cells": {
+                "id_estado_radicado": 40004,
+                "consecutivo_radicado": "SCRUM496-PENDIENTE-1",
+                "remitente": "Sintetico SCRUM496",
+                "tramite": "SCRUM496 tramite",
+                "fecha_registro": "2026-11-11",
+                "id_tarea_workflow": 0,
+                "opciones": null
+              },
+              "Meta": null
+            }
+          ],
+          "ToolbarActions": [],
+          "BulkActions": [],
+          "RowActions": [],
+          "MenuActions": [],
+          "CellActions": [
+            {
+              "ColumnKey": "actions",
+              "Action": {
+                "ActionId": "asignacion-tarea",
+                "Label": "asignacion de tarea",
+                "Placement": "row",
+                "Presentation": "button",
+                "Behavior": "client_event",
+                "BehaviorConfig": null,
+                "Request": {
+                  "RowIdField": "id_estado_radicado",
+                  "PayloadFields": {
+                    "id_estado_radicado": "id_estado_radicado",
+                    "id_tarea_workflow": "id_tarea_workflow",
+                    "consecutivo_radicado": "consecutivo_radicado"
+                  }
+                },
+                "Icon": null,
+                "Tone": "primary",
+                "RequiresConfirm": false,
+                "ConfirmTitle": null,
+                "ConfirmMessage": null,
+                "IsDivider": false,
+                "Children": null,
+                "RequiredClaimsAny": null,
+                "RequiredClaimsAll": null,
+                "ClaimKey": null,
+                "Rules": null
+              }
+            }
+          ],
+          "UserClaims": [],
+          "Pagination": {
+            "Page": 1,
+            "PageSize": 2,
+            "Total": 2
+          },
+          "Sorting": {
+            "SortField": "id_estado_radicado",
+            "SortDir": "desc"
+          }
+        },
+        "meta": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "send_owned_again",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 200,
+      "durationMs": 32,
+      "requestId": "scrum496-c2c73286363f-x102",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 20003,
+          "ConsecutivoRadicado": "269001900100001",
+          "EstadoAnterior": 0,
+          "EstadoActual": 1,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "Mensaje": "Radicado enviado a pendiente correctamente."
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x102",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "repeat_send",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/enviar-pendiente",
+      "httpStatus": 400,
+      "durationMs": 8,
+      "requestId": "scrum496-c2c73286363f-x103",
+      "body": {
+        "success": false,
+        "message": "El radicado ya se encuentra pendiente.. Code=RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING; requestId=scrum496-c2c73286363f-x103",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x103",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_ENVIAR_PENDIENTE_ALREADY_PENDING",
+            "Message": "El radicado ya se encuentra pendiente.",
+            "UserMessage": "El radicado ya fue enviado a pendiente.",
+            "Field": "estado"
+          }
+        ]
+      }
+    },
+    {
+      "name": "active_after_send",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatus": 200,
+      "durationMs": 11,
+      "requestId": "scrum496-c2c73286363f-x104",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "TieneActivoEstado0": false,
+          "IdEstadoRadicado": null,
+          "IdRadicado": null,
+          "ConsecutivoRadicado": null,
+          "IdTareaWorkflow": null,
+          "IdRutaWorkflow": null,
+          "EstadoActual": null,
+          "Tramite": null,
+          "Remitente": null,
+          "PlantillaId": null,
+          "TipoPlantillaId": null,
+          "RequiereGestionDocumental": false,
+          "TieneTramiteDocumentalActivoEstado0": false,
+          "DestinoPostRegistro": "resumen",
+          "ContextoDocumental": null
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x104",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "counter_after_send",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x105",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "TotalPendientes": 3
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x105",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "take_owned_again",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 200,
+      "durationMs": 40,
+      "requestId": "scrum496-c2c73286363f-x106",
+      "body": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "IdEstadoRadicado": 20003,
+          "IdRadicado": 30002,
+          "ConsecutivoRadicado": "269001900100001",
+          "IdTareaWorkflow": 20003,
+          "EstadoAnterior": 1,
+          "EstadoActual": 0,
+          "RequiereGestionDocumental": true,
+          "TieneTramiteDocumentalActivoEstado0": true,
+          "DestinoPostRegistro": "documentos",
+          "ContextoDocumental": {
+            "IdGabinete": 0,
+            "NombreGabinete": "SCRUM496",
+            "IdTipoTramite": 9001,
+            "TipoPlantillaTramite": "RADICACION ENTRANTE",
+            "NombreTramite": "SCRUM496 tramite",
+            "UtilEstadoPendienteRad": false,
+            "IdRutaWorkflow": null,
+            "IdRutaWorkflowConfigurada": 9001
+          },
+          "MetadataOperativa": {
+            "WorkflowFueCreado": false,
+            "MetaStatus": "ok",
+            "DurationMs": 32,
+            "RequestId": "scrum496-c2c73286363f-x106"
+          }
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x106",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "repeat_take",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20003/tomar",
+      "httpStatus": 400,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x107",
+      "body": {
+        "success": false,
+        "message": "El radicado ya esta activo para gestion documental. Code=RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE; requestId=scrum496-c2c73286363f-x107",
+        "data": null,
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ERROR",
+          "RequestId": "scrum496-c2c73286363f-x107",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": {
+            "Stage": "validation",
+            "Operation": "take-pending",
+            "TechnicalCode": "RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE",
+            "TechnicalDetail": "El radicado ya esta activo para gestion documental."
+          }
+        },
+        "errors": [
+          {
+            "Type": "Error",
+            "Code": "RADICACION_TOMAR_PENDIENTE_ALREADY_ACTIVE",
+            "Message": "El radicado ya esta activo para gestion documental.",
+            "UserMessage": "El radicado ya esta activo para gestion documental.",
+            "Field": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "counter_after_take",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatus": 200,
+      "durationMs": 6,
+      "requestId": "scrum496-c2c73286363f-x108",
+      "body": {
+        "success": true,
+        "message": "YES",
+        "data": {
+          "TotalPendientes": 2
+        },
+        "meta": {
+          "Total": 0,
+          "Page": 0,
+          "PageSize": 0,
+          "Status": "ok",
+          "RequestId": "scrum496-c2c73286363f-x108",
+          "ResponseVersion": "1.0",
+          "RetryAfterMs": null,
+          "Metadata": null
+        },
+        "errors": []
+      }
+    }
+  ],
+  "checks": [
+    {
+      "code": "LOCAL_DELIVERY_VERIFIED",
+      "passed": true
+    },
+    {
+      "code": "REAL_LOGIN_A",
+      "passed": true
+    },
+    {
+      "code": "REAL_LOGIN_B",
+      "passed": true
+    },
+    {
+      "code": "REAL_LOGIN_SECOND_CONTEXT",
+      "passed": true
+    },
+    {
+      "code": "PREVIOUS_REPORT_STOPPED_AT_CONTEXT_FIXTURE",
+      "passed": true
+    },
+    {
+      "code": "REUSED_66_MAIN_CASES_ACTUALLY_REJECTED_AT_SELECTOR",
+      "passed": true
+    },
+    {
+      "code": "REUSED_NO_EFFECTS_sin-activa",
+      "passed": true
+    },
+    {
+      "code": "REUSED_NO_EFFECTS_sin-marca",
+      "passed": true
+    },
+    {
+      "code": "REUSED_NO_EFFECTS_metadata-invalida",
+      "passed": true
+    },
+    {
+      "code": "REUSED_NO_EFFECTS_dos-una-marcada",
+      "passed": true
+    },
+    {
+      "code": "REUSED_NO_EFFECTS_dos-marcadas",
+      "passed": true
+    },
+    {
+      "code": "REUSED_PROVIDER_NO_EFFECTS",
+      "passed": true
+    },
+    {
+      "code": "SECOND_CONTEXT_IGNORES_CLIENT_ALIAS",
+      "passed": true
+    },
+    {
+      "code": "SECOND_CONTEXT_DOES_NOT_READ_MAIN_DOCUMENTS",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_3",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_3",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_4",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_4",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_5",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_5",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_6",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_6",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_7",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_7",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_8",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_8",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_9",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_9",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_10",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_10",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_11",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_11",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_12",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_12",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_13",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_13",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_14",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_14",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_15",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_15",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_16",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_16",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_17",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_17",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_18",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_18",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_19",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_19",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_20",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_20",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_21",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_21",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_22",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_22",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_23",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_23",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_24",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_24",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_25",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_25",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_26",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_26",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_27",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_27",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_28",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_28",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_29",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_29",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_30",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_30",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_31",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_31",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_32",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_32",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_33",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_33",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_34",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_34",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_35",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_35",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_36",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_36",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_37",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_37",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_38",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_38",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_39",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_39",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_40",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_40",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_41",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_41",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_42",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_42",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_43",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_43",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_44",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_44",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_45",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_45",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_46",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_46",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_47",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_47",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_48",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_48",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_49",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_49",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_50",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_50",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_51",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_51",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_52",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_52",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_53",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_53",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_54",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_54",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_55",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_55",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_56",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_56",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_CONFIG_REJECT_57",
+      "passed": true
+    },
+    {
+      "code": "CONTEXT_LOG_CORRELATED_57",
+      "passed": true
+    },
+    {
+      "code": "SECOND_CONTEXT_CONFIG_NO_EFFECTS",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_58",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_59",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_60",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_61",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_62",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_63",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_64",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_65",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_66",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_67",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_68",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_69",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_70",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_71",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_72",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_73",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_74",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_75",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_76",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_77",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_78",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_79",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_80",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_81",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_82",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_83",
+      "passed": true
+    },
+    {
+      "code": "UNAUTHORIZED_84",
+      "passed": true
+    },
+    {
+      "code": "MISSING_ALIAS_REJECT_85",
+      "passed": true
+    },
+    {
+      "code": "MISSING_USER_REJECT_86",
+      "passed": true
+    },
+    {
+      "code": "FOREIGN_OWNER_REJECT_enviar-pendiente",
+      "passed": true
+    },
+    {
+      "code": "FOREIGN_OWNER_REJECT_tomar",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40001_enviar-pendiente",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40001_tomar",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40002_enviar-pendiente",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40002_tomar",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40003_enviar-pendiente",
+      "passed": true
+    },
+    {
+      "code": "HISTORICAL_OR_STATE_REJECT_40003_tomar",
+      "passed": true
+    },
+    {
+      "code": "FOREIGN_PROCEDURE_REGISTRATION_REJECT",
+      "passed": true
+    },
+    {
+      "code": "AUTH_AND_VALIDATION_NO_EFFECTS",
+      "passed": true
+    },
+    {
+      "code": "EMPTY_TOKEN_IS_SUCCESS",
+      "passed": true
+    },
+    {
+      "code": "DATE_WITHOUT_BASE_INDEPENDENT_CALENDAR",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_OWN_ONLY",
+      "passed": true
+    },
+    {
+      "code": "LIST_PAGE1_TOTAL_SORT",
+      "passed": true
+    },
+    {
+      "code": "LIST_PAGE2_SORT",
+      "passed": true
+    },
+    {
+      "code": "LIST_FILTERED_TOTAL_DISTINCT_FROM_COUNTER",
+      "passed": true
+    },
+    {
+      "code": "LIST_GET_ONLY_OWN_ENTRANTE",
+      "passed": true
+    },
+    {
+      "code": "INDEPENDENT_PERSISTED_PENDING_IDS",
+      "passed": true
+    },
+    {
+      "code": "SEND_OWNED_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "REPEAT_SEND_REJECT",
+      "passed": true
+    },
+    {
+      "code": "LEGITIMATE_NO_ACTIVE_AFTER_SEND",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_PLUS_ONE",
+      "passed": true
+    },
+    {
+      "code": "TAKE_OWNED_HTTP200",
+      "passed": true
+    },
+    {
+      "code": "REPEAT_TAKE_REJECT",
+      "passed": true
+    },
+    {
+      "code": "COUNTER_MINUS_ONE",
+      "passed": true
+    },
+    {
+      "code": "ROUNDTRIP_ONLY_EXPECTED_STATE_NO_OTHER_CHANGES",
+      "passed": true
+    }
+  ],
+  "sourceRowsCopied": 0,
+  "fixtureRun": "c2c73286363f",
+  "phase": "complete",
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-496",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "abc18342013f62ca6022ea4df29acfa6407b0835",
+        "digest": "753e3d359feff43c88ab056e7dce9a6d60d1bcda144b62b4a08ca9e2a3ef831a"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "digest": "b7bfeb12a63d59b250e87c846a936d4dc1ddbbdca47ed8447dfd0df3e120b62d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "digest": "734f743271d4da1150bf6a1d6b6b9eade4ca92efdcf04a1077c949363f358197"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "digest": "361cf3901378fd6591ef6c05162690b5a05a35f5244dbf08d8f42e67c3f5bb9c"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+        "digest": "5104f8a7861a92b156adabead7cd9c99d13447f8bab08f7df7c50dc65da22d8d"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "reusedMainMatrix": {
+    "path": "e2e-transversales.json",
+    "sha256": "1cea3e46e01e83e657dece06daef1a195c0ae61fccda6348c8b616676147aaa6",
+    "requests": 66,
+    "wholePreviousRunStatus": "failed",
+    "reason": "Solo se corrigió catálogo/sede en CTX; el reporte original fallido permanece intacto y no se presenta como suite aprobada."
+  },
+  "claimTestNote": "JWTs incompletos firmados solo para pruebas negativas; positivos y propietarios usan login real.",
+  "calendarWithoutBase": {
+    "serverTimeZone": "America/Bogota",
+    "referenceDate": "2026-11-11",
+    "expected": "2026-11-25",
+    "algorithm": "Independent UTC-day calendar with normalization, weekends and explicit fixture holiday."
+  },
+  "limitations": [
+    "Falta concurrencia HTTP; las respuestas negativas con claims incompletos se distinguen de los logins reales."
+  ],
+  "apiStopped": true,
+  "cleanupStatus": "schemas_retained_for_remaining_scenarios",
+  "completedAtUtc": "2026-11-12T01:51:57.064Z"
+}

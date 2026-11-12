@@ -1,0 +1,1584 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-04",
+  "startedAtUtc": "2026-11-12T14:30:10.102Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "partial_calendar_configuration",
+  "request": {
+    "method": "GET",
+    "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REFERENCE_DOCUMENT_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_DOCUMENT_PROCEDURE_BELONGS_TO_67",
+      "passed": true
+    },
+    {
+      "name": "REAL_DOCUMENT_HAS_POSITIVE_CONFIGURED_DAYS",
+      "passed": true
+    },
+    {
+      "name": "REAL_WEEKDAY_HOLIDAY_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "REAL_NO_DAYS_PROCEDURE_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "REAL_FOREIGN_PROCEDURE_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "ORACLE_CALENDAR_RANGE_SUFFICIENT_2026-11-12",
+      "passed": true
+    },
+    {
+      "name": "ORACLE_CALENDAR_RANGE_SUFFICIENT_2026-11-12",
+      "passed": true
+    },
+    {
+      "name": "ORACLE_CALENDAR_RANGE_SUFFICIENT_2026-11-14",
+      "passed": true
+    },
+    {
+      "name": "ORACLE_CALENDAR_RANGE_SUFFICIENT_2020-01-01",
+      "passed": true
+    },
+    {
+      "name": "document_base_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "document_base_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "document_base_EXISTING_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "document_base_PROCEDURE_TEMPLATE_DAYS_FROM_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "document_base_DATE_MATCHES_INDEPENDENT_ORACLE",
+      "passed": true
+    },
+    {
+      "name": "document_base_EXACT_NUMBER_OF_BUSINESS_DAYS",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_EXISTING_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_PROCEDURE_TEMPLATE_DAYS_FROM_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_DATE_MATCHES_INDEPENDENT_ORACLE",
+      "passed": true
+    },
+    {
+      "name": "omitted_base_today_EXACT_NUMBER_OF_BUSINESS_DAYS",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_EXISTING_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_PROCEDURE_TEMPLATE_DAYS_FROM_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_DATE_MATCHES_INDEPENDENT_ORACLE",
+      "passed": true
+    },
+    {
+      "name": "weekend_base_EXACT_NUMBER_OF_BUSINESS_DAYS",
+      "passed": true
+    },
+    {
+      "name": "WEEKEND_BASE_NORMALIZED_BEFORE_COUNTING",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_EXISTING_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_PROCEDURE_TEMPLATE_DAYS_FROM_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_DATE_MATCHES_INDEPENDENT_ORACLE",
+      "passed": true
+    },
+    {
+      "name": "existing_historical_holiday_EXACT_NUMBER_OF_BUSINESS_DAYS",
+      "passed": true
+    },
+    {
+      "name": "REAL_CONFIGURED_HOLIDAY_EXCLUDED_AND_BASE_NORMALIZED",
+      "passed": true
+    },
+    {
+      "name": "no_configured_days_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "no_configured_days_HTTP200_EMPTY_EXISTING_SEMANTICS",
+      "passed": true
+    },
+    {
+      "name": "procedure_other_template_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "procedure_other_template_HTTP400_REJECTED",
+      "passed": true
+    },
+    {
+      "name": "procedure_other_template_EXPLICIT_COMPATIBILITY_ERROR",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATE_DID_NOT_CHANGE_DURING_DEFAULT_BASE_CASE",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "REFERENCE_DOCUMENT_AND_PERSISTED_DATE_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "PROCEDURES_AND_HOLIDAY_CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEQUENCES_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_AND_STATE_COUNTS_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA"
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:62952"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT DATABASE() AS BaseDeDatos,VERSION() AS VersionMotor",
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT r.id_Radicado,r.Consecutivo_Rad,DATE(r.Fecha_Radicado) AS FechaBase,r.FECHALIMITERESPUESTA AS FechaPersistida,r.tipo_doc_entrante_id_tipo_doc_entrante AS TramiteId,r.System_Plantilla_Radicado_id_Plantilla AS PlantillaId FROM RAD_GESTION r WHERE r.Consecutivo_Rad='2600466700157'",
+      "SELECT id_Tipo_Doc_Entrante AS TramiteId,numero_dias_vence AS DiasVencimiento,system_plantilla_radicado_id_plantilla AS PlantillaId FROM tipo_doc_entrante ORDER BY id_Tipo_Doc_Entrante",
+      "SELECT FECHA_FERIADO,ESTADO_DIA FROM rea_001_feriados ORDER BY FECHA_FERIADO,ESTADO_DIA",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documentos FROM RAD_GESTION",
+      "SELECT COUNT(*) AS Estados FROM ra_rad_estados_modulo_radicacion"
+    ],
+    "document": {
+      "id_Radicado": 1049,
+      "Consecutivo_Rad": "2600466700157",
+      "FechaBase": "2026-11-12",
+      "FechaPersistida": "2026-11-26",
+      "TramiteId": 1,
+      "PlantillaId": 67
+    },
+    "procedure": {
+      "TramiteId": 1,
+      "DiasVencimiento": 10,
+      "PlantillaId": 67
+    },
+    "holidays": [
+      {
+        "FECHA_FERIADO": "2014-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-01-06",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-03-24",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-04-17",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-04-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-06-02",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-06-23",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-06-30",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-08-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-10-13",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-11-03",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-11-17",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2014-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-01-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-03-23",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-04-02",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-04-03",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-05-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-06-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-06-15",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-11-02",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-11-16",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2015-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-03-21",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-03-24",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-03-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-05-05",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-05-09",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-05-26",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-06-06",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-06-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-07-04",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-10-17",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-11-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-11-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-11-14",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2016-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-03-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-04-13",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-04-14",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-05-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-05-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-06-15",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-06-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-06-26",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-07-03",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-10-16",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-11-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-11-06",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-11-13",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2017-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-04-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-04-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-05-10",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-05-14",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-05-31",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-06-17",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-07-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-07-02",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-10-15",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-11-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-11-05",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-11-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2018-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-03-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-04-18",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-04-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-05-30",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-06-03",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-06-16",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-06-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-07-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-07-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-10-14",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-11-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-11-04",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2019-12-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-01-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-03-19",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-03-23",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-04-09",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-04-10",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-05-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-05-21",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-05-25",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-06-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-06-21",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-06-22",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-06-29",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-07-20",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-08-07",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-10-12",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-11-01",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-11-02",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-11-11",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-11-16",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-12-08",
+        "ESTADO_DIA": 1
+      },
+      {
+        "FECHA_FERIADO": "2020-12-25",
+        "ESTADO_DIA": 1
+      }
+    ],
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    },
+    "after": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    }
+  },
+  "calendar": {
+    "activeHolidaysByYear": {
+      "2014": 17,
+      "2015": 16,
+      "2016": 23,
+      "2017": 23,
+      "2018": 22,
+      "2019": 21,
+      "2020": 21
+    },
+    "activeHolidaysForDocumentYear": 0,
+    "historicalHolidayTestDate": "2020-01-01",
+    "timezone": "America/Bogota",
+    "systemLocalDate": "2026-11-12",
+    "rule": "Excluye sábados, domingos y festivos activos persistidos. Normaliza la base al primer día hábil y cuenta los días posteriores.",
+    "yearsWithoutConfiguredHolidays": [
+      "2026"
+    ]
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/Tramite/TramiteController.cs": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2",
+    "MiApp.Services/Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs": "ad547f76c20abdfc012457332c85afc96f0f9ecc6d941bd755e4226349dca9b0",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs": "1689bad8209c4426b975cd45810f65bf28a2e392ebbe7309a4e21182f3873102",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/ListaDiasFeriadosTramiteRepository.cs": "3bde196fed44c5275f7993532dd19198a8b46bca8ea6facd83b63cd046544d5a",
+    "MiApp.DTOs/DTOs/Radicacion/Tramite/FechaLimiteRespuestaDto.cs": "722eb170c0b23491db19a6fe9c7a4db0577a4ce5ea73edf392564c6f37c730ea"
+  },
+  "cases": [
+    {
+      "name": "document_base",
+      "kind": "date",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=1&fechaBase=2026-11-12"
+      },
+      "expected": {
+        "baseDate": "2026-11-12",
+        "normalizedBase": "2026-11-12",
+        "businessDays": 10,
+        "dueDate": "2026-11-26",
+        "calendar": [
+          {
+            "date": "2026-11-12",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-13",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-14",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-15",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-16",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-17",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-18",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-19",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-20",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-21",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-22",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-23",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-24",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-25",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-26",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          }
+        ]
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 81,
+        "requestId": "scrum496-real-04-document_base-2c93d9855398",
+        "responseSha256": "5fcafddaf3bf428adcb667aa9e125ab71a1a7c9bcf4fa58bd443b30ea20b7798",
+        "body": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTipoTramite": 1,
+            "IdPlantilla": 67,
+            "DiasVencimiento": 10,
+            "FechaLimiteRespuesta": "2026-11-26"
+          },
+          "meta": null,
+          "errors": []
+        }
+      },
+      "persistedDateComparison": {
+        "persisted": "2026-11-26",
+        "calculated": "2026-11-26",
+        "coincides": true
+      }
+    },
+    {
+      "name": "omitted_base_today",
+      "kind": "date",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=1"
+      },
+      "expected": {
+        "baseDate": "2026-11-12",
+        "normalizedBase": "2026-11-12",
+        "businessDays": 10,
+        "dueDate": "2026-11-26",
+        "calendar": [
+          {
+            "date": "2026-11-12",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-13",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-14",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-15",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-16",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-17",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-18",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-19",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-20",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-21",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-22",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-23",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-24",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-25",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-26",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          }
+        ]
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 16,
+        "requestId": "scrum496-real-04-omitted_base_today-37f9e62c9304",
+        "responseSha256": "5fcafddaf3bf428adcb667aa9e125ab71a1a7c9bcf4fa58bd443b30ea20b7798",
+        "body": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTipoTramite": 1,
+            "IdPlantilla": 67,
+            "DiasVencimiento": 10,
+            "FechaLimiteRespuesta": "2026-11-26"
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "weekend_base",
+      "kind": "date",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=1&fechaBase=2026-11-14"
+      },
+      "expected": {
+        "baseDate": "2026-11-14",
+        "normalizedBase": "2026-11-16",
+        "businessDays": 10,
+        "dueDate": "2026-11-30",
+        "calendar": [
+          {
+            "date": "2026-11-14",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-15",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-16",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-17",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-18",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-19",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-20",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-21",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-22",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-23",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-24",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-25",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-26",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-27",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2026-11-28",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-29",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2026-11-30",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          }
+        ]
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 19,
+        "requestId": "scrum496-real-04-weekend_base-4dd5e39e2472",
+        "responseSha256": "e5d1ea075d763cf6d7bc3684bb94682ef3af97419f3a10754835867668e06d73",
+        "body": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTipoTramite": 1,
+            "IdPlantilla": 67,
+            "DiasVencimiento": 10,
+            "FechaLimiteRespuesta": "2026-11-30"
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "existing_historical_holiday",
+      "kind": "date",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=1&fechaBase=2020-01-01"
+      },
+      "expected": {
+        "baseDate": "2020-01-01",
+        "normalizedBase": "2020-01-02",
+        "businessDays": 10,
+        "dueDate": "2020-01-16",
+        "calendar": [
+          {
+            "date": "2020-01-01",
+            "weekend": false,
+            "configuredHoliday": true,
+            "counted": false
+          },
+          {
+            "date": "2020-01-02",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2020-01-03",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-04",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2020-01-05",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2020-01-06",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-07",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-08",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-09",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-10",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-11",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2020-01-12",
+            "weekend": true,
+            "configuredHoliday": false,
+            "counted": false
+          },
+          {
+            "date": "2020-01-13",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-14",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-15",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          },
+          {
+            "date": "2020-01-16",
+            "weekend": false,
+            "configuredHoliday": false,
+            "counted": true
+          }
+        ]
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 9,
+        "requestId": "scrum496-real-04-existing_historical_holiday-2bf8555b3015",
+        "responseSha256": "5143026a7114be470d2f27cc5c610d9aa3120dff7ea3f091c0503059f59cd2b5",
+        "body": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "IdTipoTramite": 1,
+            "IdPlantilla": 67,
+            "DiasVencimiento": 10,
+            "FechaLimiteRespuesta": "2020-01-16"
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "no_configured_days",
+      "kind": "empty",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=215&fechaBase=2026-11-12"
+      },
+      "expected": {
+        "configuredDays": null
+      },
+      "http": {
+        "status": 200,
+        "durationMs": 7,
+        "requestId": "scrum496-real-04-no_configured_days-58f3538ac501",
+        "responseSha256": "4dfcb769b31c39ee2b30926118d3676339e38ea3c541670c653b17b42b124775",
+        "body": {
+          "success": true,
+          "message": "Sin resultados",
+          "data": null,
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "procedure_other_template",
+      "kind": "rejected",
+      "request": {
+        "method": "GET",
+        "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9&fechaBase=2026-11-12"
+      },
+      "expected": {
+        "otherTemplateId": 69
+      },
+      "http": {
+        "status": 400,
+        "durationMs": 15,
+        "requestId": "scrum496-real-04-procedure_other_template-e89f53fc9d35",
+        "responseSha256": "0adf0f89750881da355ca67ebc99bbf348d7fea45f739b9ee8f0b775a9e2d68c",
+        "body": {
+          "success": false,
+          "message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+          "data": null,
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ERROR",
+            "RequestId": "scrum496-real-04-procedure_other_template-e89f53fc9d35",
+            "ResponseVersion": null,
+            "RetryAfterMs": null,
+            "Metadata": {
+              "Stage": "validation",
+              "Operation": "validate-da-procedure-template",
+              "TechnicalCode": "PLANTILLA_TRAMITE_INCOMPATIBLE",
+              "TechnicalDetail": "El trámite no pertenece a la plantilla operativa validada."
+            }
+          },
+          "errors": [
+            {
+              "Type": "Validation",
+              "Code": "PLANTILLA_RADICACION_TRAMITE_INCOMPATIBLE",
+              "Message": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+              "UserMessage": "El trámite no pertenece a la plantilla de radicación de esta operación.",
+              "Field": "idTipoTramite"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "checksStatus": "passed",
+  "calendarFinding": {
+    "id": "REAL-04-CALENDARIO-SIN-FESTIVOS-VIGENTES",
+    "status": "open",
+    "years": [
+      "2026"
+    ],
+    "description": "La API coincide con el calendario persistido, pero no hay festivos activos configurados para años del cálculo actual. No se certifica el calendario vigente ni se cargan fechas automáticamente."
+  },
+  "observations": [
+    "Datos existentes, login real y API completa Production. Oráculo independiente por enumeración de fechas y reglas documentadas; no usa la fecha devuelta como expectativa.",
+    "La prueba histórica acredita exclusión de un festivo persistido; no demuestra cobertura de festivos del año actual.",
+    "Sin escritura SQL ni fixtures del arnés; el login conserva sus efectos ordinarios. No certifica despliegue IIS, interfaz React ni corrección normativa del calendario."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T14:30:34.316Z"
+}

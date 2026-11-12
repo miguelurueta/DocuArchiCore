@@ -1,0 +1,433 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-09-VERIFY",
+  "startedAtUtc": "2026-11-12T16:00:24.394Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "GET",
+    "route": "/api/radicacion/pendientes/estado-activo"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "ONE_INITIAL_REGISTRATION_HTTP200_WITH_CREATED_IDENTITIES",
+      "passed": true
+    },
+    {
+      "name": "INITIAL_HARNESS_SOURCE_PRESERVED",
+      "passed": true
+    },
+    {
+      "name": "JOURNAL_PREVENTS_ANOTHER_POST",
+      "passed": true
+    },
+    {
+      "name": "REAL_WORKFLOW_ALIAS_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "NEW_DOCUMENT_SENDER_AND_RECIPIENT_VALID_UNDER_LEGACY_MAPPING",
+      "passed": true
+    },
+    {
+      "name": "NEW_DOCUMENT_IDENTITY_AND_NAME_MATCH_REAL_SENDER",
+      "passed": true
+    },
+    {
+      "name": "HISTORICAL_REFERENCE_HAS_VALID_SENDER_AND_RECIPIENT",
+      "passed": true
+    },
+    {
+      "name": "NEW_DOCUMENT_OWNER_TEMPLATE_AND_DATE_MATCH_REQUEST",
+      "passed": true
+    },
+    {
+      "name": "NEW_DYNAMIC_VALUES_MATCH_SELECTED_REAL_INPUT",
+      "passed": true
+    },
+    {
+      "name": "NEW_STATE_MATCHES_DOCUMENT_OWNER_AND_ACTIVE_ZERO",
+      "passed": true
+    },
+    {
+      "name": "GENERAL_RECORD_MATCHES_SAME_DOCUMENT_TEMPLATE_AND_NUMBER",
+      "passed": true
+    },
+    {
+      "name": "RESPONSE_LINK_MATCHES_SENDER_RECIPIENT_TASK_AND_ROUTE",
+      "passed": true
+    },
+    {
+      "name": "COUNTERS_AND_COUNTS_CONFIRM_ONE_ORIGINAL_REGISTRATION",
+      "passed": true
+    },
+    {
+      "name": "WORKFLOW_TASK_ROUTE_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "WORKFLOW_ACTOR_AND_ACTIVITY_MATCH_CANONICAL_RELATION",
+      "passed": true
+    },
+    {
+      "name": "PHYSICAL_MAPPING_PREEXISTS_SCRUM496",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_EXPLICITLY_PRESERVES_LEGACY_MAPPING",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_HTTP200_AND_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_IDENTITY_IS_CREATED_DOCUMENT",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_DOCUMENTAL_CONTEXT_AND_EFFECTIVE_ROUTE",
+      "passed": true
+    },
+    {
+      "name": "ALL_VERIFIED_RECORDS_UNCHANGED_DURING_READ_ONLY_CONTINUATION",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealVerificarRegistroEntrante.cjs",
+    "sha256": "12899b92ce7c2461e453fe1d282a82a91477b30ee07134ac3d49b7b3bcbea980"
+  },
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:15813"
+  },
+  "initialEvidence": {
+    "path": "Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Validacion-Datos-Reales\\09-registro-entrante-2026-11-12T15-54-43-141Z.json",
+    "sha256": "24d56481516c28d0671f6e45701f083683ba13b73dc80fe9d09ee29e73a92b03",
+    "status": "execution_failed",
+    "scopeCorrection": "El arnés interpretó como remitente una columna física que históricamente guarda al destinatario interno. Se corrige la expectativa; no se cambia producción ni se repite el alta."
+  },
+  "created": {
+    "idRadicado": 1050,
+    "idEstadoRadicado": 328,
+    "consecutivoRadicado": "2600466700158",
+    "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 0,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "idTareaWorkflow": 1140
+  },
+  "database": {
+    "queries": [
+      "SELECT r.id_Radicado,r.Consecutivo_Rad,r.System_Plantilla_Radicado_id_Plantilla,r.Remit_Dest_Interno_id_Remit_Dest_Int AS ExternalSenderId,r.Destinatario_Externo_id_Dest_Ext AS InternalRecipientId,r.Usuario_Radicador_id_usuario,r.FECHALIMITERESPUESTA,CASE WHEN e.id_Dest_Ext IS NOT NULL THEN 1 ELSE 0 END AS SenderExists,CASE WHEN m.id_Remit_Dest_Int IS NOT NULL THEN 1 ELSE 0 END AS RecipientExists,CASE WHEN BINARY TRIM(COALESCE(r.IDENTIFICACION_REMITENTE,''))=BINARY TRIM(COALESCE(e.IDENTIFICACION,'')) AND LENGTH(TRIM(COALESCE(e.IDENTIFICACION,'')))>0 THEN 1 ELSE 0 END AS IdentityMatchesSender,CASE WHEN BINARY TRIM(COALESCE(r.Remitente_Cor,''))=BINARY TRIM(COALESCE(e.Nombre_Remitente,'')) THEN 1 ELSE 0 END AS NameMatchesSender FROM RAD_GESTION r LEFT JOIN destinatario_externo e ON e.id_Dest_Ext=r.Remit_Dest_Interno_id_Remit_Dest_Int LEFT JOIN remit_dest_interno m ON m.id_Remit_Dest_Int=r.Destinatario_Externo_id_Dest_Ext WHERE r.id_Radicado IN (1049,1050) ORDER BY r.id_Radicado",
+      "SELECT id_estado_radicado,id_radicado,consecutivo_radicado,estado,id_usuario_radicado,id_tarea_workflow,system_plantilla_radicado_id_Plantilla,tipo_plantilla_radicado,tipo_doc_entrante_id_Tipo_Doc_Entrante FROM ra_rad_estados_modulo_radicacion WHERE id_estado_radicado IN (327,328) ORDER BY id_estado_radicado",
+      "SELECT id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra FROM ra_registro_general_radicacion WHERE System_Plantilla_Radicado_id_Plantilla=67 AND id_Radicado_plantilla=1050",
+      "SELECT ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_RUTA_WF,ID_TAREA_WF,codigo_dest_externo FROM ra_respuesta_radicado WHERE RADICADO='2600466700158'",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documents FROM RAD_GESTION",
+      "SELECT COUNT(*) AS States FROM ra_rad_estados_modulo_radicacion",
+      "SELECT COUNT(*) AS Pending FROM ra_rad_estados_modulo_radicacion WHERE estado=1 AND id_usuario_radicado=27 AND system_plantilla_radicado_id_Plantilla=67",
+      "SELECT CASE WHEN BINARY TRIM(COALESCE(n.PLACA,''))=BINARY TRIM(COALESCE(r.PLACA,'')) THEN 1 ELSE 0 END AS PlacaMatches,CASE WHEN BINARY TRIM(COALESCE(n.MEDIORECEPCION,''))=BINARY TRIM(COALESCE(r.MEDIORECEPCION,'')) THEN 1 ELSE 0 END AS MedioMatches,CASE WHEN BINARY TRIM(COALESCE(n.GRUPOSOCIAL,''))=BINARY TRIM(COALESCE(r.GRUPOSOCIAL,'')) THEN 1 ELSE 0 END AS GrupoMatches,CASE WHEN BINARY TRIM(COALESCE(n.CODIGOCLIENTE,''))=BINARY TRIM(COALESCE(r.CODIGOCLIENTE,'')) THEN 1 ELSE 0 END AS CodigoMatches FROM RAD_GESTION n INNER JOIN RAD_GESTION r ON r.id_Radicado=1049 WHERE n.id_Radicado=1050"
+    ],
+    "rows": [
+      [
+        {
+          "id_Radicado": 1049,
+          "Consecutivo_Rad": "2600466700157",
+          "System_Plantilla_Radicado_id_Plantilla": 67,
+          "ExternalSenderId": 7,
+          "InternalRecipientId": 136,
+          "Usuario_Radicador_id_usuario": 27,
+          "FECHALIMITERESPUESTA": "2026-11-26",
+          "SenderExists": 1,
+          "RecipientExists": 1,
+          "IdentityMatchesSender": 1,
+          "NameMatchesSender": 1
+        },
+        {
+          "id_Radicado": 1050,
+          "Consecutivo_Rad": "2600466700158",
+          "System_Plantilla_Radicado_id_Plantilla": 67,
+          "ExternalSenderId": 7,
+          "InternalRecipientId": 141,
+          "Usuario_Radicador_id_usuario": 27,
+          "FECHALIMITERESPUESTA": "2026-11-26",
+          "SenderExists": 1,
+          "RecipientExists": 1,
+          "IdentityMatchesSender": 1,
+          "NameMatchesSender": 1
+        }
+      ],
+      [
+        {
+          "id_estado_radicado": 327,
+          "id_radicado": 1049,
+          "consecutivo_radicado": "2600466700157",
+          "estado": 2,
+          "id_usuario_radicado": 27,
+          "id_tarea_workflow": 1139,
+          "system_plantilla_radicado_id_Plantilla": 67,
+          "tipo_plantilla_radicado": 1,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+        },
+        {
+          "id_estado_radicado": 328,
+          "id_radicado": 1050,
+          "consecutivo_radicado": "2600466700158",
+          "estado": 0,
+          "id_usuario_radicado": 27,
+          "id_tarea_workflow": 1140,
+          "system_plantilla_radicado_id_Plantilla": 67,
+          "tipo_plantilla_radicado": 1,
+          "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+        }
+      ],
+      [
+        {
+          "id_registro_general_radicado": 1223,
+          "System_Plantilla_Radicado_id_Plantilla": 67,
+          "id_Radicado_plantilla": 1050,
+          "Nombre_plantilla_radicado": "RAD_GESTION",
+          "Consecutivo_Rad": "2600466700158",
+          "Consecutivo_CodBarra": "2600466700158"
+        }
+      ],
+      [
+        {
+          "ID_RESPUESTA_RADICADO": 765,
+          "RADICADO": "2600466700158",
+          "ID_REMIT_DEST_INT": 141,
+          "ID_RUTA_WF": 9,
+          "ID_TAREA_WF": 1140,
+          "codigo_dest_externo": 7
+        }
+      ],
+      [
+        {
+          "Consecutivo_Rad": "158",
+          "Consecutivo_CodBarra": "158"
+        }
+      ],
+      [
+        {
+          "Documents": 942
+        }
+      ],
+      [
+        {
+          "States": 308
+        }
+      ],
+      [
+        {
+          "Pending": 131
+        }
+      ],
+      [
+        {
+          "PlacaMatches": 1,
+          "MedioMatches": 1,
+          "GrupoMatches": 1,
+          "CodigoMatches": 1
+        }
+      ]
+    ],
+    "workflowQueries": [
+      "SELECT id_Tarea,Rutas_Workflow_id_Ruta FROM INICIO_TAREAS_WORKFLOW WHERE id_Tarea=1140",
+      "SELECT Id_Usuario,Id_Actividad,Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta,ID_USUARIO_WORKFLOW_FLUJO_TRABAJO FROM ESTADOS_TAREA_WORKFLOW WHERE Inicio_Tareas_Workflow_id_Tarea=1140",
+      "SELECT INICIO_TAREAS_WORKFLOW_ID_TAREA FROM dat_adic_tarCONTABILIDADCCV WHERE INICIO_TAREAS_WORKFLOW_ID_TAREA=1140"
+    ],
+    "workflowRows": [
+      [
+        {
+          "id_Tarea": 1140,
+          "Rutas_Workflow_id_Ruta": 9
+        }
+      ],
+      [
+        {
+          "Id_Usuario": 137,
+          "Id_Actividad": 91,
+          "Inicio_Tareas_Workflow_Rutas_Workflow_id_Ruta": 9,
+          "ID_USUARIO_WORKFLOW_FLUJO_TRABAJO": 0
+        }
+      ],
+      [
+        {
+          "INICIO_TAREAS_WORKFLOW_ID_TAREA": 1140
+        }
+      ]
+    ]
+  },
+  "mappingReview": {
+    "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+    "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf",
+    "baseCommit": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+    "unchangedSinceBase": true,
+    "physicalToFunctional": {
+      "Destinatario_Externo_id_Dest_Ext": "Destinatario interno: remit_dest_interno.id_Remit_Dest_Int",
+      "Remit_Dest_Interno_id_Remit_Dest_Int": "Remitente externo: destinatario_externo.id_Dest_Ext"
+    },
+    "existingTest": {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "a3049b1dfbee209c062f8f1441c0119c9169be9f60cdae42a19a5b2581743cb6",
+      "scope": "Fuente revisada: asserts del mapeo en líneas92/93; no se afirma ejecución nueva de esa prueba unitaria."
+    }
+  },
+  "active": {
+    "httpStatus": 200,
+    "durationMs": 104,
+    "requestId": "scrum496-real-09-verify-active-9f61ea0e8bb2",
+    "responseSha256": "a6ea29850a1249341c91b841700851b7e9fe6927ca7595bd8a5dd0ad7f20de10",
+    "data": {
+      "TieneActivoEstado0": true,
+      "IdEstadoRadicado": 328,
+      "IdRadicado": 1050,
+      "ConsecutivoRadicado": "2600466700158",
+      "IdTareaWorkflow": 1140,
+      "IdRutaWorkflow": 9,
+      "EstadoActual": 0,
+      "PlantillaId": 67,
+      "TipoPlantillaId": 1,
+      "RequiereGestionDocumental": true,
+      "TieneTramiteDocumentalActivoEstado0": true,
+      "DestinoPostRegistro": "documentos",
+      "ContextoDocumental": {
+        "IdGabinete": 0,
+        "IdTipoTramite": 1,
+        "TipoPlantillaTramite": "RADICACION ENTRANTE",
+        "IdRutaWorkflow": 9,
+        "IdRutaWorkflowConfigurada": 9
+      }
+    }
+  },
+  "observations": [
+    "No contiene llamada de registro ni SQL de escritura. Verifica el documento creado por el único POST original.",
+    "Se retira la conclusión de remitente faltante del radicado2600466700157: los nombres físicos de columnas son históricos y no representan su papel funcional.",
+    "La fecha usa el calendario configurado y no cierra REAL-04.2. La asignación de campos se probó por API, no la interacción visual de React."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T16:01:20.946Z"
+}

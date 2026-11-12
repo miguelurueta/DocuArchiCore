@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:16:34.2194228Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "POST",
+  "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+  "scenario": "vacio-valido",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 200,
+  "responseCorrelationId": "scrum496-23a401cb312b4cd3bd2384ca604b83f4",
+  "body": {
+    "success": true,
+    "message": "Sin resultados",
+    "data": [],
+    "meta": null,
+    "errors": null
+  },
+  "logs": [],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

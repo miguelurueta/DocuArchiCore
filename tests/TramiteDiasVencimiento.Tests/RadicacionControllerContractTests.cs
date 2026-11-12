@@ -1,4 +1,4 @@
-﻿using DocuArchi.Api.Controllers.Radicacion.Tramite;
+using DocuArchi.Api.Controllers.Radicacion.Tramite;
 using MiApp.DTOs.DTOs.Radicacion.Tramite;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Services.Service.Radicacion.Tramite;
@@ -169,6 +169,9 @@ public sealed class RadicacionControllerContractTests
             Mock.Of<IValidarRadicacionEntranteService>(),
             Mock.Of<IFlujoInicialRadicacionService>(),
             BuildIpHelper().Object);
+
+        controller.ControllerContext = new Microsoft.AspNetCore.Mvc.ControllerContext
+        { HttpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext() };
 
         var result = await controller.RegistrarEntrante(new RegistrarRadicacionEntranteRequestDto(), 1);
         var status = Assert.IsType<ObjectResult>(result.Result);

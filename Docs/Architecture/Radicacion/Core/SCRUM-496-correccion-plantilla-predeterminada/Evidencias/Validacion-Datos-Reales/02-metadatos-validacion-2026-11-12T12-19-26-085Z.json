@@ -1,0 +1,35 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-02",
+  "checkedAtUtc": "2026-11-12T12:19:26.082Z",
+  "kind": "additional_read_only_validation_metadata_contrast",
+  "httpReport": "02-listaPlantilla-2026-11-12T12-16-54-207Z.json",
+  "httpReportSha256": "90667d883123a97bd292e5d454332c2ea8cebbb6764649a2c06af50dac0488e6",
+  "query": "SELECT Script_actividades_Id_Script,Campo_Fuente_Plan_Valid,Campo_Destino_Plan_Radic FROM rel_campos_val_radic WHERE Script_actividades_Id_Script IN (794) ORDER BY Script_actividades_Id_Script,Campo_Destino_Plan_Radic",
+  "activeScriptIds": [
+    794
+  ],
+  "configuredRelations": [
+    {
+      "Script_actividades_Id_Script": 794,
+      "Campo_Fuente_Plan_Valid": "IDENTIFICACION",
+      "Campo_Destino_Plan_Radic": "IDENTIFICACION_REMITENTE"
+    }
+  ],
+  "applicableRelations": [
+    {
+      "Script_actividades_Id_Script": 794,
+      "Campo_Fuente_Plan_Valid": "IDENTIFICACION",
+      "Campo_Destino_Plan_Radic": "IDENTIFICACION_REMITENTE"
+    }
+  ],
+  "returnedMarkedDestinationCount": 0,
+  "missingMetadata": [
+    {
+      "Script_actividades_Id_Script": 794,
+      "Campo_Fuente_Plan_Valid": "IDENTIFICACION",
+      "Campo_Destino_Plan_Radic": "IDENTIFICACION_REMITENTE"
+    }
+  ],
+  "status": "mismatch"
+}
