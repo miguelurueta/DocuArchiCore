@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-496",
   "skill": "backend-architecture-review",
-  "status": "pending_corrected_unit_commit_binding",
+  "status": "passed",
   "phase": 9,
-  "reviewedAtUtc": "2026-11-12T20:26:58.342060+00:00",
+  "reviewedAtUtc": "2026-11-12T20:55:12.149096+00:00",
   "reviewedBy": "Codex",
-  "reason": "Cierre de publicación revisado: cuatro satélites integrados con CI aprobado y árboles idénticos a sus commits revisados; manifiesto propio de siete repositorios y DOC315/OpenSpec estricto PASS. La integración del coordinador permanece condicionada al CI final sobre esta unidad.",
+  "reason": "Cuatro satélites integrados con CI aprobado y árboles revisados. DOC315/OpenSpec/manifiesto válidos; fallo de arranque Node reproducido y resuelto con imports relativos, verificado desde raíz/paquete y comando CI. El merge del coordinador exige nuevo CI remoto completo sobre snapshot funcional b46fe108.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
   "apiErrorReview": {
@@ -724,7 +724,7 @@
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum496-cierre-leg-request.json -Verify",
     "gitConfiguration": "safe.directory por ruta exacta mediante entorno de proceso; sin cambios globales."
   },
-  "commitSha": "756549545bfeae4fdc5e4325147bd2358be8e4eb",
+  "commitSha": "1b8828c4a40263d489c21530c87aa4fb1815cac9",
   "reviewScope": "Commit coordinador indicado y cuatro commits satélite revisados, con equivalencia exacta de sus árboles a los merges. No anticipa resultado ni merge del CI final.",
   "formattingObservations": [
     {
@@ -927,5 +927,12 @@
     "sha256": "cb5146043615da706aaa85dd7f0614dfb2c65a183f54ced7a7b65f4ffbb8c232",
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-final-unidad-preflight.ps1",
     "scope": "Estado y composición PR válidos, tareas completas, ERR/LEG/DOC/commit/hallazgos del gate real. No sustituye CI remoto final."
+  },
+  "correctedNodeUnitLocalPreflight": {
+    "status": "passed",
+    "evidence": ".tmp/scrum496-node-final-preflight.json",
+    "sha256": "3581bc13bcb1220eb6b17309453325977e697c1eea22ee45a2072ce1efd5754c",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-node-final-preflight.ps1",
+    "limits": "Control local obligatorio; el CI remoto final sigue siendo necesario para integrar."
   }
 }
