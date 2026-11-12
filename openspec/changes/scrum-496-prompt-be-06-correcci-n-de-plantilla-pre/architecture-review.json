@@ -3,7 +3,7 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "phase": 9,
-  "reviewedAtUtc": "2026-11-12T19:07:35.497078+00:00",
+  "reviewedAtUtc": "2026-11-12T19:26:09.510795+00:00",
   "reviewedBy": "Codex",
   "reason": "Cierre técnico aprobado en su alcance:11 APIs reales (REAL-04 con calendario actual aceptado), ciclo visual del remitente, integridad76 comprobaciones, LEG36, DOC y OpenSpec estricto PASS. Commit de implementación local consolidado; publicación/merge/archivo pendientes.",
   "requiredE2E": true,
@@ -724,7 +724,7 @@
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum496-cierre-leg-request.json -Verify",
     "gitConfiguration": "safe.directory por ruta exacta mediante entorno de proceso; sin cambios globales."
   },
-  "commitSha": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "commitSha": "341da7c33dfc3fd594322e1e4cd5f8d424fc9d0b",
   "reviewScope": "Commit coordinador indicado más cuatro commits satélites exactos en reviewedRepositories. Este archivo contiene evidencia posterior al commit de implementación; no atribuye publicación ni despliegue.",
   "formattingObservations": [
     {
@@ -751,5 +751,21 @@
     "limits": "Funciones reales extraídas de opsxj.ps1, sin dispatcher, Jira, GitHub ni publicación. No sustituye workspace guard ni preflight remoto completo.",
     "referenceRefresh": "Tres DLL de referencia antiguas en worktrees se sustituyeron por las DLL ya probadas; hashes verificados antes/después, sin cambiar fuentes ni versionar binarios. Tras sincronizarlas pasa DOC con sourceDigest ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d.",
     "previousFailure": "DOC_BEHAVIOR_REVIEW por referencias antiguas; resultado original preservado en Tools/jira-open/.opsxj/local-documentation/a4a8dbe4c53f2504217a.json."
+  },
+  "coordinatorImplementationCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "previousReviewedCoordinatorCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "publicationPlanReview": {
+    "status": "passed",
+    "source": "sync.md / PR Composition Strategy",
+    "strategy": "multi_repo_compatible_sequence",
+    "root": "MiApp.Models",
+    "sequence": [
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ],
+    "reason": "Metadatos revisados: contratos internos nuevos requieren dependencias de compilación/composición. Se conservan firmas HTTP, evidencia y cuatro commits productivos. Publicar raíces y esperar dependencias integradas; sin autorización implícita de merge."
   }
 }
