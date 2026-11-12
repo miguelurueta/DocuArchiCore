@@ -767,5 +767,60 @@
       "DocuArchiCore"
     ],
     "reason": "Metadatos revisados: contratos internos nuevos requieren dependencias de compilación/composición. Se conservan firmas HTTP, evidencia y cuatro commits productivos. Publicar raíces y esperar dependencias integradas; sin autorización implícita de merge."
+  },
+  "publicationProgress": {
+    "issueKey": "SCRUM-496",
+    "status": "partial_waiting_dependency_merge",
+    "verifiedAtUtc": "2026-11-12T19:38:14.111Z",
+    "published": [
+      {
+        "repo": "MiApp.Models",
+        "pr": 141,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+        "headSha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "state": "open",
+        "workflow": {
+          "runId": 43291474471,
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/43291474471"
+        }
+      },
+      {
+        "repo": "DocuArchiCore",
+        "pr": 771,
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/771",
+        "headSha": "f7c2aad211814caddff24395b4f90cdd111e2933",
+        "state": "open",
+        "scope": "Implementación y evidencias recibidas en PR coordinador; integración final pendiente de satélites."
+      }
+    ],
+    "deferred": [
+      {
+        "repo": "MiApp.Repository",
+        "dependsOn": [
+          "MiApp.Models"
+        ]
+      },
+      {
+        "repo": "MiApp.Services",
+        "dependsOn": [
+          "MiApp.Models",
+          "MiApp.Repository"
+        ]
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "dependsOn": [
+          "MiApp.Services"
+        ]
+      }
+    ],
+    "fullPublicationComplete": false,
+    "mergeExecuted": false,
+    "manualWorkflowDispatch": false,
+    "plan": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/sync.md / PR Composition Strategy",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-496 -NonInteractive",
+    "exitCode": 0
   }
 }

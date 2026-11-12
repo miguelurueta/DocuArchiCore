@@ -6,7 +6,7 @@
   "flowRunId": "89257f263328422d91c3d54d75ff784f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-11T15:57:06.1016336Z",
-  "updatedAtUtc": "2026-11-12T19:30:31.731264+00:00",
+  "updatedAtUtc": "2026-11-12T19:38:14.111Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -251,26 +251,26 @@
       "dependsOn": [],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+        "number": 141,
+        "state": "pr_created"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "43291474471",
+        "conclusion": "in_progress",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-12T19:38:14.111Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Esperar CI y aprobación de integración de Models para habilitar Repository."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implemented",
+      "status": "in_review",
       "localValidation": {
         "result": "passed",
         "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
@@ -301,5 +301,16 @@
     "archiveCommitSha": "",
     "preparedAtUtc": "",
     "remoteVerifiedAtUtc": ""
+  },
+  "publication": {
+    "status": "partial_waiting_dependency_merge",
+    "verifiedAtUtc": "2026-11-12T19:38:14.111Z",
+    "rootPr": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+    "deferred": [
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api"
+    ],
+    "fullPublicationComplete": false
   }
 }
