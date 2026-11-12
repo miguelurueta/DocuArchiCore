@@ -6,7 +6,7 @@
   "flowRunId": "89257f263328422d91c3d54d75ff784f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-11T15:57:06.1016336Z",
-  "updatedAtUtc": "2026-11-12T20:10:46.894496+00:00",
+  "updatedAtUtc": "2026-11-12T20:12:36.300026+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -18,26 +18,26 @@
       ],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+        "number": 260,
+        "state": "pr_created"
       },
       "validation": {
         "mode": "repo_build",
-        "runId": "",
-        "conclusion": "pending",
+        "runId": "43297676379",
+        "conclusion": "in_progress",
         "dependencySha": "",
-        "lastCheckedAtUtc": "",
+        "lastCheckedAtUtc": "2026-11-12T20:12:12.155Z",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Esperar checks antes de integrar."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implemented",
+      "status": "in_review",
       "localValidation": {
         "result": "passed",
         "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
@@ -345,6 +345,19 @@
           "runId": 43295788842,
           "status": "completed",
           "conclusion": "success"
+        }
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 260,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+        "headSha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "status": "published",
+        "verifiedAtUtc": "2026-11-12T20:12:12.155Z",
+        "ci": {
+          "runId": 43297676379,
+          "status": "in_progress",
+          "conclusion": null
         }
       }
     ],
