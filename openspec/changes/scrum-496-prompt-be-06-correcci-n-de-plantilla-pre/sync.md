@@ -52,3 +52,26 @@ Source: opsxj:orchestrate:new
 | Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+
+
+## PR Composition Strategy
+
+Strategy: multi_repo_compatible_sequence
+
+Final integration PR: DocuArchiCore coordinator PR771
+
+Full reconstruct policy: final_pr_only
+
+PR Plan:
+
+| Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
+|---|---|---|---|---|---|
+| 1 | MiApp.Models | implementation | repo_build | none | Revision vigente y checks requeridos del PR |
+| 2 | MiApp.Repository | implementation | repo_build | MiApp.Models | Models integrado; selector/transaccion y checks requeridos |
+| 3 | MiApp.Services | consumer | repo_build | MiApp.Models, MiApp.Repository | Contratos internos integrados; consumidores y metadata validados |
+| 4 | DocuArchi.Api | consumer | repo_build | MiApp.Services | Services integrado; contrato HTTP y errores Production compatibles |
+| 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Satelites integrados; reconstruccion final y revision vigente |
+
+Los once pares HTTP mantienen transporte y rutas existentes; las dependencias son de compilacion/composicion entre proyectos. Se publica cada raiz habilitada por el flujo y se espera la integracion de sus dependencias antes de publicar sus consumidores. Esta declaracion no autoriza merge automatico ni acredita checks remotos aun no ejecutados. No se desactivan gates ni se usa ForceIncompleteTasks.
+
+MiApp.DTOs conserva traceability_only y no abre PR vacio; Abstractions/Web sin cambio productivo. Evidencias de commits, pruebas reales y limites: architecture-review.json y Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/07-Cierre-Tecnico.md. Los videos no certifican despliegue ni todos los scripts y REAL-04 conserva la aceptacion expresa del calendario actual.

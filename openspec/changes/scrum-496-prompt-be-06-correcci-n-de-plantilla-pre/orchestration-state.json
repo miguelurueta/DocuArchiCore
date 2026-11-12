@@ -6,14 +6,16 @@
   "flowRunId": "89257f263328422d91c3d54d75ff784f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-11T15:57:06.1016336Z",
-  "updatedAtUtc": "2026-11-12T11:21:30.742891+00:00",
+  "updatedAtUtc": "2026-11-12T19:19:08.540393+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "correlacion y filtro HTTP de errores de plantilla",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Services"
+      ],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
         "url": "n/a",
@@ -21,7 +23,7 @@
         "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -47,7 +49,12 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "orquestador openspec central",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/771",
@@ -55,7 +62,7 @@
         "state": "open"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "full_reconstruct",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -168,7 +175,10 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "diez consumidores y proyeccion segura de errores de seleccion",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.Repository"
+      ],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
         "url": "n/a",
@@ -176,7 +186,7 @@
         "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -202,7 +212,9 @@
       "impact": "yes",
       "impactType": "implementation_required",
       "reason": "selector compartido y revalidacion transaccional por direccion",
-      "dependsOn": [],
+      "dependsOn": [
+        "MiApp.Models"
+      ],
       "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
       "pr": {
         "url": "n/a",
@@ -210,7 +222,7 @@
         "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",
@@ -244,7 +256,7 @@
         "state": "pending"
       },
       "validation": {
-        "mode": "not_required",
+        "mode": "repo_build",
         "runId": "",
         "conclusion": "pending",
         "dependencySha": "",

@@ -2,10 +2,10 @@
 
 Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMultiRepoContext.ps1`.
 
-- Updated: 2026-11-11 11:03:40 -05:00
+- Updated: 2026-11-12 14:18:42 -05:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Context source: openspec/context/multi-repo-context.md
-- Repositories found: 9
+- Repositories found: 8
 
 ## Reglas Obligatorias
 
@@ -19,7 +19,7 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
 
 - DocuArchi.Api
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
-  - Branch: main
+  - Branch: local-delivery/scrum-496
   - Remote(origin): https://github.com/miguelurueta/DocuArchi.Api.git
 - DocuArchi.Api.scrum205-local
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api.scrum205-local
@@ -33,25 +33,21 @@ Este archivo se actualiza automaticamente al ejecutar `Tools/Generate-OpenSpecMu
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions
   - Branch: main
   - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
-- DocuArchiCore.Abstractions
-  - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions
-  - Branch: main
-  - Remote(origin): https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
 - MiApp.DTOs
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.DTOs
   - Branch: main
   - Remote(origin): https://github.com/miguelurueta/MiApp.DTOs.git
 - MiApp.Models
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
-  - Branch: main
+  - Branch: local-delivery/scrum-496
   - Remote(origin): https://github.com/miguelurueta/MiApp.Models.git
 - MiApp.Repository
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
-  - Branch: main
+  - Branch: local-delivery/scrum-496
   - Remote(origin): https://github.com/miguelurueta/MiApp.Repository.git
 - MiApp.Services
   - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
-  - Branch: main
+  - Branch: local-delivery/scrum-496
   - Remote(origin): https://github.com/miguelurueta/MiApp.Services.git
 
 ## Referencias
