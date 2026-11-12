@@ -28,3 +28,8 @@ Se preservan tres cambios ajenos en el checkout API y package-lock.json ajeno en
 El PR coordinador771 sigue abierto con el commit inicial abc18342013f62ca6022ea4df29acfa6407b0835 según consulta remota de cierre. La implementación/evidencia nueva del coordinador se encuentra en el working tree local; debe consolidarse en su rama antes de publicar. Los cuatro satélites tienen sus commits locales revisados. La revisión final no implica push, publicación, merge ni archivo.
 
 Los borradores de PR y pasos concretos se preparan en .tmp/scrum496-publicacion/. La publicación usa orchestrate:publish y conserva los controles de [DOC](../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md), [LEG](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [ERR](../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md). DOC acredita correspondencia estructural del alcance, sin certificar todas las ramas de comportamiento. Los traspasos a repos hermanos incluyen expresamente estas normas y commits.
+
+
+## Publicación e integración posterior
+
+Los cuatro satélites se integraron con CI aprobado y árboles idénticos a sus commits revisados. Véase [publicación e integración](08-Publicacion-E-Integracion.md) para PRs, merges y unidad final de CI. Las notas previas de publicación pendiente son cronológicas. La integración del coordinador exige su CI final aprobado; este informe se prepara antes de ese merge.

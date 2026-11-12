@@ -6,7 +6,7 @@
   "flowRunId": "89257f263328422d91c3d54d75ff784f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-11T15:57:06.1016336Z",
-  "updatedAtUtc": "2026-11-12T20:16:24.585397+00:00",
+  "updatedAtUtc": "2026-11-12T20:18:24.182503+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -68,15 +68,15 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "",
         "errorCode": "",
-        "nextAction": ""
+        "nextAction": "Aprobar CI final del PR771 sobre manifiesto propio de SCRUM-496 antes de integrar."
       },
       "merge": {
         "sha": "",
         "mergedAtUtc": ""
       },
-      "opsNew": "pending",
+      "opsNew": "done",
       "opsArchive": "pending",
-      "status": "implemented",
+      "status": "in_review",
       "localValidation": {
         "result": "passed",
         "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
@@ -303,7 +303,8 @@
     "remoteVerifiedAtUtc": ""
   },
   "publication": {
-    "status": "sequential_integration_in_progress",
+    "status": "all_satellite_prs_merged_coordinator_ci_pending",
+    "verifiedAtUtc": "2026-11-12T20:18:24.182503+00:00",
     "entries": [
       {
         "repo": "MiApp.Models",
@@ -362,6 +363,6 @@
         }
       }
     ],
-    "fullPublicationComplete": false
+    "fullPublicationComplete": true
   }
 }

@@ -1,0 +1,16 @@
+{
+  "issueKey": "SCRUM-496",
+  "observedAtUtc": "2026-11-12T19:59:09.179972+00:00",
+  "runId": 43291497891,
+  "jobId": 131438781582,
+  "submittedHead": "f7c2aad211814caddff24395b4f90cdd111e2933",
+  "selectedManifest": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/build-manifest.json",
+  "expectedManifest": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/build-manifest.json",
+  "cause": "No había manifiesto de SCRUM-496. El workflow conserva su fallback a otro cambio activo y reconstruyó una unidad antigua; las pruebas actuales no compilan contra esas versiones.",
+  "observedCompilerErrors": [
+    "CS0117 WorkflowFailureCause no define RadicacionLinkMissing/otras causas manuales",
+    "CS0246 WorkflowRadicacionManualContextRepository/ContextoConfiableEnvioInicialRadicacion no encontrados"
+  ],
+  "remediation": "Crear manifiesto propio con los seis commits satélite y el commit funcional coordinador ya revisados; conservar workflows, pruebas y documentación SCRUM-472.",
+  "limits": "Este registro diagnostica el fallo original; no declara resuelto el CI final hasta una ejecución aprobada sobre la unidad correcta."
+}

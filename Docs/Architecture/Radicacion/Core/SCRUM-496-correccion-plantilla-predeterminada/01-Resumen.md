@@ -154,3 +154,8 @@ REAL-04 queda **aprobada** por instrucción expresa del usuario, conservando el 
 ## Cierre visual y revisión técnica local vigentes
 
 FE-REAL-02 aprobada en el ciclo observado mediante grabaciones reales del usuario: selección/asignación/bloqueo y retirada/limpieza/desbloqueo con escritura posterior. Véase [cierre técnico](07-Cierre-Tecnico.md) para evidencias y límites. Las menciones cronológicas anteriores al frontend pendiente describen estados históricos; no se acredita red, despliegue ni todos los scripts. REAL-04 conserva la aprobación expresa del calendario actual.
+
+
+## Publicación e integración posterior
+
+Los cuatro satélites se integraron con CI aprobado y árboles idénticos a sus commits revisados. Véase [publicación e integración](08-Publicacion-E-Integracion.md) para PRs, merges y unidad final de CI. Las notas previas de publicación pendiente son cronológicas. La integración del coordinador exige su CI final aprobado; este informe se prepara antes de ese merge.

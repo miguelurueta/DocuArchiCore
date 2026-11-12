@@ -1,0 +1,62 @@
+{
+  "issueKey": "SCRUM-496",
+  "verifiedAtUtc": "2026-11-12T20:18:24.174016+00:00",
+  "status": "passed",
+  "checks": "Cuatro CI aprobados, head esperado y árbol Git idéntico entre commit revisado y merge.",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "reviewedHead": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+      "mergeSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+      "tree": "d2994644b7a61ce7612e45a61421bf21c737e1d8",
+      "treeEqual": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+      "ci": {
+        "runId": 43291474471,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "reviewedHead": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+      "mergeSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+      "tree": "a9967b4a9457884881b20a76a5ecc28f7840d971",
+      "treeEqual": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+      "ci": {
+        "runId": 43294314801,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "reviewedHead": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+      "mergeSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+      "tree": "73b788f15612a8a07a6c4b64fb3eb86e768f0f89",
+      "treeEqual": true,
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/334",
+      "ci": {
+        "runId": 43295788842,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "reviewedHead": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+      "mergeSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+      "tree": "9ab3bbe21f14d11c442fa76548556de3f3faa564",
+      "treeEqual": true,
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+      "ci": {
+        "runId": 43297676379,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    }
+  ],
+  "coordinatorFunctionalCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "coordinatorMerge": "Pendiente del CI final del PR771; no se anticipa su resultado."
+}

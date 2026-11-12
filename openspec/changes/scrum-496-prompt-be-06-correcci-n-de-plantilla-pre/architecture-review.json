@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-496",
   "skill": "backend-architecture-review",
-  "status": "passed",
+  "status": "pending_final_commit_binding",
   "phase": 9,
   "reviewedAtUtc": "2026-11-12T19:26:09.510795+00:00",
   "reviewedBy": "Codex",
@@ -546,11 +546,11 @@
   },
   "localDocumentationReview": {
     "status": "passed",
-    "report": ".tmp/scrum496-cierre-validacion-documental.json",
-    "reportSha256": "0fe9b436b6f95aac4190d40aa8eb901fc33036b744ff97294f480c9d2e4674e7",
+    "report": ".tmp/scrum496-integracion-validacion-documental.json",
+    "reportSha256": "a5cc88ce455e1ac7a1c5d70596c9d0562572797bb727d9101811e518b8c7dea2",
     "sourceDigest": "ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d",
-    "reviewedAtUtc": "2026-11-12T17:01:29.678Z",
-    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/documentation-local.json -ReportPath .tmp/scrum496-cierre-validacion-documental.json",
+    "reviewedAtUtc": "2026-11-12T20:18:39.034Z",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/documentation-local.json -RepoMapPath .tmp/scrum496-publicacion-repo-map.json -ReportPath .tmp/scrum496-integracion-validacion-documental.json",
     "limits": "Correspondencia estructural del alcance. Frontend acreditado por grabaciones del usuario solo en el ciclo observado, con límites explícitos de red/despliegue/scripts. Calendario actual aceptado expresamente, sin certificación normativa."
   },
   "manualFrontendEvidence": {
@@ -769,59 +769,79 @@
     "reason": "Metadatos revisados: contratos internos nuevos requieren dependencias de compilación/composición. Se conservan firmas HTTP, evidencia y cuatro commits productivos. Publicar raíces y esperar dependencias integradas; sin autorización implícita de merge."
   },
   "publicationProgress": {
-    "issueKey": "SCRUM-496",
-    "status": "partial_waiting_dependency_merge",
-    "verifiedAtUtc": "2026-11-12T19:38:14.111Z",
+    "status": "all_satellite_prs_merged_coordinator_ci_pending",
+    "verifiedAtUtc": "2026-11-12T20:18:24.182503+00:00",
     "published": [
       {
         "repo": "MiApp.Models",
         "pr": 141,
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
         "headSha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
-        "state": "open",
-        "workflow": {
+        "status": "merged",
+        "mergeSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+        "mergedAtUtc": "2026-11-12T19:44:04Z",
+        "ci": {
           "runId": 43291474471,
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/43291474471"
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Repository",
+        "pr": 224,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+        "headSha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "status": "merged",
+        "mergeSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+        "mergedAtUtc": "2026-11-12T19:57:46Z",
+        "ci": {
+          "runId": 43294314801,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Services",
+        "pr": 334,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/334",
+        "headSha": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+        "status": "merged",
+        "mergeSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+        "mergedAtUtc": "2026-11-12T20:09:00Z",
+        "ci": {
+          "runId": 43295788842,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 260,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+        "headSha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "status": "merged",
+        "mergeSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+        "mergedAtUtc": "2026-11-12T20:15:20Z",
+        "ci": {
+          "runId": 43297676379,
+          "status": "completed",
+          "conclusion": "success"
         }
       },
       {
         "repo": "DocuArchiCore",
         "pr": 771,
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/771",
-        "headSha": "f7c2aad211814caddff24395b4f90cdd111e2933",
-        "state": "open",
-        "scope": "Implementación y evidencias recibidas en PR coordinador; integración final pendiente de satélites."
+        "status": "final_ci_required",
+        "headAtCapture": "391bb5310d972df342c97bf61bd5edec7ed297dc"
       }
     ],
-    "deferred": [
-      {
-        "repo": "MiApp.Repository",
-        "dependsOn": [
-          "MiApp.Models"
-        ]
-      },
-      {
-        "repo": "MiApp.Services",
-        "dependsOn": [
-          "MiApp.Models",
-          "MiApp.Repository"
-        ]
-      },
-      {
-        "repo": "DocuArchi.Api",
-        "dependsOn": [
-          "MiApp.Services"
-        ]
-      }
+    "fullPublicationComplete": true,
+    "allMergesComplete": false,
+    "remainingMerge": [
+      "DocuArchiCore"
     ],
-    "fullPublicationComplete": false,
-    "mergeExecuted": false,
-    "manualWorkflowDispatch": false,
-    "plan": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/sync.md / PR Composition Strategy",
-    "command": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-496 -NonInteractive",
-    "exitCode": 0
+    "manualWorkflowDispatch": false
   },
   "authorizedIntegrationProgress": {
     "issueKey": "SCRUM-496",
@@ -887,5 +907,15 @@
         }
       }
     ]
+  },
+  "finalValidationUnit": {
+    "status": "pending_final_ci",
+    "manifest": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/build-manifest.json",
+    "manifestSha256": "886077b4170900a293e1a72ef54e6be597fce6e4c63f3567fdd3d8e446702d36",
+    "coordinatorFunctionalCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+    "treeEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/satellites-integrados.json",
+    "treeEvidenceSha256": "ddbf4f9bcacc1df09ce3f5717307230a944de0c7e08310ac0c3d919b42509398",
+    "firstFailureEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/ci-unidad-incorrecta-inicial.json",
+    "reason": "El workflow seleccionaba el manifiesto SCRUM-242 por ausencia del propio. Se declara la unidad real sin modificar ni desactivar validadores."
   }
 }
