@@ -17,9 +17,9 @@ Use this template at the start of each Jira ticket (`SCRUM-496`) to decide exact
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/334 | pending | merged |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/224 | pending | merged |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/141 | pending | merged |
 
 ## Operating Rule
 
