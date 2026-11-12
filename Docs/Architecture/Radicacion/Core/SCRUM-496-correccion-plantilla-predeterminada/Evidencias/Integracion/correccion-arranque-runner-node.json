@@ -1,0 +1,39 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-12T20:49:40.089619+00:00",
+  "failedRunId": 43301134371,
+  "failedJobId": 131472542264,
+  "failedStep": "Run Node E2E profile",
+  "error": "MODULE_NOT_FOUND",
+  "cause": "Los require dependían de process.cwd(); npm ejecuta desde Tools/e2e-agent y duplicaba Tools/e2e-agent en la ruta.",
+  "correction": "Cinco imports relativos al propio archivo, iguales a los usados por los runners vecinos. El cuerpo de la prueba y su opt-in permanecen iguales.",
+  "functionalCoordinatorCommit": "b46fe108a78d46e0123993b6df4b7e0acac6c8af",
+  "runnerSha256": "76150823a0698bd6d67394188237b3d2564efa4df3689bd4ccaa1fe309401c17",
+  "verification": [
+    {
+      "workingDirectory": "Tools/e2e-agent",
+      "command": "node --test test/scrum496Concurrencia.live.e2e.test.js",
+      "beforeExit": 1,
+      "afterExit": 0,
+      "afterPassed": 0,
+      "afterSkipped": 1
+    },
+    {
+      "workingDirectory": "DocuArchiCore",
+      "command": "node --test Tools/e2e-agent/test/scrum496Concurrencia.live.e2e.test.js",
+      "afterExit": 0,
+      "afterPassed": 0,
+      "afterSkipped": 1
+    },
+    {
+      "command": "npm.cmd --prefix Tools/e2e-agent test -- --test-name-pattern scrum-496",
+      "exit": 0,
+      "reportedFileTests": 127,
+      "log": ".tmp/scrum496-node-ci-corregido.log"
+    }
+  ],
+  "limits": "Verifica resolución/carga desde ambos directorios y el comando del workflow; no suma127 E2E reales ni repite la concurrencia/MySQL opt-in. Los informes funcionales históricos se conservan sin alteración.",
+  "productionApiChanges": false,
+  "newDatabaseWrites": false,
+  "nextAction": "CI remoto completo sobre el manifiesto que fija este commit funcional; no anticipar su resultado."
+}

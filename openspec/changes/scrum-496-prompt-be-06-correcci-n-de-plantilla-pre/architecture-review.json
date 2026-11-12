@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-496",
   "skill": "backend-architecture-review",
-  "status": "passed",
+  "status": "pending_corrected_unit_commit_binding",
   "phase": 9,
   "reviewedAtUtc": "2026-11-12T20:26:58.342060+00:00",
   "reviewedBy": "Codex",
@@ -546,11 +546,11 @@
   },
   "localDocumentationReview": {
     "status": "passed",
-    "report": ".tmp/scrum496-integracion-validacion-documental.json",
-    "reportSha256": "a5cc88ce455e1ac7a1c5d70596c9d0562572797bb727d9101811e518b8c7dea2",
+    "report": ".tmp/scrum496-node-correccion-validacion-documental.json",
+    "reportSha256": "153dee6065e04d69746f2cbcac960947f29bc41cc114dfd56debc7624300935a",
     "sourceDigest": "ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d",
-    "reviewedAtUtc": "2026-11-12T20:18:39.034Z",
-    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/documentation-local.json -RepoMapPath .tmp/scrum496-publicacion-repo-map.json -ReportPath .tmp/scrum496-integracion-validacion-documental.json",
+    "reviewedAtUtc": "2026-11-12T20:49:57.181Z",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/documentation-local.json -RepoMapPath .tmp/scrum496-publicacion-repo-map.json -ReportPath .tmp/scrum496-node-correccion-validacion-documental.json",
     "limits": "Correspondencia estructural del alcance. Frontend acreditado por grabaciones del usuario solo en el ciclo observado, con límites explícitos de red/despliegue/scripts. Calendario actual aceptado expresamente, sin certificación normativa."
   },
   "manualFrontendEvidence": {
@@ -909,14 +909,16 @@
     ]
   },
   "finalValidationUnit": {
-    "status": "pending_final_ci",
+    "status": "pending_final_ci_after_runner_path_fix",
     "manifest": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/build-manifest.json",
-    "manifestSha256": "886077b4170900a293e1a72ef54e6be597fce6e4c63f3567fdd3d8e446702d36",
-    "coordinatorFunctionalCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+    "manifestSha256": "b10602a70d96c45b51ab0fda486f8413cee4cea2a1e51c8d8a9f0bf687486f6e",
+    "coordinatorFunctionalCommit": "b46fe108a78d46e0123993b6df4b7e0acac6c8af",
     "treeEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/satellites-integrados.json",
     "treeEvidenceSha256": "ddbf4f9bcacc1df09ce3f5717307230a944de0c7e08310ac0c3d919b42509398",
     "firstFailureEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/ci-unidad-incorrecta-inicial.json",
-    "reason": "El workflow seleccionaba el manifiesto SCRUM-242 por ausencia del propio. Se declara la unidad real sin modificar ni desactivar validadores."
+    "reason": "El workflow seleccionaba el manifiesto SCRUM-242 por ausencia del propio. Se declara la unidad real sin modificar ni desactivar validadores.",
+    "runnerCorrectionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/correccion-arranque-runner-node.json",
+    "runnerCorrectionEvidenceSha256": "9f25dd3895eb0ace728fff252d1f96f2a02e55fbb49fe30877e7b4c112c9163d"
   },
   "finalIntegrationLocalPreflight": {
     "status": "passed",
