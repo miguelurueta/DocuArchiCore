@@ -1,0 +1,35 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-04",
+  "status": "approved_by_user_with_accepted_calendar_configuration",
+  "recordedAtUtc": "2026-11-12T16:47:19.651535+00:00",
+  "approvedBy": "usuario de esta conversación",
+  "approvalSource": "Conversación local; instrucción explícita posterior a explicar la ausencia de festivos activos2026.",
+  "userInstruction": "no eso dejalo asi marcala como aprobada",
+  "technicalChecksStatus": "passed",
+  "cases": 6,
+  "checks": 64,
+  "originalEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-fecha-limite-2026-11-12T14-30-10-101Z.json",
+  "originalEvidenceSha256": "396075f6302376f8197574b9d312e4a4e59ec51fb96eff6879a5b5fd73a7829d",
+  "originalExecutionStatus": "partial_calendar_configuration",
+  "acceptedLimitation": "Se acepta el calendario local existente sin festivos activos de2026 y el resultado2026-11-26. La aceptación no acredita actualización del calendario ni corrección normativa.",
+  "calendarRemediation": {
+    "status": "waived_by_user",
+    "task": "REAL-04.2",
+    "executed": false,
+    "reason": "El usuario solicita dejar la configuración actual y aprobar la prueba."
+  },
+  "manualVideoEvidence": {
+    "path": "C:\\Users\\maum_\\Downloads\\Grabación 2026-11-12 112414-prueba-derecho-peticion-fecha.mp4",
+    "sha256": "eaf0714b89a2b2acf319e428e606a638d1dd49693968e5d84f6c180e1ff8dead",
+    "observed": "Selección DERECHOS DE PETECION y visualización automática2026-11-26.",
+    "limits": "Revisión visual de la grabación; no se capturó red ni se verificó el commit del despliegue mostrado."
+  },
+  "changesPerformed": {
+    "productionCode": false,
+    "calendarData": false,
+    "savedDates": false,
+    "apiRerun": false
+  },
+  "scope": "Cierra REAL-04/REAL-04.2 y7.5 por aceptación expresa; no aprueba toda la revisión arquitectónica ni publicación."
+}

@@ -33,7 +33,7 @@ public class ListaRadicadosPendientesServiceTests
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -166,7 +166,7 @@ public class ListaRadicadosPendientesServiceTests
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -228,7 +228,7 @@ public class ListaRadicadosPendientesServiceTests
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -339,7 +339,7 @@ public class ListaRadicadosPendientesServiceTests
         Assert.Null(result.data);
 
         plantillaRepo.Verify(
-            p => p.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()),
+            p => p.ConsultarPlantillaPredeterminadaPorDireccionAsync(It.IsAny<string>(), MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()),
             Times.Never);
         pendientesRepo.Verify(
             p => p.SolicitaListaRadicadosPendientes(
@@ -369,7 +369,7 @@ public class ListaRadicadosPendientesServiceTests
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -462,7 +462,7 @@ public class ListaRadicadosPendientesServiceTests
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,

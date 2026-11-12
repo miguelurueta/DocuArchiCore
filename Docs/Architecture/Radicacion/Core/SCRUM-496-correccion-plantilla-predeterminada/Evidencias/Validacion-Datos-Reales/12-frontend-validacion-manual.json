@@ -1,0 +1,88 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "FE-REAL-02",
+  "status": "passed_manual_observed_cycle",
+  "reviewedAtUtc": "2026-11-12T17:00:36.211078+00:00",
+  "reviewedBy": "Codex",
+  "performedBy": "usuario en su navegador",
+  "frontendSourceInspection": {
+    "head": "bf66412790e4410291b9d640234f03c488558acc",
+    "dirtyPaths": [
+      "M package-lock.json"
+    ],
+    "files": [
+      {
+        "path": "src/modules/radicacion/components/RadicacionForm.tsx",
+        "sha256": "11a843995311974a4522bc30c9187fee109fd556fcf02884d1839939e689c9e1"
+      },
+      {
+        "path": "src/modules/radicacion/utils/applyValidacionDinamicaCampos.ts",
+        "sha256": "69339471ec7ee3d5a2dcbca7c6bb6d867d630946961deb14367934c71b9f6ff3"
+      }
+    ]
+  },
+  "deploymentIdentity": "El video no identifica commit ni URL del backend desplegado; el HEAD local inspeccionado no se atribuye automáticamente a la grabación.",
+  "videos": [
+    {
+      "number": 1,
+      "fileName": "Grabación 2026-11-12 114025-prueba-realcion.mp4",
+      "sha256": "9a3c7450bc04f37d1ba95f1108e8380d1f9a6701f1323a39ea3d3202e270c9bd",
+      "sizeBytes": 8171411,
+      "availability": "Original local proporcionado por el usuario; Downloads, no versionado."
+    },
+    {
+      "number": 2,
+      "fileName": "Grabación 2026-11-12 114329-segunda-prueba.mp4",
+      "sha256": "16af82c07389cd68c2fed58cc13a00724dfa52e70d271408882b75dde88dd3f6",
+      "sizeBytes": 9619337,
+      "availability": "Original local proporcionado por el usuario; Downloads, no versionado."
+    }
+  ],
+  "observations": [
+    {
+      "check": "Seleccionar solicitante real completa identificación",
+      "result": "passed",
+      "video": 1
+    },
+    {
+      "check": "Identificación queda bloqueada tras asignación",
+      "result": "passed",
+      "video": 1
+    },
+    {
+      "check": "Quitar solicitante limpia identificación",
+      "result": "passed",
+      "video": 2
+    },
+    {
+      "check": "Tras limpiar permite enfocar y escribir identificación",
+      "result": "passed",
+      "video": 2
+    },
+    {
+      "check": "Otros campos visibles no reciben valores durante el ciclo",
+      "result": "passed",
+      "scope": "Solo controles presentes en los fotogramas revisados; no todos los scripts."
+    }
+  ],
+  "apiEvidence": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/02-Resultado-Consolidado.json",
+      "sha256": "63f921b601b810f6105194309a68816cb47c77493c5e8276007926ae41fd2a46",
+      "scope": "Metadata y34 comprobaciones; mismo arnés antes/después de la corrección."
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-Resultado-Consolidado.json",
+      "sha256": "8f198b307cb80fc691354ef39d301cebe22a287954d9c9768d1717faf3e83c9a",
+      "scope": "Asignación dinámica por API y persistencia del remitente; mapeo histórico verificado."
+    }
+  ],
+  "sourceInspection": "RadicacionForm aplica valores y bloqueo a destinos asignados; al limpiar filtra por idScriptOrigen y retira únicamente los destinos devueltos del conjunto bloqueado.",
+  "limits": [
+    "Los videos no muestran red/DevTools: no se certifica HAR, consola ni correlación entre esas interacciones y los reportes de API anteriores.",
+    "No se ejecutó un recorrido adicional cambiando a un segundo remitente ni todos los scripts o campos fuera de pantalla.",
+    "No se certifican alta desde UI, carga de archivos, IIS ni despliegue por estas grabaciones.",
+    "Regresión unitaria React previa:30 PASS/1 fallo de expectativa de mayúsculas en aria-label; sin cambio de frontend en SCRUM-496. Este resultado se conserva y no se transforma en PASS.",
+    "Videos originales conservados en Downloads, sin copiar material audiovisual con datos personales al repositorio; el manifiesto registra sus hashes y observaciones sanitizadas."
+  ]
+}

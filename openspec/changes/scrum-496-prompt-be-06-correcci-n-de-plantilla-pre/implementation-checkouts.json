@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T16:55:27.2055765Z",
+  "reason": "Preservar los cambios ajenos del checkout API y preparar una unidad local consistente antes de entrega local.",
+  "checkouts": [
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\DocuArchi.Api",
+      "head": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": [
+        " M Controllers/Radicacion/Terminar/RadicationCompletionPolicyController.cs",
+        " M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Models",
+      "head": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Repository",
+      "head": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Services",
+      "head": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": []
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": []
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "isolation": "local_shared_clone",
+      "originalDirtyPaths": []
+    }
+  ],
+  "productSourceChangesAppliedToOriginals": false
+}

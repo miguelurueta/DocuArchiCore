@@ -1,0 +1,234 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-01",
+  "startedAtUtc": "2026-11-12T12:05:59.023Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "GET",
+    "route": "/api/PlantillaRadicado/plantilla-default"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_CONFIGURATION_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA"
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "9a582e08656741ae9210ae9ad8ca81f573fb4973"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "0e9c205768f2c5e02cf9038b4e63ba776768312cee0e5adabaa01d3ea5f77cac",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "760ecc2a0dfe50cbd45dc941055cd062006442aa6388060b60b47948b56f95b0"
+    },
+    "baseUrl": "http://127.0.0.1:24859"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "query": "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado,EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA FROM system_plantilla_radicado ORDER BY id_Plantilla",
+    "rows": [
+      {
+        "id_Plantilla": 67,
+        "Nombre_Plantilla_Radicado": "RAD_GESTION",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 1,
+        "util_default_radicado": 1,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      },
+      {
+        "id_Plantilla": 69,
+        "Nombre_Plantilla_Radicado": "RAD_GESTIONSALIENTE",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 1,
+        "util_default_radicado": 0,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      },
+      {
+        "id_Plantilla": 74,
+        "Nombre_Plantilla_Radicado": "RAD_LIQUIDACION",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      },
+      {
+        "id_Plantilla": 75,
+        "Nombre_Plantilla_Radicado": "RAD_COMPRAS",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      },
+      {
+        "id_Plantilla": 76,
+        "Nombre_Plantilla_Radicado": "RAD_COMPRASSALIENTE",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      },
+      {
+        "id_Plantilla": 82,
+        "Nombre_Plantilla_Radicado": "RAD_PRUEBA",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0,
+        "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA": 2
+      }
+    ],
+    "activeIncomingIds": [
+      67
+    ],
+    "markedActiveIncomingIds": [
+      67
+    ],
+    "beforeSequence": [
+      {
+        "Consecutivo_Rad": "156",
+        "Consecutivo_CodBarra": "156"
+      }
+    ],
+    "afterSequence": [
+      {
+        "Consecutivo_Rad": "156",
+        "Consecutivo_CodBarra": "156"
+      }
+    ],
+    "sequenceUnchanged": true
+  },
+  "expected": {
+    "businessCandidate": {
+      "IdPlantillaRadicado": 67,
+      "NombrePlantilla": "RAD_GESTION",
+      "TipoPlantilla": "RADICACION ENTRANTE"
+    },
+    "implementedRule": "unique_active_incoming_must_be_marked",
+    "activeIncomingCount": 1
+  },
+  "http": {
+    "status": 200,
+    "durationMs": 95,
+    "requestId": "scrum496-real-01-13bcf4ecd872cca8",
+    "body": {
+      "success": true,
+      "message": "YES",
+      "data": {
+        "IdPlantillaRadicado": 67,
+        "NombrePlantilla": "RAD_GESTION",
+        "TipoPlantilla": "RADICACION ENTRANTE"
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 0,
+        "PageSize": 0,
+        "Status": "OK",
+        "RequestId": "scrum496-real-01-13bcf4ecd872cca8",
+        "ResponseVersion": null,
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  "implementationRuleObserved": true,
+  "businessExpectationMet": true,
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T12:06:23.538Z"
+}

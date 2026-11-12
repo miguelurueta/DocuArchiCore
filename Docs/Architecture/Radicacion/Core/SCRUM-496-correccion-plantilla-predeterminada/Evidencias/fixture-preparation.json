@@ -1,0 +1,41 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-11T23:28:15.834Z",
+  "state": "prepared",
+  "scope": "synthetic_data_in_owned_schemas_on_authorized_local_mysql",
+  "sourceBusinessRowsCopied": 0,
+  "fixtureRun": "c2c73286363f",
+  "schemas": {
+    "DA": "scrum496_da_c2c73286363f",
+    "WF": "scrum496_wf_c2c73286363f"
+  },
+  "templates": [
+    {
+      "id_Plantilla": 8999,
+      "Nombre_Plantilla_Radicado": "scrum496_historica",
+      "Tipo_Plantilla": "RADICACION ENTRANTE",
+      "Estado_Plantilla": 0,
+      "util_default_radicado": 1
+    },
+    {
+      "id_Plantilla": 9001,
+      "Nombre_Plantilla_Radicado": "scrum496_tramite",
+      "Tipo_Plantilla": "RADICACION ENTRANTE",
+      "Estado_Plantilla": 1,
+      "util_default_radicado": 1
+    },
+    {
+      "id_Plantilla": 9999,
+      "Nombre_Plantilla_Radicado": "scrum496_saliente",
+      "Tipo_Plantilla": "RADICACION SALIENTE",
+      "Estado_Plantilla": 1,
+      "util_default_radicado": 1
+    }
+  ],
+  "documentRowsSynthetic": 2,
+  "actorCountSynthetic": 5,
+  "authStatus": "synthetic_credentials_seeded_real_login_pending",
+  "apiStatus": "not_started",
+  "cleanupStatus": "pending_after_e2e",
+  "completedAtUtc": "2026-11-11T23:31:14.624Z"
+}

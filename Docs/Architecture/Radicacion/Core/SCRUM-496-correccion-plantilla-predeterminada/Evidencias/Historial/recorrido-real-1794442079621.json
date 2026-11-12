@@ -1,0 +1,72 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-11T23:52:28.702Z",
+  "environment": "Production",
+  "scope": "real_login_full_api_real_mysql_owned_schemas",
+  "status": "failed",
+  "http": [],
+  "checks": [
+    {
+      "code": "LOCAL_DELIVERY_VERIFIED",
+      "passed": true
+    }
+  ],
+  "sourceRowsCopied": 0,
+  "phase": "start_owned_api",
+  "fixtureRun": "c2c73286363f",
+  "schemas": {
+    "DA": "scrum496_da_c2c73286363f",
+    "WF": "scrum496_wf_c2c73286363f"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-496",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "abc18342013f62ca6022ea4df29acfa6407b0835",
+        "digest": "06cffe182d29a186c9946027e1869ae6812321a3b06396fc61b08aae376342eb"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "digest": "b7bfeb12a63d59b250e87c846a936d4dc1ddbbdca47ed8447dfd0df3e120b62d"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "5025051001a35bb8e641710f99a21c2d05ba68bc589473384a8fb241ff95d5ff"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "digest": "734f743271d4da1150bf6a1d6b6b9eade4ca92efdcf04a1077c949363f358197"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "digest": "361cf3901378fd6591ef6c05162690b5a05a35f5244dbf08d8f42e67c3f5bb9c"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+        "digest": "5104f8a7861a92b156adabead7cd9c99d13447f8bab08f7df7c50dc65da22d8d"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "failureCode": "SCRUM485_API_NOT_READY",
+  "failureLine": "test.js:57:14",
+  "apiStopped": true,
+  "cleanupStatus": "schemas_retained_for_review_and_remaining_scenarios",
+  "completedAtUtc": "2026-11-11T23:53:27.487Z"
+}

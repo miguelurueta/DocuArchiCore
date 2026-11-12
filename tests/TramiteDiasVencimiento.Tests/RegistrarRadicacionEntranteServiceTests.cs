@@ -944,7 +944,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
             .ReturnsAsync(new AppResponse<UsuarioWorkflow> { Success = true, Data = BuildUsuarioWorkflow(901, 7) });
         fx.RemitRepo.Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
             .ReturnsAsync(new AppResponses<RemitDestInterno> { success = true, data = BuildRemitDestInterno(55, 901) });
-        fx.PlantillaRepo.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+        fx.PlantillaRepo.Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true, data = BuildPlantilla(), errors = [] });
         fx.DetalleRepo.Setup(r => r.SolicitaCamposDnamicos(100, "DA"))
             .ReturnsAsync(new AppResponse<DetallePlantillaRadicado[]> { Success = true, Data = [] });

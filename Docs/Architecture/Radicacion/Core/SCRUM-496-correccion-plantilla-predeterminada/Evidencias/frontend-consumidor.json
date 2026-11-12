@@ -1,0 +1,50 @@
+{
+  "issueKey": "SCRUM-496",
+  "reviewedAtUtc": "2026-11-12T01:29:08.760269+00:00",
+  "kind": "static_consumer_review_not_browser_execution",
+  "repo": "DocuArchiCore.react",
+  "head": "e151f131659629ec120a4b84004d4299e19f1cb7",
+  "files": [
+    {
+      "path": "src/api/Clienteaxios.ts",
+      "sha256": "ea76aafb18551402c1bc06436fbf69e484663d669399bb1aa93f127eaf548e9c"
+    },
+    {
+      "path": "src/modules/radicacion/hooks/usePlantillaRadicacionDefault.ts",
+      "sha256": "1a9dc1d9569baf24971550f46521963b0d29474cba0619e938daaee8a3eaa4d1"
+    },
+    {
+      "path": "src/modules/radicacion/hooks/useCamposPlantilla.ts",
+      "sha256": "24434967b763315b9f7ba4d32c2f930065e6c92d119e22e221909f4d7196d5b2"
+    },
+    {
+      "path": "src/modules/radicacion/hooks/useFechaLimiteRespuestaTramite.ts",
+      "sha256": "b48a262b02ffc4ab9754a7c90c8404f824433bb6b9372f790af6787b5b959f4c"
+    },
+    {
+      "path": "src/modules/radicacion/services/fechaLimiteRespuesta.service.ts",
+      "sha256": "bb0fae3128f81b9ba8a62ffd2df804ce016ac2241f2a7deb9e2a79c88edd22dc"
+    },
+    {
+      "path": "src/modules/radicacion/services/radicacionPendientes.service.ts",
+      "sha256": "09613d1e20a1f1f641c95c0db555cc868f1c6213b045e22425bd4670015907d1"
+    },
+    {
+      "path": "src/modules/radicacion/services/radicacionRegistro.service.ts",
+      "sha256": "67b5be730160aef33650d59553d8121d57013d78f28f6c485c67a5d0e076c418"
+    },
+    {
+      "path": "src/shared/api/appResponseError.ts",
+      "sha256": "93c384be9638ee329dc1d1b478016e6d45cf862f81195c97e3864d46b2e71c8c"
+    }
+  ],
+  "findings": [
+    "Rutas existentes sin dirección pública nueva; axios adjunta JWT y rechaza respuestas HTTP de error.",
+    "Predeterminada normaliza el DTO existente; fecha separa error de ausencia; pendientes conserva su tabla y acciones.",
+    "Diagnóstico Axios en Console está condicionado a MODE distinto de production; Network conserva cuerpo HTTP seguro."
+  ],
+  "limitations": [
+    "No se ejecutó navegador ni se modificó React.",
+    "Autocomplete token se despacha por la metadata dinámica; no se encontró un literal dedicado en src. La compatibilidad del contrato rowTomSelect se verifica en HTTP."
+  ]
+}

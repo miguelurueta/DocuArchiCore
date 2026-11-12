@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:16:27.6365185Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "GET",
+  "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=302",
+  "scenario": "vacio-valido",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 200,
+  "responseCorrelationId": "scrum496-73db8010bbb94c7ca959a9ad814c8960",
+  "body": {
+    "success": true,
+    "message": "Sin resultados",
+    "data": null,
+    "meta": null,
+    "errors": []
+  },
+  "logs": [],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

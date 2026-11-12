@@ -1,0 +1,938 @@
+{
+  "issueKey": "SCRUM-496",
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "phase": 9,
+  "reviewedAtUtc": "2026-11-12T20:55:12.149096+00:00",
+  "reviewedBy": "Codex",
+  "reason": "Cuatro satélites integrados con CI aprobado y árboles revisados. DOC315/OpenSpec/manifiesto válidos; fallo de arranque Node reproducido y resuelto con imports relativos, verificado desde raíz/paquete y comando CI. El merge del coordinador exige nuevo CI remoto completo sobre snapshot funcional b46fe108.",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Selección/revalidación de plantilla y pertenencia de trámite en diez servicios y once pares HTTP existentes. No es migración general de catches ajenos; preserva contratos válidos y declara los rechazos nuevos de token/fecha/listado.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Cada uno de once pares conserva código público y mensaje funcional del consumidor, UserMessage y RequestId. Los cuatro vacíos válidos conservan success=true. El fallo de selector deja de ocultarse en token/fecha/listado.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+          "sha256": "a31efbae21c931550bf04f99342ce3402a4165379282aa3ea21c297b474d7a5f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "El selector distingue dirección, ausencia, duplicidad, marca y metadata, además de código real de proveedor. Cinco perfiles HTTP incluyen timeout, causa desconocida, resultado fallido sin excepción y número 731; la proyección separa Stage/Operation/TechnicalCode/TechnicalDetail. MySQL 1146 real se observa además en once pares.",
+        "code": {
+          "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs",
+          "sha256": "152366a1107874953e4a011522bdc031fd1a4e996d87944729e689d2c9448b36"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "DatabaseOperationDiagnostics recibe la misma causa disponible desde el selector, incluida su cadena; se inspeccionó captura y propagación antes de proyectar HTTP. Los resultados sin excepción se capturan sin inventarla. La revalidación preserva primaria y secundarias de rollback; el caso HTTP rollback distingue ambas y no reemplaza la causa por la secundaria. La causa cruda no se serializa.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+          "sha256": "a31efbae21c931550bf04f99342ce3402a4165379282aa3ea21c297b474d7a5f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "La proyección usa allowlist de códigos/descripciones y códigos numéricos controlados. Ignora mensajes arbitrarios antes de cualquier límite. Las aserciones HTTP/logs verifican secretos, SQL, ruta y sentinelas antes y después de 2000 caracteres; las respuestas/logs de la selección no contienen el texto inyectado.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+          "sha256": "a31efbae21c931550bf04f99342ce3402a4165379282aa3ea21c297b474d7a5f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "El filtro reutiliza IRequestCorrelationContext y observa el RequestId real de la frontera; el logger registra stage, operation, errorCode, metaStatus, durationMs y usuarioId pertinente. Los once pares correlacionan cuerpo con log, también con proveedor real. La caída del logger conserva el rechazo y una secundaria controlada sin publicar su excepción.",
+        "code": {
+          "path": "../DocuArchi.Api/Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs",
+          "sha256": "f96e1e0c9dbf811ebadb0d429346463916bcbde67c0509e75a885aef8a76eb40"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Las 72 pruebas ejecutan Kestrel con Environment=Production y JWT validado. El diagnóstico está en el cuerpo serializado, independiente de stdout/Development. Las E2E reales también arrancan Production. React solo se inspecciona estáticamente y su Console condicionado a no-production no se promete.",
+        "code": {
+          "path": "../DocuArchi.Api/Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs",
+          "sha256": "f96e1e0c9dbf811ebadb0d429346463916bcbde67c0509e75a885aef8a76eb40"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Se inspeccionaron DTOs, binding, resolución HTTP, Program.PropertyNamingPolicy=null y consumidores React. Once pares válidos old/new reales coinciden normalizando únicamente RequestId y la duración de tomar, validada finita/no negativa. Se preserva la captura estricta fallida solo por duración. Errores de configuración nuevos en tres consumidores se distinguen del baseline válido, sin uniformar otros status. El archivo de prueba referenciado es copia byte por byte del script ejecutado originalmente en .tmp.",
+        "code": {
+          "path": "../MiApp.Services/Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+          "sha256": "a31efbae21c931550bf04f99342ce3402a4165379282aa3ea21c297b474d7a5f"
+        },
+        "test": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Fuentes-Ejecutadas/scrum496-validar-comparacion.cjs",
+          "sha256": "096284dcc474ababd1c4a475452ae3243bac9d8809077241e109dcf6007541e5"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/comparacion-http-compatible.json",
+          "sha256": "f430ce236e45f31d023375dcb6edaa453a5f435d57e3f398b7eca08cb0d39c55"
+        },
+        "testCommand": "node .tmp/scrum496-validar-comparacion.cjs",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Evidencia ejecutada: 72 HTTP Production con dobles de datos declarados, 22 selector con MySQL, regresión de 313 PASS/13 omitidos, comparación real de once pares y matriz E2E real por subcasos con barreras/rollback. Se inspeccionaron aserciones y resultados, no solo compilación/prompt-review; limpieza de siete esquemas confirmada.",
+        "code": {
+          "path": "../DocuArchi.Api/Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs",
+          "sha256": "f96e1e0c9dbf811ebadb0d429346463916bcbde67c0509e75a885aef8a76eb40"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "42cf8d46cc0a19b29972573975973ff27e550d213bebe22e8a7331f8bb68b75f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/http-production.json",
+          "sha256": "ad369c78cca9238f2cb1d1465c79b4aa9cf3fcd7f497939c585fce43a4eaf98c"
+        },
+        "testCommand": "$env:SCRUM496_HTTP_EVIDENCE_DIR='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-496-correccion-plantilla-predeterminada\\Evidencias\\Http-production'; dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests --logger 'console;verbosity=detailed' --logger 'trx;LogFileName=http-production-v4.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-12T12:49:21.754338+00:00",
+    "members": [
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.RadicacionServiceCollectionExtensions.AddRadicacionCore`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "563de04dcd708636486e9dc09604fb00a094da4551c29274112686ac37b66387",
+        "status": "passed",
+        "explanation": "Registra la correlación existente y el filtro mediante TryAddScoped y evita duplicar el ServiceFilter; conserva políticas y configuración previas. XML identifica colección, configuración y colección devuelta.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Firma pública existente invocada por DocuArchi.Api/Program.cs; se conserva la extensión de composición al añadir el filtro."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs:DocuArchi.Api.Infrastructure.Filters.FiltroDiagnosticoSeleccionPlantilla.FiltroDiagnosticoSeleccionPlantilla.ctor(:IRequestCorrelationContext,:ILogger<FiltroDiagnosticoSeleccionPlantilla>)",
+        "sourceHash": "52c9815318915d4de3a90273cd075ceccbed576b081820f3f5dfcc7eab566e00",
+        "status": "passed",
+        "explanation": "Inyecta correlación HTTP y logger sin conexiones ni acceso documental. El XML describe las dos dependencias reales; el constructor no produce retorno."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs:DocuArchi.Api.Infrastructure.Filters.FiltroDiagnosticoSeleccionPlantilla.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+        "sourceHash": "f0001f3a0481831521501cda95785a491cf8b35e7ce805ef41800d3465b0edb7",
+        "status": "passed",
+        "explanation": "Limita rutas y operaciones afectadas, invoca next una vez, conserva ObjectResult/status, usa RequestId real y registra solo campos controlados. La excepción de logging queda como secundaria segura. Los 72 casos HTTP observan comportamiento y sanitización.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Nombre y Task impuestos por Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs:MiApp.Repository.Repositorio.Radicador.DiagnosticoConsultasRadicacion.ObtenerCodigoTecnicoProveedor`0(:Exception?,:int,:string)",
+        "sourceHash": "73514b3946c1144860b0fd18e45c95844280f80edb5edf5bed47d9c360bddf87",
+        "status": "passed",
+        "explanation": "Recorre hasta ocho causas internas para obtener números reales MySQL/DbException o timeout; nunca usa texto del proveedor. Sin causa usa un código explícito controlado, no inventa causa."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.ConsultarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "32259f9e5817499934453c1d77b1999838ac19bde3a5b3285bda11861f0984c2",
+        "status": "passed",
+        "explanation": "Exige dirección explícita y delega al mismo selector, sin conexión o transacción propias del llamador. XML define alias autenticado, dirección, captura interna y resultado válido/rechazado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.RevalidarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:IDbConnection,:IDbTransaction,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "02f902623d316a4c09d1b6724990c65a3c48f3f6676e741381c17ad3557d0688",
+        "status": "passed",
+        "explanation": "Exige ID esperado y conexión/transacción abiertas del llamador; comparte selección y no confirma, revierte ni cierra recursos. Pruebas de alias, identidad y LOCK WAIT en MySQL local sustentan el propósito."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.ConsultarSeleccionPredeterminadaAsync`0(:string,:DireccionPlantillaRadicacion,:int?,:IDbConnection?,:IDbTransaction?,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "c54af8e5323cdd760fc0d2a9861575dd05cb11c74b0133cedb286b7acf8665e3",
+        "status": "passed",
+        "explanation": "Normaliza dirección, rechaza contexto/transacción inválidos y consulta hasta dos activas sin filtrar marca ni ordenar por ID. Añade AND parametrizado según el constructor SQL real. Valida cardinalidad, marca, tabla e identidad; captura causa sin texto crudo."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.CrearFalloSeleccionPlantilla`0(:string,:string,:bool,:bool)",
+        "sourceHash": "1629b7ea99284939cf4a89e34d0364bae5bcc9e1dee95e08213d512bd1051a29",
+        "status": "passed",
+        "explanation": "Construye código y mensaje funcional separados de Stage/Operation/TechnicalCode/Detail; distingue lectura y revalidación y nunca serializa excepciones."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.ISystemPlantillaRadicadoR.ConsultarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "d78853194cc819eaf310684c3e82c853eb7a8b3e66b59481180f4b1efa3ed806",
+        "status": "passed",
+        "explanation": "Exige dirección explícita y delega al mismo selector, sin conexión o transacción propias del llamador. XML define alias autenticado, dirección, captura interna y resultado válido/rechazado."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.ISystemPlantillaRadicadoR.RevalidarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:IDbConnection,:IDbTransaction,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "6f834e28a1262d1c4139c74c584cbc4fa59286e65c7146845869d33747913287",
+        "status": "passed",
+        "explanation": "Exige ID esperado y conexión/transacción abiertas del llamador; comparte selección y no confirma, revierte ni cierra recursos. Pruebas de alias, identidad y LOCK WAIT en MySQL local sustentan el propósito."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteRepository.ctor(:IDbConnectionFactory,:IRegistroPlantillaBuilder,:IRegistroGeneralBuilder,:IRegistroSolicitudRespuestaBuilder,:IRegistroLogRespuestalBuilder,:IRegistroEstadoIniciallBuilder,:IRegistroRadicacionPolicyService)",
+        "sourceHash": "de262dec724e3252f1e1d02349bc743a5c31e869af635ea395f62a35b73ef30b",
+        "status": "passed",
+        "explanation": "Compone builders y selector. La firma de siete dependencias se conserva y delega a la de ocho; esta admite selector inyectado o construye el compartido con la fábrica existente. XML enumera cada dependencia real."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteRepository.ctor(:IDbConnectionFactory,:IRegistroPlantillaBuilder,:IRegistroGeneralBuilder,:IRegistroSolicitudRespuestaBuilder,:IRegistroLogRespuestalBuilder,:IRegistroEstadoIniciallBuilder,:IRegistroRadicacionPolicyService,:ISystemPlantillaRadicadoR?)",
+        "sourceHash": "1dfbcca9881748dfd03f5fc4b212338c2cfa2b60a917d2f337433829d63e3413",
+        "status": "passed",
+        "explanation": "Compone builders y selector. La firma de siete dependencias se conserva y delega a la de ocho; esta admite selector inyectado o construye el compartido con la fábrica existente. XML enumera cada dependencia real."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante)",
+        "sourceHash": "0b61ca4f19ae5587dec707606bdc6cc93f631bda65a3783cce2f456e4bbc749f",
+        "status": "passed",
+        "explanation": "La variante Repository conserva el rechazo de revalidación y el canal funcional anterior; la variante Services asigna plantilla backend, contrasta trámite y proyecta revalidación antes de ThrowIfFailed. No sustituye IDs ni altera modalidades. XML identifica entradas reales, resultado y límites."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteConDiagnosticoAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante,:DatabaseOperationDiagnostics)",
+        "sourceHash": "7ffbd89d741d9864a8394e26e70902c2ffecfbb0c83b8a20173c964be09875a2",
+        "status": "passed",
+        "explanation": "Solicita RepeatableRead, conserva Q01 como primer bloqueo y revalida antes de Q02/Q03. Contrasta tabla, revierte contradicciones y conserva secundarias sin reemplazar primaria. Las 26 pruebas transaccionales cubren orden, conexión e identidad; E2E real sigue aparte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ITotalDiasVencimientoTramiteRepository.SolicitaTotalDiasVencimientoTramite`0(:int,:int,:string)",
+        "sourceHash": "83091f972dc7944256456e4207998650960d54676ff5986217bf8909ac48db4c",
+        "status": "passed",
+        "explanation": "Contrato previo de tres argumentos conservado: delega a la variante diagnóstica. El resultado 0 conserva semántica; metadata interna distingue trámite ausente de cero válido. XML refleja los tres parámetros y retorno sin prometer excepciones inexistentes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público ITotalDiasVencimientoTramiteRepository de tres argumentos utilizado por Services/FechaLimiteRespuestaService y consumidores existentes; se conserva y se añade la variante diagnóstica con Async."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ITotalDiasVencimientoTramiteConDiagnostico.ConsultarDiasVencimientoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+        "sourceHash": "fc58c745668c2d3568890ee75e0d758310da61ac4572442f91cf274e50e3bdd4",
+        "status": "passed",
+        "explanation": "Consulta por trámite y plantilla; marca pertenencia según fila encontrada y conserva cero válido. Captura resultado fallido y excepción en contexto interno; no copia SQL ni mensajes del proveedor. Un caso real MySQL verifica cero, ajeno y cuatro días."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.TotalDiasVencimientoTramiteRepository.ctor(:IDapperCrudEngine)",
+        "sourceHash": "959eb91f4085220d783f1ac20e557735fe94863a6f3cbeb65b3be6eeb1afd250",
+        "status": "passed",
+        "explanation": "Inyecta el motor existente para consultar días por plantilla y trámite; el XML explica el papel real de esa dependencia. El constructor no abre conexiones ni devuelve datos."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.SolicitaTotalDiasVencimientoTramite`0(:int,:int,:string)",
+        "sourceHash": "90c40216efdf39dcbf45bdce4a7676639834e3e7898f74da636401dd26fed43a",
+        "status": "passed",
+        "explanation": "Contrato previo de tres argumentos conservado: delega a la variante diagnóstica. El resultado 0 conserva semántica; metadata interna distingue trámite ausente de cero válido. XML refleja los tres parámetros y retorno sin prometer excepciones inexistentes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público ITotalDiasVencimientoTramiteRepository de tres argumentos utilizado por Services/FechaLimiteRespuestaService y consumidores existentes; se conserva y se añade la variante diagnóstica con Async."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.ConsultarDiasVencimientoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+        "sourceHash": "295da39e740b9c1778e0f09ab219a7e288ad43ddf465de171bec3fe6eafe2c0e",
+        "status": "passed",
+        "explanation": "Consulta por trámite y plantilla; marca pertenencia según fila encontrada y conserva cero válido. Captura resultado fallido y excepción en contexto interno; no copia SQL ni mensajes del proveedor. Un caso real MySQL verifica cero, ajeno y cuatro días."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.CrearFalloConsultaTramite`0(:string,:string)",
+        "sourceHash": "33881d09895e34fc59b20bb6cf442261b95381f7cd29f4cbcac136c7314d62db",
+        "status": "passed",
+        "explanation": "Devuelve fallo controlado de consulta de días con operación y detalle técnicos separados del mensaje funcional, sin serializar la causa."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.ConsultarPlantillaConDiagnosticoAsync`0(:ISystemPlantillaRadicadoR,:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+        "sourceHash": "31d8abdb0dff9680f8aa8e9482c3fc0b70ec85cdc5a965ada743779db2863293",
+        "status": "passed",
+        "explanation": "Adaptador de la interfaz compartida: devuelve respuesta existente o controla null/excepción inesperados, conservando causa interna y sin texto crudo. XML explicita parámetros/canal interno y rechazo seguro."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.PropagarFalloSeleccionPlantilla`1(:AppResponses<SystemPlantillaRadicado>?,:string?,:string,:string,:string,:string?,:string?,:string)",
+        "sourceHash": "91034bcd3a13281f1e72ac2d4b8086a0af3d575e86a40b98ba2c0df35cb6409e",
+        "status": "passed",
+        "explanation": "Acepta únicamente códigos conocidos o números acotados, reconstruye detalles seguros y valida correlación; conserva código/mensajes/field del consumidor. Sanitiza por lista permitida antes de límites y no publica metadata arbitraria."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.RechazarTramiteDeOtraPlantilla`1(:string?,:string)",
+        "sourceHash": "76417ee04099e6de04364d17de7f8ff7bef2a4556815d2094365981cfa70c072",
+        "status": "passed",
+        "explanation": "Expresa rechazo de pertenencia con campo real, código nuevo y operación de validación; no expone IDs ni nombres documentales."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.ConservarFallosSecundariosSeleccion`1(:AppResponses<T>,:DatabaseOperationDiagnostics)",
+        "sourceHash": "3e141945fa17d3d32a644ceb1f83d3f02c47e9ebe2c79171c0bb3a45232fb3e8",
+        "status": "passed",
+        "explanation": "Proyecta únicamente operaciones secundarias permitidas y descripción controlada, manteniendo rechazo y causa primaria internos. La prueba HTTP de rollback fallido distingue ambas."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.PlantillaRadicacionDefaultService.SolicitarPlantillaDefaultAsync`0(:string,:string)",
+        "sourceHash": "828f592c54664fdf3555febfd541c7d2a95efa33debb1fb467b4481fde2673a1",
+        "status": "passed",
+        "explanation": "Proyecta ID/nombre/tipo del selector entrante; conserva códigos de no encontrada e inesperado y correlación. La consulta válida no añade argumentos HTTP."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.PlantillaRadicacionL.SolicitaEstructuraCamposRadicacion`0(:string)",
+        "sourceHash": "870933fc77136c66905f00f126a4db42c8e66c9f5316a254b17f49465ebfeee3",
+        "status": "passed",
+        "explanation": "Usa la misma plantilla entrante para controles y metadata; falla explícitamente en selección y mantiene composición existente de campos y políticas. XML describe configuración, alias y estructura/errores. En REAL-02 se revisó la única llamada modificada: invoca el helper privado renombrado con Async; mantiene argumentos, await y aplicación final de metadata. El nombre público se conserva por los consumidores existentes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Firma pública IPlantillaRadicacionL.SolicitaEstructuraCamposRadicacion consumida por PlantillaRadicacionController.SolicitaEstructuraCamposRadicacion; se preserva el contrato entre ensamblados."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.PlantillaRadicacionL.ConstruirMetadataDestinosValidacionDinamicaAsync`0(:List<validacion_plantilla>?,:string)",
+        "sourceHash": "577f179cb00d8159690707f1860ee78077e0a496963f8bf23a5e9b75d59e304b",
+        "status": "passed",
+        "explanation": "Consulta relaciones de scripts activos con ID positivo; omite resultados fallidos/nulos y destinos vacíos, conserva origen y script aunque el nombre destino difiera. Usa diccionario sin distinguir mayúsculas; no escribe configuración. Nombre español con Async y XML cubren propósito, ambos parámetros y retorno real. La repetición REAL-02 debe acreditar la metadata HTTP; no se renombra el contrato público ni cambia su manejo de errores."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.SolicitaAutoCompleteTokenRadicadoService.ServiceSolicitaAutoCompleteTokenRadicadoAsync`0(:ParameterAutoComplete,:string)",
+        "sourceHash": "fdb7c156713903a97b51eb1754da30b5c30d8de7b713d2e734f4b91a2a444b09",
+        "status": "passed",
+        "explanation": "Consulta tokens solo tras seleccionar tabla backend; conserva lista vacía válida y propaga fallo de selección. XML directo reemplaza inheritdoc vacío y describe texto/alias/retorno.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Nombre público de ISolicitaAutoCompleteTokenRadicadoService invocado por PlantillaRadicacionController.SolicitaAutoCompleteTokenRadicado; se conserva por compatibilidad entre ensamblados."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.EnviarRadicadoPendienteService.EnviaPendiente`0(:long,:int,:string,:EnviarRadicadoPendienteRequestDto?,:string?)",
+        "sourceHash": "edc0de5934ff698b64866c685091bc8d1d375e0858a60f073e8adb3babdc1ceb",
+        "status": "passed",
+        "explanation": "Resuelve actor y plantilla, conserva predicados de propietario/estado/plantilla, exige exactamente una fila y no sustituye identidad. XML enumera los cinco parámetros y estados del resultado.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público IEnviarRadicadoPendienteService.EnviaPendiente utilizado por RadicacionPendientesController.EnviarPendiente; no se cambia la firma existente entre ensamblados."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs:MiApp.Services.Service.Radicacion.Tramite.FechaLimiteRespuestaService.SolicitaFechaLimiteRespuesta`0(:int,:string,:DateTime?)",
+        "sourceHash": "73f039d4108fd7807de30745794033788aaeab226490528ba1b82e8214729640",
+        "status": "passed",
+        "explanation": "Propaga rechazo de selección, distingue trámite ajeno mediante metadata interna y conserva cero/calendario/fechaBase. HTTP verifica vacío válido y fallos seguros; aceptación completa de calendario real sigue pendiente.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público IFechaLimiteRespuestaService.SolicitaFechaLimiteRespuesta utilizado por TramiteController.SolicitaFechaLimiteRespuesta; se preservan firma y consumidores actuales."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs:MiApp.Services.Service.Radicacion.Tramite.ListaRadicadosPendientesService.SolicitaListaRadicadosPendientes`0(:int,:string,:DynamicUiTableQueryRequestDto)",
+        "sourceHash": "b1d03ae2e72da4c237867ed9ae8aaca0ad2f9bbbbc4dcf8fd8ca4741526b8769",
+        "status": "passed",
+        "explanation": "Normaliza consulta con alias de sesión, conserva filtros/paginación/orden y éxito vacío válido, pero propaga selección fallida. XML se añadió únicamente a la sobrecarga afectada de tres argumentos.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Sobrecarga pública IListaRadicadosPendientesService.SolicitaListaRadicadosPendientes(int,string,DynamicUiTableQueryRequestDto) utilizada por TramiteController.ApListaRadicadosPendientesInternal."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.SolicitaEstadoActivo`0(:int,:string,:string?,:string?)",
+        "sourceHash": "22a92bb8e1d607a57fa754c94bea4f821c0bf9f3cf3430e579dee7200e1be825",
+        "status": "passed",
+        "explanation": "Mantiene relación del actor, ámbito y contexto de reentrada; selecciona entrante explícitamente y proyecta rechazo seguro antes de consultar estados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público IRadicacionPendienteEstadoActivoService.SolicitaEstadoActivo invocado por RadicacionPendientesController.EstadoActivo; se mantiene firma compatible."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendientesContadorService.SolicitaTotalPendientes`0(:int,:string,:string?)",
+        "sourceHash": "fdc06631771425eee3c67b33feb6c46e3973ee0ec421fa4a4b61af339bf04677",
+        "status": "passed",
+        "explanation": "Cuenta únicamente después de resolver actor y plantilla entrante. Cero legítimo y fallo quedan separados; XML distingue consulta liviana y resultado/rechazo.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público IRadicacionPendientesContadorService.SolicitaTotalPendientes utilizado por RadicacionPendientesController.Contador; se mantiene firma entre ensamblados."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+        "sourceHash": "8adb217228c79fd06f76a8a8f49449a235e6db6a8aaf5f067efb36b337d7db2f",
+        "status": "passed",
+        "explanation": "La variante Repository conserva el rechazo de revalidación y el canal funcional anterior; la variante Services asigna plantilla backend, contrasta trámite y proyecta revalidación antes de ThrowIfFailed. No sustituye IDs ni altera modalidades. XML identifica entradas reales, resultado y límites."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomaPendiente`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+        "sourceHash": "42cda5422b003c5803bb76e57a4e3636e05394f88b79a225a6e2ab576a74e0bf",
+        "status": "passed",
+        "explanation": "Conserva contrato público y coordina validaciones existentes; los rechazos del selector los registra la frontera HTTP sin ID documental ni reemplazo por fallo de logging.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Contrato público ITomarRadicadoPendienteService.TomaPendiente utilizado por RadicacionPendientesController.TomarPendiente; conservar firma compatible no dispensa XML ni revisión de comportamiento."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomarRadicadoPendienteConValidacionesAsync`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+        "sourceHash": "adeb46e35c2bb131785e1c565b7f0636495b782978d6ac648c3795797e708212",
+        "status": "passed",
+        "explanation": "Preserva propietario, estado, plantilla y coordinación Workflow; usa selección entrante y conserva identidad. XML identifica cada parámetro y resultado, sin prometer transacción distribuida."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "REAL-01-ACTIVAS-VS-PREDETERMINADA",
+      "severity": "resolved",
+      "blocking": false,
+      "status": "resolved",
+      "description": "La BD real de empresa 2 contiene entrantes activas 67,74,75 y solo67 marcada. La API SCRUM-496 rechaza HTTP400 por multiplicidad; pendiente confirmar si unicidad aplica a todas las activas o solo a las predeterminadas. No reparar datos automáticamente.",
+      "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/01-plantilla-default-2026-11-12T11-42-35-708Z.json",
+      "sha256": "a3f1e93d583e80046e99ec07944ee5f228ce6e8ef10ed5690962d0d7c27b142c",
+      "resolution": "Usuario corrigió los registros: solo67 permanece activa/marcada; repetición autenticada devuelve HTTP200 con ID67.",
+      "resolutionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/01-plantilla-default-2026-11-12T12-05-59-021Z.json"
+    },
+    {
+      "id": "REAL-02-METADATA-DESTINO",
+      "severity": "MAJOR",
+      "blocking": false,
+      "status": "resolved",
+      "description": "REAL-02 devuelve estructura correcta pero metadata de destino dinámico no coincide con relación real794; revisar inconsistencia preexistente antes de aprobar esta prueba.",
+      "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/02-Resultado-Consolidado-antes-correccion.json",
+      "sha256": "67eff78f7c8b218c2490245dd4027aa89a585c06c76298d7dac98a922eb6fcfe",
+      "resolution": "Corrección de comparación origen/destino; mismo arnés reproduce fallo anterior y aprueba 34 comprobaciones tras commit 44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+      "resolutionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/02-listaPlantilla-2026-11-12T12-48-30-531Z.json",
+      "resolutionEvidenceSha256": "5ed8077d5cdf0188d1115458c902680e502f58b47ccfd3d62231813773e6c1b4"
+    },
+    {
+      "id": "MANUAL-REMITENTE-ID-2600466700157",
+      "severity": "MAJOR",
+      "blocking": false,
+      "status": "resolved",
+      "description": "Revisar payload y resolución del ID remitente: ID136 guardado no existe en destinatario_externo por clave configurada id_dest_ext, aunque la identificación sí existe en esa tabla. No se modificaron datos.",
+      "evidence": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/manual-radicado-2600466700157.json",
+      "sha256": "8a419d6babd8e666b3c69976e3e073225f64fffd9e1a964329ddab5817046152",
+      "resolutionKind": "invalid_oracle_assumption",
+      "resolution": "Se retira el supuesto dato faltante del ID136 y el fallo de remitente en REAL-09: la interpretación del arnés era incorrecta. RegistroPlantillaBuilder conserva desde antes de SCRUM-496 el mapeo físico histórico: Destinatario_Externo_id_Dest_Ext guarda destinatario interno; Remit_Dest_Interno_id_Remit_Dest_Int guarda remitente externo. El radicado anterior2600466700157 tiene remitente externo7 y destinatario interno136, ambos existentes, con identificación y nombre coherentes. No se repararon datos ni se cambió producción.",
+      "resolutionEvidence": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/manual-radicado-2600466700157-revision-mapeo.json",
+      "resolutionEvidenceSha256": "f51f64a1d880205d7d001a3082505a9da5124b182940c78c9cf9987381052f35"
+    },
+    {
+      "id": "REAL-04-CALENDARIO-SIN-FESTIVOS-VIGENTES",
+      "severity": "MAJOR",
+      "blocking": false,
+      "status": "accepted",
+      "description": "Limitación observada: no hay festivos activos2026. El usuario acepta conservar el calendario actual y aprueba REAL-04; se retira el bloqueo sin ejecutar la carga de festivos ni certificar calendario vigente.",
+      "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-fecha-limite-2026-11-12T14-30-10-101Z.json",
+      "sha256": "396075f6302376f8197574b9d312e4a4e59ec51fb96eff6879a5b5fd73a7829d",
+      "resolutionKind": "accepted_limitation_by_user",
+      "resolution": "Se acepta el calendario local existente sin festivos activos de2026 y el resultado2026-11-26. La aceptación no acredita actualización del calendario ni corrección normativa.",
+      "resolutionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-Resultado-Consolidado.json",
+      "resolutionEvidenceSha256": "68200e3ed49465466d2684e8047e8965f0c19fe0fd2a5c4e461b369bc2032881",
+      "acceptedAtUtc": "2026-11-12T16:47:19.651535+00:00",
+      "userInstruction": "no eso dejalo asi marcala como aprobada"
+    }
+  ],
+  "limitations": [
+    "MySQL 5.1.37-community/InnoDB local; no se certifican otros proveedores/índices.",
+    "13 opt-in de regresión histórica permanecen omitidos y no se suman a los PASS.",
+    "React inspeccionado estáticamente y ciclo visual validado mediante grabaciones del usuario; no se certifican consola, red de esas sesiones, todos los scripts ni versión desplegada.",
+    "El baseline anterior se reconstruyó desde commits previos; normaliza solo RequestId y DurationMs operativo de tomar.",
+    "Las suites fallidas por preparación/assert de vacío se preservan; la aceptación identifica subcasos y repeticiones reales.",
+    "Limpieza se registra separadamente antes de publicar.",
+    "Q05 conserva su código técnico histórico y detalle seguro de unicidad; la prueba de rollback no afirma exponer MYSQL_1062 como TechnicalCode.",
+    "La entrega development corresponde al instante de ejecución E2E; la consolidación posterior de tooling no se atribuye al recibo previo."
+  ],
+  "reviewedRepositories": [
+    {
+      "name": "MiApp.Models",
+      "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+    }
+  ],
+  "realDataValidation": {
+    "status": "approved_with_user_accepted_calendar_limitation",
+    "passedCases": [
+      "REAL-01",
+      "REAL-02",
+      "REAL-03",
+      "REAL-04",
+      "REAL-05",
+      "REAL-06",
+      "REAL-07",
+      "REAL-08",
+      "REAL-09",
+      "REAL-10",
+      "REAL-11"
+    ],
+    "partialCases": [],
+    "pendingFrontendTask": null,
+    "remainingApis": "Ninguna de las11 combinaciones de la batería real; REAL-04 aprobada por el usuario sin completar calendario2026. Otras tareas conservan su alcance.",
+    "latestEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/11-tomar-pendiente-2026-11-12T16-15-21-540Z.json",
+    "executedCases": 11,
+    "approvedCases": 11,
+    "acceptedLimitationCases": [
+      "REAL-04"
+    ],
+    "acceptanceEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-Resultado-Consolidado.json",
+    "completedFrontendTask": "FE-REAL-02 (ciclo manual observado)"
+  },
+  "localDocumentationReview": {
+    "status": "passed",
+    "report": ".tmp/scrum496-node-correccion-validacion-documental.json",
+    "reportSha256": "153dee6065e04d69746f2cbcac960947f29bc41cc114dfd56debc7624300935a",
+    "sourceDigest": "ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d",
+    "reviewedAtUtc": "2026-11-12T20:49:57.181Z",
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/documentation-local.json -RepoMapPath .tmp/scrum496-publicacion-repo-map.json -ReportPath .tmp/scrum496-node-correccion-validacion-documental.json",
+    "limits": "Correspondencia estructural del alcance. Frontend acreditado por grabaciones del usuario solo en el ciclo observado, con límites explícitos de red/despliegue/scripts. Calendario actual aceptado expresamente, sin certificación normativa."
+  },
+  "manualFrontendEvidence": {
+    "status": "verified_legacy_mapping",
+    "radicado": "2600466700157",
+    "evidence": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/manual-radicado-2600466700157-revision-mapeo.json",
+    "sha256": "f51f64a1d880205d7d001a3082505a9da5124b182940c78c9cf9987381052f35",
+    "previousEvidence": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/manual-radicado-2600466700157.json"
+  },
+  "realTokenValidation": {
+    "status": "passed",
+    "cases": 4,
+    "checks": 47,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/03-autocomplete-token-2026-11-12T14-23-25-292Z.json",
+    "sha256": "455e9a1d8cd09a5ca5fcd96f8a120534f7af9a5bbdc1b9640dc8de3a60f4607a",
+    "testCommand": "$env:RUN_SCRUM496_REAL_TOKEN='1'; node Tools/e2e-agent/src/scrum496RealTokenRadicado.cjs",
+    "limits": "Solo API de consulta y cuatro búsquedas con datos existentes; no acredita navegador ni otros endpoints."
+  },
+  "realDueDateValidation": {
+    "status": "approved_by_user_with_accepted_calendar_configuration",
+    "technicalChecksStatus": "passed",
+    "cases": 6,
+    "checks": 64,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-fecha-limite-2026-11-12T14-30-10-101Z.json",
+    "sha256": "396075f6302376f8197574b9d312e4a4e59ec51fb96eff6879a5b5fd73a7829d",
+    "testCommand": "$env:RUN_SCRUM496_REAL_DUE_DATE='1'; node Tools/e2e-agent/src/scrum496RealFechaLimite.cjs",
+    "limits": "Se acepta el calendario local existente sin festivos activos de2026 y el resultado2026-11-26. La aceptación no acredita actualización del calendario ni corrección normativa.",
+    "originalExecutionStatus": "partial_calendar_configuration",
+    "acceptanceEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/04-Resultado-Consolidado.json",
+    "acceptanceEvidenceSha256": "68200e3ed49465466d2684e8047e8965f0c19fe0fd2a5c4e461b369bc2032881",
+    "calendarRemediation": {
+      "status": "waived_by_user",
+      "task": "REAL-04.2",
+      "executed": false,
+      "reason": "El usuario solicita dejar la configuración actual y aprobar la prueba."
+    }
+  },
+  "realActiveStateValidation": {
+    "status": "passed_combined_real_branches",
+    "technicalChecksStatus": "passed",
+    "requests": 3,
+    "checks": 34,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/05-estado-activo-2026-11-12T14-39-26-933Z.json",
+    "sha256": "3fbe71d39e0569ea6a66f5d6fca4d2297480b25f28a065f8bd1806c6d9c250dc",
+    "testCommand": "$env:RUN_SCRUM496_REAL_ACTIVE='1'; node Tools/e2e-agent/src/scrum496RealEstadoActivo.cjs",
+    "limits": "Ausencia y activo propio reales verificados. Interacción React/carga de archivos/IIS y activos ajenos simultáneos no certificados.",
+    "harnessScopeReview": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/05-Resultado-Consolidado.json",
+    "positiveEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-verificacion-registro-2026-11-12T16-00-24-393Z.json",
+    "positiveEvidenceSha256": "b271a929a2ab737589df82edc0cf5b5200de168d12ec0806ac7238181b5a6410"
+  },
+  "realPendingCounterValidation": {
+    "status": "passed",
+    "requests": 3,
+    "checks": 43,
+    "totalPendientes": 131,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/06-contador-pendientes-2026-11-12T14-45-43-994Z.json",
+    "sha256": "d65fc57d90d1fe958fefbc44c353fb88921c50fa745b191f93629b451f5a0c16",
+    "testCommand": "$env:RUN_SCRUM496_REAL_COUNTER='1'; node Tools/e2e-agent/src/scrum496RealContadorPendientes.cjs",
+    "harnessSha256": "e29ce08c4f23a94d36e026b12074daa8910a76dfc20de70838b1419ec59ce74f",
+    "limits": "Solo lectura del total positivo actual: no acredita aquí el delta+1 al enviar, -1 al tomar, la rama de cero pendientes, interacción React ni IIS. Las transiciones reales corresponden a REAL-10/REAL-11; la evidencia histórica controlada de7.7 se conserva separada."
+  },
+  "realPendingListGetValidation": {
+    "status": "passed",
+    "requests": 4,
+    "checks": 53,
+    "returnedRows": 131,
+    "total": 131,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/07-listado-pendientes-get-2026-11-12T14-53-37-307Z.json",
+    "sha256": "3de2515e2dbe56f087358a3bb5838a503f7f45c5819645004cea181de18382de",
+    "testCommand": "$env:RUN_SCRUM496_REAL_LIST_GET='1'; node Tools/e2e-agent/src/scrum496RealListaPendientesGet.cjs",
+    "harnessSha256": "79c17a792c936ea466bf74562750f1beecda3e7afba4e4e941e2e05d6bbe4685",
+    "limits": "Este resultado no certifica la interfaz React/IIS, rama vacía del usuario ni paginación/búsqueda POST. Los nombres personales y textos libres se contrastaron en memoria y se omitieron en la proyección de evidencia. El401 global no incluye certificación de correlación; las respuestas autenticadas sí se correlacionaron."
+  },
+  "realPendingListPostValidation": {
+    "status": "passed",
+    "authenticatedPostCases": 11,
+    "checks": 141,
+    "total": 131,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/08-listado-pendientes-post-2026-11-12T15-40-05-817Z.json",
+    "sha256": "b58145d994fa5d57f531982540a07f721c7619d26d556889c71c5df0145f1270",
+    "testCommand": "$env:RUN_SCRUM496_REAL_LIST_POST='1'; node Tools/e2e-agent/src/scrum496RealListaPendientesPost.cjs",
+    "harnessSha256": "4e3de95a0bbfdb71fc4d3146499d1ee93c051bf6d8c28a5959ab63067915a115",
+    "limits": "No se ejecutó navegador ni se certifica IIS, orden por todos los campos permitidos, búsquedas por nombres personales o transiciones de estado. Las filas se comparan incluyendo remitente/trámite en memoria, omitiendo esos textos del reporte; se conservan proyecciones seguras, hashes de respuestas, arnés, fuentes y mapper de petición React. La correlación del401 global anterior a MVC no se certifica; los11 POST autenticados sí se correlacionaron."
+  },
+  "realRegistrationValidation": {
+    "status": "passed",
+    "registrationPosts": 1,
+    "created": {
+      "idRadicado": 1050,
+      "idEstadoRadicado": 328,
+      "consecutivoRadicado": "2600466700158",
+      "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+      "state": {
+        "id_estado_radicado": 328,
+        "id_radicado": 1050,
+        "consecutivo_radicado": "2600466700158",
+        "estado": 0,
+        "id_usuario_radicado": 27,
+        "id_tarea_workflow": 1140,
+        "system_plantilla_radicado_id_Plantilla": 67,
+        "tipo_plantilla_radicado": 1,
+        "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+      },
+      "idTareaWorkflow": 1140
+    },
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-Resultado-Consolidado.json",
+    "sha256": "8f198b307cb80fc691354ef39d301cebe22a287954d9c9768d1717faf3e83c9a",
+    "initialEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-registro-entrante-2026-11-12T15-54-43-141Z.json",
+    "verificationEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-verificacion-registro-2026-11-12T16-00-24-393Z.json",
+    "verificationChecks": 40,
+    "limits": "Entidad de prueba conservada. Calendario2026 y prueba visual React pendientes. La ejecución directa API no certifica la UI/IIS ni carga de documentos; gabinete0 se conserva según configuración."
+  },
+  "realSendPendingValidation": {
+    "status": "passed",
+    "checks": 50,
+    "stateId": 328,
+    "radicado": "2600466700158",
+    "stateBefore": 0,
+    "stateAfter": 1,
+    "pendingBefore": 131,
+    "pendingAfter": 132,
+    "successfulTransitions": 1,
+    "deliberateRepeatRejected": true,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/10-enviar-pendiente-2026-11-12T16-08-56-607Z.json",
+    "sha256": "05792465317886daa339ec59129730ba5eb3291a5a8819b0bc58d1766644b590",
+    "testCommand": "$env:RUN_SCRUM496_REAL_SEND='1'; $env:RUN_SCRUM496_REAL_SEND_WRITE='1'; node Tools/e2e-agent/src/scrum496RealEnviarPendiente.cjs",
+    "harnessSha256": "7a6c5e93a631410a6b90ae3a775fd3a5f5c35c750e405acc45ec640ce1511996",
+    "limits": "No acredita rechazos de otros propietarios/plantillas, fallos de proveedor, carreras concurrentes ni interacción React/IIS con esta ejecución. No se ejecutó tomar ni se crearon radicados/tareas nuevos. Se conserva estado1 para REAL-11 y siguen pendientes calendario2026 y FE-REAL-02 visual."
+  },
+  "realTakePendingValidation": {
+    "status": "passed",
+    "checks": 54,
+    "stateId": 328,
+    "radicado": "2600466700158",
+    "stateBefore": 1,
+    "stateAfter": 0,
+    "pendingBefore": 132,
+    "pendingAfter": 131,
+    "idTareaWorkflow": 1140,
+    "workflowFueCreado": false,
+    "successfulTransitions": 1,
+    "deliberateRepeatRejected": true,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/11-tomar-pendiente-2026-11-12T16-15-21-540Z.json",
+    "sha256": "39c54009f6c876a5d8fdcd98c275181229bbdba6785975707c412e4bba0e858d",
+    "testCommand": "$env:RUN_SCRUM496_REAL_TAKE='1'; $env:RUN_SCRUM496_REAL_TAKE_WRITE='1'; node Tools/e2e-agent/src/scrum496RealTomarPendiente.cjs",
+    "harnessSha256": "ebba99fd1eb8b68fcca340080cb5098be27b6e4aca900ff4a15d5d1823042381",
+    "limits": "Se probó modalidad2 con tarea existente; no acredita provisión de tarea ausente, modalidad3, rechazos de otros propietarios, carreras concurrentes o fallos de proveedor. No certifica interfaz React/IIS. El POST conserva IdRutaWorkflowConfigurada9 y ruta efectiva nula en su contexto según contrato existente; GET estado-activo sí acreditó efectiva9 desde Workflow. El gabinete0 se conserva según configuración. Calendario2026 y FE-REAL-02 visual siguen pendientes. El registro de prueba queda activo0; no se ejecuta cierre ni limpieza."
+  },
+  "manualFrontendInteractionValidation": {
+    "status": "passed_manual_observed_cycle",
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/12-frontend-validacion-manual.json",
+    "sha256": "2e51bb6a0e91d9fe6ff1d05c1ee6ab4b31387455a833e7f4133c541ee6c23ca4",
+    "limits": [
+      "Los videos no muestran red/DevTools: no se certifica HAR, consola ni correlación entre esas interacciones y los reportes de API anteriores.",
+      "No se ejecutó un recorrido adicional cambiando a un segundo remitente ni todos los scripts o campos fuera de pantalla.",
+      "No se certifican alta desde UI, carga de archivos, IIS ni despliegue por estas grabaciones.",
+      "Regresión unitaria React previa:30 PASS/1 fallo de expectativa de mayúsculas en aria-label; sin cambio de frontend en SCRUM-496. Este resultado se conserva y no se transforma en PASS.",
+      "Videos originales conservados en Downloads, sin copiar material audiovisual con datos personales al repositorio; el manifiesto registra sus hashes y observaciones sanitizadas."
+    ]
+  },
+  "finalSourceIntegrityReview": {
+    "status": "passed",
+    "checks": 76,
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/revision-final-integridad.json",
+    "sha256": "ca26de9605426e619702b60f873f60c9ab219be973c18efd52ce1161445fe82a"
+  },
+  "finalCodeReadabilityVerification": {
+    "status": "passed",
+    "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/revision-final-legibilidad.json",
+    "sha256": "756553e3ae808477e3a04dd68df3dc2ad4dae742133cd118b4e2b470c873139b",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum496-cierre-leg-request.json -Verify",
+    "gitConfiguration": "safe.directory por ruta exacta mediante entorno de proceso; sin cambios globales."
+  },
+  "commitSha": "1b8828c4a40263d489c21530c87aa4fb1815cac9",
+  "reviewScope": "Commit coordinador indicado y cuatro commits satélite revisados, con equivalencia exacta de sus árboles a los merges. No anticipa resultado ni merge del CI final.",
+  "formattingObservations": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/Fuentes/REAL-02-arnes-inicial.cjs",
+      "finding": "Línea vacía adicional al final",
+      "disposition": "Se conserva fuente histórica exacta/hash."
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum496RealPlantillaStructure.cjs",
+      "finding": "Línea vacía adicional al final",
+      "disposition": "Se conserva arnés ejecutado/hash, sin cambio funcional."
+    }
+  ],
+  "publicationLocalPreflight": {
+    "status": "passed",
+    "gateMode": "required",
+    "evidence": ".tmp/scrum496-preflight-local.json",
+    "sha256": "cf2ce38178f2fc300764616bb020f8c43676feb498d0fd299fc37537d445c259",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-preflight-local.ps1",
+    "checks": [
+      "tasks_pre_publish",
+      "architecture_ERR_LEG_DOC_commit_findings"
+    ],
+    "limits": "Funciones reales extraídas de opsxj.ps1, sin dispatcher, Jira, GitHub ni publicación. No sustituye workspace guard ni preflight remoto completo.",
+    "referenceRefresh": "Tres DLL de referencia antiguas en worktrees se sustituyeron por las DLL ya probadas; hashes verificados antes/después, sin cambiar fuentes ni versionar binarios. Tras sincronizarlas pasa DOC con sourceDigest ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d.",
+    "previousFailure": "DOC_BEHAVIOR_REVIEW por referencias antiguas; resultado original preservado en Tools/jira-open/.opsxj/local-documentation/a4a8dbe4c53f2504217a.json."
+  },
+  "coordinatorImplementationCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "previousReviewedCoordinatorCommit": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "publicationPlanReview": {
+    "status": "passed",
+    "source": "sync.md / PR Composition Strategy",
+    "strategy": "multi_repo_compatible_sequence",
+    "root": "MiApp.Models",
+    "sequence": [
+      "MiApp.Models",
+      "MiApp.Repository",
+      "MiApp.Services",
+      "DocuArchi.Api",
+      "DocuArchiCore"
+    ],
+    "reason": "Metadatos revisados: contratos internos nuevos requieren dependencias de compilación/composición. Se conservan firmas HTTP, evidencia y cuatro commits productivos. Publicar raíces y esperar dependencias integradas; sin autorización implícita de merge."
+  },
+  "publicationProgress": {
+    "status": "all_satellite_prs_merged_coordinator_ci_pending",
+    "verifiedAtUtc": "2026-11-12T20:18:24.182503+00:00",
+    "published": [
+      {
+        "repo": "MiApp.Models",
+        "pr": 141,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+        "headSha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "status": "merged",
+        "mergeSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+        "mergedAtUtc": "2026-11-12T19:44:04Z",
+        "ci": {
+          "runId": 43291474471,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Repository",
+        "pr": 224,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+        "headSha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "status": "merged",
+        "mergeSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+        "mergedAtUtc": "2026-11-12T19:57:46Z",
+        "ci": {
+          "runId": 43294314801,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Services",
+        "pr": 334,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/334",
+        "headSha": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+        "status": "merged",
+        "mergeSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+        "mergedAtUtc": "2026-11-12T20:09:00Z",
+        "ci": {
+          "runId": 43295788842,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 260,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+        "headSha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "status": "merged",
+        "mergeSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+        "mergedAtUtc": "2026-11-12T20:15:20Z",
+        "ci": {
+          "runId": 43297676379,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "DocuArchiCore",
+        "pr": 771,
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/771",
+        "status": "final_ci_required",
+        "headAtCapture": "391bb5310d972df342c97bf61bd5edec7ed297dc"
+      }
+    ],
+    "fullPublicationComplete": true,
+    "allMergesComplete": false,
+    "remainingMerge": [
+      "DocuArchiCore"
+    ],
+    "manualWorkflowDispatch": false
+  },
+  "authorizedIntegrationProgress": {
+    "issueKey": "SCRUM-496",
+    "authorization": {
+      "source": "Usuario: autorizado",
+      "scope": "Publicar e integrar Models → Repository → Services → API → coordinador, solo con checks aprobados."
+    },
+    "entries": [
+      {
+        "repo": "MiApp.Models",
+        "pr": 141,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+        "headSha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "status": "merged",
+        "mergeSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+        "mergedAtUtc": "2026-11-12T19:44:04Z",
+        "ci": {
+          "runId": 43291474471,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Repository",
+        "pr": 224,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+        "headSha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+        "status": "merged",
+        "mergeSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+        "mergedAtUtc": "2026-11-12T19:57:46Z",
+        "ci": {
+          "runId": 43294314801,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "MiApp.Services",
+        "pr": 334,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/334",
+        "headSha": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+        "status": "merged",
+        "mergeSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+        "mergedAtUtc": "2026-11-12T20:09:00Z",
+        "ci": {
+          "runId": 43295788842,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 260,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+        "headSha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+        "status": "merged",
+        "mergeSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+        "mergedAtUtc": "2026-11-12T20:15:20Z",
+        "ci": {
+          "runId": 43297676379,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      }
+    ]
+  },
+  "finalValidationUnit": {
+    "status": "pending_final_ci_after_runner_path_fix",
+    "manifest": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/build-manifest.json",
+    "manifestSha256": "b10602a70d96c45b51ab0fda486f8413cee4cea2a1e51c8d8a9f0bf687486f6e",
+    "coordinatorFunctionalCommit": "b46fe108a78d46e0123993b6df4b7e0acac6c8af",
+    "treeEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/satellites-integrados.json",
+    "treeEvidenceSha256": "ddbf4f9bcacc1df09ce3f5717307230a944de0c7e08310ac0c3d919b42509398",
+    "firstFailureEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/ci-unidad-incorrecta-inicial.json",
+    "reason": "El workflow seleccionaba el manifiesto SCRUM-242 por ausencia del propio. Se declara la unidad real sin modificar ni desactivar validadores.",
+    "runnerCorrectionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/correccion-arranque-runner-node.json",
+    "runnerCorrectionEvidenceSha256": "9f25dd3895eb0ace728fff252d1f96f2a02e55fbb49fe30877e7b4c112c9163d"
+  },
+  "finalIntegrationLocalPreflight": {
+    "status": "passed",
+    "gateMode": "required",
+    "evidence": ".tmp/scrum496-final-unidad-preflight.json",
+    "sha256": "cb5146043615da706aaa85dd7f0614dfb2c65a183f54ced7a7b65f4ffbb8c232",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-final-unidad-preflight.ps1",
+    "scope": "Estado y composición PR válidos, tareas completas, ERR/LEG/DOC/commit/hallazgos del gate real. No sustituye CI remoto final."
+  },
+  "correctedNodeUnitLocalPreflight": {
+    "status": "passed",
+    "evidence": ".tmp/scrum496-node-final-preflight.json",
+    "sha256": "3581bc13bcb1220eb6b17309453325977e697c1eea22ee45a2072ce1efd5754c",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-node-final-preflight.ps1",
+    "limits": "Control local obligatorio; el CI remoto final sigue siendo necesario para integrar."
+  }
+}

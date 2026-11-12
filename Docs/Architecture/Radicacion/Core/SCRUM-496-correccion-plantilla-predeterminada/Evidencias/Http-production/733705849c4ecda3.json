@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:18:18.6218881Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "POST",
+  "route": "/api/radicacion/registrar-entrante",
+  "scenario": "timeout",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-813a3ccd46f249c8ac2c6671f6a01b9b",
+  "body": {
+    "success": false,
+    "message": "No se pudo encontrar la plantilla de radicaci\u00F3n por defecto. Por favor, contacte a su administrador.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-813a3ccd46f249c8ac2c6671f6a01b9b",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "PLANTILLA_CONSULTA_TIMEOUT",
+        "TechnicalDetail": "Se agot\u00F3 el tiempo de consulta de la configuraci\u00F3n de plantillas."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+        "Message": "No se pudo encontrar la plantilla de radicaci\u00F3n por defecto. Por favor, contacte a su administrador.",
+        "UserMessage": "No se pudo encontrar la plantilla de radicaci\u00F3n por defecto. Por favor, contacte a su administrador.",
+        "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-813a3ccd46f249c8ac2c6671f6a01b9b",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": true,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T16:58:27.6833278Z",
+  "scope": "selector_unit_tests_with_engine_and_transaction_doubles",
+  "result": "passed",
+  "name": "selector-unitarias",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "notExecuted": 0,
+  "trx": ".tmp/scrum496-baseline/selector-unitarias.trx",
+  "trxSha256": "32b3b54eaf3bc2fcc7e7623dad0a2f3b4486d48db53c6b5d41fca391962ace41",
+  "log": ".tmp/scrum496-baseline/selector-unitarias.log",
+  "logSha256": "75f4e72655d9931da66d4ff0afc18885f8329227ad020e9f51decd2d38b5a6c5",
+  "command": "dotnet test tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj --configuration Release -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --logger 'trx;LogFileName=selector-unitarias.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+  "sources": [
+    {
+      "path": "tests/PlantillaPredeterminadaDireccion.Tests/SelectorPlantillaPredeterminadaTests.cs",
+      "sha256": "19ef7f27e575e483433a4b48d7ebd774483ac0239b28332c30213d265e0cf18b"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Models/Models/Radicacion/PlantillaRadicado/DireccionPlantillaRadicacion.cs",
+      "sha256": "f80cb32be361a6e12c301b6f1c6df3d544caa772c0a1c15d8cc6679b151f885d"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "c663ebdd73a60c4c2400bf9bb4a4fe6903fc762fb81e9aac6bb090f44daf1779"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs",
+      "sha256": "6a1b4542f21cf8b40c42850dd8b3fbfd4581ba640a99c91ce7a093fa9dc69091"
+    }
+  ],
+  "limitations": [
+    "El motor y la transacción son dobles; no acredita Dapper/MySQL real, concurrencia, HTTP ni E2E.",
+    "No certifica ERR-01..08, LEG-01..08 ni DOC-01..08 completos."
+  ]
+}

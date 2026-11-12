@@ -105,7 +105,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
         var fx = PrepararFixtureExpediente(obligatorio, 3); var engine = new DapperCrudEngine(sql.Fabrica);
         var tipos = new TipoDocEntranteR(engine);
         fx.TipoDocEntranteRepo.Setup(r => r.SolicitaEstructuraTipoDoEntrante(302, "DA")).Returns(() => tipos.SolicitaEstructuraTipoDoEntrante(302, "DA"));
-        fx.PlantillaRepo.Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+        fx.PlantillaRepo.Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado> { success = true, data = new() { id_Plantilla = 100, Nombre_Plantilla_Radicado = "plantilla_prueba", Tipo_Plantilla = "PRUEBA" } });
         fx.RepositorioConDiagnostico = new RegistrarRadicacionEntranteRepository(sql.Fabrica);
         fx.RepositorioExpediente = new ExpedienteRepository(engine);

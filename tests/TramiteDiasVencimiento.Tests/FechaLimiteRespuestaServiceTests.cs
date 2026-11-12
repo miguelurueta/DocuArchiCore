@@ -20,7 +20,7 @@ public class FechaLimiteRespuestaServiceTests
         var feriadosRepo = new Mock<IListaDiasFeriadosTramiteRepository>();
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -82,7 +82,7 @@ public class FechaLimiteRespuestaServiceTests
         var feriadosRepo = new Mock<IListaDiasFeriadosTramiteRepository>();
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -129,7 +129,7 @@ public class FechaLimiteRespuestaServiceTests
         var fechaBase = new DateTime(2026, 7, 16);
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -194,7 +194,7 @@ public class FechaLimiteRespuestaServiceTests
 
         Assert.False(result.success);
         Assert.Contains(result.errors!.Cast<AppError>(), e => e.Field == "idTipoTramite" && e.Type == "Validation");
-        plantillaRepo.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
+        plantillaRepo.Verify(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync(It.IsAny<string>(), MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
         diasRepo.Verify(r => r.SolicitaTotalDiasVencimientoTramite(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
         feriadosRepo.Verify(r => r.SolicitaListaDiasFeriados(It.IsAny<string>()), Times.Never);
     }
@@ -207,7 +207,7 @@ public class FechaLimiteRespuestaServiceTests
         var feriadosRepo = new Mock<IListaDiasFeriadosTramiteRepository>();
 
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -255,7 +255,7 @@ public class FechaLimiteRespuestaServiceTests
     public async Task VencimientoUsaReglaLaboralConEntradasExplicitas(string inicio,int dias,string? feriado,string esperado)
     {
         var plantilla=new Mock<ISystemPlantillaRadicadoR>();
-        plantilla.Setup(r=>r.SolicitaEstructuraPlantillaRadicacionDefault("DA")).ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
+        plantilla.Setup(r=>r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>())).ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
         {success=true,data=new(){id_Plantilla=100,Nombre_Plantilla_Radicado="PRUEBA",Tipo_Plantilla="PRUEBA"}});
         var vencimiento=new Mock<ITotalDiasVencimientoTramiteRepository>();
         vencimiento.Setup(r=>r.SolicitaTotalDiasVencimientoTramite(100,200,"DA")).ReturnsAsync(new AppResponses<int>{success=true,data=dias});

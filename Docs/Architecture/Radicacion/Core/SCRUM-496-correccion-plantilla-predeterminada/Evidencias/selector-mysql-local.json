@@ -1,0 +1,104 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-11T18:12:56.572537+00:00",
+  "scope": "repository_selector_local_mysql_with_isolated_schemas",
+  "authorization": "Usuario autorizó utilizar la base local para pruebas el 2026-11-11.",
+  "result": "passed",
+  "environment": {
+    "provider": "MySQL 5.1.37-community",
+    "engine": "InnoDB",
+    "serverIsolation": "REPEATABLE-READ",
+    "fixtureCollation": "utf8_bin",
+    "dockerUsed": false,
+    "businessRowsCopied": 0,
+    "businessRowsModified": 0,
+    "cleanup": "Cada prueba eliminó los dos esquemas que creó; cualquier fallo de DROP haría fallar la prueba."
+  },
+  "command": "$env:SCRUM496_LOCAL_MYSQL='1'; $env:SCRUM496_LOCAL_API_ROOT='D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api'; dotnet test tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --logger 'trx;LogFileName=selector-mysql-local-v2.trx' --results-directory .tmp/scrum496-baseline --verbosity quiet",
+  "finalRun": {
+    "trx": {
+      "path": ".tmp/scrum496-baseline/selector-mysql-local-v2.trx",
+      "sha256": "65e89e1cc516f91caf857b1eb220811be43e4ac87a4308e01dfa49e8a99edb0c"
+    },
+    "log": {
+      "path": ".tmp/scrum496-baseline/selector-mysql-local-v2.log",
+      "sha256": "fb2db8dd6b1241d2c872efbeba728d685effcc31626f737f201c93fa0b4cea10"
+    },
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "previousFailedRun": {
+    "trx": {
+      "path": ".tmp/scrum496-baseline/selector-mysql-local.trx",
+      "sha256": "eac60c588d55c38a0ada2425cd0435acfd65535b4ced257ea3cd6a2f54ed396d"
+    },
+    "log": {
+      "path": ".tmp/scrum496-baseline/selector-mysql-local.log",
+      "sha256": "ed36dc0e0325d4b6fd37e1f2d967de05a8a9bb63b44d7e3181c88e580a8794e0"
+    },
+    "total": 22,
+    "passed": 17,
+    "failed": 5,
+    "skipped": 0,
+    "findings": [
+      "Faltaba AND en RawConditions: constructor SQL agrega la condición literalmente.",
+      "MySQL 5.1 no permite ajustar innodb_lock_wait_timeout por sesión: se reemplazó con observación del LOCK WAIT, sin modificar configuración global."
+    ]
+  },
+  "sources": [
+    {
+      "path": "tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj",
+      "sha256": "9db13550216cc5f6fa81a21091c8d512364bbbb26e7c05f56c300b03532c3611"
+    },
+    {
+      "path": "tests/PlantillaPredeterminadaDireccion.Tests/SelectorPlantillaPredeterminadaTests.cs",
+      "sha256": "af102fc377507abe0e719c2e55a23e63f77cefb9bba62fe5098ebe6a0526fe4d"
+    },
+    {
+      "path": "tests/PlantillaPredeterminadaDireccion.Tests/SelectorPlantillaMySqlLocalTests.cs",
+      "sha256": "13bad5aaca922b122b92bb8a1a6fca81d3cfa4ca23bbcdf1c1887f549185d2e6"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Models/Models/Radicacion/PlantillaRadicado/DireccionPlantillaRadicacion.cs",
+      "sha256": "f80cb32be361a6e12c301b6f1c6df3d544caa772c0a1c15d8cc6679b151f885d"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "c663ebdd73a60c4c2400bf9bb4a4fe6903fc762fb81e9aac6bb090f44daf1779"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs",
+      "sha256": "922058cfaef916f8a5951225e67b4d57bfdd00a25dd5cadeec9a717443c92c08"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs",
+      "sha256": "3e6f2167a420be44ef470e5cf35ac2fb21980c059d8972243a78d64b2a16b59d"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "ac1e773c60a27543fe3bbecbb25d7115b0464a4ae08a6e95401a4410fb99b4c7"
+    },
+    {
+      "path": ".tmp/scrum496-workspaces/MiApp.Repository/Repositorio/DataAccess/DbConnectionFactory.cs",
+      "sha256": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb"
+    }
+  ],
+  "providerInspection": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/proveedor-local.json",
+    "sha256": "933ea570fb2a519c32fb0e4b5a0dbe6d046cf7768cbe78845059217bbf89bd10"
+  },
+  "observations": [
+    "17 casos unitarios y cinco métodos con MySQL real; ocho configuraciones inválidas dentro de uno de esos métodos.",
+    "Alias DA y OTRA son sintéticos, cada uno con su propia base; no representan dos sesiones JWT.",
+    "No se registra SHOW ENGINE INNODB STATUS; solo se verifica en memoria el bloqueo del thread competidor.",
+    "La lectura histórica por ID recupera la inactiva sin modificar su implementación."
+  ],
+  "limitations": [
+    "No prueba once pares HTTP, autenticación, logs Production ni E2E.",
+    "No prueba transacción completa del alta ni competencia por activo o compensación Workflow.",
+    "No acredita otros motores o esquemas/índices distintos.",
+    "No constituye aprobación completa ERR/LEG/DOC ni publicación."
+  ]
+}

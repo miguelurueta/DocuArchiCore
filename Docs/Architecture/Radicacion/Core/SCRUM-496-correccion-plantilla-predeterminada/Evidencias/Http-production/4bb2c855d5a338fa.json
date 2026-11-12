@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:18:07.7509273Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "GET",
+  "route": "/api/PlantillaRadicado/plantilla-default",
+  "scenario": "desconocido",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-6c0eb5a8912744d6bcfad0b127138f6d",
+  "body": {
+    "success": false,
+    "message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "RequestId": "scrum496-6c0eb5a8912744d6bcfad0b127138f6d",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "PLANTILLA_CONSULTA_SIN_CAUSA_TECNICA",
+        "TechnicalDetail": "No fue posible consultar la configuraci\u00F3n; no hay una causa t\u00E9cnica disponible."
+      }
+    },
+    "errors": [
+      {
+        "Type": "NotFound",
+        "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+        "Message": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "UserMessage": "No se pudo encontrar la plantilla de radicacion por defecto.",
+        "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "MetaStatus": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "DurationMs": 0,
+      "RequestId": "scrum496-6c0eb5a8912744d6bcfad0b127138f6d",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": true,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

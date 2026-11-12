@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "startedAtUtc": "2026-11-12T11:18:48.853611+00:00",
+  "completedAtUtc": "2026-11-12T11:21:56.833692+00:00",
+  "result": "passed",
+  "scope": "same_13_focal_classes_as_previous_regression",
+  "commandArguments": [
+    "dotnet",
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--configuration",
+    "Release",
+    "--no-restore",
+    "-p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces",
+    "--filter",
+    "FullyQualifiedName~TramiteDiasVencimiento.Tests.EnviarRadicadoPendienteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.ListaRadicadosPendientesServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.PlantillaRadicacionControllerTokenRadicadoContractTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.PlantillaRadicacionDefaultServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionControllerContractTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionPendientesContadorServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.SolicitaAutoCompleteTokenRadicadoServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.TomarSharedDiagnosticTests",
+    "--logger",
+    "trx;LogFileName=regresion-consumidores-final.trx",
+    "--results-directory",
+    ".tmp/scrum496-baseline",
+    "--verbosity",
+    "quiet"
+  ],
+  "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Release --no-restore -p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces --filter FullyQualifiedName~TramiteDiasVencimiento.Tests.EnviarRadicadoPendienteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.FechaLimiteRespuestaServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.ListaRadicadosPendientesServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.PlantillaRadicacionControllerTokenRadicadoContractTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.PlantillaRadicacionDefaultServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionControllerContractTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionPendienteEstadoActivoServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RadicacionPendientesContadorServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.SolicitaAutoCompleteTokenRadicadoServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.TomarRadicadoPendienteServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.TomarSharedDiagnosticTests --logger trx;LogFileName=regresion-consumidores-final.trx --results-directory .tmp/scrum496-baseline --verbosity quiet",
+  "exitCode": 0,
+  "outcomes": {
+    "Passed": 313,
+    "NotExecuted": 13
+  },
+  "counters": {
+    "total": "326",
+    "executed": "313",
+    "passed": "313",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "trx": {
+    "path": ".tmp/scrum496-baseline/regresion-consumidores-final.trx",
+    "sha256": "2c417d2efaf16dc72df567a246e915ba725369a70c0de5631b43d896779ac2f0"
+  },
+  "log": {
+    "path": ".tmp/scrum496-baseline/regresion-consumidores-final.log",
+    "sha256": "52c5be7469c1a746076563a19442577296bbb173145e22de6b19da9a25461b5a"
+  },
+  "skippedAreNotPassed": true
+}

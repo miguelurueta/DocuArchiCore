@@ -1,0 +1,13 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-02",
+  "kind": "static_root_cause_review",
+  "repo": "MiApp.Services",
+  "path": "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs",
+  "baseCommit": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+  "currentCommit": "9a582e08656741ae9210ae9ad8ca81f573fb4973",
+  "helperUnchangedFromBaseline": true,
+  "helperSha256": "285b0413d5bcdaf77183823af3f9f733a135063bfd87cd894c018107428baffb",
+  "observation": "La comparación de Campo_Destino_Plan_Radic con script.Campo_Plantilla descarta IDENTIFICACION_REMITENTE cuando el origen es REMITENTE_COR. El helper conserva esa condición desde el commit base.",
+  "sourceLine": 877
+}

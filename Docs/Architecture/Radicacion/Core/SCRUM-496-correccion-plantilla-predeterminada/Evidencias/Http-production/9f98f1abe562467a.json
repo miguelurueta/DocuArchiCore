@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:17:46.1238063Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "POST",
+  "route": "/api/radicacion/pendientes/99/tomar",
+  "scenario": "resultado-numerico",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-0e0992e94c6c4141919ff3c8ecda98f2",
+  "body": {
+    "success": false,
+    "message": "No fue posible validar la plantilla de radicacion.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-0e0992e94c6c4141919ff3c8ecda98f2",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "RESULTADO_731",
+        "TechnicalDetail": "El proveedor inform\u00F3 un fallo al consultar la configuraci\u00F3n de plantillas."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+        "Message": "No fue posible validar la plantilla de radicacion.",
+        "UserMessage": "No fue posible validar la plantilla de radicacion.",
+        "Field": "plantilla"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "RADICACION_TOMAR_PENDIENTE_VALIDATION",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-0e0992e94c6c4141919ff3c8ecda98f2",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

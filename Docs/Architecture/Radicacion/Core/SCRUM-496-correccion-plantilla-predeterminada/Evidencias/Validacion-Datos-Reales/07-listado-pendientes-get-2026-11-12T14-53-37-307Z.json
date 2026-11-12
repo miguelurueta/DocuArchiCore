@@ -1,0 +1,3405 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-07",
+  "startedAtUtc": "2026-11-12T14:53:37.308Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "GET",
+    "route": "/api/tramite/tramites/apListaRadicadosPendientes"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "REAL_PENDING_ROWS_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "INDEPENDENT_ROWS_METADATA_AND_COUNT_AGREE",
+      "passed": true
+    },
+    {
+      "name": "AUTHORIZATION_REQUIRED_HTTP401",
+      "passed": true
+    },
+    {
+      "name": "complete_get_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "LIST_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DYNAMIC_TABLE_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "GET_RETURNS_COMPLETE_COLLECTION",
+      "passed": true
+    },
+    {
+      "name": "ALL_ROW_VALUE_FIELDS_PRESENT",
+      "passed": true
+    },
+    {
+      "name": "ROW_IDENTITY_NUMERIC_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "ORDERED_STATE_IDS_MATCH_INDEPENDENT_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "STATE_IDS_UNIQUE",
+      "passed": true
+    },
+    {
+      "name": "NO_OTHER_OWNER_TEMPLATE_OR_STATE_ROWS",
+      "passed": true
+    },
+    {
+      "name": "ALL_ROW_FIELDS_MATCH_DATABASE_WITHOUT_RECORDING_PERSONAL_TEXT",
+      "passed": true
+    },
+    {
+      "name": "COMPATIBLE_ROW_ALIASES_MATCH",
+      "passed": true
+    },
+    {
+      "name": "GET_METADATA_TOTAL_MATCHES_DATABASE",
+      "passed": true
+    },
+    {
+      "name": "LEGACY_GET_METADATA_SINGLE_COMPLETE_PAGE",
+      "passed": true
+    },
+    {
+      "name": "LEGACY_GET_DESCENDING_SORT_METADATA",
+      "passed": true
+    },
+    {
+      "name": "FIXED_COLUMNS_AND_ACTION_COLUMN_PRESENT",
+      "passed": true
+    },
+    {
+      "name": "COLUMN_ALIASES_NORMALIZED",
+      "passed": true
+    },
+    {
+      "name": "IDENTITY_COLUMNS_HIDDEN_BUT_PRESERVED",
+      "passed": true
+    },
+    {
+      "name": "ACTION_COLUMN_RENDERING_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "ASSIGNMENT_ACTION_IS_CLIENT_EVENT",
+      "passed": true
+    },
+    {
+      "name": "ASSIGNMENT_PAYLOAD_USES_STATE_TASK_AND_CONSECUTIVE",
+      "passed": true
+    },
+    {
+      "name": "REFERENCE_NONPENDING_RADICADO_NOT_LISTED",
+      "passed": true
+    },
+    {
+      "name": "counter_consistency_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "CURRENT_COUNTER_EQUALS_LIST_TOTAL",
+      "passed": true
+    },
+    {
+      "name": "repeat_get_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "REPEATED_GET_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "REPEATED_GET_COMPLETE_TABLE_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_AND_ACTOR_CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "ALL_STATE_METADATA_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_ROWS_AND_PENDING_COUNT_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEQUENCES_DOCUMENT_COUNT_REFERENCE_STATE_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealListaPendientesGet.cjs",
+    "sha256": "79c17a792c936ea466bf74562750f1beecda3e7afba4e4e941e2e05d6bbe4685"
+  },
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:38094"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT DATABASE() AS BaseDeDatos,VERSION() AS VersionMotor",
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int=141",
+      "SELECT id_estado_radicado,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla FROM ra_rad_estados_modulo_radicacion ORDER BY id_estado_radicado",
+      "SELECT s.id_estado_radicado,s.consecutivo_radicado,s.remitente,COALESCE(t.Descripcion_Doc,'') AS tramite,DATE(s.fecha_registro) AS fecha_registro,COALESCE(s.id_tarea_workflow,0) AS id_tarea_workflow FROM ra_rad_estados_modulo_radicacion s LEFT JOIN tipo_doc_entrante t ON t.id_Tipo_Doc_Entrante=s.tipo_doc_entrante_id_Tipo_Doc_Entrante WHERE s.estado=1 AND s.id_usuario_radicado=27 AND s.system_plantilla_radicado_id_Plantilla=67 ORDER BY s.id_estado_radicado ASC",
+      "SELECT COUNT(*) AS TotalPendientes FROM ra_rad_estados_modulo_radicacion WHERE estado=1 AND id_usuario_radicado=27 AND system_plantilla_radicado_id_Plantilla=67",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documentos FROM RAD_GESTION",
+      "SELECT id_estado_radicado,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla FROM ra_rad_estados_modulo_radicacion WHERE consecutivo_radicado='2600466700157' ORDER BY id_estado_radicado"
+    ],
+    "actor": {
+      "id_Remit_Dest_Int": 141,
+      "Relacion_Id_Usuario_Radicacion": 27
+    },
+    "referenceDocumentStates": [
+      {
+        "id_estado_radicado": 327,
+        "estado": 2,
+        "id_usuario_radicado": 27,
+        "system_plantilla_radicado_id_Plantilla": 67
+      }
+    ],
+    "allStateMetadataSha256": "797adec0585dc0989f2498aa7c0ca43ac8b56bf441e64c6eb24d62d0c20d4e17",
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    },
+    "after": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    }
+  },
+  "expected": {
+    "total": 131,
+    "orderedStateIds": [
+      321,
+      319,
+      318,
+      317,
+      315,
+      314,
+      313,
+      312,
+      310,
+      309,
+      308,
+      307,
+      302,
+      290,
+      289,
+      287,
+      285,
+      284,
+      282,
+      280,
+      279,
+      278,
+      277,
+      276,
+      275,
+      274,
+      273,
+      272,
+      271,
+      270,
+      269,
+      268,
+      267,
+      266,
+      265,
+      264,
+      263,
+      262,
+      261,
+      260,
+      259,
+      258,
+      257,
+      256,
+      255,
+      254,
+      225,
+      224,
+      223,
+      221,
+      220,
+      219,
+      218,
+      217,
+      216,
+      215,
+      214,
+      213,
+      212,
+      211,
+      210,
+      209,
+      208,
+      207,
+      206,
+      205,
+      199,
+      198,
+      197,
+      196,
+      195,
+      194,
+      193,
+      192,
+      191,
+      190,
+      189,
+      188,
+      187,
+      186,
+      185,
+      184,
+      183,
+      182,
+      181,
+      180,
+      176,
+      165,
+      160,
+      159,
+      157,
+      156,
+      152,
+      148,
+      147,
+      146,
+      144,
+      143,
+      118,
+      115,
+      109,
+      95,
+      80,
+      69,
+      68,
+      67,
+      66,
+      65,
+      64,
+      63,
+      62,
+      61,
+      60,
+      59,
+      58,
+      53,
+      47,
+      46,
+      45,
+      44,
+      27,
+      26,
+      25,
+      24,
+      23,
+      17,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "selection": {
+      "ownerRadicadorId": 27,
+      "templateId": 67,
+      "state": 1
+    },
+    "excluded": {
+      "otherOwnerPending": 4,
+      "ownPendingOtherTemplate": 3,
+      "ownOtherStatuses": 150
+    },
+    "contract": "GET sin argumentos devuelve toda la colección, ID de estado descendente; paginación/búsqueda server-side corresponden al POST de REAL-08."
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/Tramite/TramiteController.cs": "f364ed143149858a5a0ade51290c06da061cba192694177c32789e956cf898b2",
+    "MiApp.Services/Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs": "bd84d18e29ec7aa125e19755f514a99565a2406410ab1dba7375c5caf346019a",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/ListaRadicadosPendientesRepository.cs": "02fed951ab8373bad67ffca11b855f97b1612df20db9dbdfd4ed1e070402ad67",
+    "MiApp.Services/Service/UI/MuiTable/DynamicUiTableService.cs": "2a3dc7b900c614323195c19a43f3a907be9036aff7f4eec348d9d2b0d02bd1b7",
+    "MiApp.Services/Service/Mapping/Radicacion/Tramite/ListaRadicadosPendientesMapping.cs": "2e37f2c14ef26e14c91b673ea5f00d4408f5b3d4c995a77bc64a5964752df844",
+    "MiApp.DTOs/DTOs/Radicacion/Tramite/ListaRadicadosPendientesDto.cs": "363c9b3aea7fa8dd1e6e869e4c3fe04403a3500088d2950131ca23968503cf03",
+    "MiApp.DTOs/DTOs/UI/MuiTable/DynamicUiTableDtos.cs": "51ed13f1672c3d837c62c5956a1417654da9a2aa4df4e4b8c14d9f24833f87d5"
+  },
+  "requests": [
+    {
+      "name": "unauthenticated",
+      "authenticated": false,
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "http": {
+        "status": 401,
+        "durationMs": 11,
+        "requestId": null,
+        "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "bodyProjection": null
+      }
+    },
+    {
+      "name": "complete_get",
+      "authenticated": true,
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "http": {
+        "status": 200,
+        "durationMs": 114,
+        "requestId": "scrum496-real-07-complete_get-e24fef42bf32",
+        "responseSha256": "5b8bafb21317b1099e1c9299a179ec1a7933ec4eb451a2149e1fd0c48a7ba7d1",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "TableId": "lista-radicados-pendientes",
+            "Pagination": {
+              "Page": 1,
+              "PageSize": 131,
+              "Total": 131
+            },
+            "Sorting": {
+              "SortField": "id_estado_radicado",
+              "SortDir": "desc"
+            },
+            "Columns": [
+              {
+                "Key": "id_estado_radicado",
+                "ColumnName": "id_estado_radicado",
+                "DataIndex": "id_estado_radicado",
+                "Field": "id_estado_radicado",
+                "Visible": false,
+                "RenderType": "hidden",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "id_tarea_workflow",
+                "ColumnName": "id_tarea_workflow",
+                "DataIndex": "id_tarea_workflow",
+                "Field": "id_tarea_workflow",
+                "Visible": false,
+                "RenderType": "hidden",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "consecutivo_radicado",
+                "ColumnName": "consecutivo_radicado",
+                "DataIndex": "consecutivo_radicado",
+                "Field": "consecutivo_radicado",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "remitente",
+                "ColumnName": "remitente",
+                "DataIndex": "remitente",
+                "Field": "remitente",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "tramite",
+                "ColumnName": "tramite",
+                "DataIndex": "tramite",
+                "Field": "tramite",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "fecha_registro",
+                "ColumnName": "fecha_registro",
+                "DataIndex": "fecha_registro",
+                "Field": "fecha_registro",
+                "Visible": true,
+                "RenderType": "grid_date",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "actions",
+                "ColumnName": "actions",
+                "DataIndex": "actions",
+                "Field": "actions",
+                "Visible": true,
+                "RenderType": "custom",
+                "IsActionColumn": true
+              }
+            ],
+            "Rows": [
+              {
+                "id_estado_radicado": 321,
+                "consecutivo_radicado": "2600496700150",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1134
+              },
+              {
+                "id_estado_radicado": 319,
+                "consecutivo_radicado": "2600466700148",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1132
+              },
+              {
+                "id_estado_radicado": 318,
+                "consecutivo_radicado": "2600466700147",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1131
+              },
+              {
+                "id_estado_radicado": 317,
+                "consecutivo_radicado": "2600466700146",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1130
+              },
+              {
+                "id_estado_radicado": 315,
+                "consecutivo_radicado": "2600496700144",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1128
+              },
+              {
+                "id_estado_radicado": 314,
+                "consecutivo_radicado": "2600466700143",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1127
+              },
+              {
+                "id_estado_radicado": 313,
+                "consecutivo_radicado": "2600456700141",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 312,
+                "consecutivo_radicado": "2600456700140",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1125
+              },
+              {
+                "id_estado_radicado": 310,
+                "consecutivo_radicado": "2600456700138",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1123
+              },
+              {
+                "id_estado_radicado": 309,
+                "consecutivo_radicado": "2600456700137",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1122
+              },
+              {
+                "id_estado_radicado": 308,
+                "consecutivo_radicado": "2600456700136",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1121
+              },
+              {
+                "id_estado_radicado": 307,
+                "consecutivo_radicado": "2600456700135",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1120
+              },
+              {
+                "id_estado_radicado": 302,
+                "consecutivo_radicado": "2600466700130",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1116
+              },
+              {
+                "id_estado_radicado": 290,
+                "consecutivo_radicado": "2600496700117",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1104
+              },
+              {
+                "id_estado_radicado": 289,
+                "consecutivo_radicado": "2600576700116",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1103
+              },
+              {
+                "id_estado_radicado": 287,
+                "consecutivo_radicado": "2600456700113",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 285,
+                "consecutivo_radicado": "2600456700111",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 284,
+                "consecutivo_radicado": "2600456700110",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 282,
+                "consecutivo_radicado": "2600466700108",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1099
+              },
+              {
+                "id_estado_radicado": 280,
+                "consecutivo_radicado": "2600466700106",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1097
+              },
+              {
+                "id_estado_radicado": 279,
+                "consecutivo_radicado": "2600496700105",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1096
+              },
+              {
+                "id_estado_radicado": 278,
+                "consecutivo_radicado": "2600496700104",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1095
+              },
+              {
+                "id_estado_radicado": 277,
+                "consecutivo_radicado": "2600456700103",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1094
+              },
+              {
+                "id_estado_radicado": 276,
+                "consecutivo_radicado": "2600456700102",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1093
+              },
+              {
+                "id_estado_radicado": 275,
+                "consecutivo_radicado": "2600456700101",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1092
+              },
+              {
+                "id_estado_radicado": 274,
+                "consecutivo_radicado": "2600456700100",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1091
+              },
+              {
+                "id_estado_radicado": 273,
+                "consecutivo_radicado": "2600456700099",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1090
+              },
+              {
+                "id_estado_radicado": 272,
+                "consecutivo_radicado": "2600456700098",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1088
+              },
+              {
+                "id_estado_radicado": 271,
+                "consecutivo_radicado": "2600496700096",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 270,
+                "consecutivo_radicado": "2600496700095",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 269,
+                "consecutivo_radicado": "2600496700094",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 268,
+                "consecutivo_radicado": "2600496700093",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 267,
+                "consecutivo_radicado": "2600576700092",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 266,
+                "consecutivo_radicado": "2600576700091",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 265,
+                "consecutivo_radicado": "2600576700090",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 264,
+                "consecutivo_radicado": "2600576700089",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 263,
+                "consecutivo_radicado": "2600576700088",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 262,
+                "consecutivo_radicado": "2600576700087",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 261,
+                "consecutivo_radicado": "2600576700086",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 260,
+                "consecutivo_radicado": "2600576700085",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 259,
+                "consecutivo_radicado": "2600576700084",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 258,
+                "consecutivo_radicado": "2600576700083",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 257,
+                "consecutivo_radicado": "2600576700082",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 256,
+                "consecutivo_radicado": "2600576700081",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 1089
+              },
+              {
+                "id_estado_radicado": 255,
+                "consecutivo_radicado": "2600466700080",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 1071
+              },
+              {
+                "id_estado_radicado": 254,
+                "consecutivo_radicado": "2600466700079",
+                "fecha_registro": "2026-10-21",
+                "id_tarea_workflow": 1070
+              },
+              {
+                "id_estado_radicado": 225,
+                "consecutivo_radicado": "2600506700066",
+                "fecha_registro": "2026-09-30",
+                "id_tarea_workflow": 978
+              },
+              {
+                "id_estado_radicado": 224,
+                "consecutivo_radicado": "2600466700065",
+                "fecha_registro": "2026-09-15",
+                "id_tarea_workflow": 969
+              },
+              {
+                "id_estado_radicado": 223,
+                "consecutivo_radicado": "2600466700064",
+                "fecha_registro": "2026-08-11",
+                "id_tarea_workflow": 968
+              },
+              {
+                "id_estado_radicado": 221,
+                "consecutivo_radicado": "2600466700062",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 966
+              },
+              {
+                "id_estado_radicado": 220,
+                "consecutivo_radicado": "2600466700061",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 965
+              },
+              {
+                "id_estado_radicado": 219,
+                "consecutivo_radicado": "2600466700060",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 964
+              },
+              {
+                "id_estado_radicado": 218,
+                "consecutivo_radicado": "2600466700059",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 963
+              },
+              {
+                "id_estado_radicado": 217,
+                "consecutivo_radicado": "2600466700058",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 962
+              },
+              {
+                "id_estado_radicado": 216,
+                "consecutivo_radicado": "2600466700057",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 961
+              },
+              {
+                "id_estado_radicado": 215,
+                "consecutivo_radicado": "2600466700056",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 960
+              },
+              {
+                "id_estado_radicado": 214,
+                "consecutivo_radicado": "2600576700055",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 959
+              },
+              {
+                "id_estado_radicado": 213,
+                "consecutivo_radicado": "2600576700054",
+                "fecha_registro": "2026-07-15",
+                "id_tarea_workflow": 958
+              },
+              {
+                "id_estado_radicado": 212,
+                "consecutivo_radicado": "2600466700053",
+                "fecha_registro": "2026-07-15",
+                "id_tarea_workflow": 957
+              },
+              {
+                "id_estado_radicado": 211,
+                "consecutivo_radicado": "2600456700052",
+                "fecha_registro": "2026-07-14",
+                "id_tarea_workflow": 956
+              },
+              {
+                "id_estado_radicado": 210,
+                "consecutivo_radicado": "2600456700051",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 955
+              },
+              {
+                "id_estado_radicado": 209,
+                "consecutivo_radicado": "2600456700050",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 954
+              },
+              {
+                "id_estado_radicado": 208,
+                "consecutivo_radicado": "2600456700049",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 953
+              },
+              {
+                "id_estado_radicado": 207,
+                "consecutivo_radicado": "2600456700048",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 206,
+                "consecutivo_radicado": "2600456700047",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 205,
+                "consecutivo_radicado": "2600456700046",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 199,
+                "consecutivo_radicado": "2600466700015",
+                "fecha_registro": "2026-03-30",
+                "id_tarea_workflow": 941
+              },
+              {
+                "id_estado_radicado": 198,
+                "consecutivo_radicado": "2600466700014",
+                "fecha_registro": "2026-03-10",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 197,
+                "consecutivo_radicado": "2600466700013",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 945
+              },
+              {
+                "id_estado_radicado": 196,
+                "consecutivo_radicado": "2600466700012",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 949
+              },
+              {
+                "id_estado_radicado": 195,
+                "consecutivo_radicado": "2600466700011",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 950
+              },
+              {
+                "id_estado_radicado": 194,
+                "consecutivo_radicado": "2600466700010",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 193,
+                "consecutivo_radicado": "2600466700009",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 946
+              },
+              {
+                "id_estado_radicado": 192,
+                "consecutivo_radicado": "2600466700008",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 191,
+                "consecutivo_radicado": "2600466700007",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 947
+              },
+              {
+                "id_estado_radicado": 190,
+                "consecutivo_radicado": "2600466700006",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 948
+              },
+              {
+                "id_estado_radicado": 189,
+                "consecutivo_radicado": "2600466700005",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 188,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 187,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 186,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 185,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 184,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 183,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 182,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 181,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 180,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-06",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 176,
+                "consecutivo_radicado": "2500576700039",
+                "fecha_registro": "2025-05-19",
+                "id_tarea_workflow": 937
+              },
+              {
+                "id_estado_radicado": 165,
+                "consecutivo_radicado": "2500466700025",
+                "fecha_registro": "2025-02-25",
+                "id_tarea_workflow": 925
+              },
+              {
+                "id_estado_radicado": 160,
+                "consecutivo_radicado": "2500576700018",
+                "fecha_registro": "2025-02-16",
+                "id_tarea_workflow": 919
+              },
+              {
+                "id_estado_radicado": 159,
+                "consecutivo_radicado": "2500576700017",
+                "fecha_registro": "2025-02-16",
+                "id_tarea_workflow": 918
+              },
+              {
+                "id_estado_radicado": 157,
+                "consecutivo_radicado": "2500576700015",
+                "fecha_registro": "2025-02-15",
+                "id_tarea_workflow": 916
+              },
+              {
+                "id_estado_radicado": 156,
+                "consecutivo_radicado": "2500576700014",
+                "fecha_registro": "2025-02-14",
+                "id_tarea_workflow": 915
+              },
+              {
+                "id_estado_radicado": 152,
+                "consecutivo_radicado": "2500576700010",
+                "fecha_registro": "2025-01-27",
+                "id_tarea_workflow": 911
+              },
+              {
+                "id_estado_radicado": 148,
+                "consecutivo_radicado": "2500576700006",
+                "fecha_registro": "2025-01-24",
+                "id_tarea_workflow": 906
+              },
+              {
+                "id_estado_radicado": 147,
+                "consecutivo_radicado": "2500466700005",
+                "fecha_registro": "2025-01-23",
+                "id_tarea_workflow": 905
+              },
+              {
+                "id_estado_radicado": 146,
+                "consecutivo_radicado": "2500466700004",
+                "fecha_registro": "2025-01-23",
+                "id_tarea_workflow": 904
+              },
+              {
+                "id_estado_radicado": 144,
+                "consecutivo_radicado": "2500576700002",
+                "fecha_registro": "2025-01-12",
+                "id_tarea_workflow": 902
+              },
+              {
+                "id_estado_radicado": 143,
+                "consecutivo_radicado": "2500576700001",
+                "fecha_registro": "2025-01-10",
+                "id_tarea_workflow": 901
+              },
+              {
+                "id_estado_radicado": 118,
+                "consecutivo_radicado": "2400466700006",
+                "fecha_registro": "2024-02-22",
+                "id_tarea_workflow": 876
+              },
+              {
+                "id_estado_radicado": 115,
+                "consecutivo_radicado": "2300466700053",
+                "fecha_registro": "2023-11-15",
+                "id_tarea_workflow": 871
+              },
+              {
+                "id_estado_radicado": 109,
+                "consecutivo_radicado": "2300466700045",
+                "fecha_registro": "2023-10-03",
+                "id_tarea_workflow": 864
+              },
+              {
+                "id_estado_radicado": 95,
+                "consecutivo_radicado": "2200496700123",
+                "fecha_registro": "2022-12-25",
+                "id_tarea_workflow": 831
+              },
+              {
+                "id_estado_radicado": 80,
+                "consecutivo_radicado": "2200466700099",
+                "fecha_registro": "2022-10-24",
+                "id_tarea_workflow": 812
+              },
+              {
+                "id_estado_radicado": 69,
+                "consecutivo_radicado": "2200446700069",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 811
+              },
+              {
+                "id_estado_radicado": 68,
+                "consecutivo_radicado": "2200446700068",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 67,
+                "consecutivo_radicado": "2200446700067",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 66,
+                "consecutivo_radicado": "2200496700066",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 65,
+                "consecutivo_radicado": "2200496700065",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 64,
+                "consecutivo_radicado": "2200496700064",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 63,
+                "consecutivo_radicado": "2200446700063",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 62,
+                "consecutivo_radicado": "2200486700062",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 61,
+                "consecutivo_radicado": "2200486700061",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 60,
+                "consecutivo_radicado": "2200446700060",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 59,
+                "consecutivo_radicado": "2200446700059",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 909
+              },
+              {
+                "id_estado_radicado": 58,
+                "consecutivo_radicado": "2200496700058",
+                "fecha_registro": "2022-09-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 53,
+                "consecutivo_radicado": "2200466700050",
+                "fecha_registro": "2022-08-13",
+                "id_tarea_workflow": 771
+              },
+              {
+                "id_estado_radicado": 47,
+                "consecutivo_radicado": "2100466700050",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 737
+              },
+              {
+                "id_estado_radicado": 46,
+                "consecutivo_radicado": "2100466700049",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 736
+              },
+              {
+                "id_estado_radicado": 45,
+                "consecutivo_radicado": "2100456700048",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 735
+              },
+              {
+                "id_estado_radicado": 44,
+                "consecutivo_radicado": "2100466700047",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 734
+              },
+              {
+                "id_estado_radicado": 27,
+                "consecutivo_radicado": "2000496703335",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 690
+              },
+              {
+                "id_estado_radicado": 26,
+                "consecutivo_radicado": "2000496703334",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 688
+              },
+              {
+                "id_estado_radicado": 25,
+                "consecutivo_radicado": "2000496703333",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 687
+              },
+              {
+                "id_estado_radicado": 24,
+                "consecutivo_radicado": "2000496703332",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 689
+              },
+              {
+                "id_estado_radicado": 23,
+                "consecutivo_radicado": "2000496703331",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 686
+              },
+              {
+                "id_estado_radicado": 17,
+                "consecutivo_radicado": "2000466703323",
+                "fecha_registro": "2020-09-24",
+                "id_tarea_workflow": 679
+              },
+              {
+                "id_estado_radicado": 5,
+                "consecutivo_radicado": "2000466703311",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 668
+              },
+              {
+                "id_estado_radicado": 4,
+                "consecutivo_radicado": "2000466703310",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 669
+              },
+              {
+                "id_estado_radicado": 3,
+                "consecutivo_radicado": "2000466703309",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 2,
+                "consecutivo_radicado": "2000466703308",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 671
+              },
+              {
+                "id_estado_radicado": 1,
+                "consecutivo_radicado": "2000466703307",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 670
+              }
+            ],
+            "CellActions": [
+              {
+                "ColumnKey": "actions",
+                "Action": {
+                  "ActionId": "asignacion-tarea",
+                  "Label": "asignacion de tarea",
+                  "Placement": "row",
+                  "Presentation": "button",
+                  "Behavior": "client_event",
+                  "BehaviorConfig": null,
+                  "Request": {
+                    "RowIdField": "id_estado_radicado",
+                    "PayloadFields": {
+                      "id_estado_radicado": "id_estado_radicado",
+                      "id_tarea_workflow": "id_tarea_workflow",
+                      "consecutivo_radicado": "consecutivo_radicado"
+                    }
+                  },
+                  "Icon": null,
+                  "Tone": "primary",
+                  "RequiresConfirm": false,
+                  "ConfirmTitle": null,
+                  "ConfirmMessage": null,
+                  "IsDivider": false,
+                  "Children": null,
+                  "RequiredClaimsAny": null,
+                  "RequiredClaimsAll": null,
+                  "ClaimKey": null,
+                  "Rules": null
+                }
+              }
+            ]
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "counter_consistency",
+      "authenticated": true,
+      "route": "/api/radicacion/pendientes/contador",
+      "http": {
+        "status": 200,
+        "durationMs": 28,
+        "requestId": "scrum496-real-07-counter_consistency-6d88a0bfa8df",
+        "responseSha256": "b8bdc7ba12dfff744e9f4e4eba705e51e7bf6493ef09f341785d543b3009c023",
+        "bodyProjection": {
+          "success": true,
+          "message": "YES",
+          "data": {
+            "TotalPendientes": 131
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-07-counter_consistency-6d88a0bfa8df",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "repeat_get",
+      "authenticated": true,
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "http": {
+        "status": 200,
+        "durationMs": 18,
+        "requestId": "scrum496-real-07-repeat_get-c91af54e902e",
+        "responseSha256": "5b8bafb21317b1099e1c9299a179ec1a7933ec4eb451a2149e1fd0c48a7ba7d1",
+        "bodyProjection": {
+          "success": true,
+          "message": "OK",
+          "data": {
+            "TableId": "lista-radicados-pendientes",
+            "Pagination": {
+              "Page": 1,
+              "PageSize": 131,
+              "Total": 131
+            },
+            "Sorting": {
+              "SortField": "id_estado_radicado",
+              "SortDir": "desc"
+            },
+            "Columns": [
+              {
+                "Key": "id_estado_radicado",
+                "ColumnName": "id_estado_radicado",
+                "DataIndex": "id_estado_radicado",
+                "Field": "id_estado_radicado",
+                "Visible": false,
+                "RenderType": "hidden",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "id_tarea_workflow",
+                "ColumnName": "id_tarea_workflow",
+                "DataIndex": "id_tarea_workflow",
+                "Field": "id_tarea_workflow",
+                "Visible": false,
+                "RenderType": "hidden",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "consecutivo_radicado",
+                "ColumnName": "consecutivo_radicado",
+                "DataIndex": "consecutivo_radicado",
+                "Field": "consecutivo_radicado",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "remitente",
+                "ColumnName": "remitente",
+                "DataIndex": "remitente",
+                "Field": "remitente",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "tramite",
+                "ColumnName": "tramite",
+                "DataIndex": "tramite",
+                "Field": "tramite",
+                "Visible": true,
+                "RenderType": "grid_text",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "fecha_registro",
+                "ColumnName": "fecha_registro",
+                "DataIndex": "fecha_registro",
+                "Field": "fecha_registro",
+                "Visible": true,
+                "RenderType": "grid_date",
+                "IsActionColumn": false
+              },
+              {
+                "Key": "actions",
+                "ColumnName": "actions",
+                "DataIndex": "actions",
+                "Field": "actions",
+                "Visible": true,
+                "RenderType": "custom",
+                "IsActionColumn": true
+              }
+            ],
+            "Rows": [
+              {
+                "id_estado_radicado": 321,
+                "consecutivo_radicado": "2600496700150",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1134
+              },
+              {
+                "id_estado_radicado": 319,
+                "consecutivo_radicado": "2600466700148",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1132
+              },
+              {
+                "id_estado_radicado": 318,
+                "consecutivo_radicado": "2600466700147",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1131
+              },
+              {
+                "id_estado_radicado": 317,
+                "consecutivo_radicado": "2600466700146",
+                "fecha_registro": "2026-11-08",
+                "id_tarea_workflow": 1130
+              },
+              {
+                "id_estado_radicado": 315,
+                "consecutivo_radicado": "2600496700144",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1128
+              },
+              {
+                "id_estado_radicado": 314,
+                "consecutivo_radicado": "2600466700143",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1127
+              },
+              {
+                "id_estado_radicado": 313,
+                "consecutivo_radicado": "2600456700141",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 312,
+                "consecutivo_radicado": "2600456700140",
+                "fecha_registro": "2026-11-07",
+                "id_tarea_workflow": 1125
+              },
+              {
+                "id_estado_radicado": 310,
+                "consecutivo_radicado": "2600456700138",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1123
+              },
+              {
+                "id_estado_radicado": 309,
+                "consecutivo_radicado": "2600456700137",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1122
+              },
+              {
+                "id_estado_radicado": 308,
+                "consecutivo_radicado": "2600456700136",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1121
+              },
+              {
+                "id_estado_radicado": 307,
+                "consecutivo_radicado": "2600456700135",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1120
+              },
+              {
+                "id_estado_radicado": 302,
+                "consecutivo_radicado": "2600466700130",
+                "fecha_registro": "2026-11-05",
+                "id_tarea_workflow": 1116
+              },
+              {
+                "id_estado_radicado": 290,
+                "consecutivo_radicado": "2600496700117",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1104
+              },
+              {
+                "id_estado_radicado": 289,
+                "consecutivo_radicado": "2600576700116",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1103
+              },
+              {
+                "id_estado_radicado": 287,
+                "consecutivo_radicado": "2600456700113",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 285,
+                "consecutivo_radicado": "2600456700111",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 284,
+                "consecutivo_radicado": "2600456700110",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 282,
+                "consecutivo_radicado": "2600466700108",
+                "fecha_registro": "2026-11-03",
+                "id_tarea_workflow": 1099
+              },
+              {
+                "id_estado_radicado": 280,
+                "consecutivo_radicado": "2600466700106",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1097
+              },
+              {
+                "id_estado_radicado": 279,
+                "consecutivo_radicado": "2600496700105",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1096
+              },
+              {
+                "id_estado_radicado": 278,
+                "consecutivo_radicado": "2600496700104",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1095
+              },
+              {
+                "id_estado_radicado": 277,
+                "consecutivo_radicado": "2600456700103",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1094
+              },
+              {
+                "id_estado_radicado": 276,
+                "consecutivo_radicado": "2600456700102",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1093
+              },
+              {
+                "id_estado_radicado": 275,
+                "consecutivo_radicado": "2600456700101",
+                "fecha_registro": "2026-11-02",
+                "id_tarea_workflow": 1092
+              },
+              {
+                "id_estado_radicado": 274,
+                "consecutivo_radicado": "2600456700100",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1091
+              },
+              {
+                "id_estado_radicado": 273,
+                "consecutivo_radicado": "2600456700099",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1090
+              },
+              {
+                "id_estado_radicado": 272,
+                "consecutivo_radicado": "2600456700098",
+                "fecha_registro": "2026-11-01",
+                "id_tarea_workflow": 1088
+              },
+              {
+                "id_estado_radicado": 271,
+                "consecutivo_radicado": "2600496700096",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 270,
+                "consecutivo_radicado": "2600496700095",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 269,
+                "consecutivo_radicado": "2600496700094",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 268,
+                "consecutivo_radicado": "2600496700093",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 267,
+                "consecutivo_radicado": "2600576700092",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 266,
+                "consecutivo_radicado": "2600576700091",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 265,
+                "consecutivo_radicado": "2600576700090",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 264,
+                "consecutivo_radicado": "2600576700089",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 263,
+                "consecutivo_radicado": "2600576700088",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 262,
+                "consecutivo_radicado": "2600576700087",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 261,
+                "consecutivo_radicado": "2600576700086",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 260,
+                "consecutivo_radicado": "2600576700085",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 259,
+                "consecutivo_radicado": "2600576700084",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 258,
+                "consecutivo_radicado": "2600576700083",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 257,
+                "consecutivo_radicado": "2600576700082",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 256,
+                "consecutivo_radicado": "2600576700081",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 1089
+              },
+              {
+                "id_estado_radicado": 255,
+                "consecutivo_radicado": "2600466700080",
+                "fecha_registro": "2026-10-29",
+                "id_tarea_workflow": 1071
+              },
+              {
+                "id_estado_radicado": 254,
+                "consecutivo_radicado": "2600466700079",
+                "fecha_registro": "2026-10-21",
+                "id_tarea_workflow": 1070
+              },
+              {
+                "id_estado_radicado": 225,
+                "consecutivo_radicado": "2600506700066",
+                "fecha_registro": "2026-09-30",
+                "id_tarea_workflow": 978
+              },
+              {
+                "id_estado_radicado": 224,
+                "consecutivo_radicado": "2600466700065",
+                "fecha_registro": "2026-09-15",
+                "id_tarea_workflow": 969
+              },
+              {
+                "id_estado_radicado": 223,
+                "consecutivo_radicado": "2600466700064",
+                "fecha_registro": "2026-08-11",
+                "id_tarea_workflow": 968
+              },
+              {
+                "id_estado_radicado": 221,
+                "consecutivo_radicado": "2600466700062",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 966
+              },
+              {
+                "id_estado_radicado": 220,
+                "consecutivo_radicado": "2600466700061",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 965
+              },
+              {
+                "id_estado_radicado": 219,
+                "consecutivo_radicado": "2600466700060",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 964
+              },
+              {
+                "id_estado_radicado": 218,
+                "consecutivo_radicado": "2600466700059",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 963
+              },
+              {
+                "id_estado_radicado": 217,
+                "consecutivo_radicado": "2600466700058",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 962
+              },
+              {
+                "id_estado_radicado": 216,
+                "consecutivo_radicado": "2600466700057",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 961
+              },
+              {
+                "id_estado_radicado": 215,
+                "consecutivo_radicado": "2600466700056",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 960
+              },
+              {
+                "id_estado_radicado": 214,
+                "consecutivo_radicado": "2600576700055",
+                "fecha_registro": "2026-07-16",
+                "id_tarea_workflow": 959
+              },
+              {
+                "id_estado_radicado": 213,
+                "consecutivo_radicado": "2600576700054",
+                "fecha_registro": "2026-07-15",
+                "id_tarea_workflow": 958
+              },
+              {
+                "id_estado_radicado": 212,
+                "consecutivo_radicado": "2600466700053",
+                "fecha_registro": "2026-07-15",
+                "id_tarea_workflow": 957
+              },
+              {
+                "id_estado_radicado": 211,
+                "consecutivo_radicado": "2600456700052",
+                "fecha_registro": "2026-07-14",
+                "id_tarea_workflow": 956
+              },
+              {
+                "id_estado_radicado": 210,
+                "consecutivo_radicado": "2600456700051",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 955
+              },
+              {
+                "id_estado_radicado": 209,
+                "consecutivo_radicado": "2600456700050",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 954
+              },
+              {
+                "id_estado_radicado": 208,
+                "consecutivo_radicado": "2600456700049",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 953
+              },
+              {
+                "id_estado_radicado": 207,
+                "consecutivo_radicado": "2600456700048",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 206,
+                "consecutivo_radicado": "2600456700047",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 205,
+                "consecutivo_radicado": "2600456700046",
+                "fecha_registro": "2026-07-11",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 199,
+                "consecutivo_radicado": "2600466700015",
+                "fecha_registro": "2026-03-30",
+                "id_tarea_workflow": 941
+              },
+              {
+                "id_estado_radicado": 198,
+                "consecutivo_radicado": "2600466700014",
+                "fecha_registro": "2026-03-10",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 197,
+                "consecutivo_radicado": "2600466700013",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 945
+              },
+              {
+                "id_estado_radicado": 196,
+                "consecutivo_radicado": "2600466700012",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 949
+              },
+              {
+                "id_estado_radicado": 195,
+                "consecutivo_radicado": "2600466700011",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 950
+              },
+              {
+                "id_estado_radicado": 194,
+                "consecutivo_radicado": "2600466700010",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 193,
+                "consecutivo_radicado": "2600466700009",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 946
+              },
+              {
+                "id_estado_radicado": 192,
+                "consecutivo_radicado": "2600466700008",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 191,
+                "consecutivo_radicado": "2600466700007",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 947
+              },
+              {
+                "id_estado_radicado": 190,
+                "consecutivo_radicado": "2600466700006",
+                "fecha_registro": "2026-03-08",
+                "id_tarea_workflow": 948
+              },
+              {
+                "id_estado_radicado": 189,
+                "consecutivo_radicado": "2600466700005",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 188,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 187,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 186,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 185,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 184,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 183,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 182,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 181,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-07",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 180,
+                "consecutivo_radicado": "[omitido]",
+                "fecha_registro": "2026-03-06",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 176,
+                "consecutivo_radicado": "2500576700039",
+                "fecha_registro": "2025-05-19",
+                "id_tarea_workflow": 937
+              },
+              {
+                "id_estado_radicado": 165,
+                "consecutivo_radicado": "2500466700025",
+                "fecha_registro": "2025-02-25",
+                "id_tarea_workflow": 925
+              },
+              {
+                "id_estado_radicado": 160,
+                "consecutivo_radicado": "2500576700018",
+                "fecha_registro": "2025-02-16",
+                "id_tarea_workflow": 919
+              },
+              {
+                "id_estado_radicado": 159,
+                "consecutivo_radicado": "2500576700017",
+                "fecha_registro": "2025-02-16",
+                "id_tarea_workflow": 918
+              },
+              {
+                "id_estado_radicado": 157,
+                "consecutivo_radicado": "2500576700015",
+                "fecha_registro": "2025-02-15",
+                "id_tarea_workflow": 916
+              },
+              {
+                "id_estado_radicado": 156,
+                "consecutivo_radicado": "2500576700014",
+                "fecha_registro": "2025-02-14",
+                "id_tarea_workflow": 915
+              },
+              {
+                "id_estado_radicado": 152,
+                "consecutivo_radicado": "2500576700010",
+                "fecha_registro": "2025-01-27",
+                "id_tarea_workflow": 911
+              },
+              {
+                "id_estado_radicado": 148,
+                "consecutivo_radicado": "2500576700006",
+                "fecha_registro": "2025-01-24",
+                "id_tarea_workflow": 906
+              },
+              {
+                "id_estado_radicado": 147,
+                "consecutivo_radicado": "2500466700005",
+                "fecha_registro": "2025-01-23",
+                "id_tarea_workflow": 905
+              },
+              {
+                "id_estado_radicado": 146,
+                "consecutivo_radicado": "2500466700004",
+                "fecha_registro": "2025-01-23",
+                "id_tarea_workflow": 904
+              },
+              {
+                "id_estado_radicado": 144,
+                "consecutivo_radicado": "2500576700002",
+                "fecha_registro": "2025-01-12",
+                "id_tarea_workflow": 902
+              },
+              {
+                "id_estado_radicado": 143,
+                "consecutivo_radicado": "2500576700001",
+                "fecha_registro": "2025-01-10",
+                "id_tarea_workflow": 901
+              },
+              {
+                "id_estado_radicado": 118,
+                "consecutivo_radicado": "2400466700006",
+                "fecha_registro": "2024-02-22",
+                "id_tarea_workflow": 876
+              },
+              {
+                "id_estado_radicado": 115,
+                "consecutivo_radicado": "2300466700053",
+                "fecha_registro": "2023-11-15",
+                "id_tarea_workflow": 871
+              },
+              {
+                "id_estado_radicado": 109,
+                "consecutivo_radicado": "2300466700045",
+                "fecha_registro": "2023-10-03",
+                "id_tarea_workflow": 864
+              },
+              {
+                "id_estado_radicado": 95,
+                "consecutivo_radicado": "2200496700123",
+                "fecha_registro": "2022-12-25",
+                "id_tarea_workflow": 831
+              },
+              {
+                "id_estado_radicado": 80,
+                "consecutivo_radicado": "2200466700099",
+                "fecha_registro": "2022-10-24",
+                "id_tarea_workflow": 812
+              },
+              {
+                "id_estado_radicado": 69,
+                "consecutivo_radicado": "2200446700069",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 811
+              },
+              {
+                "id_estado_radicado": 68,
+                "consecutivo_radicado": "2200446700068",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 67,
+                "consecutivo_radicado": "2200446700067",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 66,
+                "consecutivo_radicado": "2200496700066",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 65,
+                "consecutivo_radicado": "2200496700065",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 64,
+                "consecutivo_radicado": "2200496700064",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 63,
+                "consecutivo_radicado": "2200446700063",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 62,
+                "consecutivo_radicado": "2200486700062",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 61,
+                "consecutivo_radicado": "2200486700061",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 60,
+                "consecutivo_radicado": "2200446700060",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 59,
+                "consecutivo_radicado": "2200446700059",
+                "fecha_registro": "2022-09-12",
+                "id_tarea_workflow": 909
+              },
+              {
+                "id_estado_radicado": 58,
+                "consecutivo_radicado": "2200496700058",
+                "fecha_registro": "2022-09-08",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 53,
+                "consecutivo_radicado": "2200466700050",
+                "fecha_registro": "2022-08-13",
+                "id_tarea_workflow": 771
+              },
+              {
+                "id_estado_radicado": 47,
+                "consecutivo_radicado": "2100466700050",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 737
+              },
+              {
+                "id_estado_radicado": 46,
+                "consecutivo_radicado": "2100466700049",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 736
+              },
+              {
+                "id_estado_radicado": 45,
+                "consecutivo_radicado": "2100456700048",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 735
+              },
+              {
+                "id_estado_radicado": 44,
+                "consecutivo_radicado": "2100466700047",
+                "fecha_registro": "2021-08-05",
+                "id_tarea_workflow": 734
+              },
+              {
+                "id_estado_radicado": 27,
+                "consecutivo_radicado": "2000496703335",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 690
+              },
+              {
+                "id_estado_radicado": 26,
+                "consecutivo_radicado": "2000496703334",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 688
+              },
+              {
+                "id_estado_radicado": 25,
+                "consecutivo_radicado": "2000496703333",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 687
+              },
+              {
+                "id_estado_radicado": 24,
+                "consecutivo_radicado": "2000496703332",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 689
+              },
+              {
+                "id_estado_radicado": 23,
+                "consecutivo_radicado": "2000496703331",
+                "fecha_registro": "2020-10-30",
+                "id_tarea_workflow": 686
+              },
+              {
+                "id_estado_radicado": 17,
+                "consecutivo_radicado": "2000466703323",
+                "fecha_registro": "2020-09-24",
+                "id_tarea_workflow": 679
+              },
+              {
+                "id_estado_radicado": 5,
+                "consecutivo_radicado": "2000466703311",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 668
+              },
+              {
+                "id_estado_radicado": 4,
+                "consecutivo_radicado": "2000466703310",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 669
+              },
+              {
+                "id_estado_radicado": 3,
+                "consecutivo_radicado": "2000466703309",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 0
+              },
+              {
+                "id_estado_radicado": 2,
+                "consecutivo_radicado": "2000466703308",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 671
+              },
+              {
+                "id_estado_radicado": 1,
+                "consecutivo_radicado": "2000466703307",
+                "fecha_registro": "2020-08-24",
+                "id_tarea_workflow": 670
+              }
+            ],
+            "CellActions": [
+              {
+                "ColumnKey": "actions",
+                "Action": {
+                  "ActionId": "asignacion-tarea",
+                  "Label": "asignacion de tarea",
+                  "Placement": "row",
+                  "Presentation": "button",
+                  "Behavior": "client_event",
+                  "BehaviorConfig": null,
+                  "Request": {
+                    "RowIdField": "id_estado_radicado",
+                    "PayloadFields": {
+                      "id_estado_radicado": "id_estado_radicado",
+                      "id_tarea_workflow": "id_tarea_workflow",
+                      "consecutivo_radicado": "consecutivo_radicado"
+                    }
+                  },
+                  "Icon": null,
+                  "Tone": "primary",
+                  "RequiresConfirm": false,
+                  "ConfirmTitle": null,
+                  "ConfirmMessage": null,
+                  "IsDivider": false,
+                  "Children": null,
+                  "RequiredClaimsAny": null,
+                  "RequiredClaimsAll": null,
+                  "ClaimKey": null,
+                  "Rules": null
+                }
+              }
+            ]
+          },
+          "meta": null,
+          "errors": []
+        }
+      }
+    }
+  ],
+  "rowComparisons": [
+    {
+      "stateId": 321,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 319,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 318,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 317,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 315,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 314,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 313,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 312,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 310,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 309,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 308,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 307,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 302,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 290,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 289,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 287,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 285,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 284,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 282,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 280,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 279,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 278,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 277,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 276,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 275,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 274,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 273,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 272,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 271,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 270,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 269,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 268,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 267,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 266,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 265,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 264,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 263,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 262,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 261,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 260,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 259,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 258,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 257,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 256,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 255,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 254,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 225,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 224,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 223,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 221,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 220,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 219,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 218,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 217,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 216,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 215,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 214,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 213,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 212,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 211,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 210,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 209,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 208,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 207,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 206,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 205,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 199,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 198,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 197,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 196,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 195,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 194,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 193,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 192,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 191,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 190,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 189,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 188,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 187,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 186,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 185,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 184,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 183,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 182,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 181,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 180,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 176,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 165,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 160,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 159,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 157,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 156,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 152,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 148,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 147,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 146,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 144,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 143,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 118,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 115,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 109,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 95,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 80,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 69,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 68,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 67,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 66,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 65,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 64,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 63,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 62,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 61,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 60,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 59,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 58,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 53,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 47,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 46,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 45,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 44,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 27,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 26,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 25,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 24,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 23,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 17,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 5,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 4,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 3,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 2,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    },
+    {
+      "stateId": 1,
+      "consecutive": true,
+      "sender": true,
+      "procedure": true,
+      "date": true,
+      "workflowTask": true
+    }
+  ],
+  "observations": [
+    "GET legado sin parámetros; devuelve toda la colección, con metadata de una página completa. No acredita paginación ni búsqueda POST de REAL-08.",
+    "Remitentes/trámites se comparan en memoria y no se guardan sus textos; Rows/Cells se reducen a metadata en el reporte, con hash del cuerpo completo.",
+    "Se comprueba la definición de la acción cliente, sin ejecutarla ni tomar/enviar registros.",
+    "No hay SQL de escritura ni fixtures del arnés; el login conserva sus efectos ordinarios. No certifica interacción React ni despliegue IIS."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T14:54:12.744Z"
+}

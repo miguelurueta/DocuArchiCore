@@ -1,0 +1,39 @@
+{
+  "issueKey": "SCRUM-496",
+  "referenceRadicado": "2600466700157",
+  "reviewedAtUtc": "2026-11-12T16:03:14.039217+00:00",
+  "status": "verified_legacy_mapping",
+  "withdrawnConclusion": "Se retira el supuesto dato faltante del ID136 y el fallo de remitente en REAL-09: la interpretación del arnés era incorrecta. RegistroPlantillaBuilder conserva desde antes de SCRUM-496 el mapeo físico histórico: Destinatario_Externo_id_Dest_Ext guarda destinatario interno; Remit_Dest_Interno_id_Remit_Dest_Int guarda remitente externo. El radicado anterior2600466700157 tiene remitente externo7 y destinatario interno136, ambos existentes, con identificación y nombre coherentes. No se repararon datos ni se cambió producción.",
+  "priorEvidence": "openspec/changes/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre/manual-radicado-2600466700157.json",
+  "priorEvidenceSha256": "8a419d6babd8e666b3c69976e3e073225f64fffd9e1a964329ddab5817046152",
+  "correctlyJoinedReference": {
+    "id_Radicado": 1049,
+    "Consecutivo_Rad": "2600466700157",
+    "System_Plantilla_Radicado_id_Plantilla": 67,
+    "ExternalSenderId": 7,
+    "InternalRecipientId": 136,
+    "Usuario_Radicador_id_usuario": 27,
+    "FECHALIMITERESPUESTA": "2026-11-26",
+    "SenderExists": 1,
+    "RecipientExists": 1,
+    "IdentityMatchesSender": 1,
+    "NameMatchesSender": 1
+  },
+  "sourceMappingReview": {
+    "path": "../MiApp.Repository/Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+    "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf",
+    "baseCommit": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+    "unchangedSinceBase": true,
+    "physicalToFunctional": {
+      "Destinatario_Externo_id_Dest_Ext": "Destinatario interno: remit_dest_interno.id_Remit_Dest_Int",
+      "Remit_Dest_Interno_id_Remit_Dest_Int": "Remitente externo: destinatario_externo.id_Dest_Ext"
+    },
+    "existingTest": {
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteRepositoryTransactionTests.cs",
+      "sha256": "a3049b1dfbee209c062f8f1441c0119c9169be9f60cdae42a19a5b2581743cb6",
+      "scope": "Fuente revisada: asserts del mapeo en líneas92/93; no se afirma ejecución nueva de esa prueba unitaria."
+    }
+  },
+  "verificationEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/09-verificacion-registro-2026-11-12T16-00-24-393Z.json",
+  "verificationSha256": "b271a929a2ab737589df82edc0cf5b5200de168d12ec0806ac7238181b5a6410"
+}

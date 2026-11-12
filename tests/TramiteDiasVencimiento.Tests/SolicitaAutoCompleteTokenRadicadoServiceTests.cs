@@ -17,7 +17,7 @@ public sealed class SolicitaAutoCompleteTokenRadicadoServiceTests
         var repository = new Mock<ISolicitaAutoCompleteTokenRadicadoRepository>();
 
         systemPlantilla
-            .Setup(x => x.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(x => x.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,
@@ -57,19 +57,21 @@ public sealed class SolicitaAutoCompleteTokenRadicadoServiceTests
     }
 
     [Fact]
-    public async Task ServiceSolicitaAutoCompleteTokenRadicadoAsync_CuandoNoHayPlantillaDefault_RetornaSinResultados()
+    public async Task ServiceSolicitaAutoCompleteTokenRadicadoAsync_CuandoNoHayPlantillaDefault_PropagaErrorConfiguracion()
     {
         var systemPlantilla = new Mock<ISystemPlantillaRadicadoR>();
         var repository = new Mock<ISolicitaAutoCompleteTokenRadicadoRepository>();
 
         systemPlantilla
-            .Setup(x => x.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(x => x.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = false,
                 message = "NO_DATA",
                 data = null!,
-                errors = []
+                errors = [],
+                meta = new AppMeta { Metadata = new Dictionary<string, object?>
+                    { ["TechnicalCode"] = "PLANTILLA_SIN_ACTIVA", ["Operation"] = "read-da-template" } }
             });
 
         var service = new SolicitaAutoCompleteTokenRadicadoService(systemPlantilla.Object, repository.Object);
@@ -77,9 +79,12 @@ public sealed class SolicitaAutoCompleteTokenRadicadoServiceTests
             new ParameterAutoComplete { TextoBuscado = "260001" },
             "DA");
 
-        Assert.True(result.success);
-        Assert.Equal("Sin resultados", result.message);
+        Assert.False(result.success);
         Assert.Null(result.data);
+        Assert.Equal("PLANTILLA_SIN_ACTIVA", result.meta!.Metadata!["TechnicalCode"]);
+        Assert.Equal("read-da-template", result.meta.Metadata["Operation"]);
+        Assert.False(string.IsNullOrWhiteSpace(result.meta.RequestId));
+        repository.VerifyNoOtherCalls();
     }
 
     [Fact]
@@ -89,7 +94,7 @@ public sealed class SolicitaAutoCompleteTokenRadicadoServiceTests
         var repository = new Mock<ISolicitaAutoCompleteTokenRadicadoRepository>();
 
         systemPlantilla
-            .Setup(x => x.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(x => x.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ThrowsAsync(new Exception("fallo simulado"));
 
         var service = new SolicitaAutoCompleteTokenRadicadoService(systemPlantilla.Object, repository.Object);

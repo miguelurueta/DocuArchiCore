@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:18:03.4217291Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "POST",
+  "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+  "scenario": "resultado-numerico",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-ce4846d855b64f4eacdf711aeff84d8a",
+  "body": {
+    "success": false,
+    "message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-ce4846d855b64f4eacdf711aeff84d8a",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "RESULTADO_731",
+        "TechnicalDetail": "El proveedor inform\u00F3 un fallo al consultar la configuraci\u00F3n de plantillas."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+        "Message": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "UserMessage": "No fue posible validar la plantilla de radicaci\u00F3n.",
+        "Field": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "PLANTILLA_RADICACION_DEFAULT_NOT_FOUND",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-ce4846d855b64f4eacdf711aeff84d8a",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": false,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

@@ -1,0 +1,25 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-12T02:00:25.779591+00:00",
+  "sources": [
+    {
+      "executedAs": ".tmp/scrum496-complementarios.cjs",
+      "persistedAs": "Tools/e2e-agent/src/scrum496ComplementaryChecks.cjs",
+      "sha256": "9f649a6f3950e189dce98764358a157f8f5c7dd8dca0e6a012efbce8667b228d",
+      "byteIdentical": true
+    },
+    {
+      "executedAs": ".tmp/scrum496-transversales-contexto-resto.test.cjs",
+      "persistedAs": "Tools/e2e-agent/src/scrum496ContinueTransversalRecovery.cjs",
+      "sha256": "48eee26d68ef8d4bb85402c5fc5f4fce8acc5206094b42b48eacf5d4cf55f21e",
+      "byteIdentical": true
+    },
+    {
+      "executedAs": ".tmp/scrum496-concurrencia-ejecutada.test.cjs",
+      "persistedAs": "Tools/e2e-agent/test/scrum496Concurrencia.live.e2e.test.js",
+      "sha256": "c9a3989e0928c4cebdf4418627db31c4172d09eb8794e879babeee67ac89cfc8",
+      "byteIdentical": true
+    }
+  ],
+  "note": "Los runners se ejecutaron inicialmente en .tmp durante preparación; las copias persistentes conservan bytes. Los imports resuelven desde cwd del coordinador."
+}

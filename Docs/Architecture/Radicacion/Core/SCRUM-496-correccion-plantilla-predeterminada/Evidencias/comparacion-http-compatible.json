@@ -1,0 +1,137 @@
+{
+  "issueKey": "SCRUM-496",
+  "reviewedAtUtc": "2026-11-12T00:35:28.068Z",
+  "result": "passed",
+  "scope": "eleven_positive_serialized_contracts_real_old_and_new_apis",
+  "sourceReport": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/comparacion-http-version-anterior.json",
+  "sourceReportSha256": "b59c918b3c7d239a9871d01585f2a165310834943db6ad6cdc92c4b0bc3a95e8",
+  "normalization": [
+    {
+      "field": "RequestId",
+      "rule": "Identificador opaco; se conserva presencia, tipo y nulabilidad."
+    },
+    {
+      "field": "$.data.MetadataOperativa.DurationMs",
+      "rule": "Duración medida: ambos valores numéricos finitos y no negativos; se compara el contrato, no su valor de rendimiento."
+    }
+  ],
+  "checks": [
+    {
+      "operation": "default",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "9e81778e83c976dc77db827eefe0c1f2b3b3879564e5ed57f15dc8aa2caa347e",
+      "responseAfterSha256": "35e582a7e90dc380b0f3dc20ede99d8a8456f1f444bb38b64614a82121e50a5a"
+    },
+    {
+      "operation": "structure",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "39cffa7948d8acfd79b2d4db0349b5ffafa78ef6eeb13ff39d8cfc87ea308fce",
+      "responseAfterSha256": "39cffa7948d8acfd79b2d4db0349b5ffafa78ef6eeb13ff39d8cfc87ea308fce"
+    },
+    {
+      "operation": "token",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/solicitaAutoCompleteTokenRadicado",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "c46d40cadea6c6f58fb87dc713c752ec71bf854f69e871c0ea9f5f8da38bf247",
+      "responseAfterSha256": "c46d40cadea6c6f58fb87dc713c752ec71bf854f69e871c0ea9f5f8da38bf247"
+    },
+    {
+      "operation": "date",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=9001&fechaBase=2026-11-01",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "14cfc9fe0ff3d44425064a4ef59567d7a4130c21bb0c7747cafaf4d71f3745b2",
+      "responseAfterSha256": "14cfc9fe0ff3d44425064a4ef59567d7a4130c21bb0c7747cafaf4d71f3745b2"
+    },
+    {
+      "operation": "register",
+      "method": "POST",
+      "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "dc079ce7979e5daffc4b7abf107e45bf724f0b76162a9ebb4ac80294dbc443ad",
+      "responseAfterSha256": "dc079ce7979e5daffc4b7abf107e45bf724f0b76162a9ebb4ac80294dbc443ad"
+    },
+    {
+      "operation": "active",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/estado-activo",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "72c6a4e17c3ba4381f3ceccbab87634629c7b7716dff7a50e3e0548a36ac14dc",
+      "responseAfterSha256": "535ac4b779c55909879a1dc5080a2d5cfaf206404f6459a853bcf092a690361e"
+    },
+    {
+      "operation": "send",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20004/enviar-pendiente",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "7e633161710128474e16d740aa9709a9a0a49669f9ed4c067e1afcb3597b696f",
+      "responseAfterSha256": "b06db54f3642f3ecf443c2a96e73d784007cb20297208943eb094b4df38f2849"
+    },
+    {
+      "operation": "counter",
+      "method": "GET",
+      "route": "/api/radicacion/pendientes/contador",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "c5b9ca0d39ec91094ea19316982c84ec7c999dad9ee6d6530f2b4e8fdb75e247",
+      "responseAfterSha256": "1d43ba1b2ad8f8ee166cd2cc67a8149a2d539910567132c9edbe53fa41889b9c"
+    },
+    {
+      "operation": "list_get",
+      "method": "GET",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "47068e8d6d7adcbbeba88dcb9520271f72f212e6691692ddf49db2d7af2e27a8",
+      "responseAfterSha256": "47068e8d6d7adcbbeba88dcb9520271f72f212e6691692ddf49db2d7af2e27a8"
+    },
+    {
+      "operation": "list_post",
+      "method": "POST",
+      "route": "/api/tramite/tramites/apListaRadicadosPendientes",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "cb9f74d85f371111bbff0bf17b9188c55799a9367c5fee3b672874e170da05d8",
+      "responseAfterSha256": "cb9f74d85f371111bbff0bf17b9188c55799a9367c5fee3b672874e170da05d8"
+    },
+    {
+      "operation": "take",
+      "method": "POST",
+      "route": "/api/radicacion/pendientes/20004/tomar",
+      "httpStatusBefore": 200,
+      "httpStatusAfter": 200,
+      "equivalent": true,
+      "responseBeforeSha256": "e64dea4e8f11081cb2c3bf7052e4f27fb73f064f69f19ec0e63dc0abde349969",
+      "responseAfterSha256": "cde75cf35a413a1730ad7dfa93b9ef2387cff6c78db50b0d47a877c81d4c51a9"
+    }
+  ],
+  "notes": [
+    "La primera comparación estricta señaló únicamente DurationMs de tomar; ese resultado original se conserva.",
+    "Baseline reconstruido después del cambio desde commits anteriores registrados antes de editar; no se presenta como captura temporal anterior.",
+    "Las dos versiones usaron copias independientes equivalentes de datos sintéticos propios, con saliente sin marca para compatibilidad del selector anterior.",
+    "La selección nueva con saliente marcada y mayor ID tiene su prueba independiente en e2e-recorrido-real.json.",
+    "No es una medición de rendimiento; baseline Release e implementación Debug."
+  ]
+}

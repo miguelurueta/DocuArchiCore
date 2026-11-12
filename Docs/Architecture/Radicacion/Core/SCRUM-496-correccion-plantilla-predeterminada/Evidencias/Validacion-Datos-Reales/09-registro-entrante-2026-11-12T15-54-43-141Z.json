@@ -1,0 +1,492 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-09",
+  "startedAtUtc": "2026-11-12T15:54:43.141Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "execution_failed",
+  "request": {
+    "method": "POST",
+    "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXPLICIT_REAL_REGISTRATION_WRITE_OPT_IN",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "REFERENCE_DOCUMENT_AND_PROCEDURE_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "REAL_SENDER_MATCHES_REFERENCE_NAME_AND_IDENTIFICATION_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RECIPIENT_IS_AUTHENTICATED_MANAGEMENT_USER",
+      "passed": true
+    },
+    {
+      "name": "REAL_WORKFLOW_ALIAS_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "CANONICAL_WORKFLOW_ACTOR_AND_ACTIVE_ROUTE",
+      "passed": true
+    },
+    {
+      "name": "SAFE_REAL_WORKFLOW_TABLE",
+      "passed": true
+    },
+    {
+      "name": "ACTOR_GROUP_BELONGS_TO_PROCEDURE_ROUTE",
+      "passed": true
+    },
+    {
+      "name": "DEFAULT_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "DEFAULT_API_AGREES_WITH_DATABASE_67",
+      "passed": true
+    },
+    {
+      "name": "STRUCTURE_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "FIXED_DESTINATION_METADATA_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "ASSIGN_IDENTITY_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "REAL_API_ASSIGNED_IDENTITY_MATCHES_SOURCE",
+      "passed": true
+    },
+    {
+      "name": "DUE_DATE_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "CONFIGURED_DATE_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "REQUIRED_DYNAMIC_FIELDS_PRESENT_WITH_REAL_VALUES",
+      "passed": true
+    },
+    {
+      "name": "NO_UNIQUE_FIELD_VALUES_COPIED",
+      "passed": true
+    },
+    {
+      "name": "REQUEST_REQUIRED_TYPE_AND_TEXT_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "NO_EXISTING_MARKED_TEST_DOCUMENT",
+      "passed": true
+    },
+    {
+      "name": "ONE_GLOBAL_SEQUENCE_ROW",
+      "passed": true
+    },
+    {
+      "name": "NO_OTHER_OWN_ACTIVE_BEFORE_REGISTRATION",
+      "passed": true
+    },
+    {
+      "name": "REGISTRATION_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "REGISTRATION_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "CREATED_IDENTITIES_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXACTLY_ONE_NEW_INCOMING_DOCUMENT",
+      "passed": true
+    },
+    {
+      "name": "GLOBAL_SEQUENCES_INCREMENTED_ONCE",
+      "passed": true
+    },
+    {
+      "name": "ONE_STATE_GENERAL_AND_RESPONSE_INSERTED",
+      "passed": true
+    },
+    {
+      "name": "NO_OUTGOING_DOCUMENT_OR_PENDING_COUNT_CHANGE",
+      "passed": true
+    },
+    {
+      "name": "NEW_STATE_HAS_OWN_DOCUMENT_TEMPLATE_AND_ZERO",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_STATE_METADATA_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "ONE_WORKFLOW_TASK_CREATED_AND_LINKED",
+      "passed": true
+    },
+    {
+      "name": "STORED_SENDER_ID_AND_IDENTIFICATION_MATCH_EXISTING_SOURCE",
+      "passed": false
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealRegistrarEntrante.cjs",
+    "sha256": "205b295cd2d7bbc6e3c2c58e84bcef237dc950ea9f44b639e51088ed3f5ad5ba"
+  },
+  "phase": "reconcile_persistence_after_single_post",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:43895"
+  },
+  "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+  "mutationPolicy": {
+    "registrationPosts": 1,
+    "sqlWritesByHarness": 0,
+    "keepCreated": true,
+    "automaticRetries": false,
+    "existingRecordsEdited": false
+  },
+  "entities": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "templateId": 67,
+    "procedureId": 1,
+    "senderId": 7,
+    "recipientManagementId": 141,
+    "ownerRadicadorId": 27,
+    "actorWorkflowId": 137,
+    "actorGroupId": 44,
+    "actorActivityId": 91,
+    "routeId": 9,
+    "routeTable": "dat_adic_tarCONTABILIDADCCV",
+    "senderSelection": "Coinciden identificación y nombre del registro de referencia; datos personales no registrados.",
+    "calendarLimitation": "Se conserva la fecha devuelta por la configuración actual; REAL-04.2 sobre festivos2026 sigue pendiente."
+  },
+  "http": [
+    {
+      "name": "DEFAULT",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/plantilla-default",
+      "status": 200,
+      "durationMs": 85,
+      "requestId": "scrum496-real-09-DEFAULT-392f71035e4d",
+      "responseSha256": "551a56512412cde08a0f6d95eee5e5301875517dc10a03b81549ba70d1ed8a99"
+    },
+    {
+      "name": "STRUCTURE",
+      "method": "GET",
+      "route": "/api/PlantillaRadicado/listaPlantilla",
+      "status": 200,
+      "durationMs": 98,
+      "requestId": "scrum496-real-09-STRUCTURE-c1fb67774ce5",
+      "responseSha256": "1298d616b514cdf2d056c47011813d21b1b6902d41b282b07c9321e00b2c76f0"
+    },
+    {
+      "name": "ASSIGN_IDENTITY",
+      "method": "POST",
+      "route": "/api/PlantillaRadicado/validacion-dinamica/asignar-campos",
+      "status": 200,
+      "durationMs": 58,
+      "requestId": "0HNQ0QL2KM3QH:00000001",
+      "responseSha256": "4326378fa72a05ba7a97615d587b1d1c1be22683314301d9dc2c68ac0c688a63"
+    },
+    {
+      "name": "DUE_DATE",
+      "method": "GET",
+      "route": "/api/tramite/tramites/solicitaFechaLimiteRespuesta?idTipoTramite=1",
+      "status": 200,
+      "durationMs": 32,
+      "requestId": "scrum496-real-09-DUE_DATE-61773916c124",
+      "responseSha256": "5fcafddaf3bf428adcb667aa9e125ab71a1a7c9bcf4fa58bd443b30ea20b7798"
+    }
+  ],
+  "requestPreview": {
+    "route": "/api/radicacion/registrar-entrante?tipoModuloRadicacion=1",
+    "body": {
+      "tipoModuloRadicacion": 1,
+      "ASUNTO": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+      "Remitente": {
+        "Nombre": "[omitido]",
+        "id_Dest_Ext": 7
+      },
+      "Destinatario": {
+        "Destinatario": "[omitido]",
+        "id_Remit_Dest_Int": 141
+      },
+      "Tipo_tramite": {
+        "Descripcion": "DERECHOS DE PETECION",
+        "tipo_doc_entrante": 1
+      },
+      "RE_flujo_trabajo": {
+        "NombreFlujo": "",
+        "id_tipo_flujo_workflow": 0
+      },
+      "TipoRadicado": {
+        "IdTipoRadicado": 1,
+        "TipoRadicacion": "EXTERNA"
+      },
+      "TipoPlantillaRadicado": {
+        "IdTipoPlantillaRdicado": 1,
+        "TipoPlantillaRadicado": "NUEVO"
+      },
+      "expedienteRelacionado": {
+        "idExpediente": 0,
+        "Expediente": ""
+      },
+      "radicadoRelacionados": [],
+      "ANEXOS_COR": "SIN ANEXOS - PRUEBA SCRUM-496",
+      "FECHALIMITERESPUESTA": "2026-11-26",
+      "numeroFolios": 1,
+      "Campos": [
+        {
+          "IdDetallePlantillaRadicado": 3,
+          "NombreCampo": "IDENTIFICACION_REMITENTE",
+          "Valor": "[valor existente omitido]"
+        },
+        {
+          "IdDetallePlantillaRadicado": 7,
+          "NombreCampo": "GRUPOSOCIAL",
+          "Valor": "[valor existente omitido]"
+        },
+        {
+          "IdDetallePlantillaRadicado": 9,
+          "NombreCampo": "MEDIORECEPCION",
+          "Valor": "[valor existente omitido]"
+        },
+        {
+          "IdDetallePlantillaRadicado": 22,
+          "NombreCampo": "CODIGOCLIENTE",
+          "Valor": "[valor existente omitido]"
+        },
+        {
+          "IdDetallePlantillaRadicado": 27,
+          "NombreCampo": "PLACA",
+          "Valor": "[valor existente omitido]"
+        }
+      ]
+    },
+    "fullRequestSha256": "24698387c197650ca63c259aaf2cdd3f24a09b64193a70f236c89f402adc5c5c",
+    "personalValuesPersistedInEvidence": false
+  },
+  "before": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "157",
+        "Consecutivo_CodBarra": "157"
+      }
+    ],
+    "documents": 941,
+    "states": 307,
+    "general": 1127,
+    "responses": 667,
+    "outgoing": 436,
+    "pending": 131,
+    "workflowTasks": 858
+  },
+  "registration": {
+    "httpStatus": 200,
+    "durationMs": 415,
+    "requestId": "scrum496-real-09-register-fcc307cb301eb9e0",
+    "responseSha256": "328afd735ad83bd35e387c7d74b8632fb8ecfcd8e10823157f2b2a482ff90c36",
+    "bodyProjection": {
+      "success": true,
+      "message": "[éxito registrado]",
+      "data": {
+        "ConsecutivoRadicado": "2600466700158",
+        "ReturnRegistraRadicacion": {
+          "ConsecutivoRadicado": "2600466700158",
+          "IdRadicado": 1050,
+          "IdEstadoRadicado": 328
+        },
+        "EstadoAsignacion": "Registrado",
+        "PlantillaId": 67,
+        "TipoPlantillaId": 1,
+        "EstadoActual": 0,
+        "IdTareaWorkflow": 1140,
+        "IdRutaWorkflow": 9,
+        "RequiereGestionDocumental": true,
+        "DestinoPostRegistro": "documentos"
+      },
+      "errors": [],
+      "meta": null
+    }
+  },
+  "after": {
+    "sequence": [
+      {
+        "Consecutivo_Rad": "158",
+        "Consecutivo_CodBarra": "158"
+      }
+    ],
+    "documents": 942,
+    "states": 308,
+    "general": 1128,
+    "responses": 668,
+    "outgoing": 436,
+    "pending": 131,
+    "workflowTasks": 859,
+    "markedDocuments": [
+      {
+        "id_Radicado": 1050,
+        "Consecutivo_Rad": "2600466700158"
+      }
+    ]
+  },
+  "created": {
+    "idRadicado": 1050,
+    "idEstadoRadicado": 328,
+    "consecutivoRadicado": "2600466700158",
+    "marker": "PRUEBA SCRUM-496 REAL-09 2026-11-12T15-54-56-623Z",
+    "state": {
+      "id_estado_radicado": 328,
+      "id_radicado": 1050,
+      "consecutivo_radicado": "2600466700158",
+      "estado": 0,
+      "id_usuario_radicado": 27,
+      "id_tarea_workflow": 1140,
+      "system_plantilla_radicado_id_Plantilla": 67,
+      "tipo_plantilla_radicado": 1,
+      "tipo_doc_entrante_id_Tipo_Doc_Entrante": 1
+    },
+    "idTareaWorkflow": 1140
+  },
+  "failureCode": "STORED_SENDER_ID_AND_IDENTIFICATION_MATCH_EXISTING_SOURCE",
+  "failureType": "Error",
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T15:56:18.664Z"
+}

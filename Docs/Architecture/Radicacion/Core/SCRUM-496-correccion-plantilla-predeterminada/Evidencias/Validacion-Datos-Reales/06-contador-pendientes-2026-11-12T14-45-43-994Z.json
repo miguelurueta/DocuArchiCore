@@ -1,0 +1,517 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-06",
+  "startedAtUtc": "2026-11-12T14:45:43.996Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "GET",
+    "route": "/api/radicacion/pendientes/contador"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_AUTHENTICATED_USER_ID_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "AUTHENTICATED_USER_RELATION_EXISTS_ONCE",
+      "passed": true
+    },
+    {
+      "name": "REAL_RADICADOR_ID_POSITIVE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "INDEPENDENT_ROW_FILTER_MATCHES_SQL_COUNT",
+      "passed": true
+    },
+    {
+      "name": "DATABASE_COUNT_IS_NONNEGATIVE_INTEGER",
+      "passed": true
+    },
+    {
+      "name": "AUTHORIZATION_REQUIRED_HTTP401",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_EXISTING_COUNTER_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_TOTAL_MATCHES_INDEPENDENT_DATABASE_COUNT",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_NONNEGATIVE_COUNT",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_MESSAGE_MATCHES_OBSERVED_COUNT",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_owner_META_AND_EMPTY_ERRORS",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_REQUEST_CORRELATED",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_EXISTING_COUNTER_DTO_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_TOTAL_MATCHES_INDEPENDENT_DATABASE_COUNT",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_NONNEGATIVE_COUNT",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_MESSAGE_MATCHES_OBSERVED_COUNT",
+      "passed": true
+    },
+    {
+      "name": "repeat_read_only_META_AND_EMPTY_ERRORS",
+      "passed": true
+    },
+    {
+      "name": "REPEATED_READ_SAME_COMPLETE_DTO",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_AND_ACTOR_CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "ALL_STATE_METADATA_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "PENDING_COUNT_AND_REFERENCE_STATE_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEQUENCES_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_COUNT_UNCHANGED",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealContadorPendientes.cjs",
+    "sha256": "e29ce08c4f23a94d36e026b12074daa8910a76dfc20de70838b1419ec59ce74f"
+  },
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA",
+    "userManagementId": 141,
+    "relatedRadicadorId": 27
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "44e36128a77e8bb584fcbbaa0aae546ff0f67141"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "05123660893e09951860ac21b29c8df6b10593f3974b1bfe0bd74a8eea74617f",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "9beafdf559bf803b4a4a51d0aff1da0c3d797c35693fddedb0790aa2f10ec11e"
+    },
+    "baseUrl": "http://127.0.0.1:50738"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT DATABASE() AS BaseDeDatos,VERSION() AS VersionMotor",
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT id_Remit_Dest_Int,Relacion_Id_Usuario_Radicacion FROM remit_dest_interno WHERE id_Remit_Dest_Int=141",
+      "SELECT id_estado_radicado,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla FROM ra_rad_estados_modulo_radicacion ORDER BY id_estado_radicado",
+      "SELECT COUNT(*) AS TotalPendientes FROM ra_rad_estados_modulo_radicacion WHERE estado=1 AND id_usuario_radicado=27 AND system_plantilla_radicado_id_Plantilla=67",
+      "SELECT id_estado_radicado,estado,id_usuario_radicado,system_plantilla_radicado_id_Plantilla FROM ra_rad_estados_modulo_radicacion WHERE consecutivo_radicado='2600466700157' ORDER BY id_estado_radicado",
+      "SELECT Consecutivo_Rad,Consecutivo_CodBarra FROM system_plantilla_consecutivo_radicado",
+      "SELECT COUNT(*) AS Documentos FROM RAD_GESTION"
+    ],
+    "actor": {
+      "id_Remit_Dest_Int": 141,
+      "Relacion_Id_Usuario_Radicacion": 27
+    },
+    "selectedPendingStateIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      17,
+      23,
+      24,
+      25,
+      26,
+      27,
+      44,
+      45,
+      46,
+      47,
+      53,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      80,
+      95,
+      109,
+      115,
+      118,
+      143,
+      144,
+      146,
+      147,
+      148,
+      152,
+      156,
+      157,
+      159,
+      160,
+      165,
+      176,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      223,
+      224,
+      225,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      282,
+      284,
+      285,
+      287,
+      289,
+      290,
+      302,
+      307,
+      308,
+      309,
+      310,
+      312,
+      313,
+      314,
+      315,
+      317,
+      318,
+      319,
+      321
+    ],
+    "referenceDocumentStates": [
+      {
+        "id_estado_radicado": 327,
+        "estado": 2,
+        "id_usuario_radicado": 27,
+        "system_plantilla_radicado_id_Plantilla": 67
+      }
+    ],
+    "allStateMetadataSha256": "797adec0585dc0989f2498aa7c0ca43ac8b56bf441e64c6eb24d62d0c20d4e17",
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    },
+    "after": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "157",
+          "Consecutivo_CodBarra": "157"
+        }
+      ],
+      "documents": 941,
+      "states": 307
+    }
+  },
+  "expected": {
+    "TotalPendientes": 131,
+    "branch": "existing_own_pending",
+    "selection": {
+      "ownerRadicadorId": 27,
+      "templateId": 67,
+      "state": 1
+    },
+    "excludedExistingRows": {
+      "otherOwnerPending": 4,
+      "ownPendingOtherTemplate": 3,
+      "ownOtherStatuses": 150
+    },
+    "oracle": "Filtrado en memoria de metadata de estados y COUNT SQL por conexión independiente, sin usar respuesta API como expectativa."
+  },
+  "sourceHashes": {
+    "DocuArchi.Api/Controllers/Radicacion/Tramite/RadicacionPendientesController.cs": "4d025e0ac8eb2dcbc222718ab14aa0a510395a4d9499fe7c780b6764e8e1e019",
+    "MiApp.Services/Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs": "3c1b71a802cd98c20b3103c0106a23cdd30abde9622824f0be45c61271599c72",
+    "MiApp.Repository/Repositorio/Radicador/Tramite/RadicacionPendientesContadorRepository.cs": "bfc9ffe3ed264eb3cf9c4352db4e3d7d877a0b54e39d4fba87725f67ed10f891",
+    "MiApp.Repository/Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs": "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53",
+    "MiApp.DTOs/DTOs/Radicacion/Tramite/RadicacionPendientesContadorDto.cs": "e70727200d7cfd31c52eff3b1d008f4f2254ae24e1b7afadf61805b904a768fa"
+  },
+  "requests": [
+    {
+      "name": "unauthenticated",
+      "authenticated": false,
+      "http": {
+        "status": 401,
+        "durationMs": 10,
+        "requestId": null,
+        "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+        "bodyProjection": null
+      }
+    },
+    {
+      "name": "real_authenticated_owner",
+      "authenticated": true,
+      "http": {
+        "status": 200,
+        "durationMs": 64,
+        "requestId": "scrum496-real-06-real_authenticated_owner-eb1b6ffb341a",
+        "responseSha256": "b19c5066d5d42bf6364cc8312ea41c187a913d6caf65933880175e87a270ea83",
+        "bodyProjection": {
+          "success": true,
+          "message": "YES",
+          "data": {
+            "TotalPendientes": 131
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-06-real_authenticated_owner-eb1b6ffb341a",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "repeat_read_only",
+      "authenticated": true,
+      "http": {
+        "status": 200,
+        "durationMs": 11,
+        "requestId": "scrum496-real-06-repeat_read_only-0cbc3340eec7",
+        "responseSha256": "71e3e0b23bd408e6668e91c8170fb6d3c0f874fbbd6d2b141ab9f345c0380dd9",
+        "bodyProjection": {
+          "success": true,
+          "message": "YES",
+          "data": {
+            "TotalPendientes": 131
+          },
+          "meta": {
+            "Total": 0,
+            "Page": 0,
+            "PageSize": 0,
+            "Status": "ok",
+            "RequestId": "scrum496-real-06-repeat_read_only-0cbc3340eec7",
+            "ResponseVersion": "1.0",
+            "RetryAfterMs": null,
+            "Metadata": null
+          },
+          "errors": []
+        }
+      }
+    }
+  ],
+  "authorizationProbeScope": {
+    "expectedStatus": 401,
+    "correlationObserved": null,
+    "limitation": "El401 global precede al filtro MVC; solo se certifica correlación en las respuestas autenticadas del componente."
+  },
+  "technicalChecksStatus": "passed",
+  "observations": [
+    "Login y JWT reales del usuario; no se crean pendientes ni se fuerzan transiciones para fabricar un total positivo.",
+    "El filtro usa radicador relacionado, plantilla entrante67 y estado1. Los estados0/2 y otras plantillas/propietarios no deben sumarse.",
+    "El contador no devuelve filas del listado; se comprueba DTO con solo TotalPendientes y semántica YES/Sin pendientes.",
+    "El arnés no escribe SQL ni crea fixtures; el login conserva sus efectos ordinarios. No acredita interfaz React, IIS ni ramas ausentes en datos existentes."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T14:46:19.459Z"
+}

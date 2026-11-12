@@ -23,7 +23,7 @@ public sealed class TomarSharedDiagnosticTests
         var routes=new SolicitaEstructuraRutaWorkflowRepository(engine.Object);
         Func<DatabaseOperationDiagnostics,Task>[] calls=[
             async d=>{await new RemitDestInternoR(Mock.Of<IEntidadBuilder>(),engine.Object).SolicitaEstructuraIdUsuarioGestion(10,"DA",d);},
-            async d=>{await new SystemPlantillaRadicadoR(engine.Object).SolicitaEstructuraPlantillaRadicacionDefault("DA",d);},
+            async d=>{await new SystemPlantillaRadicadoR(engine.Object).ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, d);},
             async d=>{await new UsuarioWorkflowR(engine.Object).SolicitaEstructuraIdUsuarioWorkflowId(20,"WF",d);},
             async d=>{await new GruposWorkflowR(engine.Object).SolicitaIdActividadRelacionadaGrupo(1,"WF",d);},
             async d=>{await new SolicitaDatosActividadInicioFlujoRepository(engine.Object).SolicitaDatosActividadInicioFlujoAsync(30,"WF",d);},

@@ -1,0 +1,48 @@
+{
+  "issueKey": "SCRUM-496",
+  "operation": "read_only_local_provider_probe",
+  "recordedAtUtc": "2026-11-11T18:12:25.617Z",
+  "command": "node Tools/e2e-agent/src/scrum496LocalProviderProbe.cjs",
+  "provider": [
+    {
+      "Version": "5.1.37-community",
+      "IsolationLevel": "REPEATABLE-READ",
+      "IdentifierCasing": 1
+    }
+  ],
+  "tables": [
+    {
+      "TABLE_NAME": "ra_rad_estados_modulo_radicacion",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_consecutivo_radicado",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "INDEX_NAME": "Nombre_Plantilla_Radicado",
+      "COLUMN_NAME": "Nombre_Plantilla_Radicado",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "INDEX_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Plantilla",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1
+    }
+  ],
+  "sourceRowsRead": 0,
+  "remainingSelectorFixtureSchemas": 0
+}

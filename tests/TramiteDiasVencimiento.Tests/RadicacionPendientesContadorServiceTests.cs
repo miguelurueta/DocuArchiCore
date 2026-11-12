@@ -99,7 +99,7 @@ public sealed class RadicacionPendientesContadorServiceTests
         Assert.False(result.success);
         Assert.Contains(result.errors!.OfType<AppError>(), e => e.Field == "usuarioGestion.data.Relacion_Id_Usuario_Radicacion");
         remitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"), Times.Once);
-        plantillaRepo.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
+        plantillaRepo.Verify(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync(It.IsAny<string>(), MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
         contadorRepo.Verify(
             r => r.SolicitaTotalPendientes(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()),
             Times.Never);
@@ -110,7 +110,7 @@ public sealed class RadicacionPendientesContadorServiceTests
     {
         var service = BuildService(out _, out var plantillaRepo, out var contadorRepo);
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = false,
@@ -142,7 +142,7 @@ public sealed class RadicacionPendientesContadorServiceTests
             .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
             .ReturnsAsync(BuildUsuarioGestionResponse(idUsuarioRadicacion));
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,

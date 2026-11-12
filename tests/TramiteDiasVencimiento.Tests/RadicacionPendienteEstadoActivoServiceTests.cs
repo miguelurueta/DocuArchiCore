@@ -322,7 +322,7 @@ public sealed partial class RadicacionPendienteEstadoActivoServiceTests
         Assert.False(result.success);
         Assert.Contains(result.errors!.OfType<AppError>(), e => e.Field == "usuarioGestion.data.Relacion_Id_Usuario_Radicacion");
         remitRepo.Verify(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()), Times.Once);
-        plantillaRepo.Verify(r => r.SolicitaEstructuraPlantillaRadicacionDefault(It.IsAny<string>()), Times.Never);
+        plantillaRepo.Verify(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync(It.IsAny<string>(), MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()), Times.Never);
         estadoRepo.Verify(
             r => r.SolicitaEstadoActivo(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()),
             Times.Never);
@@ -345,7 +345,7 @@ public sealed partial class RadicacionPendienteEstadoActivoServiceTests
             .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(BuildUsuarioGestionResponse(idUsuarioRadicacion));
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA", It.IsAny<DatabaseOperationDiagnostics>()))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,

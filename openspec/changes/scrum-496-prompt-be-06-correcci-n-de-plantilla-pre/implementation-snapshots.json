@@ -1,0 +1,75 @@
+{
+  "issueKey": "SCRUM-496",
+  "recordedAtUtc": "2026-11-12T12:48:30.341188+00:00",
+  "scope": "local_implementation_snapshots_not_published",
+  "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Models",
+      "baseSha": "4bf5fd2c3d554521a2728625894d386538a5c1ff",
+      "sha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Models/Radicacion/PlantillaRadicado/DireccionPlantillaRadicacion.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Models.patch",
+      "patchSha256": "229454857ea067ea58200140587cdd26150a133fd3751e404da7fca10d94fea2"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Repository",
+      "baseSha": "f828ad0e0e69bd16c65c06c23366891d1910ba58",
+      "sha": "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+        "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+        "Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs",
+        "Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs",
+        "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Repository.patch",
+      "patchSha256": "66f760936fb059d7659f10ee3d3c79c4794566898672bd3b3bf7be3e64041181"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\MiApp.Services",
+      "baseSha": "bf9927ecdbf11fb1ca96a2eb5870b2b1b2d85d38",
+      "sha": "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs",
+        "Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs",
+        "Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs",
+        "Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs",
+        "Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs",
+        "Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs",
+        "Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs",
+        "Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs",
+        "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+        "Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs",
+        "Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/MiApp.Services-real02.patch",
+      "patchSha256": "ed865f4b21c23c13901fa1d3776ad4e17e8f9e0fc8c80ff53aa2b320f50e4164"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum496-workspaces\\DocuArchi.Api",
+      "baseSha": "e75ed6e48c0b8457a4071d0785386c220c923c32",
+      "sha": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+      "branch": "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+      "files": [
+        "Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs",
+        "Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs"
+      ],
+      "patch": ".tmp/scrum496-snapshots/DocuArchi.Api.patch",
+      "patchSha256": "fc37a792fcfe84c39cca9491c9a99052e8959b08430306ece74ed322eefc99d2"
+    }
+  ]
+}

@@ -1,0 +1,1021 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-02",
+  "startedAtUtc": "2026-11-12T12:16:54.208Z",
+  "scope": "real_existing_local_data_real_login_actual_implementation",
+  "status": "passed",
+  "request": {
+    "method": "GET",
+    "route": "/api/PlantillaRadicado/listaPlantilla"
+  },
+  "checks": [
+    {
+      "name": "REAL_CREDENTIALS_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "EXPECTED_AUTH_COMPANY_AND_MODULE",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DA_CONNECTION_CONFIGURED",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_JWT_CONFIGURATION_AVAILABLE",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_DocuArchi.Api",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Models",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Repository",
+      "passed": true
+    },
+    {
+      "name": "TESTED_IMPLEMENTATION_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "RUNTIME_ASSEMBLY_MATCH_MiApp.Services",
+      "passed": true
+    },
+    {
+      "name": "LOGIN_RESOLVED_REAL_ALIAS",
+      "passed": true
+    },
+    {
+      "name": "LOCAL_DATABASE_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "REAL_DEFAULT_STILL_UNIQUE_67",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_DATABASE_NOT_SYNTHETIC",
+      "passed": true
+    },
+    {
+      "name": "CONFIGURATION_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "SEQUENCE_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_AND_STATE_COUNTS_UNCHANGED",
+      "passed": true
+    },
+    {
+      "name": "LISTA_HTTP200_SUCCESS",
+      "passed": true
+    },
+    {
+      "name": "CONTROLS_NOT_EMPTY",
+      "passed": true
+    },
+    {
+      "name": "EXISTING_CONTROL_CONTRACT",
+      "passed": true
+    },
+    {
+      "name": "FIXED_CONTROLS_PRESENT",
+      "passed": true
+    },
+    {
+      "name": "DOCUMENT_CONTROLS_FROM_RAD_GESTION",
+      "passed": true
+    },
+    {
+      "name": "NO_OTHER_TEMPLATE_CONTROLS",
+      "passed": true
+    },
+    {
+      "name": "JWT_ALIAS_IN_CONTROLS",
+      "passed": true
+    },
+    {
+      "name": "ACTIVE_DB_FIELDS_MATCH_NAME_TYPE_ALIAS_SECTION",
+      "passed": true
+    },
+    {
+      "name": "SCRIPT_IDS_BELONG_TO_TEMPLATE_67",
+      "passed": true
+    }
+  ],
+  "databaseWritesByHarness": 0,
+  "seededRows": 0,
+  "harness": {
+    "path": "Tools\\e2e-agent\\src\\scrum496RealPlantillaStructure.cjs",
+    "sha256": "fec60ff359bdb578e44df12ed20089e07726243c61566591d099c34e341273c5",
+    "compatibilityNote": "TipoRadicado.ComportamientoCampo=null existe en baseline anterior/actual; CampoPlantillaDTO React declara string | null. Solo se admite esa excepción observada."
+  },
+  "phase": "complete",
+  "auth": {
+    "companyId": 2,
+    "moduleId": 12,
+    "kind": "real_login_with_existing_local_credentials",
+    "loginHttpStatus": 200,
+    "databaseAlias": "DA"
+  },
+  "runtime": {
+    "environment": "Production",
+    "host": "owned_local_process_not_IIS",
+    "repositories": [
+      {
+        "name": "DocuArchi.Api",
+        "commit": "6b9e8717b8f992400f0f0b282eaa0747b404c5a3"
+      },
+      {
+        "name": "MiApp.Models",
+        "commit": "e672ffaae398b14bf62a8b4c94b896799cfba1d4"
+      },
+      {
+        "name": "MiApp.Repository",
+        "commit": "e9561143d4c617eff5e4583f4f051dfbc9a89db2"
+      },
+      {
+        "name": "MiApp.Services",
+        "commit": "9a582e08656741ae9210ae9ad8ca81f573fb4973"
+      }
+    ],
+    "binaryHashes": {
+      "DocuArchi.Api": "0e9c205768f2c5e02cf9038b4e63ba776768312cee0e5adabaa01d3ea5f77cac",
+      "MiApp.Models": "4ba349a819847d10f6ec3215c0bc966e338bf7e807bf190718368d3c30249525",
+      "MiApp.Repository": "38a650071e6f34450a8f329dd63d8c2547055fa1174a0871ee33fe5086b8bfdf",
+      "MiApp.Services": "760ecc2a0dfe50cbd45dc941055cd062006442aa6388060b60b47948b56f95b0"
+    },
+    "baseUrl": "http://127.0.0.1:3506"
+  },
+  "database": {
+    "environment": {
+      "BaseDeDatos": "docuarchi",
+      "VersionMotor": "5.1.37-community"
+    },
+    "queries": [
+      "SELECT id_Plantilla,Nombre_Plantilla_Radicado,Tipo_Plantilla,Estado_Plantilla,util_default_radicado FROM system_plantilla_radicado ORDER BY id_Plantilla",
+      "SELECT id_detalle_plantilla_radicado,Campo_Plantilla,Tipo_Campo,Comportamiento_Campo,Alias_Campo,Estado_Campo,Campo_Obligatorio,Orden_Campo,TagSesion FROM detalle_plantilla_radicado WHERE System_Plantilla_Radicado_id_Plantilla=67 ORDER BY Orden_Campo,id_detalle_plantilla_radicado",
+      "SELECT Id_Script,NOMBRE_CAMPO,TIPO_SCRIPT FROM ra_script_actividades WHERE system_plantilla_radicado_id_Plantilla=67 AND Estado_Script=1 ORDER BY Id_Script"
+    ],
+    "templates": [
+      {
+        "id_Plantilla": 67,
+        "Nombre_Plantilla_Radicado": "RAD_GESTION",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 1,
+        "util_default_radicado": 1
+      },
+      {
+        "id_Plantilla": 69,
+        "Nombre_Plantilla_Radicado": "RAD_GESTIONSALIENTE",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 1,
+        "util_default_radicado": 0
+      },
+      {
+        "id_Plantilla": 74,
+        "Nombre_Plantilla_Radicado": "RAD_LIQUIDACION",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0
+      },
+      {
+        "id_Plantilla": 75,
+        "Nombre_Plantilla_Radicado": "RAD_COMPRAS",
+        "Tipo_Plantilla": "RADICACION ENTRANTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0
+      },
+      {
+        "id_Plantilla": 76,
+        "Nombre_Plantilla_Radicado": "RAD_COMPRASSALIENTE",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0
+      },
+      {
+        "id_Plantilla": 82,
+        "Nombre_Plantilla_Radicado": "RAD_PRUEBA",
+        "Tipo_Plantilla": "RADICACION SALIENTE",
+        "Estado_Plantilla": 0,
+        "util_default_radicado": 0
+      }
+    ],
+    "fields": [
+      {
+        "id_detalle_plantilla_radicado": 3,
+        "Campo_Plantilla": "IDENTIFICACION_REMITENTE",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "IDENTIFICACION_REMITENTE",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 1,
+        "Orden_Campo": 0,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 1,
+        "Campo_Plantilla": "CITARADICADO",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "CITARADICADO",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 1,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 2,
+        "Campo_Plantilla": "FECHALIMITERESPUESTA",
+        "Tipo_Campo": "DATE",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "FECHALIMITERESPUESTA",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 2,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 7,
+        "Campo_Plantilla": "GRUPOSOCIAL",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "SELECCION",
+        "Alias_Campo": "Tipo de Población",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 3,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 8,
+        "Campo_Plantilla": "GRUPOETNICO",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "SELECCION",
+        "Alias_Campo": "GRUPO ETNICO",
+        "Estado_Campo": 0,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 4,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 9,
+        "Campo_Plantilla": "MEDIORECEPCION",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "SELECCION",
+        "Alias_Campo": "Tipo de Recepción",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 1,
+        "Orden_Campo": 5,
+        "TagSesion": "CRECEPCION"
+      },
+      {
+        "id_detalle_plantilla_radicado": 12,
+        "Campo_Plantilla": "NOMBREPETICIONA",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "NOMBRE PETICIONARIO",
+        "Estado_Campo": 0,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 6,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 22,
+        "Campo_Plantilla": "CODIGOCLIENTE",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "CODIGOCLIENTE",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 7,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 23,
+        "Campo_Plantilla": "PERIODOFACTURA",
+        "Tipo_Campo": "DATE",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "PERIODOFACTURA",
+        "Estado_Campo": 0,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 8,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 27,
+        "Campo_Plantilla": "PLACA",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "CAMPO PLACA",
+        "Estado_Campo": 1,
+        "Campo_Obligatorio": 1,
+        "Orden_Campo": 9,
+        "TagSesion": "CESPECIAL"
+      },
+      {
+        "id_detalle_plantilla_radicado": 28,
+        "Campo_Plantilla": "Remitente_Cor",
+        "Tipo_Campo": "VARCHAR",
+        "Comportamiento_Campo": "DIGITACION",
+        "Alias_Campo": "Remitente_Cor",
+        "Estado_Campo": 0,
+        "Campo_Obligatorio": 0,
+        "Orden_Campo": 100,
+        "TagSesion": "CESPECIAL"
+      }
+    ],
+    "scripts": [
+      {
+        "Id_Script": 794,
+        "NOMBRE_CAMPO": "REMITENTE_COR",
+        "TIPO_SCRIPT": "DINAMICOEXTERNO"
+      }
+    ],
+    "before": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "156",
+          "Consecutivo_CodBarra": "156"
+        }
+      ],
+      "documents": 940,
+      "states": 306
+    },
+    "after": {
+      "sequence": [
+        {
+          "Consecutivo_Rad": "156",
+          "Consecutivo_CodBarra": "156"
+        }
+      ],
+      "documents": 940,
+      "states": 306
+    }
+  },
+  "http": {
+    "status": 200,
+    "durationMs": 132,
+    "requestId": "scrum496-real-02-7d4e11baa0d4ffde",
+    "responseSha256": "8f82436c9365345acace628eb564f06584d7ab8a012dda4d48161f838d9cacd8",
+    "bodyProjection": {
+      "success": true,
+      "message": "YES",
+      "data": [
+        {
+          "name_campo": "Descripcion_Documento",
+          "aleas_campo": "Támite",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "SELECCION",
+          "campo_tip": 0,
+          "tbl_control": "tipo_doc_entrante",
+          "dbms_control": "DA",
+          "TagSesion": "CLASIFIC",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 120,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "TipoRadicado",
+          "aleas_campo": "Tipo de Radicado",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": null,
+          "campo_tip": 0,
+          "tbl_control": "ra_rad_tipo_radicacion",
+          "dbms_control": "DA",
+          "TagSesion": "CRECEPCION",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "RE_flujo_trabajo",
+          "aleas_campo": "Flujo tramite",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "SELECCION",
+          "campo_tip": 0,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CLASIFIC",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 120,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "ASUNTO",
+          "aleas_campo": "Asunto",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "AUTOCOMPLETE",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CLASIFIC",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 80,
+          "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "REMITENTE_COR",
+          "aleas_campo": "Solicitante",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "TOMSELECT",
+          "campo_tip": 15,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CREMIT",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 120,
+          "apiMethod": "ServiceSolicitaDatosAutoCompleteTerceroPlantilla",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 794,
+          "name_plantilla_validacion": "destinatario_externo"
+        },
+        {
+          "name_campo": "Destinatario_Cor",
+          "aleas_campo": "Responsable del tramite",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "TOMSELECT",
+          "campo_tip": 15,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CRDEST",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 120,
+          "apiMethod": "ServiceSolicitaAutoCompleteCamposDinamicos",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": "remit_dest_interno"
+        },
+        {
+          "name_campo": "FECHALIMITERESPUESTA",
+          "aleas_campo": "Fecha Límite Respuesta",
+          "tipo_campo": "DATE",
+          "ComportamientoCampo": "DATE",
+          "campo_tip": 15,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CLASIFIC",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 12,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": ""
+        },
+        {
+          "name_campo": "ANEXOS_COR",
+          "aleas_campo": "Anexos del Radicado",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "AUTOCOMPLETE",
+          "campo_tip": 15,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CRECEPCION",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 80,
+          "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": ""
+        },
+        {
+          "name_campo": "IDENTIFICACION_REMITENTE",
+          "aleas_campo": "IDENTIFICACION_REMITENTE",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "AUTOCOMPLETE",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CESPECIAL",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "GRUPOSOCIAL",
+          "aleas_campo": "Tipo de Población",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "SELECCION",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CESPECIAL",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "MEDIORECEPCION",
+          "aleas_campo": "Tipo de Recepción",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "SELECCION",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CRECEPCION",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": null,
+          "serviceName": null,
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "CODIGOCLIENTE",
+          "aleas_campo": "CODIGOCLIENTE",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "AUTOCOMPLETE",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CESPECIAL",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        },
+        {
+          "name_campo": "PLACA",
+          "aleas_campo": "CAMPO PLACA",
+          "tipo_campo": "VARCHAR",
+          "ComportamientoCampo": "AUTOCOMPLETE",
+          "campo_tip": 1,
+          "tbl_control": "RAD_GESTION",
+          "dbms_control": "DA",
+          "TagSesion": "CESPECIAL",
+          "obligatorio_campo": 1,
+          "disable_campo": 0,
+          "max_leng_campo": 30,
+          "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+          "serviceName": "Radicacion",
+          "validacionDinamicaDestino": false,
+          "validacionDinamicaOrigen": null,
+          "idScriptOrigen": 0,
+          "id_escript": 0,
+          "name_plantilla_validacion": null
+        }
+      ],
+      "meta": null,
+      "errors": [
+        {
+          "Type": "Auto complete",
+          "Code": null,
+          "Message": "YES",
+          "UserMessage": null,
+          "Field": "DetallePlantillaRadicado.SolicitaEstructuraCamposRadicacio"
+        }
+      ]
+    },
+    "projectionNote": "Solo metadata de controles: se omiten valores documentales, código de scripts y textos de opciones de catálogos."
+  },
+  "fields": {
+    "returnedCount": 13,
+    "configuredCount": 11,
+    "activeConfiguredCount": 7,
+    "controls": [
+      {
+        "name_campo": "Descripcion_Documento",
+        "aleas_campo": "Támite",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "SELECCION",
+        "campo_tip": 0,
+        "tbl_control": "tipo_doc_entrante",
+        "dbms_control": "DA",
+        "TagSesion": "CLASIFIC",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 120,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "TipoRadicado",
+        "aleas_campo": "Tipo de Radicado",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": null,
+        "campo_tip": 0,
+        "tbl_control": "ra_rad_tipo_radicacion",
+        "dbms_control": "DA",
+        "TagSesion": "CRECEPCION",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "RE_flujo_trabajo",
+        "aleas_campo": "Flujo tramite",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "SELECCION",
+        "campo_tip": 0,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CLASIFIC",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 120,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "ASUNTO",
+        "aleas_campo": "Asunto",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "AUTOCOMPLETE",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CLASIFIC",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 80,
+        "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "REMITENTE_COR",
+        "aleas_campo": "Solicitante",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "TOMSELECT",
+        "campo_tip": 15,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CREMIT",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 120,
+        "apiMethod": "ServiceSolicitaDatosAutoCompleteTerceroPlantilla",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 794,
+        "name_plantilla_validacion": "destinatario_externo"
+      },
+      {
+        "name_campo": "Destinatario_Cor",
+        "aleas_campo": "Responsable del tramite",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "TOMSELECT",
+        "campo_tip": 15,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CRDEST",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 120,
+        "apiMethod": "ServiceSolicitaAutoCompleteCamposDinamicos",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": "remit_dest_interno"
+      },
+      {
+        "name_campo": "FECHALIMITERESPUESTA",
+        "aleas_campo": "Fecha Límite Respuesta",
+        "tipo_campo": "DATE",
+        "ComportamientoCampo": "DATE",
+        "campo_tip": 15,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CLASIFIC",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 12,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": ""
+      },
+      {
+        "name_campo": "ANEXOS_COR",
+        "aleas_campo": "Anexos del Radicado",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "AUTOCOMPLETE",
+        "campo_tip": 15,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CRECEPCION",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 80,
+        "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": ""
+      },
+      {
+        "name_campo": "IDENTIFICACION_REMITENTE",
+        "aleas_campo": "IDENTIFICACION_REMITENTE",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "AUTOCOMPLETE",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CESPECIAL",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "GRUPOSOCIAL",
+        "aleas_campo": "Tipo de Población",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "SELECCION",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CESPECIAL",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "MEDIORECEPCION",
+        "aleas_campo": "Tipo de Recepción",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "SELECCION",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CRECEPCION",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": null,
+        "serviceName": null,
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "CODIGOCLIENTE",
+        "aleas_campo": "CODIGOCLIENTE",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "AUTOCOMPLETE",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CESPECIAL",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      },
+      {
+        "name_campo": "PLACA",
+        "aleas_campo": "CAMPO PLACA",
+        "tipo_campo": "VARCHAR",
+        "ComportamientoCampo": "AUTOCOMPLETE",
+        "campo_tip": 1,
+        "tbl_control": "RAD_GESTION",
+        "dbms_control": "DA",
+        "TagSesion": "CESPECIAL",
+        "obligatorio_campo": 1,
+        "disable_campo": 0,
+        "max_leng_campo": 30,
+        "apiMethod": "ServiceSolicitaDatosAutoCompletePlantillaRadicado",
+        "serviceName": "Radicacion",
+        "validacionDinamicaDestino": false,
+        "validacionDinamicaOrigen": null,
+        "idScriptOrigen": 0,
+        "id_escript": 0,
+        "name_plantilla_validacion": null
+      }
+    ],
+    "comparisons": [
+      {
+        "field": "IDENTIFICACION_REMITENTE",
+        "dbType": "VARCHAR",
+        "dbAlias": "IDENTIFICACION_REMITENTE",
+        "dbSection": "CESPECIAL",
+        "returned": [
+          {
+            "field": "IDENTIFICACION_REMITENTE",
+            "type": "VARCHAR",
+            "alias": "IDENTIFICACION_REMITENTE",
+            "section": "CESPECIAL",
+            "table": "RAD_GESTION"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "field": "GRUPOSOCIAL",
+        "dbType": "VARCHAR",
+        "dbAlias": "Tipo de Población",
+        "dbSection": "CESPECIAL",
+        "returned": [
+          {
+            "field": "GRUPOSOCIAL",
+            "type": "VARCHAR",
+            "alias": "Tipo de Población",
+            "section": "CESPECIAL",
+            "table": "RAD_GESTION"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "field": "MEDIORECEPCION",
+        "dbType": "VARCHAR",
+        "dbAlias": "Tipo de Recepción",
+        "dbSection": "CRECEPCION",
+        "returned": [
+          {
+            "field": "MEDIORECEPCION",
+            "type": "VARCHAR",
+            "alias": "Tipo de Recepción",
+            "section": "CRECEPCION",
+            "table": "RAD_GESTION"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "field": "CODIGOCLIENTE",
+        "dbType": "VARCHAR",
+        "dbAlias": "CODIGOCLIENTE",
+        "dbSection": "CESPECIAL",
+        "returned": [
+          {
+            "field": "CODIGOCLIENTE",
+            "type": "VARCHAR",
+            "alias": "CODIGOCLIENTE",
+            "section": "CESPECIAL",
+            "table": "RAD_GESTION"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "field": "PLACA",
+        "dbType": "VARCHAR",
+        "dbAlias": "CAMPO PLACA",
+        "dbSection": "CESPECIAL",
+        "returned": [
+          {
+            "field": "PLACA",
+            "type": "VARCHAR",
+            "alias": "CAMPO PLACA",
+            "section": "CESPECIAL",
+            "table": "RAD_GESTION"
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "validationDestinations": [],
+    "destinationMetadataCheck": {
+      "status": "not_exercised",
+      "reason": "La respuesta no contiene destinos marcados; no se presenta una aserción vacía como validación de asignar-campos."
+    }
+  },
+  "observations": [
+    "El servicio agrega controles fijos; no debe igualarse el total de controles al número de filas de detalle.",
+    "Este caso verifica pertenencia y contrato de metadata; no ejecuta asignar-campos ni interacción React."
+  ],
+  "ownedApiStopped": true,
+  "completedAtUtc": "2026-11-12T12:17:18.096Z"
+}

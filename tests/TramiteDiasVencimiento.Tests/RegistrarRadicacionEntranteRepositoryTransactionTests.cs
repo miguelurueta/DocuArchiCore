@@ -7,6 +7,9 @@ using MiApp.Models.Models.Radicacion.PlantillaRadicado;
 using MiApp.Models.Models.Radicacion.TipoTramite;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.Tramite;
+using MiApp.Repository.Repositorio.Radicador.PlantillaRadicado;
+using MiApp.DTOs.DTOs.Utilidades;
+using Moq;
 using Xunit;
 
 namespace TramiteDiasVencimiento.Tests;
@@ -155,7 +158,8 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.Equal("Remitente", GetSolicitudRespuestaValue(result, "DESTINATARIO"));
         Assert.Equal("DESTINATARIO BACKEND", GetSolicitudRespuestaValue(result, "USUARIO_RESPONSABLE"));
         Assert.Equal("TRAMITE DIRECTO", GetSolicitudRespuestaValue(result, "TRAMITE_DOCUMENTO"));
-        Assert.Equal(77, GetSolicitudRespuestaValue(result, "ID_USER"));
+        // SCRUM-485 asigna la solicitud al destinatario; el actor autenticado se conserva en la auditoría.
+        Assert.Equal(9L, GetSolicitudRespuestaValue(result, "ID_USER"));
         Assert.Equal(55, GetSolicitudRespuestaValue(result, "id_usuario_radicador"));
         Assert.Equal(7, GetSolicitudRespuestaValue(result, "ID_AREA"));
         Assert.Equal(new DateTime(2026, 6, 20), GetSolicitudRespuestaValue(result, "FECHA_VENCE"));
@@ -213,6 +217,46 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         Assert.False(factory.LastConnection.LastTransaction!.Committed);
         Assert.True(factory.LastConnection.LastTransaction.RolledBack);
         Assert.Contains("Q04", result.errors!.OfType<MiApp.DTOs.DTOs.Errors.AppError>().First().Message);
+    }
+
+    [Theory]
+    [InlineData(false, "PLANTILLA_SELECCION_CAMBIO")]
+    [InlineData(true, "PLANTILLA_METADATA_CAMBIO")]
+    public async Task RevalidacionContradictoriaRevierteAntesDeConsumoYConservaDiagnostico(bool cambiaTabla, string motivo)
+    {
+        var factory = new FakeDbConnectionFactory();
+        var selector = new Mock<ISystemPlantillaRadicadoR>(MockBehavior.Strict);
+        selector.Setup(x => x.RevalidarPlantillaPredeterminadaPorDireccionAsync("DA", DireccionPlantillaRadicacion.Entrante, 100,
+                It.IsAny<IDbConnection>(), It.IsAny<IDbTransaction>(), It.IsAny<DatabaseOperationDiagnostics>()))
+            .Callback<string, DireccionPlantillaRadicacion, int, IDbConnection, IDbTransaction, DatabaseOperationDiagnostics>(
+                (_, _, _, conexion, transaccion, _) =>
+                {
+                    Assert.Same(factory.LastConnection, conexion);
+                    Assert.Same(factory.LastConnection!.LastTransaction, transaccion);
+                    Assert.Equal(IsolationLevel.RepeatableRead, factory.LastConnection.IsolationRequested);
+                    Assert.Equal(["Q01"], factory.LastConnection.ExecutedSteps);
+                })
+            .ReturnsAsync(cambiaTabla
+                ? new AppResponses<SystemPlantillaRadicado> { success = true,
+                    data = new SystemPlantillaRadicado { id_Plantilla = 100, Nombre_Plantilla_Radicado = "otra_tabla", Tipo_Plantilla = "RADICACION ENTRANTE" } }
+                : new AppResponses<SystemPlantillaRadicado> { success = false, data = null!,
+                    meta = new AppMeta { Metadata = new Dictionary<string, object?> {
+                        ["Operation"] = "revalidate-da-template", ["TechnicalCode"] = motivo } } });
+        var repository = new RegistrarRadicacionEntranteRepository(factory, new RegistroPlantillaBuilder(), new RegistroGeneralBuilder(),
+            new RegistroSolicitudRespuestaBuilder(), new RegistroLogRespuestalBuilder(), new RegistroEstadoIniciallBuilder(),
+            new RegistroRadicacionPolicyService(), selector.Object);
+
+        var result = await repository.RegistrarRadicacionEntranteAsync(BuildRequest("ENTRANTE"), 55, 10, "DA", "127.0.0.1", 1,
+            "RADICACION", BuildPlantilla(100), [], BuildBackendParams(), BuildTipoDocEntrante(302, 100));
+
+        Assert.False(result.success);
+        Assert.Null(result.data);
+        Assert.Equal(motivo, result.meta!.Metadata!["TechnicalCode"]);
+        Assert.Equal("revalidate-da-template", result.meta.Metadata["Operation"]);
+        Assert.Equal(["Q01"], factory.LastConnection!.ExecutedSteps);
+        Assert.True(factory.LastConnection.LastTransaction!.RolledBack);
+        Assert.False(factory.LastConnection.LastTransaction.Committed);
+        selector.VerifyAll();
     }
 
     [Fact]
@@ -546,6 +590,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         public List<string> ExecutedSteps { get; } = [];
         public Dictionary<string, object?> LastCommandParameters { get; } = new(StringComparer.OrdinalIgnoreCase);
         public FakeDbTransaction? LastTransaction { get; private set; }
+        public IsolationLevel IsolationRequested { get; private set; }
 
         public override string ConnectionString { get; set; } = "fake";
         public override string Database => "fake";
@@ -559,6 +604,7 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
 
         protected override DbTransaction BeginDbTransaction(IsolationLevel isolationLevel)
         {
+            IsolationRequested = isolationLevel;
             LastTransaction = new FakeDbTransaction(this, _failOnStep == "COMMIT");
             return LastTransaction;
         }
@@ -672,6 +718,17 @@ public sealed class RegistrarRadicacionEntranteRepositoryTransactionTests
         protected override DbParameter CreateDbParameter() => new FakeDbParameter();
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
         {
+            if (CommandText.Contains("UPPER(TRIM(Tipo_Plantilla))", StringComparison.OrdinalIgnoreCase))
+            {
+                var seleccion = new DataTable();
+                seleccion.Columns.Add("id_Plantilla", typeof(int));
+                seleccion.Columns.Add("Nombre_Plantilla_Radicado", typeof(string));
+                seleccion.Columns.Add("Tipo_Plantilla", typeof(string));
+                seleccion.Columns.Add("Estado_Plantilla", typeof(int));
+                seleccion.Columns.Add("util_default_radicado", typeof(int));
+                seleccion.Rows.Add(100, "ra_plantilla_100", "RADICACION ENTRANTE", 1, 1);
+                return seleccion.CreateDataReader();
+            }
             if (CommandText.Contains("FROM system_plantilla_radicado", StringComparison.OrdinalIgnoreCase)
                 && CommandText.Contains("FOR UPDATE", StringComparison.OrdinalIgnoreCase))
             {

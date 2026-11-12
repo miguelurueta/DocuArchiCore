@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-496",
+  "executedAtUtc": "2026-11-11T23:16:54.0358905Z",
+  "environment": "Production",
+  "transport": "http-kestrel",
+  "scope": "http_integration_data_dependencies_doubled",
+  "result": "passed",
+  "method": "GET",
+  "route": "/api/radicacion/pendientes/contador",
+  "scenario": "timeout",
+  "profile": "synthetic-jwt-framework-validation",
+  "httpStatus": 400,
+  "responseCorrelationId": "scrum496-d579157d1baf4121a9cb60497aae50ba",
+  "body": {
+    "success": false,
+    "message": "No fue posible resolver la plantilla default de radicacion.",
+    "data": null,
+    "meta": {
+      "Total": 0,
+      "Page": 0,
+      "PageSize": 0,
+      "Status": "ERROR",
+      "RequestId": "scrum496-d579157d1baf4121a9cb60497aae50ba",
+      "ResponseVersion": null,
+      "RetryAfterMs": null,
+      "Metadata": {
+        "Stage": "lookup",
+        "Operation": "read-da-template",
+        "TechnicalCode": "PLANTILLA_CONSULTA_TIMEOUT",
+        "TechnicalDetail": "Se agot\u00F3 el tiempo de consulta de la configuraci\u00F3n de plantillas."
+      }
+    },
+    "errors": [
+      {
+        "Type": "Error",
+        "Code": "RADICACION_CONTADOR_VALIDATION",
+        "Message": "No fue posible resolver la plantilla default de radicacion.",
+        "UserMessage": "No fue posible resolver la plantilla default de radicacion.",
+        "Field": "plantilla"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "Stage": "lookup",
+      "Operation": "read-da-template",
+      "ErrorCode": "RADICACION_CONTADOR_VALIDATION",
+      "MetaStatus": "ERROR",
+      "DurationMs": 0,
+      "RequestId": "scrum496-d579157d1baf4121a9cb60497aae50ba",
+      "UsuarioId": 10,
+      "{OriginalFormat}": "stage={Stage} operation={Operation} errorCode={ErrorCode} metaStatus={MetaStatus} durationMs={DurationMs} requestId={RequestId} usuarioId={UsuarioId}"
+    }
+  ],
+  "knownCausePreservedInMemory": true,
+  "databaseEffects": "No business DB opened; data dependencies are doubles."
+}

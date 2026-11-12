@@ -130,7 +130,7 @@ public sealed class EnviarRadicadoPendienteServiceTests
             .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(10, "DA"))
             .ReturnsAsync(BuildUsuarioGestionResponse(55));
         plantillaRepo
-            .Setup(r => r.SolicitaEstructuraPlantillaRadicacionDefault("DA"))
+            .Setup(r => r.ConsultarPlantillaPredeterminadaPorDireccionAsync("DA", MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante, Moq.It.IsAny<MiApp.Repository.Repositorio.DataAccess.DatabaseOperationDiagnostics>()))
             .ReturnsAsync(new AppResponses<SystemPlantillaRadicado>
             {
                 success = true,

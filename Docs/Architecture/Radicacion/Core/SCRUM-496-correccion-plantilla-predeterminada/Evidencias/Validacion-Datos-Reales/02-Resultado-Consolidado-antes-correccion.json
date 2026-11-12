@@ -1,0 +1,32 @@
+{
+  "issueKey": "SCRUM-496",
+  "case": "REAL-02",
+  "reviewedAtUtc": "2026-11-12T12:22:02.431513+00:00",
+  "status": "partial_metadata_mismatch",
+  "structureResult": "passed",
+  "httpStatus": 200,
+  "returnedControls": 13,
+  "dynamicFieldsMatched": [
+    "IDENTIFICACION_REMITENTE",
+    "GRUPOSOCIAL",
+    "MEDIORECEPCION",
+    "CODIGOCLIENTE",
+    "PLACA"
+  ],
+  "validationMetadataResult": "failed",
+  "missingMetadata": [
+    {
+      "Script_actividades_Id_Script": 794,
+      "Campo_Fuente_Plan_Valid": "IDENTIFICACION",
+      "Campo_Destino_Plan_Radic": "IDENTIFICACION_REMITENTE"
+    }
+  ],
+  "httpEvidence": "02-listaPlantilla-2026-11-12T12-16-54-207Z.json",
+  "httpEvidenceSha256": "90667d883123a97bd292e5d454332c2ea8cebbb6764649a2c06af50dac0488e6",
+  "metadataEvidence": "02-metadatos-validacion-2026-11-12T12-19-26-085Z.json",
+  "causeEvidence": "02-revision-causa.json",
+  "preexistingHelper": true,
+  "databaseMutationsByHarness": 0,
+  "seededRows": 0,
+  "limits": "El PASS del archivo HTTP acredita estructura/contrato y pertenencia; el contraste adicional de relaciones dinámicas impide aprobar REAL-02 completa."
+}

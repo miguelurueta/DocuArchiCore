@@ -1,0 +1,264 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-11T23:26:17.559506+00:00",
+  "members": [
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/RadicacionServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.RadicacionServiceCollectionExtensions.AddRadicacionCore`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "563de04dcd708636486e9dc09604fb00a094da4551c29274112686ac37b66387",
+      "status": "passed",
+      "explanation": "Registra la correlación existente y el filtro mediante TryAddScoped y evita duplicar el ServiceFilter; conserva políticas y configuración previas. XML identifica colección, configuración y colección devuelta.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Firma pública existente invocada por DocuArchi.Api/Program.cs; se conserva la extensión de composición al añadir el filtro."
+      }
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs:DocuArchi.Api.Infrastructure.Filters.FiltroDiagnosticoSeleccionPlantilla.FiltroDiagnosticoSeleccionPlantilla.ctor(:IRequestCorrelationContext,:ILogger<FiltroDiagnosticoSeleccionPlantilla>)",
+      "sourceHash": "52c9815318915d4de3a90273cd075ceccbed576b081820f3f5dfcc7eab566e00",
+      "status": "passed",
+      "explanation": "Inyecta correlación HTTP y logger sin conexiones ni acceso documental. El XML describe las dos dependencias reales; el constructor no produce retorno."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Filters/FiltroDiagnosticoSeleccionPlantilla.cs:DocuArchi.Api.Infrastructure.Filters.FiltroDiagnosticoSeleccionPlantilla.OnActionExecutionAsync`0(:ActionExecutingContext,:ActionExecutionDelegate)",
+      "sourceHash": "f0001f3a0481831521501cda95785a491cf8b35e7ce805ef41800d3465b0edb7",
+      "status": "passed",
+      "explanation": "Limita rutas y operaciones afectadas, invoca next una vez, conserva ObjectResult/status, usa RequestId real y registra solo campos controlados. La excepción de logging queda como secundaria segura. Los 72 casos HTTP observan comportamiento y sanitización.",
+      "nameException": {
+        "kind": "framework",
+        "reason": "Nombre y Task impuestos por Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter.OnActionExecutionAsync."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/DiagnosticoConsultasRadicacion.cs:MiApp.Repository.Repositorio.Radicador.DiagnosticoConsultasRadicacion.ObtenerCodigoTecnicoProveedor`0(:Exception?,:int,:string)",
+      "sourceHash": "73514b3946c1144860b0fd18e45c95844280f80edb5edf5bed47d9c360bddf87",
+      "status": "passed",
+      "explanation": "Recorre hasta ocho causas internas para obtener números reales MySQL/DbException o timeout; nunca usa texto del proveedor. Sin causa usa un código explícito controlado, no inventa causa."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.ConsultarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "32259f9e5817499934453c1d77b1999838ac19bde3a5b3285bda11861f0984c2",
+      "status": "passed",
+      "explanation": "Exige dirección explícita y delega al mismo selector, sin conexión o transacción propias del llamador. XML define alias autenticado, dirección, captura interna y resultado válido/rechazado."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.RevalidarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:IDbConnection,:IDbTransaction,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "02f902623d316a4c09d1b6724990c65a3c48f3f6676e741381c17ad3557d0688",
+      "status": "passed",
+      "explanation": "Exige ID esperado y conexión/transacción abiertas del llamador; comparte selección y no confirma, revierte ni cierra recursos. Pruebas de alias, identidad y LOCK WAIT en MySQL local sustentan el propósito."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.ConsultarSeleccionPredeterminadaAsync`0(:string,:DireccionPlantillaRadicacion,:int?,:IDbConnection?,:IDbTransaction?,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "c54af8e5323cdd760fc0d2a9861575dd05cb11c74b0133cedb286b7acf8665e3",
+      "status": "passed",
+      "explanation": "Normaliza dirección, rechaza contexto/transacción inválidos y consulta hasta dos activas sin filtrar marca ni ordenar por ID. Añade AND parametrizado según el constructor SQL real. Valida cardinalidad, marca, tabla e identidad; captura causa sin texto crudo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.SystemPlantillaRadicadoR.CrearFalloSeleccionPlantilla`0(:string,:string,:bool,:bool)",
+      "sourceHash": "1629b7ea99284939cf4a89e34d0364bae5bcc9e1dee95e08213d512bd1051a29",
+      "status": "passed",
+      "explanation": "Construye código y mensaje funcional separados de Stage/Operation/TechnicalCode/Detail; distingue lectura y revalidación y nunca serializa excepciones."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.ISystemPlantillaRadicadoR.ConsultarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "d78853194cc819eaf310684c3e82c853eb7a8b3e66b59481180f4b1efa3ed806",
+      "status": "passed",
+      "explanation": "Exige dirección explícita y delega al mismo selector, sin conexión o transacción propias del llamador. XML define alias autenticado, dirección, captura interna y resultado válido/rechazado."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs:MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.ISystemPlantillaRadicadoR.RevalidarPlantillaPredeterminadaPorDireccionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:IDbConnection,:IDbTransaction,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "6f834e28a1262d1c4139c74c584cbc4fa59286e65c7146845869d33747913287",
+      "status": "passed",
+      "explanation": "Exige ID esperado y conexión/transacción abiertas del llamador; comparte selección y no confirma, revierte ni cierra recursos. Pruebas de alias, identidad y LOCK WAIT en MySQL local sustentan el propósito."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteRepository.ctor(:IDbConnectionFactory,:IRegistroPlantillaBuilder,:IRegistroGeneralBuilder,:IRegistroSolicitudRespuestaBuilder,:IRegistroLogRespuestalBuilder,:IRegistroEstadoIniciallBuilder,:IRegistroRadicacionPolicyService)",
+      "sourceHash": "de262dec724e3252f1e1d02349bc743a5c31e869af635ea395f62a35b73ef30b",
+      "status": "passed",
+      "explanation": "Compone builders y selector. La firma de siete dependencias se conserva y delega a la de ocho; esta admite selector inyectado o construye el compartido con la fábrica existente. XML enumera cada dependencia real."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteRepository.ctor(:IDbConnectionFactory,:IRegistroPlantillaBuilder,:IRegistroGeneralBuilder,:IRegistroSolicitudRespuestaBuilder,:IRegistroLogRespuestalBuilder,:IRegistroEstadoIniciallBuilder,:IRegistroRadicacionPolicyService,:ISystemPlantillaRadicadoR?)",
+      "sourceHash": "1dfbcca9881748dfd03f5fc4b212338c2cfa2b60a917d2f337433829d63e3413",
+      "status": "passed",
+      "explanation": "Compone builders y selector. La firma de siete dependencias se conserva y delega a la de ocho; esta admite selector inyectado o construye el compartido con la fábrica existente. XML enumera cada dependencia real."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante)",
+      "sourceHash": "0b61ca4f19ae5587dec707606bdc6cc93f631bda65a3783cce2f456e4bbc749f",
+      "status": "passed",
+      "explanation": "La variante Repository conserva el rechazo de revalidación y el canal funcional anterior; la variante Services asigna plantilla backend, contrasta trámite y proyecta revalidación antes de ThrowIfFailed. No sustituye IDs ni altera modalidades. XML identifica entradas reales, resultado y límites."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.RegistrarRadicacionEntranteRepository.RegistrarRadicacionEntranteConDiagnosticoAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:int,:string,:string,:int,:string,:SystemPlantillaRadicado,:IReadOnlyCollection<DetallePlantillaRadicado>,:ParametrosRadicadosDto,:TipoDocEntrante,:DatabaseOperationDiagnostics)",
+      "sourceHash": "7ffbd89d741d9864a8394e26e70902c2ffecfbb0c83b8a20173c964be09875a2",
+      "status": "passed",
+      "explanation": "Solicita RepeatableRead, conserva Q01 como primer bloqueo y revalida antes de Q02/Q03. Contrasta tabla, revierte contradicciones y conserva secundarias sin reemplazar primaria. Las 26 pruebas transaccionales cubren orden, conexión e identidad; E2E real sigue aparte."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ITotalDiasVencimientoTramiteRepository.SolicitaTotalDiasVencimientoTramite`0(:int,:int,:string)",
+      "sourceHash": "83091f972dc7944256456e4207998650960d54676ff5986217bf8909ac48db4c",
+      "status": "passed",
+      "explanation": "Contrato previo de tres argumentos conservado: delega a la variante diagnóstica. El resultado 0 conserva semántica; metadata interna distingue trámite ausente de cero válido. XML refleja los tres parámetros y retorno sin prometer excepciones inexistentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público ITotalDiasVencimientoTramiteRepository de tres argumentos utilizado por Services/FechaLimiteRespuestaService y consumidores existentes; se conserva y se añade la variante diagnóstica con Async."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.ITotalDiasVencimientoTramiteConDiagnostico.ConsultarDiasVencimientoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "fc58c745668c2d3568890ee75e0d758310da61ac4572442f91cf274e50e3bdd4",
+      "status": "passed",
+      "explanation": "Consulta por trámite y plantilla; marca pertenencia según fila encontrada y conserva cero válido. Captura resultado fallido y excepción en contexto interno; no copia SQL ni mensajes del proveedor. Un caso real MySQL verifica cero, ajeno y cuatro días."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.TotalDiasVencimientoTramiteRepository.ctor(:IDapperCrudEngine)",
+      "sourceHash": "959eb91f4085220d783f1ac20e557735fe94863a6f3cbeb65b3be6eeb1afd250",
+      "status": "passed",
+      "explanation": "Inyecta el motor existente para consultar días por plantilla y trámite; el XML explica el papel real de esa dependencia. El constructor no abre conexiones ni devuelve datos."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.SolicitaTotalDiasVencimientoTramite`0(:int,:int,:string)",
+      "sourceHash": "90c40216efdf39dcbf45bdce4a7676639834e3e7898f74da636401dd26fed43a",
+      "status": "passed",
+      "explanation": "Contrato previo de tres argumentos conservado: delega a la variante diagnóstica. El resultado 0 conserva semántica; metadata interna distingue trámite ausente de cero válido. XML refleja los tres parámetros y retorno sin prometer excepciones inexistentes.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público ITotalDiasVencimientoTramiteRepository de tres argumentos utilizado por Services/FechaLimiteRespuestaService y consumidores existentes; se conserva y se añade la variante diagnóstica con Async."
+      }
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.ConsultarDiasVencimientoConDiagnosticoAsync`0(:int,:int,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "295da39e740b9c1778e0f09ab219a7e288ad43ddf465de171bec3fe6eafe2c0e",
+      "status": "passed",
+      "explanation": "Consulta por trámite y plantilla; marca pertenencia según fila encontrada y conserva cero válido. Captura resultado fallido y excepción en contexto interno; no copia SQL ni mensajes del proveedor. Un caso real MySQL verifica cero, ajeno y cuatro días."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Tramite/TotalDiasVencimientoTramiteRepository.cs:MiApp.Repository.Repositorio.Radicador.Tramite.TotalDiasVencimientoTramiteRepository.CrearFalloConsultaTramite`0(:string,:string)",
+      "sourceHash": "33881d09895e34fc59b20bb6cf442261b95381f7cd29f4cbcac136c7314d62db",
+      "status": "passed",
+      "explanation": "Devuelve fallo controlado de consulta de días con operación y detalle técnicos separados del mensaje funcional, sin serializar la causa."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.ConsultarPlantillaConDiagnosticoAsync`0(:ISystemPlantillaRadicadoR,:string,:DireccionPlantillaRadicacion,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "31d8abdb0dff9680f8aa8e9482c3fc0b70ec85cdc5a965ada743779db2863293",
+      "status": "passed",
+      "explanation": "Adaptador de la interfaz compartida: devuelve respuesta existente o controla null/excepción inesperados, conservando causa interna y sin texto crudo. XML explicita parámetros/canal interno y rechazo seguro."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.PropagarFalloSeleccionPlantilla`1(:AppResponses<SystemPlantillaRadicado>?,:string?,:string,:string,:string,:string?,:string?,:string)",
+      "sourceHash": "91034bcd3a13281f1e72ac2d4b8086a0af3d575e86a40b98ba2c0df35cb6409e",
+      "status": "passed",
+      "explanation": "Acepta únicamente códigos conocidos o números acotados, reconstruye detalles seguros y valida correlación; conserva código/mensajes/field del consumidor. Sanitiza por lista permitida antes de límites y no publica metadata arbitraria."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.RechazarTramiteDeOtraPlantilla`1(:string?,:string)",
+      "sourceHash": "76417ee04099e6de04364d17de7f8ff7bef2a4556815d2094365981cfa70c072",
+      "status": "passed",
+      "explanation": "Expresa rechazo de pertenencia con campo real, código nuevo y operación de validación; no expone IDs ni nombres documentales."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.Errors.ErroresSeleccionPlantilla.ConservarFallosSecundariosSeleccion`1(:AppResponses<T>,:DatabaseOperationDiagnostics)",
+      "sourceHash": "3e141945fa17d3d32a644ceb1f83d3f02c47e9ebe2c79171c0bb3a45232fb3e8",
+      "status": "passed",
+      "explanation": "Proyecta únicamente operaciones secundarias permitidas y descripción controlada, manteniendo rechazo y causa primaria internos. La prueba HTTP de rollback fallido distingue ambas."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/PlantillaRadicacionDefaultService.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.PlantillaRadicacionDefaultService.SolicitarPlantillaDefaultAsync`0(:string,:string)",
+      "sourceHash": "828f592c54664fdf3555febfd541c7d2a95efa33debb1fb467b4481fde2673a1",
+      "status": "passed",
+      "explanation": "Proyecta ID/nombre/tipo del selector entrante; conserva códigos de no encontrada e inesperado y correlación. La consulta válida no añade argumentos HTTP."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/PlantillaRadicacionL.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.PlantillaRadicacionL.SolicitaEstructuraCamposRadicacion`0(:string)",
+      "sourceHash": "0216c17f49dcebe19df253349244f209a6f4145cb6184b35245844eaad508201",
+      "status": "passed",
+      "explanation": "Usa la misma plantilla entrante para controles y metadata; falla explícitamente en selección y mantiene composición existente de campos y políticas. XML describe configuración, alias y estructura/errores.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Firma pública IPlantillaRadicacionL.SolicitaEstructuraCamposRadicacion consumida por PlantillaRadicacionController.SolicitaEstructuraCamposRadicacion; se preserva el contrato entre ensamblados."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/PlantillaRadicado/SolicitaAutoCompleteTokenRadicadoService.cs:MiApp.Services.Service.Radicacion.PlantillaRadicado.SolicitaAutoCompleteTokenRadicadoService.ServiceSolicitaAutoCompleteTokenRadicadoAsync`0(:ParameterAutoComplete,:string)",
+      "sourceHash": "fdb7c156713903a97b51eb1754da30b5c30d8de7b713d2e734f4b91a2a444b09",
+      "status": "passed",
+      "explanation": "Consulta tokens solo tras seleccionar tabla backend; conserva lista vacía válida y propaga fallo de selección. XML directo reemplaza inheritdoc vacío y describe texto/alias/retorno.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Nombre público de ISolicitaAutoCompleteTokenRadicadoService invocado por PlantillaRadicacionController.SolicitaAutoCompleteTokenRadicado; se conserva por compatibilidad entre ensamblados."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/EnviarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.EnviarRadicadoPendienteService.EnviaPendiente`0(:long,:int,:string,:EnviarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "edc0de5934ff698b64866c685091bc8d1d375e0858a60f073e8adb3babdc1ceb",
+      "status": "passed",
+      "explanation": "Resuelve actor y plantilla, conserva predicados de propietario/estado/plantilla, exige exactamente una fila y no sustituye identidad. XML enumera los cinco parámetros y estados del resultado.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público IEnviarRadicadoPendienteService.EnviaPendiente utilizado por RadicacionPendientesController.EnviarPendiente; no se cambia la firma existente entre ensamblados."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/FechaLimiteRespuestaService.cs:MiApp.Services.Service.Radicacion.Tramite.FechaLimiteRespuestaService.SolicitaFechaLimiteRespuesta`0(:int,:string,:DateTime?)",
+      "sourceHash": "73f039d4108fd7807de30745794033788aaeab226490528ba1b82e8214729640",
+      "status": "passed",
+      "explanation": "Propaga rechazo de selección, distingue trámite ajeno mediante metadata interna y conserva cero/calendario/fechaBase. HTTP verifica vacío válido y fallos seguros; aceptación completa de calendario real sigue pendiente.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público IFechaLimiteRespuestaService.SolicitaFechaLimiteRespuesta utilizado por TramiteController.SolicitaFechaLimiteRespuesta; se preservan firma y consumidores actuales."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/ListaRadicadosPendientesService.cs:MiApp.Services.Service.Radicacion.Tramite.ListaRadicadosPendientesService.SolicitaListaRadicadosPendientes`0(:int,:string,:DynamicUiTableQueryRequestDto)",
+      "sourceHash": "b1d03ae2e72da4c237867ed9ae8aaca0ad2f9bbbbc4dcf8fd8ca4741526b8769",
+      "status": "passed",
+      "explanation": "Normaliza consulta con alias de sesión, conserva filtros/paginación/orden y éxito vacío válido, pero propaga selección fallida. XML se añadió únicamente a la sobrecarga afectada de tres argumentos.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Sobrecarga pública IListaRadicadosPendientesService.SolicitaListaRadicadosPendientes(int,string,DynamicUiTableQueryRequestDto) utilizada por TramiteController.ApListaRadicadosPendientesInternal."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendienteEstadoActivoService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendienteEstadoActivoService.SolicitaEstadoActivo`0(:int,:string,:string?,:string?)",
+      "sourceHash": "22a92bb8e1d607a57fa754c94bea4f821c0bf9f3cf3430e579dee7200e1be825",
+      "status": "passed",
+      "explanation": "Mantiene relación del actor, ámbito y contexto de reentrada; selecciona entrante explícitamente y proyecta rechazo seguro antes de consultar estados.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público IRadicacionPendienteEstadoActivoService.SolicitaEstadoActivo invocado por RadicacionPendientesController.EstadoActivo; se mantiene firma compatible."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RadicacionPendientesContadorService.cs:MiApp.Services.Service.Radicacion.Tramite.RadicacionPendientesContadorService.SolicitaTotalPendientes`0(:int,:string,:string?)",
+      "sourceHash": "fdc06631771425eee3c67b33feb6c46e3973ee0ec421fa4a4b61af339bf04677",
+      "status": "passed",
+      "explanation": "Cuenta únicamente después de resolver actor y plantilla entrante. Cero legítimo y fallo quedan separados; XML distingue consulta liviana y resultado/rechazo.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público IRadicacionPendientesContadorService.SolicitaTotalPendientes utilizado por RadicacionPendientesController.Contador; se mantiene firma entre ensamblados."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs:MiApp.Services.Service.Radicacion.Tramite.RegistrarRadicacionEntranteService.RegistrarRadicacionEntranteAsync`0(:RegistrarRadicacionEntranteRequestDto,:int,:string,:string,:int)",
+      "sourceHash": "8adb217228c79fd06f76a8a8f49449a235e6db6a8aaf5f067efb36b337d7db2f",
+      "status": "passed",
+      "explanation": "La variante Repository conserva el rechazo de revalidación y el canal funcional anterior; la variante Services asigna plantilla backend, contrasta trámite y proyecta revalidación antes de ThrowIfFailed. No sustituye IDs ni altera modalidades. XML identifica entradas reales, resultado y límites."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomaPendiente`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "42cda5422b003c5803bb76e57a4e3636e05394f88b79a225a6e2ab576a74e0bf",
+      "status": "passed",
+      "explanation": "Conserva contrato público y coordina validaciones existentes; los rechazos del selector los registra la frontera HTTP sin ID documental ni reemplazo por fallo de logging.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Contrato público ITomarRadicadoPendienteService.TomaPendiente utilizado por RadicacionPendientesController.TomarPendiente; conservar firma compatible no dispensa XML ni revisión de comportamiento."
+      }
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Tramite/TomarRadicadoPendienteService.cs:MiApp.Services.Service.Radicacion.Tramite.TomarRadicadoPendienteService.TomarRadicadoPendienteConValidacionesAsync`0(:long,:int,:string,:string?,:TomarRadicadoPendienteRequestDto?,:string?)",
+      "sourceHash": "adeb46e35c2bb131785e1c565b7f0636495b782978d6ac648c3795797e708212",
+      "status": "passed",
+      "explanation": "Preserva propietario, estado, plantilla y coordinación Workflow; usa selección entrante y conserva identidad. XML identifica cada parámetro y resultado, sin prometer transacción distribuida."
+    }
+  ]
+}
