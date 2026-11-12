@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-496",
   "skill": "backend-architecture-review",
-  "status": "pending_commit_binding",
+  "status": "passed",
   "phase": 9,
-  "reviewedAtUtc": "2026-11-12T17:14:42.511014+00:00",
+  "reviewedAtUtc": "2026-11-12T19:07:35.497078+00:00",
   "reviewedBy": "Codex",
-  "reason": "Cierre técnico revisado:11 APIs aprobadas (REAL-04 con calendario aceptado), frontend manual observado, LEG36 e integridad76 comprobaciones PASS, DOC y OpenSpec estricto PASS. Pendiente vincular el commit local consolidado; publicación/merge/archivo sin ejecutar.",
+  "reason": "Cierre técnico aprobado en su alcance:11 APIs reales (REAL-04 con calendario actual aceptado), ciclo visual del remitente, integridad76 comprobaciones, LEG36, DOC y OpenSpec estricto PASS. Commit de implementación local consolidado; publicación/merge/archivo pendientes.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
   "apiErrorReview": {
@@ -723,5 +723,33 @@
     "sha256": "756553e3ae808477e3a04dd68df3dc2ad4dae742133cd118b4e2b470c873139b",
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum496-cierre-leg-request.json -Verify",
     "gitConfiguration": "safe.directory por ruta exacta mediante entorno de proceso; sin cambios globales."
+  },
+  "commitSha": "61253e3f75962ee6cf0497c1efcde4c339ff9230",
+  "reviewScope": "Commit coordinador indicado más cuatro commits satélites exactos en reviewedRepositories. Este archivo contiene evidencia posterior al commit de implementación; no atribuye publicación ni despliegue.",
+  "formattingObservations": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/Fuentes/REAL-02-arnes-inicial.cjs",
+      "finding": "Línea vacía adicional al final",
+      "disposition": "Se conserva fuente histórica exacta/hash."
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum496RealPlantillaStructure.cjs",
+      "finding": "Línea vacía adicional al final",
+      "disposition": "Se conserva arnés ejecutado/hash, sin cambio funcional."
+    }
+  ],
+  "publicationLocalPreflight": {
+    "status": "passed",
+    "gateMode": "required",
+    "evidence": ".tmp/scrum496-preflight-local.json",
+    "sha256": "cf2ce38178f2fc300764616bb020f8c43676feb498d0fd299fc37537d445c259",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-preflight-local.ps1",
+    "checks": [
+      "tasks_pre_publish",
+      "architecture_ERR_LEG_DOC_commit_findings"
+    ],
+    "limits": "Funciones reales extraídas de opsxj.ps1, sin dispatcher, Jira, GitHub ni publicación. No sustituye workspace guard ni preflight remoto completo.",
+    "referenceRefresh": "Tres DLL de referencia antiguas en worktrees se sustituyeron por las DLL ya probadas; hashes verificados antes/después, sin cambiar fuentes ni versionar binarios. Tras sincronizarlas pasa DOC con sourceDigest ca256b49b7dd990b93c6966de6ae7b002dabee8d49a38d85748fa95d757a414d.",
+    "previousFailure": "DOC_BEHAVIOR_REVIEW por referencias antiguas; resultado original preservado en Tools/jira-open/.opsxj/local-documentation/a4a8dbe4c53f2504217a.json."
   }
 }
