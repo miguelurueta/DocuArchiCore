@@ -6,7 +6,7 @@
   "flowRunId": "89257f263328422d91c3d54d75ff784f",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-11T15:57:06.1016336Z",
-  "updatedAtUtc": "2026-11-12T19:38:14.111Z",
+  "updatedAtUtc": "2026-11-12T19:49:21.767501+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -253,24 +253,24 @@
       "pr": {
         "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
         "number": 141,
-        "state": "pr_created"
+        "state": "merged"
       },
       "validation": {
         "mode": "repo_build",
         "runId": "43291474471",
-        "conclusion": "in_progress",
+        "conclusion": "success",
         "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-12T19:38:14.111Z",
+        "lastCheckedAtUtc": "2026-11-12T19:44:04Z",
         "errorCode": "",
-        "nextAction": "Esperar CI y aprobación de integración de Models para habilitar Repository."
+        "nextAction": ""
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+        "mergedAtUtc": "2026-11-12T19:44:04Z"
       },
       "opsNew": "done",
       "opsArchive": "pending",
-      "status": "in_review",
+      "status": "merged",
       "localValidation": {
         "result": "passed",
         "evidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
@@ -303,13 +303,22 @@
     "remoteVerifiedAtUtc": ""
   },
   "publication": {
-    "status": "partial_waiting_dependency_merge",
-    "verifiedAtUtc": "2026-11-12T19:38:14.111Z",
-    "rootPr": "https://github.com/miguelurueta/MiApp.Models/pull/141",
-    "deferred": [
-      "MiApp.Repository",
-      "MiApp.Services",
-      "DocuArchi.Api"
+    "status": "sequential_integration_in_progress",
+    "entries": [
+      {
+        "repo": "MiApp.Models",
+        "pr": 141,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/141",
+        "headSha": "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+        "status": "merged",
+        "mergeSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+        "mergedAtUtc": "2026-11-12T19:44:04Z",
+        "ci": {
+          "runId": 43291474471,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      }
     ],
     "fullPublicationComplete": false
   }
