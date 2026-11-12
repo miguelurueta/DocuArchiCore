@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "89257f263328422d91c3d54d75ff784f",
+    "issueKey":  "SCRUM-496",
+    "changeName":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+    "capturedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-11T15:57:06.1016336Z",
+                                    "completedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-11T15:57:06.1016336Z",
+                                       "completedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                                    "completedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-12T21:15:09.2100421Z",
+                                   "completedAtUtc":  "2026-11-12T21:19:30.4236083Z",
+                                   "durationMs":  261214,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

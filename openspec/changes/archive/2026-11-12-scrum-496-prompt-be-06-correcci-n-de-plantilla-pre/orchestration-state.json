@@ -1,0 +1,378 @@
+﻿{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-496",
+    "changeName":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+    "phase":  "implementation",
+    "flowRunId":  "89257f263328422d91c3d54d75ff784f",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-11-11T15:57:06.1016336Z",
+    "updatedAtUtc":  "2026-11-12T20:18:24.182503+00:00",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "correlacion y filtro HTTP de errores de plantilla",
+                      "dependsOn":  [
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+                                 "number":  260,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43297676379",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-12T20:15:20Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "13b79caaede3e18df451945c55921fbc6586dca7",
+                                    "mergedAtUtc":  "2026-11-12T20:15:20Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged",
+                      "localValidation":  {
+                                              "result":  "passed",
+                                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+                                              "recordedAtUtc":  "2026-11-12T11:21:30.742891+00:00"
+                                          }
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/771",
+                                 "number":  771,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Aprobar CI final del PR771 sobre manifiesto propio de SCRUM-496 antes de integrar."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review",
+                      "localValidation":  {
+                                              "result":  "passed",
+                                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+                                              "recordedAtUtc":  "2026-11-12T11:21:30.742891+00:00"
+                                          }
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "diez consumidores y proyeccion segura de errores de seleccion",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/334",
+                                 "number":  334,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43295788842",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-12T20:09:00Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "8912422aec2c714991b0f9be9ec32b6cff895360",
+                                    "mergedAtUtc":  "2026-11-12T20:09:00Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged",
+                      "localValidation":  {
+                                              "result":  "passed",
+                                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+                                              "recordedAtUtc":  "2026-11-12T11:21:30.742891+00:00"
+                                          }
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "selector compartido y revalidacion transaccional por direccion",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+                                 "number":  224,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43294314801",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-12T19:57:46Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+                                    "mergedAtUtc":  "2026-11-12T19:57:46Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged",
+                      "localValidation":  {
+                                              "result":  "passed",
+                                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+                                              "recordedAtUtc":  "2026-11-12T11:21:30.742891+00:00"
+                                          }
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "direccion interna explicita de seleccion",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/141",
+                                 "number":  141,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43291474471",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-12T19:44:04Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "789f296a5837ee4c8ccaad66b55331367afdd981",
+                                    "mergedAtUtc":  "2026-11-12T19:44:04Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged",
+                      "localValidation":  {
+                                              "result":  "passed",
+                                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
+                                              "recordedAtUtc":  "2026-11-12T11:21:30.742891+00:00"
+                                          }
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-11T15:57:06.0471713Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "verified",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "branch":  "archive/scrum-496-prompt-be-06-correcci-n-de-plantilla-pre",
+                    "archiveCommitSha":  "",
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-496",
+                    "preparedAtUtc":  "2026-11-12T21:19:30.3925404Z"
+                },
+    "publication":  {
+                        "status":  "all_satellite_prs_merged_coordinator_ci_pending",
+                        "verifiedAtUtc":  "2026-11-12T20:18:24.182503+00:00",
+                        "entries":  [
+                                        {
+                                            "repo":  "MiApp.Models",
+                                            "pr":  141,
+                                            "url":  "https://github.com/miguelurueta/MiApp.Models/pull/141",
+                                            "headSha":  "e672ffaae398b14bf62a8b4c94b896799cfba1d4",
+                                            "status":  "merged",
+                                            "mergeSha":  "789f296a5837ee4c8ccaad66b55331367afdd981",
+                                            "mergedAtUtc":  "2026-11-12T19:44:04Z",
+                                            "ci":  {
+                                                       "runId":  43291474471,
+                                                       "status":  "completed",
+                                                       "conclusion":  "success"
+                                                   }
+                                        },
+                                        {
+                                            "repo":  "MiApp.Repository",
+                                            "pr":  224,
+                                            "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/224",
+                                            "headSha":  "e9561143d4c617eff5e4583f4f051dfbc9a89db2",
+                                            "status":  "merged",
+                                            "mergeSha":  "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+                                            "mergedAtUtc":  "2026-11-12T19:57:46Z",
+                                            "ci":  {
+                                                       "runId":  43294314801,
+                                                       "status":  "completed",
+                                                       "conclusion":  "success"
+                                                   }
+                                        },
+                                        {
+                                            "repo":  "MiApp.Services",
+                                            "pr":  334,
+                                            "url":  "https://github.com/miguelurueta/MiApp.Services/pull/334",
+                                            "headSha":  "44e36128a77e8bb584fcbbaa0aae546ff0f67141",
+                                            "status":  "merged",
+                                            "mergeSha":  "8912422aec2c714991b0f9be9ec32b6cff895360",
+                                            "mergedAtUtc":  "2026-11-12T20:09:00Z",
+                                            "ci":  {
+                                                       "runId":  43295788842,
+                                                       "status":  "completed",
+                                                       "conclusion":  "success"
+                                                   }
+                                        },
+                                        {
+                                            "repo":  "DocuArchi.Api",
+                                            "pr":  260,
+                                            "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/260",
+                                            "headSha":  "6b9e8717b8f992400f0f0b282eaa0747b404c5a3",
+                                            "status":  "merged",
+                                            "mergeSha":  "13b79caaede3e18df451945c55921fbc6586dca7",
+                                            "mergedAtUtc":  "2026-11-12T20:15:20Z",
+                                            "ci":  {
+                                                       "runId":  43297676379,
+                                                       "status":  "completed",
+                                                       "conclusion":  "success"
+                                                   }
+                                        }
+                                    ],
+                        "fullPublicationComplete":  true
+                    }
+}
