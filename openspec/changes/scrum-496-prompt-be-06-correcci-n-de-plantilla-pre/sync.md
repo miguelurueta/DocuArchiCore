@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-496`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | correlacion y filtro HTTP de errores de plantilla | pending | n/a | pending | implemented |
+| DocuArchi.Api | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/DocuArchi.Api/pull/260 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/771 | pending | implemented |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/334 | pending | merged |
-| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Repository/pull/224 | pending | merged |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/141 | pending | merged |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
+| MiApp.Repository | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | n/a | pending | merged |
 
 ## Operating Rule
 
