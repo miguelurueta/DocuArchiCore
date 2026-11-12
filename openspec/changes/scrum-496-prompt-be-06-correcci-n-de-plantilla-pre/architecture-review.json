@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-496",
   "skill": "backend-architecture-review",
-  "status": "pending_final_commit_binding",
+  "status": "passed",
   "phase": 9,
-  "reviewedAtUtc": "2026-11-12T19:26:09.510795+00:00",
+  "reviewedAtUtc": "2026-11-12T20:26:58.342060+00:00",
   "reviewedBy": "Codex",
-  "reason": "Cierre técnico aprobado en su alcance:11 APIs reales (REAL-04 con calendario actual aceptado), ciclo visual del remitente, integridad76 comprobaciones, LEG36, DOC y OpenSpec estricto PASS. Commit de implementación local consolidado; publicación/merge/archivo pendientes.",
+  "reason": "Cierre de publicación revisado: cuatro satélites integrados con CI aprobado y árboles idénticos a sus commits revisados; manifiesto propio de siete repositorios y DOC315/OpenSpec estricto PASS. La integración del coordinador permanece condicionada al CI final sobre esta unidad.",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/e2e-aceptacion.json",
   "apiErrorReview": {
@@ -724,8 +724,8 @@
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/code-readability-review.ps1 -RequestPath .tmp/scrum496-cierre-leg-request.json -Verify",
     "gitConfiguration": "safe.directory por ruta exacta mediante entorno de proceso; sin cambios globales."
   },
-  "commitSha": "341da7c33dfc3fd594322e1e4cd5f8d424fc9d0b",
-  "reviewScope": "Commit coordinador indicado más cuatro commits satélites exactos en reviewedRepositories. Este archivo contiene evidencia posterior al commit de implementación; no atribuye publicación ni despliegue.",
+  "commitSha": "756549545bfeae4fdc5e4325147bd2358be8e4eb",
+  "reviewScope": "Commit coordinador indicado y cuatro commits satélite revisados, con equivalencia exacta de sus árboles a los merges. No anticipa resultado ni merge del CI final.",
   "formattingObservations": [
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Validacion-Datos-Reales/Fuentes/REAL-02-arnes-inicial.cjs",
@@ -917,5 +917,13 @@
     "treeEvidenceSha256": "ddbf4f9bcacc1df09ce3f5717307230a944de0c7e08310ac0c3d919b42509398",
     "firstFailureEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-496-correccion-plantilla-predeterminada/Evidencias/Integracion/ci-unidad-incorrecta-inicial.json",
     "reason": "El workflow seleccionaba el manifiesto SCRUM-242 por ausencia del propio. Se declara la unidad real sin modificar ni desactivar validadores."
+  },
+  "finalIntegrationLocalPreflight": {
+    "status": "passed",
+    "gateMode": "required",
+    "evidence": ".tmp/scrum496-final-unidad-preflight.json",
+    "sha256": "cb5146043615da706aaa85dd7f0614dfb2c65a183f54ced7a7b65f4ffbb8c232",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum496-final-unidad-preflight.ps1",
+    "scope": "Estado y composición PR válidos, tareas completas, ERR/LEG/DOC/commit/hallazgos del gate real. No sustituye CI remoto final."
   }
 }
