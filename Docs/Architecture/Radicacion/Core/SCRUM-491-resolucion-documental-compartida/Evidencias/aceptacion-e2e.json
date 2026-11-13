@@ -1,0 +1,16 @@
+{
+  "status": "pending",
+  "executed": false,
+  "reason": "No hay controller/consumidor de producción que invoque el resolvedor nuevo; sólo registro DI. Adopción de SCRUM-492..495 fuera del alcance de SCRUM-491.",
+  "next": "Conectar consumidor y ejecutar API real autenticada con datos locales existentes, solicitud/respuesta sanitizadas y SQL independiente.",
+  "unitAndIntegrationEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/pruebas-resolvedor.json",
+    "sha256": "feaafc890fcc358e724cbfc73fc095c8171a4ffec8ddde827a1fd9887c6376f7"
+  },
+  "doNotTreatAsE2E": [
+    "Inventario de runners",
+    "TestServer con dobles",
+    "Fixtures MySQL aislados",
+    "Lectura directa de Repository"
+  ]
+}

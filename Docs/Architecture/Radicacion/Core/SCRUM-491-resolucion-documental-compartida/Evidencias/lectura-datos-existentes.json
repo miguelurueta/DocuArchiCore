@@ -1,0 +1,23 @@
+{
+  "scope": "Repository nuevo y SQL independiente sobre referencia local existente, sin HTTP ni React.",
+  "result": "passed",
+  "idPlantilla": 67,
+  "idDocumento": 1050,
+  "consecutivo": "2600466700158",
+  "referenceCountBefore": 1,
+  "referenceCountAfter": 1,
+  "writesExecuted": 0,
+  "e2eReal": false,
+  "test": {
+    "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalLecturaRealTests.IdentidadLocalExistenteCoincideConConsultaIndependienteSinCambios",
+    "outcome": "Passed",
+    "duration": "00:00:00.3533358"
+  },
+  "evidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/pruebas-resolvedor.json",
+    "sha256": "feaafc890fcc358e724cbfc73fc095c8171a4ffec8ddde827a1fd9887c6376f7"
+  },
+  "limitations": [
+    "Una referencia existente; no acredita todos los históricos ni autorización/contrato de endpoints."
+  ]
+}

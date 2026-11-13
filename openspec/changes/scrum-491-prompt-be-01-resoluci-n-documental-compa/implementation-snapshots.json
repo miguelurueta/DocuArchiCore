@@ -1,0 +1,53 @@
+{
+  "issueKey": "SCRUM-491",
+  "recordedAtUtc": "2026-11-13T17:44:43.593524+00:00",
+  "scope": "local_implementation_snapshots_not_published",
+  "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "baseSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+      "sha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "baseSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+      "sha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "baseSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+      "sha": "b4f39f5342e7054ad1a687682a552c608232551e",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+        "Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-491-pr",
+      "baseSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+      "sha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+      ]
+    }
+  ]
+}

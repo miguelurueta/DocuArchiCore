@@ -37,7 +37,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success,fuente.message);
         var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
@@ -58,7 +58,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo="NO-EXISTE",idplantillahijo=100,idregistroradicadohijo=999}];
         var result=await CrearServicioConContexto(fx).RegistrarRadicacionEntranteAsync(request,10,"DA","127.0.0.1",1);
@@ -72,7 +72,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);
         var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         await sql.Db.ExecuteAsync("UPDATE tipo_doc_entrante SET util_tipo_modulo_envio=2");
@@ -89,7 +89,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var primero=await sql.RadicarAsync(99,100);var segundo=await sql.RadicarAsync(98,100);Assert.True(primero.success);Assert.True(segundo.success);
         var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=primero.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=segundo.data.ConsecutivoRadicado},new(){consecutivoRelacionadohijo=primero.data.ConsecutivoRadicado}];
@@ -104,7 +104,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         await sql.Db.ExecuteAsync("INSERT INTO ra_registro_general_radicacion(system_plantilla_radicado_id_plantilla,id_radicado_plantilla,nombre_plantilla,consecutivo) SELECT system_plantilla_radicado_id_plantilla,id_radicado_plantilla,nombre_plantilla,consecutivo FROM ra_registro_general_radicacion LIMIT 1");
         var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];
@@ -117,7 +117,7 @@ public sealed partial class RegistrarRadicacionEntranteServiceTests
     [BaseLocalRadicacionFact]
     public async Task RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla()
     {
-        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync();
+        await using var sql=await AltaRadicacionActivoUnicoMySqlTests.Fixture.CrearAsync(habilitarSelectorEntrante: true);
         var fuente=await sql.RadicarAsync(99,100);Assert.True(fuente.success);var fx=await PrepararServicioRelacionadoSqlAsync(sql);
         await sql.Db.ExecuteAsync("ALTER TABLE plantilla_prueba RENAME TO documento_retenido");
         var request=BuildRequest();request.radicadoRelacionados=[new(){consecutivoRelacionadohijo=fuente.data.ConsecutivoRadicado}];

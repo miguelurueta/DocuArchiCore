@@ -339,7 +339,7 @@ public sealed class AltaRadicacionActivoUnicoMySqlTests
         private Fixture(string nombre,string administracion,FabricaLocal factory,MySqlConnection db)
         {this.nombre=nombre;this.administracion=administracion;this.factory=factory;Db=db;}
 
-        internal static async Task<Fixture> CrearAsync()
+        internal static async Task<Fixture> CrearAsync(bool habilitarSelectorEntrante = false)
         {
             var original=Environment.GetEnvironmentVariable("SCRUM485_LOCAL_MYSQL_CONNECTION_STRING")
                 ??throw new InvalidOperationException("Conexión privada no configurada para esta prueba local.");
@@ -360,6 +360,14 @@ public sealed class AltaRadicacionActivoUnicoMySqlTests
                     CREATE TABLE system_plantilla_consecutivo_radicado(Consecutivo_Rad INT,Consecutivo_CodBarra INT) ENGINE=InnoDB;
                     INSERT INTO system_plantilla_consecutivo_radicado VALUES(0,0);
                     """);
+                if (habilitarSelectorEntrante)
+                    await db.ExecuteAsync("""
+                        ALTER TABLE system_plantilla_radicado
+                          ADD COLUMN Tipo_Plantilla VARCHAR(60) NOT NULL DEFAULT 'RADICACION ENTRANTE',
+                          ADD COLUMN Estado_Plantilla INT NOT NULL DEFAULT 0,
+                          ADD COLUMN util_default_radicado INT NOT NULL DEFAULT 0;
+                        UPDATE system_plantilla_radicado SET Estado_Plantilla=1,util_default_radicado=1 WHERE id_Plantilla=100;
+                        """);
                 var parametros=Parametros();var solicitud=Solicitud(100);
                 var plantilla=new RegistroPlantillaBuilder().ConstruirRegistroPlantilla(solicitud,[],parametros,55,"RAD-1","COD-1");
                 await CrearTablaAsync(db,"plantilla_prueba","id_Radicado",plantilla.Columns.Select(c=>(c,plantilla.Parameters.Get<object>(c))));
