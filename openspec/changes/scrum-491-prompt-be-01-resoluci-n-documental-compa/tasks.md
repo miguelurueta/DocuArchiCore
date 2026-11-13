@@ -65,10 +65,10 @@ Implementación aditiva con pruebas y evidencia local por tarea. La aceptación 
 - [x] 7.6 [M] Ejecutar validación DOC local vigente. Área/archivos: `Docs491/documentation-local.json; local-documentation.json`. Origen: D-11, RQ-11. Verificación: DOC-01..08 con hashes actuales y reporte fuera del árbol documental; sin jobs CI nuevos.
 - [x] 7.7 [M] Revisar legibilidad por miembro afectado. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-11, RQ-11. Verificación: LEG-01..08 y significado/XML reales por id/sourceHash; excepciones justificadas por miembro.
 - [x] 7.8 [M] Cerrar aplicabilidad y evidencia ERR por delta real. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-08, RQ-08. Verificación: scope justificado, evidencia aplicable por ERR-01..08 y ningún PASS con ejecución pendiente.
-- [ ] 7.9 [M] Revisar arquitectura contra commits probados. Área/archivos: `architecture-review.json; design.md; sync.md`. Origen: D-12, RQ-12. Verificación: fuentes/contratos/causa/tests/docs vigentes y pendientes explícitos antes de publicar implementación.
+- [x] 7.9 [M] Revisar arquitectura contra commits probados. Área/archivos: `architecture-review.json; design.md; sync.md`. Origen: D-12, RQ-12. Verificación: fuentes/contratos/causa/tests/docs vigentes y pendientes explícitos antes de publicar implementación.
 
 ## 8. Entrega y publicación
 
-- [ ] 8.1 [S] Fijar unidad propia por snapshots reales. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: SHA del código probado y satélites correctos, sin fallback a otro SCRUM.
+- [x] 8.1 [S] Fijar unidad propia por snapshots reales. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: SHA del código probado y satélites correctos, sin fallback a otro SCRUM.
 - [ ] 8.3 [M] Publicar con medición después de aprobación vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-491 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: PRs con cambios reales, unidad validada y reporte de medición; publicación no autoriza merge. <!-- opsxj:post-publish -->
 - [ ] 8.4 [M] Verificar integración y entrega final al autorizar cierre. Área/archivos: `opsxj:orchestrate:archive; evidencias finales`. Origen: D-12, RQ-12. Verificación: merges/checks y recibo final reales antes de archivo/Jira; conservar datos y cambios ajenos. <!-- opsxj:post-publish -->
