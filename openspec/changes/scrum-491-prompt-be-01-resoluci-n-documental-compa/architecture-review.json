@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "pending_commit_binding",
+  "status": "passed",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
-  "commitSha": "64846740cc882e3036ccb4f377f4e0e6cfd56f27",
+  "commitSha": "362a791e2f3615cbe2621ca3307dc4f42567854f",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Usuario solicita cerrar el alcance interno sin E2E HTTP ni adopción de SCRUM-492; evidencia de pruebas/código preservada, pendiente vincular esta decisión al commit actualizado antes de publicar.",
+  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. El usuario autoriza cerrar el alcance original sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492. No se declara E2E del resolvedor ejecutada ni aprobada.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
@@ -273,7 +273,7 @@
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/validacion-documental.json",
-      "sha256": "67b2e9a42630de864250474cf7397559f6d0e4a321f0b8512ffbaad4074cc44f"
+      "sha256": "77532c2c90d94666673e40aafbba69208afe15ca006d63861ca1feda9d92a0ae"
     }
   ],
   "semanticChecks": [
