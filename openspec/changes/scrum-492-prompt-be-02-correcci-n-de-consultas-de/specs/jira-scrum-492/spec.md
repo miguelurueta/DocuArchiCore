@@ -1,5 +1,17 @@
 ## ADDED Requirements
 
+### Requirement: Aceptación mediante E2E real de Consulta Previa
+La adopción del resolvedor de SCRUM-491 MUST validarse con la API completa, autenticación real y datos de la base local autorizada. Las operaciones query/COUNT, detalle y autocomplete de campos MUST conservar sus contratos y producir resultados contrastados con SQL independiente. El registro MUST identificar entorno, comandos, commits, resultados y limitaciones, conservando datos ajenos y evidencia sanitizada visible para el usuario. Mocks y TestServer no sustituyen este requisito.
+
+#### Scenario: Consumidor integrado y resultados contrastados
+- **WHEN** se ejecuta el recorrido real de las operaciones adoptadas con escenarios del alcance
+- **THEN** las respuestas HTTP coinciden con la identidad, tabla, filtros y totales acreditados mediante contraste independiente y se conserva evidencia revisable
+- **AND** se demuestra la utilización de la capacidad de SCRUM-491 y la compatibilidad con el consumidor existente
+
+#### Scenario: E2E no ejecutada o bloqueada
+- **WHEN** falta ejecutar un escenario real necesario o no se dispone de evidencia de su resultado
+- **THEN** el requisito permanece pendiente y no se declara aprobación ni cierre completo basándose únicamente en compilación, pruebas controladas o evidencia de SCRUM-491
+
 ### Requirement: Traceability to Jira issue
 The system MUST keep traceability between this OpenSpec change and Jira issue SCRUM-492.
 

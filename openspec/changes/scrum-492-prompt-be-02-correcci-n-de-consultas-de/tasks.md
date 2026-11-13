@@ -45,6 +45,7 @@
 - [ ] 6.4 Ejecutar DI tests si toca composicion.
 - [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 - [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [ ] 6.7 Ejecutar E2E real del consumidor adoptado: API completa con autenticación real y base de datos local autorizada; verificar query/COUNT, detalle y autocomplete de campos según alcance con resultados HTTP sanitizados visibles y contraste SQL independiente. Acreditar que las operaciones invocan el resolvedor de SCRUM-491; conservar datos y configuración ajenos. Inventariar/reutilizar runners existentes, sin Docker, sin sustituir la E2E por mocks o TestServer ni marcar PASS con escenarios sin ejecutar. Registrar entorno, comandos, resultados, commits y limitaciones en la carpeta técnica propia de SCRUM-492 antes de aceptar y cerrar.
 
 ## 7. Revision Arquitectonica Antes De Publish
 

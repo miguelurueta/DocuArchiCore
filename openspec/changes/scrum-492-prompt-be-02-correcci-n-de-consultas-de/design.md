@@ -143,6 +143,14 @@ Registrar evidencia ejecutada por ERR-01..08 en architecture-review.json.apiErro
 
 ## Approach
 
+### Continuidad de SCRUM-491 y aceptación real
+
+SCRUM-491 está integrado y archivado; su capacidad interna se documenta en `Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/`. Leer su traspaso y los contratos implementados antes de refinar la adopción. Sus 22 pruebas del resolvedor y 104 de regresión no equivalen a E2E HTTP de Consulta Previa usando esa capacidad. La línea base real del detalle conserva su alcance histórico y tampoco acredita esta adopción.
+
+Por la prioridad indicada por el usuario, la aceptación de SCRUM-492 requiere E2E del consumidor real con API completa, autenticación real, base local autorizada y contraste SQL independiente. Verificar query/COUNT, detalle y autocomplete de campos en las rutas existentes, preservando compatibilidad con React. Conservar respuestas y resultados sanitizados que el usuario pueda revisar, identificando commits y datos del escenario sin publicar contenido sensible. Reutilizar primero el inventario y runners de `Tools/e2e-agent`; no arrancar Docker. Dobles/TestServer pueden complementar pruebas de fallos controlados, pero no sustituyen este recorrido. Un escenario bloqueado o no ejecutado permanece pendiente y no habilita el cierre como aprobado.
+
+Los artefactos generados por `orchestrate:new` son iniciales: antes de implementar deben concretarse decisiones, requisitos funcionales, tareas atómicas, responsables reales por repositorio y dependencias fijadas. La importación de una dependencia textual BE-01 desde Jira no sustituye comprobar sus commits integrados. La carpeta técnica propia se ubicará en `Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/`, enlazando la documentación previa y SCRUM-491 sin acumular aquí sus evidencias históricas.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.
