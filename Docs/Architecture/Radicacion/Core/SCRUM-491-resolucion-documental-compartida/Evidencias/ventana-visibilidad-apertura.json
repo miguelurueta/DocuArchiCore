@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-491",
+  "authorization": "Usuario solicita cambiar visibilidad para CI/merge y devolver los repositorios a privados.",
+  "createdAtUtc": "2026-11-13T21:24:37.260671+00:00",
+  "before": {
+    "miguelurueta/DocuArchiCore": "private",
+    "miguelurueta/DocuArchi.Api": "private",
+    "miguelurueta/MiApp.Models": "private",
+    "miguelurueta/MiApp.Repository": "private",
+    "miguelurueta/MiApp.Services": "private"
+  },
+  "windowRepos": [
+    "miguelurueta/DocuArchi.Api",
+    "miguelurueta/DocuArchiCore"
+  ],
+  "operations": [
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "visibility": "public",
+      "atUtc": "2026-11-13T21:24:43.411679+00:00",
+      "command": [
+        "powershell",
+        "-File",
+        "Tools/jira-open/repo-visibility.ps1",
+        "-Visibility",
+        "public",
+        "-Repos",
+        "miguelurueta/DocuArchi.Api",
+        "-ConfirmVisibilityChange"
+      ]
+    },
+    {
+      "repo": "miguelurueta/DocuArchiCore",
+      "visibility": "public",
+      "atUtc": "2026-11-13T21:24:46.675948+00:00",
+      "command": [
+        "powershell",
+        "-File",
+        "Tools/jira-open/repo-visibility.ps1",
+        "-Visibility",
+        "public",
+        "-Repos",
+        "miguelurueta/DocuArchiCore",
+        "-ConfirmVisibilityChange"
+      ]
+    },
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "visibility": "private",
+      "atUtc": "2026-11-13T21:35:02.171433+00:00",
+      "command": [
+        "powershell",
+        "-File",
+        "Tools/jira-open/repo-visibility.ps1",
+        "-Visibility",
+        "private",
+        "-Repos",
+        "miguelurueta/DocuArchi.Api",
+        "-ConfirmVisibilityChange"
+      ]
+    }
+  ],
+  "state": "open",
+  "openedAtUtc": "2026-11-13T21:24:46.676649+00:00",
+  "apiRestoredAtUtc": "2026-11-13T21:35:02.171456+00:00"
+}

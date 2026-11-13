@@ -1,0 +1,26 @@
+{
+  "status": "not_required_for_internal_scope",
+  "executed": false,
+  "reason": "No existe endpoint que invoque la capacidad nueva; integrar detalle pertenece a SCRUM-492 / BE-02. Se mantiene separación de alcances.",
+  "next": "Ejecutar E2E real al adoptar consumidores en SCRUM-492..495; no bloquea el cierre interno autorizado de SCRUM-491.",
+  "unitAndIntegrationEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/pruebas-resolvedor.json",
+    "sha256": "feaafc890fcc358e724cbfc73fc095c8171a4ffec8ddde827a1fd9887c6376f7"
+  },
+  "doNotTreatAsE2E": [
+    "Inventario de runners",
+    "TestServer con dobles",
+    "Fixtures MySQL aislados",
+    "Lectura directa de Repository"
+  ],
+  "previousStatus": "pending",
+  "passed": false,
+  "closureDecision": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/decision-cierre-sin-e2e.json",
+    "sha256": "cbb9f99b42ef529e17607aefefdc950406e78cfd7283d7ccac06abda1922f558"
+  },
+  "baselineEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/Validacion-Datos-Reales/REAL-01-baseline-detalle.json",
+    "sha256": "8de1f06beb053b4086ec1b914333df18771306f09320e49e88c60de42b6fddd8"
+  }
+}

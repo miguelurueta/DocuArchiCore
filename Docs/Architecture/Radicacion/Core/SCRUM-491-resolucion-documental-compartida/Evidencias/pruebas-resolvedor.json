@@ -1,0 +1,202 @@
+{
+  "recordedAtUtc": "2026-11-13T17:46:10.566805+00:00",
+  "scope": "Unitarias/integración MySQL 5.1.37, DI, host Production controlado y lectura existente; no E2E HTTP/React.",
+  "command": "py .tmp/scrum491-probar.py",
+  "result": "passed",
+  "counts": {
+    "total": "22",
+    "executed": "22",
+    "passed": "22",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "source": {
+    "path": ".tmp/scrum491-resultados/20261113T174440Z/scrum491-resultados.trx",
+    "sha256": "a56cc06c2ef4e5c4b46fba77ab123ce4a53f8e2e17f971a015f00f1f65f59555"
+  },
+  "tests": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.SelectorRealPorDireccionReutilizadoSinEscriturasDocumentales",
+      "outcome": "Passed",
+      "duration": "00:00:00.2813582"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ConexionConOtroPuertoNoAcreditaAliasAunqueCoincidaServidorYBase",
+      "outcome": "Passed",
+      "duration": "00:00:00.0034315"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaHuerfana, codigo: \"DOCUMENTAL_REFERENCIA_HUERFANA\", http: 409)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0068334"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.HttpProductionSerializaProyeccionSeguraYLogsCorrelacionados",
+      "outcome": "Passed",
+      "duration": "00:00:00.0929833"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.SelectorOperativoSeDelegaPorDireccionSinConsultarRepositorioDeIdentidad",
+      "outcome": "Passed",
+      "duration": "00:00:00.0140021"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ConsultaYCierreFallidosConservanPrimariaYSecundaria",
+      "outcome": "Passed",
+      "duration": "00:00:00.0481889"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.AusenciaAmbiguedadHuerfanaDiscrepanciaYIdsCruzadosSonDiferentes",
+      "outcome": "Passed",
+      "duration": "00:00:00.5253833"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: IdentidadInconsistente, codigo: \"DOCUMENTAL_IDENTIDAD_INCONSISTENTE\", http: 409)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0007688"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaNoEncontrada, codigo: \"DOCUMENTAL_REFERENCIA_NO_ENCONTRADA\", http: 404)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0013242"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ComposicionRealResuelveServicioYRepositorioSinAbrirConexion",
+      "outcome": "Passed",
+      "duration": "00:00:00.1407378"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.RecursosInvalidosEInputInvalidoNoAbrenConexion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0394501"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CausaPrimariaYFalloDelLoggerNoSeReemplazanNiSeSerializan",
+      "outcome": "Passed",
+      "duration": "00:00:00.0673397"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.ConfiguracionInseguraYEsquemaIncompatibleNoTienenFallback",
+      "outcome": "Passed",
+      "duration": "00:00:00.2083436"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CausaNoClasificadaDelSelectorSeConservaSinDeclararlaAusente",
+      "outcome": "Passed",
+      "duration": "00:00:00.0131942"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaAmbigua, codigo: \"DOCUMENTAL_REFERENCIA_AMBIGUA\", http: 409)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0008585"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalLecturaRealTests.IdentidadLocalExistenteCoincideConConsultaIndependienteSinCambios",
+      "outcome": "Passed",
+      "duration": "00:00:00.3533358"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.TablasDistintasCompartidasHistoricoYAliasConDatosPersistidos",
+      "outcome": "Passed",
+      "duration": "00:00:00.2416645"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.MotorFallidoSinExcepcionConservaCausaNoDisponibleYRecursos",
+      "outcome": "Passed",
+      "duration": "00:00:00.1368649"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.TablaNoConsultaIdentidadYCancelacionNoSeConvierteEnError",
+      "outcome": "Passed",
+      "duration": "00:00:00.0076400"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CancelacionEntreEtapasNoPublicaExitoNiError",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028436"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalMySqlLocalTests.TransaccionDelLlamadorNoSeConfirmaNiSeCierra",
+      "outcome": "Passed",
+      "duration": "00:00:00.2331510"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.FalloSinExcepcionDistingueCausaNoDisponible",
+      "outcome": "Passed",
+      "duration": "00:00:00.0354715"
+    }
+  ],
+  "e2eReal": false,
+  "commandExecuted": [
+    "dotnet",
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--configuration",
+    "Debug",
+    "-p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum491-build",
+    "--filter",
+    "FullyQualifiedName~Radicacion.ResolucionDocumental",
+    "--logger",
+    "trx;LogFileName=scrum491-resultados.trx",
+    "--results-directory",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum491-resultados\\20261113T174440Z"
+  ],
+  "productionSources": [
+    {
+      "path": "MiApp.Models/Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs",
+      "sha256": "084c44b43d28f9338bd70c919b3a40c212c79d564e6b8303c94684614acd9ca4"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+      "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f"
+    },
+    {
+      "path": "MiApp.Services/Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+      "sha256": "93a7bdc36ae725297191dd5e426cc0442150a4ef7bb648b6a0d0211a7960dba5"
+    },
+    {
+      "path": "MiApp.Services/Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs",
+      "sha256": "86c8ecda7a0aca6f849f9fc8e2fc871035a154111c3d881bc840064b56cb6a15"
+    },
+    {
+      "path": "DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "42bfd40acc727375edb56f429e9ebf5a689c45555eb3b321bb3593d3b9bcac69"
+    }
+  ],
+  "testSources": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/ResolucionDocumentalLecturaRealTests.cs",
+      "sha256": "52b3bdb646fb20af8e0367131da915d9f1c5e78fa3b98dc85700fc9d807b2361"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/ResolucionDocumentalMySqlLocalTests.cs",
+      "sha256": "38d3ec99448989f66bf85db778882e6a762cab57f377bb83a95b6ad0bbbe2b5b"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/ResolucionDocumentalServiceTests.cs",
+      "sha256": "b680581922332d04959ba38802ebe6881f24d69d27b407c15ca97798ac90ffd8"
+    }
+  ],
+  "observedLock": "LOCK WAIT de la conexión competidora observado en memoria; el rollback del llamador permite completar su UPDATE dentro del esquema temporal propio.",
+  "historicalFailures": [
+    {
+      "source": ".tmp/scrum491-resultados/20261113T163943Z/scrum491-resultados.trx",
+      "failed": 1,
+      "passed": 21,
+      "reason": "La prueba intentó SET SESSION innodb_lock_wait_timeout; MySQL 5.1.37 lo rechaza como variable de sólo lectura. Se corrigió únicamente el mecanismo de observación del test, sin configuración global ni cambios productivos."
+    }
+  ]
+}

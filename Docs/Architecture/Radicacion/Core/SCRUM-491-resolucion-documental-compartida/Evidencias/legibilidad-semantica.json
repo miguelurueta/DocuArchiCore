@@ -1,0 +1,190 @@
+{
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-13T16:41:57.944059+00:00",
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.IResolucionDocumentoRadicacionRepository.ValidarConexionContextoDocumental`0(:string,:IDbConnection)",
+      "sourceHash": "79cc2e0e287970d91211b27d7a479703cdc380c588792baece5a533fc74bb11c",
+      "status": "passed",
+      "explanation": "Acredita alias, estado abierto, proveedor y ubicación servidor/base/puerto sin abrir otra conexión. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.IResolucionDocumentoRadicacionRepository.ConsultarTablaPlantillaRadicacionAsync`0(:int,:string,:DatabaseOperationDiagnostics,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken)",
+      "sourceHash": "173d6e0ed6a64107ea8da7c78f4a938f4d91995d162a07127c3731089259e7c1",
+      "status": "passed",
+      "explanation": "Resuelve configuración por ID explícito y comprueba tabla y columnas; no usa la predeterminada. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.IResolucionDocumentoRadicacionRepository.ConsultarIdentidadDocumentoRadicacionAsync`0(:string,:string,:DatabaseOperationDiagnostics,:int?,:long?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken)",
+      "sourceHash": "16fc8135711583f07a446810ca1e013ff92e857dc926893e58d0cee98dd097bd",
+      "status": "passed",
+      "explanation": "Lee hasta dos referencias por consecutivo completo y contrasta IDs, tabla y fila real. Se contrastaron alternativas constantes con RegistroGeneralBuilder, límite de dos coincidencias, filtro plantilla/documento y comparación ordinal de tabla/consecutivo. No hay escrituras ni sustitución por default. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ResolucionDocumentoRadicacionRepository.ctor(:IDbConnectionFactory,:IDapperCrudEngine,:IConfiguration)",
+      "sourceHash": "c33a1716465667ae4daaa0f15acaaef83d2b11c3309c22be4d6bc013e89d39bf",
+      "status": "passed",
+      "explanation": "Inicializa ResolucionDocumentoRadicacionRepository con fabrica: MiApp.Repository.Repositorio.DataAccess.IDbConnectionFactory, motor: MiApp.Repository.DataAccess.IDapperCrudEngine, configuracion: Microsoft.Extensions.Configuration.IConfiguration; conserva los recursos aportados según su responsabilidad. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ValidarConexionContextoDocumental`0(:string,:IDbConnection)",
+      "sourceHash": "bfd3dc060e38bd19a6190d27f4b2ae36ef9bc97bbbc037dad8bb70e77a3264a3",
+      "status": "passed",
+      "explanation": "Acredita alias, estado abierto, proveedor y ubicación servidor/base/puerto sin abrir otra conexión. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ConsultarTablaPlantillaRadicacionAsync`0(:int,:string,:DatabaseOperationDiagnostics,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken)",
+      "sourceHash": "562d7e60d61c04575a2748ebd04afdc0975ae19f4aa0fffd9ce7e371b398577e",
+      "status": "passed",
+      "explanation": "Resuelve configuración por ID explícito y comprueba tabla y columnas; no usa la predeterminada. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ConsultarIdentidadDocumentoRadicacionAsync`0(:string,:string,:DatabaseOperationDiagnostics,:int?,:long?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken)",
+      "sourceHash": "937f172d63dcd61aac6596698c81c672d1c2fd2807fa3022a2a5c65cacdb0f36",
+      "status": "passed",
+      "explanation": "Lee hasta dos referencias por consecutivo completo y contrasta IDs, tabla y fila real. Se contrastaron alternativas constantes con RegistroGeneralBuilder, límite de dos coincidencias, filtro plantilla/documento y comparación ordinal de tabla/consecutivo. No hay escrituras ni sustitución por default. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.EjecutarLecturaDocumentalAsync`1(:string,:DatabaseOperationDiagnostics,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken,:Func<IDbConnection, string, Task<T>>)",
+      "sourceHash": "28fe68aea56328a82975ca698be1b630aaf8b363313562027edcc3b1762df2e5",
+      "status": "passed",
+      "explanation": "Valida recursos, adquiere sólo conexiones propias y conserva rechazo, causa y fallos de cierre. La captura de rechazo privado no inventa una excepción del proveedor. Dispose sólo se aplica a propia; la captura secundaria conserva primaria. OperationCanceledException se propaga. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.CorrespondeConexionAlAliasDocumental`0(:IDbConnection,:string,:string)",
+      "sourceHash": "877fa68ba39b05eb5e2a395f6d45a083ac6eac745cab468c972f7119c91e5adb",
+      "status": "passed",
+      "explanation": "Compara ubicación configurada y conexión aportada sin leer ni registrar credenciales. Contrasta servidor, base y puerto del alias; no inspecciona usuario/password. Comparación estricta documentada; sólo MySQL tiene ejecución observada. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ObtenerDatoConexionDocumental`0(:DbConnectionStringBuilder,params:string[])",
+      "sourceHash": "eaf4eb7163ea5b108b3a352776361729b5b0d715ca2d9ef0c0faa4a75ba2b133",
+      "status": "passed",
+      "explanation": "Obtiene exclusivamente claves constantes de ubicación de una cadena mantenida en memoria. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ConsultarConfiguracionValidadaAsync`0(:int,:string,:IDbConnection,:IDbTransaction?,:bool,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+      "sourceHash": "3f30e8ea2c01a684ec0a845d4f749c08415423a555009ddd126a4cb6881c8a13",
+      "status": "passed",
+      "explanation": "Lee plantilla explícita, conserva inactivas y valida dirección, identificador y esquema destino. Reutiliza motor transaccional con recursos aportados y Dapper directo sin transacción para conservar conexión/token; mantiene históricos inactivos y exige columnas documentales. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ConsultarColumnasDocumentalesAsync`0(:IDbConnection,:IDbTransaction?,:string,:string,:CancellationToken)",
+      "sourceHash": "ce0756c5b2cb0fb3287cbef8825e2943095c6f8a20cc40da9e9861e2350ccd94",
+      "status": "passed",
+      "explanation": "Lee INFORMATION_SCHEMA del contexto actual con el nombre de tabla como valor parametrizado. La tabla es valor parametrizado de INFORMATION_SCHEMA en la base/esquema actual. No es SQL aportado por el cliente. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ResolverColumnaDocumental`0(:Dictionary<string, string>,params:string[])",
+      "sourceHash": "862915f7ea758d3613fc2c591256445f2b6b6bb16a1c0f175e5fb81fb0bc798f",
+      "status": "passed",
+      "explanation": "Escoge una columna real entre alternativas constantes o rechaza esquema incompatible. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.DelimitarIdentificadorDocumental`0(:string,:string)",
+      "sourceHash": "64a79e9fa522878b7c5213dcefeae9dfc3a9331c221909069b7f68a8a6a534b9",
+      "status": "passed",
+      "explanation": "Delimita identificadores previamente validados con la sintaxis del proveedor. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.ConstruirConsultaDocumental`0(:string,:string,:string,:string,:bool)",
+      "sourceHash": "55191f40b78498ddf1743a4561d2a0baa43f7ce8198bb2ea56a64d6320c1c69c",
+      "status": "passed",
+      "explanation": "Construye SELECT limitado a dos filas y aplica el bloqueo solicitado según proveedor reconocido. Selección/predicado son expresiones internas; tabla validada/delimitada. Límite dos, TOP/LIMIT y bloqueo según proveedor. No se certifican motores no ejecutados. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs:MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.ResolucionDocumentoRadicacionRepository.RechazoResolucionDocumental.RechazoResolucionDocumental.ctor(:MotivoResolucionDocumental)",
+      "sourceHash": "5cfb589417075df7ae7c38455d2c91a22c1c5c383673ed4bea0776d3a799b35d",
+      "status": "passed",
+      "explanation": "Inicializa RechazoResolucionDocumental con motivo: MiApp.Models.Models.Radicacion.ResolucionDocumental.MotivoResolucionDocumental; conserva los recursos aportados según su responsabilidad. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.Errors.ErroresResolucionDocumental.NormalizarCorrelacionDocumental`0(:string?)",
+      "sourceHash": "3ba4bb440de54b48dd2126830e51d0719bd158bd40b635db234b541cd384faae",
+      "status": "passed",
+      "explanation": "Conserva correlación válida de hasta 128 caracteres o crea un identificador nuevo. Valida la cadena completa antes de reutilizarla, incluyendo longitud; valores no aceptados generan Guid sin publicar el original. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.Errors.ErroresResolucionDocumental.CrearFalloResolucionDocumental`1(:MotivoResolucionDocumental,:string?,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "ec7b5915bdfa3bacef6b4b1c2877ada1b1dfd5c61b017d8af3efc2a65a0729d5",
+      "status": "passed",
+      "explanation": "Asigna código, mensaje funcional, metadata segura y status sugerido interno según motivo. Código/mensaje/detalle provienen de constantes. El status es sugerencia interna; ningún controller existente lo consume. No se afirma compatibilidad HTTP de una adopción aún pendiente. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.Errors.ErroresResolucionDocumental.ObtenerCodigoTecnicoDocumental`0(:Exception?)",
+      "sourceHash": "427412ad3b8489c5b1588f55fc4a712b62c329431f52964ed4a85b708bf5abd0",
+      "status": "passed",
+      "explanation": "Clasifica timeout, código numérico DbException o causa no clasificada/no disponible sin usar Exception.Message. Recorre hasta ocho causas, distingue Timeout/DbException/causa conocida no clasificada/ausente. No lee Exception.Message ni ToString. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.IResolucionDocumentoRadicacionService.ResolverTablaPlantillaRadicacionAsync`0(:int,:string,:int,:string?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "817c6bdfcfa416e8ebdeb7bfb8710544988ab87d7b5a068198f674b67d550ea6",
+      "status": "passed",
+      "explanation": "Orquesta tabla por ID y contexto backend sin exigir búsqueda en el índice por cada sugerencia. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.IResolucionDocumentoRadicacionService.ResolverIdentidadDocumentoRadicacionAsync`0(:string,:string,:int,:string?,:int?,:long?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "e006713f3aecade834130ed63c96eabb2521097d5cdc3f1ad0bff8a7a3763543",
+      "status": "passed",
+      "explanation": "Proyecta la identidad contrastada o un fallo seguro sin sustituir identificadores persistidos. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.IResolucionDocumentoRadicacionService.ResolverPlantillaOperativaRadicacionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:string?,:int?,:IDbConnection?,:IDbTransaction?,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "a895e273b1439d3012f3f51d2166114cf4ae1fab2cdca98c0cd8f01e4fdc1e0d",
+      "status": "passed",
+      "explanation": "Delega selección/revalidación por dirección a SCRUM-496, valida recursos y preserva diagnóstico seguro. Delega ambas variantes al selector SCRUM-496. En revalidación comprueba conexión/transacción/ID y alias; preserva código/mensaje funcional, corrige diagnóstico de causa no clasificada y mantiene RequestId con dos puntos. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.ResolucionDocumentoRadicacionService.ctor(:IResolucionDocumentoRadicacionRepository,:ISystemPlantillaRadicadoR,:ILogger<ResolucionDocumentoRadicacionService>)",
+      "sourceHash": "f5039058e243e7209fdf588d7e77c77b776fdb3cc19f122ea97549813e40dbb3",
+      "status": "passed",
+      "explanation": "Inicializa ResolucionDocumentoRadicacionService con repositorio: MiApp.Repository.Repositorio.Radicador.ResolucionDocumental.IResolucionDocumentoRadicacionRepository, selector: MiApp.Repository.Repositorio.Radicador.PlantillaRadicado.ISystemPlantillaRadicadoR, logger: Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService>; conserva los recursos aportados según su responsabilidad. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.ResolverTablaPlantillaRadicacionAsync`0(:int,:string,:int,:string?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "2e60c73b920f4addbff7cce4fbec89f5e8b3a5f103ee605a35fb7ba3061e4c6f",
+      "status": "passed",
+      "explanation": "Orquesta tabla por ID y contexto backend sin exigir búsqueda en el índice por cada sugerencia. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.ResolverIdentidadDocumentoRadicacionAsync`0(:string,:string,:int,:string?,:int?,:long?,:IDbConnection?,:IDbTransaction?,:bool,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "b8f03ef27fdc8b272af43800742f23c2244110542c8e9802eff74b61de804068",
+      "status": "passed",
+      "explanation": "Proyecta la identidad contrastada o un fallo seguro sin sustituir identificadores persistidos. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.ResolverPlantillaOperativaRadicacionAsync`0(:string,:DireccionPlantillaRadicacion,:int,:string?,:int?,:IDbConnection?,:IDbTransaction?,:CancellationToken,:DatabaseOperationDiagnostics?)",
+      "sourceHash": "c09837941217d070c61ff66912816edc6f090844c6cf0d7bd9a6ecc51a013d75",
+      "status": "passed",
+      "explanation": "Delega selección/revalidación por dirección a SCRUM-496, valida recursos y preserva diagnóstico seguro. Delega ambas variantes al selector SCRUM-496. En revalidación comprueba conexión/transacción/ID y alias; preserva código/mensaje funcional, corrige diagnóstico de causa no clasificada y mantiene RequestId con dos puntos. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.EjecutarResolucionDocumentalAsync`1(:string,:int,:string?,:string,:DatabaseOperationDiagnostics?,:Func<DatabaseOperationDiagnostics, Task<ResultadoResolucionDocumental<T>>>,:CancellationToken)",
+      "sourceHash": "b344d14e2fe631eb22cc3cdbce5b615a2b8904a7a878b2288b34ef171f26f1a2",
+      "status": "passed",
+      "explanation": "Valida contexto y cancelación; conserva causa y proyecta resultado tipado sin confundir fallos con ausencia. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.CrearExitoResolucionDocumental`1(:T,:string)",
+      "sourceHash": "0e474c76d1c56c09c228054e67c986cfda15aa68293d7f70b775225e51272994",
+      "status": "passed",
+      "explanation": "Construye envelope interno exitoso con correlación y dato contrastado. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs:MiApp.Services.Service.Radicacion.ResolucionDocumental.ResolucionDocumentoRadicacionService.RegistrarResultadoDocumental`1(:AppResponses<T?>,:int,:long,:string,:DatabaseOperationDiagnostics)",
+      "sourceHash": "815a8a8acb8f62eaae70dbbf385a9e14da6ed2b8b3f57bdcd7498253b545328c",
+      "status": "passed",
+      "explanation": "Emite campos constantes correlacionados sin datos documentales; logging fallido queda como secundario. Registra exclusivamente campos controlados y actor positivo, sin datos ni excepciones crudas. Caída del logger se conserva como secundaria sin reemplazar la respuesta. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo."
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.ConsultaPreviaRadicadoServiceCollectionExtensions.AddConsultaPreviaRadicado`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "53752cd87b4b7c0b028539ea4fd0e326395dc70be5d138113b95d63ec87356c0",
+      "status": "passed",
+      "explanation": "Registra interfaces de resolución junto a la composición existente sin modificar Program ni crear rutas HTTP. Se contrastaron propósito, recursos, validaciones y resultado con el cuerpo y las pruebas focales aplicables. XML enumera los parámetros reales y explica el retorno cuando corresponde; nombre español descriptivo/Async revisados. Constructores conservan nombre de tipo.",
+      "nameException": {
+        "kind": "compatibility",
+        "reason": "Extensión pública existente llamada por DocuArchi.Api/Program.cs; conservar nombre y firma mantiene compatibilidad de composición. Se añaden dos registros Scoped sin cambiar el punto de llamada."
+      }
+    }
+  ]
+}

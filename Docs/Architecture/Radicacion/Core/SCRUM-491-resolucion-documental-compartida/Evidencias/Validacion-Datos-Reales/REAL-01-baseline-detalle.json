@@ -1,0 +1,240 @@
+{
+  "issueKey": "SCRUM-491",
+  "purpose": "baseline_api_existente_antes_de_adopcion",
+  "e2eAcceptanceOfNewResolver": false,
+  "startedAtUtc": "2026-11-13T20:15:00.762Z",
+  "phase": "complete",
+  "checks": [
+    {
+      "name": "real_login_configured",
+      "passed": true
+    },
+    {
+      "name": "existing_local_database",
+      "passed": true
+    },
+    {
+      "name": "not_a_generated_fixture_database",
+      "passed": true
+    },
+    {
+      "name": "persisted_template_exists",
+      "passed": true
+    },
+    {
+      "name": "backend_table_identifier_valid",
+      "passed": true
+    },
+    {
+      "name": "existing_document_1050_and_reference",
+      "passed": true
+    },
+    {
+      "name": "official_local_delivery_verified",
+      "passed": true
+    },
+    {
+      "name": "real_jwt_alias_and_actor",
+      "passed": true
+    },
+    {
+      "name": "existing_document_http_200",
+      "passed": true
+    },
+    {
+      "name": "http_document_id_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "http_template_id_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "http_consecutivo_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "visible_fields_from_real_api",
+      "passed": true
+    },
+    {
+      "name": "pascal_case_field_contract",
+      "passed": true
+    },
+    {
+      "name": "response_correlation_present",
+      "passed": true
+    },
+    {
+      "name": "document_reference_and_sequence_unchanged",
+      "passed": true
+    },
+    {
+      "name": "id_invalid_http_400",
+      "passed": true
+    },
+    {
+      "name": "type_invalid_http_400",
+      "passed": true
+    },
+    {
+      "name": "no_token_http_401",
+      "passed": true
+    },
+    {
+      "name": "missing_document_http_404",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "case": "documento_existente",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/2600466700158/detalle?idPlantilla=67&tipo=entrante",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1OBE79I4L:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "Radicado",
+        "IdRadicado",
+        "IdPlantilla",
+        "Tipo",
+        "NombrePlantilla",
+        "Campos",
+        "AccionesDisponibles",
+        "RequestId"
+      ],
+      "idDocumento": 1050,
+      "idPlantilla": 67,
+      "camposCount": 17,
+      "errorCodes": [],
+      "responseHash": "13c160fb7c379691401bafc95158c69c1f2ab5bf5ee3168d989340514c67bedb"
+    },
+    {
+      "case": "id_plantilla_invalido",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/2600466700158/detalle?idPlantilla=0&tipo=entrante",
+      "status": 400,
+      "success": false,
+      "requestId": "0HNQ1OBE79I4M:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO"
+      ],
+      "responseHash": "d719948f9c9d52676806a02fb7d07855b8064d6c8e70ec780c7958157c5cfcf6"
+    },
+    {
+      "case": "tipo_invalido",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/2600466700158/detalle?idPlantilla=67&tipo=interno",
+      "status": 400,
+      "success": false,
+      "requestId": "0HNQ1OBE79I4N:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO"
+      ],
+      "responseHash": "327e43d286ddb6721309257eb606401c1eb6f5d5f5a3b89922be1a4a2479a70e"
+    },
+    {
+      "case": "sin_token",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/2600466700158/detalle?idPlantilla=67&tipo=entrante",
+      "status": 401,
+      "requestId": null,
+      "envelopeKeys": [],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [],
+      "responseHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "consecutivo_inexistente",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/SCRUM491-NO-EXISTE-a47f12c003a7c976/detalle?idPlantilla=67&tipo=entrante",
+      "status": 404,
+      "success": false,
+      "requestId": "0HNQ1OBE79I4P:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_NOT_FOUND"
+      ],
+      "responseHash": "01066f2a6a03ab742c6c3f19a574a3150e313214ca209d7050b0d6c59ce5d3a9"
+    }
+  ],
+  "documentWritesExecuted": 0,
+  "database": {
+    "engine": "5.1.37-community",
+    "existingData": true,
+    "idPlantilla": 67,
+    "idDocumento": 1050,
+    "consecutivo": "2600466700158",
+    "table": "RAD_GESTION",
+    "direction": "RADICACION ENTRANTE",
+    "modality": 1,
+    "beforeHash": "5f0c9a93298be381edd16c81d713c8d6a9c741737387a0be56d3b80a27c86d80",
+    "afterHash": "5f0c9a93298be381edd16c81d713c8d6a9c741737387a0be56d3b80a27c86d80"
+  },
+  "host": {
+    "completeApi": true,
+    "environment": "Production",
+    "baseUrl": "http://127.0.0.1:20976",
+    "logPath": ".tmp/scrum485-1794600900761-1a703e/scrum491-baseline.jsonl",
+    "apiAssemblySha256": "9f6847a83164e94c512b56f6a67fc246169cb005d13667e60fd758a2478842bb"
+  },
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "authenticatedActor": true,
+    "aliasMatchesDatabase": true
+  },
+  "positiveDocumentObserved": {
+    "http": 200,
+    "success": true,
+    "matchesSqlIdentity": true
+  },
+  "status": "baseline_passed",
+  "realApiE2EExecuted": true,
+  "newResolverInvoked": false,
+  "launcherSha256": "125bc23c554155b129e20ed4ed861ab92809aa99ebf01933dd67cc8d72604a55",
+  "finishedAtUtc": "2026-11-13T20:15:40.396Z"
+}

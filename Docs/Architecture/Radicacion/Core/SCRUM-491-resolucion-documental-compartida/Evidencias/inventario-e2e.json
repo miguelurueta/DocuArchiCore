@@ -1,0 +1,92 @@
+{
+  "executedAtUtc": "2026-11-13T12:21:58.339441+00:00",
+  "command": "node Tools/e2e-agent/src/cli.js e2e:inventory --scope radicacion --format json",
+  "exitCode": 0,
+  "scope": "radicacion",
+  "summary": {
+    "findings": 1349,
+    "byType": {
+      "documentation": 1299,
+      "live_e2e": 50
+    },
+    "specificCoverageFound": true
+  },
+  "relatedCandidates": [
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum345PlantillaDefaultRadicacion.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum490ContextoDocumental.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum490ContextoDocumental.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum490MatrizOperativa.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum490MatrizOperativa.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum496Concurrencia.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum496Concurrencia.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum496Concurrencia.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum496PlantillaPredeterminadaDireccion.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum496PlantillaPredeterminadaDireccion.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum496PlantillaPredeterminadaDireccion.live.e2e.test.js"
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum496PlantillaTransversales.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum496PlantillaTransversales.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum496PlantillaTransversales.live.e2e.test.js"
+    }
+  ],
+  "liveE2EExecuted": false,
+  "authenticatedRequestsExecuted": false,
+  "databaseQueriesExecuted": false,
+  "decision": "Reutilizar inventario/helpers de Consulta Previa y SCRUM-490/496 al implementar; no ejecutar sus escrituras por defecto. Falta prueba específica del resolvedor nuevo. La cobertura encontrada para el scope radicacion no acredita SCRUM-491."
+}

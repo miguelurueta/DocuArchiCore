@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-13T20:38:49.250Z",
+  "fingerprint": "073461a71b0529ef9fb12dca070d926deaf9abc6c4c227a60da4d0f291881d15",
+  "sourceDigest": "d4b90e589067825c1774dd2ae9f7bd1a677f215f1596ca6860224aac901bb298",
+  "cached": true,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-491-resolucion-documental-compartida\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "head": "cc67bceeaa15eb537ddd866e81251dfbd330c772"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "head": "7cd2563add1e4a132529bcaef6f9e788e66e4344"
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "head": "b4f39f5342e7054ad1a687682a552c608232551e"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-491-pr",
+      "head": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "sources": [
+        "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "sources": [
+        "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sources": [
+        "Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs",
+        "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-491-pr",
+      "sources": [
+        "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "exclusions": [],
+  "symbols": 77,
+  "diagrams": 4,
+  "useCases": 3,
+  "findings": [],
+  "pending": [],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ],
+  "fullLocalReport": {
+    "path": ".tmp/scrum491-documentacion-validacion.json",
+    "sha256": "6fc3465026f15e01ae604cd61d5de5da9a5417e749fc07ea5a793bdb51d96578"
+  }
+}

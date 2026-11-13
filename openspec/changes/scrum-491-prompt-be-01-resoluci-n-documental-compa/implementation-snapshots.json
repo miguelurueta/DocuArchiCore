@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-491",
+  "recordedAtUtc": "2026-11-13T17:44:43.593524+00:00",
+  "scope": "reviewed_source_snapshots_with_verified_merge_equivalence",
+  "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "baseSha": "789f296a5837ee4c8ccaad66b55331367afdd981",
+      "sha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs"
+      ],
+      "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "mergeTreeEqualsReviewed": true,
+      "pullRequest": "https://github.com/miguelurueta/MiApp.Models/pull/142"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "baseSha": "95b01efc20bac8e9f96db7d23b2f3b13f05f82c7",
+      "sha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs"
+      ],
+      "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "mergeTreeEqualsReviewed": true,
+      "pullRequest": "https://github.com/miguelurueta/MiApp.Repository/pull/225"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "baseSha": "8912422aec2c714991b0f9be9ec32b6cff895360",
+      "sha": "b4f39f5342e7054ad1a687682a552c608232551e",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+        "Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs"
+      ],
+      "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "mergeTreeEqualsReviewed": true,
+      "pullRequest": "https://github.com/miguelurueta/MiApp.Services/pull/335"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-491-pr",
+      "baseSha": "13b79caaede3e18df451945c55921fbc6586dca7",
+      "sha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+      "branch": "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "files": [
+        "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+      ],
+      "mergeSha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "mergeTreeEqualsReviewed": true,
+      "pullRequest": "https://github.com/miguelurueta/DocuArchi.Api/pull/261"
+    }
+  ],
+  "integrationVerifiedAtUtc": "2026-11-13T21:33:49.504554+00:00"
+}

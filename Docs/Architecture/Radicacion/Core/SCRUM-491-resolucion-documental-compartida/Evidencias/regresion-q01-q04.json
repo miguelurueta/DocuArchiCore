@@ -1,0 +1,559 @@
+{
+  "recordedAtUtc": "2026-11-13T17:46:10.585866+00:00",
+  "scope": "Regresión Q01/Q04, contratos transaccionales y hosting existente; fixtures propios, no E2E del resolvedor.",
+  "command": "py .tmp/scrum491-regresion.py",
+  "result": "passed",
+  "counts": {
+    "total": "104",
+    "executed": "104",
+    "passed": "104",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "source": {
+    "path": ".tmp/scrum491-regresion/20261113T151913Z/regresion.trx",
+    "sha256": "f6ce3deadd2a1662d7f947b0b13bafe3509c1b74bada018a7de7aa131f8192b0"
+  },
+  "tests": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0762927"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0448048"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0562763"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", codigo: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0506088"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+      "outcome": "Passed",
+      "duration": "00:00:00.0129754"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+      "outcome": "Passed",
+      "duration": "00:00:00.0361174"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0715560"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0529809"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0741417"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ReferenciaAmbiguaSeRechazaSinAlta",
+      "outcome": "Passed",
+      "duration": "00:00:00.1748366"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", codigo: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0528678"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0737233"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", codigo: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0640149"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0502650"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0496491"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", codigo: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0778307"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.RevalidacionDelAltaConRollbackFallidoConservaPrimariaYSecundariaEnHttp",
+      "outcome": "Passed",
+      "duration": "00:00:00.0842213"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0512812"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaCommit_NoDevuelveContextoComoAltaConfirmada",
+      "outcome": "Passed",
+      "duration": "00:00:00.0015423"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001800"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0002904"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION PUBLICA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000101"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.5526766"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+      "outcome": "Passed",
+      "duration": "00:00:00.0088491"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0632318"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0515520"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"WORKFLOW\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0005379"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0838624"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", codigo: \"RADICACION_ACTIVO_VALIDATION\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0683091"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", codigo: \"RADICACION_ACTIVO_VALIDATION\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0539026"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", codigo: \"RADICACION_CONTADOR_VALIDATION\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0651772"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", codigo: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0500062"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.FalloDeLoggingNoReemplazaElRechazoPrimario",
+      "outcome": "Passed",
+      "duration": "00:00:00.0561966"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0667734"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"DOCUARCHI\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0001890"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0560624"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0560659"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0664311"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010692"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION SIMPLIFICADA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000131"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0548427"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", codigo: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0804520"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_CompletaIdsYGuardaConsecutivoCompletoSinDuplicar",
+      "outcome": "Passed",
+      "duration": "00:00:00.1974531"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0487904"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", codigo: \"RADICACION_CONTADOR_VALIDATION\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0683378"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN INTERNA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0125738"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN PUBLICA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000106"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0516304"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0546487"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", codigo: \"RADICACION_CONTADOR_VALIDATION\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0663277"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.ConfiguracionValidaConservaAusenciaLegitima(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, listaVacia: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1637232"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0551326"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+      "outcome": "Passed",
+      "duration": "00:00:00.0078377"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", codigo: \"RADICACION_ACTIVO_VALIDATION\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0939946"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/tomar\", _: \"RADICACION_TOMAR_PENDIENTE_VALIDATION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0558323"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0545114"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0608718"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0555203"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", codigo: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0528023"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/plantilla-default\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0615727"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+      "outcome": "Passed",
+      "duration": "00:00:00.0161098"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1102830"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0563553"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+      "outcome": "Passed",
+      "duration": "00:00:00.0165044"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", codigo: \"RADICACION_ACTIVO_VALIDATION\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0699568"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", _: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0835624"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_FalloQ04RevierteAltaYConservaReferencia",
+      "outcome": "Passed",
+      "duration": "00:00:00.1981714"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0527164"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_VariosHijosConservanIdentidadesYUnaRelacionPorDocumento",
+      "outcome": "Passed",
+      "duration": "00:00:00.5561487"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0508683"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.ConfiguracionValidaConservaAusenciaLegitima(verbo: \"GET\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", listaVacia: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0775365"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN SIMPLIFICADA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000477"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"PRODUCCION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000242"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", codigo: \"RADICACION_ACTIVO_VALIDATION\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0728568"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0517725"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0662531"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", codigo: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0517271"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+      "outcome": "Passed",
+      "duration": "00:00:00.0009811"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RevalidacionContradictoriaRevierteAntesDeConsumoYConservaDiagnostico(cambiaTabla: True, motivo: \"PLANTILLA_METADATA_CAMBIO\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0031897"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0647951"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0651606"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RevalidacionContradictoriaRevierteAntesDeConsumoYConservaDiagnostico(cambiaTabla: False, motivo: \"PLANTILLA_SELECCION_CAMBIO\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.1601017"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/estado-activo\", _: \"RADICACION_ACTIVO_VALIDATION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0477175"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000092"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/PlantillaRadicado/listaPlantilla\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0893631"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0522085"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"sin-excepcion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0527437"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"resultado-numerico\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0734794"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/registrar-entrante\", codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0871748"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", codigo: \"RADICACION_CONTADOR_VALIDATION\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0536295"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", _: \"RADICACION_CONTADOR_VALIDATION\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0454778"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+      "outcome": "Passed",
+      "duration": "00:00:00.0031551"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"GET\", ruta: \"/api/radicacion/pendientes/contador\", codigo: \"RADICACION_CONTADOR_VALIDATION\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0530054"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.SinJwtConservaAutorizacionYNoLlamaSelector(verbo: \"GET\", ruta: \"/api/tramite/tramites/solicitaFechaLimiteRespuesta\"···, _: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0481697"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, codigo: \"PLANTILLA_RADICACION_DEFAULT_NOT_FOUND\", caso: \"timeout\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0514956"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", codigo: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\", caso: \"desconocido\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0671878"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION INTERNA\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000094"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"Radicacion\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0000193"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_RechazaReferenciaInexistenteAntesDelConsecutivo",
+      "outcome": "Passed",
+      "duration": "00:00:00.1805685"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.RelacionadosSqlReal_ConservaCausaProveedorSinPublicarTabla",
+      "outcome": "Passed",
+      "duration": "00:00:00.2147727"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.ConfiguracionValidaConservaAusenciaLegitima(verbo: \"POST\", ruta: \"/api/PlantillaRadicado/solicitaAutoCompleteTokenRa\"···, listaVacia: True)",
+      "outcome": "Passed",
+      "duration": "00:00:00.1073197"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+      "outcome": "Passed",
+      "duration": "00:00:00.0053778"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.ConfiguracionValidaConservaAusenciaLegitima(verbo: \"POST\", ruta: \"/api/tramite/tramites/apListaRadicadosPendientes\", listaVacia: False)",
+      "outcome": "Passed",
+      "duration": "00:00:00.0785226"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.PlantillaPredeterminadaDireccionErrorHostingTests.OnceParesPropaganFalloSinExitoVacioYConLogSeguro(verbo: \"POST\", ruta: \"/api/radicacion/pendientes/99/enviar-pendiente\", codigo: \"RADICACION_ENVIAR_PENDIENTE_VALIDATION\", caso: \"sin-activa\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0528684"
+    }
+  ],
+  "e2eReal": false,
+  "historicalFailures": [
+    {
+      "source": ".tmp/scrum491-regresion/20261113T151339Z/regresion.trx",
+      "failed": 5,
+      "passed": 99,
+      "reason": "Fixture previo sin columnas/configuración de selección SCRUM-496; adaptación optativa de preparación para las seis pruebas SQL de relacionados."
+    }
+  ]
+}
