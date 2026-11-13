@@ -1,4 +1,4 @@
-{
+﻿{
     "schemaVersion":  "1.1",
     "issueKey":  "SCRUM-491",
     "changeName":  "scrum-491-prompt-be-01-resoluci-n-documental-compa",
@@ -6,7 +6,7 @@
     "flowRunId":  "8551b2cea2fc4966a1916a62abc8fac9",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-13T12:02:32.8273974Z",
-    "updatedAtUtc":  "2026-11-13T21:35:03.4828828Z",
+    "updatedAtUtc":  "2026-11-13T21:58:24.1838522Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -56,24 +56,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/774",
                                  "number":  774,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "43513514753",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Validar y mergear el coordinador con manifiesto de los cuatro merges verificados."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "27e897c026dfc40443b7158fc4de88408d548c71",
+                                    "mergedAtUtc":  "2026-11-13T21:52:55Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -279,14 +279,14 @@
                           "final":  "pending"
                       },
     "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
+                    "branch":  "archive/scrum-491-prompt-be-01-resoluci-n-documental-compa",
                     "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
+                    "commitSha":  "",
+                    "state":  "prepared",
+                    "prNumber":  "",
+                    "remoteVerifiedAtUtc":  "",
+                    "prUrl":  "",
+                    "worktreePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-491",
+                    "preparedAtUtc":  "2026-11-13T22:02:22.3749608Z"
                 }
 }

@@ -1,0 +1,120 @@
+﻿{
+    "issueKey":  "SCRUM-491",
+    "stage":  "final_delivery_before_archive",
+    "status":  "verified_at_checkpoint",
+    "observedAtUtc":  "2026-11-13T21:58:24.4456839Z",
+    "repositoriesMergedWithCi":  [
+                                     {
+                                         "repo":  "MiApp.Models",
+                                         "pr":  142,
+                                         "url":  "https://github.com/miguelurueta/MiApp.Models/pull/142",
+                                         "headSha":  "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+                                         "merged":  true,
+                                         "mergeSha":  "1a80d27c5557cd86835118de50b6664bae217c2f",
+                                         "mergedAtUtc":  "2026-11-13T20:40:03Z",
+                                         "runId":  43493031150,
+                                         "workflowConclusion":  "success"
+                                     },
+                                     {
+                                         "repo":  "MiApp.Repository",
+                                         "pr":  225,
+                                         "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/225",
+                                         "headSha":  "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+                                         "merged":  true,
+                                         "mergeSha":  "911bf0769b699fc77e233fdc1047ac3f704e4068",
+                                         "mergedAtUtc":  "2026-11-13T20:51:21Z",
+                                         "runId":  43504344264,
+                                         "workflowConclusion":  "success"
+                                     },
+                                     {
+                                         "repo":  "MiApp.Services",
+                                         "pr":  335,
+                                         "url":  "https://github.com/miguelurueta/MiApp.Services/pull/335",
+                                         "headSha":  "b4f39f5342e7054ad1a687682a552c608232551e",
+                                         "merged":  true,
+                                         "mergeSha":  "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+                                         "mergedAtUtc":  "2026-11-13T20:59:05Z",
+                                         "runId":  43505578579,
+                                         "workflowConclusion":  "success"
+                                     },
+                                     {
+                                         "repo":  "DocuArchi.Api",
+                                         "pr":  261,
+                                         "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
+                                         "headSha":  "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+                                         "merged":  true,
+                                         "mergeSha":  "d65dd09c4115fb076ade777ebe71a2e915445843",
+                                         "mergedAtUtc":  "2026-11-13T21:32:32Z",
+                                         "runId":  43506822537,
+                                         "workflowConclusion":  "success"
+                                     },
+                                     {
+                                         "repo":  "DocuArchiCore",
+                                         "pr":  774,
+                                         "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/774",
+                                         "headSha":  "e7c7040ff4e55cca1f3dd0bac4ccab8f489db135",
+                                         "merged":  true,
+                                         "mergeSha":  "27e897c026dfc40443b7158fc4de88408d548c71",
+                                         "mergedAtUtc":  "2026-11-13T21:52:55Z",
+                                         "runId":  43513514753,
+                                         "workflowConclusion":  "success"
+                                     }
+                                 ],
+    "finalDelivery":  {
+                          "result":  "PASS",
+                          "verifiedAtUtc":  "2026-11-13T21:56:22.696Z",
+                          "build":  {
+                                        "command":  "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+                                        "exitCode":  0
+                                    },
+                          "repositories":  [
+                                               {
+                                                   "name":  "DocuArchiCore",
+                                                   "target":  "27e897c026dfc40443b7158fc4de88408d548c71",
+                                                   "branch":  "main",
+                                                   "digest":  "1ed4e5f0ce9d0fb79443524c0ead8a878edd60f1689688aad4262b04049990c6"
+                                               },
+                                               {
+                                                   "name":  "DocuArchi.Api",
+                                                   "target":  "d65dd09c4115fb076ade777ebe71a2e915445843",
+                                                   "branch":  "main",
+                                                   "digest":  "7f11e69395207a3cb1325faa7b00131185c63406471db2f9231c1853a4bf7b53"
+                                               },
+                                               {
+                                                   "name":  "DocuArchiCore.Abstractions",
+                                                   "target":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                                                   "branch":  "main",
+                                                   "digest":  "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+                                               },
+                                               {
+                                                   "name":  "MiApp.DTOs",
+                                                   "target":  "e954ae77480ea308e302566c3bd25538b05ec545",
+                                                   "branch":  "main",
+                                                   "digest":  "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Models",
+                                                   "target":  "1a80d27c5557cd86835118de50b6664bae217c2f",
+                                                   "branch":  "main",
+                                                   "digest":  "a021eefef07df40ca78dbf766b4a45b5d04b145dbe98049f8bb724463c8ae7d6"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Repository",
+                                                   "target":  "911bf0769b699fc77e233fdc1047ac3f704e4068",
+                                                   "branch":  "main",
+                                                   "digest":  "8371b251c75dccec5277452090a13b78715fa819b3c9f50d5e054cd0ef3617f3"
+                                               },
+                                               {
+                                                   "name":  "MiApp.Services",
+                                                   "target":  "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+                                                   "branch":  "main",
+                                                   "digest":  "c8d159028a3a243dd7071f96820ceba47ab3a347c1985745daae299ff742baa2"
+                                               }
+                                           ]
+                      },
+    "limits":  [
+                   "El recibo se renovará después del merge del archivo para reflejar el nuevo SHA documental del coordinador.",
+                   "La E2E HTTP del nuevo resolvedor no se ejecutó; su exclusión del cierre fue autorizada por el usuario.",
+                   "Jira y la visibilidad privada se verifican después del archivo; este checkpoint no los declara completados."
+               ]
+}

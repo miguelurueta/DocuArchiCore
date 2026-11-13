@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-491`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | done | https://github.com/miguelurueta/DocuArchi.Api/pull/261 | pending | merged |
-| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, documentación propia e integración por SHA | done | https://github.com/miguelurueta/DocuArchiCore/pull/774 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | done | https://github.com/miguelurueta/DocuArchi.Api/pull/261 | done | archived |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, documentación propia e integración por SHA | done | https://github.com/miguelurueta/DocuArchiCore/pull/774 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | contratos públicos sin cambios; capacidad nueva usa Models internos | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | orquestación compartida y propagación de causa sin acoplamiento al alta | done | https://github.com/miguelurueta/MiApp.Services/pull/335 | pending | merged |
-| MiApp.Repository | yes | implementation_required | lecturas de configuración, índice e identidad con recursos del llamador | done | https://github.com/miguelurueta/MiApp.Repository/pull/225 | pending | merged |
-| MiApp.Models | yes | implementation_required | contratos internos de tabla, identidad y motivos de resolución | done | https://github.com/miguelurueta/MiApp.Models/pull/142 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | contratos públicos sin cambios; capacidad nueva usa Models internos | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | orquestación compartida y propagación de causa sin acoplamiento al alta | done | https://github.com/miguelurueta/MiApp.Services/pull/335 | done | archived |
+| MiApp.Repository | yes | implementation_required | lecturas de configuración, índice e identidad con recursos del llamador | done | https://github.com/miguelurueta/MiApp.Repository/pull/225 | done | archived |
+| MiApp.Models | yes | implementation_required | contratos internos de tabla, identidad y motivos de resolución | done | https://github.com/miguelurueta/MiApp.Models/pull/142 | done | archived |
 
 ## Operating Rule
 
