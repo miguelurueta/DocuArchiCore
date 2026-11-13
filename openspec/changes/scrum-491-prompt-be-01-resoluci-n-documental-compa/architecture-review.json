@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "pending_commit_binding",
+  "status": "passed",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
-  "commitSha": "362a791e2f3615cbe2621ca3307dc4f42567854f",
+  "commitSha": "36fdc932b514a803d626af8b727e964d17a59419",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Revisión interna y cierre sin E2E autorizados; publicación completa por PRs. Cierre/merge API y archivo pendientes de CI bloqueado por facturación de GitHub. No se declara aprobación de ese CI ni se sustituye por E2E/compilación local.",
+  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. El usuario autoriza cerrar el alcance original sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492. No se declara E2E del resolvedor ejecutada ni aprobada. Esta aprobación corresponde al código interno: el cierre permanece pendiente porque GitHub no inició el CI de API por facturación/límite de gasto. No autoriza omitir ese check ni archivar antes de aprobarlo.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
