@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "pending_commit_binding",
+  "status": "passed",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
-  "commitSha": "36fdc932b514a803d626af8b727e964d17a59419",
+  "commitSha": "e9fd6fb8364471e16be34658f9c453222daf0f49",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Cuatro satélites integrados y CI aprobado; árboles de merge contrastados con los commits revisados. Cierre original sin E2E HTTP autorizado; pendiente fijar revisión coordinadora y completar su CI/merge/archivo.",
+  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. El usuario autoriza cerrar el alcance original sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492. No se declara E2E del resolvedor ejecutada ni aprobada.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
@@ -281,7 +281,7 @@
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/validacion-documental.json",
-      "sha256": "77532c2c90d94666673e40aafbba69208afe15ca006d63861ca1feda9d92a0ae"
+      "sha256": "eefbba86d6979ebf042badad791be3138472ce70d33376e50dc5757d2bcdca33"
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/publicacion-ci-parcial.json",
@@ -293,7 +293,7 @@
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/integracion-satelites-ci.json",
-      "sha256": "4253a30e8d9793621c67a0088cda98b32c76c5937141f2892d4416b97bfbc2bd"
+      "sha256": "c1605c80acce769d843df924b7484bca9656ee3c289c4cf5490edbc86f42092f"
     }
   ],
   "semanticChecks": [
