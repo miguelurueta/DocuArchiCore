@@ -6,7 +6,7 @@
     "flowRunId":  "8551b2cea2fc4966a1916a62abc8fac9",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-13T12:02:32.8273974Z",
-    "updatedAtUtc":  "2026-11-13T21:11:41.6145266Z",
+    "updatedAtUtc":  "2026-11-13T21:35:03.4828828Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -22,24 +22,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
                                  "number":  261,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "43506822537",
-                                         "conclusion":  "failure",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-13T21:11:41.6145266Z",
-                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
-                                         "nextAction":  "Habilitar Actions en Billing \u0026 plans; reintentar CI. No mergear API ni archivar sin su CI aprobado."
+                                         "lastCheckedAtUtc":  "2026-11-13T21:35:03.4828828Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "d65dd09c4115fb076ade777ebe71a2e915445843",
+                                    "mergedAtUtc":  "2026-11-13T21:32:32Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -56,7 +56,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/774",
                                  "number":  774,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
+                                         "nextAction":  "Validar y mergear el coordinador con manifiesto de los cuatro merges verificados."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -73,7 +73,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
@@ -185,10 +185,10 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "43505578579",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-13T21:35:03.4828828Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
@@ -216,10 +216,10 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "43504344264",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-13T21:35:03.4828828Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },
@@ -247,10 +247,10 @@
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "43493031150",
                                          "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-13T21:35:03.4828828Z",
                                          "errorCode":  "",
                                          "nextAction":  ""
                                      },

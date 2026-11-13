@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "passed",
+  "status": "pending_commit_binding",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
   "commitSha": "36fdc932b514a803d626af8b727e964d17a59419",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. El usuario autoriza cerrar el alcance original sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492. No se declara E2E del resolvedor ejecutada ni aprobada. Esta aprobación corresponde al código interno: el cierre permanece pendiente porque GitHub no inició el CI de API por facturación/límite de gasto. No autoriza omitir ese check ni archivar antes de aprobarlo.",
+  "reason": "Cuatro satélites integrados y CI aprobado; árboles de merge contrastados con los commits revisados. Cierre original sin E2E HTTP autorizado; pendiente fijar revisión coordinadora y completar su CI/merge/archivo.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
@@ -225,14 +225,18 @@
       "sha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
       "files": [
         "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs"
-      ]
+      ],
+      "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "mergeTreeEqualsReviewed": true
     },
     {
       "name": "MiApp.Repository",
       "sha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
       "files": [
         "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs"
-      ]
+      ],
+      "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "mergeTreeEqualsReviewed": true
     },
     {
       "name": "MiApp.Services",
@@ -240,14 +244,18 @@
       "files": [
         "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
         "Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs"
-      ]
+      ],
+      "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "mergeTreeEqualsReviewed": true
     },
     {
       "name": "DocuArchi.Api",
       "sha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
       "files": [
         "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
-      ]
+      ],
+      "mergeSha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "mergeTreeEqualsReviewed": true
     }
   ],
   "evidence": [
@@ -282,6 +290,10 @@
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/medicion-publicacion.json",
       "sha256": "4008f4393b3d8cf1294f06aa3e314b7d93eaccd75839b7877c725adef533bf93"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/integracion-satelites-ci.json",
+      "sha256": "4253a30e8d9793621c67a0088cda98b32c76c5937141f2892d4416b97bfbc2bd"
     }
   ],
   "semanticChecks": [
@@ -378,8 +390,7 @@
   },
   "publicationReview": {
     "issueKey": "SCRUM-491",
-    "observedAtUtc": "2026-11-13 21:10:19 UTC",
-    "scope": "Estado remoto comprobado para cierre; no certifica API integrada ni archivo completo.",
+    "observedAtUtc": "2026-11-13 21:33:38 UTC",
     "repositories": [
       {
         "repo": "MiApp.Models",
@@ -388,9 +399,10 @@
         "headSha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
         "merged": true,
         "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+        "mergedAtUtc": "2026-11-13T20:40:03Z",
         "runId": 43493031150,
         "workflowConclusion": "success",
-        "billingBlocked": false
+        "mergeTreeEqualsReviewed": true
       },
       {
         "repo": "MiApp.Repository",
@@ -399,9 +411,10 @@
         "headSha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
         "merged": true,
         "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+        "mergedAtUtc": "2026-11-13T20:51:21Z",
         "runId": 43504344264,
         "workflowConclusion": "success",
-        "billingBlocked": false
+        "mergeTreeEqualsReviewed": true
       },
       {
         "repo": "MiApp.Services",
@@ -410,37 +423,35 @@
         "headSha": "b4f39f5342e7054ad1a687682a552c608232551e",
         "merged": true,
         "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+        "mergedAtUtc": "2026-11-13T20:59:05Z",
         "runId": 43505578579,
         "workflowConclusion": "success",
-        "billingBlocked": false
+        "mergeTreeEqualsReviewed": true
       },
       {
         "repo": "DocuArchi.Api",
         "pr": 261,
         "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
         "headSha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
-        "merged": false,
-        "mergeSha": null,
+        "merged": true,
+        "mergeSha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+        "mergedAtUtc": "2026-11-13T21:32:32Z",
         "runId": 43506822537,
-        "workflowConclusion": "failure",
-        "billingBlocked": true
+        "workflowConclusion": "success",
+        "mergeTreeEqualsReviewed": true
       }
     ],
-    "closure": "pending_api_ci_billing",
+    "scope": "Cuatro satélites integrados con CI aprobado; árboles de merge idénticos a las fuentes revisadas. Coordinador y archivo pendientes.",
+    "coordinatorPending": true,
     "e2eHttpRequired": false,
     "e2eNewResolverPassed": false,
-    "blockingCondition": {
-      "code": "GITHUB_ACTIONS_BILLING_BLOCKED",
-      "repository": "miguelurueta/DocuArchi.Api",
-      "runId": 43506822537,
-      "checkRunId": 132166536764,
-      "message": "GitHub no inició el job por pagos recientes fallidos o límite de gasto de la cuenta.",
-      "workflowUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/43506822537",
-      "annotationEndpoint": "repos/miguelurueta/DocuArchi.Api/check-runs/132166536764/annotations",
-      "codeBuildStarted": false,
-      "nextAction": "Habilitar Actions en Billing & plans y reintentar el CI de API. Sólo tras aprobarlo integrar API y completar coordinador/archivo/entrega final.",
-      "requiredCheckBypassed": false,
-      "repositoryVisibilityChanged": false
+    "previousBillingFailureEvidence": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/publicacion-ci-parcial.json",
+      "sha256": "0ed9d4958468b5da7f99df69a738b2f07090774dbc0af4fca62203bf1ae2bc55"
+    },
+    "visibilityWindowJournal": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/ventana-visibilidad-apertura.json",
+      "sha256": "bbd303dde4b1d39ed5224894b3d8b88cde5762138415f754184facf4087baf26"
     }
   }
 }

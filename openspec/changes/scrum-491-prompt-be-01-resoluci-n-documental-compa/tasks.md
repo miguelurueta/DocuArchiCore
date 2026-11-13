@@ -76,3 +76,5 @@ Implementación aditiva con pruebas y evidencia local por tarea. La aceptación 
 - [ ] 8.4 [M] Verificar integración y entrega final al autorizar cierre. Área/archivos: `opsxj:orchestrate:archive; evidencias finales`. Origen: D-12, RQ-12. Verificación: merges/checks y recibo final reales antes de archivo/Jira; conservar datos y cambios ajenos. <!-- opsxj:post-publish -->
 
 Estado de cierre observado: Models #142, Repository #225 y Services #335 integrados con CI aprobado. API #261 publicada pero su job no arrancó por facturación/límite de GitHub Actions; coordinador y archivo siguen pendientes. Evidencia: Docs491/Evidencias/publicacion-ci-parcial.json y medicion-publicacion.json. No se omitieron checks ni se cambió visibilidad.
+
+Recuperación posterior: la ventana pública temporal fue autorizada por el usuario; API #261 aprobó CI y quedó integrada. Los cuatro satélites están mergeados y sus árboles coinciden con los commits revisados. API vuelve a privado; coordinador continúa temporalmente público para completar su CI y archivo. Evidencia: Docs491/Evidencias/integracion-satelites-ci.json.
