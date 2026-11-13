@@ -38,7 +38,7 @@ Implementación aditiva con pruebas y evidencia local por tarea. La aceptación 
 - [x] 5.1 [S] Registrar capacidad en extensión modular existente. Área/archivos: `../DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-09, RQ-09. Verificación: interfaces resueltas con motor existente sin endpoint ni registros individuales en Program.cs.
 - [x] 5.2 [M] Entregar contrato y adopción a BE-02..05. Área/archivos: `Docs491/Traspaso-BE02-BE05.md`. Origen: D-09, D-11, RQ-09, RQ-11. Verificación: entradas/resultados/ownership/cancelación y normas AGENTS/LEG/ERR/DOC explícitos por repo hermano.
 
-- [ ] 5.3 [M] Verificar entrega local de desarrollo. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-491 -Stage development -NonInteractive`. Origen: D-12, RQ-12. Verificación: recibo vigente antes de probar API gestionada; repetir si cambian sus fuentes con cambios ajenos preservados.
+- [x] 5.3 [M] Verificar entrega local de desarrollo. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-491 -Stage development -NonInteractive`. Origen: D-12, RQ-12. Verificación: recibo vigente antes de probar API gestionada; repetir si cambian sus fuentes con cambios ajenos preservados.
 ## 6. Verificación funcional y compatibilidad
 
 - [x] 6.1 [M] Probar tablas distintas y compartidas. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-02, D-10, RQ-02, RQ-10. Verificación: consulta destino y filtro de plantilla reales; rechazo de tabla fija por conveniencia.

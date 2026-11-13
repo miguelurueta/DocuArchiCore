@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "pending_local_delivery",
+  "status": "pending_commit_binding",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T19:10:33.777218+00:00",
   "commitSha": "171a305660e5d4eefd52a27bed96108c30892f6e",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Cinco fuentes productivas inspeccionadas y fijadas en cuatro commits; pruebas ejecutadas y contexto funcional documentado. El commit coordinador fija las fuentes de pruebas y evidencias revisadas. Revisión de código preparada; aprobación de publicación pendiente del checkpoint development bloqueado por el proceso local.",
+  "reason": "Revisión de implementación interna completada, checkpoint development aprobado tras detener la API autorizada; falta vincular la aceptación al commit coordinador que contiene esta evidencia antes de publicar.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
@@ -289,14 +289,74 @@
     "Publicación de PRs no autoriza merge ni archivo; la entrega final requiere integración autorizada y recibo final vigente."
   ],
   "deliveryReview": {
-    "status": "pending",
+    "status": "verified_at_checkpoint",
     "stage": "development",
-    "reason": "MSB3027/MSB3021: DocuArchi.Api PID 18368 bloquea DLL de salida; se requiere detener esa instancia antes de repetir el checkpoint oficial.",
+    "verifiedAtUtc": "2026-11-13T19:25:54.691Z",
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    },
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "d8976c3b61905625811c26cac63f93b026b4049a",
+        "digest": "0be7898e6b429a37007d4b0ffc6061c96d7dc0693e8af20efe259c95531c8851"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+        "digest": "7f11e69395207a3cb1325faa7b00131185c63406471db2f9231c1853a4bf7b53"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+        "digest": "a021eefef07df40ca78dbf766b4a45b5d04b145dbe98049f8bb724463c8ae7d6"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+        "digest": "8371b251c75dccec5277452090a13b78715fa819b3c9f50d5e054cd0ef3617f3"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "b4f39f5342e7054ad1a687682a552c608232551e",
+        "digest": "c8d159028a3a243dd7071f96820ceba47ab3a347c1985745daae299ff742baa2"
+      }
+    ],
     "processId": 18368,
-    "processStopped": false,
-    "publicLog": ".tmp/scrum491-flujo-development-20261113T190715Z.log",
-    "privateBuildLogSha256": "557e01cb6e0d26d8559a77bae05558031db513def37fbe3ba38c9e2526432e90",
-    "userApproval": "pending",
-    "e2eExecuted": false
+    "processStopped": true,
+    "userApproval": "Usuario: deten",
+    "e2eExecuted": false,
+    "command": [
+      "npm.cmd",
+      "--prefix",
+      "Tools/jira-open",
+      "run",
+      "opsxj:orchestrate:local-delivery",
+      "--",
+      "SCRUM-491",
+      "-Stage",
+      "development",
+      "-NonInteractive",
+      "-Output",
+      "json"
+    ],
+    "log": ".tmp/scrum491-flujo-development-20261113T192501Z.log",
+    "receiptSha256": "fc26175cb8f4316c7ced2f9659e8507b9db16e709fb920914195b94abd39840c",
+    "previousAttempt": {
+      "result": "failed",
+      "reason": "MSB3027/MSB3021 por DLL bloqueadas por el mismo PID; autorización del usuario y detención posteriores."
+    },
+    "limitation": "Recibo válido en el instante del checkpoint. Cambios de rama/índice posteriores pueden invalidarlo; regenerar antes de arrancar una API gestionada. No certifica despliegue IIS ni E2E."
   }
 }
