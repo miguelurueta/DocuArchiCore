@@ -1,25 +1,35 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Los consumidores de Radicación necesitan resolver la tabla de una plantilla y la identidad de un documento sin asumir rad_gestion, reemplazar históricos por la predeterminada vigente ni confiar únicamente en la tabla declarada por el registro general. El precedente de relacionados del alta contrasta índice/fila, pero está acoplado al repositorio de escritura y no contrasta la tabla con la configuración de la plantilla.
+
+SCRUM-496 entregó el selector operativo por dirección. SCRUM-491 lo reutiliza y entrega la capacidad interna compartida para SCRUM-492..495.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-491.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Separar resolución de tabla por ID explícito, identidad persistida y selección operativa delegada a SCRUM-496.
+- Validar tabla/plantilla/contexto e identidad completa; distinguir ausencia, ambigüedad, huérfana, inconsistencia y fallo técnico.
+- Conservar conexión/transacción, bloqueos y causa disponible; declarar la cancelación realmente soportada.
+- Añadir contratos internos Models, repositorio Radicador, servicio Radicación y DI modular, con pruebas y documentación propias.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-491: Inicio de cambio OpenSpec originado en Jira issue SCRUM-491.
+
+- `jira-scrum-491`: resolución documental interna compartida por configuración e identidad persistida.
 
 ### Modified Capabilities
-- None.
+
+- Ninguna API pública se crea ni modifica por este refinamiento. La adopción de consultas, acciones, copia y autocomplete corresponde a SCRUM-492..495.
 
 ## Impact
 
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-491
-- OpenSpec change path: openspec/changes/scrum-491-prompt-be-01-resoluci-n-documental-compa/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- MiApp.Models: contratos internos; sin DTO público ni DDL.
+- MiApp.Repository: Repositorio/Radicador/ResolucionDocumental/.
+- MiApp.Services: Service/Radicacion/ResolucionDocumental/.
+- DocuArchi.Api: composición modular de Consulta Previa, sin endpoint nuevo.
+- DocuArchiCore: pruebas/OpenSpec y Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/.
+- MiApp.DTOs: trazabilidad; Abstractions y Web: sin cambio.
+
+Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-491. Fuente funcional: Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-01-resolucion-documental-compartida.md.
+
+Referencias: openspec/context/multi-repo-context.md, openspec/context/OPSXJ_BACKEND_RULES.md y las normas LEG/ERR/DOC enlazadas en design.md. No incluye el incidente del PDF grande. Este refinamiento no acredita implementación, pruebas runtime ni aprobación arquitectónica del código.

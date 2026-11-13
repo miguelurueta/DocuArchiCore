@@ -1,61 +1,74 @@
-## 1. Discovery
+# Tareas atómicas de SCRUM-491
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-491 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
-- [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+Plan de implementación; las tareas de producto permanecen pendientes. Los puntos iniciales completados solo acreditan inspección estática. D-01..12 en design.md y RQ-01..12 en spec. Complejidad relativa, sin promesa de duración. Rutas nuevas son destinos previstos, no archivos ya implementados. Docs491 = Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/.
 
-## 2. Validacion Arquitectonica Inicial
+## 1. Fuente y preparación
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 1.1 [S] Registrar baseline de fuentes y estado de checkouts. Área/archivos: `refinement-source-review.json`. Origen: D-01, D-12, RQ-01, RQ-12. Verificación: 18 hashes y HEAD por catálogo; distinguir inspección estática de runtime.
+- [x] 1.2 [S] Contrastar el contrato entregado por SCRUM-496. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/; Traspaso-BE01.md de SCRUM-496`. Origen: D-05, RQ-05. Verificación: firmas selector/revalidación, dirección y ausencia de CancellationToken verificadas en fuente.
+- [x] 1.3 [S] Corregir responsabilidad y dependencias de implementación. Área/archivos: `sync.md; orchestration-state.json`. Origen: D-12, RQ-12. Verificación: Models→Repository→Services→API→Core; DTOs solo trazabilidad y configuraciones ajenas preservadas.
+- [ ] 1.4 [S] Preparar checkouts limpios para código afectado. Área/archivos: `implementation-checkouts.json; repositorios de D-01`. Origen: D-12, RQ-12. Verificación: ramas/base y cambios ajenos identificados sin incorporarlos al ticket.
+- [x] 1.5 [S] Inventariar recorridos E2E existentes. Área/archivos: `Tools/e2e-agent; Docs491/Evidencias`. Origen: D-10, RQ-10. Verificación: inventario local guardado y decisión de reutilización sin ejecutar login ni arneses live.
 
-## 3. Especificacion
+## 2. Contratos internos Models
 
-- [ ] 3.1 Completar specs/jira-scrum-491/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [ ] 2.1 [M] Definir entradas y resultados de tabla e identidad. Área/archivos: `../MiApp.Models/Models/Radicacion/ResolucionDocumental/`. Origen: D-01, RQ-01. Verificación: IDs, tabla física y consecutivo separados; sin referencias HTTP, SQL cliente o recursos serializables.
+- [ ] 2.2 [S] Definir motivos internos de resolución. Área/archivos: `../MiApp.Models/Models/Radicacion/ResolucionDocumental/`. Origen: D-03, D-08, RQ-03, RQ-08. Verificación: ausencia, ambigüedad, huérfana, inconsistencia y fallo técnico diferenciables.
 
-## 4. Implementacion Por Repo
+## 3. Persistencia Repository
 
-- [ ] 4.1 Controller solo en DocuArchi.Api si aplica.
-- [ ] 4.2 DTOs solo en MiApp.DTOs si aplica.
-- [ ] 4.3 Models solo en MiApp.Models si aplica.
-- [ ] 4.4 Services/UseCases solo en MiApp.Services si aplica.
-- [ ] 4.5 Repositories solo en MiApp.Repository usando DapperCrudEngine + QueryOptions.
-- [ ] 4.6 DI nuevo en extension method del modulo, nunca directamente en Program.cs.
-- [ ] 4.7 Si crea o actualiza API, implementar manejo de errores con AppResponses<T>, Code, UserMessage, requestId, sanitizacion y sin ex.Message crudo hacia frontend.
-- [ ] 4.8 Aplicar LEG-01..08 de Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md: nombres descriptivos en espanol (verbo y objeto/finalidad), Async y XML util en metodos publicos/privados, interfaces y constructores incluidos primarios. summary explica comportamiento, param coincide con cada parametro real y returns describe resultados. Excepciones de nombre justificadas por compatibilidad; sin renombrado general historico.
+- [ ] 3.1 [M] Consultar configuración de plantilla explícita. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-02, RQ-02. Verificación: el ID solicitado determina tabla configurada sin seleccionar default.
+- [ ] 3.2 [M] Validar pertenencia y esquema de tabla resuelta. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-02, D-07, RQ-02, RQ-07. Verificación: tabla ajena/malformada o columnas incompatibles rechazadas antes de consulta documental.
+- [ ] 3.3 [M] Consultar referencias del registro general. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-03, RQ-03. Verificación: hasta dos referencias por consecutivo completo con alternativas de columnas constantes acreditadas.
+- [ ] 3.4 [M] Contrastar la fila documental con su identidad. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-03, D-04, RQ-03, RQ-04. Verificación: plantilla/documento/consecutivo/tabla concuerdan y se conservan históricos inactivos válidos.
+- [ ] 3.5 [M] Preservar causa y secundarios en resultados fallidos. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-08, RQ-08. Verificación: Success=false sin excepción no termina como ausencia y limpieza no sustituye la causa.
+- [ ] 3.6 [M] Conservar recursos transaccionales del llamador. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-06, RQ-06. Verificación: misma conexión/transacción y bloqueo solicitado; ningún commit/rollback/dispose ajeno.
+- [ ] 3.7 [S] Aplicar cancelación observable en lecturas nuevas. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/`. Origen: D-06, RQ-06. Verificación: cancelación antes/entre etapas y CommandDefinition cuando corresponda; límite sin token documentado.
 
-## 5. Documentacion Tecnica
+## 4. Orquestación Services
 
-- [ ] 5.1 Crear/actualizar documentacion en Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
-- [ ] 5.2 Si es FIX, ubicar y actualizar documentacion existente antes de crear documentacion nueva.
-- [ ] 5.3 Si es API/end-to-end, crear modelo de requerimientos, contratos API, documento frontend y diagramas.
-- [ ] 5.4 Documentar funciones, parametros, retornos, rutas, errores, pruebas y riesgos.
-- [ ] 5.5 Aplicar DOC-01..08 de Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md al cierre: contrastar documentacion existente con codigo, declarar alcance y diagramas requeridos en documentation-local.json de cada carpeta, inventario/casos de uso en diagram-contract.json y politica local-documentation.json del cambio. No reconstruir documentacion por duplicado ni modificar CI.
+- [ ] 4.1 [M] Resolver tabla explícita sin acoplamiento al alta. Área/archivos: `../MiApp.Services/Service/Radicacion/ResolucionDocumental/`. Origen: D-01, D-02, RQ-01, RQ-02. Verificación: interfaz independiente, alias autenticado y ninguna consulta general obligatoria por sugerencia.
+- [ ] 4.2 [M] Resolver identidad existente con motivos tipados. Área/archivos: `../MiApp.Services/Service/Radicacion/ResolucionDocumental/`. Origen: D-03, D-04, RQ-03, RQ-04. Verificación: conserva identidad histórica y rechaza contradicciones sin sustituir IDs.
+- [ ] 4.3 [M] Delegar selección operativa al contrato de SCRUM-496. Área/archivos: `../MiApp.Services/Service/Radicacion/ResolucionDocumental/`. Origen: D-05, RQ-05. Verificación: selector único invocado con dirección interna y resultados propagados sin política duplicada.
+- [ ] 4.4 [M] Preparar proyección controlada de diagnóstico interno. Área/archivos: `../MiApp.Services/Service/Radicacion/ResolucionDocumental/Errors/`. Origen: D-08, RQ-08. Verificación: causa disponible separada del mensaje funcional; no copia concatenación legacy ni modifica fronteras sin evidencia.
+- [ ] 4.5 [S] Registrar eventos seguros correlacionados. Área/archivos: `../MiApp.Services/Service/Radicacion/ResolucionDocumental/`. Origen: D-08, RQ-08. Verificación: requestId/etapa/operación/código/estado/duración/actor pertinentes sin excepción cruda ni datos documentales.
 
-## 6. Pruebas
+## 5. Composición y traspaso
 
-- [ ] 6.1 Ejecutar build.
-- [ ] 6.2 Ejecutar tests unitarios/focales.
-- [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
-- [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
-- [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
+- [ ] 5.1 [S] Registrar capacidad en extensión modular existente. Área/archivos: `../DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-09, RQ-09. Verificación: interfaces resueltas con motor existente sin endpoint ni registros individuales en Program.cs.
+- [ ] 5.2 [M] Entregar contrato y adopción a BE-02..05. Área/archivos: `Docs491/Traspaso-BE02-BE05.md`. Origen: D-09, D-11, RQ-09, RQ-11. Verificación: entradas/resultados/ownership/cancelación y normas AGENTS/LEG/ERR/DOC explícitos por repo hermano.
 
-## 7. Revision Arquitectonica Antes De Publish
+- [ ] 5.3 [M] Verificar entrega local de desarrollo. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-491 -Stage development -NonInteractive`. Origen: D-12, RQ-12. Verificación: recibo vigente antes de probar API gestionada; repetir si cambian sus fuentes con cambios ajenos preservados.
+## 6. Verificación funcional y compatibilidad
 
-- [ ] 7.1 Ejecutar revision contra backend-architecture-review.
-- [ ] 7.2 Registrar evidencia de revision ligada al commit HEAD en architecture-review.json.
-- [ ] 7.3 Declarar apiErrorReview.scope y reason; para APIs nuevas o cambios de errores aportar evidencia de codigo, pruebas ejecutadas y resultados por ERR-01..08 con SHA256. Un PASS textual no acredita implementacion.
-- [ ] 7.4 Corregir hallazgos bloqueantes antes de orchestrate:publish.
-- [ ] 7.5 Revisar significado en espanol, comportamiento, errores y efectos por miembro afectado; registrar reviewedBy, reviewedAtUtc, id, sourceHash, status y explanation en architecture-review.json.codeReadabilityReview; justificar nombres impuestos por framework/dependencia/contrato. Ejecutar validador con -Verify antes de publish. Traspasar explicitamente LEG-01..08 y AGENTS.md a repos hermanos.
-- [ ] 7.6 Ejecutar validacion documental final solo local: npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath <documentation-local.json>. Corregir diagramas/simbolos/firmas/inventario/casos y pendientes; conservar reporte vigente por hashes. La prueba estructural no demuestra fidelidad completa del comportamiento. Sin tareas nuevas en CI.
+- [ ] 6.1 [M] Probar tablas distintas y compartidas. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-02, D-10, RQ-02, RQ-10. Verificación: consulta destino y filtro de plantilla reales; rechazo de tabla fija por conveniencia.
+- [ ] 6.2 [M] Probar identidad ausente o contradictoria. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-03, D-10, RQ-03, RQ-10. Verificación: ausencia, huérfana, duplicidad e IDs cruzados tienen resultados distintos sin reparación.
+- [ ] 6.3 [S] Probar histórico de plantilla inactiva. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-04, RQ-04. Verificación: identidad persistida conservada sin permisos adicionales ni sustitución default.
+- [ ] 6.4 [M] Probar integración de direcciones con selector existente. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/; tests/PlantillaPredeterminadaDireccion.Tests/`. Origen: D-05, D-10, RQ-05, RQ-10. Verificación: activa por dirección y matriz inválida del diseño propagan resultados del selector.
+- [ ] 6.5 [M] Probar ownership y bloqueos con transacción. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-06, RQ-06. Verificación: recurso del llamador permanece utilizable y se conserva revalidación sin conexión independiente.
+- [ ] 6.6 [M] Ejecutar integración de esquema en MySQL local aislado. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/; fixtures autorizados`. Origen: D-10, RQ-10. Verificación: nombre/aislamiento, consulta destino y persistencia comprobados; sin Docker ni cambios en referencias compartidas.
+- [ ] 6.7 [M] Probar causa conocida, desconocida y secundaria. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-08, RQ-08. Verificación: fallos con/sin excepción y limpieza conservan clasificación y causa principal.
+- [ ] 6.8 [M] Probar alias y seguridad de identificadores. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-07, RQ-07. Verificación: mismo ID en alias diferentes no cruza datos y valores/documentos no forman SQL de identificadores.
+- [ ] 6.9 [S] Probar cancelación y su límite explícito. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-06, RQ-06. Verificación: pre/entre-etapas observables y ausencia de falsa garantía sobre dependencia sin token.
+- [ ] 6.10 [M] Observar contrato HTTP y diagnóstico en Production. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/; composición/host de integración`. Origen: D-08, RQ-08. Verificación: respuesta serializada compatible, sanitización antes de truncar y logs correlacionados; host controlado identificado como tal.
+- [ ] 6.11 [S] Verificar contenedor DI real. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ResolucionDocumental/`. Origen: D-09, RQ-09. Verificación: resuelve servicio/repositorio sin controller ni repositorio concreto del alta como capacidad compartida.
+- [ ] 6.12 [M] Ejecutar regresión de Q01 y Q04 existentes. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/`. Origen: D-06, RQ-06. Verificación: orden/bloqueos/revalidación del alta permanecen sin migración incidental.
+- [ ] 6.13 [M] Registrar una lectura real por garantía aplicable. Área/archivos: `Docs491/Evidencias/Validacion-Datos-Reales/`. Origen: D-10, RQ-10. Verificación: datos locales existentes contrastados por lectura independiente; resultados/omisiones visibles y ninguna E2E fabricada.
 
-## 8. Publicacion
+## 7. Documentación y revisión
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [ ] 7.1 [S] Redactar resumen y cambios propios del ticket. Área/archivos: `Docs491/01-Resumen.md; 02-Cambios-Tecnicos.md`. Origen: D-11, RQ-11. Verificación: enlaces a antecedentes de exploración/SCRUM-496 sin mezclar evidencia histórica.
+- [ ] 7.2 [M] Exportar inventario desde símbolos implementados. Área/archivos: `Docs491/04-Funciones.md; documentation-local.json; diagram-contract.json`. Origen: D-11, RQ-11. Verificación: firmas/parámetros/retornos/propietarios corresponden al código real, no a nombres propuestos.
+- [ ] 7.3 [M] Documentar casos de uso de resolución. Área/archivos: `Docs491/02-Modelo-De-Requerimientos.md`. Origen: D-11, RQ-11. Verificación: actores/precondiciones/alternativas/resultados enlazados a símbolos del alcance.
+- [ ] 7.4 [M] Construir cuatro diagramas canónicos desde código. Área/archivos: `Docs491/Diagramas/`. Origen: D-11, RQ-11. Verificación: casos, secuencia, estados y clases usan símbolos reales y distinción code/external/concept.
+- [ ] 7.5 [S] Documentar compatibilidad HTTP y frontend. Área/archivos: `Docs491/05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-08, D-09, RQ-08, RQ-09. Verificación: contratos existentes conservados y consumidores BE-02..05 pendientes identificados.
+- [ ] 7.6 [M] Ejecutar validación DOC local vigente. Área/archivos: `Docs491/documentation-local.json; local-documentation.json`. Origen: D-11, RQ-11. Verificación: DOC-01..08 con hashes actuales y reporte fuera del árbol documental; sin jobs CI nuevos.
+- [ ] 7.7 [M] Revisar legibilidad por miembro afectado. Área/archivos: `architecture-review.json.codeReadabilityReview`. Origen: D-11, RQ-11. Verificación: LEG-01..08 y significado/XML reales por id/sourceHash; excepciones justificadas por miembro.
+- [ ] 7.8 [M] Cerrar aplicabilidad y evidencia ERR por delta real. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-08, RQ-08. Verificación: scope justificado, evidencia aplicable por ERR-01..08 y ningún PASS con ejecución pendiente.
+- [ ] 7.9 [M] Revisar arquitectura contra commits probados. Área/archivos: `architecture-review.json; design.md; sync.md`. Origen: D-12, RQ-12. Verificación: fuentes/contratos/causa/tests/docs vigentes y pendientes explícitos antes de publicar implementación.
+
+## 8. Entrega y publicación
+
+- [ ] 8.1 [S] Fijar unidad propia por snapshots reales. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: SHA del código probado y satélites correctos, sin fallback a otro SCRUM.
+- [ ] 8.3 [M] Publicar con medición después de aprobación vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-491 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: PRs con cambios reales, unidad validada y reporte de medición; publicación no autoriza merge. <!-- opsxj:post-publish -->
+- [ ] 8.4 [M] Verificar integración y entrega final al autorizar cierre. Área/archivos: `opsxj:orchestrate:archive; evidencias finales`. Origen: D-12, RQ-12. Verificación: merges/checks y recibo final reales antes de archivo/Jira; conservar datos y cambios ajenos. <!-- opsxj:post-publish -->

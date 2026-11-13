@@ -1,0 +1,82 @@
+{
+  "issue": "SCRUM-491",
+  "kind": "planning_refinement",
+  "verifiedAtUtc": "2026-11-13T12:21:58.398685+00:00",
+  "decisions": [
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "D-07",
+    "D-08",
+    "D-09",
+    "D-10",
+    "D-11",
+    "D-12"
+  ],
+  "requirements": [
+    "RQ-01",
+    "RQ-02",
+    "RQ-03",
+    "RQ-04",
+    "RQ-05",
+    "RQ-06",
+    "RQ-07",
+    "RQ-08",
+    "RQ-09",
+    "RQ-10",
+    "RQ-11",
+    "RQ-12"
+  ],
+  "scenarios": 29,
+  "tasks": 47,
+  "completedStaticTasks": 4,
+  "complexity": {
+    "S": 15,
+    "M": 32,
+    "L": 0
+  },
+  "sourceHashesStillMatch": 18,
+  "implementationApproved": false,
+  "runtimeValidationExecuted": false,
+  "baselineWorkspaceGuard": {
+    "status": "WARN",
+    "errors": 0,
+    "warnings": 655,
+    "source": "openspec/logs/SCRUM-491.log.jsonl; inicio 2026-11-13"
+  },
+  "validationCommands": [
+    {
+      "command": "openspec.cmd validate scrum-491-prompt-be-01-resoluci-n-documental-compa --strict",
+      "exitCode": 0,
+      "output": "Change 'scrum-491-prompt-be-01-resoluci-n-documental-compa' is valid"
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-491-prompt-be-01-resoluci-n-documental-compa",
+      "exitCode": 0,
+      "output": "OK: Context-reference checks passed for change 'scrum-491-prompt-be-01-resoluci-n-documental-compa'.\n- proposal.md references context\n- design.md references context\n- design.md includes '## Context Reference'"
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum491-validar-estado.ps1",
+      "exitCode": 0,
+      "output": "STATE_NATIVE_VALID; PR_PLAN_DEPENDENCIES_MATCH; SYNC_PROJECTED; STRATEGY=multi_repo_compatible_sequence"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'openspec/changes/scrum-491-prompt-be-01-resoluci-n-documental-compa/sync.md', LF will be replaced by CRLF the next time Git touches it"
+    }
+  ],
+  "planningChecks": "passed",
+  "artifactHashes": {
+    "proposal.md": "13a76730ce1ec484994b6503f2834daf7756a839a044917c07c3e098bf59f98c",
+    "design.md": "70ce6988c0753890e66b0cdeae9e9b42349edbe5a702044d3acec99c98b6c519",
+    "tasks.md": "ba4e3dc3b05eec4feccbdc1ead3205beb43eb5d1d487649d920023e8e0c49f9a",
+    "sync.md": "766700c17666bea213bc6870d5eda91565379338a4a0949d79444a1e619d241d",
+    "orchestration-state.json": "344a1d03593083b1b93dda62dcc1eb4e5792923ff1371b0afc501786efadad9f",
+    "specs/jira-scrum-491/spec.md": "22ea7f0c696a7a739a97abecf372546223f6719f01a6e7c7083a6886b37cdbf2",
+    "refinement-source-review.json": "96c8baede7ee8830d1129f2a820c1afa06b59a177b1bc163c695fdbab77dc515"
+  }
+}
