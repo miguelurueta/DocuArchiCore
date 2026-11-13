@@ -1,0 +1,351 @@
+{
+  "issue": "SCRUM-492",
+  "reviewedAtUtc": "2026-11-13T23:23:47.044140+00:00",
+  "kind": "static_source_review",
+  "runtimeTestsExecuted": false,
+  "databaseAccess": false,
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "available": true,
+      "head": "965fc83b87c2857fa96714e6effdee6675e95b44",
+      "branch": "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "originMain": "5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "status": [],
+      "projects": [
+        "DocuArchiCore.csproj",
+        "DocuArchiCore.sln",
+        "Tools/MySqlToSqlServerMigration/MySqlToSqlServerMigration.csproj",
+        "Tools/documentation-tests/source-contract/SourceContract.csproj",
+        "Tools/e2e-agent/Scrum496.BarreraMySql/Scrum496.BarreraMySql.csproj",
+        "Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj",
+        "Tools/e2e-agent/helpers/Scrum428FixtureToken/Scrum428FixtureToken.csproj",
+        "Tools/jira-open/code-readability/CodeReadability.csproj",
+        "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+        "tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj",
+        "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+        "tests/WorkflowRealFaultHost/WorkflowRealFaultHost.csproj"
+      ],
+      "packages": [
+        "Tools/documentation-tests/package.json",
+        "Tools/e2e-agent/package.json",
+        "Tools/iis-deploy/package.json",
+        "Tools/jira-open/package.json",
+        "wwwroot/MDBLibrary/package.json"
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "available": true,
+      "head": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "branch": "main",
+      "originMain": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "status": [
+        " M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ],
+      "projects": [
+        "DocuArchi.Api.csproj",
+        "tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj"
+      ],
+      "packages": [
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "available": true,
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "originMain": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "status": [
+        "?? packages.lock.json"
+      ],
+      "projects": [
+        "DocuArchiCore.Abstractions.csproj"
+      ],
+      "packages": []
+    },
+    {
+      "name": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "available": true,
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "originMain": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "status": [],
+      "projects": [
+        "MiApp.DTOs.csproj",
+        "tests/MiApp.DTOs.Tests/MiApp.DTOs.Tests.csproj"
+      ],
+      "packages": [
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "available": true,
+      "head": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "branch": "main",
+      "originMain": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "status": [],
+      "projects": [
+        "MiApp.Models.csproj"
+      ],
+      "packages": [
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "available": true,
+      "head": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "branch": "main",
+      "originMain": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "status": [],
+      "projects": [
+        "MiApp.Repository.csproj",
+        "tests/MiApp.Repository.Tests/MiApp.Repository.Tests.csproj"
+      ],
+      "packages": [
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "available": true,
+      "head": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "branch": "main",
+      "originMain": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "status": [],
+      "projects": [
+        "MiApp.Services.csproj",
+        "tests/MiApp.Services.Tests/MiApp.Services.Tests.csproj"
+      ],
+      "packages": [
+        "Tools/jira-open/package.json"
+      ]
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Web",
+      "available": false
+    }
+  ],
+  "sources": [
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "sha256": "53c83df0e102919f09f602c309a8e6b1eaf67def32721bb2fe2afc4cb4fd72ad"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "42bfd40acc727375edb56f429e9ebf5a689c45555eb3b321bb3593d3b9bcac69"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+      "sha256": "4c4803d47cb022047138690d74d09af1a45c159c0c78682321712b34b8d6031a"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+      "sha256": "1ce2e5a9aa13bf6bfdde0f7fb21400ab619f05e31fdabd172c4274c86cc21959"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs",
+      "sha256": "97adc335f115c97b93db875ff3aecfcfad25f07f3e857fdfd5b50a14f0391ae2"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+      "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "ac1e773c60a27543fe3bbecbb25d7115b0464a4ae08a6e95401a4410fb99b4c7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs",
+      "sha256": "f5bd4c72444c90c12f2106c33a06721d2c2c682e79fdccd6d15492fe47854b19"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+      "sha256": "1e4c39d4df11b4d684d2583855eb3105193971e3fad849a0b1460a0a9a21e1ab"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs",
+      "sha256": "55fa4d19b5db372001d69fac2fad33d3461bda09166d544e4930ed701e42da55"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs",
+      "sha256": "4f82d2ea89220d12c56e17471232e38d9fc7f73d0266d7872b498b20430a99a6"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs",
+      "sha256": "983b7685c88982457dfcc3f445aab396b1c65adbbca39b03fb9a74fca145a07c"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteProviders.cs",
+      "sha256": "c5c0179b29ec9acf9a84e811df0ddb0b407c5cc86a2e67f497be38eec39270ea"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteCatalog.cs",
+      "sha256": "2d3650ef1d7ff8426a6647b99274c7f5d03c1c50a9dbba12eeaf4519c38bec0b"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+      "sha256": "551e2b3f1c4943b868fdfb9bbd103e5f5e7b534ad9ecb896cac94c8cdb65c1ce"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorCatalog.cs",
+      "sha256": "405ecf1fc8ab4757a44381220b65708da12d4d8c9758d118736a799c08edce37"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+      "sha256": "93a7bdc36ae725297191dd5e426cc0442150a4ef7bb648b6a0d0211a7960dba5"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs",
+      "sha256": "a58b156116fd5e32ce9b5e1f6cbf3ec31770bbc04e957728a004881a1eabd2f1"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "sha256": "9df1070e524603ce32f36d74b07dd271b1957e080555aefb8f05980efcdc76f4"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs",
+      "sha256": "42fda007d64e2c5366fd06998f430a66542af3c3cab1f86f89dc442f3e85e070"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs",
+      "sha256": "9e93ccd71d79beb5a35155dc939ee49a608ef94a0adef4769514641d084f56b0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "sha256": "09f2d9391617db427b4d363e7fbd7b11e12a9d626c3f308c3ed869d832034eb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoAutocompleteServiceTests.cs",
+      "sha256": "2cb997cd0a10915992b98f438ad63ebeb5800ea9300b591611a292a087e019d0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoArchitectureTests.cs",
+      "sha256": "4a36a674cd05c581be2926ddd31dfe064b9506e1d5f4beebd19c99992cd4ce00"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "sha256": "38eea894617368de9e3d373d7b9c6777069edeb180764bbf25c3d5e702712044"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "sha256": "98637982001da29f32b70ec360dca6ae668d273e432a054eac784e913769f80b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "sha256": "e466bbaeafcebb1cefce019f56a708a83d7dd2fb42e9c44685e840076518a487"
+    }
+  ],
+  "limits": [
+    "Inspección focal de puntos de resolución, contratos y pérdida de causa; los hashes no son aprobación semántica completa de todos los miembros."
+  ],
+  "frontendContext": {
+    "root": "D:\\imagenesda\\React\\DocuArchiCore.react",
+    "head": "bf66412790e4410291b9d640234f03c488558acc",
+    "status": [
+      " M package-lock.json"
+    ],
+    "sources": [
+      {
+        "path": "src/modules/radicacion/consulta/services/consultaPreviaRadicado.service.ts",
+        "sha256": "7cdf432a174b628e6a6309645cf0727f8036b32fc1518635f426fd08c2cfa0c8"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/types/consultaPreviaRadicado.types.ts",
+        "sha256": "170538f23d5f9a3134b72adbd013061268b183c09d81c1dfe07bd7e86480e0b9"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicacionForm.mapper.ts",
+        "sha256": "4873fe1dbff90a0a650e4a5aab7b0a28be055d7f7f879a4a3d0373d5dca7e54c"
+      }
+    ]
+  },
+  "scrum491IntegratedBaselines": [
+    {
+      "repo": "MiApp.Models",
+      "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "ancestorOfObservedOriginMain": true
+    },
+    {
+      "repo": "MiApp.Repository",
+      "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "ancestorOfObservedOriginMain": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "ancestorOfObservedOriginMain": true
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "mergeSha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "ancestorOfObservedOriginMain": true
+    },
+    {
+      "repo": "DocuArchiCore",
+      "mergeSha": "5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe",
+      "ancestorOfObservedOriginMain": true
+    }
+  ]
+}

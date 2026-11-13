@@ -1,0 +1,94 @@
+{
+  "issue": "SCRUM-492",
+  "kind": "planning_refinement",
+  "verifiedAtUtc": "2026-11-13T23:34:59.006309+00:00",
+  "decisions": [
+    "D-01",
+    "D-02",
+    "D-03",
+    "D-04",
+    "D-05",
+    "D-06",
+    "D-07",
+    "D-08",
+    "D-09",
+    "D-10",
+    "D-11",
+    "D-12"
+  ],
+  "ownRequirements": [
+    "RQ-01",
+    "RQ-02",
+    "RQ-03",
+    "RQ-04",
+    "RQ-05",
+    "RQ-06",
+    "RQ-07",
+    "RQ-08",
+    "RQ-09",
+    "RQ-10",
+    "RQ-11",
+    "RQ-12"
+  ],
+  "ownScenarios": 34,
+  "allDeltaScenarios": 44,
+  "modifiedCanonicalRequirements": 5,
+  "tasks": 49,
+  "completedStaticTasks": 4,
+  "complexity": {
+    "S": 11,
+    "M": 38,
+    "L": 0
+  },
+  "sourceHashesStillMatch": 30,
+  "frontendSourceHashesStillMatch": 3,
+  "implementationApproved": false,
+  "runtimeValidationExecuted": false,
+  "databaseAccessExecuted": false,
+  "liveE2EExecuted": false,
+  "validationCommands": [
+    {
+      "command": "openspec.cmd validate scrum-492-prompt-be-02-correcci-n-de-consultas-de --strict",
+      "exitCode": 0,
+      "output": "Change 'scrum-492-prompt-be-02-correcci-n-de-consultas-de' is valid"
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validate-OpenSpecContextReference.ps1 -ChangeName scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "exitCode": 0,
+      "output": "OK: Context-reference checks passed for change 'scrum-492-prompt-be-02-correcci-n-de-consultas-de'.\n- proposal.md references context\n- design.md references context\n- design.md includes '## Context Reference'"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/sync.md', LF will be replaced by CRLF the next time Git touches it"
+    },
+    {
+      "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Traspaso-Implementacion.md",
+      "exitCode": 0,
+      "output": "PASS prompt-review; 0 blockers, 0 major, 1 info; revisión textual exclusivamente."
+    }
+  ],
+  "planningChecks": "passed",
+  "artifactHashes": {
+    "proposal.md": "720b1c29f6e8e6e8f9db0f2b5780d939258c158b2133bec7cd0c3596d1bb05c4",
+    "design.md": "2a3b81691d1edd808c3fdd14321283beb3a7ffb997ec128874c3311df3f43ff1",
+    "tasks.md": "819ee10e24ceb27e2caa19ac1827d5bdf8065c60bbfc4a1af553859f3b342224",
+    "sync.md": "e4aa38386e7c78e7e6247075f496f1518535ef56f18b17596c6080b4996e44d3",
+    "orchestration-state.json": "373db8c2bb1c96fc383f82af9e78b3b12c6f63db81e1b90939a2af6e4d3d29e9",
+    "refinement.md": "c5b97e9c361b68281ca0bea93f9f3b36008e628c864fdb58148ef9e01771471b",
+    "refinement-source-review.json": "80840c03d32b40b61f486546af91597d1ec71bd126f38b681d42153aa39138aa",
+    "jira-source.md": "3f487a31bde46b1509760cbcd469a2cd4827f02b3f4af24f081cea7012f283b5",
+    "specs/jira-scrum-352/spec.md": "44e49529eae2a7ca3b633b2970280f8993afc788b21d27891a48d3977591a75d",
+    "specs/jira-scrum-406/spec.md": "d83eaf3a901db8b68e8092c25b674f867ad677e8caf9e1b70f64ea43b6a95b3e",
+    "specs/jira-scrum-492/spec.md": "c4072076b07951d03ff1bc81699c401d9d4613d84a00bd2bc906e3d5c0e3b6b1"
+  },
+  "promptReview": {
+    "status": "passed",
+    "scope": "text_only",
+    "report": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/prompt-review-final.json",
+    "sha256": "bb9a169aadcc845b5668f7039b2da8512ea9cdbe868c1187b05a2a00b6c8c673",
+    "promptSha256": "1f1db65c07dd35ffebf4f3e4299ec119c1ad6620fca310f46d002a1aa57e74f6",
+    "implementationApproved": false,
+    "runtimeTestsExecuted": false
+  }
+}

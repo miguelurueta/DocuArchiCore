@@ -1,0 +1,76 @@
+{
+  "executedAtUtc": "2026-11-13T23:23:49.690984+00:00",
+  "command": "node Tools/e2e-agent/src/cli.js e2e:inventory --scope consulta-previa --format json",
+  "exitCode": 0,
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 165,
+    "byType": {
+      "documentation": 157,
+      "live_e2e": 8
+    },
+    "specificCoverageFound": true
+  },
+  "liveE2EExecuted": false,
+  "authenticatedRequestsExecuted": false,
+  "databaseQueriesExecuted": false,
+  "candidates": [
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "title": "Runner E2E vivo: consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum406RemitenteEms.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum406RemitenteEms.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum406RemitenteEms.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum406TodosCamposFijos.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum406TodosCamposFijos.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum406TodosCamposFijos.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    }
+  ],
+  "decision": "Extender runners existentes de query, detalle y SCRUM-406; sustituir sus supuestos rad_gestion/modalidad como dirección por descubrimiento de configuración validado y contraste SQL independiente. Ejecutarlos sólo después del checkpoint development con API completa y datos locales autorizados. No ejecutar acciones de escritura por inventario."
+}
