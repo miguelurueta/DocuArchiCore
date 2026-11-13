@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-491`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, documentación propia e integración por SHA | done | https://github.com/miguelurueta/DocuArchiCore/pull/774 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, documentación propia e integración por SHA | done | https://github.com/miguelurueta/DocuArchiCore/pull/774 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | contratos públicos sin cambios; capacidad nueva usa Models internos | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | orquestación compartida y propagación de causa sin acoplamiento al alta | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | lecturas de configuración, índice e identidad con recursos del llamador | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | contratos internos de tabla, identidad y motivos de resolución | done | https://github.com/miguelurueta/MiApp.Models/pull/142 | pending | in_review |
+| MiApp.Services | yes | implementation_required | orquestación compartida y propagación de causa sin acoplamiento al alta | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | lecturas de configuración, índice e identidad con recursos del llamador | done | https://github.com/miguelurueta/MiApp.Repository/pull/225 | pending | in_review |
+| MiApp.Models | yes | implementation_required | contratos internos de tabla, identidad y motivos de resolución | done | https://github.com/miguelurueta/MiApp.Models/pull/142 | pending | merged |
 
 ## Operating Rule
 
