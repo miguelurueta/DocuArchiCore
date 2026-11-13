@@ -1,0 +1,19 @@
+{
+  "issueKey": "SCRUM-491",
+  "recordedAtUtc": "2026-11-13T20:38:39.719518+00:00",
+  "userInstruction": "a no dejemos asi y terminemos el SCRUM si E2E",
+  "interpretation": "Cerrar SCRUM-491 sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492; interpretación comunicada explícitamente antes de actuar.",
+  "scope": "Capacidad interna y DI del alcance original.",
+  "e2eRequiredForClosure": false,
+  "e2ePassed": false,
+  "consumerAdoptionImplemented": false,
+  "reason": "No existe endpoint que invoque la capacidad nueva; integrar detalle pertenece a SCRUM-492 / BE-02. Se mantiene separación de alcances.",
+  "preservedEvidence": [
+    "22 pruebas unitarias/de integración",
+    "104 pruebas de regresión",
+    "Lectura local existente",
+    "Compilación completa/checkpoint development",
+    "Baseline real del endpoint anterior: 5 HTTP y 20 comprobaciones"
+  ],
+  "futureRequirement": "La adopción por SCRUM-492..495 debe ejecutar su E2E real antes de aceptar al consumidor."
+}

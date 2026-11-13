@@ -1,19 +1,28 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "passed",
+  "status": "pending_commit_binding",
   "phase": 7,
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-13T19:10:33.777218+00:00",
+  "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
   "commitSha": "64846740cc882e3036ccb4f377f4e0e6cfd56f27",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. La aceptación E2E del consumidor permanece pendiente y fuera de esta aprobación.",
+  "reason": "Usuario solicita cerrar el alcance interno sin E2E HTTP ni adopción de SCRUM-492; evidencia de pruebas/código preservada, pendiente vincular esta decisión al commit actualizado antes de publicar.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
-    "status": "pending",
+    "status": "not_required_for_internal_scope",
     "executed": false,
-    "reason": "No existe endpoint que consuma la capacidad nueva; SCRUM-492..495 deben integrarla antes de validar su recorrido real."
+    "passed": false,
+    "reason": "No existe endpoint que invoque la capacidad nueva; integrar detalle pertenece a SCRUM-492 / BE-02. Se mantiene separación de alcances.",
+    "closureDecision": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/decision-cierre-sin-e2e.json",
+      "sha256": "cbb9f99b42ef529e17607aefefdc950406e78cfd7283d7ccac06abda1922f558"
+    },
+    "baselineEvidence": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/Validacion-Datos-Reales/REAL-01-baseline-detalle.json",
+      "sha256": "8de1f06beb053b4086ec1b914333df18771306f09320e49e88c60de42b6fddd8"
+    }
   },
   "apiErrorReview": {
     "scope": "not_applicable",
@@ -256,7 +265,7 @@
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
-      "sha256": "d7a81fa75ba005680156e31fdffcb52d26ddfb4e0bbe8555d77a150d423ed0c1"
+      "sha256": "03c53e2f6a177f3d0c7432d682c114e9e460e9623dd3fb8e728d3f12bf71bf16"
     },
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/legibilidad-semantica.json",

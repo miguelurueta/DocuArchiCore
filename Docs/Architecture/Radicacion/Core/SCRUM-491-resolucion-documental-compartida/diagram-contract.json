@@ -1864,9 +1864,9 @@
   "endpoints": [],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-13T15:17:54.741439+00:00",
+    "reviewedAtUtc": "2026-11-13T20:38:39.773329+00:00",
     "sourceDigest": "d4b90e589067825c1774dd2ae9f7bd1a677f215f1596ca6860224aac901bb298",
-    "explanation": "Se contrastaron las cinco fuentes implementadas, sus 77 símbolos y los caminos de tabla, índice, histórico, alias, ownership, cancelación y diagnóstico con las pruebas locales. No existen endpoints nuevos ni adopción en BE-02..05. La revisión documental acredita este alcance estructural; la prueba Production usa un host controlado y la lectura existente no es E2E React. Referencias idénticas en bytes reorganizadas en obj para conservar checkouts limpios; los 77 símbolos no cambiaron.",
+    "explanation": "Se contrastaron las cinco fuentes implementadas, sus 77 símbolos y los caminos de tabla, índice, histórico, alias, ownership, cancelación y diagnóstico con las pruebas locales. No existen endpoints nuevos ni adopción en BE-02..05. La revisión documental acredita este alcance estructural; la prueba Production usa un host controlado y la lectura existente no es E2E React. Referencias idénticas en bytes reorganizadas en obj para conservar checkouts limpios; los 77 símbolos no cambiaron. Cierre por decisión del usuario: se conserva la capacidad interna sin adelantar el GET de detalle de SCRUM-492. La línea base API real se registra como antecedente, sin aceptar la E2E del resolvedor. Fuentes y firmas productivas no cambiaron.",
     "pending": []
   }
 }

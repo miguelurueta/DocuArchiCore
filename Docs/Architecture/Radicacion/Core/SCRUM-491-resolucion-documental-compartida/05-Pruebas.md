@@ -1,6 +1,6 @@
 # Pruebas de SCRUM-491
 
-**La aceptación E2E real está pendiente.** No se ha ejecutado un recorrido navegador/API real → capacidad nueva → MySQL real. Las siguientes ejecuciones no se presentan como E2E.
+**Cierre autorizado sin exigir E2E HTTP del resolvedor interno.** No se ha ejecutado un recorrido navegador/API real → capacidad nueva → MySQL real. Las siguientes ejecuciones no se presentan como E2E.
 
 | Ejecución | Resultado observado | Alcance y límite |
 |---|---|---|
@@ -19,3 +19,7 @@ La adopción por SCRUM-492..495 deberá conectar el consumidor real y ejecutar s
 La validación DOC de inventario/diagramas es estructural; no acredita esta aceptación funcional. Debe repetirse tras los cambios documentales actuales antes de publicar.
 
 Evidencia visible: [22 resultados](Evidencias/pruebas-resolvedor.json), [104 resultados de regresión](Evidencias/regresion-q01-q04.json), [lectura existente](Evidencias/lectura-datos-existentes.json) y [E2E pendiente](Evidencias/aceptacion-e2e.json). Fuentes de ejecución conservadas en Evidencias/Fuentes-Ejecutadas; requieren rutas locales y configuración privada, nunca incorporada a Git.
+
+## Decisión de cierre del usuario
+
+El usuario solicita conservar el alcance original y terminar SCRUM-491 sin exigir E2E HTTP de la capacidad interna. [Decisión y alcance](Evidencias/decision-cierre-sin-e2e.json). No se implementa la adopción de Consulta Previa, que pertenece a SCRUM-492. La E2E del resolvedor no se ejecutó y no se convierte en PASS. La línea base real del endpoint anterior sí se ejecutó: [5 solicitudes y 20 comprobaciones](Evidencias/Validacion-Datos-Reales/REAL-01-baseline-detalle.md), independientes de la aceptación del código nuevo. Las menciones previas a E2E pendiente y propuesta de adopción conservan su secuencia histórica; esta decisión cierra ese requisito para el alcance interno.

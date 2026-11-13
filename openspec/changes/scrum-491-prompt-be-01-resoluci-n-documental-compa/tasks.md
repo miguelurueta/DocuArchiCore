@@ -55,6 +55,8 @@ Implementación aditiva con pruebas y evidencia local por tarea. La aceptación 
 - [x] 6.12 [M] Ejecutar regresión de Q01 y Q04 existentes. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/`. Origen: D-06, RQ-06. Verificación: orden/bloqueos/revalidación del alta permanecen sin migración incidental.
 - [x] 6.13 [M] Registrar una lectura real por garantía aplicable. Área/archivos: `Docs491/Evidencias/Validacion-Datos-Reales/`. Origen: D-10, RQ-10. Verificación: datos locales existentes contrastados por lectura independiente; resultados/omisiones visibles y ninguna E2E fabricada.
 
+- [x] 6.14 [M] Registrar decisión de cierre sin E2E HTTP y sin adelantar SCRUM-492. Área/archivos: Docs491/Evidencias/decision-cierre-sin-e2e.json y Validacion-Datos-Reales/. Origen: D-09, D-10, RQ-09, RQ-10. Verificación: decisión del usuario conservada; baseline real de 5 HTTP/20 comprobaciones separado de la aceptación del resolvedor, cuya E2E no se ejecutó ni se declara PASS.
+
 ## 7. Documentación y revisión
 
 - [x] 7.1 [S] Redactar resumen y cambios propios del ticket. Área/archivos: `Docs491/01-Resumen.md; 02-Cambios-Tecnicos.md`. Origen: D-11, RQ-11. Verificación: enlaces a antecedentes de exploración/SCRUM-496 sin mezclar evidencia histórica.
