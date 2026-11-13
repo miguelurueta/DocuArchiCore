@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "8551b2cea2fc4966a1916a62abc8fac9",
+    "issueKey":  "SCRUM-491",
+    "changeName":  "scrum-491-prompt-be-01-resoluci-n-documental-compa",
+    "capturedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-13T12:02:32.8273974Z",
+                                    "completedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-13T12:02:32.8273974Z",
+                                       "completedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                                    "completedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-13T21:58:53.8510102Z",
+                                   "completedAtUtc":  "2026-11-13T22:02:22.4016993Z",
+                                   "durationMs":  208551,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}
