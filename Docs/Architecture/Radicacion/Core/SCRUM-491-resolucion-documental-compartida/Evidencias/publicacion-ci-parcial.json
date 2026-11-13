@@ -1,0 +1,67 @@
+{
+  "issueKey": "SCRUM-491",
+  "observedAtUtc": "2026-11-13 21:10:19 UTC",
+  "scope": "Estado remoto comprobado para cierre; no certifica API integrada ni archivo completo.",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "pr": 142,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/142",
+      "headSha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+      "merged": true,
+      "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "runId": 43493031150,
+      "workflowConclusion": "success",
+      "billingBlocked": false
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": 225,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/225",
+      "headSha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+      "merged": true,
+      "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "runId": 43504344264,
+      "workflowConclusion": "success",
+      "billingBlocked": false
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": 335,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/335",
+      "headSha": "b4f39f5342e7054ad1a687682a552c608232551e",
+      "merged": true,
+      "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "runId": 43505578579,
+      "workflowConclusion": "success",
+      "billingBlocked": false
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "pr": 261,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
+      "headSha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+      "merged": false,
+      "mergeSha": null,
+      "runId": 43506822537,
+      "workflowConclusion": "failure",
+      "billingBlocked": true
+    }
+  ],
+  "closure": "pending_api_ci_billing",
+  "e2eHttpRequired": false,
+  "e2eNewResolverPassed": false,
+  "blockingCondition": {
+    "code": "GITHUB_ACTIONS_BILLING_BLOCKED",
+    "repository": "miguelurueta/DocuArchi.Api",
+    "runId": 43506822537,
+    "checkRunId": 132166536764,
+    "message": "GitHub no inició el job por pagos recientes fallidos o límite de gasto de la cuenta.",
+    "workflowUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/43506822537",
+    "annotationEndpoint": "repos/miguelurueta/DocuArchi.Api/check-runs/132166536764/annotations",
+    "codeBuildStarted": false,
+    "nextAction": "Habilitar Actions en Billing & plans y reintentar el CI de API. Sólo tras aprobarlo integrar API y completar coordinador/archivo/entrega final.",
+    "requiredCheckBypassed": false,
+    "repositoryVisibilityChanged": false
+  }
+}

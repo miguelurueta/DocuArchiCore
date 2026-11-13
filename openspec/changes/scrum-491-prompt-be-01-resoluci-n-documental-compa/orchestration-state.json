@@ -6,7 +6,7 @@
     "flowRunId":  "8551b2cea2fc4966a1916a62abc8fac9",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-13T12:02:32.8273974Z",
-    "updatedAtUtc":  "2026-11-13T21:00:59.2627624Z",
+    "updatedAtUtc":  "2026-11-13T21:11:41.6145266Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -22,16 +22,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
                                  "number":  261,
-                                 "state":  "pr_created"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "43506822537",
+                                         "conclusion":  "failure",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "lastCheckedAtUtc":  "2026-11-13T21:11:41.6145266Z",
+                                         "errorCode":  "GITHUB_ACTIONS_BILLING_BLOCKED",
+                                         "nextAction":  "Habilitar Actions en Billing \u0026 plans; reintentar CI. No mergear API ni archivar sin su CI aprobado."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -39,7 +39,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "blocked"
                   },
                   {
                       "name":  "DocuArchiCore",

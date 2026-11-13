@@ -72,5 +72,7 @@ Implementación aditiva con pruebas y evidencia local por tarea. La aceptación 
 ## 8. Entrega y publicación
 
 - [x] 8.1 [S] Fijar unidad propia por snapshots reales. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: SHA del código probado y satélites correctos, sin fallback a otro SCRUM.
-- [ ] 8.3 [M] Publicar con medición después de aprobación vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-491 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: PRs con cambios reales, unidad validada y reporte de medición; publicación no autoriza merge. <!-- opsxj:post-publish -->
+- [x] 8.3 [M] Publicar con medición después de aprobación vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-491 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: PRs con cambios reales, unidad validada y reporte de medición; publicación no autoriza merge. <!-- opsxj:post-publish -->
 - [ ] 8.4 [M] Verificar integración y entrega final al autorizar cierre. Área/archivos: `opsxj:orchestrate:archive; evidencias finales`. Origen: D-12, RQ-12. Verificación: merges/checks y recibo final reales antes de archivo/Jira; conservar datos y cambios ajenos. <!-- opsxj:post-publish -->
+
+Estado de cierre observado: Models #142, Repository #225 y Services #335 integrados con CI aprobado. API #261 publicada pero su job no arrancó por facturación/límite de GitHub Actions; coordinador y archivo siguen pendientes. Evidencia: Docs491/Evidencias/publicacion-ci-parcial.json y medicion-publicacion.json. No se omitieron checks ni se cambió visibilidad.

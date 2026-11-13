@@ -1,13 +1,13 @@
 {
   "issueKey": "SCRUM-491",
   "skill": "backend-architecture-review",
-  "status": "passed",
+  "status": "pending_commit_binding",
   "phase": 7,
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-13T20:38:39.784426+00:00",
   "commitSha": "362a791e2f3615cbe2621ca3307dc4f42567854f",
   "approvalScope": "Capacidad interna aditiva, composición DI, pruebas e inventario propios de SCRUM-491; no adopción de consumidores ni aceptación E2E.",
-  "reason": "Implementación interna, evidencias y checkpoint development revisados y contenidos en el commit coordinador indicado. El usuario autoriza cerrar el alcance original sin exigir E2E HTTP del resolvedor y sin adelantar la adopción de SCRUM-492. No se declara E2E del resolvedor ejecutada ni aprobada.",
+  "reason": "Revisión interna y cierre sin E2E autorizados; publicación completa por PRs. Cierre/merge API y archivo pendientes de CI bloqueado por facturación de GitHub. No se declara aprobación de ese CI ni se sustituye por E2E/compilación local.",
   "requiredE2E": false,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/aceptacion-e2e.json",
   "e2eAcceptance": {
@@ -274,6 +274,14 @@
     {
       "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/validacion-documental.json",
       "sha256": "77532c2c90d94666673e40aafbba69208afe15ca006d63861ca1feda9d92a0ae"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/publicacion-ci-parcial.json",
+      "sha256": "0ed9d4958468b5da7f99df69a738b2f07090774dbc0af4fca62203bf1ae2bc55"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/medicion-publicacion.json",
+      "sha256": "4008f4393b3d8cf1294f06aa3e314b7d93eaccd75839b7877c725adef533bf93"
     }
   ],
   "semanticChecks": [
@@ -367,5 +375,72 @@
       "reason": "MSB3027/MSB3021 por DLL bloqueadas por el mismo PID; autorización del usuario y detención posteriores."
     },
     "limitation": "Recibo válido en el instante del checkpoint. Cambios de rama/índice posteriores pueden invalidarlo; regenerar antes de arrancar una API gestionada. No certifica despliegue IIS ni E2E."
+  },
+  "publicationReview": {
+    "issueKey": "SCRUM-491",
+    "observedAtUtc": "2026-11-13 21:10:19 UTC",
+    "scope": "Estado remoto comprobado para cierre; no certifica API integrada ni archivo completo.",
+    "repositories": [
+      {
+        "repo": "MiApp.Models",
+        "pr": 142,
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/142",
+        "headSha": "cc67bceeaa15eb537ddd866e81251dfbd330c772",
+        "merged": true,
+        "mergeSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+        "runId": 43493031150,
+        "workflowConclusion": "success",
+        "billingBlocked": false
+      },
+      {
+        "repo": "MiApp.Repository",
+        "pr": 225,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/225",
+        "headSha": "7cd2563add1e4a132529bcaef6f9e788e66e4344",
+        "merged": true,
+        "mergeSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+        "runId": 43504344264,
+        "workflowConclusion": "success",
+        "billingBlocked": false
+      },
+      {
+        "repo": "MiApp.Services",
+        "pr": 335,
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/335",
+        "headSha": "b4f39f5342e7054ad1a687682a552c608232551e",
+        "merged": true,
+        "mergeSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+        "runId": 43505578579,
+        "workflowConclusion": "success",
+        "billingBlocked": false
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "pr": 261,
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/261",
+        "headSha": "6ed9e2c3aa93fd8f10455a2a6a679e1377d116df",
+        "merged": false,
+        "mergeSha": null,
+        "runId": 43506822537,
+        "workflowConclusion": "failure",
+        "billingBlocked": true
+      }
+    ],
+    "closure": "pending_api_ci_billing",
+    "e2eHttpRequired": false,
+    "e2eNewResolverPassed": false,
+    "blockingCondition": {
+      "code": "GITHUB_ACTIONS_BILLING_BLOCKED",
+      "repository": "miguelurueta/DocuArchi.Api",
+      "runId": 43506822537,
+      "checkRunId": 132166536764,
+      "message": "GitHub no inició el job por pagos recientes fallidos o límite de gasto de la cuenta.",
+      "workflowUrl": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/43506822537",
+      "annotationEndpoint": "repos/miguelurueta/DocuArchi.Api/check-runs/132166536764/annotations",
+      "codeBuildStarted": false,
+      "nextAction": "Habilitar Actions en Billing & plans y reintentar el CI de API. Sólo tras aprobarlo integrar API y completar coordinador/archivo/entrega final.",
+      "requiredCheckBypassed": false,
+      "repositoryVisibilityChanged": false
+    }
   }
 }

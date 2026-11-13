@@ -1,0 +1,65 @@
+{
+  "issueKey": "SCRUM-491",
+  "recordedAtUtc": "2026-11-13T21:11:40.848975+00:00",
+  "requestedFlag": "MeasurePublish",
+  "sessions": [
+    {
+      "source": {
+        "path": ".tmp/opsxj-publish-measurements/SCRUM-491/20261113T193013907Z-3f0e48335e9548f5855c65d8f86876d1/report.json",
+        "sha256": "b37ef165595a9a5d14f3b5957df6a72e98eb680de1f4c168216e488feb37cf3b"
+      },
+      "sessionId": "20261113T193013907Z-3f0e48335e9548f5855c65d8f86876d1",
+      "mode": "publish",
+      "startedAtUtc": "2026-11-13T19:30:13.9071567Z",
+      "endedAtUtc": "2026-11-13T19:31:37.3837785Z",
+      "elapsedMs": 83340,
+      "invocationOutcome": "returned",
+      "workflowErrorCode": null
+    },
+    {
+      "source": {
+        "path": ".tmp/opsxj-publish-measurements/SCRUM-491/20261113T204316604Z-1eb0b9564a8741c8b0666080e29ecc7a/report.json",
+        "sha256": "200af5dcd97083193873f5e1288ec97c8cbd70b555b6a326ca9d412cacc74ff6"
+      },
+      "sessionId": "20261113T204316604Z-1eb0b9564a8741c8b0666080e29ecc7a",
+      "mode": "auto_merge",
+      "startedAtUtc": "2026-11-13T20:43:16.6048873Z",
+      "endedAtUtc": "2026-11-13T20:44:40.6719510Z",
+      "elapsedMs": 83939,
+      "invocationOutcome": "returned",
+      "workflowErrorCode": null
+    },
+    {
+      "source": {
+        "path": ".tmp/opsxj-publish-measurements/SCRUM-491/20261113T205142843Z-13d25da3d1c0452c96bd9282fe779d1a/report.json",
+        "sha256": "36c84feb5906dc8284ef59d10e41965582273cb12bdcf9d4a7356a44c827989a"
+      },
+      "sessionId": "20261113T205142843Z-13d25da3d1c0452c96bd9282fe779d1a",
+      "mode": "auto_merge",
+      "startedAtUtc": "2026-11-13T20:51:42.8437307Z",
+      "endedAtUtc": "2026-11-13T20:52:51.5955283Z",
+      "elapsedMs": 68611,
+      "invocationOutcome": "returned",
+      "workflowErrorCode": null
+    },
+    {
+      "source": {
+        "path": ".tmp/opsxj-publish-measurements/SCRUM-491/20261113T205955820Z-ff573ad3f62f4512bf3f49f6e93168a7/report.json",
+        "sha256": "0cd6f4e564965e78175a3248e1f26bb56433b9913fb6316378480c4135fc9a76"
+      },
+      "sessionId": "20261113T205955820Z-ff573ad3f62f4512bf3f49f6e93168a7",
+      "mode": "auto_merge",
+      "startedAtUtc": "2026-11-13T20:59:55.8205136Z",
+      "endedAtUtc": "2026-11-13T21:01:03.0480798Z",
+      "elapsedMs": 67097,
+      "invocationOutcome": "returned",
+      "workflowErrorCode": null
+    }
+  ],
+  "ciCollection": "not_requested_in_publish_measurement",
+  "limitation": "La medición registra las invocaciones publicadas; la evidencia de CI observada se conserva por separado. No se atribuye el tiempo entre sesiones a CI ni a trabajo humano.",
+  "ciEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Evidencias/publicacion-ci-parcial.json",
+    "sha256": "0ed9d4958468b5da7f99df69a738b2f07090774dbc0af4fca62203bf1ae2bc55"
+  }
+}

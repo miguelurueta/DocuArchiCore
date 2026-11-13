@@ -12,7 +12,7 @@ Use this template at the start of each Jira ticket (`SCRUM-491`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | done | https://github.com/miguelurueta/DocuArchi.Api/pull/261 | pending | in_review |
+| DocuArchi.Api | yes | implementation_required | composición modular del servicio y repositorio internos | done | https://github.com/miguelurueta/DocuArchi.Api/pull/261 | pending | blocked |
 | DocuArchiCore | yes | implementation_required | OpenSpec, pruebas, documentación propia e integración por SHA | done | https://github.com/miguelurueta/DocuArchiCore/pull/774 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
