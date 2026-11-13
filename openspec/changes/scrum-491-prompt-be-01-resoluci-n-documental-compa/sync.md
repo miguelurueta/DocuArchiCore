@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-491`) to decide exact
 | MiApp.DTOs | yes | traceability_only | contratos públicos sin cambios; capacidad nueva usa Models internos | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | orquestación compartida y propagación de causa sin acoplamiento al alta | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | lecturas de configuración, índice e identidad con recursos del llamador | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | contratos internos de tabla, identidad y motivos de resolución | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/142 | pending | in_review |
 
 ## Operating Rule
 
