@@ -1,0 +1,776 @@
+{
+  "issueKey": "SCRUM-492",
+  "purpose": "accept_corrected_selection_fields_against_existing_catalog_and_documents",
+  "startedAtUtc": "2026-11-14T12:03:13.973Z",
+  "phase": "complete",
+  "environment": "Production",
+  "realApi": true,
+  "realDatabase": true,
+  "browserE2E": false,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "name": "tipoPoblacion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoPoblacion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 5
+      }
+    },
+    {
+      "name": "tipoRecepcion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoRecepcion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 7
+      }
+    },
+    {
+      "name": "query.sin_filtros_coincide_sql",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 944,
+        "sqlTotal": 944
+      }
+    },
+    {
+      "name": "tipoPoblacion.canonical_mapping",
+      "passed": true,
+      "observed": "tipoPoblacion"
+    },
+    {
+      "name": "tipoPoblacion.select_with_options",
+      "passed": true,
+      "observed": {
+        "present": true,
+        "canonical": "tipoPoblacion",
+        "control": "select",
+        "options": 5
+      }
+    },
+    {
+      "name": "tipoPoblacion.options_match_own_catalog",
+      "passed": true,
+      "observed": {
+        "published": 5,
+        "catalog": 5
+      }
+    },
+    {
+      "name": "tipoPoblacion.filter_option_12",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 256,
+        "sqlTotal": 256,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoPoblacion.filter_option_43",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 78,
+        "sqlTotal": 78,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoPoblacion.filter_option_44",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 23,
+        "sqlTotal": 23,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoPoblacion.filter_option_45",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 0,
+        "sqlTotal": 0,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoPoblacion.filter_option_46",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 2,
+        "sqlTotal": 2,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoPoblacion.historic_text_matches_id_group",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 256,
+        "sqlTotal": 256
+      }
+    },
+    {
+      "name": "tipoPoblacion.empty_selection_restores_total",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 944
+      }
+    },
+    {
+      "name": "tipoRecepcion.canonical_mapping",
+      "passed": true,
+      "observed": "tipoRecepcion"
+    },
+    {
+      "name": "tipoRecepcion.select_with_options",
+      "passed": true,
+      "observed": {
+        "present": true,
+        "canonical": "tipoRecepcion",
+        "control": "select",
+        "options": 7
+      }
+    },
+    {
+      "name": "tipoRecepcion.options_match_own_catalog",
+      "passed": true,
+      "observed": {
+        "published": 7,
+        "catalog": 7
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_6",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 129,
+        "sqlTotal": 129,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_7",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 292,
+        "sqlTotal": 292,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_8",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 52,
+        "sqlTotal": 52,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_9",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 2,
+        "sqlTotal": 2,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_79",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 79,
+        "sqlTotal": 79,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_80",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 0,
+        "sqlTotal": 0,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.filter_option_81",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "apiTotal": 47,
+        "sqlTotal": 47,
+        "rowIdsMatch": true,
+        "orderMatches": true
+      }
+    },
+    {
+      "name": "tipoRecepcion.historic_text_matches_id_group",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 129,
+        "sqlTotal": 129
+      }
+    },
+    {
+      "name": "tipoRecepcion.empty_selection_restores_total",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 944
+      }
+    },
+    {
+      "name": "selecciones.filtros_combinados",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "codes": [],
+        "apiTotal": 76,
+        "sqlTotal": 76
+      }
+    },
+    {
+      "name": "selecciones.opcion_no_acreditada_400",
+      "passed": true,
+      "observed": {
+        "http": 400,
+        "codes": [
+          "CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO"
+        ]
+      }
+    },
+    {
+      "name": "selecciones.operador_no_admitido_400",
+      "passed": true,
+      "observed": {
+        "http": 400,
+        "codes": [
+          "CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO"
+        ]
+      }
+    },
+    {
+      "name": "seguridad.campo_desconocido_rechazado",
+      "passed": true,
+      "observed": {
+        "case": "campo_no_permitido",
+        "method": "POST",
+        "route": "/api/radicacion/consulta-previa/query",
+        "status": 400,
+        "success": false,
+        "errorCodes": [
+          "CONSULTA_PREVIA_QUERY_CAMPO_NO_PERMITIDO"
+        ],
+        "requestId": "0HNQ28TDLP14U:00000001",
+        "total": null,
+        "responseSha256": "0b77b707a1cfb005f39286f5e1a9ad60c62b5e65e6bd45bb2ae77788e5e73eae"
+      }
+    },
+    {
+      "name": "seguridad.sin_jwt_401",
+      "passed": true,
+      "observed": {
+        "http": 401
+      }
+    },
+    {
+      "name": "datos.sin_cambios_en_alcance_comprobado",
+      "passed": true,
+      "observed": {
+        "scope": "Metadata/catálogos, IDs y valores de ambos campos en las 944 filas, conteo y secuencias consultadas; no acredita toda la base ni concurrencia externa."
+      }
+    }
+  ],
+  "http": [
+    {
+      "case": "estructura",
+      "method": "GET",
+      "route": "/api/radicacion/consulta-previa/plantillas/67/estructura?tipo=entrante",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP149:00000001",
+      "total": null,
+      "responseSha256": "a33e3870e0a8ce75803337403178ea94bc04d496cdef2b30fdae06263b323d5a"
+    },
+    {
+      "case": "query_sin_filtros",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14A:00000001",
+      "total": 944,
+      "responseSha256": "04951c3545d771f046d248cba3341bfb5eb48b461bc9e238d8d56e0d33b25f8b"
+    },
+    {
+      "case": "tipoPoblacion_opcion_12",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14B:00000001",
+      "total": 256,
+      "responseSha256": "96d9102db327a23ca92e1ddf32b419709015abaaafdbb648ac06abcf209c7251"
+    },
+    {
+      "case": "tipoPoblacion_opcion_43",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14C:00000001",
+      "total": 78,
+      "responseSha256": "68a2b952e944ee4fbc34c8e940bffb66d7cd3e246fe9d8159cd746bb315601c5"
+    },
+    {
+      "case": "tipoPoblacion_opcion_44",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14D:00000001",
+      "total": 23,
+      "responseSha256": "1379c38b2164dc92b4555227b02c76af327e683ee4c9ce434576413e0d3639d0"
+    },
+    {
+      "case": "tipoPoblacion_opcion_45",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14E:00000001",
+      "total": 0,
+      "responseSha256": "f885a5276920b112923742907299e5185e12f1ee92e0a696158b4a0a8662b1de"
+    },
+    {
+      "case": "tipoPoblacion_opcion_46",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14F:00000001",
+      "total": 2,
+      "responseSha256": "f2faf090810ef87d43f5ef284e419fcac74d48479bf14217727c828188436e15"
+    },
+    {
+      "case": "tipoPoblacion_texto_historico",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14G:00000001",
+      "total": 256,
+      "responseSha256": "91210143e647e8508a67fca07c559b1106d8ca6151e5cf510d8a72020bdf95dc"
+    },
+    {
+      "case": "tipoPoblacion_vacio",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14H:00000001",
+      "total": 944,
+      "responseSha256": "f14c253f2fc3eb0d70aa7895edf47e27a544279c3fde9bf5fd0517526e537d6a"
+    },
+    {
+      "case": "tipoRecepcion_opcion_6",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14I:00000001",
+      "total": 129,
+      "responseSha256": "17eb7c13bae19ebda78f78917964e611047416b422160873b0735b662b061921"
+    },
+    {
+      "case": "tipoRecepcion_opcion_7",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14J:00000001",
+      "total": 292,
+      "responseSha256": "718ddb20364f7d2662fa22c7b46d177f61f173decd95ff431b6df2e48f646770"
+    },
+    {
+      "case": "tipoRecepcion_opcion_8",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14K:00000001",
+      "total": 52,
+      "responseSha256": "cb749cacb62247f5f4ef609a065c63c97ccdcb5c819afd3c77357a62911486ff"
+    },
+    {
+      "case": "tipoRecepcion_opcion_9",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14L:00000001",
+      "total": 2,
+      "responseSha256": "b829b65deb2cf6f0ee52afa166a5e1c37b85304af3b1aada58e585a63b065950"
+    },
+    {
+      "case": "tipoRecepcion_opcion_79",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14M:00000001",
+      "total": 79,
+      "responseSha256": "ccd8c0126f2d94d01d5f7042be7687d24cc1e8dc65ba61ca8adc4df398436416"
+    },
+    {
+      "case": "tipoRecepcion_opcion_80",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14N:00000001",
+      "total": 0,
+      "responseSha256": "e8b3d5aae4ce3135db805d0975555220b6d91f3a66dd069446d901a2b2fe0917"
+    },
+    {
+      "case": "tipoRecepcion_opcion_81",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14O:00000001",
+      "total": 47,
+      "responseSha256": "1869a2ee85cc9f933e7bfafb77e12242373689f531c86e4d447855faa23d77eb"
+    },
+    {
+      "case": "tipoRecepcion_texto_historico",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14P:00000001",
+      "total": 129,
+      "responseSha256": "eb19603d0c789dcf32c25f4b1c8de81d702742971b08a151f1bc4d700ec9f630"
+    },
+    {
+      "case": "tipoRecepcion_vacio",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14Q:00000001",
+      "total": 944,
+      "responseSha256": "b2a43b5b686c2a4301d64edad8a355b22f5dc2eca373bdee7cb595d84f931e27"
+    },
+    {
+      "case": "filtros_combinados",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ28TDLP14R:00000001",
+      "total": 76,
+      "responseSha256": "ae94ca6360b3d491373bfa209ee4925945f0d18e6102bba629139f90dde5e33a"
+    },
+    {
+      "case": "opcion_no_acreditada",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 400,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO"
+      ],
+      "requestId": "0HNQ28TDLP14S:00000001",
+      "total": null,
+      "responseSha256": "6f67053a4346c54ad7082b0647e3d49fefe8a2ccce5396493033d1186e8e8122"
+    },
+    {
+      "case": "operador_no_admitido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 400,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO"
+      ],
+      "requestId": "0HNQ28TDLP14T:00000001",
+      "total": null,
+      "responseSha256": "e3f157d9584c79cc3e1d0dc5c587d5b96c2e8bb8e4dc2ee6be8b9dec2a5e0a2e"
+    },
+    {
+      "case": "campo_no_permitido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 400,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_QUERY_CAMPO_NO_PERMITIDO"
+      ],
+      "requestId": "0HNQ28TDLP14U:00000001",
+      "total": null,
+      "responseSha256": "0b77b707a1cfb005f39286f5e1a9ad60c62b5e65e6bd45bb2ae77788e5e73eae"
+    },
+    {
+      "case": "sin_jwt",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/query",
+      "status": 401,
+      "success": null,
+      "errorCodes": [],
+      "requestId": null,
+      "total": null,
+      "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "fields": [
+    {
+      "physical": "GRUPOSOCIAL",
+      "canonical": "tipoPoblacion",
+      "label": "Tipo de Población",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 5,
+      "documentsWithValue": 359,
+      "distinctStoredValues": 6,
+      "selectedValueHash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+      "expectedFilteredTotal": 256,
+      "storedValuesMatchingCatalogText": 4,
+      "storedValuesMatchingCatalogId": 2,
+      "published": {
+        "present": true,
+        "canonical": "tipoPoblacion",
+        "control": "select",
+        "options": 5
+      },
+      "optionCases": [
+        {
+          "value": "12",
+          "http": 200,
+          "total": 256,
+          "sqlTotal": 256,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "43",
+          "http": 200,
+          "total": 78,
+          "sqlTotal": 78,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "44",
+          "http": 200,
+          "total": 23,
+          "sqlTotal": 23,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "45",
+          "http": 200,
+          "total": 0,
+          "sqlTotal": 0,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "46",
+          "http": 200,
+          "total": 2,
+          "sqlTotal": 2,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        }
+      ]
+    },
+    {
+      "physical": "MEDIORECEPCION",
+      "canonical": "tipoRecepcion",
+      "label": "Tipo de Recepción",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 7,
+      "documentsWithValue": 761,
+      "distinctStoredValues": 11,
+      "selectedValueHash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "expectedFilteredTotal": 129,
+      "storedValuesMatchingCatalogText": 6,
+      "storedValuesMatchingCatalogId": 4,
+      "published": {
+        "present": true,
+        "canonical": "tipoRecepcion",
+        "control": "select",
+        "options": 7
+      },
+      "optionCases": [
+        {
+          "value": "6",
+          "http": 200,
+          "total": 129,
+          "sqlTotal": 129,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "7",
+          "http": 200,
+          "total": 292,
+          "sqlTotal": 292,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "8",
+          "http": 200,
+          "total": 52,
+          "sqlTotal": 52,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "9",
+          "http": 200,
+          "total": 2,
+          "sqlTotal": 2,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "79",
+          "http": 200,
+          "total": 79,
+          "sqlTotal": 79,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "80",
+          "http": 200,
+          "total": 0,
+          "sqlTotal": 0,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        },
+        {
+          "value": "81",
+          "http": 200,
+          "total": 47,
+          "sqlTotal": 47,
+          "rowIdsMatch": true,
+          "orderMatches": true
+        }
+      ]
+    }
+  ],
+  "database": {
+    "engine": "5.1.37-community",
+    "idPlantilla": 67,
+    "table": "RAD_GESTION",
+    "total": 944,
+    "beforeHash": "32c0b704932c4603cf076e0d5f91d81ddefe0e5be6cfe9e40428a01760edd830",
+    "afterHash": "32c0b704932c4603cf076e0d5f91d81ddefe0e5be6cfe9e40428a01760edd830"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "502b1dfb48cc933088fcb312141c59361248b790"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "5d8eb15923b3345ce9f5203a3b66a74c42071671"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "host": {
+    "apiAssemblySha256": "5a90ca4d2cfc2126b79c37719f3ca123f6c865bec6505fbd000bea37945af0f5",
+    "stoppedVerified": true
+  },
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "aliasMatchesDatabase": true,
+    "authenticatedActor": true
+  },
+  "acceptancePassed": true,
+  "status": "passed_real_selection_api_scenarios",
+  "browserAcceptancePending": true,
+  "finishedAtUtc": "2026-11-14T12:06:35.870Z",
+  "executionCommand": "node Tools/e2e-agent/run-scrum492-selects-real.cjs --live --current-test-db",
+  "launcherSha256": "c37bdcea425f9839ecfaba3a818bbfe055a9f728bf39ff547368d24345da3dce"
+}

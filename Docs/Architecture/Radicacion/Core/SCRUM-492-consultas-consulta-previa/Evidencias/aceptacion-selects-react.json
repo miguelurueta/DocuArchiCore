@@ -1,0 +1,140 @@
+{
+  "issueKey": "SCRUM-492",
+  "purpose": "verify_real_react_selection_and_real_api_without_frontend_product_changes",
+  "startedAtUtc": "2026-11-14T12:24:20.402Z",
+  "phase": "open_real_radication_page",
+  "environment": "Production",
+  "realApi": true,
+  "realDatabase": true,
+  "browserE2E": true,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "name": "tipoPoblacion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoPoblacion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 5
+      }
+    },
+    {
+      "name": "tipoRecepcion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoRecepcion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 7
+      }
+    }
+  ],
+  "http": [],
+  "fields": [
+    {
+      "physical": "GRUPOSOCIAL",
+      "canonical": "tipoPoblacion",
+      "label": "Tipo de Población",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 5,
+      "documentsWithValue": 359,
+      "distinctStoredValues": 6,
+      "selectedValueHash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+      "expectedFilteredTotal": 256,
+      "storedValuesMatchingCatalogText": 4,
+      "storedValuesMatchingCatalogId": 2
+    },
+    {
+      "physical": "MEDIORECEPCION",
+      "canonical": "tipoRecepcion",
+      "label": "Tipo de Recepción",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 7,
+      "documentsWithValue": 761,
+      "distinctStoredValues": 11,
+      "selectedValueHash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "expectedFilteredTotal": 129,
+      "storedValuesMatchingCatalogText": 6,
+      "storedValuesMatchingCatalogId": 4
+    }
+  ],
+  "database": {
+    "engine": "5.1.37-community",
+    "idPlantilla": 67,
+    "table": "RAD_GESTION",
+    "total": 944,
+    "beforeHash": "32c0b704932c4603cf076e0d5f91d81ddefe0e5be6cfe9e40428a01760edd830"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "502b1dfb48cc933088fcb312141c59361248b790"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "5d8eb15923b3345ce9f5203a3b66a74c42071671"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "host": {
+    "apiAssemblySha256": "5a90ca4d2cfc2126b79c37719f3ca123f6c865bec6505fbd000bea37945af0f5",
+    "stoppedVerified": true
+  },
+  "configuredFrontendAuthProfileUsed": true,
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "aliasMatchesDatabase": true,
+    "authenticatedActor": true
+  },
+  "frontend": {
+    "commit": "09609f835f5954aae380e83e55f28b670a6f7134",
+    "productSourceChanged": false,
+    "existingDirtyStateHash": "6f17845cfe73805e344ac9c2d6a29b7572457b1682b89238dae119a50677119a"
+  },
+  "blockedMutations": [],
+  "browserErrors": [],
+  "networkErrors": [
+    {
+      "status": 503,
+      "path": "/api/radicacion/estados/319/politica-terminacion"
+    }
+  ],
+  "status": "browser_verification_failed",
+  "error": "REAL_USER_HAS_ACTIVE_RADICATION",
+  "errorName": "Error",
+  "navigation": {
+    "path": "/dashboard/radicacion",
+    "radicationTabs": 1,
+    "disabledRadicationTabs": 1,
+    "consultaButtonCount": 0
+  },
+  "executionCommand": "node .tmp/scrum492-verificar-browser.cjs --live --current-test-db --frontend-profile",
+  "launcherSha256": "53533b142d1c426e91e1d2c27a6a696f27342088a7c11222e78e050d3f2cb892"
+}

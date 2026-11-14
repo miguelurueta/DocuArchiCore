@@ -24,3 +24,11 @@ Se mantienen los códigos `CONSULTA_PREVIA_*`, `errors[].Code`, `UserMessage`, s
 | Fallo técnico de estructura en autocomplete | Error técnico, 500; no se degrada a campo no permitido |
 
 Los mensajes del proveedor, SQL, secretos, rutas y datos documentales no se incorporan al diagnóstico. Las acciones de escritura/copiar conservan su implementación previa; este cambio no certifica su adopción del nuevo resolvedor. La evidencia de compatibilidad HTTP se contrasta con [baseline-http.json](Evidencias/baseline-http.json); la aprobación final exige completar las pruebas pendientes.
+
+## Selecciones de población y recepción
+
+Para campos visibles y acreditados, GRUPOSOCIAL publica tipoPoblacion y MEDIORECEPCION publica tipoRecepcion. La estructura conserva el DTO existente con Control=select, Operador=equals y Opciones Value/Label. Value es el ID positivo del catálogo como string; Label es la descripción recortada. Los duplicados semánticos del mismo campo comparten una opción con el menor ID, sin mezclar otros campos/plantillas.
+
+Query acepta equals con Value o un ID/texto histórico acreditado inequívocamente. Selección vacía no aplica predicado; valores ajenos y operadores distintos se rechazan con validación existente. No se convierten strings documentales arbitrarios a números. La ambigüedad de catálogo o un fallo técnico se rechaza con causa/motivo seguro; un catálogo leído correctamente sin filas tiene cero opciones.
+
+La aceptación HTTP corregida está en [07-Resultados-Seleccion.md](07-Resultados-Seleccion.md). Las pruebas de clic/selección de React y revisiones finales conservan su estado propio. No se crean rutas, DTOs públicos ni opciones desde documentos y no se reparan datos históricos.

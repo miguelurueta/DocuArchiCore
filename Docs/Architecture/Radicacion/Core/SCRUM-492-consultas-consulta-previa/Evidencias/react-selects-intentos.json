@@ -1,0 +1,70 @@
+{
+  "status": "pending_real_ui_acceptance",
+  "accepted": false,
+  "attempts": [
+    {
+      "artifactSha256": "7b46c0696649b256e1e631a0e7262617613db3a0c23fbe7deb538c4954ffc1e9",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "BROWSER_STEP_FAILED",
+      "networkErrors": [
+        {
+          "status": 503,
+          "path": "/api/radicacion/estados/319/politica-terminacion"
+        }
+      ],
+      "blockedRequests": [
+        {
+          "method": "POST",
+          "path": "/api/Menu/inicioMenu"
+        },
+        {
+          "method": "POST",
+          "path": "/api/GestorDocumental/Documentos/ListaDocumentosRadicadosOperacional/query"
+        }
+      ],
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "d42038f8c8c7d931adb4517fa7b7eb2df1f041a3d0a9e3992f081854de0d68aa",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "BROWSER_STEP_FAILED",
+      "networkErrors": [
+        {
+          "status": 503,
+          "path": "/api/radicacion/estados/319/politica-terminacion"
+        }
+      ],
+      "blockedRequests": [],
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "a2aea6d279e7a5e2efa6c5e63ca67f11932d2c13ad57a565291095d362533da3",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "REAL_USER_HAS_ACTIVE_RADICATION",
+      "networkErrors": [
+        {
+          "status": 503,
+          "path": "/api/radicacion/estados/319/politica-terminacion"
+        }
+      ],
+      "blockedRequests": [],
+      "ownHostStopped": true,
+      "navigation": {
+        "path": "/dashboard/radicacion",
+        "radicationTabs": 1,
+        "disabledRadicationTabs": 1,
+        "consultaButtonCount": 0
+      }
+    }
+  ],
+  "confirmedBlock": "La pestaña Radicación está deshabilitada por radicación activa de la cuenta; no hay botón Consulta previa disponible.",
+  "frontendGitStateUnchangedDuringAudit": false,
+  "frontendStateLimit": "El estado Git del frontend cambió durante la sesión; esta auditoría no acredita un estado global idéntico. El arnés no escribe fuentes ni configuración de React y conserva sus salidas en temporales del coordinador. No se intervienen los cambios ajenos.",
+  "documentWritesExecuted": 0,
+  "questionPending": "Otra cuenta ya configurada sin radicación activa o validación del usuario desde una sesión habilitada."
+}
