@@ -1,0 +1,27 @@
+{
+  "issueKey": "SCRUM-492",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "baseline_captured",
+      "contractSchemaCaptured": false,
+      "artifactHash": "2c61ff563b347c68f3983efc42bd92f76e79ae3a5e45c335d0107fcac5b7d8b2"
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "phase": "real_http_readonly_requests",
+      "cause": "El arnés intentó generar hash de message undefined en respuesta 401 sin cuerpo; fallo de instrumentación corregido, no del endpoint.",
+      "artifactHash": "ea124231488394b54f8ab0234930148b8a2a0dd1d9c8fa3855e4836c2552325e"
+    },
+    {
+      "attempt": 3,
+      "status": "baseline_captured",
+      "contractSchemaCaptured": true,
+      "checks": 32,
+      "httpCases": 13,
+      "sourceHash": "e5e75c56b9e3068c6482b4c535d929df8039e945d4ed77da8a670d75741b9e1d"
+    }
+  ],
+  "acceptanceOfNewImplementation": false
+}

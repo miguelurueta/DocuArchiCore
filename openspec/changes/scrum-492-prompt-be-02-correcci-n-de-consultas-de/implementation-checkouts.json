@@ -1,0 +1,61 @@
+{
+    "schemaVersion":  1,
+    "issueKey":  "SCRUM-492",
+    "recordedAtUtc":  "2026-11-14T00:01:03.2393420Z",
+    "reason":  "Preparación nativa sin incorporar cambios ajenos",
+    "checkouts":  [
+                      {
+                          "repo":  "MiApp.Models",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-mo-scrum-492-pr",
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+                          "isolation":  "worktree",
+                          "reason":  "Separar edición de los checkouts primarios usados por local-delivery",
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "head":  "1a80d27c5557cd86835118de50b6664bae217c2f",
+                          "baseRef":  "origin/main",
+                          "baseSha":  "1a80d27c5557cd86835118de50b6664bae217c2f"
+                      },
+                      {
+                          "repo":  "MiApp.Repository",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-492-pr",
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+                          "isolation":  "worktree",
+                          "reason":  "Separar edición de los checkouts primarios usados por local-delivery",
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "head":  "911bf0769b699fc77e233fdc1047ac3f704e4068",
+                          "baseRef":  "origin/main",
+                          "baseSha":  "911bf0769b699fc77e233fdc1047ac3f704e4068"
+                      },
+                      {
+                          "repo":  "MiApp.Services",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-492-pr",
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+                          "isolation":  "worktree",
+                          "reason":  "Separar edición de los checkouts primarios usados por local-delivery",
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "head":  "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+                          "baseRef":  "origin/main",
+                          "baseSha":  "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc"
+                      },
+                      {
+                          "repo":  "DocuArchi.Api",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-492-pr",
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+                          "isolation":  "worktree",
+                          "reason":  "Separar edición de los checkouts primarios usados por local-delivery",
+                          "originalDirtyPaths":  [
+                                                     "M DocuArchi.Api.csproj.user",
+                                                     " M appsettings.Development.json"
+                                                 ],
+                          "head":  "d65dd09c4115fb076ade777ebe71a2e915445843",
+                          "baseRef":  "origin/main",
+                          "baseSha":  "d65dd09c4115fb076ade777ebe71a2e915445843"
+                      }
+                  ]
+}

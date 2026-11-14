@@ -863,7 +863,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             estructura.Object,
             repository.Object,
             new ConsultaPreviaRadicadoErrorResponseFactory(),
-            new ConsultaPreviaRadicadoFieldResolver());
+            new ConsultaPreviaRadicadoFieldResolver(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -938,7 +938,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             estructura.Object,
             Mock.Of<IConsultaPreviaRadicadoRepository>(),
             new ConsultaPreviaRadicadoErrorResponseFactory(),
-            new ConsultaPreviaRadicadoFieldResolver());
+            new ConsultaPreviaRadicadoFieldResolver(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -999,7 +999,9 @@ public sealed class ConsultaPreviaRadicadoServiceTests
                             Etiqueta = "Identificacion",
                             TipoDato = "text",
                             Orden = 2,
-                            Visible = true
+                            Visible = true,
+                            CampoSistema = 0,
+                            ComportamientoCampo = "DIGITACION"
                         },
                         new ConsultaPreviaRadicadoCampoDto
                         {
@@ -1063,7 +1065,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             estructura.Object,
             repository.Object,
             new ConsultaPreviaRadicadoErrorResponseFactory(),
-            new ConsultaPreviaRadicadoFieldResolver());
+            new ConsultaPreviaRadicadoFieldResolver(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.QueryAsync(
             new ConsultaPreviaRadicadoQueryRequestDto
@@ -1232,7 +1234,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
 
     [Theory]
     [InlineData("campoInexistente", "contains", 1, 25, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryCampoNoPermitido)]
-    [InlineData("campoOculto", "contains", 1, 25, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryCampoNoVisible)]
+    [InlineData("remitente", "contains", 1, 25, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryCampoNoVisible)]
     [InlineData("radicado", "startsWith", 1, 25, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryOperadorInvalido)]
     [InlineData("radicado", "contains", 0, 25, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryRequestInvalido)]
     [InlineData("radicado", "contains", 1, 501, "radicado", "desc", ConsultaPreviaRadicadoErrorCatalog.QueryPageSizeInvalido)]
@@ -1306,7 +1308,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     public async Task Repository_QueryRadicadosAsync_UsaQueryOptionsParametrosYWhitelist()
     {
         var dapper = new CapturingDapperCrudEngine();
-        var repository = new ConsultaPreviaRadicadoRepository(dapper);
+        var repository = new ConsultaPreviaRadicadoRepository(dapper, fuente: ConsultaPreviaDependenciasPrueba.CrearFuente());
         var query = new ConsultaPreviaRadicadoQuery
         {
             IdPlantilla = 67,
@@ -1348,7 +1350,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Single(result.Rows);
         Assert.True(dapper.Captured.Count >= 2);
         var dataQuery = dapper.Captured[0];
-        Assert.Equal("rad_gestion AS r", dataQuery.TableName);
+        Assert.Equal(ConsultaPreviaDependenciasPrueba.Tabla + " AS r", dataQuery.TableName);
         Assert.Equal("DA", dataQuery.DefaultAlias);
         Assert.Equal(10, dataQuery.Limit);
         Assert.Equal(10, dataQuery.Offset);
@@ -1358,11 +1360,11 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Contains("r.Remitente_Cor AS remitente", dataQuery.RawSelect);
         Assert.DoesNotContain("CAMPO_OCULTO", dataQuery.RawSelect);
         Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", dataQuery.SubQuery);
-        Assert.Contains("r.Tipo_radicado_plantilla = @tipoCodigo", dataQuery.SubQuery);
+        Assert.DoesNotContain("Tipo_radicado_plantilla", dataQuery.SubQuery);
         Assert.Contains("(r.Consecutivo_Rad LIKE @search OR r.Remitente_Cor LIKE @search)", dataQuery.SubQuery);
         Assert.Contains("r.Remitente_Cor LIKE @f0", dataQuery.SubQuery);
         Assert.Equal(67L, dataQuery.RawParameters["idPlantilla"]);
-        Assert.Equal(1, dataQuery.RawParameters["tipoCodigo"]);
+        Assert.False(dataQuery.RawParameters.ContainsKey("tipoCodigo"));
         Assert.Equal("%2796%", dataQuery.RawParameters["search"]);
         Assert.Equal("%ANA%", dataQuery.RawParameters["f0"]);
         Assert.DoesNotContain("SELECT", dataQuery.SubQuery, StringComparison.OrdinalIgnoreCase);
@@ -1441,7 +1443,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         {
             AutocompleteValues = ["ANA", "ana", "ANDREA", "ANTONIO"]
         };
-        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper);
+        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper, fuente: ConsultaPreviaDependenciasPrueba.CrearFuente());
 
         var result = await repository.GetDistinctValuesAsync(
             new ConsultaPreviaRadicadoAutocompleteQuery
@@ -1457,15 +1459,15 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             CancellationToken.None);
 
         var query = Assert.Single(dapper.Captured);
-        Assert.Equal("rad_gestion AS r", query.TableName);
+        Assert.Equal(ConsultaPreviaDependenciasPrueba.Tabla + " AS r", query.TableName);
         Assert.Equal("DISTINCT CAST(r.Asunto AS CHAR) AS Value", query.RawSelect);
         Assert.Equal(3, query.Limit);
         Assert.Equal("Value", query.OrderByFields.Single().Column);
         Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", query.SubQuery);
-        Assert.Contains("r.Tipo_radicado_plantilla = @tipoCodigo", query.SubQuery);
+        Assert.DoesNotContain("Tipo_radicado_plantilla", query.SubQuery);
         Assert.Contains("CAST(r.Asunto AS CHAR) LIKE @texto", query.SubQuery);
         Assert.Equal(67L, query.RawParameters["idPlantilla"]);
-        Assert.Equal(1, query.RawParameters["tipoCodigo"]);
+        Assert.False(query.RawParameters.ContainsKey("tipoCodigo"));
         Assert.Equal("%AN'; DROP TABLE rad_gestion--%", query.RawParameters["texto"]);
         Assert.DoesNotContain("DROP TABLE", query.SubQuery, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(["ANA", "ANDREA"], result.Values);
@@ -1476,7 +1478,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     public async Task AutocompleteRepository_RechazaColumnaNoResueltaAntesDeConsultar()
     {
         var dapper = new CapturingDapperCrudEngine();
-        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper);
+        var repository = new ConsultaPreviaRadicadoAutocompleteRepository(dapper, fuente: ConsultaPreviaDependenciasPrueba.CrearFuente());
         var query = new ConsultaPreviaRadicadoAutocompleteQuery
         {
             IdPlantilla = 67,
@@ -1548,7 +1550,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoDetalleService(
             estructura,
             repository.Object,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.GetDetalleAsync(" 2796 ", 10, "Entrante", "DA", 5, "req-351", CancellationToken.None);
 
@@ -1579,7 +1581,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoDetalleService(
             BuildDefaultEstructuraService(),
             Mock.Of<IConsultaPreviaRadicadoRepository>(),
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.GetDetalleAsync(radicado, idPlantilla, tipo, "DA", 5, "req-352", CancellationToken.None);
 
@@ -1605,7 +1607,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var service = new ConsultaPreviaRadicadoDetalleService(
             BuildDefaultEstructuraService(),
             repository.Object,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
 
         var result = await service.GetDetalleAsync("2796", 10, "entrante", "DA", 5, "req-351", CancellationToken.None);
 
@@ -1651,7 +1653,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     public async Task Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist()
     {
         var dapper = new CapturingDapperCrudEngine();
-        var repository = new ConsultaPreviaRadicadoRepository(dapper);
+        var repository = new ConsultaPreviaRadicadoRepository(dapper, fuente: ConsultaPreviaDependenciasPrueba.CrearFuente());
         var query = new ConsultaPreviaRadicadoDetalleQuery
         {
             Radicado = "2796",
@@ -1669,17 +1671,19 @@ public sealed class ConsultaPreviaRadicadoServiceTests
 
         Assert.True(result.Found);
         var dataQuery = dapper.Captured.Last();
-        Assert.Equal("rad_gestion AS r", dataQuery.TableName);
+        Assert.Equal(ConsultaPreviaDependenciasPrueba.Tabla + " AS r", dataQuery.TableName);
         Assert.Equal("DA", dataQuery.DefaultAlias);
-        Assert.Equal(1, dataQuery.Limit);
+        Assert.Equal(2, dataQuery.Limit);
+        Assert.Equal(77L, dataQuery.RawParameters["idDocumento"]);
+        Assert.Contains("r.id_Radicado = @idDocumento", dataQuery.SubQuery);
         Assert.Contains("r.Consecutivo_Rad AS radicado", dataQuery.RawSelect);
         Assert.Contains("r.Remitente_Cor AS remitente", dataQuery.RawSelect);
         Assert.DoesNotContain("CAMPO_OCULTO", dataQuery.RawSelect);
         Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", dataQuery.SubQuery);
-        Assert.Contains("r.Tipo_radicado_plantilla = @tipoCodigo", dataQuery.SubQuery);
+        Assert.DoesNotContain("Tipo_radicado_plantilla", dataQuery.SubQuery);
         Assert.Contains("r.Consecutivo_Rad = @radicado", dataQuery.SubQuery);
         Assert.Equal(10L, dataQuery.RawParameters["idPlantilla"]);
-        Assert.Equal(1, dataQuery.RawParameters["tipoCodigo"]);
+        Assert.False(dataQuery.RawParameters.ContainsKey("tipoCodigo"));
         Assert.Equal("2796", dataQuery.RawParameters["radicado"]);
     }
 
@@ -1850,7 +1854,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             estructuraService,
             repository,
             new ConsultaPreviaRadicadoErrorResponseFactory(),
-            new ConsultaPreviaRadicadoFieldResolver());
+            new ConsultaPreviaRadicadoFieldResolver(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
     }
 
     private static IConsultaPreviaRadicadoEstructuraService BuildDefaultEstructuraService()
@@ -1859,6 +1863,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
             Campo("CONSECUTIVO_RADICADO", "radicado", "Radicado", "text", 1, visible: true, fijo: true),
             Campo("FECHA_RADICACION", "fechaRadicacion", "Fecha radicacion", "date", 2, visible: true, fijo: true),
             Campo("CAMPO_OCULTO", "campoOculto", "Campo oculto", "text", 3, visible: false),
+            Campo("REMITENTE", "remitente", "Remitente oculto", "text", 5, visible: false, fijo: true),
             Campo("PLACA", "placa", "Placa", "text", 4, visible: true)
         ]);
     }

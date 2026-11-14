@@ -12,13 +12,13 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [x] 1.4 [S] Registrar inventario E2E y decisión de reutilización. Área/archivos: `Docs492/Evidencias/inventario-e2e.json`. Origen: D-09, RQ-09. Verificación: ocho candidatos encontrados; no se ejecutaron login/API/SQL ni escrituras por inventario.
 
-- [ ] 1.5 [S] Preparar checkouts aislados y bases propias. Área/archivos: `implementation-checkouts.json; repos de D-12`. Origen: D-06, D-12, RQ-06, RQ-12. Verificación: ramas parten de bases integradas y configuraciones ajenas de API/React permanecen separadas.
+- [x] 1.5 [S] Preparar checkouts aislados y bases propias. Área/archivos: `implementation-checkouts.json; repos de D-12`. Origen: D-06, D-12, RQ-06, RQ-12. Verificación: ramas parten de bases integradas y configuraciones ajenas de API/React permanecen separadas.
 
-- [ ] 1.6 [M] Verificar checkpoint development del baseline. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-492 -Stage development -NonInteractive`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: recibo de los siete checkouts previo al host gestionado que capturará contratos de la versión base.
+- [x] 1.6 [M] Verificar checkpoint development del baseline. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-492 -Stage development -NonInteractive`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: recibo de los siete checkouts previo al host gestionado que capturará contratos de la versión base.
 
-- [ ] 1.7 [M] Levantar matriz real de configuración e identidades. Área/archivos: `Docs492/Evidencias/levantamiento-datos.json; consultas locales de lectura`. Origen: D-02, D-03, D-08, D-09, RQ-02, RQ-03, RQ-08, RQ-09. Verificación: tablas/columnas, direcciones, modalidades y longitudes acreditadas; cualquier identidad real superior a 60 obliga a resolver diseño/contrato antes de implementar o aceptar.
+- [x] 1.7 [M] Levantar matriz real de configuración e identidades. Área/archivos: `Docs492/Evidencias/levantamiento-datos.json; consultas locales de lectura`. Origen: D-02, D-03, D-08, D-09, RQ-02, RQ-03, RQ-08, RQ-09. Verificación: tablas/columnas, direcciones, modalidades y longitudes acreditadas; cualquier identidad real superior a 60 obliga a resolver diseño/contrato antes de implementar o aceptar.
 
-- [ ] 1.8 [M] Capturar contratos HTTP base sanitizados. Área/archivos: `Docs492/Evidencias/baseline-http.json; tres endpoints D-01`. Origen: D-01, D-07, D-08, RQ-01, RQ-07, RQ-08. Verificación: API completa y autenticación reales, casos de éxito/error y casing registrados sin contenido sensible ni afirmación de adopción nueva.
+- [x] 1.8 [M] Capturar contratos HTTP base sanitizados. Área/archivos: `Docs492/Evidencias/baseline-http.json; tres endpoints D-01`. Origen: D-01, D-07, D-08, RQ-01, RQ-07, RQ-08. Verificación: API completa y autenticación reales, casos de éxito/error y casing registrados sin contenido sensible ni afirmación de adopción nueva.
 
 ## 2. Contexto interno
 
@@ -41,6 +41,8 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 ## 4. Servicios y diagnóstico
 
 - [ ] 4.1 [M] Resolver plantilla y dirección del listado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs`. Origen: D-02, D-03, D-06, RQ-02, RQ-03, RQ-06. Verificación: una resolución por operación con alias/actor válidos, comparación de dirección y contexto tipado en el plan.
+
+- [ ] 4.8 [M] Publicar sólo los campos fijos pertinentes a la dirección. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`. Origen: D-03, RQ-03. Verificación: cargoDestinatario se conserva en entrante y no se publica como fijo saliente; CARGO_REMITENTE no se renombra como destinatario y los campos dinámicos mantienen visibilidad/configuración.
 
 - [ ] 4.2 [M] Resolver identidad antes del detalle. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs`. Origen: D-04, D-08, RQ-04, RQ-08. Verificación: detalle directo contrasta identidad/histórico y conserva campos visibles, orden y destacados.
 

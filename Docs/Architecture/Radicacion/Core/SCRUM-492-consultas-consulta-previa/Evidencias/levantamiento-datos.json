@@ -1,0 +1,163 @@
+{
+  "issueKey": "SCRUM-492",
+  "stage": "baseline_data_survey",
+  "observedAtUtc": "2026-11-14T00:05:05.755Z",
+  "existingLocalDatabase": true,
+  "databaseNameHash": "bfcc1f18c7bb01073a7f6961a1cb42ff7aa53a0bd8c3c86cb0f34caf128e46a9",
+  "engineVersion": "5.1.37-community",
+  "documentWritesExecuted": 0,
+  "apiRequestsExecuted": 0,
+  "templates": [
+    {
+      "id": 67,
+      "table": "RAD_GESTION",
+      "direction": "entrante",
+      "active": true,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [],
+      "total": 944,
+      "maxConsecutiveLength": 15,
+      "modalities": [
+        {
+          "Modalidad": 1,
+          "Total": 865,
+          "Muestra": 1
+        },
+        {
+          "Modalidad": 2,
+          "Total": 73,
+          "Muestra": 337
+        },
+        {
+          "Modalidad": 3,
+          "Total": 6,
+          "Muestra": 1009
+        }
+      ],
+      "sampleDocumentIds": [
+        1052,
+        1051,
+        1050,
+        1049
+      ]
+    },
+    {
+      "id": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "direction": "saliente",
+      "active": true,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [
+        "TipoRadicado",
+        "CARGO_DESTINATARIO"
+      ],
+      "total": 436,
+      "maxConsecutiveLength": 15,
+      "modalities": [
+        {
+          "Modalidad": 1,
+          "Total": 436,
+          "Muestra": 1
+        }
+      ],
+      "sampleDocumentIds": [
+        449,
+        448,
+        447,
+        446
+      ]
+    },
+    {
+      "id": 74,
+      "table": "RAD_LIQUIDACION",
+      "direction": "entrante",
+      "active": false,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [
+        "TipoRadicado"
+      ],
+      "total": 0,
+      "maxConsecutiveLength": 0,
+      "modalities": [],
+      "sampleDocumentIds": []
+    },
+    {
+      "id": 75,
+      "table": "RAD_COMPRAS",
+      "direction": "entrante",
+      "active": false,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [
+        "TipoRadicado"
+      ],
+      "total": 0,
+      "maxConsecutiveLength": 0,
+      "modalities": [],
+      "sampleDocumentIds": []
+    },
+    {
+      "id": 76,
+      "table": "RAD_COMPRASSALIENTE",
+      "direction": "saliente",
+      "active": false,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [
+        "TipoRadicado",
+        "CARGO_DESTINATARIO"
+      ],
+      "total": 0,
+      "maxConsecutiveLength": 0,
+      "modalities": [],
+      "sampleDocumentIds": []
+    },
+    {
+      "id": 82,
+      "table": "RAD_PRUEBA",
+      "direction": "saliente",
+      "active": false,
+      "tableExists": true,
+      "missingCore": [],
+      "missingFixedProjection": [
+        "TipoRadicado",
+        "CARGO_DESTINATARIO"
+      ],
+      "total": 0,
+      "maxConsecutiveLength": 0,
+      "modalities": [],
+      "sampleDocumentIds": []
+    }
+  ],
+  "sharedTables": [],
+  "maxConsecutiveLength": 15,
+  "identitiesExceedPublic60": [],
+  "coverage": {
+    "templatesWithRows": [
+      67,
+      69
+    ],
+    "distinctTablesWithRows": [
+      "RAD_GESTION",
+      "RAD_GESTIONSALIENTE"
+    ],
+    "directionsWithRows": [
+      "entrante",
+      "saliente"
+    ],
+    "inactiveTemplatesWithRows": [],
+    "modalityCodesObserved": [
+      1,
+      2,
+      3
+    ]
+  },
+  "queriesHash": "5cd9c9f7a09fbec9da2893da10b8d081e703079abf80e8bc7b23f404c214dda8",
+  "limits": [
+    "Lectura de configuración/esquema, conteos y muestras existentes; no es E2E ni aceptación de código nuevo.",
+    "No se altera configuración o documentos para producir escenarios. Las muestras con consecutivos permanecen sólo en .tmp."
+  ]
+}

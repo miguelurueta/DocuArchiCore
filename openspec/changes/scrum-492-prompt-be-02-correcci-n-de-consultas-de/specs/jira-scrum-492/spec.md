@@ -49,6 +49,10 @@ Resultados y COUNT MUST usar la misma tabla, plantilla, búsqueda, filtros y alc
 - **WHEN** una proyección o filtro autorizado requiere una columna que no existe en la tabla real
 - **THEN** la operación devuelve error técnico seguro y no declara éxito ni omite el error como valor nulo
 
+#### Scenario: Campo fijo no aplicable a la dirección
+- **WHEN** la configuración acredita dirección saliente y el cargo de destinatario no es un campo fijo aplicable
+- **THEN** la estructura no publica ese fijo como consultable ni sustituye su columna por la de cargo del remitente; los campos dinámicos configurados conservan su visibilidad y validación de esquema
+
 ### Requirement: RQ-04 Detalle con identidad persistida contrastada
 El detalle MUST contrastar consecutivo completo, plantilla, ID documental y tabla persistidos antes de proyectar la fila. MUST funcionar sin un query previo y conservar campos visibles/consultables, orden y destacados reales. Una referencia ausente MUST distinguirse de una identidad contradictoria o un fallo técnico.
 
