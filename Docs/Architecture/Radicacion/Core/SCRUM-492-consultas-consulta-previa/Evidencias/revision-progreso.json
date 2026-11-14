@@ -1,29 +1,15 @@
 {
-  "recordedAtUtc": "2026-11-14T16:04:53.646095+00:00",
-  "controlledTests": 161,
+  "recordedAtUtc": "2026-11-14T17:47:21.132970+00:00",
+  "controlledBackendFocal": 161,
   "httpProductionControlled": 32,
-  "codeReadabilityMembers": 67,
-  "compatibilityNameExceptions": 19,
-  "architectureStatus": "pending",
-  "completedTasks": 46,
+  "controlledSharedResolution": 15,
+  "realSelectionApiChecks": 33,
+  "frontendImplementationStatus": "reverted_prompt_only",
+  "currentFrontendAcceptance": false,
+  "historicalFrontendChecksNotCurrentAcceptance": 15,
+  "completedTasks": 47,
   "totalTasks": 63,
-  "limits": [
-    {
-      "severity": "MAJOR",
-      "code": "REAL_UI_PENDING",
-      "message": "Cuenta configurada con radicación activa; falta interacción visual real de selección."
-    },
-    {
-      "severity": "MAJOR",
-      "code": "REAL_DATA_CASES_PENDING",
-      "message": "No existen datos disponibles de tabla compartida e histórico inactivo; faltan casos reales autorizados."
-    },
-    {
-      "severity": "MAJOR",
-      "code": "FINAL_REVIEW_PENDING",
-      "message": "Renovar unidad/snapshots/recibo y completar revisión global antes de publicar."
-    }
-  ],
-  "documentaryStatus": "passed",
-  "documentarySymbols": 693
+  "architectureStatus": "pending",
+  "documentaryStatus": "refresh_required_after_scope_reversion",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md"
 }

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const test = require('node:test');
+const { discoverConsultaPreviaScenario, identifier, literal } = require('../src/consultaPreviaDocumentalScenario.cjs');
 const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
@@ -101,45 +102,10 @@ function loadLiveConfig() {
 }
 
 function discoverScenario() {
-  const configuredId = Number(process.env.CONSULTA_PREVIA_ID_PLANTILLA || 0);
-  if (configuredId > 0) {
-    return {
-      idPlantilla: configuredId,
-      tipo: process.env.CONSULTA_PREVIA_TIPO || 'entrante',
-      source: 'CONSULTA_PREVIA_ID_PLANTILLA'
-    };
-  }
-
-  const candidates = rows(`
-    SELECT
-      r.System_Plantilla_Radicado_id_Plantilla,
-      CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END AS tipo,
-      COUNT(DISTINCT r.id_Radicado) AS total,
-      MIN(r.Fecha_Radicado) AS fechaMin,
-      MAX(r.Fecha_Radicado) AS fechaMax
-    FROM rad_gestion r
-    INNER JOIN detalle_plantilla_radicado d
-      ON d.System_Plantilla_Radicado_id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla
-    WHERE r.System_Plantilla_Radicado_id_Plantilla IS NOT NULL
-      AND COALESCE(d.Estado_Campo, 0) = 1
-      AND r.Consecutivo_Rad IS NOT NULL
-      AND r.Consecutivo_Rad <> ''
-    GROUP BY r.System_Plantilla_Radicado_id_Plantilla, CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END
-    HAVING total > 0
-    ORDER BY total DESC, r.System_Plantilla_Radicado_id_Plantilla DESC
-    LIMIT 1
-  `);
-
-  assert.ok(candidates.length > 0, 'debe existir una plantilla con radicados y campos visibles');
-  const [idPlantilla, tipo, total, fechaMin, fechaMax] = candidates[0];
-  return {
-    idPlantilla: Number(idPlantilla),
-    tipo: tipo || 'entrante',
-    totalRadicados: Number(total),
-    fechaMin,
-    fechaMax,
-    source: 'rad_gestion + detalle_plantilla_radicado'
-  };
+  return discoverConsultaPreviaScenario(rows, {
+    idPlantilla: process.env.CONSULTA_PREVIA_ID_PLANTILLA,
+    tipo: process.env.CONSULTA_PREVIA_TIPO
+  });
 }
 
 function writeEvidence(evidence) {
@@ -206,6 +172,17 @@ function rowValues(row) {
   return firstValue(row, ['values', 'Values']) ?? {};
 }
 
+function assertSqlScope(parts, scenario, predicate = '1 = 1', direction = 'DESC', limit = 5, offset = 0) {
+  const table = identifier(scenario.table);
+  const where = 'System_Plantilla_Radicado_id_Plantilla = ' + scenario.idPlantilla + ' AND (' + predicate + ')';
+  const count = Number(rows('SELECT COUNT(*) FROM ' + table + ' WHERE ' + where)[0]?.[0] ?? 0);
+  const expected = rows('SELECT Consecutivo_Rad FROM ' + table + ' WHERE ' + where
+    + ' ORDER BY Consecutivo_Rad ' + direction + ' LIMIT ' + limit + ' OFFSET ' + offset).map(r => String(r[0]));
+  assert.equal(Number(firstValue(parts.pagination, ['Total'])), count, 'total HTTP debe coincidir con SQL independiente');
+  assert.deepEqual(parts.rows.map(row => String(valueByKey(rowValues(row), 'radicado'))), expected,
+    'filas, orden y página deben coincidir con SQL independiente');
+}
+
 function normalizeDateForRequest(value) {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   const text = String(value ?? '').trim();
@@ -224,7 +201,7 @@ function pickTextField(columns, values) {
     .filter((column) => columnKey(column) !== 'acciones')
     .filter((column) => String(firstValue(column, ['dataType', 'DataType']) ?? '').toLowerCase() !== 'date');
 
-  return candidates.find((column) => {
+  return candidates.find(column => columnKey(column) === 'radicado') ?? candidates.find((column) => {
     const value = valueByKey(values, columnKey(column));
     return value != null && String(value).trim() !== '';
   }) ?? candidates[0];
@@ -238,12 +215,15 @@ function pickDateField(columns, values) {
   });
 }
 
-function pickDynamicField(columns, values) {
+function pickDynamicField(columns, values, metadata) {
   const fixed = new Set(['radicado', 'codigoBarras', 'fechaRadicacion', 'remitente', 'destinatario', 'cargoDestinatario', 'areaDestinatario', 'asunto', 'expedienteRelacionado', 'descripcionTramite', 'acciones']);
   return columns.find((column) => {
     const key = columnKey(column);
     const value = valueByKey(values, key);
-    return key && !fixed.has(key) && value != null && String(value).trim() !== '';
+    const configured = metadata.find(field => firstValue(field, ['NombreCanonico']) === key);
+    const control = String(firstValue(configured, ['Control']) ?? '').toLowerCase();
+    return key && !fixed.has(key) && firstValue(column, ['Filterable']) === true
+      && !['select', 'date'].includes(control) && value != null && String(value).trim() !== '';
   });
 }
 
@@ -294,6 +274,8 @@ test('SCRUM-351 E2E live consulta radicados AppTable con matriz real de filtros'
   const baseParts = assertSuccessTable(baseResponse, 'consulta base');
   assert.ok(baseParts.rows.length > 0, 'la prueba live debe arrojar rows reales');
   assert.ok(Number(firstValue(baseParts.pagination, ['total', 'Total'])) >= baseParts.rows.length, 'pagination.total debe cubrir rows');
+  assert.equal(Number(firstValue(baseParts.pagination, ['total', 'Total'])), scenario.totalRadicados, 'COUNT debe coincidir con SQL independiente de tabla/plantilla acreditadas');
+  assertSqlScope(baseParts, scenario, '1 = 1', 'DESC', pageSize);
 
   const firstRowValues = rowValues(baseParts.rows[0]);
   assert.ok(valueByKey(firstRowValues, 'idRadicado'), 'row.values debe incluir idRadicado');
@@ -327,12 +309,14 @@ test('SCRUM-351 E2E live consulta radicados AppTable con matriz real de filtros'
   const textColumn = pickTextField(baseParts.columns, firstRowValues);
   assert.ok(textColumn, 'debe existir al menos un campo texto con dato real para filtrar');
   const textKey = columnKey(textColumn);
+  assert.equal(textKey, 'radicado', 'el oráculo textual de este runner usa el consecutivo acreditado');
   const textValue = String(valueByKey(firstRowValues, textKey));
   const containsResponse = await postQuery(config, client, auth.token, {
     ...baseBody,
     filtros: [{ nombreCanonico: textKey, operador: 'contains', valor: textFragment(textValue) }]
   });
   const containsParts = assertSuccessTable(containsResponse, 'filtro texto contains');
+  assertSqlScope(containsParts, scenario, 'Consecutivo_Rad LIKE ' + literal('%' + textFragment(textValue) + '%'), 'DESC', pageSize);
   assert.ok(containsParts.rows.length > 0, 'contains debe devolver datos reales');
   consultasProbadas.push({ escenario: 'texto contains', campo: textKey, valor: textFragment(textValue), statusCode: containsResponse.statusCode, rows: containsParts.rows.length });
 
@@ -341,6 +325,7 @@ test('SCRUM-351 E2E live consulta radicados AppTable con matriz real de filtros'
     filtros: [{ nombreCanonico: textKey, operador: 'equals', valor: textValue }]
   });
   const equalsParts = assertSuccessTable(equalsResponse, 'filtro texto equals');
+  assertSqlScope(equalsParts, scenario, 'Consecutivo_Rad = ' + literal(textValue), 'DESC', pageSize);
   assert.ok(equalsParts.rows.length > 0, 'equals debe devolver datos reales');
   consultasProbadas.push({ escenario: 'texto equals', campo: textKey, valor: textValue, statusCode: equalsResponse.statusCode, rows: equalsParts.rows.length });
 
@@ -386,19 +371,22 @@ test('SCRUM-351 E2E live consulta radicados AppTable con matriz real de filtros'
 
   const sortAsc = await postQuery(config, client, auth.token, { ...baseBody, sortField: textKey, sortDir: 'asc' });
   const sortAscParts = assertSuccessTable(sortAsc, 'sort asc');
+  assertSqlScope(sortAscParts, scenario, '1 = 1', 'ASC', pageSize);
   assert.equal(String(firstValue(sortAscParts.sorting, ['sortDir', 'SortDir'])).toUpperCase(), 'ASC');
   const sortDesc = await postQuery(config, client, auth.token, { ...baseBody, sortField: textKey, sortDir: 'desc' });
   const sortDescParts = assertSuccessTable(sortDesc, 'sort desc');
+  assertSqlScope(sortDescParts, scenario, '1 = 1', 'DESC', pageSize);
   assert.equal(String(firstValue(sortDescParts.sorting, ['sortDir', 'SortDir'])).toUpperCase(), 'DESC');
   consultasProbadas.push({ escenario: 'sort asc/desc', campo: textKey, ascRows: sortAscParts.rows.length, descRows: sortDescParts.rows.length });
 
   const pageTwo = await postQuery(config, client, auth.token, { ...baseBody, page: 2, pageSize: 1 });
   const pageTwoParts = assertSuccessTable(pageTwo, 'paginacion page 2');
+  assertSqlScope(pageTwoParts, scenario, '1 = 1', 'DESC', 1, 1);
   assert.equal(Number(firstValue(pageTwoParts.pagination, ['page', 'Page'])), 2);
   assert.equal(Number(firstValue(pageTwoParts.pagination, ['pageSize', 'PageSize'])), 1);
   consultasProbadas.push({ escenario: 'paginacion', page: 2, pageSize: 1, rows: pageTwoParts.rows.length });
 
-  const dynamicColumn = pickDynamicField(baseParts.columns, firstRowValues);
+  const dynamicColumn = pickDynamicField(baseParts.columns, firstRowValues, camposEstructura);
   if (dynamicColumn) {
     const dynamicKey = columnKey(dynamicColumn);
     const dynamicValue = String(valueByKey(firstRowValues, dynamicKey));

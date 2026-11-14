@@ -86,9 +86,9 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 ## 6. Unidad y verificación controlada
 
-- [ ] 6.1 [S] Fijar snapshots y manifiesto propios. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: siete repositorios y commits reales de la unidad probada; sin fallback a manifiestos de otro SCRUM.
+- [x] 6.1 [S] Fijar snapshots y manifiesto propios. Área/archivos: `implementation-snapshots.json; build-manifest.json`. Origen: D-12, RQ-12. Verificación: siete repositorios y commits reales de la unidad probada; sin fallback a manifiestos de otro SCRUM.
 
-- [ ] 6.2 [M] Renovar entrega development del código implementado. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-492 -Stage development -NonInteractive`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: recibo vigente y compilación completa antes de iniciar host de aceptación; configuración ajena preservada.
+- [x] 6.2 [M] Renovar entrega development del código implementado. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-492 -Stage development -NonInteractive`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: recibo vigente y compilación completa antes de iniciar host de aceptación; configuración ajena preservada.
 
 - [ ] 6.3 [M] Probar tabla, modalidad y coherencia del listado. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: tablas distintas/compartidas, modalidades, filtros/search/sort/paginación y COUNT sin perder garantías de whitelist.
 
@@ -108,11 +108,12 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [x] 6.11 [M] Probar equivalencias históricas y coherencia entre filas y COUNT. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/; ConsultaPreviaRadicadoServiceTests.cs`. Origen: D-03, D-06, RQ-03, RQ-06. Verificación: cubrir valores guardados como ID/texto, equivalencia unívoca, colisión/ambigüedad, valor ajeno a catálogo y aislamiento entre plantilla/alias; filtros individuales y combinados conservan parametrización, paginación y el mismo total SQL. Identificar estas pruebas controladas como distintas de E2E real.
 
+
 ## 7. Aceptación real por operación
 
 
 
-- [ ] 7.1 [M] Corregir descubrimiento y oráculos de datos reales. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; consultaPreviaRadicadoDetalle.live.e2e.test.js; scrum406AutocompleteConsultaPrevia.live.e2e.test.js`. Origen: D-09, RQ-09. Verificación: selectores/oráculo independientes usan configuración/esquema acreditados; no rad_gestion fijo ni modalidad como dirección y sin ejecutar arneses de escritura.
+- [x] 7.1 [M] Corregir descubrimiento y oráculos de datos reales. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; consultaPreviaRadicadoDetalle.live.e2e.test.js; scrum406AutocompleteConsultaPrevia.live.e2e.test.js`. Origen: D-09, RQ-09. Verificación: selectores/oráculo independientes usan configuración/esquema acreditados; no rad_gestion fijo ni modalidad como dirección y sin ejecutar arneses de escritura.
 
 - [ ] 7.2 [M] Ejecutar E2E real de listado y totales. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; Docs492/Evidencias/REAL-Query/`. Origen: D-02, D-03, D-09, RQ-02, RQ-03, RQ-09. Verificación: API completa/JWT/MySQL local; tablas distintas/compartidas y modalidades acreditadas, filtros/sort/páginas/COUNT contrastados con SQL independiente y resultados visibles.
 
@@ -130,7 +131,8 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [x] 7.9 [M] Ejecutar la matriz real de filtros combinados y guardias conservadas. Área/archivos: `Tools/e2e-agent/run-scrum492-selects-real.cjs; Docs492/Evidencias/aceptacion-selects-reales.json`. Origen: D-03, D-06, D-09, RQ-03, RQ-06, RQ-09. Verificación: ambos desplegables combinados coinciden con SQL, limpiar filtros conserva el listado y sus totales, un campo desconocido continúa rechazado y sin JWT continúa 401; conservar hashes del alcance de datos comprobado y verificar cierre del host propio.
 
-- [ ] 7.10 [M] Verificar la interacción de ambos desplegables en React con la API real corregida. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.tsx (consumidor existente); Docs492/Evidencias/REAL-Select-React/`. Origen: D-01, D-08, D-09, RQ-01, RQ-08, RQ-09. Verificación: observar en navegador que las opciones se despliegan, la selección persiste, aplicar envía el canónico/valor acordado y limpiar restaura resultados; registrar build/entorno y evidencia visible. No atribuir esta interacción a pruebas HTTP ni cambiar React dentro del alcance backend sin revisar antes el contrato. Bloqueo observado: la cuenta configurada tiene radicación activa; la pestaña Radicación está deshabilitada y Consulta previa no se ofrece. Ambos perfiles corresponden a la misma cuenta; se solicitó otra sesión habilitada sin tocar datos.
+- [ ] 7.10 [M] Verificar la interacción de ambos desplegables en React con la API real corregida. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.tsx (consumidor existente); Docs492/Evidencias/REAL-Select-React/`. Origen: D-01, D-08, D-09, RQ-01, RQ-08, RQ-09. Verificación: observar en navegador que las opciones se despliegan, la selección persiste, aplicar envía el canónico/valor acordado y limpiar restaura resultados; registrar build/entorno y evidencia visible. No atribuir esta interacción a pruebas HTTP ni cambiar React dentro de este SCRUM backend; su corrección requiere el prompt frontend separado. Estado vigente: corrección de React separada por instrucción del usuario; los cambios experimentales fueron revertidos. Preparado prompt FE-06, sin implementación autorizada ni aceptación frontend vigente; conservar las pruebas retiradas como historial.
+
 
 ## 8. Documentación y revisión
 
@@ -152,7 +154,7 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [ ] 8.7 [M] Vincular revisión arquitectónica a la unidad probada. Área/archivos: `architecture-review.json; build-manifest.json; snapshots y evidencia`. Origen: D-11, D-12, RQ-11, RQ-12. Verificación: decisiones/contratos/código/tests/compatibilidad reales revisados; pendientes bloquean publicación de implementación.
 
-- [x] 8.8 [M] Actualizar documentación y revisión con el contrato de selección implementado. Área/archivos: `Docs492/03-Verificacion-Selects-Reales.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md; Traspaso-Implementacion.md; architecture-review.json`. Origen: D-07, D-10, D-11, RQ-07, RQ-10, RQ-11. Verificación: conservar los 9 fallos previos como baseline y enlazar nuevas evidencias por campo/representación, contratos y hashes vigentes; aplicar explícitamente AGENTS/ERR/LEG/DOC en traspasos a repos hermanos. No declarar aprobación de estos campos con la E2E anterior del listado/radicado ni cerrar con tareas de selección pendientes.
+- [ ] 8.8 [M] Actualizar documentación y revisión con el contrato de selección implementado. Área/archivos: `Docs492/03-Verificacion-Selects-Reales.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md; Traspaso-Implementacion.md; architecture-review.json`. Origen: D-07, D-10, D-11, RQ-07, RQ-10, RQ-11. Verificación: conservar los 9 fallos previos como baseline y enlazar nuevas evidencias por campo/representación, contratos y hashes vigentes; aplicar explícitamente AGENTS/ERR/LEG/DOC en traspasos a repos hermanos. No declarar aprobación de estos campos con la E2E anterior del listado/radicado ni cerrar con tareas de selección pendientes.
 
 ## 9. Publicación y cierre
 

@@ -1,6 +1,6 @@
 # Casos y frontera de SCRUM-492
 
-[Antecedente SCRUM-491](../SCRUM-491-resolucion-documental-compartida/02-Modelo-De-Requerimientos.md). Corresponde al código local; la aceptación visual y los escenarios reales no disponibles siguen pendientes.
+[Antecedente SCRUM-491](../SCRUM-491-resolucion-documental-compartida/02-Modelo-De-Requerimientos.md). Corresponde al código local; la aceptación frontend está pendiente de un trabajo separado; el experimento 15/15 fue retirado y los escenarios generales reales no disponibles siguen pendientes.
 
 Controller con [Authorize] y [ApiController]. Program conserva JWT Bearer, UseAuthentication/UseAuthorization y AddAuthorization sin política de rol nueva; alias defaulalias y usuarioid se validan antes de la fachada. Resolver identidad no concede permisos adicionales.
 

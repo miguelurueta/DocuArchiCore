@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-492",
   "purpose": "accept_corrected_selection_fields_against_existing_catalog_and_documents",
-  "startedAtUtc": "2026-11-14T12:03:13.973Z",
+  "startedAtUtc": "2026-11-14T16:40:15.484Z",
   "phase": "complete",
   "environment": "Production",
   "realApi": true,
@@ -38,8 +38,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "total": 944,
-        "sqlTotal": 944
+        "total": 946,
+        "sqlTotal": 946
       }
     },
     {
@@ -70,8 +70,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "apiTotal": 256,
-        "sqlTotal": 256,
+        "apiTotal": 257,
+        "sqlTotal": 257,
         "rowIdsMatch": true,
         "orderMatches": true
       }
@@ -81,8 +81,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "apiTotal": 78,
-        "sqlTotal": 78,
+        "apiTotal": 79,
+        "sqlTotal": 79,
         "rowIdsMatch": true,
         "orderMatches": true
       }
@@ -125,8 +125,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "total": 256,
-        "sqlTotal": 256
+        "total": 257,
+        "sqlTotal": 257
       }
     },
     {
@@ -134,7 +134,7 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "total": 944
+        "total": 946
       }
     },
     {
@@ -165,8 +165,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "apiTotal": 129,
-        "sqlTotal": 129,
+        "apiTotal": 130,
+        "sqlTotal": 130,
         "rowIdsMatch": true,
         "orderMatches": true
       }
@@ -187,8 +187,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "apiTotal": 52,
-        "sqlTotal": 52,
+        "apiTotal": 53,
+        "sqlTotal": 53,
         "rowIdsMatch": true,
         "orderMatches": true
       }
@@ -242,8 +242,8 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "total": 129,
-        "sqlTotal": 129
+        "total": 130,
+        "sqlTotal": 130
       }
     },
     {
@@ -251,7 +251,7 @@
       "passed": true,
       "observed": {
         "http": 200,
-        "total": 944
+        "total": 946
       }
     },
     {
@@ -260,8 +260,8 @@
       "observed": {
         "http": 200,
         "codes": [],
-        "apiTotal": 76,
-        "sqlTotal": 76
+        "apiTotal": 77,
+        "sqlTotal": 77
       }
     },
     {
@@ -296,9 +296,9 @@
         "errorCodes": [
           "CONSULTA_PREVIA_QUERY_CAMPO_NO_PERMITIDO"
         ],
-        "requestId": "0HNQ28TDLP14U:00000001",
+        "requestId": "0HNQ2DO7KQCAQ:00000001",
         "total": null,
-        "responseSha256": "0b77b707a1cfb005f39286f5e1a9ad60c62b5e65e6bd45bb2ae77788e5e73eae"
+        "responseSha256": "be117bd5c6f5e11dd83a15083d60dc4cb5dadf81680e1d7d197f3473626beae2"
       }
     },
     {
@@ -324,9 +324,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP149:00000001",
+      "requestId": "0HNQ2DO7KQCA5:00000001",
       "total": null,
-      "responseSha256": "a33e3870e0a8ce75803337403178ea94bc04d496cdef2b30fdae06263b323d5a"
+      "responseSha256": "ab5e3522f55e86dd07e8c94f26ca24476daa00cb99e6660325e90b8c72869f72"
     },
     {
       "case": "query_sin_filtros",
@@ -335,9 +335,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14A:00000001",
-      "total": 944,
-      "responseSha256": "04951c3545d771f046d248cba3341bfb5eb48b461bc9e238d8d56e0d33b25f8b"
+      "requestId": "0HNQ2DO7KQCA6:00000001",
+      "total": 946,
+      "responseSha256": "719a7848f36ca9c39bc8b8759aebe2920d1f5d18a8201a4aaf1ad936dc033a61"
     },
     {
       "case": "tipoPoblacion_opcion_12",
@@ -346,9 +346,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14B:00000001",
-      "total": 256,
-      "responseSha256": "96d9102db327a23ca92e1ddf32b419709015abaaafdbb648ac06abcf209c7251"
+      "requestId": "0HNQ2DO7KQCA7:00000001",
+      "total": 257,
+      "responseSha256": "c3392a0538406e859e9b368c6bd5c2c81fbf3f6e27e6ca59ca055f867e8ceef4"
     },
     {
       "case": "tipoPoblacion_opcion_43",
@@ -357,9 +357,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14C:00000001",
-      "total": 78,
-      "responseSha256": "68a2b952e944ee4fbc34c8e940bffb66d7cd3e246fe9d8159cd746bb315601c5"
+      "requestId": "0HNQ2DO7KQCA8:00000001",
+      "total": 79,
+      "responseSha256": "6ea5cbc58bcf1084b50553429b76e4c423b5437480a0cfa4523cced0c61afe02"
     },
     {
       "case": "tipoPoblacion_opcion_44",
@@ -368,9 +368,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14D:00000001",
+      "requestId": "0HNQ2DO7KQCA9:00000001",
       "total": 23,
-      "responseSha256": "1379c38b2164dc92b4555227b02c76af327e683ee4c9ce434576413e0d3639d0"
+      "responseSha256": "0f9e2248195e925f4f6556124a1c2e2989af1c2d7cefd02b65ab6df8bd765236"
     },
     {
       "case": "tipoPoblacion_opcion_45",
@@ -379,9 +379,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14E:00000001",
+      "requestId": "0HNQ2DO7KQCAA:00000001",
       "total": 0,
-      "responseSha256": "f885a5276920b112923742907299e5185e12f1ee92e0a696158b4a0a8662b1de"
+      "responseSha256": "598e0cc685083d3b83b7cf4ce2cc2ddbd87a729fa0f30abc57ea574aeb2f4602"
     },
     {
       "case": "tipoPoblacion_opcion_46",
@@ -390,9 +390,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14F:00000001",
+      "requestId": "0HNQ2DO7KQCAB:00000001",
       "total": 2,
-      "responseSha256": "f2faf090810ef87d43f5ef284e419fcac74d48479bf14217727c828188436e15"
+      "responseSha256": "91f007aa79228f6e2d97e5c8dd9f42e4f3ae9ea6bbe618b781e15ae5184a6947"
     },
     {
       "case": "tipoPoblacion_texto_historico",
@@ -401,9 +401,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14G:00000001",
-      "total": 256,
-      "responseSha256": "91210143e647e8508a67fca07c559b1106d8ca6151e5cf510d8a72020bdf95dc"
+      "requestId": "0HNQ2DO7KQCAC:00000001",
+      "total": 257,
+      "responseSha256": "2467b0382927cadf0b9a3e66c4c3a7f20e44908f6aba86d63c6584d1343cddec"
     },
     {
       "case": "tipoPoblacion_vacio",
@@ -412,9 +412,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14H:00000001",
-      "total": 944,
-      "responseSha256": "f14c253f2fc3eb0d70aa7895edf47e27a544279c3fde9bf5fd0517526e537d6a"
+      "requestId": "0HNQ2DO7KQCAD:00000001",
+      "total": 946,
+      "responseSha256": "bdbb6e0a7bcf690c0274de9413e74dc18383ec99516bd405d047dc9a00cebd27"
     },
     {
       "case": "tipoRecepcion_opcion_6",
@@ -423,9 +423,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14I:00000001",
-      "total": 129,
-      "responseSha256": "17eb7c13bae19ebda78f78917964e611047416b422160873b0735b662b061921"
+      "requestId": "0HNQ2DO7KQCAE:00000001",
+      "total": 130,
+      "responseSha256": "1cf4c13d6e82d41340613761c10af7bf9ef3669a1a7fc4c0041df57f4786d0ed"
     },
     {
       "case": "tipoRecepcion_opcion_7",
@@ -434,9 +434,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14J:00000001",
+      "requestId": "0HNQ2DO7KQCAF:00000001",
       "total": 292,
-      "responseSha256": "718ddb20364f7d2662fa22c7b46d177f61f173decd95ff431b6df2e48f646770"
+      "responseSha256": "51ea116ac8bf5c03217b46015a00c67b6547f88072c2d29a70be0a11124301ae"
     },
     {
       "case": "tipoRecepcion_opcion_8",
@@ -445,9 +445,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14K:00000001",
-      "total": 52,
-      "responseSha256": "cb749cacb62247f5f4ef609a065c63c97ccdcb5c819afd3c77357a62911486ff"
+      "requestId": "0HNQ2DO7KQCAG:00000001",
+      "total": 53,
+      "responseSha256": "ff05526948ed16db8652b69675529f5fe694086335fbcb27221d36f6667c48df"
     },
     {
       "case": "tipoRecepcion_opcion_9",
@@ -456,9 +456,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14L:00000001",
+      "requestId": "0HNQ2DO7KQCAH:00000001",
       "total": 2,
-      "responseSha256": "b829b65deb2cf6f0ee52afa166a5e1c37b85304af3b1aada58e585a63b065950"
+      "responseSha256": "2cac94f6057d8fa9ad3d0d97e053f8cbbd31efd086e7e01201ef63bbd5f41834"
     },
     {
       "case": "tipoRecepcion_opcion_79",
@@ -467,9 +467,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14M:00000001",
+      "requestId": "0HNQ2DO7KQCAI:00000001",
       "total": 79,
-      "responseSha256": "ccd8c0126f2d94d01d5f7042be7687d24cc1e8dc65ba61ca8adc4df398436416"
+      "responseSha256": "faf1acf2f4c4a7bd8346d4839e55c89c04455b20dfaf2c72fd10abb19586b737"
     },
     {
       "case": "tipoRecepcion_opcion_80",
@@ -478,9 +478,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14N:00000001",
+      "requestId": "0HNQ2DO7KQCAJ:00000001",
       "total": 0,
-      "responseSha256": "e8b3d5aae4ce3135db805d0975555220b6d91f3a66dd069446d901a2b2fe0917"
+      "responseSha256": "ad7d5dbac517b7d5f26a3aac0804b464dc08ec27d124b7bb4241a69ae1f6f295"
     },
     {
       "case": "tipoRecepcion_opcion_81",
@@ -489,9 +489,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14O:00000001",
+      "requestId": "0HNQ2DO7KQCAK:00000001",
       "total": 47,
-      "responseSha256": "1869a2ee85cc9f933e7bfafb77e12242373689f531c86e4d447855faa23d77eb"
+      "responseSha256": "2e60d827b6dfac07552d804f05c2f01af4a71cf8af2ab025e3b17ee29949d2e5"
     },
     {
       "case": "tipoRecepcion_texto_historico",
@@ -500,9 +500,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14P:00000001",
-      "total": 129,
-      "responseSha256": "eb19603d0c789dcf32c25f4b1c8de81d702742971b08a151f1bc4d700ec9f630"
+      "requestId": "0HNQ2DO7KQCAL:00000001",
+      "total": 130,
+      "responseSha256": "071a43c6e6d861d6d74ec5a90b9d7f3056b14786227d8c67f6059b8466239d74"
     },
     {
       "case": "tipoRecepcion_vacio",
@@ -511,9 +511,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14Q:00000001",
-      "total": 944,
-      "responseSha256": "b2a43b5b686c2a4301d64edad8a355b22f5dc2eca373bdee7cb595d84f931e27"
+      "requestId": "0HNQ2DO7KQCAM:00000001",
+      "total": 946,
+      "responseSha256": "7c06443efb6e8f4e3d9b2c6df2721223bb1739cd53986779714a550b25f6d1b4"
     },
     {
       "case": "filtros_combinados",
@@ -522,9 +522,9 @@
       "status": 200,
       "success": true,
       "errorCodes": [],
-      "requestId": "0HNQ28TDLP14R:00000001",
-      "total": 76,
-      "responseSha256": "ae94ca6360b3d491373bfa209ee4925945f0d18e6102bba629139f90dde5e33a"
+      "requestId": "0HNQ2DO7KQCAN:00000001",
+      "total": 77,
+      "responseSha256": "da8a0b4d2e7601166f737702d64d2f164d076344da613ce56ff296875ee7ccd2"
     },
     {
       "case": "opcion_no_acreditada",
@@ -535,9 +535,9 @@
       "errorCodes": [
         "CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO"
       ],
-      "requestId": "0HNQ28TDLP14S:00000001",
+      "requestId": "0HNQ2DO7KQCAO:00000001",
       "total": null,
-      "responseSha256": "6f67053a4346c54ad7082b0647e3d49fefe8a2ccce5396493033d1186e8e8122"
+      "responseSha256": "9d407afa37af6f5f691eed839b69c6a16079f10ef910f0522246a1d543ae5f5c"
     },
     {
       "case": "operador_no_admitido",
@@ -548,9 +548,9 @@
       "errorCodes": [
         "CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO"
       ],
-      "requestId": "0HNQ28TDLP14T:00000001",
+      "requestId": "0HNQ2DO7KQCAP:00000001",
       "total": null,
-      "responseSha256": "e3f157d9584c79cc3e1d0dc5c587d5b96c2e8bb8e4dc2ee6be8b9dec2a5e0a2e"
+      "responseSha256": "532ad7a5bd832714690b642ae8c3859283880716609bf368051a550496e65d44"
     },
     {
       "case": "campo_no_permitido",
@@ -561,9 +561,9 @@
       "errorCodes": [
         "CONSULTA_PREVIA_QUERY_CAMPO_NO_PERMITIDO"
       ],
-      "requestId": "0HNQ28TDLP14U:00000001",
+      "requestId": "0HNQ2DO7KQCAQ:00000001",
       "total": null,
-      "responseSha256": "0b77b707a1cfb005f39286f5e1a9ad60c62b5e65e6bd45bb2ae77788e5e73eae"
+      "responseSha256": "be117bd5c6f5e11dd83a15083d60dc4cb5dadf81680e1d7d197f3473626beae2"
     },
     {
       "case": "sin_jwt",
@@ -585,10 +585,10 @@
       "configuredVisible": true,
       "behavior": "SELECCION",
       "catalogOptions": 5,
-      "documentsWithValue": 359,
+      "documentsWithValue": 361,
       "distinctStoredValues": 6,
       "selectedValueHash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
-      "expectedFilteredTotal": 256,
+      "expectedFilteredTotal": 257,
       "storedValuesMatchingCatalogText": 4,
       "storedValuesMatchingCatalogId": 2,
       "published": {
@@ -601,16 +601,16 @@
         {
           "value": "12",
           "http": 200,
-          "total": 256,
-          "sqlTotal": 256,
+          "total": 257,
+          "sqlTotal": 257,
           "rowIdsMatch": true,
           "orderMatches": true
         },
         {
           "value": "43",
           "http": 200,
-          "total": 78,
-          "sqlTotal": 78,
+          "total": 79,
+          "sqlTotal": 79,
           "rowIdsMatch": true,
           "orderMatches": true
         },
@@ -647,10 +647,10 @@
       "configuredVisible": true,
       "behavior": "SELECCION",
       "catalogOptions": 7,
-      "documentsWithValue": 761,
+      "documentsWithValue": 763,
       "distinctStoredValues": 11,
       "selectedValueHash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
-      "expectedFilteredTotal": 129,
+      "expectedFilteredTotal": 130,
       "storedValuesMatchingCatalogText": 6,
       "storedValuesMatchingCatalogId": 4,
       "published": {
@@ -663,8 +663,8 @@
         {
           "value": "6",
           "http": 200,
-          "total": 129,
-          "sqlTotal": 129,
+          "total": 130,
+          "sqlTotal": 130,
           "rowIdsMatch": true,
           "orderMatches": true
         },
@@ -679,8 +679,8 @@
         {
           "value": "8",
           "http": 200,
-          "total": 52,
-          "sqlTotal": 52,
+          "total": 53,
+          "sqlTotal": 53,
           "rowIdsMatch": true,
           "orderMatches": true
         },
@@ -723,18 +723,18 @@
     "engine": "5.1.37-community",
     "idPlantilla": 67,
     "table": "RAD_GESTION",
-    "total": 944,
-    "beforeHash": "32c0b704932c4603cf076e0d5f91d81ddefe0e5be6cfe9e40428a01760edd830",
-    "afterHash": "32c0b704932c4603cf076e0d5f91d81ddefe0e5be6cfe9e40428a01760edd830"
+    "total": 946,
+    "beforeHash": "a14ffe8b51d4254b181ddf33527369268fadb0ba874fe2425cfe64cd83e456da",
+    "afterHash": "a14ffe8b51d4254b181ddf33527369268fadb0ba874fe2425cfe64cd83e456da"
   },
   "repositories": [
     {
       "repo": "DocuArchiCore",
-      "sha": "502b1dfb48cc933088fcb312141c59361248b790"
+      "sha": "771066589da915af6560071907269460935460b4"
     },
     {
       "repo": "DocuArchi.Api",
-      "sha": "5d8eb15923b3345ce9f5203a3b66a74c42071671"
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
     },
     {
       "repo": "DocuArchiCore.Abstractions",
@@ -758,7 +758,7 @@
     }
   ],
   "host": {
-    "apiAssemblySha256": "5a90ca4d2cfc2126b79c37719f3ca123f6c865bec6505fbd000bea37945af0f5",
+    "apiAssemblySha256": "7022ad855aae3229ab3dc4af0cb0c22e91ccee167df15b4b674ba461d31ed4b3",
     "stoppedVerified": true
   },
   "auth": {
@@ -770,7 +770,7 @@
   "acceptancePassed": true,
   "status": "passed_real_selection_api_scenarios",
   "browserAcceptancePending": true,
-  "finishedAtUtc": "2026-11-14T12:06:35.870Z",
+  "finishedAtUtc": "2026-11-14T16:43:34.099Z",
   "executionCommand": "node Tools/e2e-agent/run-scrum492-selects-real.cjs --live --current-test-db",
   "launcherSha256": "c37bdcea425f9839ecfaba3a818bbfe055a9f728bf39ff547368d24345da3dce"
 }

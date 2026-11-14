@@ -110,6 +110,8 @@ Los fallos de configuración/catálogo aplican ERR-01..08 dentro del scope exist
 
 ## Risks / Trade-offs
 
+Instrucción expresa del usuario, 2026-11-14: los cambios React se revirtieron y su corrección requiere un prompt frontend separado (FE-06). No implementar, reaplicar ni integrar código React desde SCRUM-492. La ejecución experimental retirada no acredita aceptación frontend vigente.
+
 - Configuración/columnas históricas heterogéneas → contrastar esquema y fallar con diagnóstico seguro, sin sustituir tabla ni ocultar columnas fallidas.
 - Resultados y COUNT son dos lecturas → equivalencia de alcance/predicados; no afirmar snapshot bajo escrituras concurrentes.
 - Validación de esquema añade consultas → una resolución por operación, metadata necesaria sin índice por fila ni caché global por ID.

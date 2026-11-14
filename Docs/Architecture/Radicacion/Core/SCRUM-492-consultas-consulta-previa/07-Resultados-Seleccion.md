@@ -10,20 +10,20 @@ Los IDs de esta tabla pertenecen al catálogo de la plantilla 67; los totales so
 
 | Campo | Value | Total API | Total SQL | HTTP |
 |---|---|---:|---:|---:|
-| Tipo de Población | 12 | 256 | 256 | 200 |
-| Tipo de Población | 43 | 78 | 78 | 200 |
+| Tipo de Población | 12 | 257 | 257 | 200 |
+| Tipo de Población | 43 | 79 | 79 | 200 |
 | Tipo de Población | 44 | 23 | 23 | 200 |
 | Tipo de Población | 45 | 0 | 0 | 200 |
 | Tipo de Población | 46 | 2 | 2 | 200 |
-| Tipo de Recepción | 6 | 129 | 129 | 200 |
+| Tipo de Recepción | 6 | 130 | 130 | 200 |
 | Tipo de Recepción | 7 | 292 | 292 | 200 |
-| Tipo de Recepción | 8 | 52 | 52 | 200 |
+| Tipo de Recepción | 8 | 53 | 53 | 200 |
 | Tipo de Recepción | 9 | 2 | 2 | 200 |
 | Tipo de Recepción | 79 | 79 | 79 | 200 |
 | Tipo de Recepción | 80 | 0 | 0 | 200 |
 | Tipo de Recepción | 81 | 47 | 47 | 200 |
 
-Los filtros por texto histórico devolvieron el mismo total del grupo que su ID. Las selecciones vacías restauraron el total de 944. Las opciones sin documentos devolvieron 200 y total cero. El filtro combinado devolvió 76 documentos, coincidente con SQL. Un valor sin correspondencia y un operador no admitido conservaron errores 400; un campo desconocido conservó rechazo y sin JWT se obtuvo 401.
+Los filtros por texto histórico devolvieron el mismo total del grupo que su ID. Las selecciones vacías restauraron el total de 946. Las opciones sin documentos devolvieron 200 y total cero. El filtro combinado devolvió 77 documentos, coincidente con SQL. Un valor sin correspondencia y un operador no admitido conservaron errores 400; un campo desconocido conservó rechazo y sin JWT se obtuvo 401.
 
 Se conservaron hashes de metadata, catálogos, IDs/valores de los dos campos en las filas comprobadas y secuencias. Este alcance no certifica toda la base ni concurrencia externa. El host propio quedó detenido y su puerto se comprobó cerrado.
 
@@ -36,4 +36,4 @@ La coincidencia con el catálogo no se presume para todo valor histórico: los d
 - [Defecto previo](03-Verificacion-Selects-Reales.md) y [baseline de 17 comprobaciones](Evidencias/verificacion-selects-reales.json): se conservan sus nueve fallos previos; no se reescriben como PASS.
 - Ejecutar `node Tools/e2e-agent/run-scrum492-selects-real.cjs --live --current-test-db` con entorno local configurado y recibo development vigente.
 
-La interacción visual de React tiene evidencia separada y no queda aprobada por estas solicitudes HTTP. La [matriz ERR HTTP Production controlada](Evidencias/http-production-selects-controlado.json) pasó sus 32 casos y forma parte de la regresión focal final de 161 pruebas. La revisión arquitectónica/LEG/DOC y los casos generales de plantilla histórica inactiva/tabla compartida siguen pendientes antes del cierre del SCRUM. La [interacción React](Evidencias/react-selects-intentos.json) está pendiente por una radicación activa de la cuenta disponible; se preserva la protección de la aplicación y no se alteran registros para habilitarla.
+La aceptación frontend está pendiente de un trabajo separado. El experimento React 15/15 fue revertido por instrucción del usuario; sus resultados se conservan como historial, sin aprobación vigente. El fallo contains/equals y el contrato están en [FE-06](../AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md). La API real 23/33 y las pruebas backend mantienen su alcance propio; no se declara merge ni cierre.

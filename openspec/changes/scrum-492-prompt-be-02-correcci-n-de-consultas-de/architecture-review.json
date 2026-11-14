@@ -2,16 +2,11 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-14T16:04:53.646095+00:00",
-  "commitSha": "cb883991d0802c72db3cdaf0340f46fce0552e14",
+  "reviewedAtUtc": "2026-11-14T17:47:21.132970+00:00",
+  "commitSha": "771066589da915af6560071907269460935460b4",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-reales.json",
   "findings": [
-    {
-      "severity": "MAJOR",
-      "code": "REAL_UI_PENDING",
-      "message": "Cuenta configurada con radicación activa; falta interacción visual real de selección."
-    },
     {
       "severity": "MAJOR",
       "code": "REAL_DATA_CASES_PENDING",
@@ -21,6 +16,11 @@
       "severity": "MAJOR",
       "code": "FINAL_REVIEW_PENDING",
       "message": "Renovar unidad/snapshots/recibo y completar revisión global antes de publicar."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "FRONTEND_CORRECTION_SEPARATE_PROMPT",
+      "message": "React fue revertido por instrucción del usuario. FE-06 está preparado, sin ejecución autorizada. La prueba retirada no acredita compatibilidad frontend vigente."
     }
   ],
   "codeReadabilityReview": {
@@ -628,7 +628,7 @@
       {
         "id": "ERR-07",
         "status": "passed",
-        "explanation": "Se inspeccionaron controller, catálogo, DTOs, serializador PropertyNamingPolicy=null, fachada y consumidores React; la matriz comprueba HTTP 500/Code/UserMessage/message y los tests/HTTP reales validan 400/401 y éxito. La interacción visual sigue pendiente y no se presenta como aceptada.",
+        "explanation": "Se inspeccionaron controller, catálogo, DTOs, serializador y consumidor; HTTP controlado conserva códigos/mensajes/status y API real valida las selecciones. React pierde el operador de estructura; la corrección experimental se revirtió por instrucción del usuario. Compatibilidad frontend pendiente de ejecución separada de FE-06; no se presenta la prueba retirada como aceptación actual.",
         "code": {
           "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-492-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.cs",
           "sha256": "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
@@ -668,6 +668,13 @@
   "documentaryEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
     "sha256": "64b450c55844d62fa29c070a10787256f3759c3fc31689d80f195af8ca6bf617",
-    "status": "passed"
+    "status": "refresh_required_after_scope_reversion"
+  },
+  "e2eEvidenceFrontend": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
+  "testedUnitEvidence": "build-manifest.json",
+  "frontendScope": {
+    "status": "reverted_prompt_only",
+    "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+    "reversionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/reversion-react.json"
   }
 }

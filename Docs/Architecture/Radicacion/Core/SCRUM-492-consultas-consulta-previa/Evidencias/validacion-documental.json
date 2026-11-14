@@ -1,5 +1,5 @@
 {
-  "status": "passed",
+  "status": "refresh_required_after_scope_reversion",
   "reviewedAtUtc": "2026-11-14T16:19:57.451Z",
   "fingerprint": "995fbc87e8e2ce1258470b8e3c0c062e33f8693e45f472976b26d713ff9a0c6f",
   "sourceDigest": "0686cf91bbb646f039f9517861c7c086d0a35497420a502d3a0b090c3bd4c743",
@@ -92,5 +92,7 @@
     "sha256": "b2975ee89fb2acc9b9fc66ca57f55ff600464865e406745bce919185029cb223"
   },
   "commandActuallyExecuted": "py .tmp/scrum492-validar-documentacion.py validate",
-  "expandedCommand": "node Tools/documentation-tests/validate-local.mjs --config Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/documentation-local.json --repo-map .tmp/scrum492-repo-map.json --report .tmp/scrum492-documentacion-validacion.json --refresh"
+  "expandedCommand": "node Tools/documentation-tests/validate-local.mjs --config Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/documentation-local.json --repo-map .tmp/scrum492-repo-map.json --report .tmp/scrum492-documentacion-validacion.json --refresh",
+  "previousExecutionStatus": "passed",
+  "reason": "La documentación cambió al retirar la implementación frontend; renovar el chequeo antes de publicar."
 }

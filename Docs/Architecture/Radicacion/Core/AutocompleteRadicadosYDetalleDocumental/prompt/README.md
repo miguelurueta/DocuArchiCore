@@ -2,6 +2,7 @@
 
 Fecha: 2026-11-06. Estado: seis prompts backend registrados en Jira y cinco frontend preparados. Implementación y aceptación pendientes. Las decisiones y verificaciones pendientes se mantienen explícitas; publicar los prompts no las convierte en decisiones resueltas.
 
+Actualización 2026-11-14: FE-06 se añade como prompt frontend separado y autocontenido. Sólo se preparó el documento; no tiene ticket asignado ni implementación autorizada. Los cambios experimentales React fueron revertidos por instrucción del usuario.
 La distribución corresponde a la [exploración consolidada, sección 12.1](../Exploracion/01-Exploracion-Consolidada.md#121-listado-consolidado-de-prompts-por-responsabilidad). Referencias compartidas: [contrato nuevo de autocomplete](../Exploracion/02-Contrato-Autocomplete-Radicados.md) y [guía frontend](../Exploracion/03-Guia-Integracion-Frontend.md).
 
 Los cinco archivos de Frontend son autocontenidos y se ejecutarán en el workspace React donde se entreguen. Incluyen sus contratos, reglas, ejemplos y pruebas directamente, sin enlaces al índice, exploración, normas, prompts backend o herramientas de este repositorio. Cada archivo puede copiarse individualmente. Este índice y los documentos de exploración sirven a la coordinación, no son dependencias de ejecución de los prompts frontend.
@@ -21,6 +22,7 @@ Los cinco archivos de Frontend son autocontenidos y se ejecutarán en el workspa
 | [FE-03 — Consulta y presentación del detalle existente](Frontend/FE-03-detalle-radicado.md) | Incorporar Ver detalle y normalizar Campos del contrato existente. | BE-02; selección de FE-02. |
 | [FE-04 — Consumo de referencias corregidas al copiar datos](Frontend/FE-04-referencias-copiar-datos.md) | Consumir referencias corregidas y conservar nombre/ID hasta el request final. | BE-04 y sus muestras HTTP. |
 | [FE-05 — Concurrencia, selección explícita y accesibilidad](Frontend/FE-05-concurrencia-y-accesibilidad.md) | Completar y verificar concurrencia, selección explícita, foco y accesibilidad. | Transversal desde FE-01..04; verifica su integración. |
+| [FE-06 — Operadores de selección de Consulta Previa](Frontend/FE-06-operadores-seleccion-consulta-previa.md) | Conservar el operador de estructura al serializar filtros simples de ambos desplegables. | Contrato de estructura/query de BE-02 (SCRUM-492); ejecución frontend separada. |
 
 BE-05 mantiene juntos el endpoint nuevo, su contrato y sus errores. Los demás prompts conservan responsabilidades separadas. Los IDs identifican prompts, no tickets SCRUM; la matriz BE/FE de la exploración identifica pruebas en un espacio distinto. Escribir Prompt BE-01 o Prueba BE-01 al citar para evitar confusiones.
 

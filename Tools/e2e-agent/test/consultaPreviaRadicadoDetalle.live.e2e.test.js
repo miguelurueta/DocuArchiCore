@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const test = require('node:test');
+const { discoverConsultaPreviaScenario } = require('../src/consultaPreviaDocumentalScenario.cjs');
 const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
@@ -90,47 +91,12 @@ function loadLiveConfig() {
 }
 
 function discoverScenario() {
-  const configuredRadicado = process.env.CONSULTA_PREVIA_DETALLE_RADICADO;
-  const configuredId = Number(process.env.CONSULTA_PREVIA_ID_PLANTILLA || 0);
-  if (configuredRadicado && configuredId > 0) {
-    return {
-      radicado: configuredRadicado,
-      idPlantilla: configuredId,
-      tipo: process.env.CONSULTA_PREVIA_TIPO || 'entrante',
-      source: 'env'
-    };
-  }
-
-  const candidates = rows(`
-    SELECT
-      r.Consecutivo_Rad,
-      r.System_Plantilla_Radicado_id_Plantilla,
-      CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END AS tipo,
-      r.id_Radicado,
-      COUNT(d.id_detalle_plantilla_radicado) AS camposVisibles
-    FROM rad_gestion r
-    INNER JOIN detalle_plantilla_radicado d
-      ON d.System_Plantilla_Radicado_id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla
-    WHERE r.System_Plantilla_Radicado_id_Plantilla IS NOT NULL
-      AND r.Consecutivo_Rad IS NOT NULL
-      AND r.Consecutivo_Rad <> ''
-      AND COALESCE(d.Estado_Campo, 0) = 1
-    GROUP BY r.Consecutivo_Rad, r.System_Plantilla_Radicado_id_Plantilla, CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END, r.id_Radicado
-    HAVING camposVisibles > 0
-    ORDER BY r.id_Radicado DESC
-    LIMIT 1
-  `);
-
-  assert.ok(candidates.length > 0, 'debe existir un radicado real con plantilla y campos visibles');
-  const [radicado, idPlantilla, tipo, idRadicado, camposVisibles] = candidates[0];
-  return {
-    radicado,
-    idPlantilla: Number(idPlantilla),
-    tipo: tipo || 'entrante',
-    idRadicado: Number(idRadicado),
-    camposVisibles: Number(camposVisibles),
-    source: 'rad_gestion + detalle_plantilla_radicado'
-  };
+  return discoverConsultaPreviaScenario(rows, {
+    idPlantilla: process.env.CONSULTA_PREVIA_ID_PLANTILLA,
+    tipo: process.env.CONSULTA_PREVIA_TIPO,
+    radicado: process.env.CONSULTA_PREVIA_DETALLE_RADICADO,
+    indexed: true
+  });
 }
 
 function discoverHiddenField(scenario) {

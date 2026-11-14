@@ -1,0 +1,29 @@
+{
+  "issueKey": "SCRUM-492",
+  "action": "revert_unauthorized_frontend_scope",
+  "recordedAtUtc": "2026-11-14T17:41:44.135248+00:00",
+  "primaryFiles": [
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.ts",
+      "restoredSha256": "a18db1901a8a9d7b9960c9ce56af3b9e17a2dd4dc243ef4a065ad256d5afe20f"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+      "restoredSha256": "610f1e3eda7deb6cf2a38061e3d08d32574d20c37a2339111e1e2030f6401aca"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicado.ts",
+      "restoredSha256": "53aaba6db4e2cf883fe1e4a3af5b9629fb79d80e1a77f7281148b67752f94f2c"
+    }
+  ],
+  "primaryTargetDiffEmpty": true,
+  "foreignFilesVerified": 164,
+  "foreignStatePreserved": true,
+  "branch": "feature/SCRUMCORE-447",
+  "head": "09609f835f5954aae380e83e55f28b670a6f7134",
+  "isolatedRevertCommit": "60a94bd4e1310f6a09a401a9d211e916bec42590",
+  "isolatedTreeEqualsOriginalBase": true,
+  "pushExecuted": false,
+  "mergeExecuted": false,
+  "frontendImplementationAuthorized": false
+}
