@@ -1,0 +1,102 @@
+{
+  "issueKey": "SCRUM-492",
+  "recordedAtUtc": "2026-11-14T20:31:42.634817+00:00",
+  "status": "passed_available_cases_with_required_cases_pending",
+  "acceptanceComplete": false,
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "realBackend": [
+    {
+      "path": "aceptacion-lecturas-reales.json",
+      "sha256": "c4c3bdcde129368d1ef51a95d2e25199dba8bf82f57362f78e5dd1eff8e1380f",
+      "aggregatedNodeRunnersPassed": 6,
+      "httpRequestCount": null,
+      "command": "node Tools/e2e-agent/run-scrum492-consulta-previa-real.cjs --live --current-test-db --plantillas 67,69",
+      "scope": "Query, detalle y autocomplete para dos tablas y direcciones reales; contrastes SQL independientes. Seis runners agregados, no seis solicitudes HTTP."
+    },
+    {
+      "path": "aceptacion-copiar-lectura.json",
+      "sha256": "452f4349900a2c2f3437c38c6df1fd43ea7232467a003de7e73430f5c0b77294",
+      "checksPassed": 5,
+      "scope": "Preparación de copia sin query previo desde tabla saliente; origen y destino plantilla 69; no acredita referencias especiales BE-04."
+    },
+    {
+      "path": "aceptacion-selects-reales.json",
+      "sha256": "b8d672ce418d34ce2c71394eba2ef1a4a403ec3cbebc0dbe23d5de3856a2ba83",
+      "httpRequests": 23,
+      "checksPassed": 33,
+      "scope": "Evidencia anterior de selección; conservar su fecha y unidad. No sumar sus conteos a los seis runners ni atribuir resultados a React."
+    }
+  ],
+  "controlledRegression": {
+    "path": "regresion-backend-ampliada.json",
+    "sha256": "cbc0b6814ff8bd0840a23e846ecd1c7ac8877b44e657d44346c3655818aa2653",
+    "passed": 202,
+    "failed": 0,
+    "skipped": 0,
+    "includesFocal161": true
+  },
+  "priorFailedAttempt": {
+    "path": "regresion-backend-ampliada-intento-01.json",
+    "passed": 387,
+    "failed": 1,
+    "skipped": 12,
+    "fixtureFailureUnresolved": true,
+    "containerFixtureIncludedByOverbroadFilter": true
+  },
+  "pending": [
+    {
+      "case": "table_shared_between_templates",
+      "reason": "Faltan dos plantillas existentes con documentos que compartan tabla."
+    },
+    {
+      "case": "inactive_template_with_documents",
+      "reason": "Falta una plantilla inactiva existente con documentos e identidad acreditada."
+    },
+    {
+      "case": "remaining_controlled_coverage_review",
+      "reason": "Tareas 6.3 y 6.4 requieren completar contraste de la matriz; no se aprueban por el total de pruebas."
+    },
+    {
+      "case": "legacy_integration_fixture_failure",
+      "reason": "Primer intento ampliado conserva un fallo real del fixture histórico; no se corrigió para forzar PASS."
+    },
+    {
+      "case": "frontend_compatibility",
+      "reason": "React revertido por instrucción expresa; FE-06 preparado para trabajo separado, sin aceptación UI vigente."
+    }
+  ],
+  "documentWritesExecuted": 0,
+  "frontendExecuted": false,
+  "ownHostsStoppedVerified": true,
+  "integrityLimits": "Hashes iguales en los alcances especificados en cada reporte; no certifica toda la base ni ausencia de escrituras de otros usuarios.",
+  "runnerPendingListInterpretation": "La lista pendiente del runner general incluye copiar por alcance propio de esa herramienta; la evidencia independiente de copia enlazada aquí cubre únicamente la preparación de lectura descrita."
+}

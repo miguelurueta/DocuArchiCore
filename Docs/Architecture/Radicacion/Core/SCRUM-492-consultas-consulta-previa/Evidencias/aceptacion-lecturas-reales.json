@@ -2,9 +2,100 @@
   "issueKey": "SCRUM-492",
   "classification": "real_backend_http_existing_mysql_not_frontend_e2e",
   "environment": "Production",
-  "startedAtUtc": "2026-11-14T20:02:45.411Z",
-  "phase": "discover_from_real_configuration",
-  "cases": [],
+  "startedAtUtc": "2026-11-14T20:17:35.332Z",
+  "phase": "complete",
+  "cases": [
+    {
+      "operation": "query",
+      "idPlantilla": 67,
+      "table": "RAD_GESTION",
+      "tipo": "entrante",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "runnerSha256": "d9b98733a8feba118a9a694cc5efee26afed940a43625765e64d6d379f4446df",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "9b6021a564802d34e5c3ee0855a9a6331be7c9252fd1c24cb355d6600df57156",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    },
+    {
+      "operation": "detalle",
+      "idPlantilla": 67,
+      "table": "RAD_GESTION",
+      "tipo": "entrante",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "runnerSha256": "9c804f2bb93c292281f56f3fb6d7a690cca4b10d9c6820e75dc1b679de8d9436",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "b7bd2bc88eb904885187192534e05ba703cd402824f6f22ed64a0a08845fb9b8",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    },
+    {
+      "operation": "autocomplete",
+      "idPlantilla": 67,
+      "table": "RAD_GESTION",
+      "tipo": "entrante",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "runnerSha256": "724bfdf7d03834e9d12cd0958f1f133bb9d04115a0527d127d448e6b0a75071a",
+      "command": "node --test Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "94fa2943ea545a54f67a8f2dbb6dd25559171c7d26fae4094c1ebc34582fa551",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    },
+    {
+      "operation": "query",
+      "idPlantilla": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "tipo": "saliente",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "runnerSha256": "d9b98733a8feba118a9a694cc5efee26afed940a43625765e64d6d379f4446df",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "00f466eb2f0f5c8030a6401820f807c52039f90c636fa8bd7cc34daaf817668f",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    },
+    {
+      "operation": "detalle",
+      "idPlantilla": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "tipo": "saliente",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "runnerSha256": "9c804f2bb93c292281f56f3fb6d7a690cca4b10d9c6820e75dc1b679de8d9436",
+      "command": "node --test Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "fbb376f54fe4c122bfb09ed053e46460aac804bf2f4bc031f89246bcc588a591",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    },
+    {
+      "operation": "autocomplete",
+      "idPlantilla": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "tipo": "saliente",
+      "passed": true,
+      "exitCode": 0,
+      "runner": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "runnerSha256": "724bfdf7d03834e9d12cd0958f1f133bb9d04115a0527d127d448e6b0a75071a",
+      "command": "node --test Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "configuredRealContext": true,
+      "privateLogSha256": "6cd3d2f941599d05817a03c27cb485b71b2052466938e74bf0f0f2040727bda7",
+      "assertionCount": null,
+      "assertionCountLimit": "One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request."
+    }
+  ],
   "documentWritesExecuted": 0,
   "frontendExecuted": false,
   "scenarios": [
@@ -27,7 +118,54 @@
       "source": "configuracion + esquema + tabla documental + indice unico"
     }
   ],
-  "status": "failed",
-  "error": "SCRUM485_TOOL_FAILED",
-  "launcherSha256": "8f26a26c75b42c776dd6d4dc5d76caaed0215ec61e6c410afc62c36e77f1850e"
+  "integrity": {
+    "scope": "All columns/rows of selected templates and their index plus template configuration and sequences, in memory; public evidence contains only hashes.",
+    "beforeSha256": "a780e3c2b56c988ad672ef5b741e71add8578dbba04c7a8955bde5e4db9be3d8",
+    "afterSha256": "a780e3c2b56c988ad672ef5b741e71add8578dbba04c7a8955bde5e4db9be3d8",
+    "exactScopeUnchanged": true
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "host": {
+    "completeApi": true,
+    "assemblySha256": "7022ad855aae3229ab3dc4af0cb0c22e91ccee167df15b4b674ba461d31ed4b3",
+    "stoppedVerified": true
+  },
+  "status": "passed_available_real_backend_scenarios",
+  "acceptanceComplete": false,
+  "pendingRealScenarios": [
+    "inactive_template_with_documents",
+    "table_shared_between_templates",
+    "copy_detail_from_other_table_readonly"
+  ],
+  "finishedAtUtc": "2026-11-14T20:31:32.428Z",
+  "launcherSha256": "2f8b5789b8b3fe550a702d6dc7a4f7bf79cc6b2e69814bb3458e67857ee19099"
 }

@@ -1,15 +1,32 @@
 {
-  "recordedAtUtc": "2026-11-14T17:47:21.132970+00:00",
-  "controlledBackendFocal": 161,
-  "httpProductionControlled": 32,
-  "controlledSharedResolution": 15,
-  "realSelectionApiChecks": 33,
-  "frontendImplementationStatus": "reverted_prompt_only",
-  "currentFrontendAcceptance": false,
-  "historicalFrontendChecksNotCurrentAcceptance": 15,
-  "completedTasks": 47,
+  "recordedAtUtc": "2026-11-14T22:56:21.065002+00:00",
+  "completedTasks": 55,
   "totalTasks": 63,
+  "documentaryStatus": "passed",
+  "documentarySymbols": 693,
   "architectureStatus": "pending",
-  "documentaryStatus": "refresh_required_after_scope_reversion",
-  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md"
+  "limits": [
+    {
+      "severity": "MAJOR",
+      "code": "REAL_DATA_CASES_PENDING",
+      "message": "No existen datos disponibles de tabla compartida e histórico inactivo; faltan casos reales autorizados."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "FRONTEND_CORRECTION_SEPARATE_PROMPT",
+      "message": "React fue revertido por instrucción del usuario. FE-06 está preparado, sin ejecución autorizada. La prueba retirada no acredita compatibilidad frontend vigente."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "CONTROLLED_COVERAGE_REVIEW_PENDING",
+      "message": "Pendiente completar contraste de matrices 6.3/6.4 y revisión global; 202 pruebas aprobadas no sustituyen todos los requisitos."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
+      "message": "Conservar primer intento ampliado: 387 aprobadas, 12 omitidas y un fallo de fixture histórico; conjunto explícito posterior 202/202. No reparar fixture compartido ni declarar PASS global."
+    }
+  ],
+  "backendEvidence": "aceptacion-e2e.json",
+  "frontendScope": "reverted_prompt_FE06_only"
 }
