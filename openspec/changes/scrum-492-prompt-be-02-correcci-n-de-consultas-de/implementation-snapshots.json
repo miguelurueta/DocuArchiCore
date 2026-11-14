@@ -1,11 +1,11 @@
 {
   "issueKey": "SCRUM-492",
   "recordedAtUtc": "2026-11-14T20:31:42.634817+00:00",
-  "scope": "verified_development_unit_for_backend_real_acceptance_not_merged",
+  "scope": "verified_development_unit_after_test_only_delta_runtime_evidence_preserved_not_merged",
   "repositories": [
     {
       "repo": "DocuArchiCore",
-      "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+      "sha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
       "baseSha": null,
       "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
       "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
@@ -87,7 +87,12 @@
   },
   "developmentReceipt": {
     "path": ".git/opsxj/local-delivery/SCRUM-492/development.receipt.json",
-    "sha256": "c8d11e4ec60361451ac5de05f6621e7949d4afac5b931e5044f873982ddb156a",
+    "sha256": "5410566aac050d7f08e7b0628e6c8381aa0e5223ec84e762758ef36933a02694",
     "result": "PASS"
+  },
+  "runtimeAcceptanceEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-lecturas-reales.json",
+    "coordinatorSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+    "sourceCompatibilityEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json"
   }
 }

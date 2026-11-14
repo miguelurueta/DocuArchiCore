@@ -3,7 +3,7 @@
   "status": "pending",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-14T23:17:33.099440+00:00",
-  "commitSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+  "commitSha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
   "findings": [
@@ -672,11 +672,14 @@
   },
   "documentaryEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
-    "sha256": "d6aecd9f51cfcc71da9ad78c28964f5219d6647d43452397112d246584394a6b",
+    "sha256": "31eba9702ba34be5070306d7ac670f14911ce450d2c686fe044c66af53399873",
     "status": "passed"
   },
   "e2eEvidenceFrontend": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
-  "testedUnitEvidence": "build-manifest.json",
+  "testedUnitEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json",
+    "sha256": "10095814b9173896bf4b4811bacfe1e43b86179e1bac9923ea09770578a94f2b"
+  },
   "frontendScope": {
     "status": "reverted_prompt_only",
     "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",

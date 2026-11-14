@@ -5,8 +5,8 @@
   "coordinator": {
     "repo": "DocuArchiCore",
     "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
-    "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
-    "snapshotKind": "tested_functional_commit"
+    "sha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
+    "snapshotKind": "verified_development_commit"
   },
   "repositories": [
     {
@@ -49,5 +49,10 @@
     "status": "prompt_only_not_implemented",
     "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
     "changesRevertedByUserInstruction": true
+  },
+  "runtimeAcceptanceEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-lecturas-reales.json",
+    "coordinatorSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+    "sourceCompatibilityEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json"
   }
 }
