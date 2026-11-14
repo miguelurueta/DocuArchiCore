@@ -90,9 +90,9 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [x] 6.2 [M] Renovar entrega development del código implementado. Área/archivos: `opsxj:orchestrate:local-delivery -- SCRUM-492 -Stage development -NonInteractive`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: recibo vigente y compilación completa antes de iniciar host de aceptación; configuración ajena preservada.
 
-- [ ] 6.3 [M] Probar tabla, modalidad y coherencia del listado. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: tablas distintas/compartidas, modalidades, filtros/search/sort/paginación y COUNT sin perder garantías de whitelist.
+- [x] 6.3 [M] Probar tabla, modalidad y coherencia del listado. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: tablas distintas/compartidas, modalidades, filtros/search/sort/paginación y COUNT sin perder garantías de whitelist.
 
-- [ ] 6.4 [M] Probar identidad y proyección del detalle. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-04, D-08, RQ-04, RQ-08. Verificación: detalle directo/histórico, ausente/ajeno/contradictorio y campos visibles; límite 60/61 y copia desde otra tabla diferenciada de BE-04.
+- [x] 6.4 [M] Probar identidad y proyección del detalle. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-04, D-08, RQ-04, RQ-08. Verificación: detalle directo/histórico, ausente/ajeno/contradictorio y campos visibles; límite 60/61 y copia desde otra tabla diferenciada de BE-04.
 
 - [x] 6.5 [M] Probar configuración y fuente del autocomplete. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoAutocompleteServiceTests.cs; ConsultaPreviaRadicadoAutocompleteControllerTests.cs`. Origen: D-05, RQ-05. Verificación: estrategias/campos/no habilitado, límites/distintos/vacío y mismo alcance al aplicar sugerencia en query.
 
@@ -102,7 +102,7 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [x] 6.8 [M] Probar composición y contratos compatibles. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoArchitectureTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-01, D-08, D-11, RQ-01, RQ-08, RQ-11. Verificación: DI real, JSON PascalCase y códigos/HTTP frente a baseline; no cambios globales ni segunda API de detalle.
 
-- [x] 6.9 [M] Ejecutar regresiones afectadas de Radicación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/; pruebas SCRUM-491/Q01/Q04 aplicables`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: resultados y omisiones reales registrados, sin reparar fixtures compartidos ni convertir skip en PASS. Resultado: conjunto explícito 202/202; primer intento amplio conservado con 387 aprobadas, 12 omitidas y un fallo de fixture histórico pendiente, sin atribuirle aprobación.
+- [x] 6.9 [M] Ejecutar regresiones afectadas de Radicación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/; pruebas SCRUM-491/Q01/Q04 aplicables`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: resultados y omisiones reales registrados, sin reparar fixtures compartidos ni convertir skip en PASS. Resultado: conjunto explícito 213/213 (202/202 histórico conservado); primer intento amplio conservado con 387 aprobadas, 12 omitidas y un fallo de fixture histórico pendiente, sin atribuirle aprobación.
 
 - [x] 6.10 [M] Probar estructura y autorización de los campos de selección. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-01, D-03, D-06, D-07, RQ-01, RQ-03, RQ-06, RQ-07. Verificación: observar canónicos/select/opciones/equals y rechazos de campo oculto/desconocido; probar catálogo vacío y fallido, propagación de causa y diagnóstico HTTP Production conforme a ERR, conservando controles DIGITACION y autocomplete existentes.
 

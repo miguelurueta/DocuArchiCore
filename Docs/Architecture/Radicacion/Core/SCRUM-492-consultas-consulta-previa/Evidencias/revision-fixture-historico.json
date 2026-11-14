@@ -1,0 +1,78 @@
+{
+  "issueKey": "SCRUM-492",
+  "reviewedAtUtc": "2026-11-14T23:15:42.224117+00:00",
+  "classification": "source_provenance_review_not_baseline_runtime_reproduction",
+  "command": "py .tmp/scrum492-revisar-fixture-historico.py",
+  "failedCase": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteServiceTests.PropietarioIntegracion_MysqlRealConservaActorRespuestaYRechazoSinFilas",
+  "observedMessage": "No fue posible validar la plantilla de radicación.",
+  "sources": [
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/PropietarioInicialRadicacionIntegrationTests.cs",
+      "baseSha": "5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe",
+      "head": "057f6f43c134d198ae832e625005f8a4e7a54eb1",
+      "baseBlobSha256": "b649b37f26aaf24baf6efa87f067dd39d246448128098c2c2aea9151f7b002f6",
+      "currentNormalizedSha256": "b649b37f26aaf24baf6efa87f067dd39d246448128098c2c2aea9151f7b002f6",
+      "sameAsBase": true
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/RegistrarRadicacionEntranteServiceTests.cs",
+      "baseSha": "5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe",
+      "head": "057f6f43c134d198ae832e625005f8a4e7a54eb1",
+      "baseBlobSha256": "521feb71a0c798803a098c66eab9f3c8b91f19b2db84c0f1466e4b8f6cb774e2",
+      "currentNormalizedSha256": "521feb71a0c798803a098c66eab9f3c8b91f19b2db84c0f1466e4b8f6cb774e2",
+      "sameAsBase": true
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/Tramite/RegistrarRadicacionEntrantePropietarioTests.cs",
+      "baseSha": "5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe",
+      "head": "057f6f43c134d198ae832e625005f8a4e7a54eb1",
+      "baseBlobSha256": "0071b320107d1d6225cd5d578287f3d1ec90d121573c57b2b960fc32a97bcca3",
+      "currentNormalizedSha256": "0071b320107d1d6225cd5d578287f3d1ec90d121573c57b2b960fc32a97bcca3",
+      "sameAsBase": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/RegistrarRadicacionEntranteService.cs",
+      "baseSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "head": "b8434f2bf700089bf608c73d8491cfa699a9bf73",
+      "baseBlobSha256": "e7c8038f11ae3403c6572fdb3f181bf20b91d5b65a9caf0918c31d604db63d51",
+      "currentNormalizedSha256": "e7c8038f11ae3403c6572fdb3f181bf20b91d5b65a9caf0918c31d604db63d51",
+      "sameAsBase": true
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/PlantillaRadicado/Errors/ErroresSeleccionPlantilla.cs",
+      "baseSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "head": "b8434f2bf700089bf608c73d8491cfa699a9bf73",
+      "baseBlobSha256": "97f77a06def0fd9cbfa48d846f289815b4fa88314e76f314fab1367502d382b3",
+      "currentNormalizedSha256": "97f77a06def0fd9cbfa48d846f289815b4fa88314e76f314fab1367502d382b3",
+      "sameAsBase": true
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistrarRadicacionEntranteRepository.cs",
+      "baseSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "head": "5cf65b1082de32dff4b77e2a9899736c778af116",
+      "baseBlobSha256": "d4cf426e955c8a7cbd75487f587ddb3fe2c93c9fb9cb08bbb1abe901d69e10cb",
+      "currentNormalizedSha256": "d4cf426e955c8a7cbd75487f587ddb3fe2c93c9fb9cb08bbb1abe901d69e10cb",
+      "sameAsBase": true
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.PredeterminadaPorDireccion.cs",
+      "baseSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "head": "5cf65b1082de32dff4b77e2a9899736c778af116",
+      "baseBlobSha256": "922058cfaef916f8a5951225e67b4d57bfdd00a25dd5cadeec9a717443c92c08",
+      "currentNormalizedSha256": "922058cfaef916f8a5951225e67b4d57bfdd00a25dd5cadeec9a717443c92c08",
+      "sameAsBase": true
+    }
+  ],
+  "allReviewedSourcesUnchangedFromBase": true,
+  "result": "historical_failure_preserved_not_reproduced",
+  "dockerExecutedByThisReview": false,
+  "fixtureChanged": false,
+  "limit": "La igualdad de fuentes no prueba ejecución aprobada del baseline ni identifica por sí sola la primera causa. Se conserva el fallo sin reparar el fixture ni convertirlo en PASS."
+}

@@ -1376,6 +1376,53 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         Assert.Equal(dataQuery.RawParameters["search"], countQuery.RawParameters["search"]);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(bool tablaCompartida)
+    {
+        var motor = new CapturingDapperCrudEngine();
+        var repo = new ConsultaPreviaRadicadoRepository(motor, ConsultaPreviaDependenciasPrueba.CrearFuente());
+        // Misma instancia: detecta contaminación de contexto entre solicitudes consecutivas.
+        foreach (var id in new[] { 67, 69 })
+        {
+            var tabla = tablaCompartida || id == 67 ? "documentos_compartidos" : "documentos_salientes";
+            var tipo = id == 67 ? "entrante" : "saliente";
+            await repo.QueryRadicadosAsync(new()
+            {
+                IdPlantilla = id, Tipo = tipo, Page = 2, PageSize = 5, AliasResuelto = "DA",
+                PlantillaResuelta = new()
+                {
+                    IdPlantilla = id, Tabla = tabla, Activa = false,
+                    Direccion = id == 67
+                        ? MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Entrante
+                        : MiApp.Models.Models.Radicacion.PlantillaRadicado.DireccionPlantillaRadicacion.Saliente
+                },
+                Sort = new() { Columna = "r.Consecutivo_Rad", Direction = "ASC" },
+                CamposPermitidos = [CampoPermitido("radicado", "r.Consecutivo_Rad")],
+                SearchFields = [CampoPermitido("radicado", "r.Consecutivo_Rad")],
+                Search = "0001", Filtros = [new() { Columna = "r.Consecutivo_Rad", Operador = "equals", Valor = "0001" }]
+            }, "DA", "492:aislamiento", default);
+            var filas = motor.Captured[^2];
+            var total = motor.Captured[^1];
+            Assert.Equal(tabla + " AS r", filas.TableName);
+            Assert.Equal(filas.TableName, total.TableName);
+            Assert.Equal(filas.SubQuery, total.SubQuery);
+            Assert.Equal(filas.RawParameters.OrderBy(p => p.Key), total.RawParameters.OrderBy(p => p.Key));
+            Assert.Equal((long)id, filas.RawParameters["idPlantilla"]);
+            Assert.Contains("r.System_Plantilla_Radicado_id_Plantilla = @idPlantilla", filas.SubQuery);
+            Assert.DoesNotContain("Tipo_radicado_plantilla", filas.SubQuery);
+            Assert.DoesNotContain("TipoRadicado", filas.SubQuery);
+            Assert.Equal(5, filas.Limit);
+            Assert.Equal(5, filas.Offset);
+            Assert.Null(total.Limit);
+            Assert.Empty(total.OrderByFields);
+        }
+        Assert.Equal(4, motor.Captured.Count);
+        Assert.Equal(67L, motor.Captured[0].RawParameters["idPlantilla"]);
+        Assert.Equal(69L, motor.Captured[2].RawParameters["idPlantilla"]);
+    }
+
     [Fact]
     public async Task EstructuraRepository_ProyectaCampoSistemaComoMetadataNullable()
     {

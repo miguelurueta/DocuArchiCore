@@ -58,11 +58,12 @@
   ],
   "controlledRegression": {
     "path": "regresion-backend-ampliada.json",
-    "sha256": "cbc0b6814ff8bd0840a23e846ecd1c7ac8877b44e657d44346c3655818aa2653",
-    "passed": 202,
+    "sha256": "6f65dd685ce3dd9141a4b22c57e3782b0e042f643887fd6445447afac88ec9ab",
+    "passed": 213,
     "failed": 0,
     "skipped": 0,
-    "includesFocal161": true
+    "includesFocal161": true,
+    "sourceSnapshot": "matriz-cobertura-controlada.json"
   },
   "priorFailedAttempt": {
     "path": "regresion-backend-ampliada-intento-01.json",
@@ -82,10 +83,6 @@
       "reason": "Falta una plantilla inactiva existente con documentos e identidad acreditada."
     },
     {
-      "case": "remaining_controlled_coverage_review",
-      "reason": "Tareas 6.3 y 6.4 requieren completar contraste de la matriz; no se aprueban por el total de pruebas."
-    },
-    {
       "case": "legacy_integration_fixture_failure",
       "reason": "Primer intento ampliado conserva un fallo real del fixture histórico; no se corrigió para forzar PASS."
     },
@@ -98,5 +95,14 @@
   "frontendExecuted": false,
   "ownHostsStoppedVerified": true,
   "integrityLimits": "Hashes iguales en los alcances especificados en cada reporte; no certifica toda la base ni ausencia de escrituras de otros usuarios.",
-  "runnerPendingListInterpretation": "La lista pendiente del runner general incluye copiar por alcance propio de esa herramienta; la evidencia independiente de copia enlazada aquí cubre únicamente la preparación de lectura descrita."
+  "runnerPendingListInterpretation": "La lista pendiente del runner general incluye copiar por alcance propio de esa herramienta; la evidencia independiente de copia enlazada aquí cubre únicamente la preparación de lectura descrita.",
+  "currentRealDataSurvey": {
+    "path": "casos-reales-pendientes-verificacion.json",
+    "sha256": "3131c72f3544697a897b779afb92b6012d3516fbd151cb8aa5dbeae5c87542d0"
+  },
+  "legacyFixtureReview": {
+    "path": "revision-fixture-historico.json",
+    "sha256": "2903d367b93e8598efb59df8427c03a08a24bcde85975fa8d1d298545dc4dcbe",
+    "baselineRuntimeReproduced": false
+  }
 }

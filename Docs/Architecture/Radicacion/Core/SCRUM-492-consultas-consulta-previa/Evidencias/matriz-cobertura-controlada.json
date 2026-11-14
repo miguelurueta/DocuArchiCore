@@ -1,0 +1,112 @@
+{
+  "issueKey": "SCRUM-492",
+  "reviewedAtUtc": "2026-11-14T23:17:33.052601+00:00",
+  "classification": "controlled_regression_and_requirement_review_not_real_e2e",
+  "regression": {
+    "path": "regresion-backend-ampliada.json",
+    "sha256": "6f65dd685ce3dd9141a4b22c57e3782b0e042f643887fd6445447afac88ec9ab",
+    "passed": 213
+  },
+  "tasks": {
+    "6.3": [
+      {
+        "clause": "Dos solicitudes consecutivas: tabla compartida y tabla distinta, ID de plantilla parametrizado sin contexto anterior",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: False)",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: True)"
+        ]
+      },
+      {
+        "clause": "Tabla histórica inactiva sin selector operativo",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Fuente_HistoricaInactivaConservaTablaEIdentidadSinSelectorOperativo",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_InactivaResueltaSeTransportaUnaVezSinIndiceDocumental"
+        ]
+      },
+      {
+        "clause": "Search/filtro/orden/página/COUNT y whitelist",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryRadicadosAsync_UsaQueryOptionsParametrosYWhitelist",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoNoPermitido_RetornaErrorCatalogado",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoFiltroRangoFecha_NormalizaHastaFinDeDia"
+        ]
+      }
+    ],
+    "6.4": [
+      {
+        "clause": "Identidad histórica inactiva y fuente acreditada",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Fuente_HistoricaInactivaConservaTablaEIdentidadSinSelectorOperativo"
+        ]
+      },
+      {
+        "clause": "Detalle directo: campos visibles y destacados",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoExiste_RetornaCamposVerticalesYDestacados",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist"
+        ]
+      },
+      {
+        "clause": "Ausencia, identidad ajena y contexto contradictorio",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoNoExiste_RetornaNotFoundCatalogado",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_IdentidadAjenaEs404SinConsultarFilas(plantilla: 11, direccion: Entrante)",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_IdentidadAjenaEs404SinConsultarFilas(plantilla: 10, direccion: Saliente)",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"documento\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"consecutivo\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"direccion\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"alias\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"tabla\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"plantilla\")",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_DosFilasNoSeleccionaUnaIdentidadArbitraria",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_AusenciaPosteriorNoReutilizaCamposDeOtraLectura"
+        ]
+      },
+      {
+        "clause": "Borde de longitud 60/61 sin ampliar ni truncar",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_LimitePublicadoNoSeAmpliaPorCapacidadInterna(longitud: 61, llamadas: 0)",
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_LimitePublicadoNoSeAmpliaPorCapacidadInterna(longitud: 60, llamadas: 1)"
+        ]
+      },
+      {
+        "clause": "Consumidor copiar compatible: contrato controlado más evidencia HTTP separada",
+        "status": "passed_controlled",
+        "cases": [
+          "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCompatible_RetornaCamposYDetectaSobrescritura"
+        ]
+      }
+    ]
+  },
+  "sourceHashes": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "sha256": "9c0ed4a72d5323132a563c21b1bfbedc9df91c60af04a79e2c13033f7e42de2d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaIdentidad492Tests.cs",
+      "sha256": "6b06beeefdcddc0723457e45649fab7ff98e5b75170b0e7884500c2c3d54bb95"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaResolucion492Tests.cs",
+      "sha256": "5499d58331b8794ca2bd48724a2c09294abd6c201bbe9cee775f319731bf0cbc"
+    }
+  ],
+  "independentRealEvidence": [
+    "aceptacion-lecturas-reales.json",
+    "aceptacion-copiar-lectura.json"
+  ],
+  "scopeLimits": [
+    "El motor y las fuentes de las pruebas nuevas son dobles controlados; no ejecutan SQL ni Docker.",
+    "La revisión del plan comprueba aislamiento/predicados, no materializa filas de dos plantillas reales que compartan tabla.",
+    "Modalidades se contrastan además contra las filas/COUNT de plantilla 67 en la evidencia real; la dirección no se infiere de modalidad.",
+    "La inactividad del caso controlado no crea un histórico real. Tareas 7.2/7.3 siguen pendientes por datos existentes."
+  ]
+}

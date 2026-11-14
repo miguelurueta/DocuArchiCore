@@ -2,7 +2,7 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-14T20:31:42.634817+00:00",
+  "reviewedAtUtc": "2026-11-14T23:17:33.099440+00:00",
   "commitSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
@@ -19,13 +19,13 @@
     },
     {
       "severity": "MAJOR",
-      "code": "CONTROLLED_COVERAGE_REVIEW_PENDING",
-      "message": "Pendiente completar contraste de matrices 6.3/6.4 y revisión global; 202 pruebas aprobadas no sustituyen todos los requisitos."
+      "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
+      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa."
     },
     {
       "severity": "MAJOR",
-      "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
-      "message": "Conservar primer intento ampliado: 387 aprobadas, 12 omitidas y un fallo de fixture histórico; conjunto explícito posterior 202/202. No reparar fixture compartido ni declarar PASS global."
+      "code": "FINAL_ARCHITECTURE_REVIEW_PENDING",
+      "message": "La matriz controlada 6.3/6.4 está acreditada; cierre global pendiente de escenarios reales y compatibilidad frontend por prompt separado."
     }
   ],
   "codeReadabilityReview": {
@@ -672,7 +672,7 @@
   },
   "documentaryEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
-    "sha256": "3197969f1e0223ff7c5be242c0b5115b9eea66aa6fd6867a38c1e6a55c462b41",
+    "sha256": "d6aecd9f51cfcc71da9ad78c28964f5219d6647d43452397112d246584394a6b",
     "status": "passed"
   },
   "e2eEvidenceFrontend": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
@@ -681,5 +681,10 @@
     "status": "reverted_prompt_only",
     "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
     "reversionEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/reversion-react.json"
+  },
+  "controlledCoverageEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/matriz-cobertura-controlada.json",
+    "sha256": "266cc07d5fee0630c41811cff846f688a07e7ecf0528d52cd5b54e008fd106d9",
+    "status": "passed"
   }
 }
