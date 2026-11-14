@@ -1,8 +1,10 @@
 # Plan atómico de SCRUM-492
 
-D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los deltas de jira-scrum-352/406 conservan sus títulos canónicos y se trazan por D-04/05/08 y RQ-04/05/08/09. S/M/L indican complejidad relativa, sin estimación temporal. Docs492 = Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/. Sólo las tareas estáticas verificadas están completas; ninguna acredita ejecución runtime.
+D-01..13 están en design.md y RQ-01..13 en specs/jira-scrum-492/spec.md. D-13/RQ-13 formalizan la ampliación autorizada de selecciones y complementan las trazas D/RQ originales de sus tareas. Los deltas de jira-scrum-352/406 conservan sus títulos canónicos y se trazan por D-04/05/08 y RQ-04/05/08/09. S/M/L indican complejidad relativa, sin estimación temporal. Docs492 = Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/. La aceptación runtime se acredita únicamente mediante sus evidencias específicas; el estado de un artefacto textual no sustituye pruebas.
 
 ## 1. Baseline y preparación
+
+Ampliación autorizada por el usuario: corregir los desplegables Tipo de Población y Tipo de Recepción dentro de SCRUM-492. Alcance: estructura/select/opciones, nombres canónicos, filtros seguros, compatibilidad de valores históricos y aceptación real. Evidencia previa a corregir: `Docs492/03-Verificacion-Selects-Reales.md` y `Docs492/Evidencias/verificacion-selects-reales.json` (9 solicitudes HTTP, 17 comprobaciones; 8 aprobadas y 9 fallidas). Las nuevas tareas permanecen pendientes y son requisito previo a publicación/cierre; la verificación del defecto no acredita su corrección.
 
 - [x] 1.1 [S] Registrar revisión focal y estado de los checkouts. Área/archivos: `refinement-source-review.json; openspec/context/multi-repo-context.md`. Origen: D-01, D-12, RQ-01, RQ-12. Verificación: 30 hashes backend/tests/runners y tres React vigentes; estado ajeno identificado sin leer/publicar secretos.
 
@@ -20,7 +22,10 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [x] 1.8 [M] Capturar contratos HTTP base sanitizados. Área/archivos: `Docs492/Evidencias/baseline-http.json; tres endpoints D-01`. Origen: D-01, D-07, D-08, RQ-01, RQ-07, RQ-08. Verificación: API completa y autenticación reales, casos de éxito/error y casing registrados sin contenido sensible ni afirmación de adopción nueva.
 
+- [x] 1.9 [M] Formalizar el contrato de los dos campos de selección en los artefactos activos. Área/archivos: `design.md; specs/jira-scrum-492/spec.md; proposal.md`. Origen: D-01, D-03, D-06, RQ-01, RQ-03, RQ-06. Verificación: documentar GRUPOSOCIAL→tipoPoblacion y MEDIORECEPCION→tipoRecepcion, Control/Opciones existentes, equals, representación de Value, equivalencias no ambiguas entre ID/texto y rechazos compatibles; mantener rutas/DTOs públicos y ausencia de reparación histórica. Completar antes de implementar 3.7 y 4.9..4.12.
+
 ## 2. Contexto interno
+
 
 - [ ] 2.1 [M] Agregar contexto documental tipado a entradas internas. Área/archivos: `../MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Origen: D-03, D-04, D-06, RQ-03, RQ-04, RQ-06. Verificación: Query/Autocomplete transportan plantilla resuelta y Detalle identidad; sin cambiar DTO/JSON públicos ni duplicar tipos de SCRUM-491.
 
@@ -38,7 +43,10 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [ ] 3.6 [M] Verificar compatibilidad de llamadores de transición. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/; constructores afectados`. Origen: D-03, D-12, RQ-03, RQ-12. Verificación: llamador previo resuelve por ID desde backend o composición incompleta falla explícitamente; ningún fallback fijo y pruebas de composición de la secuencia.
 
+- [x] 3.7 [M] Obtener opciones acreditadas por plantilla y campo desde el catálogo existente. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/; ../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaValoresCamposSeleccionPlantillaRadicadoR.cs`. Origen: D-03, D-06, D-07, RQ-03, RQ-06, RQ-07. Verificación: reutilizar la fuente ra_valores_campos_seleccion_plantilla_radicado sin catálogo paralelo, con alias autenticado y valores parametrizados; distinguir catálogo vacío de fallo técnico y conservar Cause sin convertir un fallo del proveedor en éxito vacío. Contrastar primero reutilización y composición del mecanismo existente.
+
 ## 4. Servicios y diagnóstico
+
 
 - [ ] 4.1 [M] Resolver plantilla y dirección del listado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs`. Origen: D-02, D-03, D-06, RQ-02, RQ-03, RQ-06. Verificación: una resolución por operación con alias/actor válidos, comparación de dirección y contexto tipado en el plan.
 
@@ -56,7 +64,19 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [ ] 4.7 [M] Registrar eventos correlacionados sin causa cruda. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; Detalle/; Autocomplete/; Errors/`. Origen: D-07, RQ-07. Verificación: RequestId coincide con HTTP y eventos contienen contexto seguro; fallo de logging no reemplaza causa principal.
 
+- [x] 4.9 [S] Asociar las columnas de selección a sus nombres canónicos públicos. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`. Origen: D-01, D-03, RQ-01, RQ-03. Verificación: metadata real GRUPOSOCIAL y MEDIORECEPCION publica respectivamente tipoPoblacion y tipoRecepcion, conservando NombreCampo físico, visibilidad y orden, sin renombrar columnas persistidas.
+
+- [x] 4.10 [M] Publicar los desplegables con sus opciones reales. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs; ../MiApp.DTOs/DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs (contrato existente de referencia)`. Origen: D-01, D-03, D-07, RQ-01, RQ-03, RQ-07. Verificación: los dos campos autorizados devuelven Control=select, Opciones Value/Label del catálogo y Operador=equals conforme al contrato de 1.9; no se inventan opciones ni se presenta una dependencia fallida como desplegable vacío exitoso. Preservar controles de fecha/texto/autocomplete ajenos.
+
+- [x] 4.11 [M] Admitir los filtros de selección acreditados en la whitelist compartida. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs; Query/ConsultaPreviaRadicadoQueryService.cs`. Origen: D-03, D-05, D-06, RQ-03, RQ-05, RQ-06. Verificación: los dos nombres canónicos configurados, visibles y con columna válida llegan a query; campos ocultos, desconocidos, columnas arbitrarias y selecciones sin autorización siguen rechazados. No habilitar globalmente comportamientos dinámicos desconocidos ni convertir select en autocomplete.
+
+- [x] 4.12 [M] Resolver el filtro contra representaciones históricas acreditadas sin modificar datos. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; ../MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs; ../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs`. Origen: D-03, D-06, RQ-03, RQ-06. Verificación: la opción seleccionada se relaciona únicamente con ID/texto de su propio catálogo bajo el contrato de 1.9; los predicados parametrizados de filas y COUNT son equivalentes, sin conversiones numéricas indiscriminadas, coincidencias ambiguas ni UPDATE/DDL sobre históricos.
+
 ## 5. Frontera y composición
+
+
+
+
 
 - [ ] 5.1 [M] Preservar diagnóstico en las fronteras HTTP afectadas. Área/archivos: `../DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`. Origen: D-01, D-07, RQ-01, RQ-07. Verificación: acciones query/detalle/autocomplete conservan rutas/claims/status y catch no publica ex.Message ni pierde diagnóstico; otras acciones permanecen compatibles.
 
@@ -84,7 +104,13 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [ ] 6.9 [M] Ejecutar regresiones afectadas de Radicación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/; pruebas SCRUM-491/Q01/Q04 aplicables`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: resultados y omisiones reales registrados, sin reparar fixtures compartidos ni convertir skip en PASS.
 
+- [ ] 6.10 [M] Probar estructura y autorización de los campos de selección. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-01, D-03, D-06, D-07, RQ-01, RQ-03, RQ-06, RQ-07. Verificación: observar canónicos/select/opciones/equals y rechazos de campo oculto/desconocido; probar catálogo vacío y fallido, propagación de causa y diagnóstico HTTP Production conforme a ERR, conservando controles DIGITACION y autocomplete existentes.
+
+- [x] 6.11 [M] Probar equivalencias históricas y coherencia entre filas y COUNT. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/; ConsultaPreviaRadicadoServiceTests.cs`. Origen: D-03, D-06, RQ-03, RQ-06. Verificación: cubrir valores guardados como ID/texto, equivalencia unívoca, colisión/ambigüedad, valor ajeno a catálogo y aislamiento entre plantilla/alias; filtros individuales y combinados conservan parametrización, paginación y el mismo total SQL. Identificar estas pruebas controladas como distintas de E2E real.
+
 ## 7. Aceptación real por operación
+
+
 
 - [ ] 7.1 [M] Corregir descubrimiento y oráculos de datos reales. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; consultaPreviaRadicadoDetalle.live.e2e.test.js; scrum406AutocompleteConsultaPrevia.live.e2e.test.js`. Origen: D-09, RQ-09. Verificación: selectores/oráculo independientes usan configuración/esquema acreditados; no rad_gestion fijo ni modalidad como dirección y sin ejecutar arneses de escritura.
 
@@ -98,7 +124,19 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [ ] 7.6 [S] Conservar reporte de aceptación y no mutación. Área/archivos: `Docs492/Evidencias/aceptacion-e2e.json; hashes de estado`. Origen: D-06, D-09, RQ-06, RQ-09. Verificación: cada caso identifica comando/entorno/commit/resultado y preservación de datos, sin secretos; host propio detenido y sin cierre con pendientes.
 
+- [ ] 7.7 [M] Ejecutar E2E real del desplegable Tipo de Población. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; Docs492/Evidencias/REAL-Select-Poblacion/`. Origen: D-03, D-09, RQ-03, RQ-09. Verificación: API completa Production/JWT/MySQL existente publica opciones reales de GRUPOSOCIAL y filtra una opción disponible por tipoPoblacion; filas y COUNT coinciden con SQL independiente y la evidencia distingue representaciones ID/texto disponibles sin modificar datos.
+
+- [ ] 7.8 [M] Ejecutar E2E real del desplegable Tipo de Recepción. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; Docs492/Evidencias/REAL-Select-Recepcion/`. Origen: D-03, D-09, RQ-03, RQ-09. Verificación: API completa Production/JWT/MySQL existente publica opciones reales de MEDIORECEPCION y filtra una opción disponible por tipoRecepcion; filas y COUNT coinciden con SQL independiente y la evidencia distingue representaciones ID/texto disponibles sin modificar datos.
+
+- [ ] 7.9 [M] Ejecutar la matriz real de filtros combinados y guardias conservadas. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js; Docs492/Evidencias/REAL-Select-Combinados/`. Origen: D-03, D-06, D-09, RQ-03, RQ-06, RQ-09. Verificación: ambos desplegables combinados coinciden con SQL, limpiar filtros conserva el listado y sus totales, un campo desconocido continúa rechazado y sin JWT continúa 401; conservar hashes del alcance de datos comprobado y verificar cierre del host propio.
+
+- [ ] 7.10 [M] Verificar la interacción de ambos desplegables en React con la API real corregida. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.tsx (consumidor existente); Docs492/Evidencias/REAL-Select-React/`. Origen: D-01, D-08, D-09, RQ-01, RQ-08, RQ-09. Verificación: observar en navegador que las opciones se despliegan, la selección persiste, aplicar envía el canónico/valor acordado y limpiar restaura resultados; registrar build/entorno y evidencia visible. No atribuir esta interacción a pruebas HTTP ni cambiar React dentro del alcance backend sin revisar antes el contrato.
+
 ## 8. Documentación y revisión
+
+
+
+
 
 - [ ] 8.1 [S] Redactar cambios y contratos propios. Área/archivos: `Docs492/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-01, D-08, D-10, RQ-01, RQ-08, RQ-10. Verificación: distingue comportamiento implementado, FE-03/BE-04 pendientes, compatibilidad y antecedentes históricos.
 
@@ -114,7 +152,10 @@ D-01..12 están en design.md y RQ-01..12 en specs/jira-scrum-492/spec.md. Los de
 
 - [ ] 8.7 [M] Vincular revisión arquitectónica a la unidad probada. Área/archivos: `architecture-review.json; build-manifest.json; snapshots y evidencia`. Origen: D-11, D-12, RQ-11, RQ-12. Verificación: decisiones/contratos/código/tests/compatibilidad reales revisados; pendientes bloquean publicación de implementación.
 
+- [ ] 8.8 [M] Actualizar documentación y revisión con el contrato de selección implementado. Área/archivos: `Docs492/03-Verificacion-Selects-Reales.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md; Traspaso-Implementacion.md; architecture-review.json`. Origen: D-07, D-10, D-11, RQ-07, RQ-10, RQ-11. Verificación: conservar los 9 fallos previos como baseline y enlazar nuevas evidencias por campo/representación, contratos y hashes vigentes; aplicar explícitamente AGENTS/ERR/LEG/DOC en traspasos a repos hermanos. No declarar aprobación de estos campos con la E2E anterior del listado/radicado ni cerrar con tareas de selección pendientes.
+
 ## 9. Publicación y cierre
+
 
 - [ ] 9.1 [M] Publicar implementación con medición vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-492 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: sólo después de gates y autorización aplicables, con PRs de código real, unidad propia y reporte de medición. <!-- opsxj:post-publish -->
 

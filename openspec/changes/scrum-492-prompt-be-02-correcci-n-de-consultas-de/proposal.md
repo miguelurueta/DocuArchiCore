@@ -8,6 +8,7 @@ Consulta Previa consulta rad_gestion aunque la plantilla configure otra tabla y 
 - Aplicar la misma fuente y predicados a resultados/COUNT; conservar búsqueda, whitelist, filtros, sort y paginación.
 - Contrastar identidad persistida antes del detalle, incluso sin query previo y con plantilla histórica inactiva.
 - Corregir valores distintos de autocomplete de campos manteniendo catálogo, proveedores, límites y contrato existentes.
+- Incorporar la ampliación autorizada para Tipo de Población y Tipo de Recepción: estructura select/opciones desde el catálogo existente, nombres canónicos acreditados y filtro equals compatible con IDs/textos históricos sin escribir datos.
 - Preservar causa interna y proyectar diagnóstico seguro/correlacionado en las operaciones afectadas, con pruebas HTTP Production y compatibilidad.
 - Exigir E2E real con API completa, JWT y MySQL local, contraste SQL independiente y evidencia revisable; adaptar runners que repiten el supuesto incorrecto.
 

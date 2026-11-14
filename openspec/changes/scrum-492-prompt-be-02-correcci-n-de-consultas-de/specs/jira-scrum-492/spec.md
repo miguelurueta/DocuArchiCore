@@ -4,6 +4,33 @@ Corregir Consulta Previa para consultar la fuente documental acreditada de cada 
 
 ## ADDED Requirements
 
+### Requirement: RQ-13 Campos de selección configurados y compatibles
+El sistema MUST publicar GRUPOSOCIAL como tipoPoblacion y MEDIORECEPCION como tipoRecepcion cuando sean campos visibles de selección acreditados. MUST utilizar Control=select, Operador=equals y Opciones Value/Label del catálogo existente por alias, plantilla y campo. Value MUST ser un ID positivo del catálogo como string y Label su descripción. MUST admitir el filtro de la opción y sus representaciones históricas inequívocas ID/texto sin reparar datos, conservando whitelist, parametrización, filas/COUNT equivalentes y ERR-01..08.
+
+#### Scenario: Opciones acreditadas sin duplicados semánticos
+- **WHEN** un campo visible de selección acreditado tiene opciones del catálogo de su plantilla y campo
+- **THEN** la estructura publica su canónico correcto, select, equals y una opción por descripción recortada comparada sin distinguir mayúsculas; IDs repetidos para esa descripción quedan como equivalencias internas y el menor es Value
+
+#### Scenario: Filtro de una opción con históricos ID y texto
+- **WHEN** se aplica equals con el Value publicado o una representación histórica que identifica inequívocamente esa opción
+- **THEN** filas y COUNT consideran sus strings acreditados de ID/texto con parámetros, sin conversiones numéricas indiscriminadas ni mezcla de opciones de otra plantilla/campo
+
+#### Scenario: Valores vacíos y no acreditados
+- **WHEN** la selección está vacía o se envía un valor sin correspondencia o un operador no admitido
+- **THEN** el vacío no agrega predicado y los otros casos producen validación existente sin ejecutar la lectura documental
+
+#### Scenario: Configuración ambigua o catálogo fallido
+- **WHEN** un ID o token ID/texto identifica opciones distintas o la dependencia del catálogo falla
+- **THEN** se conserva un fallo técnico seguro con causa disponible o motivo controlado; no se elige una coincidencia arbitraria ni se devuelve éxito vacío
+
+#### Scenario: Catálogo vacío y comportamiento ajeno
+- **WHEN** la lectura correcta no contiene opciones o se procesa un campo ajeno a las dos selecciones acreditadas
+- **THEN** un catálogo vacío permanece vacío sin opciones inventadas y los controles/políticas de texto, fecha y autocomplete ajenos conservan su comportamiento
+
+#### Scenario: Aceptación real de los desplegables
+- **WHEN** se prepara aceptación de la corrección de población y recepción
+- **THEN** se conservan pruebas reales por campo y combinadas con SQL independiente y datos preservados, además de evidencia propia de interacción React; los fallos previos y datos/casos no disponibles no se presentan como aprobados
+
 ### Requirement: RQ-01 Contratos de Consulta Previa conservados
 El sistema MUST conservar rutas, verbos, parámetros, autorización y contratos públicos de query, detalle y autocomplete de campos. La API MUST conservar AppResponses, sus nombres JSON efectivos y las respuestas de validación/autenticación existentes; no crear una segunda API de detalle.
 

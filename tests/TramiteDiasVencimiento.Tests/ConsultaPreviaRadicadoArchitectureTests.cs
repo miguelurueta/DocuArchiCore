@@ -140,7 +140,11 @@ public sealed class ConsultaPreviaRadicadoArchitectureTests
         Assert.Contains("IDapperCrudEngine", queryRepository, StringComparison.Ordinal);
         Assert.Contains("new QueryOptions", queryRepository, StringComparison.Ordinal);
         Assert.Contains("RawParameters", queryRepository, StringComparison.Ordinal);
-        Assert.DoesNotContain("IDbConnectionFactory", queryRepository, StringComparison.Ordinal);
+        // La fábrica conserva composición de transición; las lecturas de documentos siguen en el motor.
+        Assert.Contains("ValidarColumnasConsultaPreviaAsync", queryRepository, StringComparison.Ordinal);
+        Assert.DoesNotContain("GetOpenConnectionAsync", queryRepository, StringComparison.Ordinal);
+        Assert.DoesNotContain("BeginTransaction", queryRepository, StringComparison.Ordinal);
+        Assert.DoesNotContain("ExecuteAsync", queryRepository, StringComparison.Ordinal);
 
         Assert.Contains("IDapperCrudEngine", estructuraRepository, StringComparison.Ordinal);
         Assert.Contains("new QueryOptions", estructuraRepository, StringComparison.Ordinal);
@@ -222,6 +226,13 @@ public sealed class ConsultaPreviaRadicadoArchitectureTests
 
     private static string WorkspaceParent()
     {
+        var satelliteRoot = Environment.GetEnvironmentVariable("DOCUARCHI_TEST_SATELLITE_ROOT");
+        if (!string.IsNullOrWhiteSpace(satelliteRoot))
+        {
+            var resolved = Path.GetFullPath(satelliteRoot);
+            Assert.True(File.Exists(Path.Combine(resolved, "MiApp.Repository", "MiApp.Repository.csproj")));
+            return resolved;
+        }
         return Directory.GetParent(WorkspaceRoot())!.FullName;
     }
 
