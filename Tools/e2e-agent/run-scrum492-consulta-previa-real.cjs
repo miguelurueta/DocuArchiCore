@@ -46,6 +46,20 @@ async function main() {
     }).trim();
     return output ? output.split(/\r?\n/).map(line => line.split('\t')) : [];
   };
+  const readIntegrityBatch = statements => {
+    ensure(statements.every(sql => /^SELECT\s/i.test(sql) && !sql.includes(';')), 'READ_ONLY_SQL_REQUIRED');
+    try {
+      const output = cp.execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'src/scrum426ReadCatalog.ps1')], {
+        input: JSON.stringify(statements), encoding: 'utf8', windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'],
+        maxBuffer: 32 * 1024 * 1024, timeout: 300000,
+        env: { ...process.env, SCRUM307_MYSQL_CONNECTION_STRING: connections.DA }
+      });
+      return JSON.parse(output).map(result => result.rows);
+    } catch (error) {
+      report.oracleExportFailure = { code: ['ENOBUFS', 'ETIMEDOUT'].includes(error.code) ? error.code : 'EXPORT_FAILED', exitCode: error.status ?? null };
+      throw Error('READ_ONLY_ORACLE_EXPORT_FAILED');
+    }
+  };
   report.phase = 'discover_from_real_configuration'; save();
   const scenarios = ids.map(id => discoverConsultaPreviaScenario(rows, { idPlantilla: id, indexed: true }));
   report.scenarios = scenarios.map(s => ({ idPlantilla: s.idPlantilla, table: s.table, tipo: s.tipo, active: s.active, sqlTotal: s.totalRadicados, indexedDocumentId: s.idRadicado, source: s.source }));
@@ -55,7 +69,7 @@ async function main() {
     statements.push('SELECT * FROM ' + identifier(s.table) + ' WHERE System_Plantilla_Radicado_id_Plantilla = ' + s.idPlantilla + ' ORDER BY id_Radicado');
     statements.push('SELECT * FROM ra_registro_general_radicacion WHERE System_Plantilla_Radicado_id_Plantilla = ' + s.idPlantilla + ' ORDER BY id_Radicado_plantilla');
   }
-  const before = shared.readBatch(connections.DA, statements);
+  const before = readIntegrityBatch(statements);
   report.integrity = { scope: 'All columns/rows of selected templates and their index plus template configuration and sequences, in memory; public evidence contains only hashes.', beforeSha256: hash(before) };
   const receipt = delivery.apiCheck(root, 'SCRUM-492', path.join(apiRoot, 'DocuArchi.Api.csproj'));
   ensure(receipt.state === 'verified', 'VERIFIED_DEVELOPMENT_DELIVERY_REQUIRED');
@@ -93,7 +107,7 @@ async function main() {
       assertionCount: null, assertionCountLimit: 'One Node test aggregates multiple HTTP assertions; do not count it as one HTTP request.' });
     save(); ensure(passed, 'REAL_BACKEND_RUNNER_FAILED_' + operation.toUpperCase() + '_' + scenario.idPlantilla);
   }
-  const after = shared.readBatch(connections.DA, statements); report.integrity.afterSha256 = hash(after);
+  const after = readIntegrityBatch(statements); report.integrity.afterSha256 = hash(after);
   report.integrity.exactScopeUnchanged = hash(before) === hash(after); ensure(report.integrity.exactScopeUnchanged, 'DATA_CHANGED_DURING_READONLY_ACCEPTANCE');
   report.status = 'passed_available_real_backend_scenarios'; report.acceptanceComplete = false;
   report.pendingRealScenarios = ['inactive_template_with_documents', 'table_shared_between_templates', 'copy_detail_from_other_table_readonly'];

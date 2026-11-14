@@ -1,0 +1,39 @@
+[
+  {
+    "name": "config",
+    "status": "passed",
+    "outputBytes": 765
+  },
+  {
+    "name": "sequences",
+    "status": "passed",
+    "outputBytes": 69
+  },
+  {
+    "name": "documents67",
+    "status": "failed",
+    "exitCode": null,
+    "code": "ENOBUFS",
+    "signals": {
+      "date": false,
+      "buffer": true,
+      "unknownColumn": false,
+      "batchFailure": null
+    }
+  },
+  {
+    "name": "index67",
+    "status": "passed",
+    "outputBytes": 225785
+  },
+  {
+    "name": "documents69",
+    "status": "passed",
+    "outputBytes": 465537
+  },
+  {
+    "name": "index69",
+    "status": "passed",
+    "outputBytes": 46738
+  }
+]

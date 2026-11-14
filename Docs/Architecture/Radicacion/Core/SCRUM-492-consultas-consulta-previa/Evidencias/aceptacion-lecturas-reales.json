@@ -1,0 +1,33 @@
+{
+  "issueKey": "SCRUM-492",
+  "classification": "real_backend_http_existing_mysql_not_frontend_e2e",
+  "environment": "Production",
+  "startedAtUtc": "2026-11-14T20:02:45.411Z",
+  "phase": "discover_from_real_configuration",
+  "cases": [],
+  "documentWritesExecuted": 0,
+  "frontendExecuted": false,
+  "scenarios": [
+    {
+      "idPlantilla": 67,
+      "table": "RAD_GESTION",
+      "tipo": "entrante",
+      "active": true,
+      "sqlTotal": 947,
+      "indexedDocumentId": 1055,
+      "source": "configuracion + esquema + tabla documental + indice unico"
+    },
+    {
+      "idPlantilla": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "tipo": "saliente",
+      "active": true,
+      "sqlTotal": 436,
+      "indexedDocumentId": 381,
+      "source": "configuracion + esquema + tabla documental + indice unico"
+    }
+  ],
+  "status": "failed",
+  "error": "SCRUM485_TOOL_FAILED",
+  "launcherSha256": "8f26a26c75b42c776dd6d4dc5d76caaed0215ec61e6c410afc62c36e77f1850e"
+}
