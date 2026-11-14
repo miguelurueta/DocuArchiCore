@@ -4,7 +4,7 @@ D-01..13 están en design.md y RQ-01..13 en specs/jira-scrum-492/spec.md. D-13/R
 
 ## 1. Baseline y preparación
 
-Ampliación autorizada por el usuario: corregir los desplegables Tipo de Población y Tipo de Recepción dentro de SCRUM-492. Alcance: estructura/select/opciones, nombres canónicos, filtros seguros, compatibilidad de valores históricos y aceptación real. Evidencia previa a corregir: `Docs492/03-Verificacion-Selects-Reales.md` y `Docs492/Evidencias/verificacion-selects-reales.json` (9 solicitudes HTTP, 17 comprobaciones; 8 aprobadas y 9 fallidas). Las nuevas tareas permanecen pendientes y son requisito previo a publicación/cierre; la verificación del defecto no acredita su corrección.
+Ampliación autorizada por el usuario: corregir los desplegables Tipo de Población y Tipo de Recepción dentro de SCRUM-492. Alcance: estructura/select/opciones, nombres canónicos, filtros seguros, compatibilidad de valores históricos y aceptación real. Evidencia previa a corregir: `Docs492/03-Verificacion-Selects-Reales.md` y `Docs492/Evidencias/verificacion-selects-reales.json` (9 solicitudes HTTP, 17 comprobaciones; 8 aprobadas y 9 fallidas). El estado actual de cada tarea se indica en sus casillas; las pendientes son requisito previo a publicación/cierre. La verificación inicial del defecto no acredita por sí sola su corrección.
 
 - [x] 1.1 [S] Registrar revisión focal y estado de los checkouts. Área/archivos: `refinement-source-review.json; openspec/context/multi-repo-context.md`. Origen: D-01, D-12, RQ-01, RQ-12. Verificación: 30 hashes backend/tests/runners y tres React vigentes; estado ajeno identificado sin leer/publicar secretos.
 
@@ -27,42 +27,42 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 ## 2. Contexto interno
 
 
-- [ ] 2.1 [M] Agregar contexto documental tipado a entradas internas. Área/archivos: `../MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Origen: D-03, D-04, D-06, RQ-03, RQ-04, RQ-06. Verificación: Query/Autocomplete transportan plantilla resuelta y Detalle identidad; sin cambiar DTO/JSON públicos ni duplicar tipos de SCRUM-491.
+- [x] 2.1 [M] Agregar contexto documental tipado a entradas internas. Área/archivos: `../MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Origen: D-03, D-04, D-06, RQ-03, RQ-04, RQ-06. Verificación: Query/Autocomplete transportan plantilla resuelta y Detalle identidad; sin cambiar DTO/JSON públicos ni duplicar tipos de SCRUM-491.
 
 ## 3. Persistencia
 
-- [ ] 3.1 [M] Unificar fuente y predicados de resultados y COUNT. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: ambos QueryOptions usan la misma tabla/plantilla/search/filtros parametrizados y sólo SELECT lleva paginación/orden.
+- [x] 3.1 [M] Unificar fuente y predicados de resultados y COUNT. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs`. Origen: D-02, D-03, RQ-02, RQ-03. Verificación: ambos QueryOptions usan la misma tabla/plantilla/search/filtros parametrizados y sólo SELECT lleva paginación/orden.
 
-- [ ] 3.2 [M] Proyectar detalle desde identidad contrastada. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs`. Origen: D-04, RQ-04. Verificación: ID documental, plantilla y consecutivo delimitan la tabla real sin modalidad como dirección ni LIMIT 1 ambiguo.
+- [x] 3.2 [M] Proyectar detalle desde identidad contrastada. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs`. Origen: D-04, RQ-04. Verificación: ID documental, plantilla y consecutivo delimitan la tabla real sin modalidad como dirección ni LIMIT 1 ambiguo.
 
-- [ ] 3.3 [M] Consultar sugerencias en tabla acreditada. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs`. Origen: D-02, D-05, RQ-02, RQ-05. Verificación: conserva whitelist defensiva, distintos, orden, limite+1/HasMore sin COUNT y filtro explícito de plantilla.
+- [x] 3.3 [M] Consultar sugerencias en tabla acreditada. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs`. Origen: D-02, D-05, RQ-02, RQ-05. Verificación: conserva whitelist defensiva, distintos, orden, limite+1/HasMore sin COUNT y filtro explícito de plantilla.
 
-- [ ] 3.4 [M] Validar columnas del plan contra el esquema real. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/`. Origen: D-03, D-06, RQ-03, RQ-06. Verificación: proyección/filtros/sort incompatibles fallan controladamente y no se convierten en valores vacíos; metadata parametrizada y alcance explícito.
+- [x] 3.4 [M] Validar columnas del plan contra el esquema real. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/`. Origen: D-03, D-06, RQ-03, RQ-06. Verificación: proyección/filtros/sort incompatibles fallan controladamente y no se convierten en valores vacíos; metadata parametrizada y alcance explícito.
 
-- [ ] 3.5 [M] Transportar causa de lecturas fallidas. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/; Estructura/`. Origen: D-07, RQ-07. Verificación: Cause conocida/desconocida/no disponible queda en diagnóstico interno; no recrear excepción con ErrorMessage ni perder principal por secundarios.
+- [x] 3.5 [M] Transportar causa de lecturas fallidas. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/; Estructura/`. Origen: D-07, RQ-07. Verificación: Cause conocida/desconocida/no disponible queda en diagnóstico interno; no recrear excepción con ErrorMessage ni perder principal por secundarios.
 
-- [ ] 3.6 [M] Verificar compatibilidad de llamadores de transición. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/; constructores afectados`. Origen: D-03, D-12, RQ-03, RQ-12. Verificación: llamador previo resuelve por ID desde backend o composición incompleta falla explícitamente; ningún fallback fijo y pruebas de composición de la secuencia.
+- [x] 3.6 [M] Verificar compatibilidad de llamadores de transición. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/; Autocomplete/; constructores afectados`. Origen: D-03, D-12, RQ-03, RQ-12. Verificación: llamador previo resuelve por ID desde backend o composición incompleta falla explícitamente; ningún fallback fijo y pruebas de composición de la secuencia.
 
 - [x] 3.7 [M] Obtener opciones acreditadas por plantilla y campo desde el catálogo existente. Área/archivos: `../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Estructura/; ../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/RaValoresCamposSeleccionPlantillaRadicadoR.cs`. Origen: D-03, D-06, D-07, RQ-03, RQ-06, RQ-07. Verificación: reutilizar la fuente ra_valores_campos_seleccion_plantilla_radicado sin catálogo paralelo, con alias autenticado y valores parametrizados; distinguir catálogo vacío de fallo técnico y conservar Cause sin convertir un fallo del proveedor en éxito vacío. Contrastar primero reutilización y composición del mecanismo existente.
 
 ## 4. Servicios y diagnóstico
 
 
-- [ ] 4.1 [M] Resolver plantilla y dirección del listado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs`. Origen: D-02, D-03, D-06, RQ-02, RQ-03, RQ-06. Verificación: una resolución por operación con alias/actor válidos, comparación de dirección y contexto tipado en el plan.
+- [x] 4.1 [M] Resolver plantilla y dirección del listado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs`. Origen: D-02, D-03, D-06, RQ-02, RQ-03, RQ-06. Verificación: una resolución por operación con alias/actor válidos, comparación de dirección y contexto tipado en el plan.
 
-- [ ] 4.8 [M] Publicar sólo los campos fijos pertinentes a la dirección. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`. Origen: D-03, RQ-03. Verificación: cargoDestinatario se conserva en entrante y no se publica como fijo saliente; CARGO_REMITENTE no se renombra como destinatario y los campos dinámicos mantienen visibilidad/configuración.
+- [x] 4.8 [M] Publicar sólo los campos fijos pertinentes a la dirección. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`. Origen: D-03, RQ-03. Verificación: cargoDestinatario se conserva en entrante y no se publica como fijo saliente; CARGO_REMITENTE no se renombra como destinatario y los campos dinámicos mantienen visibilidad/configuración.
 
-- [ ] 4.2 [M] Resolver identidad antes del detalle. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs`. Origen: D-04, D-08, RQ-04, RQ-08. Verificación: detalle directo contrasta identidad/histórico y conserva campos visibles, orden y destacados.
+- [x] 4.2 [M] Resolver identidad antes del detalle. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs`. Origen: D-04, D-08, RQ-04, RQ-08. Verificación: detalle directo contrasta identidad/histórico y conserva campos visibles, orden y destacados.
 
-- [ ] 4.3 [M] Resolver contexto del autocomplete configurado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs`. Origen: D-02, D-05, D-06, RQ-02, RQ-05, RQ-06. Verificación: catálogo/validaciones conservados y ningún índice documental por sugerencia.
+- [x] 4.3 [M] Resolver contexto del autocomplete configurado. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs`. Origen: D-02, D-05, D-06, RQ-02, RQ-05, RQ-06. Verificación: catálogo/validaciones conservados y ningún índice documental por sugerencia.
 
-- [ ] 4.4 [S] Propagar contexto a proveedores existentes. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteProviders.cs`. Origen: D-05, RQ-05. Verificación: cada estrategia conserva su guardia/campo y recibe la misma tabla acreditada.
+- [x] 4.4 [S] Propagar contexto a proveedores existentes. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteProviders.cs`. Origen: D-05, RQ-05. Verificación: cada estrategia conserva su guardia/campo y recibe la misma tabla acreditada.
 
-- [ ] 4.5 [M] Adaptar fallos de resolución y dependencias. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; Detalle/; Autocomplete/; Errors/`. Origen: D-07, RQ-07. Verificación: tabla de mapeo D-07 conserva códigos/HTTP y metadata; fallo técnico de estructura no se degrada a campo no permitido.
+- [x] 4.5 [M] Adaptar fallos de resolución y dependencias. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; Detalle/; Autocomplete/; Errors/`. Origen: D-07, RQ-07. Verificación: tabla de mapeo D-07 conserva códigos/HTTP y metadata; fallo técnico de estructura no se degrada a campo no permitido.
 
-- [ ] 4.6 [M] Proyectar errores públicos seguros de estas lecturas. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs; Errors/ConsultaPreviaRadicadoErrorCatalog.cs`. Origen: D-07, RQ-07. Verificación: Code/UserMessage/message estables y Stage/Operation/TechnicalCode/TechnicalDetail seguros en Production, sin migrar acciones ajenas.
+- [x] 4.6 [M] Proyectar errores públicos seguros de estas lecturas. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs; Errors/ConsultaPreviaRadicadoErrorCatalog.cs`. Origen: D-07, RQ-07. Verificación: Code/UserMessage/message estables y Stage/Operation/TechnicalCode/TechnicalDetail seguros en Production, sin migrar acciones ajenas.
 
-- [ ] 4.7 [M] Registrar eventos correlacionados sin causa cruda. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; Detalle/; Autocomplete/; Errors/`. Origen: D-07, RQ-07. Verificación: RequestId coincide con HTTP y eventos contienen contexto seguro; fallo de logging no reemplaza causa principal.
+- [x] 4.7 [M] Registrar eventos correlacionados sin causa cruda. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Query/; Detalle/; Autocomplete/; Errors/`. Origen: D-07, RQ-07. Verificación: RequestId coincide con HTTP y eventos contienen contexto seguro; fallo de logging no reemplaza causa principal.
 
 - [x] 4.9 [S] Asociar las columnas de selección a sus nombres canónicos públicos. Área/archivos: `../MiApp.Services/Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs`. Origen: D-01, D-03, RQ-01, RQ-03. Verificación: metadata real GRUPOSOCIAL y MEDIORECEPCION publica respectivamente tipoPoblacion y tipoRecepcion, conservando NombreCampo físico, visibilidad y orden, sin renombrar columnas persistidas.
 
@@ -78,11 +78,11 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 
 
-- [ ] 5.1 [M] Preservar diagnóstico en las fronteras HTTP afectadas. Área/archivos: `../DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`. Origen: D-01, D-07, RQ-01, RQ-07. Verificación: acciones query/detalle/autocomplete conservan rutas/claims/status y catch no publica ex.Message ni pierde diagnóstico; otras acciones permanecen compatibles.
+- [x] 5.1 [M] Preservar diagnóstico en las fronteras HTTP afectadas. Área/archivos: `../DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`. Origen: D-01, D-07, RQ-01, RQ-07. Verificación: acciones query/detalle/autocomplete conservan rutas/claims/status y catch no publica ex.Message ni pierde diagnóstico; otras acciones permanecen compatibles.
 
-- [ ] 5.2 [S] Registrar dependencias en extensión modular existente. Área/archivos: `../DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-11, RQ-11. Verificación: composición real resuelve constructores/helpers sin registros individuales ni política JSON nueva en Program.cs.
+- [x] 5.2 [S] Registrar dependencias en extensión modular existente. Área/archivos: `../DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-11, RQ-11. Verificación: composición real resuelve constructores/helpers sin registros individuales ni política JSON nueva en Program.cs.
 
-- [ ] 5.3 [S] Entregar instrucciones explícitas a repos hermanos. Área/archivos: `Docs492/Traspaso-Implementacion.md`. Origen: D-10, D-11, RQ-10, RQ-11. Verificación: AGENTS/LEG/ERR/DOC, rutas, contratos, bases revisadas y evidencia pendiente presentes en cada traspaso.
+- [x] 5.3 [S] Entregar instrucciones explícitas a repos hermanos. Área/archivos: `Docs492/Traspaso-Implementacion.md`. Origen: D-10, D-11, RQ-10, RQ-11. Verificación: AGENTS/LEG/ERR/DOC, rutas, contratos, bases revisadas y evidencia pendiente presentes en cada traspaso.
 
 ## 6. Unidad y verificación controlada
 
@@ -96,9 +96,9 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 - [ ] 6.5 [M] Probar configuración y fuente del autocomplete. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoAutocompleteServiceTests.cs; ConsultaPreviaRadicadoAutocompleteControllerTests.cs`. Origen: D-05, RQ-05. Verificación: estrategias/campos/no habilitado, límites/distintos/vacío y mismo alcance al aplicar sugerencia en query.
 
-- [ ] 6.6 [M] Probar aislamiento, rangos y cancelación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/`. Origen: D-06, RQ-06. Verificación: alias/tabla cliente no alteran fuente; int/long inválidos no desbordan y cancelación respeta límites reales del motor.
+- [x] 6.6 [M] Probar aislamiento, rangos y cancelación. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/`. Origen: D-06, RQ-06. Verificación: alias/tabla cliente no alteran fuente; int/long inválidos no desbordan y cancelación respeta límites reales del motor.
 
-- [ ] 6.7 [M] Probar ERR en HTTP serializado Production. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/; host controlado de errores`. Origen: D-07, RQ-07. Verificación: matriz de causa conocida/desconocida/sin excepción/secundaria, sanitización antes de truncar y correlación con logs; host controlado identificado como tal.
+- [x] 6.7 [M] Probar ERR en HTTP serializado Production. Área/archivos: `tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/; host controlado de errores`. Origen: D-07, RQ-07. Verificación: matriz de causa conocida/desconocida/sin excepción/secundaria, sanitización antes de truncar y correlación con logs; host controlado identificado como tal.
 
 - [ ] 6.8 [M] Probar composición y contratos compatibles. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoArchitectureTests.cs; Radicacion/ConsultaPrevia/`. Origen: D-01, D-08, D-11, RQ-01, RQ-08, RQ-11. Verificación: DI real, JSON PascalCase y códigos/HTTP frente a baseline; no cambios globales ni segunda API de detalle.
 
@@ -138,21 +138,21 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 
 
 
-- [ ] 8.1 [S] Redactar cambios y contratos propios. Área/archivos: `Docs492/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-01, D-08, D-10, RQ-01, RQ-08, RQ-10. Verificación: distingue comportamiento implementado, FE-03/BE-04 pendientes, compatibilidad y antecedentes históricos.
+- [x] 8.1 [S] Redactar cambios y contratos propios. Área/archivos: `Docs492/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-01, D-08, D-10, RQ-01, RQ-08, RQ-10. Verificación: distingue comportamiento implementado, FE-03/BE-04 pendientes, compatibilidad y antecedentes históricos.
 
-- [ ] 8.2 [M] Construir inventario y casos desde símbolos reales. Área/archivos: `Docs492/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-10, RQ-10. Verificación: firmas/propietarios/DTOs/autorización/validaciones/casos corresponden a fuentes actuales, sin firmas inventadas.
+- [x] 8.2 [M] Construir inventario y casos desde símbolos reales. Área/archivos: `Docs492/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-10, RQ-10. Verificación: firmas/propietarios/DTOs/autorización/validaciones/casos corresponden a fuentes actuales, sin firmas inventadas.
 
-- [ ] 8.3 [M] Construir los cuatro diagramas canónicos. Área/archivos: `Docs492/Diagramas/; documentation-local.json; local-documentation.json`. Origen: D-10, RQ-10. Verificación: casos/secuencia/estados/clases usan símbolos reales code_/external_/concept_ y alcance/exclusiones explícitos.
+- [x] 8.3 [M] Construir los cuatro diagramas canónicos. Área/archivos: `Docs492/Diagramas/; documentation-local.json; local-documentation.json`. Origen: D-10, RQ-10. Verificación: casos/secuencia/estados/clases usan símbolos reales code_/external_/concept_ y alcance/exclusiones explícitos.
 
-- [ ] 8.4 [M] Validar documentación local vigente. Área/archivos: `Docs492/documentation-local.json; Docs492/Evidencias/validacion-documental.json`. Origen: D-10, RQ-10. Verificación: DOC-01..08 sin pendientes y hashes vigentes; sin jobs CI nuevos ni atribuir prueba funcional al chequeo estructural.
+- [x] 8.4 [M] Validar documentación local vigente. Área/archivos: `Docs492/documentation-local.json; Docs492/Evidencias/validacion-documental.json`. Origen: D-10, RQ-10. Verificación: DOC-01..08 sin pendientes y hashes vigentes; sin jobs CI nuevos ni atribuir prueba funcional al chequeo estructural.
 
-- [ ] 8.5 [M] Revisar legibilidad semántica por miembro. Área/archivos: `architecture-review.json.codeReadabilityReview; request LEG y validador Verify`. Origen: D-10, RQ-10. Verificación: nombres españoles/XML reales, excepciones por miembro justificadas y sourceHash actual de métodos/interfaces/constructores afectados.
+- [x] 8.5 [M] Revisar legibilidad semántica por miembro. Área/archivos: `architecture-review.json.codeReadabilityReview; request LEG y validador Verify`. Origen: D-10, RQ-10. Verificación: nombres españoles/XML reales, excepciones por miembro justificadas y sourceHash actual de métodos/interfaces/constructores afectados.
 
-- [ ] 8.6 [M] Registrar cumplimiento observado de ERR-01 a ERR-08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-07, RQ-07. Verificación: scope existing_api_errors y ocho requisitos con código/prueba/resultado/comando/commit/hash vigentes; ninguna aprobación textual sustituye ejecución.
+- [x] 8.6 [M] Registrar cumplimiento observado de ERR-01 a ERR-08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-07, RQ-07. Verificación: scope existing_api_errors y ocho requisitos con código/prueba/resultado/comando/commit/hash vigentes; ninguna aprobación textual sustituye ejecución.
 
 - [ ] 8.7 [M] Vincular revisión arquitectónica a la unidad probada. Área/archivos: `architecture-review.json; build-manifest.json; snapshots y evidencia`. Origen: D-11, D-12, RQ-11, RQ-12. Verificación: decisiones/contratos/código/tests/compatibilidad reales revisados; pendientes bloquean publicación de implementación.
 
-- [ ] 8.8 [M] Actualizar documentación y revisión con el contrato de selección implementado. Área/archivos: `Docs492/03-Verificacion-Selects-Reales.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md; Traspaso-Implementacion.md; architecture-review.json`. Origen: D-07, D-10, D-11, RQ-07, RQ-10, RQ-11. Verificación: conservar los 9 fallos previos como baseline y enlazar nuevas evidencias por campo/representación, contratos y hashes vigentes; aplicar explícitamente AGENTS/ERR/LEG/DOC en traspasos a repos hermanos. No declarar aprobación de estos campos con la E2E anterior del listado/radicado ni cerrar con tareas de selección pendientes.
+- [x] 8.8 [M] Actualizar documentación y revisión con el contrato de selección implementado. Área/archivos: `Docs492/03-Verificacion-Selects-Reales.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md; Traspaso-Implementacion.md; architecture-review.json`. Origen: D-07, D-10, D-11, RQ-07, RQ-10, RQ-11. Verificación: conservar los 9 fallos previos como baseline y enlazar nuevas evidencias por campo/representación, contratos y hashes vigentes; aplicar explícitamente AGENTS/ERR/LEG/DOC en traspasos a repos hermanos. No declarar aprobación de estos campos con la E2E anterior del listado/radicado ni cerrar con tareas de selección pendientes.
 
 ## 9. Publicación y cierre
 

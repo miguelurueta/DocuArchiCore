@@ -30,7 +30,7 @@ La cancelación se observa entre etapas y antes/después del motor legado; ese m
 | DocuArchi.Api | `f28104d1aad85c16c26510e7b0dc9838cd140843` |
 | DocuArchiCore | `7e3d3a37578cb2b1e4e2fd1e9e114a7e5c096414` |
 
-DTOs y Abstractions no tienen cambio funcional. El checkpoint development compiló la solución de los siete repositorios. Las [104 pruebas focales controladas](Evidencias/regresion-controlada.json) pasaron; no se presentan como E2E real. La aceptación con API/JWT/MySQL existentes se registra aparte, conservando intentos fallidos y datos faltantes. Las revisiones semántica LEG, documental DOC y ERR HTTP Production permanecen pendientes de completar antes de publicación.
+DTOs y Abstractions no tienen cambio funcional. El checkpoint development compiló la solución de los siete repositorios. Las [104 pruebas focales controladas](Evidencias/regresion-controlada.json) pasaron; no se presentan como E2E real. La aceptación con API/JWT/MySQL existentes se registra aparte, conservando intentos fallidos y datos faltantes. La revisión semántica LEG y la matriz ERR HTTP Production se actualizaron en esta carpeta; la documentación y revisión global aún requieren cierre. Esta tabla conserva el snapshot inicial; la unidad actual y la evidencia ampliada se identifican en 07-Resultados-Seleccion.md y los reportes de revisión.
 
 ## Alcance excluido
 

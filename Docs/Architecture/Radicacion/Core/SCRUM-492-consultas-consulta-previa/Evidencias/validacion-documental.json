@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-14T16:19:57.451Z",
+  "fingerprint": "995fbc87e8e2ce1258470b8e3c0c062e33f8693e45f472976b26d713ff9a0c6f",
+  "sourceDigest": "0686cf91bbb646f039f9517861c7c086d0a35497420a502d3a0b090c3bd4c743",
+  "cached": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-492-consultas-consulta-previa\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Models",
+      "head": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "head": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "head": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "head": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545"
+    }
+  ],
+  "exclusions": [],
+  "symbols": 693,
+  "diagrams": 4,
+  "useCases": 5,
+  "findings": [],
+  "pending": [],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Models",
+      "sources": [
+        "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+        "Models/Radicacion/ConsultaPrevia/SeleccionConsultaPreviaModels.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sources": [
+        "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "sources": [
+        "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs",
+        "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+        "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+        "Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs",
+        "Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs",
+        "Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs",
+        "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sources": [
+        "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+        "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sources": [
+        "DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs",
+        "DTOs/UI/MuiTable/DynamicUiTableDtos.cs",
+        "DTOs/Utilidades/AppResponses.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "fullLocalReport": {
+    "path": ".tmp/scrum492-documentacion-validacion.json",
+    "sha256": "b2975ee89fb2acc9b9fc66ca57f55ff600464865e406745bce919185029cb223"
+  },
+  "commandActuallyExecuted": "py .tmp/scrum492-validar-documentacion.py validate",
+  "expandedCommand": "node Tools/documentation-tests/validate-local.mjs --config Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/documentation-local.json --repo-map .tmp/scrum492-repo-map.json --report .tmp/scrum492-documentacion-validacion.json --refresh"
+}

@@ -40,7 +40,7 @@ namespace TramiteDiasVencimiento.Tests;
 public sealed class ConsultaPreviaSeleccionHttpProduction492Tests
 {
     public static IEnumerable<object[]> Casos =>
-        from operation in new[] { "estructura", "query", "autocomplete" }
+        from operation in new[] { "estructura", "query", "autocomplete", "detalle" }
         from cause in new[] { "timeout", "proveedor", "desconocida", "no_disponible" }
         from logFailure in new[] { false, true }
         select new object[] { operation, cause, logFailure };
@@ -86,7 +86,6 @@ public sealed class ConsultaPreviaSeleccionHttpProduction492Tests
         builder.Services.AddSingleton(engine.Object);builder.Services.AddSingleton(metadata.Object);
         builder.Services.AddScoped<ICatalogoSeleccionConsultaPreviaRepository>(_ => new CatalogoObservado(new CatalogoSeleccionConsultaPreviaRepository(engine.Object), captures));
         builder.Services.AddSingleton(Mock.Of<IConsultaPreviaRadicadoActionService>());
-        builder.Services.AddSingleton(Mock.Of<IConsultaPreviaRadicadoDetalleService>());
         var claims = new Mock<IClaimValidationService>();
         claims.Setup(c => c.ValidateClaim<string>("defaulalias")).Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
         claims.Setup(c => c.ValidateClaim<string>("usuarioid")).Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "5" });
@@ -103,12 +102,14 @@ public sealed class ConsultaPreviaSeleccionHttpProduction492Tests
         {
             "estructura" => await http.GetAsync("/api/radicacion/consulta-previa/plantillas/10/estructura?tipo=entrante"),
             "autocomplete" => await http.PostAsJsonAsync("/api/radicacion/consulta-previa/plantillas/10/campos/radicado/autocomplete", new { Tipo = "entrante", Texto = "AB", Limite = 3 }),
+            "detalle" => await http.GetAsync("/api/radicacion/consulta-previa/RAD-492/detalle?idPlantilla=10&tipo=entrante"),
             _ => await http.PostAsJsonAsync("/api/radicacion/consulta-previa/query", new { IdPlantilla = 10, Tipo = "entrante", Page = 1, PageSize = 25, Filtros = Array.Empty<object>() })
         };
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
         var body = await response.Content.ReadAsStringAsync();using var json = JsonDocument.Parse(body);var root = json.RootElement;
         var code = operation switch { "query" => ConsultaPreviaRadicadoErrorCatalog.QueryRepositoryError,
-            "autocomplete" => ConsultaPreviaRadicadoErrorCatalog.AutocompleteRepositoryError, _ => ConsultaPreviaRadicadoErrorCatalog.RepositoryError };
+            "autocomplete" => ConsultaPreviaRadicadoErrorCatalog.AutocompleteRepositoryError,
+            "detalle" => ConsultaPreviaRadicadoErrorCatalog.DetalleRepositoryError, _ => ConsultaPreviaRadicadoErrorCatalog.RepositoryError };
         var descriptor = ConsultaPreviaRadicadoErrorCatalog.Get(code);
         Assert.False(root.GetProperty("success").GetBoolean());Assert.Equal(JsonValueKind.Null, root.GetProperty("data").ValueKind);
         Assert.Equal(code, root.GetProperty("errors")[0].GetProperty("Code").GetString());

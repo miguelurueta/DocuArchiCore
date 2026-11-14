@@ -1,6 +1,6 @@
 {
   "exitCode": 0,
-  "results": ".tmp\\scrum492-pruebas\\20261114T125800Z",
+  "results": ".tmp\\scrum492-pruebas\\20261114T155833Z",
   "command": [
     "dotnet",
     "test",
@@ -15,13 +15,13 @@
     "--logger",
     "trx;LogFileName=resultados.trx",
     "--results-directory",
-    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-pruebas\\20261114T125800Z"
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-pruebas\\20261114T155833Z"
   ],
   "classification": "controlled_tests_not_real_api_e2e",
   "counters": {
-    "total": "153",
-    "executed": "153",
-    "passed": "153",
+    "total": "161",
+    "executed": "161",
+    "passed": "161",
     "failed": "0",
     "error": "0",
     "timeout": "0",
@@ -37,8 +37,9 @@
     "pending": "0"
   },
   "failures": [],
-  "recordedAtUtc": "2026-11-14T13:00:23.216110+00:00",
+  "recordedAtUtc": "2026-11-14T16:04:53.646095+00:00",
   "realApiE2E": false,
+  "trxSha256": "1526b47a516f56b5b02e6f54c488a502327c6f1cb7046ebca758a892e87b255f",
   "sourceInventory": [
     {
       "repo": "MiApp.Models",
@@ -88,7 +89,7 @@
     {
       "repo": "DocuArchi.Api",
       "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
-      "sha256": "1c6a19f650b9f6b280fae2922a7c55120d8d74aedc4375b629f438a571ece4db"
+      "sha256": "1969a8789fa9cd8b61c2254c2e52f673387c9dd927009b38e792a3dd65357f2a"
     },
     {
       "repo": "DocuArchi.Api",
@@ -121,5 +122,19 @@
       "sha256": "126d6345d5ef192dbfa085acdfae836a137b56449ec1519169e67e43687bcdd4"
     }
   ],
-  "limit": "Pruebas controladas de selección y regresión; la aceptación HTTP real del código corregido, la matriz ERR Production y la interacción React se registran aparte."
+  "testSourceInventory": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaResolucion492Tests.cs",
+      "sha256": "5499d58331b8794ca2bd48724a2c09294abd6c201bbe9cee775f319731bf0cbc"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccion492Tests.cs",
+      "sha256": "ea4b8b45ac3d43539f0253b8ff7941b47c047fd60a3ca74bef9ef7d05150605d"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+      "sha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6"
+    }
+  ],
+  "limit": "Regresión controlada; la aceptación real de API (23/33), la interacción React pendiente y la revisión documental tienen evidencia separada. No acredita escenarios reales inexistentes ni cierre."
 }

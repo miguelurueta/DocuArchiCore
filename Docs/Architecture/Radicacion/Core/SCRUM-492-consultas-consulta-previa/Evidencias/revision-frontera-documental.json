@@ -1,0 +1,24 @@
+{
+  "scope": "documentary_boundary_review_not_functional_acceptance",
+  "reviewedAtUtc": "2026-11-14T16:11:14.400497+00:00",
+  "sourceDigest": "0686cf91bbb646f039f9517861c7c086d0a35497420a502d3a0b090c3bd4c743",
+  "symbols": 693,
+  "diagrams": 4,
+  "useCases": 5,
+  "endpoints": 7,
+  "globalAuthorizationAndSerializationSource": {
+    "path": "DocuArchi.Api/Program.cs",
+    "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb",
+    "observed": [
+      "JWT Bearer existente y UseAuthentication/UseAuthorization",
+      "AddAuthorization sin política nueva por SCRUM-492",
+      "AddControllers PropertyNamingPolicy=null, sin nuevo InvalidModelStateResponseFactory en Program"
+    ]
+  },
+  "scopeLimits": [
+    "Sólo archivos exactos de documentation-local.json: 19 fuentes de cinco repositorios; no cobertura global de los repositorios.",
+    "Miembros intactos de archivos compartidos y DTOs existentes incluidos por integridad del inventario, sin renombrarlos ni atribuirles cambios nuevos.",
+    "Copiar/anexar/relacionar documentados como frontera intacta; ERR nuevo limitado a cuatro lecturas.",
+    "DOC no aprueba UI ni crea evidencia de casos reales inexistentes. Architecture-review permanece pending."
+  ]
+}
