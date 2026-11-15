@@ -1,0 +1,34 @@
+{
+  "recordedAtUtc": "2026-11-15T18:51:46.217051+00:00",
+  "failedRun": 43747984211,
+  "failedAttempt": 2,
+  "failedJob": 132917208019,
+  "failure": "OPSXJ_MULTIREPO_MANIFEST_SNAPSHOT_KIND_INVALID",
+  "previousKind": "reviewed_functional_source_before_final_manifest",
+  "correctedKind": "functional_commit",
+  "contractValidation": {
+    "status": "PASS",
+    "command": "validate",
+    "manifestPath": "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/build-manifest.json",
+    "repositoryCount": 7,
+    "coordinatorSha": "87b907cb59c57b84b51e87c96e585a28891db716",
+    "manifestDigest": "sha256:11d3f90cc4785b9403706e1effc48f42638716f5685cbd26ec56d3868d1daf2e",
+    "remoteVerification": false
+  },
+  "commandExecuted": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "Tools/jira-open/multirepo-manifest.ps1",
+    "-Command",
+    "validate",
+    "-ManifestPath",
+    "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/build-manifest.json",
+    "-Output",
+    "json"
+  ],
+  "productionSourceChanged": false,
+  "limits": "The failed remote run remains failed. Contract PASS is not a successful reconstruction, CI gate or fresh E2E."
+}
