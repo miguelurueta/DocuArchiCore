@@ -1,0 +1,153 @@
+{
+  "issueKey": "SCRUM-492",
+  "classification": "readonly_existing_local_candidate_search_not_http_e2e",
+  "startedAtUtc": "2026-11-15T14:09:33.519Z",
+  "phase": "complete",
+  "schemas": [
+    {
+      "schemaSha256": "30eca1d3eb51380f7912d453dc477e7cda45591440dbb8297ab24e401a3bf388",
+      "currentApiDatabase": true,
+      "templates": [
+        {
+          "id": 74,
+          "table": "RAD_LIQUIDACION",
+          "configuredType": "RADICACION ENTRANTE",
+          "direction": "entrante",
+          "active": false,
+          "missingCore": [],
+          "physicalRows": 0,
+          "ownRows": 0,
+          "indexRows": 0,
+          "status": "no_existing_documents"
+        },
+        {
+          "id": 75,
+          "table": "RAD_COMPRAS",
+          "configuredType": "RADICACION ENTRANTE",
+          "direction": "entrante",
+          "active": false,
+          "missingCore": [],
+          "physicalRows": 0,
+          "ownRows": 0,
+          "indexRows": 0,
+          "status": "no_existing_documents"
+        },
+        {
+          "id": 76,
+          "table": "RAD_COMPRASSALIENTE",
+          "configuredType": "RADICACION SALIENTE",
+          "direction": "saliente",
+          "active": false,
+          "missingCore": [],
+          "physicalRows": 0,
+          "ownRows": 0,
+          "indexRows": 0,
+          "status": "no_existing_documents"
+        },
+        {
+          "id": 82,
+          "table": "RAD_PRUEBA",
+          "configuredType": "RADICACION SALIENTE",
+          "direction": "saliente",
+          "active": false,
+          "missingCore": [],
+          "physicalRows": 0,
+          "ownRows": 0,
+          "indexRows": 0,
+          "status": "no_existing_documents"
+        }
+      ],
+      "candidates": 0,
+      "totalConfigurations": 6,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 4,
+      "status": "scanned"
+    },
+    {
+      "schemaSha256": "78e7f341a9cf41b6e0add1fa00949a4360c10af8950b27a254cdc070b01ce38d",
+      "currentApiDatabase": false,
+      "templates": [],
+      "candidates": 0,
+      "totalConfigurations": 2,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 0,
+      "status": "scanned"
+    },
+    {
+      "schemaSha256": "79868546857361076fc772ff47c0a12aa9bf2254dd69c2995d5a6e2820c34065",
+      "currentApiDatabase": false,
+      "templates": [],
+      "candidates": 0,
+      "totalConfigurations": 2,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 0,
+      "status": "scanned"
+    },
+    {
+      "schemaSha256": "0c1e333a74c8a8296350c013e9ac32f64547c1afa9e88a0b69794f7d89e5fde2",
+      "currentApiDatabase": false,
+      "templates": [],
+      "candidates": 0,
+      "totalConfigurations": 2,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 0,
+      "status": "scanned"
+    },
+    {
+      "schemaSha256": "fad5f916992a25b0d0695c8f9d2f85a5ca480230f78bdad37fc2ceb55211b38a",
+      "currentApiDatabase": false,
+      "templates": [],
+      "candidates": 0,
+      "totalConfigurations": 2,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 0,
+      "status": "scanned"
+    },
+    {
+      "schemaSha256": "332de6e041764df30cd8cbb5d8490e6e9c186c40924dea7e4a3c24efb530c57b",
+      "currentApiDatabase": false,
+      "templates": [],
+      "candidates": 0,
+      "totalConfigurations": 2,
+      "activeConfigurationCount": 2,
+      "inactiveConfigurationCount": 0,
+      "status": "scanned"
+    }
+  ],
+  "candidates": [],
+  "documentWritesExecuted": 0,
+  "configurationWritesExecuted": 0,
+  "apiRequestsExecuted": 0,
+  "dockerExecuted": false,
+  "currentSchemaSha256": "30eca1d3eb51380f7912d453dc477e7cda45591440dbb8297ab24e401a3bf388",
+  "accessibleDocumentalSchemas": 6,
+  "syntheticSchemasExcluded": 0,
+  "status": "no_valid_candidate_in_accessible_existing_documental_databases",
+  "finishedAtUtc": "2026-11-15T14:13:23.193Z",
+  "queriesSha256": "40211ea6da6896a67ba440f8b2b9d84a3fd17c801256f6a7dd0c383d609553b6",
+  "queryCount": 26,
+  "command": "node .tmp/scrum492-buscar-historico.cjs",
+  "launcherSha256": "766e1bb188664826ca2f07a55b888e6f9c04d161c44f8b361bc582c7612688ae",
+  "limits": [
+    "Sólo servidor MySQL local de la conexión DA existente; bases documentales accesibles con configuración e índice.",
+    "Se excluyeron esquemas identificados como fixtures/sintéticos; no se crearon datos ni se cambió el estado de plantillas.",
+    "Es descubrimiento de candidato, no prueba HTTP aprobada. Se preservan los reportes anteriores."
+  ],
+  "rawRunnerReport": {
+    "path": ".tmp/scrum492-busqueda-historico-salida-original.json",
+    "sha256": "88384299add3f1f504abadf45d3458f2b47a2629c7064ece54fd093dc224dc4c",
+    "metadataCorrection": "launcherSha256 calculado sobre bytes del archivo; resultados de consulta intactos."
+  },
+  "summary": {
+    "schemasScanned": 6,
+    "configurationsObserved": 16,
+    "inactiveConfigurationsObserved": 4,
+    "validCandidates": 0,
+    "inactiveIds": [
+      74,
+      75,
+      76,
+      82
+    ]
+  }
+}

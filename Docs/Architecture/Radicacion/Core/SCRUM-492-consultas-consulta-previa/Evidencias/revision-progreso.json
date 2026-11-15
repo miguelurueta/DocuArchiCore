@@ -1,5 +1,5 @@
 {
-  "recordedAtUtc": "2026-11-15T13:57:20.654356+00:00",
+  "recordedAtUtc": "2026-11-15T14:15:32.593772+00:00",
   "completedTasks": 59,
   "totalTasks": 63,
   "documentaryStatus": "passed",
@@ -9,7 +9,7 @@
     {
       "severity": "MAJOR",
       "code": "REAL_DATA_CASES_PENDING",
-      "message": "Falta el caso real de histórico inactivo con documentos existentes. Tabla compartida no aplica al dominio: cada configuración tiene su propia tabla, según el usuario."
+      "message": "Histórico inactivo pendiente de datos reales. Búsqueda de sólo lectura ampliada a seis bases documentales locales: 16 configuraciones; cuatro inactivas (74,75,76,82), todas sin documentos ni referencias. Tabla compartida no aplica al dominio."
     },
     {
       "severity": "INFO",
@@ -28,5 +28,6 @@
     }
   ],
   "backendEvidence": "aceptacion-e2e.json",
-  "frontendScope": "reverted_prompt_FE06_only"
+  "frontendScope": "reverted_prompt_FE06_only",
+  "inactiveCandidateSearch": "busqueda-candidato-historico.json"
 }

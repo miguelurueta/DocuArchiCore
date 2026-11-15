@@ -10,7 +10,7 @@
     {
       "severity": "MAJOR",
       "code": "REAL_DATA_CASES_PENDING",
-      "message": "Falta el caso real de histórico inactivo con documentos existentes. Tabla compartida no aplica al dominio: cada configuración tiene su propia tabla, según el usuario."
+      "message": "Histórico inactivo pendiente de datos reales. Búsqueda de sólo lectura ampliada a seis bases documentales locales: 16 configuraciones; cuatro inactivas (74,75,76,82), todas sin documentos ni referencias. Tabla compartida no aplica al dominio."
     },
     {
       "severity": "INFO",
@@ -697,5 +697,10 @@
   "applicabilityEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/no-aplica-tabla-compartida.json",
     "sha256": "9f593d7104466881b5e934de79b6efbb67af43e4f166c3c706ad6db5a0099d11"
+  },
+  "candidateSearchEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/busqueda-candidato-historico.json",
+    "sha256": "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99",
+    "result": "no_candidate_found_not_e2e_pass"
   }
 }

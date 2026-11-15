@@ -76,7 +76,7 @@
   "pending": [
     {
       "case": "inactive_template_with_documents",
-      "reason": "Falta una plantilla inactiva existente con documentos e identidad acreditada."
+      "reason": "Búsqueda ampliada a seis bases locales, 16 configuraciones: las únicas cuatro inactivas tienen cero filas y cero referencias de índice; no se encontró candidato válido."
     }
   ],
   "documentWritesExecuted": 0,
@@ -115,5 +115,10 @@
       "executed": false,
       "passed": false
     }
-  ]
+  ],
+  "inactiveCandidateSearch": {
+    "path": "busqueda-candidato-historico.json",
+    "sha256": "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99",
+    "apiRequestsExecuted": 0
+  }
 }
