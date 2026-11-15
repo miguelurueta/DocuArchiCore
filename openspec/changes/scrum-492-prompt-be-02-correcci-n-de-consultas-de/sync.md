@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-492`) to decide exact
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | contexto documental interno aditivo en modelos ConsultaPrevia | pending | n/a | pending | todo |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/143 | pending | in_review |
 
 ## Operating Rule
 
