@@ -49,9 +49,11 @@ La consulta MUST usar exclusivamente la tabla configurada y acreditada para la p
 - **WHEN** la plantilla configura una tabla documental permitida distinta de rad_gestion
 - **THEN** query, detalle y valores distintos consultan esa fuente sin fallback a rad_gestion ni a la plantilla predeterminada
 
-#### Scenario: Tabla compartida
-- **WHEN** dos plantillas comparten una tabla documental
-- **THEN** cada consulta queda restringida al ID de la plantilla solicitada y no mezcla sus documentos
+#### Scenario: Tabla propia por configuración
+- **WHEN** se consulta una plantilla válida con su propia tabla documental configurada
+- **THEN** se utiliza esa tabla y se conserva el filtro parametrizado por ID de plantilla, sin seleccionar la tabla de otra configuración
+
+Aclaración del usuario: cada configuración tiene su propia tabla. La E2E hipotética de dos plantillas compartiendo tabla no aplica a SCRUM-492; no se registra como ejecutada ni aprobada y no requiere crear esa configuración.
 
 #### Scenario: Modalidades de una dirección
 - **WHEN** existen Nuevo, Anexo y Relacionado de la misma dirección acreditada

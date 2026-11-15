@@ -75,10 +75,6 @@
   },
   "pending": [
     {
-      "case": "table_shared_between_templates",
-      "reason": "Faltan dos plantillas existentes con documentos que compartan tabla."
-    },
-    {
       "case": "inactive_template_with_documents",
       "reason": "Falta una plantilla inactiva existente con documentos e identidad acreditada."
     }
@@ -109,6 +105,15 @@
       "status": "warning_preserved_outside_changed_read_operations",
       "evidence": "revision-fixture-historico.json",
       "runtimeBaselineReproduced": false
+    }
+  ],
+  "notApplicableCases": [
+    {
+      "case": "table_shared_between_templates",
+      "evidence": "no-aplica-tabla-compartida.json",
+      "reason": "Cada configuración tiene su propia tabla, confirmado por el usuario.",
+      "executed": false,
+      "passed": false
     }
   ]
 }

@@ -32,7 +32,7 @@ RQ-01. Mantener POST /api/radicacion/consulta-previa/query, GET /api/radicacion/
 
 ### D-02 — Tabla explícita y dirección acreditada
 
-RQ-02. Servicios Query y Autocomplete invocarán ResolverTablaPlantillaRadicacionAsync de SCRUM-491 con ID explícito y contexto autenticado, una vez por operación. Comparar Direccion devuelta con tipo normalizado antes de leer documentos. La combinación ID de plantilla + configuración de dirección delimita también tablas compartidas: retirar el predicado de modalidad, sin sustituirlo por TipoRadicado. Plantillas históricas inactivas válidas continúan consultables; no invocar selección operativa/default. Alternativa descartada: deducir dirección del primer documento o pedir nombre de tabla al cliente.
+RQ-02. Servicios Query y Autocomplete invocarán ResolverTablaPlantillaRadicacionAsync de SCRUM-491 con ID explícito y contexto autenticado, una vez por operación. Comparar Direccion devuelta con tipo normalizado antes de leer documentos. Cada configuración tiene su propia tabla, según aclaración expresa del usuario. Conservar el ID de plantilla parametrizado como defensa y retirar el predicado de modalidad, sin sustituirlo por TipoRadicado. Plantillas históricas inactivas válidas continúan consultables; no invocar selección operativa/default. Alternativa descartada: deducir dirección del primer documento o pedir nombre de tabla al cliente.
 
 ### D-03 — Resultados y COUNT con la misma resolución
 
@@ -74,7 +74,7 @@ RQ-09. Inventario local ejecutado: ocho runners candidatos; evidencia propia inv
 
 E2E con API completa Production, JWT/login real, MySQL local y datos existentes autorizados, sin Docker ni mocks como sustituto. Antes del host gestionado ejecutar checkpoint development vigente. No reutilizar el proceso del usuario detenido ni arrancar una instancia IIS; usar host propio identificado y detenerlo al finalizar. Ejecutar prueba por prueba con resultado sanitizado revisable, identificando commits y hashes de estado antes/después. No publicar JWT, conexión, datos personales, SQL sensible o dumps en evidencia.
 
-Matriz: tablas distintas y compartidas con filtro de plantilla, dirección/configuración, Nuevo/Anexo/Relacionado de la misma dirección, búsqueda/filtros/sort/paginación/totales, detalle directo e histórico inactivo, campo configurado/no habilitado, respuestas vacías/negativas/autenticación y recuperación del detalle desde copiar. Casos de proveedor/ambigüedad/configuración inválida podrán inducirse en pruebas controladas o fixtures aislados autorizados, sin alterar datos compartidos; se distinguen de E2E con datos existentes. Si faltan datos reales para un escenario obligatorio, registrar el impedimento y no cerrar ni marcar PASS. No ejecutar arneses de acciones de escritura por defecto.
+Matriz: tablas propias de cada configuración con filtro de plantilla, dirección/configuración, Nuevo/Anexo/Relacionado de la misma dirección, búsqueda/filtros/sort/paginación/totales, detalle directo e histórico inactivo, campo configurado/no habilitado, respuestas vacías/negativas/autenticación y recuperación del detalle desde copiar. Casos de proveedor/ambigüedad/configuración inválida podrán inducirse en pruebas controladas o fixtures aislados autorizados, sin alterar datos compartidos; se distinguen de E2E con datos existentes. Si faltan datos reales para un escenario obligatorio, registrar el impedimento y no cerrar ni marcar PASS. No ejecutar arneses de acciones de escritura por defecto.
 
 ### D-10 — LEG y documentación propia
 
@@ -145,3 +145,5 @@ PR Plan:
 | 5 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api | Unidad propia, E2E real, ERR/LEG/DOC y entrega vigentes |
 
 Decisión de entrega 2026-11-15: el usuario descartó la implementación React y autorizó publicar el prompt separado. FE-06 e índice quedaron mergeados mediante PR #777; DocuArchiCore regresó a privado. La tarea 7.10 registra esta entrega documental en lugar de exigir implementar o aprobar una UI que el usuario excluyó. Los escenarios reales backend faltantes siguen siendo obligatorios. Evidencias: decision-alcance-react.json e integracion-prompt-fe06.json de Docs492/Evidencias.
+
+Aclaración de dominio 2026-11-15: cada configuración tiene su propia tabla. Se retira del cierre la E2E hipotética de tabla compartida como no aplicable, sin aprobarla ficticiamente ni modificar SQL o configuración. Query queda aceptado con las ejecuciones reales de plantillas 67 y 69 sobre tablas distintas; histórico inactivo sigue pendiente. Evidencia: Docs492/Evidencias/no-aplica-tabla-compartida.json.

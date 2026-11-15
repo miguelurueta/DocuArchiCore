@@ -2,7 +2,7 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-14T23:17:33.099440+00:00",
+  "reviewedAtUtc": "2026-11-15T13:55:28.792390+00:00",
   "commitSha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
@@ -10,7 +10,7 @@
     {
       "severity": "MAJOR",
       "code": "REAL_DATA_CASES_PENDING",
-      "message": "No existen datos disponibles de tabla compartida e histórico inactivo; faltan casos reales autorizados."
+      "message": "Falta el caso real de histórico inactivo con documentos existentes. Tabla compartida no aplica al dominio: cada configuración tiene su propia tabla, según el usuario."
     },
     {
       "severity": "INFO",
@@ -672,7 +672,7 @@
   },
   "documentaryEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
-    "sha256": "b7836d179dc2b5b9c56ccd400db1de709c64a3bb3ad9d12f7b9ff7ab234a1461",
+    "sha256": "808d04e194e15e18bf08952a4fcfdc86c0f7350b0672529caa2d5e83eed06af5",
     "status": "passed"
   },
   "e2eEvidenceFrontend": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
@@ -693,5 +693,9 @@
   "scopeDecisionEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/decision-alcance-react.json",
     "sha256": "8fc02337e98c9ed559f69d40a4bbeec5045c07f10591ea95e5f2b179b548bdbe"
+  },
+  "applicabilityEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/no-aplica-tabla-compartida.json",
+    "sha256": "9f593d7104466881b5e934de79b6efbb67af43e4f166c3c706ad6db5a0099d11"
   }
 }
