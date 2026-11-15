@@ -1,0 +1,59 @@
+{
+  "repository": "miguelurueta/DocuArchiCore",
+  "pr": 777,
+  "expectedHeadSha": "87470464b787726d4ca7b8acb8daf38f32e0792c",
+  "startedAtUtc": "2026-11-15T13:29:19.320685+00:00",
+  "scope": "documentary_prompt_only_not_backend_implementation",
+  "state": "merged",
+  "reactImplementationExecuted": false,
+  "backendMerged": false,
+  "visibilityChanges": [
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "Tools/jira-open/repo-visibility.ps1",
+        "-Visibility",
+        "public",
+        "-Repos",
+        "miguelurueta/DocuArchiCore",
+        "-ConfirmVisibilityChange"
+      ],
+      "exitCode": 0,
+      "observed": "public",
+      "atUtc": "2026-11-15T13:29:26.917845+00:00"
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "Tools/jira-open/repo-visibility.ps1",
+        "-Visibility",
+        "private",
+        "-Repos",
+        "miguelurueta/DocuArchiCore",
+        "-ConfirmVisibilityChange"
+      ],
+      "exitCode": 0,
+      "observed": "private",
+      "atUtc": "2026-11-15T13:29:34.329949+00:00"
+    }
+  ],
+  "visibilityBefore": "private",
+  "checkRunsObserved": [],
+  "files": [
+    "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+    "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/README.md"
+  ],
+  "visibilityWindowAttempted": true,
+  "mergeSha": "0d60e39714b560d73cf1e2c22386304a4e270be1",
+  "mergedAtUtc": "2026-11-15T13:29:28Z",
+  "visibilityAfter": "private",
+  "finishedAtUtc": "2026-11-15T13:29:35.116974+00:00"
+}

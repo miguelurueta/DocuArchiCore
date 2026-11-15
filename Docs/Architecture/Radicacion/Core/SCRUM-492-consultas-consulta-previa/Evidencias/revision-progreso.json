@@ -1,6 +1,6 @@
 {
-  "recordedAtUtc": "2026-11-14T23:30:56.926568+00:00",
-  "completedTasks": 57,
+  "recordedAtUtc": "2026-11-15T13:39:39.131972+00:00",
+  "completedTasks": 58,
   "totalTasks": 63,
   "documentaryStatus": "passed",
   "documentarySymbols": 693,
@@ -12,19 +12,19 @@
       "message": "No existen datos disponibles de tabla compartida e histórico inactivo; faltan casos reales autorizados."
     },
     {
-      "severity": "MAJOR",
-      "code": "FRONTEND_CORRECTION_SEPARATE_PROMPT",
-      "message": "React fue revertido por instrucción del usuario. FE-06 está preparado, sin ejecución autorizada. La prueba retirada no acredita compatibilidad frontend vigente."
+      "severity": "INFO",
+      "code": "FRONTEND_HANDOFF_COMPLETED_IMPLEMENTATION_DISCARDED",
+      "message": "El usuario descartó implementar React en SCRUM-492. FE-06 entregado por PR #777 mergeado; no hay aceptación UI vigente ni dependencia de integración frontend para este cierre backend."
     },
     {
-      "severity": "MAJOR",
+      "severity": "WARNING",
       "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
-      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa."
+      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa. Clasificación de alcance: fixture de alta/propietario fuera de las cuatro lecturas modificadas; se conserva como advertencia de regresión ampliada, no como PASS del fixture ni causa reproducida."
     },
     {
       "severity": "MAJOR",
       "code": "FINAL_ARCHITECTURE_REVIEW_PENDING",
-      "message": "La matriz controlada 6.3/6.4 está acreditada; cierre global pendiente de escenarios reales y compatibilidad frontend por prompt separado."
+      "message": "Cierre global pendiente de escenarios reales backend faltantes y revisión final de la unidad. React fue excluido de implementación por el usuario y su prompt ya fue entregado."
     }
   ],
   "backendEvidence": "aceptacion-e2e.json",

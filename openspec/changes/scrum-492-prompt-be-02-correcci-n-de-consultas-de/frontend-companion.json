@@ -23,7 +23,7 @@
       "correctedSha256": "2ae63f49403a78d0a4d790b219aada5bf6b623451b5e10f31470e351cd0e5fb8"
     }
   ],
-  "status": "reverted_by_user_instruction_frontend_prompt_only",
+  "status": "implementation_discarded_by_user_prompt_merged_separately",
   "commit": "a3e35da8cdaf3612b57485dbcbe9bebc94b0fffb",
   "controlledTestEvidence": ".tmp/scrum492-react-tests-ultima.json",
   "locallyAppliedAtUtc": "2026-11-14T17:18:27.529769+00:00",
@@ -34,5 +34,9 @@
   "primaryBranchAndForeignChangesPreserved": true,
   "active": false,
   "backendIntegrationDependency": false,
-  "nextAction": "Separate frontend prompt FE-06; do not reapply the reverted experiment."
+  "nextAction": "Do not implement React in SCRUM-492. FE-06 is delivered through merged PR #777; frontend runtime approval belongs to separately invoked work.",
+  "promptPublication": {
+    "pr": 777,
+    "mergeSha": "0d60e39714b560d73cf1e2c22386304a4e270be1"
+  }
 }

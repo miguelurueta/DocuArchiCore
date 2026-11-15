@@ -37,3 +37,5 @@ Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-492. Fuentes: jira-sou
 Aplicar openspec/context/multi-repo-context.md, regenerado desde catálogo/Git, y openspec/context/OPSXJ_BACKEND_RULES.md. Aplican AGENTS.md y Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md (ERR-01..08), REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) y REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08). La carpeta técnica propia es Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/.
 
 Fuera: endpoint nuevo de autocomplete de radicados BE-05, escrituras de anexar/relacionar, identidades especiales al copiar BE-04, cambios React FE-03, reparación histórica, selector operativo, PDF grande y despliegue IIS.
+
+Entrega frontend por instrucción del usuario: implementación React descartada dentro de SCRUM-492; FE-06 publicado y mergeado como prompt independiente mediante PR #777. No representa aceptación de navegador. Los casos backend reales pendientes no cambian.

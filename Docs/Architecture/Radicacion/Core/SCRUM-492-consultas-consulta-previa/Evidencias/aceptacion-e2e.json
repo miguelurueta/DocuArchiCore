@@ -81,14 +81,6 @@
     {
       "case": "inactive_template_with_documents",
       "reason": "Falta una plantilla inactiva existente con documentos e identidad acreditada."
-    },
-    {
-      "case": "legacy_integration_fixture_failure",
-      "reason": "Primer intento ampliado conserva un fallo real del fixture histórico; no se corrigió para forzar PASS."
-    },
-    {
-      "case": "frontend_compatibility",
-      "reason": "React revertido por instrucción expresa; FE-06 preparado para trabajo separado, sin aceptación UI vigente."
     }
   ],
   "documentWritesExecuted": 0,
@@ -104,5 +96,19 @@
     "path": "revision-fixture-historico.json",
     "sha256": "2903d367b93e8598efb59df8427c03a08a24bcde85975fa8d1d298545dc4dcbe",
     "baselineRuntimeReproduced": false
-  }
+  },
+  "externalFollowups": [
+    {
+      "case": "frontend_implementation_and_browser_e2e",
+      "status": "discarded_from_backend_scrum_prompt_delivered",
+      "promptPr": 777,
+      "runtimeApproved": false
+    },
+    {
+      "case": "legacy_integration_fixture_failure",
+      "status": "warning_preserved_outside_changed_read_operations",
+      "evidence": "revision-fixture-historico.json",
+      "runtimeBaselineReproduced": false
+    }
+  ]
 }

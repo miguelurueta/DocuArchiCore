@@ -29,7 +29,7 @@ El sistema MUST publicar GRUPOSOCIAL como tipoPoblacion y MEDIORECEPCION como ti
 
 #### Scenario: Aceptación real de los desplegables
 - **WHEN** se prepara aceptación de la corrección de población y recepción
-- **THEN** se conservan pruebas reales por campo y combinadas con SQL independiente y datos preservados, además de evidencia propia de interacción React; los fallos previos y datos/casos no disponibles no se presentan como aprobados
+- **THEN** se conservan pruebas reales por campo y combinadas con SQL independiente y datos preservados, la implementación React se descarta del alcance de SCRUM-492 por instrucción expresa del usuario y se entrega el prompt FE-06 separado; su E2E de navegador pertenece a ese trabajo futuro y no se declara aprobada; los fallos previos y datos/casos backend no disponibles no se presentan como aprobados
 
 ### Requirement: RQ-01 Contratos de Consulta Previa conservados
 El sistema MUST conservar rutas, verbos, parámetros, autorización y contratos públicos de query, detalle y autocomplete de campos. La API MUST conservar AppResponses, sus nombres JSON efectivos y las respuestas de validación/autenticación existentes; no crear una segunda API de detalle.

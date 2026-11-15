@@ -1,11 +1,12 @@
 # Prompts de autocomplete, detalle y correcciones documentales
 
-Fecha: 2026-11-06. Estado: seis prompts backend registrados en Jira y cinco frontend preparados. Implementación y aceptación pendientes. Las decisiones y verificaciones pendientes se mantienen explícitas; publicar los prompts no las convierte en decisiones resueltas.
+Fecha: 2026-11-06. Estado: seis prompts backend registrados en Jira y seis frontend preparados. Implementación y aceptación pendientes. Las decisiones y verificaciones pendientes se mantienen explícitas; publicar los prompts no las convierte en decisiones resueltas.
 
 Actualización 2026-11-14: FE-06 se añade como prompt frontend separado y autocontenido. Sólo se preparó el documento; no tiene ticket asignado ni implementación autorizada. Los cambios experimentales React fueron revertidos por instrucción del usuario.
+
 La distribución corresponde a la [exploración consolidada, sección 12.1](../Exploracion/01-Exploracion-Consolidada.md#121-listado-consolidado-de-prompts-por-responsabilidad). Referencias compartidas: [contrato nuevo de autocomplete](../Exploracion/02-Contrato-Autocomplete-Radicados.md) y [guía frontend](../Exploracion/03-Guia-Integracion-Frontend.md).
 
-Los cinco archivos de Frontend son autocontenidos y se ejecutarán en el workspace React donde se entreguen. Incluyen sus contratos, reglas, ejemplos y pruebas directamente, sin enlaces al índice, exploración, normas, prompts backend o herramientas de este repositorio. Cada archivo puede copiarse individualmente. Este índice y los documentos de exploración sirven a la coordinación, no son dependencias de ejecución de los prompts frontend.
+Los seis archivos de Frontend son autocontenidos y se ejecutarán en el workspace React donde se entreguen. Incluyen sus contratos, reglas, ejemplos y pruebas directamente, sin enlaces al índice, exploración, normas, prompts backend o herramientas de este repositorio. Cada archivo puede copiarse individualmente. Este índice y los documentos de exploración sirven a la coordinación, no son dependencias de ejecución de los prompts frontend.
 
 ## Listado y dependencias
 
@@ -66,7 +67,7 @@ El 2026-11-11 el usuario acordó ejecutar primero BE-06 (SCRUM-496) y después B
 - Compatibilidad de NombreCampoIdDestino, whitelist y ausencia/inactividad de referencias: BE-04/FE-04.
 - Test focal del indicador de modalidad que falló por esperar una etiqueta externa dentro del nodo de estado: revisar en FE-02/05, conservar el resultado histórico y ejecutar la corrección antes de aceptarla.
 
-Resolver verificaciones técnicas con inspección/evidencia; no inventar valores ni decisiones funcionales. Si hace falta una decisión de producto, presentar el caso concreto y continuar tareas independientes. La aprobación del listado no acredita implementación, ejecución de los once prompts ni autorización para modificar datos históricos.
+Resolver verificaciones técnicas con inspección/evidencia; no inventar valores ni decisiones funcionales. Si hace falta una decisión de producto, presentar el caso concreto y continuar tareas independientes. La aprobación del listado no acredita implementación, ejecución de los doce prompts ni autorización para modificar datos históricos.
 
 ## Normas, trazabilidad y verificación
 

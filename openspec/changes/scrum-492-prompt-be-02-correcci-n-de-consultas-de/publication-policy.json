@@ -1,0 +1,15 @@
+{
+  "issueKey": "SCRUM-492",
+  "authorization": "Instrucción expresa del usuario: usar ventana pública para validación/merge por límite de GitHub Actions y restaurar privado al finalizar.",
+  "publishCommand": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-492 -NonInteractive -MeasurePublish -TemporaryPublicRepos",
+  "autoMergeCommand": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:publish -- SCRUM-492 -NonInteractive -MeasurePublish -TemporaryPublicRepos -AutoMerge",
+  "archiveCommand": "npm.cmd --prefix Tools/jira-open run opsxj:orchestrate:archive -- SCRUM-492 -NonInteractive -Yes -AutoMerge -Finalize -TemporaryPublicRepos",
+  "visibilityCommand": "npm.cmd --prefix Tools/jira-open run opsxj:repo-visibility -- -Visibility public|private -Repos <repos_necesarios> -ConfirmVisibilityChange",
+  "scope": "Sólo repos impactados con implementación y PRs que deban validarse; no abrir repos de sólo trazabilidad.",
+  "preconditions": [
+    "Revisión arquitectónica aprobada y evidencia requerida vigente antes de publicar implementación.",
+    "No omitir CI de producto, casos reales ni gates; el PR documental #777 usa la política documental previa [skip ci].",
+    "Verificar restauración privada incluso si falla el merge; conservar resultado y comandos."
+  ],
+  "documentaryMergeEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/integracion-prompt-fe06.json"
+}

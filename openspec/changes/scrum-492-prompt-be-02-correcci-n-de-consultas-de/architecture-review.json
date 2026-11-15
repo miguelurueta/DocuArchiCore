@@ -13,19 +13,19 @@
       "message": "No existen datos disponibles de tabla compartida e histórico inactivo; faltan casos reales autorizados."
     },
     {
-      "severity": "MAJOR",
-      "code": "FRONTEND_CORRECTION_SEPARATE_PROMPT",
-      "message": "React fue revertido por instrucción del usuario. FE-06 está preparado, sin ejecución autorizada. La prueba retirada no acredita compatibilidad frontend vigente."
+      "severity": "INFO",
+      "code": "FRONTEND_HANDOFF_COMPLETED_IMPLEMENTATION_DISCARDED",
+      "message": "El usuario descartó implementar React en SCRUM-492. FE-06 entregado por PR #777 mergeado; no hay aceptación UI vigente ni dependencia de integración frontend para este cierre backend."
     },
     {
-      "severity": "MAJOR",
+      "severity": "WARNING",
       "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
-      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa."
+      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa. Clasificación de alcance: fixture de alta/propietario fuera de las cuatro lecturas modificadas; se conserva como advertencia de regresión ampliada, no como PASS del fixture ni causa reproducida."
     },
     {
       "severity": "MAJOR",
       "code": "FINAL_ARCHITECTURE_REVIEW_PENDING",
-      "message": "La matriz controlada 6.3/6.4 está acreditada; cierre global pendiente de escenarios reales y compatibilidad frontend por prompt separado."
+      "message": "Cierre global pendiente de escenarios reales backend faltantes y revisión final de la unidad. React fue excluido de implementación por el usuario y su prompt ya fue entregado."
     }
   ],
   "codeReadabilityReview": {
@@ -672,7 +672,7 @@
   },
   "documentaryEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
-    "sha256": "31eba9702ba34be5070306d7ac670f14911ce450d2c686fe044c66af53399873",
+    "sha256": "b7836d179dc2b5b9c56ccd400db1de709c64a3bb3ad9d12f7b9ff7ab234a1461",
     "status": "passed"
   },
   "e2eEvidenceFrontend": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
@@ -689,5 +689,9 @@
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/matriz-cobertura-controlada.json",
     "sha256": "266cc07d5fee0630c41811cff846f688a07e7ecf0528d52cd5b54e008fd106d9",
     "status": "passed"
+  },
+  "scopeDecisionEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/decision-alcance-react.json",
+    "sha256": "8fc02337e98c9ed559f69d40a4bbeec5045c07f10591ea95e5f2b179b548bdbe"
   }
 }
