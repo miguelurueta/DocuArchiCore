@@ -1,0 +1,87 @@
+{
+  "mode": "baseline",
+  "classification": "controlled_frontend_regression_not_real_browser_e2e",
+  "recordedAtUtc": "2026-11-14T17:04:58.943130+00:00",
+  "exitCode": 1,
+  "passed": 15,
+  "failed": 1,
+  "skipped": 0,
+  "command": [
+    "node",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-react-integration\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+    "--reporter=json",
+    "--outputFile=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-react-pruebas\\20261114T170456Z\\vitest.json"
+  ],
+  "resultSha256": "3ea8ac7d83f77e8909ce1823ecd1854b55a79549813a7fa1e28c5c42d572d799",
+  "testFiles": [
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts"
+  ],
+  "cases": [
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUM-492] conserva el operador publicado para selecciones y los filtros previos",
+      "status": "failed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] mapea query state y filtros al contrato backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-377] mapea filtros de fecha Desde/Hasta como rango backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-377] conserva fechas ISO al consultar el mismo día",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] extrae fila desde UiRowDto PascalCase",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-401] preserva metadata documental fuera de Values",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] extrae fila desde UiRowDto camelCase",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] resuelve acciones oficiales desde menu y columnas",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] agrega documentos relacionados al menu de acciones de consulta previa",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] arma payload de accion desde fila normalizada",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-378] prioriza columnas principales y fija acciones a la derecha",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-378] conserva columnas disponibles si no reconoce columnas principales",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] mapea detalle con campos principales y otros campos ordenados",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] adapta documentos a AppTreeTable y resuelve entrada del visor",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-393] adapta documentos PascalCase del backend a AppTreeTable",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] no resuelve visor si falta documentId o nombreGabinete",
+      "status": "passed"
+    }
+  ]
+}

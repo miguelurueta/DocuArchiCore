@@ -1,0 +1,17 @@
+{
+  "issueKey": "SCRUM-492",
+  "status": "not_accepted_current_frontend",
+  "acceptancePassed": false,
+  "reason": "frontend_implementation_reverted_by_explicit_user_instruction",
+  "recordedAtUtc": "2026-11-14T17:47:21.102279+00:00",
+  "historicalExecution": {
+    "file": "aceptacion-selects-react-retirada-historico.json",
+    "checks": 15,
+    "passed": 15,
+    "limit": "Experimento retirado; no es implementación autorizada ni aprobación vigente."
+  },
+  "reversionEvidence": "reversion-react.json",
+  "nextAction": "Implementar y validar únicamente al invocar por separado el prompt FE-06.",
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+  "currentFrontendThreeFilesRestoredExactly": true
+}

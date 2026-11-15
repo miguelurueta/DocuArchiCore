@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-492",
+  "observedAtUtc": "2026-11-14T23:16:35.001Z",
+  "classification": "real_existing_configuration_readonly_survey_not_http_e2e",
+  "templates": [
+    {
+      "id": 67,
+      "table": "RAD_GESTION",
+      "active": true,
+      "total": 947,
+      "missingCore": []
+    },
+    {
+      "id": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "active": true,
+      "total": 436,
+      "missingCore": []
+    },
+    {
+      "id": 74,
+      "table": "RAD_LIQUIDACION",
+      "active": false,
+      "total": 0,
+      "missingCore": []
+    },
+    {
+      "id": 75,
+      "table": "RAD_COMPRAS",
+      "active": false,
+      "total": 0,
+      "missingCore": []
+    },
+    {
+      "id": 76,
+      "table": "RAD_COMPRASSALIENTE",
+      "active": false,
+      "total": 0,
+      "missingCore": []
+    },
+    {
+      "id": 82,
+      "table": "RAD_PRUEBA",
+      "active": false,
+      "total": 0,
+      "missingCore": []
+    }
+  ],
+  "inactiveTemplatesWithDocuments": [],
+  "sharedTables": [],
+  "documentWritesExecuted": 0,
+  "configurationWritesExecuted": 0,
+  "apiRequestsExecuted": 0,
+  "queriesSha256": "593259edf587794a398d8624fc3ba65c7884635ac8c969cf0fbd831919334c99",
+  "command": "node .tmp/scrum492-revisar-pendientes-reales.cjs",
+  "launcherSha256": "0b1ead5cd95a353ab72e256289c2641903de7c559a8b973bdce2e737da20f5f9"
+}

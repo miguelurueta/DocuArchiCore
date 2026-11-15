@@ -1,0 +1,56 @@
+{
+  "issueKey": "SCRUM-492",
+  "status": "verified_at_checkpoint",
+  "stage": "development_baseline",
+  "result": "PASS",
+  "verifiedAtUtc": "2026-11-14T00:02:49.427Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "8ed6db47a47a98f240f4f37cbf75f585ed3a22b6",
+      "branch": "local-delivery/scrum-492",
+      "digest": "98f8b7a9496809885188ee1a37b49b73113f0fc5db8668483ce3b5e1df79b6f3"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+      "branch": "local-delivery/scrum-492",
+      "digest": "7f11e69395207a3cb1325faa7b00131185c63406471db2f9231c1853a4bf7b53"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+      "branch": "local-delivery/scrum-492",
+      "digest": "a021eefef07df40ca78dbf766b4a45b5d04b145dbe98049f8bb724463c8ae7d6"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+      "branch": "local-delivery/scrum-492",
+      "digest": "8371b251c75dccec5277452090a13b78715fa819b3c9f50d5e054cd0ef3617f3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+      "branch": "local-delivery/scrum-492",
+      "digest": "c8d159028a3a243dd7071f96820ceba47ab3a347c1985745daae299ff742baa2"
+    }
+  ],
+  "limit": "Recibo histórico del baseline, renovar después de cambios de código o ramas antes de otra API gestionada."
+}

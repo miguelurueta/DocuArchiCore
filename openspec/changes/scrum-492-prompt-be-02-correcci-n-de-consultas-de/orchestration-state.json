@@ -1,0 +1,292 @@
+{
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-492",
+    "changeName":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+    "phase":  "publishing",
+    "flowRunId":  "dc2d767788774fdc96bd799ad431fe08",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-11-13T22:24:29.3654845Z",
+    "updatedAtUtc":  "2026-11-15T18:33:59.9290972Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "frontera HTTP/composición de las lecturas afectadas",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/262",
+                                 "number":  262,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43746057746",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Models=2838739c1c157aeee1bc553374308406cbf1190c;MiApp.Repository=d12d0220b9139942f86d31cd7808ca7ff63031b2;MiApp.Services=3b70ef63743511849507620b300676066b0f8674",
+                                         "lastCheckedAtUtc":  "2026-11-15T18:33:56.1225371Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "PR is ready to merge."
+                                     },
+                      "merge":  {
+                                    "sha":  "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+                                    "mergedAtUtc":  "2026-11-15T18:33:58.3234254Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "pruebas, E2E real, documentación y coordinación SCRUM-492",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository",
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/776",
+                                 "number":  776,
+                                 "state":  "ci_pending"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "43746792687",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "DocuArchi.Api=0ac2f62310b0dfd001cdb90c93591f0c5604a19c;MiApp.Models=2838739c1c157aeee1bc553374308406cbf1190c;MiApp.Repository=d12d0220b9139942f86d31cd7808ca7ff63031b2;MiApp.Services=3b70ef63743511849507620b300676066b0f8674",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "ci_pending"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "adopción de resolución, dirección, proveedores y diagnóstico compatible",
+                      "dependsOn":  [
+                                        "MiApp.Models",
+                                        "MiApp.Repository"
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/336",
+                                 "number":  336,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43739729083",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Models=2838739c1c157aeee1bc553374308406cbf1190c;MiApp.Repository=d12d0220b9139942f86d31cd7808ca7ff63031b2",
+                                         "lastCheckedAtUtc":  "2026-11-15T18:18:49.6175110Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "3b70ef63743511849507620b300676066b0f8674",
+                                    "mergedAtUtc":  "2026-11-15T18:18:50Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "query/COUNT, detalle, valores distintos y causa de lectura",
+                      "dependsOn":  [
+                                        "MiApp.Models"
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/226",
+                                 "number":  226,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43736192332",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "MiApp.Models=2838739c1c157aeee1bc553374308406cbf1190c",
+                                         "lastCheckedAtUtc":  "2026-11-15T17:11:35.3614932Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+                                    "mergedAtUtc":  "2026-11-15T17:11:36Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "contexto documental interno aditivo en modelos ConsultaPrevia",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/143",
+                                 "number":  143,
+                                 "state":  "merged"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "43733872066",
+                                         "conclusion":  "success",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-15T16:33:51.3493166Z",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "2838739c1c157aeee1bc553374308406cbf1190c",
+                                    "mergedAtUtc":  "2026-11-15T16:33:52Z"
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "merged"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-13T22:24:29.3100245Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                }
+}

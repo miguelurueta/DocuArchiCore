@@ -1,0 +1,229 @@
+{
+  "issueKey": "SCRUM-492",
+  "purpose": "verify_real_react_selection_and_real_api_without_frontend_product_changes",
+  "startedAtUtc": "2026-11-14T16:49:42.025Z",
+  "phase": "complete",
+  "environment": "Production",
+  "realApi": true,
+  "realDatabase": true,
+  "browserE2E": true,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "name": "tipoPoblacion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoPoblacion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 5
+      }
+    },
+    {
+      "name": "tipoRecepcion.configured_as_selection",
+      "passed": true,
+      "observed": "SELECCION"
+    },
+    {
+      "name": "tipoRecepcion.real_catalog_available",
+      "passed": true,
+      "observed": {
+        "options": 7
+      }
+    },
+    {
+      "name": "react.population_real_options",
+      "passed": true,
+      "observed": {
+        "options": 5
+      }
+    },
+    {
+      "name": "react.reception_real_options",
+      "passed": true,
+      "observed": {
+        "options": 7
+      }
+    },
+    {
+      "name": "react.selection_persists_in_controls",
+      "passed": true,
+      "observed": {
+        "values": [
+          {
+            "canonical": "tipoPoblacion",
+            "value": "12",
+            "options": 5
+          },
+          {
+            "canonical": "tipoRecepcion",
+            "value": "6",
+            "options": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "react.request_uses_canonical_values",
+      "passed": false,
+      "observed": {
+        "filters": [
+          {
+            "canonical": "tipoPoblacion",
+            "operator": "contains",
+            "value": "12"
+          },
+          {
+            "canonical": "tipoRecepcion",
+            "operator": "contains",
+            "value": "6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "react.filtered_total_matches_real_sql",
+      "passed": false,
+      "observed": {
+        "http": 400,
+        "sqlTotal": 77
+      }
+    },
+    {
+      "name": "react.reopen_retains_selection",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "react.clear_empties_selection",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "react.clean_query_restores_sql_total",
+      "passed": true,
+      "observed": {
+        "http": 200,
+        "total": 946,
+        "sqlTotal": 946
+      }
+    },
+    {
+      "name": "data.unchanged",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "react.source_and_foreign_changes_preserved",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "react.no_document_mutation_sent",
+      "passed": true,
+      "observed": {
+        "blocked": 0
+      }
+    }
+  ],
+  "http": [],
+  "fields": [
+    {
+      "physical": "GRUPOSOCIAL",
+      "canonical": "tipoPoblacion",
+      "label": "Tipo de Población",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 5,
+      "documentsWithValue": 361,
+      "distinctStoredValues": 6,
+      "selectedValueHash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+      "expectedFilteredTotal": 257,
+      "storedValuesMatchingCatalogText": 4,
+      "storedValuesMatchingCatalogId": 2
+    },
+    {
+      "physical": "MEDIORECEPCION",
+      "canonical": "tipoRecepcion",
+      "label": "Tipo de Recepción",
+      "configuredVisible": true,
+      "behavior": "SELECCION",
+      "catalogOptions": 7,
+      "documentsWithValue": 763,
+      "distinctStoredValues": 11,
+      "selectedValueHash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+      "expectedFilteredTotal": 130,
+      "storedValuesMatchingCatalogText": 6,
+      "storedValuesMatchingCatalogId": 4
+    }
+  ],
+  "database": {
+    "engine": "5.1.37-community",
+    "idPlantilla": 67,
+    "table": "RAD_GESTION",
+    "total": 946,
+    "beforeHash": "a14ffe8b51d4254b181ddf33527369268fadb0ba874fe2425cfe64cd83e456da",
+    "afterHash": "a14ffe8b51d4254b181ddf33527369268fadb0ba874fe2425cfe64cd83e456da"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "771066589da915af6560071907269460935460b4"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "host": {
+    "apiAssemblySha256": "7022ad855aae3229ab3dc4af0cb0c22e91ccee167df15b4b674ba461d31ed4b3",
+    "stoppedVerified": true
+  },
+  "configuredFrontendAuthProfileUsed": true,
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "aliasMatchesDatabase": true,
+    "authenticatedActor": true
+  },
+  "frontend": {
+    "commit": "09609f835f5954aae380e83e55f28b670a6f7134",
+    "productSourceChanged": false,
+    "existingDirtyStateHash": "4550d52b67cbfa2dada0e01a0d5aca35892a3b804985ad49e9e1b6b1ae0bb018"
+  },
+  "blockedMutations": [],
+  "browserErrors": [],
+  "networkErrors": [
+    {
+      "status": 400,
+      "path": "/api/radicacion/consulta-previa/query"
+    }
+  ],
+  "acceptancePassed": false,
+  "status": "failed_real_react_selection",
+  "finishedAtUtc": "2026-11-14T16:50:45.941Z",
+  "executionCommand": "node .tmp/scrum492-verificar-browser.cjs --live --current-test-db --frontend-profile",
+  "launcherSha256": "9460f9f7171f817e61fcda93714439e55c16039a2d6ea6083c3f32a96f21aa6e"
+}

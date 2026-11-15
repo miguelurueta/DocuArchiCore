@@ -1,0 +1,22 @@
+{
+  "issueKey": "SCRUM-492",
+  "recordedAtUtc": "2026-11-15T13:55:28.762066+00:00",
+  "userInstruction": "para cada configuracion siempre tiene su tabla",
+  "domainRule": "Cada configuración/plantilla tiene su propia tabla documental.",
+  "case": "table_shared_between_templates",
+  "disposition": "not_applicable_to_domain",
+  "testExecuted": false,
+  "testPassed": false,
+  "reason": "Escenario introducido como supuesto general; el usuario confirmó que no corresponde al modelo operativo. No se crea configuración compartida ni se exige esa E2E para cerrar SCRUM-492.",
+  "existingSurvey": {
+    "path": "casos-reales-pendientes-verificacion.json",
+    "sha256": "4e6c63df20cbcc12af32fcc5b83bc786627479f05daeb0de7661af87a309e1a2",
+    "templatesObserved": 6,
+    "sharedTablesObserved": 0
+  },
+  "runtimeCodeChanged": false,
+  "sqlTemplateFilterRemoved": false,
+  "historicalRawReportsPreserved": true,
+  "remainingRealCase": "inactive_template_with_documents",
+  "queryAcceptanceEvidence": "aceptacion-lecturas-reales.json"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed_controlled_discovery_tests",
+  "recordedAtUtc": "2026-11-14T20:11:46.235679+00:00",
+  "command": "node --test Tools/e2e-agent/test/consultaPreviaDocumentalScenario.test.js",
+  "passed": 3,
+  "failed": 0,
+  "realApiE2E": false,
+  "sourceHashes": [
+    {
+      "path": "Tools/e2e-agent/src/consultaPreviaDocumentalScenario.cjs",
+      "sha256": "bcd5e9758ff9619e5a2c3004d9709d8bce0ae64d3f82ea6e05c34d3f68587f8c"
+    },
+    {
+      "path": "Tools/e2e-agent/test/consultaPreviaDocumentalScenario.test.js",
+      "sha256": "43c678c011c601958edeec47d20a9a9c1770a400eb89f03becd673e81208495a"
+    },
+    {
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "sha256": "d9b98733a8feba118a9a694cc5efee26afed940a43625765e64d6d379f4446df"
+    },
+    {
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "sha256": "9c804f2bb93c292281f56f3fb6d7a690cca4b10d9c6820e75dc1b679de8d9436"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum406AutocompleteConsultaPrevia.live.e2e.test.js",
+      "sha256": "724bfdf7d03834e9d12cd0958f1f133bb9d04115a0527d127d448e6b0a75071a"
+    },
+    {
+      "path": "Tools/e2e-agent/run-scrum492-consulta-previa-real.cjs",
+      "sha256": "2f8b5789b8b3fe550a702d6dc7a4f7bf79cc6b2e69814bb3458e67857ee19099"
+    }
+  ],
+  "scope": "Configuración/esquema por ID; dirección independiente de modalidad; rechazo de identificadores/contexto inválidos. Los runners incluyen oráculos SQL de COUNT/filas/orden/página y sugerencias. Ejecución HTTP real de la unidad 729bc738 registrada por separado en aceptacion-lecturas-reales.json; conserva los límites de escenarios existentes."
+}

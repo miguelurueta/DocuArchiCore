@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-11-15T15:20:46Z",
+    "updatedAtUtc":  "2026-11-15T15:20:46Z",
+    "issueKey":  "SCRUM-492",
+    "changeName":  "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+    "commitSha":  "df0152402b489d6a29cdd07366d67a008a7f280a",
+    "source":  "local-swagger:95b96cd174cee1ea5d7485b99d185660cbb60ebe0f42c880b15c662e05d0c0d3",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "local-development:fcf961cc123932b3558d4264cf35b5b42130a6fb34733ef3987a068a93b18aaa",
+                       "generatedAtUtc":  "2026-11-15T15:20:44Z",
+                       "commitSha":  "df0152402b489d6a29cdd07366d67a008a7f280a"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "local-swagger:95b96cd174cee1ea5d7485b99d185660cbb60ebe0f42c880b15c662e05d0c0d3",
+                       "generatedAtUtc":  "2026-11-15T15:20:46Z",
+                       "commitSha":  "df0152402b489d6a29cdd07366d67a008a7f280a"
+                   }
+               ]
+}

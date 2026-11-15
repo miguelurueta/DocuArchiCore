@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-13T12:17:56.445814+00:00
+- Generated: 2026-11-13T23:23:47.043462+00:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Source: openspec/context/repo-catalog.json; Git de cada checkout primario.
@@ -12,11 +12,11 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-491-prompt-be-01-resoluci-n-documental-compa
-- Last commit: ae28d0c1bd3b90aa22a9ad0fd8759239a1cb848f
-- origin/main: fb1e2b2e40767fd20f330f035db0ec84355de053
+- Branch: scrum-492-prompt-be-02-correcci-n-de-consultas-de
+- Last commit: 965fc83b87c2857fa96714e6effdee6675e95b44
+- origin/main: 5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe
 - Remote: https://github.com/miguelurueta/DocuArchiCore.git
-- Working tree: con modificaciones locales
+- Working tree: limpio
 - Build artifacts:
   - DocuArchiCore.csproj
   - DocuArchiCore.sln
@@ -40,8 +40,8 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
 - Branch: main
-- Last commit: 13b79caaede3e18df451945c55921fbc6586dca7
-- origin/main: 13b79caaede3e18df451945c55921fbc6586dca7
+- Last commit: d65dd09c4115fb076ade777ebe71a2e915445843
+- origin/main: d65dd09c4115fb076ade777ebe71a2e915445843
 - Remote: https://github.com/miguelurueta/DocuArchi.Api.git
 - Working tree: con modificaciones locales
 - Build artifacts:
@@ -56,7 +56,7 @@
 - Last commit: d3208150e16bdebeeddbbb50b018fedd77f0fd65
 - origin/main: d3208150e16bdebeeddbbb50b018fedd77f0fd65
 - Remote: https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
-- Working tree: limpio
+- Working tree: con modificaciones locales
 - Build artifacts:
   - DocuArchiCore.Abstractions.csproj
 
@@ -77,8 +77,8 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
 - Branch: main
-- Last commit: 789f296a5837ee4c8ccaad66b55331367afdd981
-- origin/main: 789f296a5837ee4c8ccaad66b55331367afdd981
+- Last commit: 1a80d27c5557cd86835118de50b6664bae217c2f
+- origin/main: 1a80d27c5557cd86835118de50b6664bae217c2f
 - Remote: https://github.com/miguelurueta/MiApp.Models.git
 - Working tree: limpio
 - Build artifacts:
@@ -89,8 +89,8 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
 - Branch: main
-- Last commit: 95b01efc20bac8e9f96db7d23b2f3b13f05f82c7
-- origin/main: 95b01efc20bac8e9f96db7d23b2f3b13f05f82c7
+- Last commit: 911bf0769b699fc77e233fdc1047ac3f704e4068
+- origin/main: 911bf0769b699fc77e233fdc1047ac3f704e4068
 - Remote: https://github.com/miguelurueta/MiApp.Repository.git
 - Working tree: limpio
 - Build artifacts:
@@ -102,8 +102,8 @@
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
 - Branch: main
-- Last commit: 8912422aec2c714991b0f9be9ec32b6cff895360
-- origin/main: 8912422aec2c714991b0f9be9ec32b6cff895360
+- Last commit: 7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc
+- origin/main: 7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc
 - Remote: https://github.com/miguelurueta/MiApp.Services.git
 - Working tree: limpio
 - Build artifacts:

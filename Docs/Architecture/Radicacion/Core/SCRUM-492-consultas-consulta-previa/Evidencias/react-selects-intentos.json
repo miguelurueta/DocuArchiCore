@@ -1,0 +1,95 @@
+{
+  "status": "historical_experiments_reverted_current_acceptance_pending",
+  "accepted": false,
+  "attempts": [
+    {
+      "artifactSha256": "7b46c0696649b256e1e631a0e7262617613db3a0c23fbe7deb538c4954ffc1e9",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "BROWSER_STEP_FAILED",
+      "passed": 4,
+      "checks": 4,
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "d42038f8c8c7d931adb4517fa7b7eb2df1f041a3d0a9e3992f081854de0d68aa",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "BROWSER_STEP_FAILED",
+      "passed": 4,
+      "checks": 4,
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "a2aea6d279e7a5e2efa6c5e63ca67f11932d2c13ad57a565291095d362533da3",
+      "status": "browser_verification_failed",
+      "phase": "open_real_radication_page",
+      "reason": "REAL_USER_HAS_ACTIVE_RADICATION",
+      "passed": 4,
+      "checks": 4,
+      "ownHostStopped": true,
+      "navigation": {
+        "path": "/dashboard/radicacion",
+        "radicationTabs": 1,
+        "disabledRadicationTabs": 1,
+        "consultaButtonCount": 0
+      }
+    },
+    {
+      "artifactSha256": "efa506464e7b235c1f3a22410f75b662f7fdf9233607bec4e8dc00509b373e9a",
+      "status": "failed_real_react_selection",
+      "phase": "complete",
+      "reason": null,
+      "passed": 13,
+      "checks": 15,
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "6109338f8694a04a0c5f2dc2e13e17711da8d4549e7312bd847cc415cb2d1113",
+      "status": "passed_real_react_selection",
+      "phase": "complete",
+      "reason": null,
+      "passed": 15,
+      "checks": 15,
+      "ownHostStopped": true,
+      "navigation": null
+    },
+    {
+      "artifactSha256": "10f869ab836d6be66e8a4e85c49e0692db888f9db59e93cd310a9c2061fecc9a",
+      "status": "passed_real_react_selection",
+      "phase": "complete",
+      "reason": null,
+      "passed": 15,
+      "checks": 15,
+      "ownHostStopped": true,
+      "navigation": null
+    }
+  ],
+  "resolvedIssues": [
+    "El bloqueo inicial por radicación activa ya no impidió abrir la pantalla en los reintentos.",
+    "El fallo contains/equals se reprodujo con datos reales y prueba controlada; acompañante React conserva operador de estructura."
+  ],
+  "frontendCompanionCommit": "a3e35da8cdaf3612b57485dbcbe9bebc94b0fffb",
+  "latestCases": 15,
+  "documentWritesExecuted": 0,
+  "sourceAndForeignChangesPreservedDuringAcceptedRun": true,
+  "visibleArtifacts": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/REAL-Select-React/tipo-poblacion.png",
+      "sha256": "e44eede1d3e65da10b00c87a625b85a4132a55a2b3b213552fade5c34846bd03",
+      "scope": "Etiqueta y control select reales, recortados sin filas documentales."
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/REAL-Select-React/tipo-recepcion.png",
+      "sha256": "eaa2f1d0c8ba8322149f3c06406144f62ac81220a0ac8cb714d14306f6828f04",
+      "scope": "Etiqueta y control select reales, recortados sin filas documentales."
+    }
+  ],
+  "integrationStatus": "reverted_not_pending_merge",
+  "currentFrontendRestored": true,
+  "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+  "reason": "El usuario retiró expresamente los cambios React del alcance backend. Los intentos/capturas se conservan como historial, sin aprobación vigente."
+}

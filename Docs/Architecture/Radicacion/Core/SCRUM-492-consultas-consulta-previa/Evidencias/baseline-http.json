@@ -1,0 +1,1500 @@
+{
+  "issueKey": "SCRUM-492",
+  "purpose": "baseline_api_existente_antes_de_adopcion",
+  "e2eAcceptanceOfNewResolver": false,
+  "startedAtUtc": "2026-11-14T00:24:37.789Z",
+  "phase": "complete",
+  "checks": [
+    {
+      "name": "real_login_configured",
+      "passed": true
+    },
+    {
+      "name": "existing_local_database",
+      "passed": true
+    },
+    {
+      "name": "not_a_generated_fixture_database",
+      "passed": true
+    },
+    {
+      "name": "persisted_template_exists",
+      "passed": true
+    },
+    {
+      "name": "backend_table_identifier_valid",
+      "passed": true
+    },
+    {
+      "name": "safe_survey_table_67",
+      "passed": true
+    },
+    {
+      "name": "safe_sample_ids_67",
+      "passed": true
+    },
+    {
+      "name": "safe_survey_table_69",
+      "passed": true
+    },
+    {
+      "name": "safe_sample_ids_69",
+      "passed": true
+    },
+    {
+      "name": "existing_document_1050_and_reference",
+      "passed": true
+    },
+    {
+      "name": "official_local_delivery_verified",
+      "passed": true
+    },
+    {
+      "name": "real_jwt_alias_and_actor",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_estructura_67",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_query_67",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_detalle_67",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_autocomplete_67",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_estructura_69",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_query_69",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_detalle_69",
+      "passed": true
+    },
+    {
+      "name": "http_response_received_autocomplete_69",
+      "passed": true
+    },
+    {
+      "name": "existing_document_http_200",
+      "passed": true
+    },
+    {
+      "name": "http_document_id_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "http_template_id_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "http_consecutivo_matches_sql",
+      "passed": true
+    },
+    {
+      "name": "visible_fields_from_real_api",
+      "passed": true
+    },
+    {
+      "name": "pascal_case_field_contract",
+      "passed": true
+    },
+    {
+      "name": "response_correlation_present",
+      "passed": true
+    },
+    {
+      "name": "document_reference_and_sequence_unchanged",
+      "passed": true
+    },
+    {
+      "name": "id_invalid_http_400",
+      "passed": true
+    },
+    {
+      "name": "type_invalid_http_400",
+      "passed": true
+    },
+    {
+      "name": "no_token_http_401",
+      "passed": true
+    },
+    {
+      "name": "missing_document_http_404",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "case": "documento_existente",
+      "method": "GET",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9F7:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "Radicado",
+        "IdRadicado",
+        "IdPlantilla",
+        "Tipo",
+        "NombrePlantilla",
+        "Campos",
+        "AccionesDisponibles",
+        "RequestId"
+      ],
+      "idDocumento": 1050,
+      "idPlantilla": 67,
+      "camposCount": 17,
+      "errorCodes": [],
+      "responseHash": "18033356bf366a01fb1a3fba01910cf7d4c4e88406ff038a5c2de3eb8c330800",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "Radicado": "string",
+            "IdRadicado": "number",
+            "IdPlantilla": "number",
+            "Tipo": "string",
+            "NombrePlantilla": "string",
+            "Campos": {
+              "type": "array",
+              "length": 17,
+              "sample": {
+                "NombreCampo": "string",
+                "NombreCanonico": "string",
+                "Etiqueta": "string",
+                "Valor": "string",
+                "TipoDato": "string",
+                "Orden": "number",
+                "Destacado": "boolean",
+                "Visible": "boolean"
+              }
+            },
+            "AccionesDisponibles": {
+              "PuedeVerDocumentos": "boolean",
+              "PuedeCopiarDatos": "boolean",
+              "PuedeAnexarExpediente": "boolean",
+              "PuedeRelacionar": "boolean"
+            },
+            "RequestId": "string"
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "camposCount": "number",
+              "destacadosCount": "number"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9F7:00000001",
+          "ResponseVersion": "1.0"
+        }
+      },
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=..."
+    },
+    {
+      "case": "id_plantilla_invalido",
+      "method": "GET",
+      "status": 400,
+      "success": false,
+      "requestId": "0HNQ1SMU5G9F8:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO"
+      ],
+      "responseHash": "ae7b32017d749ee9b7c62b1ee46a4bb4f98cb793f706d6cadb0f47469ba84f5b",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": "null",
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 1,
+            "sample": {
+              "Type": "string",
+              "Code": "string",
+              "Message": "string",
+              "UserMessage": "string",
+              "Field": "string"
+            }
+          }
+        },
+        "messageMeaning": "IdPlantilla invalido para detalle.",
+        "messageSha256": "449725b097970794e45b7dbc34b0e282c00cc3578e6309de7b90844171cec450",
+        "messageContentRedacted": true,
+        "errors": [
+          {
+            "Code": "CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO",
+            "UserMessage": "Selecciona una plantilla valida.",
+            "userMessageSha256": "21c6ed90a682d88d0b2f020a994662b4e7d337f34222cef070497b347528b699",
+            "Type": "Validation"
+          }
+        ],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9F8:00000001",
+          "ResponseVersion": "1.0"
+        }
+      },
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=..."
+    },
+    {
+      "case": "tipo_invalido",
+      "method": "GET",
+      "status": 400,
+      "success": false,
+      "requestId": "0HNQ1SMU5G9F9:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO"
+      ],
+      "responseHash": "eeec5469858b73c23dcb2a397d86dc1852fbd0f8f61890fa17912ffd08a9945b",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": "null",
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 1,
+            "sample": {
+              "Type": "string",
+              "Code": "string",
+              "Message": "string",
+              "UserMessage": "string",
+              "Field": "string"
+            }
+          }
+        },
+        "messageMeaning": "Tipo invalido para detalle.",
+        "messageSha256": "5185ca497f8cbfa7e21fbbc3e227661eb0a8dde37d3dda3056f1e0a8d17ca6aa",
+        "messageContentRedacted": true,
+        "errors": [
+          {
+            "Code": "CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO",
+            "UserMessage": "Selecciona tipo entrante o saliente.",
+            "userMessageSha256": "1c4bfa6fa3288f16df024a2c20f5eb92c382b06fc6f5eee78be3a0edea0b1991",
+            "Type": "Validation"
+          }
+        ],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9F9:00000001",
+          "ResponseVersion": "1.0"
+        }
+      },
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=..."
+    },
+    {
+      "case": "sin_token",
+      "method": "GET",
+      "status": 401,
+      "requestId": null,
+      "envelopeKeys": [],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [],
+      "responseHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract": {
+        "schema": "string",
+        "messageMeaning": null,
+        "messageSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "messageContentRedacted": true,
+        "errors": [],
+        "meta": {
+          "RequestId": null,
+          "ResponseVersion": null
+        }
+      },
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=..."
+    },
+    {
+      "case": "consecutivo_inexistente",
+      "method": "GET",
+      "status": 404,
+      "success": false,
+      "requestId": "0HNQ1SMU5G9FB:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "idDocumento": null,
+      "idPlantilla": null,
+      "camposCount": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_NOT_FOUND"
+      ],
+      "responseHash": "8bbd33463723351afc07f31a9be2128ac7069ee4d7581876115d6a0a56e1bd20",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": "null",
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 1,
+            "sample": {
+              "Type": "string",
+              "Code": "string",
+              "Message": "string",
+              "UserMessage": "string",
+              "Field": "string"
+            }
+          }
+        },
+        "messageMeaning": "Radicado no encontrado para plantilla/tipo.",
+        "messageSha256": "69cb11e913c86bd0d292dd5fe5579be7c2a68432e085039c4fd8da37bd732578",
+        "messageContentRedacted": true,
+        "errors": [
+          {
+            "Code": "CONSULTA_PREVIA_DETALLE_NOT_FOUND",
+            "UserMessage": "El radicado no existe para la plantilla y tipo seleccionados.",
+            "userMessageSha256": "b1244d97caaa724bc98aefea5ede836a237d9491540490107d34e4fc399aaaa0",
+            "Type": "Business"
+          }
+        ],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FB:00000001",
+          "ResponseVersion": "1.0"
+        }
+      },
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle?idPlantilla=...&tipo=..."
+    },
+    {
+      "case": "estructura_67",
+      "method": "GET",
+      "routeTemplate": "/api/radicacion/consulta-previa/plantillas/{idPlantilla}/estructura",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FC:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "IdPlantilla",
+        "NombrePlantilla",
+        "Tipo",
+        "Campos",
+        "Limits"
+      ],
+      "rowsCount": null,
+      "fieldsCount": 17,
+      "itemsCount": null,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "6fe70d9f2420d4c131ecd0c703c07e63bbb8b91e4e3cb3d49092ccdcb545a853",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "IdPlantilla": "number",
+            "NombrePlantilla": "string",
+            "Tipo": "string",
+            "Campos": {
+              "type": "array",
+              "length": 17,
+              "sample": {
+                "NombreCampo": "string",
+                "NombreCanonico": "string",
+                "Etiqueta": "string",
+                "TipoDato": "string",
+                "Control": "string",
+                "Autocomplete": {
+                  "Enabled": "boolean",
+                  "MinSearchLength": "number",
+                  "MaxResults": "number"
+                },
+                "Operador": "string",
+                "Orden": "number",
+                "Visible": "boolean",
+                "Requerido": "boolean",
+                "PermiteRango": "boolean",
+                "EsFijo": "boolean",
+                "Origen": "string",
+                "LongitudMaxima": "null",
+                "Opciones": {
+                  "type": "array",
+                  "length": 0,
+                  "sample": null
+                }
+              }
+            },
+            "Limits": {
+              "MaxCampos": "number",
+              "Truncated": "boolean"
+            }
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "cantidadCampos": "number"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FC:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "query_67",
+      "method": "POST",
+      "routeTemplate": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FD:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "TableId",
+        "Title",
+        "Columns",
+        "Rows",
+        "ToolbarActions",
+        "BulkActions",
+        "RowActions",
+        "MenuActions",
+        "CellActions",
+        "UserClaims",
+        "Pagination",
+        "Sorting"
+      ],
+      "rowsCount": 3,
+      "fieldsCount": null,
+      "itemsCount": null,
+      "total": 865,
+      "errorCodes": [],
+      "responseHash": "870a44005e44bd5cfad46d668e862c647adc5d1ab65964679341c87b9266f973",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "TableId": "string",
+            "Title": "string",
+            "Columns": {
+              "type": "array",
+              "length": 14,
+              "sample": {
+                "Key": "string",
+                "ColumnName": "string",
+                "DataIndex": "string",
+                "Field": "string",
+                "HeaderName": "string",
+                "Title": "string",
+                "DataType": "string",
+                "RenderType": "string",
+                "Visible": "boolean",
+                "Sortable": "boolean",
+                "Order": "number",
+                "Width": "number",
+                "Align": "string",
+                "Pinned": "null",
+                "LockPinned": "null",
+                "IsActionColumn": "boolean",
+                "Filterable": "boolean",
+                "FilterType": "string",
+                "AgGridFilterType": "string",
+                "FilterOptions": "null"
+              }
+            },
+            "Rows": {
+              "type": "array",
+              "length": 3,
+              "sample": {
+                "Id": "string",
+                "RowId": "string",
+                "Values": {
+                  "idRadicado": "number",
+                  "radicado": "string",
+                  "idPlantilla": "number",
+                  "tipo": "string",
+                  "codigoBarras": "string",
+                  "idEstadoRadicado": "number",
+                  "idExpedienteActual": "number",
+                  "fechaRadicacion": "string",
+                  "remitente": "string",
+                  "destinatario": "string",
+                  "cargoDestinatario": "string",
+                  "areaDestinatario": "string",
+                  "asunto": "string",
+                  "expedienteRelacionado": "null",
+                  "descripcionTramite": "string",
+                  "identificacionRemitente": "string",
+                  "codigoCliente": "string",
+                  "placa": "string",
+                  "acciones": "null"
+                },
+                "Cells": {
+                  "idRadicado": "number",
+                  "radicado": "string",
+                  "idPlantilla": "number",
+                  "tipo": "string",
+                  "codigoBarras": "string",
+                  "idEstadoRadicado": "number",
+                  "idExpedienteActual": "number",
+                  "fechaRadicacion": "string",
+                  "remitente": "string",
+                  "destinatario": "string",
+                  "cargoDestinatario": "string",
+                  "areaDestinatario": "string",
+                  "asunto": "string",
+                  "expedienteRelacionado": "null",
+                  "descripcionTramite": "string",
+                  "identificacionRemitente": "string",
+                  "codigoCliente": "string",
+                  "placa": "string",
+                  "acciones": "null"
+                },
+                "Meta": {
+                  "idPlantilla": "number",
+                  "tipo": "string"
+                }
+              }
+            },
+            "ToolbarActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "BulkActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "RowActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "MenuActions": {
+              "type": "array",
+              "length": 4,
+              "sample": {
+                "ActionId": "string",
+                "Label": "string",
+                "Placement": "string",
+                "Presentation": "string",
+                "Behavior": "string",
+                "BehaviorConfig": "null",
+                "Request": {
+                  "RowIdField": "string",
+                  "PayloadFields": {
+                    "idRadicado": "string",
+                    "radicado": "string",
+                    "idPlantilla": "string",
+                    "tipo": "string",
+                    "codigoBarras": "string"
+                  }
+                },
+                "Icon": "null",
+                "Tone": "null",
+                "RequiresConfirm": "boolean",
+                "ConfirmTitle": "null",
+                "ConfirmMessage": "null",
+                "IsDivider": "boolean",
+                "Children": "null",
+                "RequiredClaimsAny": "null",
+                "RequiredClaimsAll": "null",
+                "ClaimKey": "null",
+                "Rules": "null"
+              }
+            },
+            "CellActions": {
+              "type": "array",
+              "length": 1,
+              "sample": {
+                "ColumnKey": "string",
+                "Action": {
+                  "ActionId": "string",
+                  "Label": "string",
+                  "Placement": "string",
+                  "Presentation": "string",
+                  "Behavior": "string",
+                  "BehaviorConfig": {
+                    "menuItems": {
+                      "type": "array",
+                      "length": 4,
+                      "sample": "string"
+                    }
+                  },
+                  "Request": {
+                    "RowIdField": "string",
+                    "PayloadFields": {
+                      "idRadicado": "string",
+                      "radicado": "string",
+                      "idPlantilla": "string",
+                      "tipo": "string",
+                      "codigoBarras": "string"
+                    }
+                  },
+                  "Icon": "string",
+                  "Tone": "null",
+                  "RequiresConfirm": "boolean",
+                  "ConfirmTitle": "null",
+                  "ConfirmMessage": "null",
+                  "IsDivider": "boolean",
+                  "Children": "null",
+                  "RequiredClaimsAny": "null",
+                  "RequiredClaimsAll": "null",
+                  "ClaimKey": "null",
+                  "Rules": "null"
+                }
+              }
+            },
+            "UserClaims": {
+              "type": "array",
+              "length": 1,
+              "sample": "string"
+            },
+            "Pagination": {
+              "Page": "number",
+              "PageSize": "number",
+              "Total": "number"
+            },
+            "Sorting": {
+              "SortField": "string",
+              "SortDir": "string"
+            }
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FD:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "detalle_67",
+      "method": "GET",
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FE:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "Radicado",
+        "IdRadicado",
+        "IdPlantilla",
+        "Tipo",
+        "NombrePlantilla",
+        "Campos",
+        "AccionesDisponibles",
+        "RequestId"
+      ],
+      "rowsCount": null,
+      "fieldsCount": 17,
+      "itemsCount": null,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "94392af4701f30251d2552d57d77954176ce0ec4286856aa00767edb1daa7dfb",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "Radicado": "string",
+            "IdRadicado": "number",
+            "IdPlantilla": "number",
+            "Tipo": "string",
+            "NombrePlantilla": "string",
+            "Campos": {
+              "type": "array",
+              "length": 17,
+              "sample": {
+                "NombreCampo": "string",
+                "NombreCanonico": "string",
+                "Etiqueta": "string",
+                "Valor": "string",
+                "TipoDato": "string",
+                "Orden": "number",
+                "Destacado": "boolean",
+                "Visible": "boolean"
+              }
+            },
+            "AccionesDisponibles": {
+              "PuedeVerDocumentos": "boolean",
+              "PuedeCopiarDatos": "boolean",
+              "PuedeAnexarExpediente": "boolean",
+              "PuedeRelacionar": "boolean"
+            },
+            "RequestId": "string"
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "camposCount": "number",
+              "destacadosCount": "number"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FE:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "autocomplete_67",
+      "method": "POST",
+      "routeTemplate": "/api/radicacion/consulta-previa/plantillas/{idPlantilla}/campos/{nombreCanonico}/autocomplete",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FF:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "NombreCanonico",
+        "Items",
+        "HasMore"
+      ],
+      "rowsCount": null,
+      "fieldsCount": null,
+      "itemsCount": 3,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "b391a9b951ac79e5bde63b84e57484f11162da4a3e66ed979132a86238edbd2f",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "NombreCanonico": "string",
+            "Items": {
+              "type": "array",
+              "length": 3,
+              "sample": {
+                "Value": "string",
+                "Label": "string"
+              }
+            },
+            "HasMore": "boolean"
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "catalogVersion": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FF:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "estructura_69",
+      "method": "GET",
+      "routeTemplate": "/api/radicacion/consulta-previa/plantillas/{idPlantilla}/estructura",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FG:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "IdPlantilla",
+        "NombrePlantilla",
+        "Tipo",
+        "Campos",
+        "Limits"
+      ],
+      "rowsCount": null,
+      "fieldsCount": 14,
+      "itemsCount": null,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "0713d4cee1b6a41f34f0123691e31da17d1ff05d6884ab41e80f91a9b27f544f",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "IdPlantilla": "number",
+            "NombrePlantilla": "string",
+            "Tipo": "string",
+            "Campos": {
+              "type": "array",
+              "length": 14,
+              "sample": {
+                "NombreCampo": "string",
+                "NombreCanonico": "string",
+                "Etiqueta": "string",
+                "TipoDato": "string",
+                "Control": "string",
+                "Autocomplete": {
+                  "Enabled": "boolean",
+                  "MinSearchLength": "number",
+                  "MaxResults": "number"
+                },
+                "Operador": "string",
+                "Orden": "number",
+                "Visible": "boolean",
+                "Requerido": "boolean",
+                "PermiteRango": "boolean",
+                "EsFijo": "boolean",
+                "Origen": "string",
+                "LongitudMaxima": "null",
+                "Opciones": {
+                  "type": "array",
+                  "length": 0,
+                  "sample": null
+                }
+              }
+            },
+            "Limits": {
+              "MaxCampos": "number",
+              "Truncated": "boolean"
+            }
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "cantidadCampos": "number"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "OK",
+        "messageSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FG:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "query_69",
+      "method": "POST",
+      "routeTemplate": "/api/radicacion/consulta-previa/query",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FH:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "TableId",
+        "Title",
+        "Columns",
+        "Rows",
+        "ToolbarActions",
+        "BulkActions",
+        "RowActions",
+        "MenuActions",
+        "CellActions",
+        "UserClaims",
+        "Pagination",
+        "Sorting"
+      ],
+      "rowsCount": 0,
+      "fieldsCount": null,
+      "itemsCount": null,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "9cbb96ff3658c0b74488af1c430752dd55e10a07172be638b62ed242663d7719",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "TableId": "string",
+            "Title": "string",
+            "Columns": {
+              "type": "array",
+              "length": 11,
+              "sample": {
+                "Key": "string",
+                "ColumnName": "string",
+                "DataIndex": "string",
+                "Field": "string",
+                "HeaderName": "string",
+                "Title": "string",
+                "DataType": "string",
+                "RenderType": "string",
+                "Visible": "boolean",
+                "Sortable": "boolean",
+                "Order": "number",
+                "Width": "number",
+                "Align": "string",
+                "Pinned": "null",
+                "LockPinned": "null",
+                "IsActionColumn": "boolean",
+                "Filterable": "boolean",
+                "FilterType": "string",
+                "AgGridFilterType": "string",
+                "FilterOptions": "null"
+              }
+            },
+            "Rows": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "ToolbarActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "BulkActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "RowActions": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "MenuActions": {
+              "type": "array",
+              "length": 4,
+              "sample": {
+                "ActionId": "string",
+                "Label": "string",
+                "Placement": "string",
+                "Presentation": "string",
+                "Behavior": "string",
+                "BehaviorConfig": "null",
+                "Request": {
+                  "RowIdField": "string",
+                  "PayloadFields": {
+                    "idRadicado": "string",
+                    "radicado": "string",
+                    "idPlantilla": "string",
+                    "tipo": "string",
+                    "codigoBarras": "string"
+                  }
+                },
+                "Icon": "null",
+                "Tone": "null",
+                "RequiresConfirm": "boolean",
+                "ConfirmTitle": "null",
+                "ConfirmMessage": "null",
+                "IsDivider": "boolean",
+                "Children": "null",
+                "RequiredClaimsAny": "null",
+                "RequiredClaimsAll": "null",
+                "ClaimKey": "null",
+                "Rules": "null"
+              }
+            },
+            "CellActions": {
+              "type": "array",
+              "length": 1,
+              "sample": {
+                "ColumnKey": "string",
+                "Action": {
+                  "ActionId": "string",
+                  "Label": "string",
+                  "Placement": "string",
+                  "Presentation": "string",
+                  "Behavior": "string",
+                  "BehaviorConfig": {
+                    "menuItems": {
+                      "type": "array",
+                      "length": 4,
+                      "sample": "string"
+                    }
+                  },
+                  "Request": {
+                    "RowIdField": "string",
+                    "PayloadFields": {
+                      "idRadicado": "string",
+                      "radicado": "string",
+                      "idPlantilla": "string",
+                      "tipo": "string",
+                      "codigoBarras": "string"
+                    }
+                  },
+                  "Icon": "string",
+                  "Tone": "null",
+                  "RequiresConfirm": "boolean",
+                  "ConfirmTitle": "null",
+                  "ConfirmMessage": "null",
+                  "IsDivider": "boolean",
+                  "Children": "null",
+                  "RequiredClaimsAny": "null",
+                  "RequiredClaimsAll": "null",
+                  "ClaimKey": "null",
+                  "Rules": "null"
+                }
+              }
+            },
+            "UserClaims": {
+              "type": "array",
+              "length": 1,
+              "sample": "string"
+            },
+            "Pagination": {
+              "Page": "number",
+              "PageSize": "number",
+              "Total": "number"
+            },
+            "Sorting": {
+              "SortField": "string",
+              "SortDir": "string"
+            }
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "Sin resultados",
+        "messageSha256": "bf9fc1983ffa7841123ede5eaa7f41c6408f5369927fc89686bd00d761427b1d",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FH:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "detalle_69",
+      "method": "GET",
+      "routeTemplate": "/api/radicacion/consulta-previa/{radicado}/detalle",
+      "status": 404,
+      "success": false,
+      "requestId": "0HNQ1SMU5G9FI:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [],
+      "rowsCount": null,
+      "fieldsCount": null,
+      "itemsCount": null,
+      "total": 0,
+      "errorCodes": [
+        "CONSULTA_PREVIA_DETALLE_NOT_FOUND"
+      ],
+      "responseHash": "8eea7bcf08b2b074945694de8054a65a1b15619053d567f2516b09dafc400f97",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": "null",
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": "null"
+          },
+          "errors": {
+            "type": "array",
+            "length": 1,
+            "sample": {
+              "Type": "string",
+              "Code": "string",
+              "Message": "string",
+              "UserMessage": "string",
+              "Field": "string"
+            }
+          }
+        },
+        "messageMeaning": "Radicado no encontrado para plantilla/tipo.",
+        "messageSha256": "82e3018ca3c6c06fb7fa8acbc750c32f1d3ab6dd722667e8d38455b3ea78b5ca",
+        "messageContentRedacted": true,
+        "errors": [
+          {
+            "Code": "CONSULTA_PREVIA_DETALLE_NOT_FOUND",
+            "UserMessage": "El radicado no existe para la plantilla y tipo seleccionados.",
+            "userMessageSha256": "b1244d97caaa724bc98aefea5ede836a237d9491540490107d34e4fc399aaaa0",
+            "Type": "Business"
+          }
+        ],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FI:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    },
+    {
+      "case": "autocomplete_69",
+      "method": "POST",
+      "routeTemplate": "/api/radicacion/consulta-previa/plantillas/{idPlantilla}/campos/{nombreCanonico}/autocomplete",
+      "status": 200,
+      "success": true,
+      "requestId": "0HNQ1SMU5G9FJ:00000001",
+      "envelopeKeys": [
+        "success",
+        "message",
+        "data",
+        "meta",
+        "errors"
+      ],
+      "dataKeys": [
+        "NombreCanonico",
+        "Items",
+        "HasMore"
+      ],
+      "rowsCount": null,
+      "fieldsCount": null,
+      "itemsCount": 0,
+      "total": 0,
+      "errorCodes": [],
+      "responseHash": "64d49d406c099639101dbf739e54032abeb46082601e70016cc7b42a2608c35a",
+      "contract": {
+        "schema": {
+          "success": "boolean",
+          "message": "string",
+          "data": {
+            "NombreCanonico": "string",
+            "Items": {
+              "type": "array",
+              "length": 0,
+              "sample": null
+            },
+            "HasMore": "boolean"
+          },
+          "meta": {
+            "Total": "number",
+            "Page": "number",
+            "PageSize": "number",
+            "Status": "string",
+            "RequestId": "string",
+            "ResponseVersion": "string",
+            "RetryAfterMs": "null",
+            "Metadata": {
+              "catalogVersion": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "length": 0,
+            "sample": null
+          }
+        },
+        "messageMeaning": "Sin resultados",
+        "messageSha256": "bf9fc1983ffa7841123ede5eaa7f41c6408f5369927fc89686bd00d761427b1d",
+        "messageContentRedacted": false,
+        "errors": [],
+        "meta": {
+          "RequestId": "0HNQ1SMU5G9FJ:00000001",
+          "ResponseVersion": "1.0"
+        }
+      }
+    }
+  ],
+  "documentWritesExecuted": 0,
+  "database": {
+    "engine": "5.1.37-community",
+    "existingData": true,
+    "idPlantilla": 67,
+    "idDocumento": 1050,
+    "table": "RAD_GESTION",
+    "direction": "RADICACION ENTRANTE",
+    "modality": 1,
+    "beforeHash": "83b12562f9a32610c34d2a39a209219f5fedd8de66c97069c8057ed90bd4d35a",
+    "afterHash": "83b12562f9a32610c34d2a39a209219f5fedd8de66c97069c8057ed90bd4d35a"
+  },
+  "host": {
+    "completeApi": true,
+    "environment": "Production",
+    "logPath": ".tmp/scrum485-1794615877787-6f297f/scrum492-baseline.jsonl",
+    "apiAssemblySha256": "da0807240424e662435e0d6192eda7b4cbc363f086cb1d9834b9dea7d88d1d5d",
+    "stoppedVerified": true
+  },
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "authenticatedActor": true,
+    "aliasMatchesDatabase": true
+  },
+  "baselineObservations": [
+    {
+      "idPlantilla": 67,
+      "idDocumento": 1050,
+      "table": "RAD_GESTION",
+      "direction": "entrante",
+      "sqlTotal": 944,
+      "queryHttp": 200,
+      "queryTotal": 865,
+      "queryTotalEqualsSql": false,
+      "detailHttp": 200,
+      "detailMatchesSqlIdentity": true,
+      "autocompleteHttp": 200,
+      "autocompleteItems": 3,
+      "autocompleteEnabled": true,
+      "acceptanceOfNewImplementation": false
+    },
+    {
+      "idPlantilla": 69,
+      "idDocumento": 449,
+      "table": "RAD_GESTIONSALIENTE",
+      "direction": "saliente",
+      "sqlTotal": 436,
+      "queryHttp": 200,
+      "queryTotal": 0,
+      "queryTotalEqualsSql": false,
+      "detailHttp": 404,
+      "detailMatchesSqlIdentity": false,
+      "autocompleteHttp": 200,
+      "autocompleteItems": 0,
+      "autocompleteEnabled": true,
+      "acceptanceOfNewImplementation": false
+    }
+  ],
+  "positiveDocumentObserved": {
+    "http": 200,
+    "success": true,
+    "matchesSqlIdentity": true
+  },
+  "surveyCoverage": {
+    "templatesWithRows": [
+      67,
+      69
+    ],
+    "distinctTablesWithRows": [
+      "RAD_GESTION",
+      "RAD_GESTIONSALIENTE"
+    ],
+    "directionsWithRows": [
+      "entrante",
+      "saliente"
+    ],
+    "inactiveTemplatesWithRows": [],
+    "modalityCodesObserved": [
+      1,
+      2,
+      3
+    ]
+  },
+  "status": "baseline_captured",
+  "realApiE2EExecuted": true,
+  "newResolverInvoked": false,
+  "launcherSha256": "a15ffdb6ca05d03460c8e3e8a3d64aa90a61f92b7713bab59282a51a8f21fd8b",
+  "finishedAtUtc": "2026-11-14T00:25:19.592Z",
+  "stage": "baseline_before_implementation",
+  "baselineTransportAndExistingContractChecks": 32,
+  "acceptanceOfScrum492": false,
+  "preservationScope": "Filas muestreadas de ambas tablas, referencia 1050, conteos por plantilla, configuración de plantillas y secuencias consultadas; no acredita ausencia de cambios en toda la base ni concurrencia ajena.",
+  "knownLegacyDefects": [
+    "Plantilla 67: API total 865 frente a SQL 944; modalidades 2/3 excluidas.",
+    "Plantilla 69: API total 0 y detalle 404 frente a SQL 436; autocomplete vacío."
+  ],
+  "runtimeAssemblyHashes": {
+    "DocuArchi.Api.dll": "da0807240424e662435e0d6192eda7b4cbc363f086cb1d9834b9dea7d88d1d5d",
+    "MiApp.Services.dll": "f2789a589c9a9b80be9b5a92735fcdb1d69868c9fa544f30cfda0b256da0c9de",
+    "MiApp.Repository.dll": "781c0d3569fac1464561cfe132dcce327ac0da099118c8d0a9accf89396df096",
+    "MiApp.Models.dll": "673163cd30d39964aa8d368e5626389db03828c9e3174f22c4ed73b62d84a3a3",
+    "MiApp.DTOs.dll": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab"
+  },
+  "executionCommand": "node .tmp/scrum492-baseline-real.cjs",
+  "evidenceSourceHash": "e5e75c56b9e3068c6482b4c535d929df8039e945d4ed77da8a670d75741b9e1d"
+}

@@ -1,0 +1,57 @@
+{
+  "issueKey": "SCRUM-492",
+  "stage": "development_before_renewed_selection_api_and_react_acceptance",
+  "result": "PASS",
+  "verifiedAtUtc": "2026-11-14T16:29:06.657Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "771066589da915af6560071907269460935460b4",
+      "branch": "local-delivery/scrum-492",
+      "digest": "ff793432576183638a2462c730478f11075597d566e330bf02b28d8cee344ee5"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf",
+      "branch": "local-delivery/scrum-492",
+      "digest": "aa89ababd32ce7e2621cee8bba1e24a2c7467dec41dc9a8084fbe8a15e9ebc61"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d",
+      "branch": "local-delivery/scrum-492",
+      "digest": "97837b1528dcf183ce1c8bcd5ac17a865e64d77308f9edbcb7d6dd6b6aa62917"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116",
+      "branch": "local-delivery/scrum-492",
+      "digest": "7f0af9c8333aa003123219faf89c0ab3b5512de7cdb5e429eb7874a8b72d63e7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73",
+      "branch": "local-delivery/scrum-492",
+      "digest": "cabdf027e3c7425829eeb94e3e3ad77a229720d2c8db65d93c12199294469e21"
+    }
+  ],
+  "apiAssemblySha256AtRealApiExecution": "7022ad855aae3229ab3dc4af0cb0c22e91ccee167df15b4b674ba461d31ed4b3",
+  "apiAssemblySha256AtRealBrowserExecution": "7022ad855aae3229ab3dc4af0cb0c22e91ccee167df15b4b674ba461d31ed4b3",
+  "scope": "Siete repos .NET verificados y compilados. La API real aprobó 23/33. El experimento React 15/15 fue revertido y no acredita integración vigente; continuar en prompt separado."
+}

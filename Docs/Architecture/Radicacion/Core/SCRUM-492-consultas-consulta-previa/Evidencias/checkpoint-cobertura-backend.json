@@ -1,0 +1,61 @@
+{
+  "classification": "verified_development_checkpoint_with_runtime_acceptance_reused_for_unchanged_sources",
+  "receiptSha256": "5410566aac050d7f08e7b0628e6c8381aa0e5223ec84e762758ef36933a02694",
+  "developmentRepositories": {
+    "DocuArchiCore": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
+    "DocuArchi.Api": "693f5e26a7e75d20b0047475415b573363ff8bbf",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.DTOs": "e954ae77480ea308e302566c3bd25538b05ec545",
+    "MiApp.Models": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d",
+    "MiApp.Repository": "5cf65b1082de32dff4b77e2a9899736c778af116",
+    "MiApp.Services": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+  },
+  "runtimeAcceptanceRepositories": {
+    "DocuArchiCore": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+    "DocuArchi.Api": "693f5e26a7e75d20b0047475415b573363ff8bbf",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.DTOs": "e954ae77480ea308e302566c3bd25538b05ec545",
+    "MiApp.Models": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d",
+    "MiApp.Repository": "5cf65b1082de32dff4b77e2a9899736c778af116",
+    "MiApp.Services": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+  },
+  "coordinatorDeltaFiles": [
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/05-Pruebas.md",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/09-Aceptacion-Backend-Real.md",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/10-Revision-Cobertura-Controlada.md",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-copiar-lectura.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-lecturas-reales.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/casos-reales-pendientes-verificacion.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/descubrimiento-e2e-backend.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/jira-selects-actualizacion.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/matriz-cobertura-controlada.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/regresion-backend-ampliada-202-historico.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/regresion-backend-ampliada.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/revision-fixture-historico.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/revision-progreso.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
+    "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/documentation-local.json",
+    "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/architecture-review.json",
+    "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/build-manifest.json",
+    "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/implementation-snapshots.json",
+    "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/tasks.md",
+    "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+    "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaIdentidad492Tests.cs"
+  ],
+  "runtimeSourceChanges": false,
+  "newControlledTests": 11,
+  "controlledPassed": 213,
+  "controlledSourceSnapshot": "matriz-cobertura-controlada.json",
+  "lineEndingOnlySourceDifferences": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaIdentidad492Tests.cs",
+      "atTestSha256": "6b06beeefdcddc0723457e45649fab7ff98e5b75170b0e7884500c2c3d54bb95",
+      "currentSha256": "119aac19e06727afad9bd92517d7c808ccb531e947bb1c8531769428639cc394",
+      "normalizedSha256": "6b06beeefdcddc0723457e45649fab7ff98e5b75170b0e7884500c2c3d54bb95",
+      "reason": "Git local-delivery materializó CRLF; contenido idéntico al blob probado tras normalizar sólo finales CRLF a LF."
+    }
+  ],
+  "realE2ERerunForThisTestOnlyDelta": false,
+  "limit": "La aceptación HTTP conserva su fecha y unidad original. El delta posterior añade pruebas y documentación; no acredita los escenarios reales aún pendientes."
+}

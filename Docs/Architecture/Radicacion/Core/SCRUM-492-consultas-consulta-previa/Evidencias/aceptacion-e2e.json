@@ -1,0 +1,129 @@
+{
+  "issueKey": "SCRUM-492",
+  "recordedAtUtc": "2026-11-14T20:31:42.634817+00:00",
+  "status": "accepted_applicable_real_cases_with_authorized_exclusions",
+  "acceptanceComplete": true,
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "realBackend": [
+    {
+      "path": "aceptacion-lecturas-reales.json",
+      "sha256": "c4c3bdcde129368d1ef51a95d2e25199dba8bf82f57362f78e5dd1eff8e1380f",
+      "aggregatedNodeRunnersPassed": 6,
+      "httpRequestCount": null,
+      "command": "node Tools/e2e-agent/run-scrum492-consulta-previa-real.cjs --live --current-test-db --plantillas 67,69",
+      "scope": "Query, detalle y autocomplete para dos tablas y direcciones reales; contrastes SQL independientes. Seis runners agregados, no seis solicitudes HTTP."
+    },
+    {
+      "path": "aceptacion-copiar-lectura.json",
+      "sha256": "452f4349900a2c2f3437c38c6df1fd43ea7232467a003de7e73430f5c0b77294",
+      "checksPassed": 5,
+      "scope": "Preparación de copia sin query previo desde tabla saliente; origen y destino plantilla 69; no acredita referencias especiales BE-04."
+    },
+    {
+      "path": "aceptacion-selects-reales.json",
+      "sha256": "b8d672ce418d34ce2c71394eba2ef1a4a403ec3cbebc0dbe23d5de3856a2ba83",
+      "httpRequests": 23,
+      "checksPassed": 33,
+      "scope": "Evidencia anterior de selección; conservar su fecha y unidad. No sumar sus conteos a los seis runners ni atribuir resultados a React."
+    }
+  ],
+  "controlledRegression": {
+    "path": "regresion-backend-ampliada.json",
+    "sha256": "6f65dd685ce3dd9141a4b22c57e3782b0e042f643887fd6445447afac88ec9ab",
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0,
+    "includesFocal161": true,
+    "sourceSnapshot": "matriz-cobertura-controlada.json"
+  },
+  "priorFailedAttempt": {
+    "path": "regresion-backend-ampliada-intento-01.json",
+    "passed": 387,
+    "failed": 1,
+    "skipped": 12,
+    "fixtureFailureUnresolved": true,
+    "containerFixtureIncludedByOverbroadFilter": true
+  },
+  "pending": [],
+  "documentWritesExecuted": 0,
+  "frontendExecuted": false,
+  "ownHostsStoppedVerified": true,
+  "integrityLimits": "Hashes iguales en los alcances especificados en cada reporte; no certifica toda la base ni ausencia de escrituras de otros usuarios.",
+  "runnerPendingListInterpretation": "La lista pendiente del runner general incluye copiar por alcance propio de esa herramienta; la evidencia independiente de copia enlazada aquí cubre únicamente la preparación de lectura descrita.",
+  "currentRealDataSurvey": {
+    "path": "casos-reales-pendientes-verificacion.json",
+    "sha256": "3131c72f3544697a897b779afb92b6012d3516fbd151cb8aa5dbeae5c87542d0"
+  },
+  "legacyFixtureReview": {
+    "path": "revision-fixture-historico.json",
+    "sha256": "2903d367b93e8598efb59df8427c03a08a24bcde85975fa8d1d298545dc4dcbe",
+    "baselineRuntimeReproduced": false
+  },
+  "externalFollowups": [
+    {
+      "case": "frontend_implementation_and_browser_e2e",
+      "status": "discarded_from_backend_scrum_prompt_delivered",
+      "promptPr": 777,
+      "runtimeApproved": false
+    },
+    {
+      "case": "legacy_integration_fixture_failure",
+      "status": "warning_preserved_outside_changed_read_operations",
+      "evidence": "revision-fixture-historico.json",
+      "runtimeBaselineReproduced": false
+    }
+  ],
+  "notApplicableCases": [
+    {
+      "case": "table_shared_between_templates",
+      "evidence": "no-aplica-tabla-compartida.json",
+      "reason": "Cada configuración tiene su propia tabla, confirmado por el usuario.",
+      "executed": false,
+      "passed": false
+    }
+  ],
+  "inactiveCandidateSearch": {
+    "path": "busqueda-candidato-historico.json",
+    "sha256": "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99",
+    "apiRequestsExecuted": 0
+  },
+  "acceptedScope": "Backend SCRUM-492 según alcance autorizado; no incluye implementación React, tabla compartida no aplicable ni E2E histórica inactiva excluida.",
+  "excludedCases": [
+    {
+      "case": "inactive_template_with_documents",
+      "evidence": "exclusion-historico-inactivo.json",
+      "executed": false,
+      "passed": false,
+      "authorization": "explicit_user_instruction"
+    }
+  ]
+}

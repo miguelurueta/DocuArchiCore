@@ -1,0 +1,88 @@
+{
+  "exitCode": 0,
+  "results": ".tmp\\scrum492-pruebas\\20261114T104431Z",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--configuration",
+    "Debug",
+    "-p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-build",
+    "--filter",
+    "FullyQualifiedName~ConsultaPrevia",
+    "--logger",
+    "trx;LogFileName=resultados.trx",
+    "--results-directory",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-pruebas\\20261114T104431Z"
+  ],
+  "classification": "controlled_tests_not_real_api_e2e",
+  "counters": {
+    "total": "104",
+    "executed": "104",
+    "passed": "104",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "failures": [],
+  "recordedAtUtc": "2026-11-14T10:46:21.160895+00:00",
+  "realApiE2E": false,
+  "implementationCommits": [
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-mo-scrum-492-pr",
+      "branch": "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "commit": "0283ef463cea311ad8b81b489c0a85bf372bb621",
+      "files": [
+        "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-492-pr",
+      "branch": "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "commit": "65ca4150a86898ce48126ef4ac1f2fccba7c6e5c",
+      "files": [
+        "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+        "Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-492-pr",
+      "branch": "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "commit": "23ae283ea66d8be7fbe4a88e010f6df134662a01",
+      "files": [
+        "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs",
+        "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+        "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+        "Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs",
+        "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-492-pr",
+      "branch": "scrum-492-prompt-be-02-correcci-n-de-consultas-de",
+      "commit": "f28104d1aad85c16c26510e7b0dc9838cd140843",
+      "files": [
+        "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+        "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+      ]
+    }
+  ]
+}

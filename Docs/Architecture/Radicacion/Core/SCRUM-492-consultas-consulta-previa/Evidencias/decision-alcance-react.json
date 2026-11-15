@@ -1,0 +1,36 @@
+{
+  "issueKey": "SCRUM-492",
+  "recordedAtUtc": "2026-11-15T13:33:22.008208+00:00",
+  "userInstructions": [
+    "revierte react, para este cambio hay que crear un prompt react",
+    "descarta implementacion react",
+    "publica por mi"
+  ],
+  "decision": "frontend_implementation_discarded_for_backend_scrum_prompt_delivered_separately",
+  "previousTask7_10": "- [ ] 7.10 [M] Verificar la interacción de ambos desplegables en React con la API real corregida. Área/archivos: `D:/imagenesda/React/DocuArchiCore.react/src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.tsx (consumidor existente); Docs492/Evidencias/REAL-Select-React/`. Origen: D-01, D-08, D-09, RQ-01, RQ-08, RQ-09. Verificación: observar en navegador que las opciones se despliegan, la selección persiste, aplicar envía el canónico/valor acordado y limpiar restaura resultados; registrar build/entorno y evidencia visible. No atribuir esta interacción a pruebas HTTP ni cambiar React dentro de este SCRUM backend; su corrección requiere el prompt frontend separado. Estado vigente: corrección de React separada por instrucción del usuario; los cambios experimentales fueron revertidos. Preparado prompt FE-06, sin implementación autorizada ni aceptación frontend vigente; conservar las pruebas retiradas como historial.",
+  "currentTask7_10": "- [x] 7.10 [M] Entregar la corrección React como prompt independiente y descartar su implementación en SCRUM-492. Área/archivos: `Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md; Docs492/Evidencias/decision-alcance-react.json; integracion-prompt-fe06.json`. Origen: D-01, D-08, D-09, RQ-01, RQ-08, RQ-09, RQ-13 e instrucción expresa del usuario. Verificación: implementación React revertida y descartada; tres fuentes originales verificadas, prompt autocontenido entregado por PR #777 mergeado y repositorio privado restaurado. Esta tarea acredita entrega documental, no interacción UI aprobada; implementación y E2E frontend quedan fuera del cierre backend y requieren otro trabajo expresamente invocado.",
+  "runtimeFrontendApproved": false,
+  "frontendReimplementationAuthorized": false,
+  "restoredFilesVerified": [
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.ts",
+      "restoredSha256": "a18db1901a8a9d7b9960c9ce56af3b9e17a2dd4dc243ef4a065ad256d5afe20f"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+      "restoredSha256": "610f1e3eda7deb6cf2a38061e3d08d32574d20c37a2339111e1e2030f6401aca"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicado.ts",
+      "restoredSha256": "53aaba6db4e2cf883fe1e4a3af5b9629fb79d80e1a77f7281148b67752f94f2c"
+    }
+  ],
+  "promptPr": 777,
+  "promptMergeSha": "0d60e39714b560d73cf1e2c22386304a4e270be1",
+  "repositoryVisibilityAfter": "private",
+  "historicalFrontendEvidenceRetained": true,
+  "backendRealCasesStillRequired": [
+    "table_shared_between_templates",
+    "inactive_template_with_documents"
+  ]
+}

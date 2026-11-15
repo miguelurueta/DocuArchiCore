@@ -1,0 +1,97 @@
+{
+  "issueKey": "SCRUM-492",
+  "classification": "real_copy_preparation_readonly_not_be04_reference_acceptance",
+  "startedAtUtc": "2026-11-14T20:17:39.166Z",
+  "phase": "complete",
+  "cases": [
+    {
+      "name": "existing_source_and_index",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "http_copy_preparation_200",
+      "passed": true,
+      "observed": {
+        "status": 200
+      }
+    },
+    {
+      "name": "copied_asunto_matches_independent_source_sql",
+      "passed": true,
+      "observed": {
+        "valueRedacted": true
+      }
+    },
+    {
+      "name": "copy_origin_matches_full_persisted_identity",
+      "passed": true,
+      "observed": {}
+    },
+    {
+      "name": "source_reference_and_sequences_unchanged",
+      "passed": true,
+      "observed": {}
+    }
+  ],
+  "frontendExecuted": false,
+  "documentWritesExecuted": 0,
+  "source": {
+    "idPlantilla": 69,
+    "idDocumento": 381,
+    "table": "RAD_GESTIONSALIENTE",
+    "direction": "saliente"
+  },
+  "integrity": {
+    "beforeSha256": "00ba7f7bda83c63f4d7b6bf0983aaecf1c3aec7158e24124d7525c69aa4e7363",
+    "scope": "Source identity/asunto, source reference and sequences; no claim over unrelated database rows.",
+    "afterSha256": "00ba7f7bda83c63f4d7b6bf0983aaecf1c3aec7158e24124d7525c69aa4e7363"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "729bc7388e588ea3d3cff8c406729ec48fc53085"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    }
+  ],
+  "host": {
+    "completeApi": true,
+    "environment": "Production",
+    "stoppedVerified": true
+  },
+  "http": {
+    "status": 200,
+    "success": true,
+    "requestId": "0HNQ2HI2N0MID:00000003",
+    "errorCodes": [],
+    "responseSha256": "641045121cfe3205398f04ff7fecf68c9dea05b3aa64be2dc575b86d99d89dfa"
+  },
+  "status": "passed_real_copy_detail_recovery",
+  "finishedAtUtc": "2026-11-14T20:19:12.884Z",
+  "limit": "Direction-compatible source in RAD_GESTIONSALIENTE, destination is the same template; no assertion about cross-direction copy, reference IDs or BE-04 semantics.",
+  "executionCommand": "node .tmp/scrum492-copiar-lectura-real.cjs --live --current-test-db",
+  "launcherSha256": "e43ab02b2d4cd5f27cc73838c6c524e974a06b8439d77339badca2b24ac932ad"
+}

@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { discoverConsultaPreviaScenario, identifier, literal } = require('../src/consultaPreviaDocumentalScenario.cjs');
 const { login } = require('../src/auth');
 const { loadConfig } = require('../src/config');
 const { createHttpClient } = require('../src/httpClient');
@@ -49,34 +50,13 @@ function rows(sql) {
 }
 
 function discoverScenario() {
-  const configured = ID_PLANTILLA > 0 && TEXTO && TIPO
-    ? { idPlantilla: ID_PLANTILLA, nombreCanonico: NOMBRE_CANONICO, texto: TEXTO, tipo: TIPO, source: 'environment' }
-    : null;
-  if (configured) return configured;
-
-  const candidates = rows(`
-    SELECT
-      System_Plantilla_Radicado_id_Plantilla,
-      CASE WHEN Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END,
-      Consecutivo_Rad
-    FROM rad_gestion
-    WHERE System_Plantilla_Radicado_id_Plantilla IS NOT NULL
-      AND Tipo_radicado_plantilla IN (1, 2)
-      AND Consecutivo_Rad IS NOT NULL
-      AND CHAR_LENGTH(TRIM(Consecutivo_Rad)) >= 2
-    ORDER BY id_Radicado DESC
-    LIMIT 1
-  `);
-  assert.ok(candidates.length > 0, 'se requiere un radicado real para descubrir el escenario SCRUM-406');
-  const [idPlantilla, tipo, radicado] = candidates[0];
-  return {
-    idPlantilla: Number(idPlantilla),
-    nombreCanonico: NOMBRE_CANONICO,
-    texto: String(radicado).trim().slice(0, Math.min(8, String(radicado).trim().length)),
-    tipo,
-    expectedValue: String(radicado).trim(),
-    source: 'rad_gestion'
-  };
+  const scenario = discoverConsultaPreviaScenario(rows, {
+    idPlantilla: ID_PLANTILLA || undefined,
+    tipo: TIPO || undefined
+  });
+  return { ...scenario, nombreCanonico: NOMBRE_CANONICO,
+    texto: TEXTO || scenario.radicado,
+    expectedValue: !TEXTO && NOMBRE_CANONICO === 'radicado' ? scenario.radicado : undefined };
 }
 
 function firstValue(object, names) {
@@ -155,6 +135,14 @@ test('SCRUM-406 E2E live estructura -> autocomplete -> query', {
   const autocompleteData = firstValue(autocomplete.data, ['data', 'Data']);
   const items = firstValue(autocompleteData, ['items', 'Items']);
   assert.ok(Array.isArray(items) && items.length > 0, 'se requiere al menos una sugerencia real controlada');
+  const physicalColumn = scenario.nombreCanonico === 'radicado' ? 'Consecutivo_Rad' : firstValue(campo, ['NombreCampo']);
+  const expression = 'CAST(' + identifier(physicalColumn) + ' AS CHAR)';
+  const expected = rows('SELECT DISTINCT ' + expression + ' FROM ' + identifier(scenario.table)
+    + ' WHERE System_Plantilla_Radicado_id_Plantilla = ' + scenario.idPlantilla
+    + ' AND ' + expression + ' LIKE ' + literal('%' + scenario.texto.trim() + '%')
+    + " AND LTRIM(RTRIM(" + expression + ")) <> '' ORDER BY 1 ASC LIMIT 21").map(r => String(r[0]).trim());
+  assert.deepEqual(items.map(i => String(firstValue(i, ['Value']))), expected.slice(0, 20), 'sugerencias distintas y orden deben coincidir con SQL');
+  assert.equal(firstValue(autocompleteData, ['HasMore']), expected.length > 20, 'HasMore debe coincidir con límite+1 SQL');
   const value = firstValue(items[0], ['value', 'Value']);
   const label = firstValue(items[0], ['label', 'Label']);
   assert.ok(value && label, 'cada sugerencia debe contener value y label');
@@ -174,6 +162,11 @@ test('SCRUM-406 E2E live estructura -> autocomplete -> query', {
   });
   assert.equal(query.statusCode, 200, JSON.stringify(safeEvidence(query)));
   assert.equal(firstValue(query.data, ['success', 'Success']), true);
+  const sqlTotal = Number(rows('SELECT COUNT(*) FROM ' + identifier(scenario.table)
+    + ' WHERE System_Plantilla_Radicado_id_Plantilla = ' + scenario.idPlantilla
+    + ' AND ' + expression + ' LIKE ' + literal('%' + value + '%'))[0]?.[0]);
+  assert.equal(Number(firstValue(firstValue(firstValue(query.data, ['data']), ['Pagination']), ['Total'])), sqlTotal,
+    'aplicar la sugerencia conserva el alcance SQL de la plantilla');
 
   fs.mkdirSync(reportDir, { recursive: true });
   const evidencePath = path.join(reportDir, `evidence-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);

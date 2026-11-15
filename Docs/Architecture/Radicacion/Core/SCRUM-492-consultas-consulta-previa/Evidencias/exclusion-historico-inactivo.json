@@ -1,0 +1,26 @@
+{
+  "issueKey": "SCRUM-492",
+  "recordedAtUtc": "2026-11-15T14:53:16.503840+00:00",
+  "userInstruction": "exclulle, la verdad con la nueva regulacion solo estara activa una plantilla de radicacion entrante y una saliente",
+  "operatingRuleProvidedByUser": "Una plantilla activa de radicación entrante y una saliente.",
+  "case": "inactive_template_with_documents",
+  "disposition": "excluded_from_acceptance_by_explicit_user_authorization",
+  "executed": false,
+  "passed": false,
+  "replacementIntegrationExecuted": false,
+  "sourceDataChanged": false,
+  "runtimeHistoricalSupportRemoved": false,
+  "reason": "No se encontró candidato en seis bases locales y el usuario autorizó excluir exclusivamente este subcaso del cierre. La regla se registra como contexto operativo comunicado por el usuario.",
+  "previousTask7_3": "- [ ] 7.3 [M] Ejecutar E2E real de detalle directo. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js; Docs492/Evidencias/REAL-Detalle/`. Origen: D-04, D-08, D-09, RQ-04, RQ-08, RQ-09. Verificación: identidad real de otra tabla e histórico disponible, sin query previo, campos/casing y negativos contrastados; ningún escenario faltante se declara aprobado. Ejecución disponible: plantillas activas 67 y 69 aprobadas; histórico inactivo pendiente.",
+  "currentTask7_3": "- [x] 7.3 [M] Aceptar el detalle directo con datos reales del alcance operativo y registrar la exclusión autorizada del histórico inactivo. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js; Docs492/Evidencias/aceptacion-lecturas-reales.json; exclusion-historico-inactivo.json`. Origen: D-04, D-08, D-09, RQ-04, RQ-08, RQ-09 y autorización expresa del usuario. Verificación: API completa/JWT/MySQL real, detalle directo de plantillas activas 67 y 69 aprobado sobre sus propias tablas; el subcaso de histórico inactivo queda excluido del cierre, no ejecutado ni aprobado. Regla operativa comunicada por el usuario: una plantilla activa entrante y una saliente. Se conserva la compatibilidad implementada y la cobertura controlada del histórico.",
+  "realActiveDetailEvidence": "aceptacion-lecturas-reales.json",
+  "candidateSearchEvidence": {
+    "path": "busqueda-candidato-historico.json",
+    "sha256": "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99"
+  },
+  "limits": [
+    "No acredita un histórico inactivo real ni una integración con estado inducido.",
+    "La autorización no excluye las otras E2E aplicables ni CI, LEG, DOC, ERR o revisión arquitectónica.",
+    "La compatibilidad de lectura histórica implementada permanece sin cambios."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "recordedAtUtc": "2026-11-15T14:58:39.618700+00:00",
+  "completedTasks": 61,
+  "totalTasks": 63,
+  "documentaryStatus": "passed",
+  "documentarySymbols": 693,
+  "architectureStatus": "passed",
+  "limits": [
+    {
+      "severity": "INFO",
+      "code": "HISTORICAL_E2E_EXCLUDED_BY_USER",
+      "message": "El usuario excluyó expresamente el subcaso de histórico inactivo del cierre; no se ejecutó ni se aprobó ficticiamente. Detalle directo real de plantillas activas 67 y 69 aprobado."
+    },
+    {
+      "severity": "INFO",
+      "code": "FRONTEND_HANDOFF_COMPLETED_IMPLEMENTATION_DISCARDED",
+      "message": "El usuario descartó implementar React en SCRUM-492. FE-06 entregado por PR #777 mergeado; no hay aceptación UI vigente ni dependencia de integración frontend para este cierre backend."
+    },
+    {
+      "severity": "WARNING",
+      "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
+      "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa. Clasificación de alcance: fixture de alta/propietario fuera de las cuatro lecturas modificadas; se conserva como advertencia de regresión ampliada, no como PASS del fixture ni causa reproducida."
+    }
+  ],
+  "backendEvidence": "aceptacion-e2e.json",
+  "frontendScope": "reverted_prompt_FE06_only"
+}

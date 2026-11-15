@@ -304,6 +304,7 @@ public sealed class ConsultaPreviaRadicadoAutocompleteServiceTests
         var services = new ServiceCollection();
         services.AddSingleton(Mock.Of<IDapperCrudEngine>());
         services.AddConsultaPreviaRadicado(new ConfigurationBuilder().Build());
+        ConsultaPreviaDependenciasPrueba.Registrar(services);
 
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
@@ -411,7 +412,7 @@ public sealed class ConsultaPreviaRadicadoAutocompleteServiceTests
             estructura,
             new ConsultaPreviaRadicadoAutocompleteCatalog(resolver),
             providers,
-            new ConsultaPreviaRadicadoErrorResponseFactory());
+            new ConsultaPreviaRadicadoErrorResponseFactory(), resolucion: ConsultaPreviaDependenciasPrueba.CrearResolucion());
     }
 
     private static Mock<IConsultaPreviaRadicadoEstructuraService> EstructuraCon(

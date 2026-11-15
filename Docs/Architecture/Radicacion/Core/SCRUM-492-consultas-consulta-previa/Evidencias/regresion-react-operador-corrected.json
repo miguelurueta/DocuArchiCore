@@ -1,0 +1,235 @@
+{
+  "mode": "corrected",
+  "classification": "controlled_frontend_regression_not_real_browser_e2e",
+  "recordedAtUtc": "2026-11-14T17:15:48.291245+00:00",
+  "exitCode": 0,
+  "passed": 51,
+  "failed": 0,
+  "skipped": 0,
+  "command": [
+    "node",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-react-integration\\node_modules\\vitest\\vitest.mjs",
+    "run",
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.filters.test.ts",
+    "src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.test.tsx",
+    "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicado.test.tsx",
+    "src/modules/radicacion/consulta/services/consultaPreviaRadicado.service.test.ts",
+    "--reporter=json",
+    "--outputFile=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-react-pruebas\\20261114T171535Z\\vitest.json"
+  ],
+  "resultSha256": "3915183485517b997c276fe811d6c4c0edb147b35c5505344c0fa5b69b2a09b9",
+  "testFiles": [
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+    "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.filters.test.ts",
+    "src/modules/radicacion/consulta/components/ConsultaPreviaRadicadoFilters.test.tsx",
+    "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicado.test.tsx",
+    "src/modules/radicacion/consulta/services/consultaPreviaRadicado.service.test.ts"
+  ],
+  "cases": [
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-377] resuelve campos backend ordenados antes que fallback",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-377] normaliza aliases de fecha radicacion al canonico backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-407] adapta estructura data.Campos PascalCase a campos internos",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-407] no adapta campos invisibles desde estructura",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-377] usa fallback obligatorio cuando no hay campos backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-377] crea claves deterministicas para rangos de fecha",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.filters [SPEC:SCRUMCORE-377] construye resumen compacto de filtros activos",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUM-492] conserva el operador publicado para selecciones y los filtros previos",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] mapea query state y filtros al contrato backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-377] mapea filtros de fecha Desde/Hasta como rango backend",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-377] conserva fechas ISO al consultar el mismo día",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] extrae fila desde UiRowDto PascalCase",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-401] preserva metadata documental fuera de Values",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] extrae fila desde UiRowDto camelCase",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] resuelve acciones oficiales desde menu y columnas",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] agrega documentos relacionados al menu de acciones de consulta previa",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-376] arma payload de accion desde fila normalizada",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-378] prioriza columnas principales y fija acciones a la derecha",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-378] conserva columnas disponibles si no reconoce columnas principales",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] mapea detalle con campos principales y otros campos ordenados",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] adapta documentos a AppTreeTable y resuelve entrada del visor",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-393] adapta documentos PascalCase del backend a AppTreeTable",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.mapper [SPEC:SCRUMCORE-379] no resuelve visor si falta documentId o nombreGabinete",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] renderiza campos dinamicos y rangos de fecha",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] renderiza fallback obligatorio cuando no llegan campos backend",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] delega cambios sin aplicar busqueda por pulsacion",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-400] mantiene radicado y codigo de barras como inputs manuales",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-407] consulta autocomplete de remitente con metadata backend",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-407] no infiere autocomplete desde campos text legacy",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-400] guarda el texto de remitente en la clave canonica del filtro",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-407] al seleccionar sugerencia muestra label y guarda value",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-407] consulta autocomplete de destinatario y asunto sin aplicar busqueda",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-407] degrada a escritura manual cuando autocomplete falla",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] aplica, limpia y cierra mediante acciones explicitas",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] cierra con Escape y click fuera",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters [SPEC:SCRUMCORE-377] bloquea consulta con rango de fecha invalido",
+      "status": "passed"
+    },
+    {
+      "name": "ConsultaPreviaRadicadoFilters bloquea la consulta cuando falta uno de los extremos del rango de fecha",
+      "status": "passed"
+    },
+    {
+      "name": "useConsultaPreviaRadicado [SPEC:SCRUMCORE-375] crea estado inicial tipado",
+      "status": "passed"
+    },
+    {
+      "name": "useConsultaPreviaRadicado [SPEC:SCRUMCORE-375] alterna filtros y modo de seleccion sin perder estado",
+      "status": "passed"
+    },
+    {
+      "name": "useConsultaPreviaRadicado [SPEC:SCRUMCORE-376] no consulta con plantilla invalida y expone error recuperable",
+      "status": "passed"
+    },
+    {
+      "name": "useConsultaPreviaRadicado [SPEC:SCRUMCORE-401] conserva Meta documental en filas seleccionables",
+      "status": "passed"
+    },
+    {
+      "name": "useConsultaPreviaRadicado [SPEC:SCRUMCORE-401] conserva contexto documental desde metadata de tabla",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-376] construye endpoints de estructura, detalle y documentos",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-376] consulta query preservando ApiResponse<DynamicUiTableDto | null>",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-376] concentra acciones oficiales en service",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-376] obtiene estructura, detalle y documentos por GET",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-407] solicita autocomplete con body funcional exacto",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-401] resuelve contexto documental con params explicitos",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-401] normaliza contexto camelCase sin exigir gabinete ni campo",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-401] normaliza contexto documental embebido en metadata de fila",
+      "status": "passed"
+    },
+    {
+      "name": "consultaPreviaRadicado.service [SPEC:SCRUMCORE-401] normaliza contexto documental embebido en metadata de tabla",
+      "status": "passed"
+    }
+  ]
+}

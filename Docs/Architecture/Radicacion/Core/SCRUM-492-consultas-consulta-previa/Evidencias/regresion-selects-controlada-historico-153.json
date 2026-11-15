@@ -1,0 +1,125 @@
+{
+  "exitCode": 0,
+  "results": ".tmp\\scrum492-pruebas\\20261114T125800Z",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--configuration",
+    "Debug",
+    "-p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-build",
+    "--filter",
+    "FullyQualifiedName~ConsultaPrevia",
+    "--logger",
+    "trx;LogFileName=resultados.trx",
+    "--results-directory",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-pruebas\\20261114T125800Z"
+  ],
+  "classification": "controlled_tests_not_real_api_e2e",
+  "counters": {
+    "total": "153",
+    "executed": "153",
+    "passed": "153",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "failures": [],
+  "recordedAtUtc": "2026-11-14T13:00:23.216110+00:00",
+  "realApiE2E": false,
+  "sourceInventory": [
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "sha256": "5929b4206018f964a6f77a9434dffcaab407945da4be8ea53cf0d8d8fffe7b91"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+      "sha256": "4cd152546fe3741593cf92141bfed2e27cd52da26becc2be7e6df013a30c7352"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+      "sha256": "d7e64e53afc650d244917e4fa22618d7040ac76a826e02d98974aca8bbc1460f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs",
+      "sha256": "9881fa2d96a62cda32508d94e7835547a102af2b763aa65ef8c465e7e2ec90cf"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs",
+      "sha256": "92460efe15fcee739c24dcdc59b373faba972c8c00f30f166cec932fdbcf3d08"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+      "sha256": "a229691615deb9008228090dcca31171a59522584b2c8b752d4ae6cebae81ae1"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs",
+      "sha256": "37fd1fda6cb74515e4a45a1dd65b91c4a6b42854f1052fd6fc041f1db882d7ab"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs",
+      "sha256": "5052a9259a1633f3b223686b0486d474593311f367f728f9a74eb1fb5913cdb7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+      "sha256": "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "sha256": "1c6a19f650b9f6b280fae2922a7c55120d8d74aedc4375b629f438a571ece4db"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "72f71d299bba7f6ff9987ee597bdc2976c99749eed7603c99f4b3edf42ba4e21"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs",
+      "sha256": "f3e7316bfa40c613bab7535538243e164803eab022b5f59d678f14d38186c1d3"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs",
+      "sha256": "afec659f9bd34c1ef55fd190ec03c3e65715f36d4bfe267d3d23ec331c1ce9f7"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/SeleccionConsultaPreviaModels.cs",
+      "sha256": "5a7b25449f7543474ebee5cce020956e27e7b3d97394fd67a95777167c102910"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs",
+      "sha256": "083bcdea05e3feb3e32f70f6b59e60eded27a53129375580d84397f2b5419ad4"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs",
+      "sha256": "126d6345d5ef192dbfa085acdfae836a137b56449ec1519169e67e43687bcdd4"
+    }
+  ],
+  "limit": "Pruebas controladas de selección y regresión; la aceptación HTTP real del código corregido, la matriz ERR Production y la interacción React se registran aparte."
+}

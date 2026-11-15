@@ -1,0 +1,42 @@
+{
+  "issueKey": "SCRUM-492",
+  "baseSha": "09609f835f5954aae380e83e55f28b670a6f7134",
+  "originalBranch": "feature/SCRUMCORE-447",
+  "branch": "fix/scrum-492-operador-selecciones",
+  "files": [
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.ts",
+      "expectedSha256": "a18db1901a8a9d7b9960c9ce56af3b9e17a2dd4dc243ef4a065ad256d5afe20f",
+      "prepared": ".tmp\\scrum492-frontend-edit\\src\\modules\\radicacion\\consulta\\adapters\\consultaPreviaRadicado.mapper.ts",
+      "correctedSha256": "e853030b2401d9dd8737eb30d6e04b9c406b22e3db5faed05c6cf21a0eaac2c9"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/adapters/consultaPreviaRadicado.mapper.test.ts",
+      "expectedSha256": "610f1e3eda7deb6cf2a38061e3d08d32574d20c37a2339111e1e2030f6401aca",
+      "prepared": ".tmp\\scrum492-frontend-edit\\src\\modules\\radicacion\\consulta\\adapters\\consultaPreviaRadicado.mapper.test.ts",
+      "correctedSha256": "b6cb00050034048850172e1d1a31650123cb552f6705f7f864c141fdd20dda98"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicado.ts",
+      "expectedSha256": "53aaba6db4e2cf883fe1e4a3af5b9629fb79d80e1a77f7281148b67752f94f2c",
+      "prepared": ".tmp\\scrum492-frontend-edit\\src\\modules\\radicacion\\consulta\\hooks\\useConsultaPreviaRadicado.ts",
+      "correctedSha256": "2ae63f49403a78d0a4d790b219aada5bf6b623451b5e10f31470e351cd0e5fb8"
+    }
+  ],
+  "status": "implementation_discarded_by_user_prompt_merged_separately",
+  "commit": "a3e35da8cdaf3612b57485dbcbe9bebc94b0fffb",
+  "controlledTestEvidence": ".tmp/scrum492-react-tests-ultima.json",
+  "locallyAppliedAtUtc": "2026-11-14T17:18:27.529769+00:00",
+  "primaryBranchUnchanged": true,
+  "revertedAtUtc": "2026-11-14T17:41:44.135248+00:00",
+  "revertCommit": "60a94bd4e1310f6a09a401a9d211e916bec42590",
+  "primaryThreeFilesRestoredExactly": true,
+  "primaryBranchAndForeignChangesPreserved": true,
+  "active": false,
+  "backendIntegrationDependency": false,
+  "nextAction": "Do not implement React in SCRUM-492. FE-06 is delivered through merged PR #777; frontend runtime approval belongs to separately invoked work.",
+  "promptPublication": {
+    "pr": 777,
+    "mergeSha": "0d60e39714b560d73cf1e2c22386304a4e270be1"
+  }
+}

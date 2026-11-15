@@ -1,0 +1,900 @@
+{
+  "classification": "controlled_backend_regression_not_real_business_e2e",
+  "recordedAtUtc": "2026-11-14T23:16:21.246532+00:00",
+  "exitCode": 0,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj",
+    "--no-build",
+    "--no-restore",
+    "--configuration",
+    "Debug",
+    "-p:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-build",
+    "--filter",
+    "FullyQualifiedName~TramiteDiasVencimiento.Tests.ConsultaPrevia|FullyQualifiedName~TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests|FullyQualifiedName~TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests",
+    "--logger",
+    "trx;LogFileName=resultados.trx",
+    "--results-directory",
+    "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum492-regresiones-backend\\20261114T231617Z"
+  ],
+  "counters": {
+    "total": "213",
+    "executed": "213",
+    "passed": "213",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "cases": [
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"documento\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoRequestValido_RetornaDynamicUiTableConAcciones",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"WORKFLOW\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AddConsultaPreviaRadicado_RegistraServiceRepositoryFactory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_UsaDistinctParametrosYLimitMasUno",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_QueryAsync_ValidaRequestNullClaimsYServiceOk",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ConsultaYCierreFallidosConservanPrimariaYSecundaria",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaCommit_NoDevuelveContextoComoAltaConfirmada",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"proveedor\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.SelectorOperativoSeDelegaPorDireccionSinConsultarRepositorioDeIdentidad",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"no_disponible\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteControllerTests.GetAutocompleteAsync_Excepcion_Retorna500Sanitizado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.RadicadoProvider_RechazaOtraColumnaAntesDelRepository",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_LimitePublicadoNoSeAmpliaPorCapacidadInterna(longitud: 61, llamadas: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoArchitectureTests.Services_ConsultaPrevia_MantieneSubestructuraSinCsEnRaiz",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"proveedor\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CuandoTipoInvalido_RetornaBadRequestCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"timeout\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION INTERNA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"timeout\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_ContextoInvalidoNoAlcanzaPersistencia(plantilla: 10, actor: 2147483648, tipo: \"entrante\", codigo: \"CONSULTA_PREVIA_QUERY_CLAIM_REQUIRED\", resoluciones: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_AgrupaEtiquetasSinPerderIdsHistoricos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaHuerfana, codigo: \"DOCUMENTAL_REFERENCIA_HUERFANA\", http: 409)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"alias\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Repository_ComposicionIncompletaFallaSinEjecutarSql",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Estructura_QueryConservaCausaPrincipalEnMismoScope",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fabrica_ConservaCausaSinPublicarlaYLoggingSecundarioNoLaReemplaza(caso: \"db\", codigoTecnico: \"DB_1146\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Repository_CatalogoFallidoConservaCausaSinExitoVacio(caso: \"cause\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"timeout\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteControllerTests.GetAutocompleteAsync_UsuarioClaimInvalido_Retorna400SinServicio",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoActivo_RetornaReferencia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_AcreditaIdOTextoComoUnGrupoUnico(value: \" WEB \")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestValido_UsaCatalogoHibridoYLimitePredeterminado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"no_disponible\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoNoExiste_RetornaNotFoundCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Repository_CatalogoFallidoConservaCausaSinExitoVacio(caso: \"no_cause\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN PUBLICA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fuente_TransicionResuelvePorIdSinElegirTablaFija",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Repository_CatalogoFallidoConservaCausaSinExitoVacio(caso: \"exception\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoArchitectureTests.ProductCode_ConsultaPrevia_NoMigraArtefactosWebFormsLegacy",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.ProveedorEspecializado_ConservaValorTextualFiltrable(nombreCanonico: \"remitente\", columna: \"r.Remitente_Cor\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSinResultados_RetornaTablaVaciaConAcciones",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"proveedor\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_AcreditaIdOTextoComoUnGrupoUnico(value: \"Web\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ComposicionRealResuelveServicioYRepositorioSinAbrirConexion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryRadicadosAsync_UsaQueryOptionsParametrosYWhitelist",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoOrigenNoExiste_RetornaNotFoundCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_MetadataNoAutorizada_NoInvocaProvider(campoSistema: 0, comportamiento: \"LISTA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoArchitectureTests.Controller_ConsultaPrevia_CumpleContratoSeguridadYDelegacion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Whitelist_SeleccionNoHabilitaCamposFueraDePolitica(physical: \"GRUPOSOCIAL\", control: \"select\", visible: True, sistema: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"consecutivo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"direccion\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_TextoMenorAlMinimo_NoInvocaProvider",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_SeleccionVaciaNoAgregaPredicado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.ProveedorEspecializado_ConservaValorTextualFiltrable(nombreCanonico: \"destinatario\", columna: \"r.Destinatario_Cor\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"timeout\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"desconocida\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN INTERNA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteControllerTests.Controller_MantieneAuthorizePara401DelMiddleware",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"desconocida\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"sideways\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"merge\", expectedCode: \"CONSULTA_PREVIA_COPIAR_MODO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoDocNoRequiereRespuesta_NoEjecutaQ06NiQ07",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fabrica_ConservaCausaSinPublicarlaYLoggingSecundarioNoLaReemplaza(caso: \"desconocida\", codigoTecnico: \"DOCUMENTAL_CAUSA_NO_CLASIFICADA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"no_disponible\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fuente_ContextoAportadoNoPermiteCruzarAliasNiInyectarTabla(aliasResuelto: \"OTRO\", tabla: \"tabla_492\", motivo: ContextoInvalido)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_NoConvierteNumerosNiAdmiteOpcionesAjenas(value: \"Web\", operation: \"contains\", expected: \"CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"PRODUCCION\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_IdentidadAjenaEs404SinConsultarFilas(plantilla: 11, direccion: Entrante)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_RechazaAmbiguedadSinElegirArbitrariamente(caso: \"etiqueta_vacia\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN SIMPLIFICADA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_MetadataNoAutorizada_NoInvocaProvider(campoSistema: null, comportamiento: \"DIGITACION\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoArchitectureTests.ErrorCatalog_ConsultaPrevia_TieneCodigosUnicosYDescriptoresCompletos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_UsaConsultasParametrizadasDelOrigen",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: IdentidadInconsistente, codigo: \"DOCUMENTAL_IDENTIDAD_INCONSISTENTE\", http: 409)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoNoHayCompatibles_RetornaConflict",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaNoEncontrada, codigo: \"DOCUMENTAL_REFERENCIA_NO_ENCONTRADA\", http: 404)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoMetadataLegacy_RetornaCamposCanonicos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_ShouldPreserveFixedAndWhitelistedDynamicColumns",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"alias\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"campoOculto\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 501, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_PAGE_SIZE_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendRequiereEstado_EjecutaQ08",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: False, estado: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"interno\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.FalloSinExcepcionDistingueCausaNoDisponible",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 0, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroSolicitudRespuestaBuilder_ShouldPreserveResponseRequestContract",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"proveedor\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"proveedor\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.FieldResolver_MapeaCamposFijosYRechazaDinamicosNoAutorizados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_ErrorProvider_SanitizaDetalleInterno",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"proveedor\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_TIPO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldRejectNonRadicacionModulo(moduloRegistro: \"DOCUARCHI\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_VacioEsValidoSinOpcionesInventadas",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_CanceladaNoResuelveNiConsulta",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.ConexionConOtroPuertoNoAcreditaAliasAunqueCoincidaServidorYBase",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_CuandoCancelado_NoConsultaDatos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CancelacionEntreEtapasNoPublicaExitoNiError",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"campoInexistente\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_CAMPO_NO_PERMITIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION PUBLICA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSearchGeneral_RetornaResultadosSinNombreCanonico",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTodoOk_ConfirmaCommit",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"limiteMax\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoRequiereEstado_IgnoraTipoModuloRadicacionRequest",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"startsWith\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_AcreditaIdOTextoComoUnGrupoUnico(value: \"9\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_ContextoInvalidoNoAlcanzaPersistencia(plantilla: 2147483648, actor: 5, tipo: \"entrante\", codigo: \"CONSULTA_PREVIA_QUERY_ID_PLANTILLA_INVALIDO\", resoluciones: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_PropagaHasMoreYLimiteExplicito",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoPqr_EjecutaQ09",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"merge\", tipoRelacion: \"relacionado\", expectedCode: \"CONSULTA_PREVIA_RELACION_MODO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteControllerTests.GetAutocompleteAsync_ClaimsValidos_Retorna200YDelega",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"limiteMin\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_NoConvierteNumerosNiAdmiteOpcionesAjenas(value: \"OTRA_OPCION\", operation: \"equals\", expected: \"CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_RechazaAmbiguedadSinElegirArbitrariamente(caso: \"id_invalido\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoTipoModuloEnvioBackendNoExiste_UsaTipoModuloRadicacionComoFallback",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"timeout\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistrarRadicacionEntranteAsync_CuandoFallaPaso_RealizaRollbackTotal",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"no_disponible\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"timeout\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.TablaNoConsultaIdentidadYCancelacionNoSeConvierteEnError",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"remitente\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_CAMPO_NO_VISIBLE\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoFrecuenteAusente_NoCreaColumnaArtificial",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoFiltroRangoFecha_NormalizaHastaFinDeDia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.HttpProductionSerializaProyeccionSeguraYLogsCorrelacionados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_GetDetalleAsync_DelegaYMapeaStatus",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"no_disponible\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Fuente_HistoricaInactivaConservaTablaEIdentidadSinSelectorOperativo",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.RecursosInvalidosEInputInvalidoNoAbrenConexion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"desconocida\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.Facade_GetAutocompleteAsync_DelegaContratoCompleto",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"Radicacion\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"tipo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Whitelist_SeleccionNoHabilitaCamposFueraDePolitica(physical: \"GRUPOSOCIAL\", control: \"select\", visible: False, sistema: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"usuario\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"tabla\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACIÓN\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fuente_ContextoAportadoNoPermiteCruzarAliasNiInyectarTabla(aliasResuelto: \"DA\", tabla: \"tabla;DROP\", motivo: IdentidadInconsistente)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.Estructura_PublicaAutocompleteSoloSiMetadataPoliticaYProviderLoAutorizan",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"proveedor\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_NoConvierteNumerosNiAdmiteOpcionesAjenas(value: \"002\", operation: \"equals\", expected: \"CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_RechazaAmbiguedadSinElegirArbitrariamente(caso: \"id_reutilizado\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CausaPrimariaYFalloDelLoggerNoSeReemplazanNiSeSerializan",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fabrica_ConservaCausaSinPublicarlaYLoggingSecundarioNoLaReemplaza(caso: \"timeout\", codigoTecnico: \"DOCUMENTAL_CONSULTA_TIMEOUT\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_LimitePublicadoNoSeAmpliaPorCapacidadInterna(longitud: 60, llamadas: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"desconocida\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_MetadataNoAutorizada_NoInvocaProvider(campoSistema: 1, comportamiento: \"DIGITACION\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 321)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_IdentidadInternaContradictoriaNoAbreConexion(contradiccion: \"plantilla\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"desconocida\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"query\", cause: \"desconocida\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_InactivaResueltaSeTransportaUnaVezSinIndiceDocumental",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.CausaNoClasificadaDelSelectorSeConservaSinDeclararlaAusente",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RevalidacionContradictoriaRevierteAntesDeConsumoYConservaDiagnostico(cambiaTabla: False, motivo: \"PLANTILLA_SELECCION_CAMBIO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CopiarDatosAsync_DelegaYMapeaStatus",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests.MotivoInternoConservaCodigoMensajeYCorrelacion(motivo: ReferenciaAmbigua, codigo: \"DOCUMENTAL_REFERENCIA_AMBIGUA\", http: 409)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"desconocida\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.RequestDto_NoExponeIdentificadoresFisicosYPropiedadesExtraNoAlteranContrato",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoExiste_RetornaCamposVerticalesYDestacados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoDuplicadoAgrega_RetornaDuplicadoEvitado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.RadicadoProvider_UsaConsecutivoRadYSinFallbackDistinct",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"no_disponible\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Detalle_IdentidadAjenaEs404SinConsultarFilas(plantilla: 10, direccion: Saliente)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Fabrica_ConservaCausaSinPublicarlaYLoggingSecundarioNoLaReemplaza(caso: \"ausente\", codigoTecnico: \"DOCUMENTAL_CAUSA_NO_DISPONIBLE\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_AusenciaPosteriorNoReutilizaCamposDeOtraLectura",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"timeout\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Estructura_PublicaSelectCanonicoConOpcionesDelCatalogo(physical: \"MEDIORECEPCION\", canonical: \"tipoRecepcion\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_NoComparteOpcionesEntreAliasNiPlantillas",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_ID_PLANTILLA_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"timeout\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"desconocida\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Repository_SeleccionConstruyeMismoPredicadoParaFilasYCount",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AnexarExpedienteAsync_CuandoConfirmarFalse_RetornaRequiereConfirmacionSinPersistir",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaIdentidad492Tests.Detalle_DosFilasNoSeleccionaUnaIdentidadArbitraria",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 0, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 0, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_DESTINO_INVALIDA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroLogRespuestalBuilder_ShouldNormalizeModuloRegistroToRadicacion(moduloRegistro: \"RADICACION SIMPLIFICADA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Whitelist_SeleccionNoHabilitaCamposFueraDePolitica(physical: \"GRUPOSOCIAL\", control: \"text\", visible: True, sistema: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoPermisoInsuficiente_RetornaForbidden",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantilla: 10, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_RADICADO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"autocomplete\", cause: \"no_disponible\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"estructura\", cause: \"no_disponible\", logFailure: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Query_AcreditaIdOTextoComoUnGrupoUnico(value: \"2\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: True, estado: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoArchitectureTests.Repositories_ConsultaPrevia_UsanDapperCrudEngineQueryOptionsYTransaccionesControladas",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RevalidacionContradictoriaRevierteAntesDeConsumoYConservaDiagnostico(cambiaTabla: True, motivo: \"PLANTILLA_METADATA_CAMBIO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.EstructuraRepository_ProyectaCampoSistemaComoMetadataNullable",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroGeneralBuilder_ShouldPreserveGeneralRegistrationContract",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_RequestInvalido_RechazaAntesDeEstructuraYProvider(caso: \"contexto\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaResolucion492Tests.Query_ContextoInvalidoNoAlcanzaPersistencia(plantilla: 10, actor: 5, tipo: \"saliente\", codigo: \"CONSULTA_PREVIA_QUERY_TIPO_INVALIDO\", resoluciones: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.AddConsultaPreviaRadicado_ResuelveGrafoAutocompleteCompleto",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ErrorResponseFactory_SanitizaSqlPathsYSecretos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccionHttpProduction492Tests.FalloCatalogo_ConservaContratoCausaCorrelacionYSanitizacionEnProduction(operation: \"detalle\", cause: \"proveedor\", logFailure: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Whitelist_SeleccionNoHabilitaCamposFueraDePolitica(physical: \"campo_ajeno\", control: \"select\", visible: True, sistema: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Estructura_PublicaSelectCanonicoConOpcionesDelCatalogo(physical: \"GRUPOSOCIAL\", canonical: \"tipoPoblacion\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCampoOrdinario_OmiteReferenciaSinConsultarIdentificadoresTecnicos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoNoPermitido_RetornaErrorCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoExiste_RetornaReferenciaSinUsarCamposDestinoActuales",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaSeleccion492Tests.Catalogo_RechazaAmbiguedadSinElegirArbitrariamente(caso: \"id_texto_ambiguo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_RechazaColumnaNoResueltaAntesDeConsultar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests.RegistroPlantillaBuilder_CuandoRemitenteIncluyeIdentificacion_PersisteSoloNombreEnRemitenteCor",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCompatible_RetornaCamposYDetectaSobrescritura",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoAutocompleteServiceTests.GetAutocompleteAsync_CeroResultados_Retorna200Empty",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"agrega\", tipoRelacion: \"legacy\", expectedCode: \"CONSULTA_PREVIA_RELACION_TIPO_INVALIDO\")",
+      "outcome": "Passed"
+    }
+  ],
+  "trxSha256": "7be24deca35cfa11bf62b72a76cc951cacd5496357da884a5e690d2bf69defc1",
+  "sourceClasses": [
+    "TramiteDiasVencimiento.Tests.ConsultaPrevia",
+    "TramiteDiasVencimiento.Tests.Radicacion.ResolucionDocumental.ResolucionDocumentalServiceTests",
+    "TramiteDiasVencimiento.Tests.RegistrarRadicacionEntranteRepositoryTransactionTests"
+  ],
+  "failedCaseNames": []
+}
