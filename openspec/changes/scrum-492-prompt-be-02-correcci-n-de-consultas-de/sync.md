@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-492`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | frontera HTTP/composición de las lecturas afectadas | pending | n/a | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP/composición de las lecturas afectadas | done | https://github.com/miguelurueta/DocuArchi.Api/pull/262 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación SCRUM-492 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/776 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | done | https://github.com/miguelurueta/MiApp.Services/pull/336 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | done | https://github.com/miguelurueta/MiApp.Services/pull/336 | pending | merged |
 | MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/226 | pending | merged |
 | MiApp.Models | yes | implementation_required | contexto documental interno aditivo en modelos ConsultaPrevia | done | https://github.com/miguelurueta/MiApp.Models/pull/143 | pending | merged |
 
