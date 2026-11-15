@@ -18,7 +18,7 @@ Use this template at the start of each Jira ticket (`SCRUM-492`) to decide exact
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | pending | n/a | pending | waiting_dependencies |
-| MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/226 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | done | https://github.com/miguelurueta/MiApp.Repository/pull/226 | pending | blocked |
 | MiApp.Models | yes | implementation_required | contexto documental interno aditivo en modelos ConsultaPrevia | done | https://github.com/miguelurueta/MiApp.Models/pull/143 | pending | merged |
 
 ## Operating Rule
