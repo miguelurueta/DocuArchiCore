@@ -159,6 +159,6 @@ Ampliación autorizada por el usuario: corregir los desplegables Tipo de Poblaci
 ## 9. Publicación y cierre
 
 
-- [ ] 9.1 [M] Publicar implementación con medición vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-492 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: sólo después de gates y autorización aplicables, con PRs de código real, unidad propia y reporte de medición. <!-- opsxj:post-publish -->
+- [x] 9.1 [M] Publicar implementación con medición vigente. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-492 -NonInteractive -MeasurePublish`. Origen: D-12, RQ-12. Verificación: sólo después de gates y autorización aplicables, con PRs de código real, unidad propia y reporte de medición. <!-- opsxj:post-publish -->
 
 - [ ] 9.2 [M] Verificar merges y entrega final autorizada. Área/archivos: `opsxj:orchestrate:archive; final delivery; evidencia final`. Origen: D-09, D-12, RQ-09, RQ-12. Verificación: CI aprobado, E2E real y siete checkouts finales verificados antes de archivo/Jira; restauración privada comprobada si hubo ventana pública. <!-- opsxj:post-publish -->

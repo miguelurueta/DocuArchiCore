@@ -23,7 +23,7 @@ Se mantienen los códigos `CONSULTA_PREVIA_*`, `errors[].Code`, `UserMessage`, s
 | Índice/configuración/fila contradictorios o esquema incompatible | Error técnico del consumidor, 500 |
 | Fallo técnico de estructura en autocomplete | Error técnico, 500; no se degrada a campo no permitido |
 
-Los mensajes del proveedor, SQL, secretos, rutas y datos documentales no se incorporan al diagnóstico. Las acciones de escritura/copiar conservan su implementación previa; este cambio no certifica su adopción del nuevo resolvedor. La evidencia de compatibilidad HTTP se contrasta con [baseline-http.json](Evidencias/baseline-http.json); la aprobación final exige completar las pruebas pendientes.
+Los mensajes del proveedor, SQL, secretos, rutas y datos documentales no se incorporan al diagnóstico. Las acciones de escritura/copiar conservan su implementación previa; este cambio no certifica su adopción del nuevo resolvedor. La evidencia de compatibilidad HTTP se contrasta con [baseline-http.json](Evidencias/baseline-http.json); la aceptación del alcance autorizado y sus exclusiones se registra en [aceptacion-e2e.json](Evidencias/aceptacion-e2e.json).
 
 ## Selecciones de población y recepción
 

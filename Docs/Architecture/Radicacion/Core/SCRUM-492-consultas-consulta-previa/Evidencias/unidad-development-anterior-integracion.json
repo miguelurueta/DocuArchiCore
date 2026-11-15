@@ -1,0 +1,159 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "catalogVersion": "2026.06.07",
+    "solution": "DocuArchiCore.sln",
+    "coordinator": {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "sha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
+      "snapshotKind": "verified_development_commit"
+    },
+    "repositories": [
+      {
+        "repo": "DocuArchi.Api",
+        "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+        "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+      },
+      {
+        "repo": "MiApp.Models",
+        "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+        "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+        "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+      },
+      {
+        "repo": "MiApp.Services",
+        "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+        "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+      }
+    ],
+    "validationProfiles": [
+      "backend",
+      "docs",
+      "e2e-node"
+    ],
+    "frontendScope": {
+      "status": "prompt_only_not_implemented",
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+      "changesRevertedByUserInstruction": true
+    },
+    "runtimeAcceptanceEvidence": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-lecturas-reales.json",
+      "coordinatorSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+      "sourceCompatibilityEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json"
+    }
+  },
+  "snapshots": {
+    "issueKey": "SCRUM-492",
+    "recordedAtUtc": "2026-11-14T20:31:42.634817+00:00",
+    "scope": "verified_development_unit_after_test_only_delta_runtime_evidence_preserved_not_merged",
+    "repositories": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
+        "baseSha": null,
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+        "files": []
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf",
+        "baseSha": "d65dd09c4115fb076ade777ebe71a2e915445843",
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-492-pr",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+        "files": [
+          "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+          "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs"
+        ]
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "baseSha": null,
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+        "files": []
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "baseSha": null,
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+        "files": []
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d",
+        "baseSha": "1a80d27c5557cd86835118de50b6664bae217c2f",
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-mo-scrum-492-pr",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+        "files": [
+          "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+          "Models/Radicacion/ConsultaPrevia/SeleccionConsultaPreviaModels.cs"
+        ]
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "5cf65b1082de32dff4b77e2a9899736c778af116",
+        "baseSha": "911bf0769b699fc77e233fdc1047ac3f704e4068",
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-492-pr",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+        "files": [
+          "Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs",
+          "Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs",
+          "Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs",
+          "Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs",
+          "Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs"
+        ]
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73",
+        "baseSha": "7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc",
+        "sourceRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-492-pr",
+        "executionRoot": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+        "files": [
+          "Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs",
+          "Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+          "Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs",
+          "Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs",
+          "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+          "Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs",
+          "Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs"
+        ]
+      }
+    ],
+    "frontendScope": {
+      "status": "prompt_only_not_implemented",
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+      "changesRevertedByUserInstruction": true
+    },
+    "developmentReceipt": {
+      "path": ".git/opsxj/local-delivery/SCRUM-492/development.receipt.json",
+      "sha256": "5410566aac050d7f08e7b0628e6c8381aa0e5223ec84e762758ef36933a02694",
+      "result": "PASS"
+    },
+    "runtimeAcceptanceEvidence": {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-lecturas-reales.json",
+      "coordinatorSha": "729bc7388e588ea3d3cff8c406729ec48fc53085",
+      "sourceCompatibilityEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json"
+    }
+  },
+  "limits": "Historical development capture preserved; no new execution is attributed to it."
+}
