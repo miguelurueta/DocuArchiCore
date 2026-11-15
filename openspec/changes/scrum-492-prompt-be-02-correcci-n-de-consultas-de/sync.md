@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-492`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | frontera HTTP/composición de las lecturas afectadas | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación SCRUM-492 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/776 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP/composición de las lecturas afectadas | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación SCRUM-492 | pending | https://github.com/miguelurueta/DocuArchiCore/pull/776 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/143 | pending | in_review |
+| MiApp.Services | yes | implementation_required | adopción de resolución, dirección, proveedores y diagnóstico compatible | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | query/COUNT, detalle, valores distintos y causa de lectura | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | contexto documental interno aditivo en modelos ConsultaPrevia | done | https://github.com/miguelurueta/MiApp.Models/pull/143 | pending | in_review |
 
 ## Operating Rule
 
