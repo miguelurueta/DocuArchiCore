@@ -1,0 +1,755 @@
+﻿{
+    "skill":  "backend-architecture-review",
+    "status":  "passed",
+    "reviewedBy":  "Codex",
+    "reviewedAtUtc":  "2026-11-15T18:51:46.563315+00:00",
+    "commitSha":  "64568fd40b2ee1573c151e91b6803f8c7ba17237",
+    "requiredE2E":  true,
+    "e2eEvidence":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
+    "findings":  [
+                     {
+                         "severity":  "INFO",
+                         "code":  "HISTORICAL_E2E_EXCLUDED_BY_USER",
+                         "message":  "El usuario excluyó expresamente el subcaso de histórico inactivo del cierre; no se ejecutó ni se aprobó ficticiamente. Detalle directo real de plantillas activas 67 y 69 aprobado."
+                     },
+                     {
+                         "severity":  "INFO",
+                         "code":  "FRONTEND_HANDOFF_COMPLETED_IMPLEMENTATION_DISCARDED",
+                         "message":  "El usuario descartó implementar React en SCRUM-492. FE-06 entregado por PR #777 mergeado; no hay aceptación UI vigente ni dependencia de integración frontend para este cierre backend."
+                     },
+                     {
+                         "severity":  "WARNING",
+                         "code":  "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
+                         "message":  "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa. Clasificación de alcance: fixture de alta/propietario fuera de las cuatro lecturas modificadas; se conserva como advertencia de regresión ampliada, no como PASS del fixture ni causa reproducida."
+                     }
+                 ],
+    "codeReadabilityReview":  {
+                                  "reviewedBy":  "Codex",
+                                  "reviewedAtUtc":  "2026-11-14T15:38:34.107221+00:00",
+                                  "members":  [
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Autocomplete.IConsultaPreviaRadicadoAutocompleteRepository.GetDistinctValuesAsync`0(:ConsultaPreviaRadicadoAutocompleteQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "5d835801b56fd50e8b01c5c3868a49a265ef3237040f65cf7e0f91d96ed7a34c",
+                                                      "status":  "passed",
+                                                      "explanation":  "La firma documenta campo autorizado, alias y cancelación; devuelve valores/HasMore, no un COUNT. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoAutocompleteRepository.GetDistinctValuesAsync, consumido por las cuatro estrategias de ConsultaPreviaRadicadoAutocompleteProviders.cs; se conserva el contrato público y los dobles/consumidores fuera del diff."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteRepository.ConsultaPreviaRadicadoAutocompleteRepository.ctor(:IDapperCrudEngine,:IFuenteDocumentalConsultaPreviaRepository?,:IDbConnectionFactory?,:IResolucionDocumentoRadicacionRepository?)",
+                                                      "sourceHash":  "bb0c5b01c309ee2c07e09e601648a02ae4dee4736a75c539ffcb6a033b45497a",
+                                                      "status":  "passed",
+                                                      "explanation":  "La transición construye Fuente sólo con fábrica y resolución disponibles; no introduce tabla por defecto. Los opcionales conservan posiciones existentes. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteRepository.GetDistinctValuesAsync`0(:ConsultaPreviaRadicadoAutocompleteQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "edf6bb56c1f05799eff5e84461bb98190444873e86c6af4621ac0b8e06304bc4",
+                                                      "status":  "passed",
+                                                      "explanation":  "Acredita plantilla/alias/dirección y columnas antes del DISTINCT parametrizado; limita a n+1, deduplica y preserva Cause/cancelación. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoAutocompleteRepository.GetDistinctValuesAsync, consumido por las cuatro estrategias de ConsultaPreviaRadicadoAutocompleteProviders.cs; se conserva el contrato público y los dobles/consumidores fuera del diff."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteRepository.ValidarConsultaAutocomplete`0(:ConsultaPreviaRadicadoAutocompleteQuery,:string)",
+                                                      "sourceHash":  "66d8a06af9c469e53fdb09c1035c3d514a1dee1820207b9a975b104dec0d7708",
+                                                      "status":  "passed",
+                                                      "explanation":  "Rechaza plantilla, tipo, límite, alias y columna no autorizados antes del motor; ArgumentException describe el rechazo local. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura.ICatalogoSeleccionConsultaPreviaRepository.ConsultarOpcionesCampoSeleccionAsync`0(:long,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "ba57aa58fdf29c863606c84922f3198020dbdddaf0d64409d9d97d49ccd8d0d4",
+                                                      "status":  "passed",
+                                                      "explanation":  "La interfaz distingue catálogo vacío correcto de fallo y exige plantilla/campo/alias; el token no promete cancelar SQL legado ya enviado. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura.CatalogoSeleccionConsultaPreviaRepository.CatalogoSeleccionConsultaPreviaRepository.ctor(:IDapperCrudEngine)",
+                                                      "sourceHash":  "e3f961bfd56d76e48c03253d3ab18a94bf03d6b3eb731bf962b5856a80c5f4b1",
+                                                      "status":  "passed",
+                                                      "explanation":  "El constructor conserva el motor existente; no abre conexiones ni crea un catálogo paralelo. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Estructura/CatalogoSeleccionConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura.CatalogoSeleccionConsultaPreviaRepository.ConsultarOpcionesCampoSeleccionAsync`0(:long,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "253714aa87829f856697554feee1c62529952c9bf51f605fb3ce271d601cc897",
+                                                      "status":  "passed",
+                                                      "explanation":  "Whitelist de dos campos e ID int positivo; Filters parametrizados por plantilla/campo, alias obligatorio, sin límite ni auditoría de valores; fallo no se vuelve vacío. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura.IConsultaPreviaRadicadoEstructuraRepository.GetCamposEstructuraAsync`0(:ConsultaPreviaRadicadoEstructuraQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "4979fd1b6d9f05f21f1c4cd9c1aeea51120cf18da1008cb8437873d0fb543fc5",
+                                                      "status":  "passed",
+                                                      "explanation":  "La firma de configuración describe parámetros y retorno ordenado; mantiene el nombre del contrato consumido por EstructuraService. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoEstructuraRepository.GetCamposEstructuraAsync, consumido por ConsultaPreviaRadicadoEstructuraService y sus implementaciones/dobles; no se ordena migración del contrato previo."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraRepository.GetCamposEstructuraAsync`0(:ConsultaPreviaRadicadoEstructuraQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "d8e911079202cd0652752b77fabc5d4cb27ee5641b9cf4a5e388bf3c2c502a57",
+                                                      "status":  "passed",
+                                                      "explanation":  "Lee metadata de la plantilla con parámetros y orden estable, límite histórico 100; conserva Cause en fallo y observa cancelación antes/después del motor. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoEstructuraRepository.GetCamposEstructuraAsync, consumido por ConsultaPreviaRadicadoEstructuraService y sus implementaciones/dobles; no se ordena migración del contrato previo."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.IConsultaPreviaRadicadoRepository.QueryRadicadosAsync`0(:ConsultaPreviaRadicadoQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "63089ee146d67d100fc4fcfc05b88781350726644ddd0e45bc30a2e043f4c483",
+                                                      "status":  "passed",
+                                                      "explanation":  "La interfaz exige plan interno acreditado y devuelve filas/total del mismo alcance sin confundir cancelación con ausencia. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoRepository.QueryRadicadosAsync, consumido por ConsultaPreviaRadicadoQueryService; nombre propio del contrato público previo, conservado con su interfaz/implementaciones."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.IConsultaPreviaRadicadoRepository.GetDetalleRadicadoAsync`0(:ConsultaPreviaRadicadoDetalleQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "1d7a908fd95e61ce5522fb9eba99b0ed0e432ab9f744a35182077a01be35df91",
+                                                      "status":  "passed",
+                                                      "explanation":  "La interfaz de detalle expresa identidad completa y ausencia explícita; no promete elegir una fila ambigua. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoRepository.GetDetalleRadicadoAsync, consumido por ConsultaPreviaRadicadoDetalleService; se mantiene firma compartida y no se obliga a los llamadores de transición a renombrar."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ConsultaPreviaRadicadoRepository.ctor(:IDapperCrudEngine,:IFuenteDocumentalConsultaPreviaRepository?,:IDbConnectionFactory?,:IResolucionDocumentoRadicacionRepository?)",
+                                                      "sourceHash":  "da6cfb07b10acd15656fe6298fa0802c7c6b7be676af103594fb13c08ffab6df",
+                                                      "status":  "passed",
+                                                      "explanation":  "Compone la misma capacidad transitoria que Autocomplete; sin fábrica/resolución no fabrica una fuente ni reutiliza tabla fija. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.QueryRadicadosAsync`0(:ConsultaPreviaRadicadoQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "0a84eb7dd5c7d20f572a9de6effcb904551b8b0a734ad42591cc210b92e856e2",
+                                                      "status":  "passed",
+                                                      "explanation":  "Columnas se contrastan con metadata; SELECT y COUNT comparten where y parámetros, sólo filas llevan orden/paginación; preserva causa de ambas lecturas. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoRepository.QueryRadicadosAsync, consumido por ConsultaPreviaRadicadoQueryService; nombre propio del contrato público previo, conservado con su interfaz/implementaciones."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.GetDetalleRadicadoAsync`0(:ConsultaPreviaRadicadoDetalleQuery,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "d2f2b3795be865631e3df19072aea6839d41320ddc6841ef64b423315b1cfd4b",
+                                                      "status":  "passed",
+                                                      "explanation":  "Detalle acredita identidad y esquema; WHERE une plantilla/ID/consecutivo y LIMIT 2 detecta ambigüedad; cero filas produce Found=false. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoRepository.GetDetalleRadicadoAsync, consumido por ConsultaPreviaRadicadoDetalleService; se mantiene firma compartida y no se obliga a los llamadores de transición a renombrar."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ConstruirProyeccionConsultaPrevia`0(:IReadOnlyList\u003cConsultaPreviaRadicadoCampoPermitido\u003e)",
+                                                      "sourceHash":  "f27d81000ef5cd59f3ea51e97aabf7ede926acd547663600102dba48c6de8a7b",
+                                                      "status":  "passed",
+                                                      "explanation":  "Proyecta IDs fijos y campos visibles/consultables; descarta acciones, valida alias canónico y elimina expresiones repetidas. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ConstruirProyeccionDetalleConsultaPrevia`0(:IReadOnlyList\u003cConsultaPreviaRadicadoCampoPermitido\u003e)",
+                                                      "sourceHash":  "6f532feb5ad3532e6b8a295fee231a1baf94816103506766ed53f6d0c32fa2bd",
+                                                      "status":  "passed",
+                                                      "explanation":  "Proyección vertical conserva campos autorizados y alias validados; no inventa TipoRadicado físico ni mezcla cargo de remitente. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ConstruirCondicionesConsultaPrevia`0(:ConsultaPreviaRadicadoQuery,out:Dictionary\u003cstring, object\u003e)",
+                                                      "sourceHash":  "784f766fd147efd54bf693f48246f4432a3370d5ee65c3975e6a4ce61930b5e9",
+                                                      "status":  "passed",
+                                                      "explanation":  "Un único WHERE por plantilla combina search y filtros; selección usa IN de strings parametrizados y exige equals, reutilizable por COUNT. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ObtenerFuenteConsultaPrevia`0(:DatabaseOperationDiagnostics)",
+                                                      "sourceHash":  "16f2c172b4ee38f1184348968510f6f4b29da5b2f76bfe59eb4e0b8051ccaaef",
+                                                      "status":  "passed",
+                                                      "explanation":  "La dependencia ausente se convierte en diagnóstico ContextoInvalido; nunca selecciona una tabla alternativa. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/ConsultaPreviaRadicadoRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.ConsultaPreviaRadicadoRepository.ValidarAliasProyeccionConsultaPrevia`0(:string)",
+                                                      "sourceHash":  "f7587a0adb31963e357d5ff6c2c40ec5531bba25b4648b6c343be28782031017",
+                                                      "status":  "passed",
+                                                      "explanation":  "Regex anclado restringe alias de proyección del servidor a identificadores; no permite expresiones del cliente. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.IFuenteDocumentalConsultaPreviaRepository.AcreditarPlantillaConsultaPreviaAsync`0(:long,:string,:string,:PlantillaDocumentalRadicacion?,:string?,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "3b4a7886b87c4e560e08977810a089c47f26c22f4049fc085b133c5868f1bb47",
+                                                      "status":  "passed",
+                                                      "explanation":  "Firma de acreditación documenta configuración opcional y alias de procedencia; devuelve tabla concordante o diagnóstico. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.IFuenteDocumentalConsultaPreviaRepository.AcreditarIdentidadConsultaPreviaAsync`0(:ConsultaPreviaRadicadoDetalleQuery,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "748ae65d0100439608c25558b922de1d55c402f5e89416dec1f59aac31a5a38f",
+                                                      "status":  "passed",
+                                                      "explanation":  "Firma de identidad exige consecutivo/plantilla/dirección y alias; identidad opcional pertenece sólo al plan interno. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.IFuenteDocumentalConsultaPreviaRepository.ValidarColumnasConsultaPreviaAsync`0(:string,:IEnumerable\u003cstring\u003e,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "d92ab24cb2eeaff6a81e223d751762db38c0fbab1fb43e7e1fa7464b7927b8a8",
+                                                      "status":  "passed",
+                                                      "explanation":  "Contrato de esquema valida columnas del plan y distingue tarea correcta de rechazo; no acepta SQL arbitrario. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.FuenteDocumentalConsultaPreviaRepository.ctor(:IDbConnectionFactory,:IResolucionDocumentoRadicacionRepository)",
+                                                      "sourceHash":  "5bb31c9c16b379a67dde7a7e9adf0b5b96f5f61f4f17f1151f2df63a2d33b480",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor conserva fábrica autenticada y resolvedor de SCRUM-491; no adquiere recursos anticipados. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.AcreditarPlantillaConsultaPreviaAsync`0(:long,:string,:string,:PlantillaDocumentalRadicacion?,:string?,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "56ec47165cafe4b2f7ce16cdc3c2eac0cbaa1d3209e643a55d9ffb543117072e",
+                                                      "status":  "passed",
+                                                      "explanation":  "Resuelve sólo si falta contexto; valida rango, alias de procedencia, ID, identificador y dirección configurada, sin usar modalidad. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.AcreditarIdentidadConsultaPreviaAsync`0(:ConsultaPreviaRadicadoDetalleQuery,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "d087a0bc4bf0f794dd92cba92acc4c32ea2e0b78b6d9dd8b9456c78eaf67ac11",
+                                                      "status":  "passed",
+                                                      "explanation":  "Reutiliza identidad acreditada o resuelve por consecutivo y plantilla; compara todas sus partes y alias sin sustituir una plantilla ajena. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.ValidarColumnasConsultaPreviaAsync`0(:string,:IEnumerable\u003cstring\u003e,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+                                                      "sourceHash":  "2d42be8e6ffddc440e112a76ce6a287fefef936926c169de3d12c58360acba92",
+                                                      "status":  "passed",
+                                                      "explanation":  "Metadata usa tabla como parámetro y esquema constante según proveedor; Dispose sólo de conexión propia, secundario no reemplaza causa; repropaga cancelación. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.CorrespondeDireccionConsultaPrevia`0(:DireccionPlantillaRadicacion,:string)",
+                                                      "sourceHash":  "1cf9debf23faaca757fa471f9a6b24a72fe519b218fbb8c3d87f96a6c8b2af3f",
+                                                      "status":  "passed",
+                                                      "explanation":  "Compara exclusivamente dirección configurada con entrante/saliente; ambas ramas y precedencia corresponden al XML. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Query.FuenteDocumentalConsultaPreviaRepository.CrearRechazoDocumental`0(:DatabaseOperationDiagnostics,:MotivoResolucionDocumental)",
+                                                      "sourceHash":  "e98be766fec7e8ec6b05769b92c7504e4138caf917e5df95ab1c0c7eb2d26262",
+                                                      "status":  "passed",
+                                                      "explanation":  "Capture añade motivo controlado sin recrear mensajes del proveedor; excepción transporta el diagnóstico existente. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteService.ConsultaPreviaRadicadoAutocompleteService.ctor(:IConsultaPreviaRadicadoEstructuraService,:IConsultaPreviaRadicadoAutocompleteCatalog,:IEnumerable\u003cIConsultaPreviaRadicadoAutocompleteProvider\u003e,:ConsultaPreviaRadicadoErrorResponseFactory,:IResolucionDocumentoRadicacionService?,:ILogger\u003cConsultaPreviaRadicadoAutocompleteService\u003e?)",
+                                                      "sourceHash":  "2dcc7fcc3f7c072adb0f73b8569ef206e9f0cc6f3359884294675c0a9de5247c",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor compone proveedores por estrategia única y conserva resolución/logger opcionales; no guarda contexto documental global. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteService.GetAutocompleteAsync`0(:long,:string,:ConsultaPreviaRadicadoAutocompleteRequestDto,:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "9650cdf3845c00c835c335e04e280b484e49839dad5a7258d66372f3ec32ccbb",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida contrato, resuelve plantilla una vez, comprueba dirección y catálogo; propaga fallo técnico de estructura con causa y crea sugerencias Value/Label. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoAutocompleteService/IConsultaPreviaRadicadoService.GetAutocompleteAsync y fachada Core/ConsultaPreviaRadicadoService.cs; controller conserva acción pública y consumidores directos junto a la ruta explícita existente."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Autocomplete/ConsultaPreviaRadicadoAutocompleteService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Autocomplete.ConsultaPreviaRadicadoAutocompleteService.ValidarSolicitudAutocompleteConsultaPrevia`0(:long,:string,:ConsultaPreviaRadicadoAutocompleteRequestDto?,:string,:long,:string)",
+                                                      "sourceHash":  "889d129cc7ab908c8b6a57699d5a1c535fd28704f853f95c05ee2667a1f5c4c9",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida request, tipo, contexto v1 vacío, límite y rangos de IDs antes de conversiones int y acceso documental. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle.ConsultaPreviaRadicadoDetalleService.ConsultaPreviaRadicadoDetalleService.ctor(:IConsultaPreviaRadicadoEstructuraService,:IConsultaPreviaRadicadoRepository,:ConsultaPreviaRadicadoErrorResponseFactory,:ILogger\u003cConsultaPreviaRadicadoDetalleService\u003e?,:IResolucionDocumentoRadicacionService?)",
+                                                      "sourceHash":  "c8c8d75d143837d6bb2c03904a73ef430438c33b5d727e64e1a48c9d8d4d99ee",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor conserva orden público de logger y añade resolución al final; separa estructura, proyección y errores. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle.ConsultaPreviaRadicadoDetalleService.GetDetalleAsync`0(:string,:long,:string,:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "46e27889a4449adcd746eb05241cdd69a825d6fb68704a9e906df6dfe1dfb63d",
+                                                      "status":  "passed",
+                                                      "explanation":  "Resuelve identidad sin filtro de plantilla inicial, devuelve 404 si es ajena y 500 para inconsistencia; después consulta detalle sin exigir listado previo. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoDetalleService/IConsultaPreviaRadicadoService.GetDetalleAsync, fachada Core y ConsultaPreviaRadicadoActionService al copiar origen; controller conserva identidad pública de acción y pruebas directas junto al GET existente."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle.ConsultaPreviaRadicadoDetalleService.ValidarSolicitudDetalleConsultaPrevia`0(:string,:long,:string,:string,:long,:string)",
+                                                      "sourceHash":  "e8e897ea1fd131b101bbf11b7911cbee8ae6c22cf8c6a89d72806ce3707c9998",
+                                                      "status":  "passed",
+                                                      "explanation":  "No trunca consecutivo: rechaza 61, conserva 60; valida ID, dirección y claims antes del resolvedor. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle.ConsultaPreviaRadicadoDetalleService.PropagarFalloEstructuraConsultaPrevia`1(:AppResponses\u003cT\u003e,:string,:long,:long)",
+                                                      "sourceHash":  "07b677657e13cae7b2cae7f537f9915e3ec61beb8f110839036eb2bf7e425653",
+                                                      "status":  "passed",
+                                                      "explanation":  "Adapta código de estructura a detalle y recupera diagnóstico interno de la misma respuesta; no reemplaza causa por texto. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CrearFalloLecturaConsultaPrevia`1(:string,:string,:string?,:string,:Exception?,:AppMeta?,:ILogger?,:long?,:long?)",
+                                                      "sourceHash":  "b6acaa92a1fb7a1a4ef80ddd14ec90cc110d1abbe563cda654913bda5d033118",
+                                                      "status":  "passed",
+                                                      "explanation":  "Mantiene descriptor funcional y proyecta sólo cuatro claves técnicas; normaliza correlación, registra actor/duración y conserva fallo secundario de logging en CWT scoped. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ObtenerDiagnosticoLecturaConsultaPrevia`0(:object)",
+                                                      "sourceHash":  "8b1cd329ad148b3ed0bee16fba2854b8474dd54640393eb304bb2945f4e676ec",
+                                                      "status":  "passed",
+                                                      "explanation":  "Recupera diagnóstico por identidad del objeto de respuesta del mismo scope; no serializa ni almacena globalmente la excepción. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ResolverCodigoFalloDocumentalConsultaPrevia`0(:string,:string?)",
+                                                      "sourceHash":  "70294f40b8059c2b977c80740eccd2f6d477e992dff87dd03d8fc818f3fe9dd5",
+                                                      "status":  "passed",
+                                                      "explanation":  "Mapea entrada/ausencia/configuración a códigos existentes por operación; resto técnico queda RepositoryError, sin interpretar mensajes arbitrarios. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ProyectarDiagnosticoLecturaConsultaPrevia`0(:DatabaseOperationDiagnostics,:AppMeta?,:string,:string)",
+                                                      "sourceHash":  "237962d7d2fd25f9ef7f9a86bafd1e7f7e712862ddc6a7c4569cf91df29a72ad",
+                                                      "status":  "passed",
+                                                      "explanation":  "Reconoce motivos y códigos numéricos/constantes permitidos; descarta detalles libres de origen y limita operación a cuatro lecturas; nunca copia Exception.Message. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CompletarDiagnosticoLecturaConsultaPrevia`1(:AppResponses\u003cT\u003e,:string,:string,:ILogger?,:long?,:long?)",
+                                                      "sourceHash":  "73d5514facd5236238a17795865d34d35ae30aa15562db1fb3c0c7d7bd0781c4",
+                                                      "status":  "passed",
+                                                      "explanation":  "Conserva éxito/diagnóstico completo; completa validaciones heredadas con el mismo catálogo y correlación en la frontera de lectura. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.ConsultaPreviaRadicadoEstructuraService.ctor(:IConsultaPreviaRadicadoEstructuraRepository,:ConsultaPreviaRadicadoErrorResponseFactory,:IConsultaPreviaRadicadoAutocompleteCatalog?,:IEnumerable\u003cIConsultaPreviaRadicadoAutocompleteProvider\u003e?,:ILogger\u003cConsultaPreviaRadicadoEstructuraService\u003e?,:ISeleccionConsultaPreviaService?)",
+                                                      "sourceHash":  "d80d2284b5c131d147da5c13801592cb964c3af1cd4c0243ef902ff652a5a316",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor conserva catálogo/proveedores/logger y añade selección opcional; calcula estrategias disponibles, no cachea opciones por plantilla. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.GetEstructuraAsync`0(:long,:string,:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "0361a47ee4781250331fdcac43540c76d88d373a8d91ad2b2f24984394262861",
+                                                      "status":  "passed",
+                                                      "explanation":  "Lee estructura configurada y completa selecciones; fallo de catálogo se proyecta con causa; cancelación se propaga y cero metadata conserva respuesta existente. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoEstructuraService/IConsultaPreviaRadicadoService.GetEstructuraAsync y fachada Core/ConsultaPreviaRadicadoService.cs; también lo consume ConsultaPreviaRadicadoActionService para copiar. Controller conserva identidad pública de acción y pruebas directas junto con el contrato HTTP explícito."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.CompletarControlesSeleccionConsultaPreviaAsync`0(:IReadOnlyList\u003cConsultaPreviaRadicadoCampoDto\u003e,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "25d1620d24c99d87addd4fa0d663a9dc4537ba8c09570b73bc1c651b96a3fc2f",
+                                                      "status":  "passed",
+                                                      "explanation":  "Sólo campos visibles no fijos ni de sistema con SELECCION soportada reciben select/equals/opciones; elimina autocomplete incompatible y falla si falta composición. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.ValidarSolicitudEstructuraConsultaPrevia`0(:long,:string,:string,:long,:string)",
+                                                      "sourceHash":  "3b23cc041bdc9299628886aad80246f9ebb3d184e7e53f3a41268c837885a9ae",
+                                                      "status":  "passed",
+                                                      "explanation":  "Rangos int, dirección normalizada y claims se validan antes de leer configuración; no cambia el catálogo de validación. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.CrearEstructuraConsultaPrevia`0(:long,:string,:IReadOnlyList\u003cConsultaPreviaRadicadoCampoMetadata\u003e,:string)",
+                                                      "sourceHash":  "7609b2fb6cc52d33821b694b6a79c28f8db37f91e8df740ba1dc4738b8a89029",
+                                                      "status":  "passed",
+                                                      "explanation":  "Combina fijos pertinentes y dinámicos visibles, deduplica por canónico, ordena y conserva límite público 60/metadata de truncado existente. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Estructura/ConsultaPreviaRadicadoEstructuraService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura.ConsultaPreviaRadicadoEstructuraService.SeleccionarCamposFijosConsultaPrevia`0(:string)",
+                                                      "sourceHash":  "fc4133d8ce7064566e497a863247f6096a534067bf1e1cb1e8b76d4b78c1bd7a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Filtra únicamente cargoDestinatario para saliente; no rebautiza CargoRemitente ni elimina otros campos configurados. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.IConsultaPreviaRadicadoFieldResolver.ResolveAllowedFields`0(:IReadOnlyList\u003cConsultaPreviaRadicadoCampoDto\u003e)",
+                                                      "sourceHash":  "ca828511c07680513e9d757339e361ec41d9f897c047cbf5aa1aa79b74423eae",
+                                                      "status":  "passed",
+                                                      "explanation":  "La interfaz delimita whitelist basada en metadata backend; parámetros/retorno corresponden al único contrato compartido. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoFieldResolver.ResolveAllowedFields compartido por ConsultaPreviaRadicadoQueryService y dobles existentes; conserva la firma pública de la whitelist, con nuevas funciones privadas en español."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.ConsultaPreviaRadicadoFieldResolver.ResolveAllowedFields`0(:IReadOnlyList\u003cConsultaPreviaRadicadoCampoDto\u003e)",
+                                                      "sourceHash":  "3bce889ccb2fa762e7e0dba07798d3a777f28387679466b38e24fcb95d922ef7",
+                                                      "status":  "passed",
+                                                      "explanation":  "Mapea, descarta no autorizados, deduplica por canónico y ordena; no usa nombres físicos del request HTTP. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoFieldResolver.ResolveAllowedFields compartido por ConsultaPreviaRadicadoQueryService y dobles existentes; conserva la firma pública de la whitelist, con nuevas funciones privadas en español."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.ConsultaPreviaRadicadoFieldResolver.MapearCampoPermitidoConsultaPrevia`0(:ConsultaPreviaRadicadoCampoDto)",
+                                                      "sourceHash":  "d19c084dc355e8667f40fbe65e6e63eb09af664159d8d069d4f2ddf0c1a2dfb0",
+                                                      "status":  "passed",
+                                                      "explanation":  "Autoriza fijos conocidos o dinámicos visibles no sistema: DIGITACION o dos selecciones con control select e identificador seguro. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/ConsultaPreviaRadicadoFieldResolver.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.ConsultaPreviaRadicadoFieldResolver.ProyectarCampoPermitidoConsultaPrevia`0(:ConsultaPreviaRadicadoCampoDto,:string)",
+                                                      "sourceHash":  "6a305146df8eca3634fb0c8bdf22feb9699674d841f7006d5058187725b582e4",
+                                                      "status":  "passed",
+                                                      "explanation":  "Proyecta columna ya acreditada y banderas de visibilidad/consulta; EsSeleccion exige campo/comportamiento/control concordantes. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.ISeleccionConsultaPreviaService.ConsultarOpcionesSeleccionConsultaPreviaAsync`0(:long,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "38f92b3ffdf9b97b1e815fc7de444ea1036d563df4b0fafdab31d09d24086458",
+                                                      "status":  "passed",
+                                                      "explanation":  "Interfaz de selección describe agrupación y ambigüedad; alias/plantilla/campo siguen siendo contexto explícito por operación. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.SeleccionConsultaPreviaService.SeleccionConsultaPreviaService.ctor(:ICatalogoSeleccionConsultaPreviaRepository)",
+                                                      "sourceHash":  "0e063f04729f6fbb22d2a5b45f502f71612e2d24f0a305ab18f7aaa6f4f963b9",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor recibe catálogo aislado, sin caché ni segunda fuente de opciones. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.SeleccionConsultaPreviaService.ConsultarOpcionesSeleccionConsultaPreviaAsync`0(:long,:string,:string,:CancellationToken)",
+                                                      "sourceHash":  "6d0ca6172db0ab32c66de33245adbe7005c8dc0d161a29733aef7d1443297adb",
+                                                      "status":  "passed",
+                                                      "explanation":  "Delega acreditación contextual al repositorio, observa cancelación y agrupa el resultado actual; no oculta fallos ni comparte opciones entre alias. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.SeleccionConsultaPreviaService.EsCampoSeleccionConsultaPrevia`0(:string,:string)",
+                                                      "sourceHash":  "2c617f605b9c3862380a583431a36fc48d2bedb07c97cfbf2886eb322218ba68",
+                                                      "status":  "passed",
+                                                      "explanation":  "Predicado booleano permite exclusivamente GRUPOSOCIAL/MEDIORECEPCION con SELECCION; otros comportamientos permanecen excluidos. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.SeleccionConsultaPreviaService.AgruparOpcionesSeleccionConsultaPrevia`0(:IReadOnlyList\u003cRegistroSeleccionConsultaPrevia\u003e)",
+                                                      "sourceHash":  "7db1c88847a754d4cd90dd95cb1892d01f8e4d0572e0f7554f24016a34627ecb",
+                                                      "status":  "passed",
+                                                      "explanation":  "Rechaza IDs inválidos, textos vacíos, IDs contradictorios y colisiones ID/texto; agrupa Trim/OrdinalIgnoreCase, usa menor ID string y conserva equivalencias sin mutar datos. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Fields/SeleccionConsultaPreviaService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Fields.SeleccionConsultaPreviaService.CrearFalloConfiguracionSeleccionConsultaPrevia`0()",
+                                                      "sourceHash":  "9e48d8a8cc3affea019a378e699db60c54767190190a207de277f5d01529ee72",
+                                                      "status":  "passed",
+                                                      "explanation":  "Motivo EsquemaIncompatible controlado distingue catálogo ambiguo de fallo proveedor; no publica etiquetas ni contenido del catálogo. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Query.ConsultaPreviaRadicadoQueryService.ConsultaPreviaRadicadoQueryService.ctor(:IConsultaPreviaRadicadoEstructuraService,:IConsultaPreviaRadicadoRepository,:ConsultaPreviaRadicadoErrorResponseFactory,:IConsultaPreviaRadicadoFieldResolver,:IResolucionDocumentoRadicacionService?,:ILogger\u003cConsultaPreviaRadicadoQueryService\u003e?,:ISeleccionConsultaPreviaService?)",
+                                                      "sourceHash":  "9f8b3d87b63197e75ddb989b141d5399ec05e933247d86abec130a5e0e8d2ee1",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor conserva cuatro dependencias y opcionales anteriores; añade selección al final y no construye estado global. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Query.ConsultaPreviaRadicadoQueryService.QueryAsync`0(:ConsultaPreviaRadicadoQueryRequestDto,:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "92a6c7c637bebd872f8075cae10f9d725cf5c240a79795a56d2e90b7ba8f7fcf",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida, resuelve plantilla y dirección, usa estructura/whitelist, normaliza filtros y sort antes de repositorio; conserva AppTable y total del mismo plan. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoQueryService/IConsultaPreviaRadicadoService.QueryAsync, fachada Core y controller público existentes; conserva secuencia compatible AppTable y consumidores directos, sin renombrado general."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Query.ConsultaPreviaRadicadoQueryService.ValidarSolicitudConsultaPrevia`0(:ConsultaPreviaRadicadoQueryRequestDto?,:string,:long,:string)",
+                                                      "sourceHash":  "e7304df073203161133d7dc38b2f45487dc80b88765db8283268e839bb760c27",
+                                                      "status":  "passed",
+                                                      "explanation":  "Valida request, ID, tipo, página, tamaño y claims antes de int; mantiene máximo resuelto del contrato y página por defecto. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Query.ConsultaPreviaRadicadoQueryService.NormalizarFiltrosConsultaPreviaAsync`0(:IReadOnlyList\u003cConsultaPreviaRadicadoFiltroDto\u003e?,:IReadOnlyList\u003cConsultaPreviaRadicadoCampoPermitido\u003e,:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "a1711918160bb4a1f659df00975afdbf3f607144f9533716b9510a8945d78782",
+                                                      "status":  "passed",
+                                                      "explanation":  "Selección sólo equals: vacío no filtra, token debe pertenecer a un único grupo actual; transporta equivalencias strings, rechaza desconocidos; filtros previos mantienen reglas. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "MiApp.Services:Service/Radicacion/ConsultaPrevia/Query/ConsultaPreviaRadicadoQueryService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Query.ConsultaPreviaRadicadoQueryService.PropagarFalloEstructuraConsultaPrevia`1(:AppResponses\u003cT\u003e,:string,:long,:long)",
+                                                      "sourceHash":  "65757b724277f79d3028dc861624bdd5af620e248690f67732a30752bb08ef73",
+                                                      "status":  "passed",
+                                                      "explanation":  "Traduce códigos de estructura a query y preserva causa/metadata controlada de origen con actor/duración. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.ConsultaPreviaRadicadoController.ctor(:IClaimValidationService,:IConsultaPreviaRadicadoService,:ConsultaPreviaRadicadoErrorResponseFactory,:ILogger\u003cConsultaPreviaRadicadoController\u003e?)",
+                                                      "sourceHash":  "11e8e38a4920afae98c124aa8d0c4f723d3e8ff13df5ab2fe4553897fbff6595",
+                                                      "status":  "passed",
+                                                      "explanation":  "Constructor separa validación de claims, fachada y fábrica segura; logger opcional no altera las llamadas existentes. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global."
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.GetEstructuraAsync`0(:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "24735f962305a2f4863dd6612f0954e1f207bc79a88e037bf6f277597ca89c5a",
+                                                      "status":  "passed",
+                                                      "explanation":  "Ruta/DTO existentes; claims autenticados y correlación antes de fachada, completa diagnóstico y conserva status; catch no publica causa cruda. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoEstructuraService/IConsultaPreviaRadicadoService.GetEstructuraAsync y fachada Core/ConsultaPreviaRadicadoService.cs; también lo consume ConsultaPreviaRadicadoActionService para copiar. Controller conserva identidad pública de acción y pruebas directas junto con el contrato HTTP explícito."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.QueryAsync`0(:ConsultaPreviaRadicadoQueryRequestDto,:CancellationToken)",
+                                                      "sourceHash":  "7c78cc8a533aac43efd26c6927ebd86bcbff0f8e730cd82dc68ec2a122ff78bb",
+                                                      "status":  "passed",
+                                                      "explanation":  "POST existente mantiene request y AppTable; valida claims, delega a fachada y conserva catálogo HTTP/cancelación con catch seguro. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoQueryService/IConsultaPreviaRadicadoService.QueryAsync, fachada Core y controller público existentes; conserva secuencia compatible AppTable y consumidores directos, sin renombrado general."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.GetAutocompleteAsync`0(:long,:string,:ConsultaPreviaRadicadoAutocompleteRequestDto,:CancellationToken)",
+                                                      "sourceHash":  "8c032994bc8831eb91db9d249c39c28d9ebbe1840eeefe6ea6982e7a5d99730e",
+                                                      "status":  "passed",
+                                                      "explanation":  "Conserva ruta por plantilla/canónico y request de autocomplete; no acepta alias del cliente y proyecta errores seguros con actor/correlación. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoAutocompleteService/IConsultaPreviaRadicadoService.GetAutocompleteAsync y fachada Core/ConsultaPreviaRadicadoService.cs; controller conserva acción pública y consumidores directos junto a la ruta explícita existente."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.GetDetalleAsync`0(:string,:long,:string,:CancellationToken)",
+                                                      "sourceHash":  "dd1f6f084b1bc2f7fa8a021abd653302cd8ff7db90773b6df53bf77a64e22580",
+                                                      "status":  "passed",
+                                                      "explanation":  "GET directo conserva ruta/query/DTO y 404; XML corregido explica que no exige listado previo; valida claims y proyecta catch seguro. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "IConsultaPreviaRadicadoDetalleService/IConsultaPreviaRadicadoService.GetDetalleAsync, fachada Core y ConsultaPreviaRadicadoActionService al copiar origen; controller conserva identidad pública de acción y pruebas directas junto al GET existente."
+                                                                        }
+                                                  },
+                                                  {
+                                                      "id":  "DocuArchi.Api:Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.ConsultaPreviaRadicadoServiceCollectionExtensions.AddConsultaPreviaRadicado`0(this:IServiceCollection,:IConfiguration)",
+                                                      "sourceHash":  "a995d56646fca2405f09c5c50f9b3ff8751008f7928014d36b62d82c924dc9d1",
+                                                      "status":  "passed",
+                                                      "explanation":  "Extensión existente registra Scoped fuente/selección/resolución/fábrica y proveedores; Program conserva su llamada, sin registro individual ni política JSON global. XML contrastado con parámetros, retorno y efectos del cuerpo; alcance LEG incremental, no aceptación funcional global.",
+                                                      "nameException":  {
+                                                                            "kind":  "compatibility",
+                                                                            "reason":  "Extensión pública existente invocada por DocuArchi.Api/Program.cs:116, fuera del diff; conservar nombre de composición evita romper consumidores de la extensión modular."
+                                                                        }
+                                                  }
+                                              ]
+                              },
+    "apiErrorReview":  {
+                           "scope":  "existing_api_errors",
+                           "reason":  "Sólo las cuatro lecturas estructura/query/detalle/autocomplete de Consulta Previa adoptan diagnóstico seguro. Copiar/anexar/relacionar mantienen código de acción intacto; no se declara migración general.",
+                           "requirements":  [
+                                                {
+                                                    "id":  "ERR-01",
+                                                    "status":  "passed",
+                                                    "explanation":  "32 respuestas serializadas conservan Code/UserMessage y formato de message del descriptor existente, con causa técnica separada en meta.Metadata.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-02",
+                                                    "status":  "passed",
+                                                    "explanation":  "Las cuatro claves Stage/Operation/TechnicalCode/TechnicalDetail distinguen timeout, DB_1146, causa no clasificada y causa no disponible; no se inventa detalle de proveedor.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-03",
+                                                    "status":  "passed",
+                                                    "explanation":  "El motor fallido conserva la misma excepción original/cadena en el diagnóstico; resultado sin excepción sigue siendo fallo; logging secundario no sustituye principal. Pruebas focales adicionales cubren propagación y liberación de metadata.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-04",
+                                                    "status":  "passed",
+                                                    "explanation":  "La prueba coloca un canario sensible después de 700 caracteres junto con SQL/ruta; JSON y eventos no lo contienen. Las nuevas lecturas proyectan códigos y descripciones constantes, sin truncar texto crudo para hacerlo seguro.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-05",
+                                                    "status":  "passed",
+                                                    "explanation":  "La respuesta y el header controlado de la prueba coinciden con los RequestId de los eventos; se verifica actor 5, duración no negativa y claves seguras, sin excepción cruda.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-06",
+                                                    "status":  "passed",
+                                                    "explanation":  "TestServer declara/asserta Production y lee JSON HTTP real; diagnóstico está en el body, sin depender de páginas Development/stdout. No promete impresión automática en Console de React.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-07",
+                                                    "status":  "passed",
+                                                    "explanation":  "Se inspeccionaron controller, catálogo, DTOs, serializador y consumidor; HTTP controlado conserva códigos/mensajes/status y API real valida las selecciones. React pierde el operador de estructura; la corrección experimental se revirtió por instrucción del usuario. Compatibilidad frontend pendiente de ejecución separada de FE-06; no se presenta la prueba retirada como aceptación actual.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                },
+                                                {
+                                                    "id":  "ERR-08",
+                                                    "status":  "passed",
+                                                    "explanation":  "Regresión focal actual 161/161, con 32 casos HTTP Production y resultados TRX; la E2E real de selección 23/33 es evidencia separada. Estos tests controlados no sustituyen escenarios reales ni certifican el cierre global.",
+                                                    "code":  {
+                                                                 "path":  "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+                                                                 "sha256":  "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+                                                             },
+                                                    "test":  {
+                                                                 "path":  "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+                                                                 "sha256":  "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+                                                                 "atExecutionSha256":  "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+                                                                 "sourceEquivalence":  "Only Git CRLF materialization; normalized bytes equal the tested commit blob."
+                                                             },
+                                                    "result":  {
+                                                                   "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/http-production-selects-controlado.json",
+                                                                   "sha256":  "b95b7415c41e03be34f5d976d3f7545bbe042929d4957ac254b5e71851ce2e10"
+                                                               },
+                                                    "testCommand":  "py .tmp/scrum492-probar.py",
+                                                    "testOutcome":  "passed"
+                                                }
+                                            ]
+                       },
+    "documentaryEvidence":  {
+                                "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/validacion-documental.json",
+                                "sha256":  "67742ce3a956faa66f9e19f9c9c6ebc45a55b32547e9c5eb869f842e8ca71b4a",
+                                "status":  "passed"
+                            },
+    "e2eEvidenceFrontend":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-selects-react.json",
+    "testedUnitEvidence":  {
+                               "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/checkpoint-cobertura-backend.json",
+                               "sha256":  "10095814b9173896bf4b4811bacfe1e43b86179e1bac9923ea09770578a94f2b"
+                           },
+    "frontendScope":  {
+                          "status":  "reverted_prompt_only",
+                          "prompt":  "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-06-operadores-seleccion-consulta-previa.md",
+                          "reversionEvidence":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/reversion-react.json"
+                      },
+    "controlledCoverageEvidence":  {
+                                       "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/matriz-cobertura-controlada.json",
+                                       "sha256":  "266cc07d5fee0630c41811cff846f688a07e7ecf0528d52cd5b54e008fd106d9",
+                                       "status":  "passed"
+                                   },
+    "scopeDecisionEvidence":  {
+                                  "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/decision-alcance-react.json",
+                                  "sha256":  "8fc02337e98c9ed559f69d40a4bbeec5045c07f10591ea95e5f2b179b548bdbe"
+                              },
+    "applicabilityEvidence":  {
+                                  "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/no-aplica-tabla-compartida.json",
+                                  "sha256":  "9f593d7104466881b5e934de79b6efbb67af43e4f166c3c706ad6db5a0099d11"
+                              },
+    "candidateSearchEvidence":  {
+                                    "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/busqueda-candidato-historico.json",
+                                    "sha256":  "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99",
+                                    "result":  "no_candidate_found_not_e2e_pass"
+                                },
+    "authorizedExclusionEvidence":  {
+                                        "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/exclusion-historico-inactivo.json",
+                                        "sha256":  "35f96cdb6f43cb2980d0f560079877ab27e2e360096a519d10133de0c91b4dca"
+                                    },
+    "finalReviewEvidence":  {
+                                "path":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/revision-arquitectonica-final.json",
+                                "sha256":  "fc889e6c41c4e6f8f183cd967bcf90f886586ab1c23e75a63b951ffb97308473"
+                            },
+    "runtimeSourceEquivalence":  {
+                                     "validatedBuildCommit":  "c158fae19d10683a60a0ef37da7198ec1f48d90f",
+                                     "nonRuntimeMetadataDelta":  [
+                                                                     "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/local-documentation.json"
+                                                                 ],
+                                     "functionalSourceChanged":  false
+                                 },
+    "integrationReview":  {
+                              "reviewedAtUtc":  "2026-11-15T18:35:33.058999+00:00",
+                              "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/integracion-satelites.json",
+                              "sha256":  "7cb44884b31c9936deece288293bc44e9cc2c29c11528fb9aca2e8b9d0b86c12",
+                              "satelliteTreesEquivalentToTestedCommits":  true,
+                              "coreFunctionalSourceUnchangedSinceVerifiedBuild":  "c158fae19d10683a60a0ef37da7198ec1f48d90f",
+                              "limits":  "Fresh remote reconstruction and final delivery remain mandatory; no new E2E execution attributed to merge metadata.",
+                              "manifestContractCorrection":  {
+                                                                 "evidence":  "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/correccion-contrato-manifiesto.json",
+                                                                 "sha256":  "922a740781a6604cf123e95e5145b13df09bc29435d0ae4c1b8167a22fe5c00b",
+                                                                 "contractValidation":  "passed",
+                                                                 "productionSourceChanged":  false,
+                                                                 "remoteReconstruction":  "passed"
+                                                             },
+                              "finalImmutableValidation":  {
+                                                               "runId":  43749145051,
+                                                               "headSha":  "9ba6adb36f66e6f0d18b6799f709794cee23afa7",
+                                                               "conclusion":  "success",
+                                                               "evidence":  "integration-validation.json",
+                                                               "verifiedAtUtc":  "2026-11-15T18:58:08.920173+00:00",
+                                                               "freshE2EAttributedToThisUpdate":  false
+                                                           }
+                          }
+}
