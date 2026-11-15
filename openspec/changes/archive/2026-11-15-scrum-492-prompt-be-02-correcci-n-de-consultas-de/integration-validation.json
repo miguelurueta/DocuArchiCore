@@ -1,0 +1,140 @@
+﻿{
+    "recordedAtUtc":  "2026-11-15T19:02:52.0102144Z",
+    "runId":  43749145051,
+    "validatedHeadSha":  "9ba6adb36f66e6f0d18b6799f709794cee23afa7",
+    "checks":  [
+                   {
+                       "__typename":  "CheckRun",
+                       "completedAt":  "2026-11-15T18:52:14Z",
+                       "conclusion":  "SUCCESS",
+                       "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43749145051/job/132918983701",
+                       "name":  "Detect immutable validation plan",
+                       "startedAt":  "2026-11-15T18:52:00Z",
+                       "status":  "COMPLETED",
+                       "workflowName":  "Multi Repo Backend Build"
+                   },
+                   {
+                       "__typename":  "CheckRun",
+                       "completedAt":  "2026-11-15T18:57:32Z",
+                       "conclusion":  "SUCCESS",
+                       "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43749145051/job/132919057172",
+                       "name":  "Validate immutable unit / Validate immutable multi-repo unit",
+                       "startedAt":  "2026-11-15T18:52:16Z",
+                       "status":  "COMPLETED",
+                       "workflowName":  "Multi Repo Backend Build"
+                   },
+                   {
+                       "__typename":  "CheckRun",
+                       "completedAt":  "2026-11-15T18:52:14Z",
+                       "conclusion":  "SKIPPED",
+                       "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43749145051/job/132919058324",
+                       "name":  "Validate submitted documentation without heavy build",
+                       "startedAt":  "2026-11-15T18:52:14Z",
+                       "status":  "COMPLETED",
+                       "workflowName":  "Multi Repo Backend Build"
+                   },
+                   {
+                       "__typename":  "CheckRun",
+                       "completedAt":  "2026-11-15T18:57:49Z",
+                       "conclusion":  "SUCCESS",
+                       "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43749145051/job/132920567580",
+                       "name":  "Immutable validation gate",
+                       "startedAt":  "2026-11-15T18:57:34Z",
+                       "status":  "COMPLETED",
+                       "workflowName":  "Multi Repo Backend Build"
+                   },
+                   {
+                       "__typename":  "CheckRun",
+                       "completedAt":  "2026-11-15T18:57:56Z",
+                       "conclusion":  "SUCCESS",
+                       "detailsUrl":  "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43749145051/job/132920648811",
+                       "name":  "CI flow summary",
+                       "startedAt":  "2026-11-15T18:57:51Z",
+                       "status":  "COMPLETED",
+                       "workflowName":  "Multi Repo Backend Build"
+                   }
+               ],
+    "attestation":  {
+                        "schemaVersion":  2,
+                        "origin":  "remote",
+                        "validationUnitId":  "sha256:12012330be9e4c53b4b12d1183955c1112b804d964555412e1ce807664de2169",
+                        "functionalSha":  "87b907cb59c57b84b51e87c96e585a28891db716",
+                        "manifestDigest":  "sha256:11d3f90cc4785b9403706e1effc48f42638716f5685cbd26ec56d3868d1daf2e",
+                        "profiles":  [
+                                         "backend",
+                                         "docs",
+                                         "e2e-node"
+                                     ],
+                        "requiredChecks":  [
+                                               "backend-build",
+                                               "docs-structure",
+                                               "node-e2e"
+                                           ],
+                        "checkResults":  [
+                                             {
+                                                 "name":  "backend-build",
+                                                 "conclusion":  "success",
+                                                 "applicable":  true
+                                             },
+                                             {
+                                                 "name":  "docs-structure",
+                                                 "conclusion":  "success",
+                                                 "applicable":  true
+                                             },
+                                             {
+                                                 "name":  "node-e2e",
+                                                 "conclusion":  "success",
+                                                 "applicable":  true
+                                             }
+                                         ],
+                        "runId":  "43749145051",
+                        "conclusion":  "success",
+                        "snapshotHeadSha":  "9ba6adb36f66e6f0d18b6799f709794cee23afa7",
+                        "materializedHeads":  [
+                                                  {
+                                                      "repo":  "DocuArchiCore",
+                                                      "sha":  "87b907cb59c57b84b51e87c96e585a28891db716"
+                                                  },
+                                                  {
+                                                      "repo":  "DocuArchi.Api",
+                                                      "sha":  "0ac2f62310b0dfd001cdb90c93591f0c5604a19c"
+                                                  },
+                                                  {
+                                                      "repo":  "DocuArchiCore.Abstractions",
+                                                      "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.DTOs",
+                                                      "sha":  "e954ae77480ea308e302566c3bd25538b05ec545"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Models",
+                                                      "sha":  "2838739c1c157aeee1bc553374308406cbf1190c"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Repository",
+                                                      "sha":  "d12d0220b9139942f86d31cd7808ca7ff63031b2"
+                                                  },
+                                                  {
+                                                      "repo":  "MiApp.Services",
+                                                      "sha":  "3b70ef63743511849507620b300676066b0f8674"
+                                                  }
+                                              ],
+                        "commands":  [
+                                         "opsxj:ci:validate",
+                                         "workspace:reconstruct when backend profile applies",
+                                         "profile checks selected by validation plan"
+                                     ]
+                    },
+    "merge":  {
+                  "mergeCommit":  {
+                                      "oid":  "edbd1a41b83e91174729f5b3f500df486c89a511"
+                                  },
+                  "mergedAt":  "2026-11-15T18:58:10Z",
+                  "state":  "MERGED",
+                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/776"
+              },
+    "finalDelivery":  "final-delivery.json",
+    "historicalInactiveE2E":  "excluded_by_user_not_executed_not_passed",
+    "frontendScope":  "prompt_FE06_only_no_React_code"
+}

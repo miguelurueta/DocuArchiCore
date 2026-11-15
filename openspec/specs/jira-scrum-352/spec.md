@@ -24,8 +24,8 @@ The system MUST expose `GET /api/radicacion/consulta-previa/{radicado}/detalle?i
 - **WHEN** the caller provides a real `radicado`, valid `idPlantilla`, valid `tipo`, JWT and required claims
 - **THEN** the response is `200 OK`
 - **AND** `success=true`
-- **AND** `data.radicado`, `data.idPlantilla`, `data.tipo`, `data.campos[]`, `data.accionesDisponibles` and `data.requestId` are present
-- **AND** `data.campos[]` is never null.
+- **AND** `data.Radicado`, `data.IdPlantilla`, `data.Tipo`, `data.Campos[]`, `data.AccionesDisponibles` and `data.RequestId` are present
+- **AND** `data.Campos[]` is never null.
 
 #### Scenario: Validaciones negativas
 - **WHEN** `radicado` is empty, `idPlantilla <= 0`, `tipo` is not `entrante|saliente`, or required claims are missing
@@ -35,14 +35,18 @@ The system MUST expose `GET /api/radicacion/consulta-previa/{radicado}/detalle?i
 - **WHEN** the radicado does not exist for the selected template and type
 - **THEN** the API returns `404` with code `CONSULTA_PREVIA_DETALLE_NOT_FOUND`.
 
+#### Scenario: Detalle desde tabla acreditada sin listado previo
+- **WHEN** el documento pertenece a una plantilla con tabla documental diferente y dirección compatible
+- **THEN** se contrasta su identidad persistida y se obtiene el detalle desde esa tabla sin query previo ni sustitución por la plantilla operativa
+
 ### Requirement: Campos visibles desde metadata
 The detail endpoint MUST build visible fields from the existing Consulta Previa structure metadata and MUST NOT expose hidden fields, documents, WebForms artifacts or mutation actions.
 
 #### Scenario: Campos visibles y destacados
 - **WHEN** a detail response is built
 - **THEN** only visible/consultable fields from the dynamic whitelist are projected
-- **AND** hidden metadata fields do not appear in `campos[]`
-- **AND** frequent visible fields such as radicado, fecha, remitente, destinatario, asunto and expediente are marked `destacado=true` only when present.
+- **AND** hidden metadata fields do not appear in `Campos[]`
+- **AND** frequent visible fields such as radicado, fecha, remitente, destinatario, asunto and expediente are marked `Destacado=true` only when present.
 
 #### Scenario: No legacy payload
 - **WHEN** a caller inspects the response
@@ -53,7 +57,7 @@ The repository MUST use `DapperCrudEngine` with `QueryOptions`, parameterized va
 
 #### Scenario: Query segura
 - **WHEN** the repository queries the detail
-- **THEN** `radicado`, `idPlantilla` and `tipo` are bound as parameters
+- **THEN** `radicado`, `idPlantilla` and the resolved document ID are bound as parameters; `tipo` is contrasted with accredited configuration direction, never with document modality
 - **AND** table/column/alias/where/order SQL are never accepted from frontend input.
 
 ### Requirement: E2E real obligatorio
@@ -61,6 +65,6 @@ SCRUM-352 MUST include a live E2E test in `Tools/e2e-agent/test/consultaPreviaRa
 
 #### Scenario: E2E ejecutado
 - **WHEN** `RUN_CONSULTA_PREVIA_DETALLE_LIVE_E2E=1` is set and API/DB/auth are available
-- **THEN** the test calls the real API with a real JWT and a real radicado discovered from `rad_gestion`
+- **THEN** the test calls the real API with a real JWT and a real radicado discovered from the accredited template configuration and its document table, without assuming rad_gestion or deriving direction from modality
 - **AND** writes evidence under `Tools/e2e-agent/reports/consulta-previa-radicado-detalle/`.
 
