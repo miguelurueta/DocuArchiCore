@@ -3,7 +3,7 @@
   "status": "passed",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-15T14:58:39.420393+00:00",
-  "commitSha": "e655951e385f04ce9c0b6a2ae8c31a718b92da02",
+  "commitSha": "eb14a309f72300966825d02c7992b48dd6f2d521",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/aceptacion-e2e.json",
   "findings": [
@@ -721,5 +721,12 @@
   "finalReviewEvidence": {
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-492-consultas-consulta-previa/Evidencias/revision-arquitectonica-final.json",
     "sha256": "fc889e6c41c4e6f8f183cd967bcf90f886586ab1c23e75a63b951ffb97308473"
+  },
+  "runtimeSourceEquivalence": {
+    "validatedBuildCommit": "c158fae19d10683a60a0ef37da7198ec1f48d90f",
+    "nonRuntimeMetadataDelta": [
+      "openspec/changes/scrum-492-prompt-be-02-correcci-n-de-consultas-de/local-documentation.json"
+    ],
+    "functionalSourceChanged": false
   }
 }
