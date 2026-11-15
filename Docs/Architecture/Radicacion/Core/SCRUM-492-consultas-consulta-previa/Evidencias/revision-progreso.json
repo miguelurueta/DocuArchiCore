@@ -1,15 +1,15 @@
 {
-  "recordedAtUtc": "2026-11-15T14:15:32.593772+00:00",
-  "completedTasks": 59,
+  "recordedAtUtc": "2026-11-15T14:58:39.618700+00:00",
+  "completedTasks": 61,
   "totalTasks": 63,
   "documentaryStatus": "passed",
   "documentarySymbols": 693,
-  "architectureStatus": "pending",
+  "architectureStatus": "passed",
   "limits": [
     {
-      "severity": "MAJOR",
-      "code": "REAL_DATA_CASES_PENDING",
-      "message": "Histórico inactivo pendiente de datos reales. Búsqueda de sólo lectura ampliada a seis bases documentales locales: 16 configuraciones; cuatro inactivas (74,75,76,82), todas sin documentos ni referencias. Tabla compartida no aplica al dominio."
+      "severity": "INFO",
+      "code": "HISTORICAL_E2E_EXCLUDED_BY_USER",
+      "message": "El usuario excluyó expresamente el subcaso de histórico inactivo del cierre; no se ejecutó ni se aprobó ficticiamente. Detalle directo real de plantillas activas 67 y 69 aprobado."
     },
     {
       "severity": "INFO",
@@ -20,14 +20,8 @@
       "severity": "WARNING",
       "code": "LEGACY_FIXTURE_FAILURE_UNRESOLVED",
       "message": "Primer intento amplio: 387 aprobadas, 12 omitidas y un fallo conservado; regresión explícita actual 213/213. Siete archivos clave iguales a las bases según revisión-fixture-historico.json; no equivale a reproducir el baseline ni resolver la causa. Clasificación de alcance: fixture de alta/propietario fuera de las cuatro lecturas modificadas; se conserva como advertencia de regresión ampliada, no como PASS del fixture ni causa reproducida."
-    },
-    {
-      "severity": "MAJOR",
-      "code": "FINAL_ARCHITECTURE_REVIEW_PENDING",
-      "message": "Cierre global pendiente de escenarios reales backend faltantes y revisión final de la unidad. React fue excluido de implementación por el usuario y su prompt ya fue entregado."
     }
   ],
   "backendEvidence": "aceptacion-e2e.json",
-  "frontendScope": "reverted_prompt_FE06_only",
-  "inactiveCandidateSearch": "busqueda-candidato-historico.json"
+  "frontendScope": "reverted_prompt_FE06_only"
 }

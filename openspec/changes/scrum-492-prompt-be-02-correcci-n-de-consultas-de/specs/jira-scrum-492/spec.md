@@ -208,3 +208,7 @@ La implementación MUST fijar su propia unidad de snapshots/manifiesto y revisi�
 #### Scenario: Cierre completo
 - **WHEN** se solicita cerrar el SCRUM
 - **THEN** todos los merges/checks, E2E real, entrega final y archivo remoto están verificados y los repositorios vuelven a privados tras la ventana autorizada
+
+## Exclusión de aceptación autorizada por el usuario
+
+El subcaso E2E de documento existente en plantilla inactiva se excluye expresamente del cierre de SCRUM-492. Se conserva como no ejecutado, sin PASS. La regla operativa comunicada por el usuario contempla una plantilla activa entrante y una saliente; la búsqueda de seis bases locales no encontró un histórico inactivo válido. Esto no elimina el comportamiento compatible de lectura histórica de RQ-02/RQ-04/RQ-08 ni su cobertura controlada. Las E2E reales del alcance operativo permanecen obligatorias y acreditadas por las plantillas 67 y 69. Evidencia: Docs492/Evidencias/exclusion-historico-inactivo.json.

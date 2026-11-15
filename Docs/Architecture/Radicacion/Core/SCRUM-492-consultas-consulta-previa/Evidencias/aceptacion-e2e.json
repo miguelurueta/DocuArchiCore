@@ -1,8 +1,8 @@
 {
   "issueKey": "SCRUM-492",
   "recordedAtUtc": "2026-11-14T20:31:42.634817+00:00",
-  "status": "passed_available_cases_with_required_cases_pending",
-  "acceptanceComplete": false,
+  "status": "accepted_applicable_real_cases_with_authorized_exclusions",
+  "acceptanceComplete": true,
   "repositories": [
     {
       "repo": "DocuArchiCore",
@@ -73,12 +73,7 @@
     "fixtureFailureUnresolved": true,
     "containerFixtureIncludedByOverbroadFilter": true
   },
-  "pending": [
-    {
-      "case": "inactive_template_with_documents",
-      "reason": "Búsqueda ampliada a seis bases locales, 16 configuraciones: las únicas cuatro inactivas tienen cero filas y cero referencias de índice; no se encontró candidato válido."
-    }
-  ],
+  "pending": [],
   "documentWritesExecuted": 0,
   "frontendExecuted": false,
   "ownHostsStoppedVerified": true,
@@ -120,5 +115,15 @@
     "path": "busqueda-candidato-historico.json",
     "sha256": "02a6fe680765f279a4dcd8ad424bb74e49c9c297bd320e831e83ca448b64ae99",
     "apiRequestsExecuted": 0
-  }
+  },
+  "acceptedScope": "Backend SCRUM-492 según alcance autorizado; no incluye implementación React, tabla compartida no aplicable ni E2E histórica inactiva excluida.",
+  "excludedCases": [
+    {
+      "case": "inactive_template_with_documents",
+      "evidence": "exclusion-historico-inactivo.json",
+      "executed": false,
+      "passed": false,
+      "authorization": "explicit_user_instruction"
+    }
+  ]
 }

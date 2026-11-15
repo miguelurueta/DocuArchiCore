@@ -39,3 +39,5 @@ Aplicar openspec/context/multi-repo-context.md, regenerado desde catálogo/Git, 
 Fuera: endpoint nuevo de autocomplete de radicados BE-05, escrituras de anexar/relacionar, identidades especiales al copiar BE-04, cambios React FE-03, reparación histórica, selector operativo, PDF grande y despliegue IIS.
 
 Entrega frontend por instrucción del usuario: implementación React descartada dentro de SCRUM-492; FE-06 publicado y mergeado como prompt independiente mediante PR #777. No representa aceptación de navegador. Los casos backend reales pendientes no cambian.
+
+Aceptación ajustada por autorización expresa del usuario: subcaso E2E histórico inactivo excluido del cierre y registrado como no ejecutado. Se conservan las E2E reales del alcance operativo, el código histórico compatible y los gates de calidad/publicación.

@@ -1,0 +1,147 @@
+{
+  "issueKey": "SCRUM-492",
+  "status": "passed_for_authorized_backend_scope",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-15T14:58:39.420393+00:00",
+  "coordinatorBeforeEvidenceCommit": "b5957b496de5f813ef70eccdaf473ffeedc9af1a",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "sha": "dc8c5b3db42f60d1450e83b13cafa687e521ed8d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "5cf65b1082de32dff4b77e2a9899736c778af116"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "b8434f2bf700089bf608c73d8491cfa699a9bf73"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "693f5e26a7e75d20b0047475415b573363ff8bbf"
+    }
+  ],
+  "observed": {
+    "controlledRegressionPassed": 213,
+    "controlledHttpProductionCases": 32,
+    "realReadRunnersPassed": 6,
+    "realCopyChecksPassed": 5,
+    "realSelectionHttpRequests": 23,
+    "realSelectionChecks": 33,
+    "legMembers": 67,
+    "docSymbols": 693
+  },
+  "sourceVerification": {
+    "functionalCoordinatorCommit": "883812ffd7c236ab9c7b1071c104b5f59c184bc9",
+    "onlyDocumentationAndOpenSpecChangedSinceControlledAcceptance": true,
+    "productionRepositoriesMatchRealAcceptance": true,
+    "errEvidenceHashesVerified": 8,
+    "lineEndingOnlyTestSourceDifferences": [
+      {
+        "requirement": "ERR-01",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-02",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-03",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-04",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-05",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-06",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-07",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      },
+      {
+        "requirement": "ERR-08",
+        "path": "tests/TramiteDiasVencimiento.Tests/Radicacion/ConsultaPrevia/ConsultaPreviaSeleccionHttpProduction492Tests.cs",
+        "atExecutionSha256": "6d251251647645c0741631a5824b27207a368043008b27d10e5f5263547b9df6",
+        "currentSha256": "55eb7524bf09fac5e18787bd2e37d2d6c9d28457e18267d6b8705f304cdb6666",
+        "testedCommit": "771066589da915af6560071907269460935460b4",
+        "normalizedBytesMatchTestedBlob": true
+      }
+    ],
+    "legVerifyReportSha256": "145f8bffa9389398a4264e2b75f04ff34cb529a17ca1b2ec5f3c7e0abb6a21a8",
+    "docReportSha256": "afe6be0ec112640032263c5e117a5251d5a14d92a881647e00681e84449c1079"
+  },
+  "semanticReview": [
+    "Query y COUNT conservan fuente acreditada, ID parametrizado y predicados; modalidad no sustituye dirección.",
+    "Detalle conserva identidad completa, contrato PascalCase, campos visibles y límites 60/61; se rechazan ausencias/contradicciones sin fallback a tabla operativa.",
+    "Autocomplete conserva catálogo, whitelist, distintos/orden/límite+1 y alcance al aplicar la sugerencia.",
+    "Selecciones usan canónicos, Value string, equals y catálogo existente; equivalencias históricas inequívocas sin reparación de datos.",
+    "Diagnóstico mantiene causa y secundarios internos, códigos/HTTP/DTO/global JSON compatibles; 32 respuestas Production controladas y ocho evidencias ERR vigentes.",
+    "Composición modular existente; no registros individuales ni nueva política JSON en Program.cs.",
+    "Evidencia real contrastada contra SQL independiente, integridad del alcance comprobado y hosts propios detenidos."
+  ],
+  "authorizedScopeDecisions": [
+    {
+      "case": "inactive_template_with_documents",
+      "disposition": "explicitly_excluded_not_executed",
+      "evidence": "exclusion-historico-inactivo.json"
+    },
+    {
+      "case": "table_shared_between_templates",
+      "disposition": "not_applicable_each_configuration_owns_table",
+      "evidence": "no-aplica-tabla-compartida.json"
+    },
+    {
+      "case": "frontend_implementation",
+      "disposition": "discarded_for_backend_prompt_delivered_PR777",
+      "runtimeApproved": false
+    }
+  ],
+  "retainedWarning": {
+    "case": "legacy_integration_fixture_failure",
+    "evidence": "revision-fixture-historico.json",
+    "fixtureChanged": false,
+    "baselineRuntimeReproduced": false
+  },
+  "limits": [
+    "Los 213 casos incluyen las 161 pruebas focales; no se suman como conjuntos distintos.",
+    "LEG/DOC verifican sólo el alcance documentado, no toda la aplicación.",
+    "Aceptación backend con exclusión expresa no acredita histórico inactivo existente ni UI React.",
+    "La reconstrucción/Swagger y CI de publicación se verifican por el flujo nativo antes de integrar; esta revisión no declara merges de código."
+  ]
+}
