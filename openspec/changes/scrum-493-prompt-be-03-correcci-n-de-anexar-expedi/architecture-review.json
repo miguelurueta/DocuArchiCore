@@ -1,0 +1,67 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "pending",
+  "reviewedBy": null,
+  "reviewedAtUtc": null,
+  "commitSha": null,
+  "requiredE2E": true,
+  "e2eEvidence": null,
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "code": "IMPLEMENTATION_AND_RUNTIME_ACCEPTANCE_PENDING",
+      "message": "Plan refinado; esquema, baseline HTTP, implementación, pruebas transaccionales y E2E reales pendientes."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Dos POST existentes de anexar expediente y relacionar, incluyendo rollback/limpieza/logging y compatibilidad.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Exige inspección de código y evidencia ejecutada según la norma; este plan no acredita cumplimiento runtime."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": null,
+    "reviewedAtUtc": null,
+    "members": []
+  }
+}
