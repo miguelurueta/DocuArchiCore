@@ -1,337 +1,376 @@
-﻿{
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-246",
-    "changeName":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-    "phase":  "implementation",
-    "flowRunId":  "faeb3cf533b24f0396fbccba30ccd9dc",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-10-29T22:17:36.5344656Z",
-    "updatedAtUtc":  "2026-11-16T15:01:15.0588341Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchi.Api",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchi.Api",
-                                            "head":  "42441993d8b61d10247dcd931e74092076520647",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        }
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository",
-                                        "MiApp.Services",
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/756",
-                                 "number":  756,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchiCore",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
-                                            "head":  "06b329b66b90508682cbb760443b1f75446759a7",
-                                            "branch":  "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
-                                            "workingTreeDirty":  true
-                                        }
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchiCore.Abstractions",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore.Abstractions",
-                                            "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  false
-                                        }
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "traceability_only",
-                      "reason":  "Sin cambios frontend",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "not_required"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.DTOs",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.DTOs",
-                                            "head":  "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  true
-                                        }
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Services",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Services",
-                                            "head":  "bc98950867998efef44a154c6de5595f5ce24bc6",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        }
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs"
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Repository",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Repository",
-                                            "head":  "496ea91962cbe629c120d041d9d2a4d7dce17266",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        }
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Local isolated reconstruction passed (22-Reconstruccion-Aislada.md). Recovering ERR norm is complete; immutable implementation commits/PRs, commit-bound review and CI still pending."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "implementation_main_working_tree",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Models",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Models",
-                                            "head":  "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  true
-                                        }
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-10-29T22:17:36.3646359Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                },
-    "localAttachmentEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
-    "localValidationEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json"
+{
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-246",
+  "changeName": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+  "phase": "implementation",
+  "flowRunId": "faeb3cf533b24f0396fbccba30ccd9dc",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-10-29T22:17:36.5344656Z",
+  "updatedAtUtc": "2026-11-16T15:01:15.0588341Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "DocuArchi.Api",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchi.Api",
+        "head": "42441993d8b61d10247dcd931e74092076520647",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+        "verifiedRemoteBase": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/756",
+        "number": 756,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "DocuArchiCore",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
+        "head": "06b329b66b90508682cbb760443b1f75446759a7",
+        "branch": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "7983ab3eb038e9f899b03018db337e3d86b1e2d4",
+        "verifiedRemoteBase": "52f0cd2d0a08eb87e670db94519615dd69a85a00",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked",
+      "localCheckout": {
+        "repo": "DocuArchiCore.Abstractions",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore.Abstractions",
+        "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "branch": "main",
+        "workingTreeDirty": false
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore.Abstractions",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "verifiedRemoteBase": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "traceability_only",
+      "reason": "Sin cambios frontend",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "MiApp.DTOs",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.DTOs",
+        "head": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
+        "branch": "main",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.DTOs",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "verifiedRemoteBase": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "MiApp.Services",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Services",
+        "head": "bc98950867998efef44a154c6de5595f5ce24bc6",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "c09666c1a831725d4463cf20783f9886cdc21784",
+        "verifiedRemoteBase": "3b70ef63743511849507620b300676066b0f8674",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs"
+      ],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "MiApp.Repository",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Repository",
+        "head": "496ea91962cbe629c120d041d9d2a4d7dce17266",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Repository",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "verifiedRemoteBase": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+        "implementationPublished": false
+      }
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "planned"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "implementation_main_working_tree",
+      "localCheckout": {
+        "repo": "MiApp.Models",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Models",
+        "head": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
+        "branch": "main",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Models",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "0696016bd27684da079e222bcd71c411d64d0665",
+        "verifiedRemoteBase": "2838739c1c157aeee1bc553374308406cbf1190c",
+        "implementationPublished": false
+      }
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-10-29T22:17:36.3646359Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "localAttachmentEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
+  "localValidationEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json"
 }

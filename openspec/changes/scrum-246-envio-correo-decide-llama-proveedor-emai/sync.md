@@ -22,3 +22,7 @@ Checkouts locales bajo .tmp/scrum246-workspace. Baselines y hashes del código e
 ## Continuación en principal — 2026-11-05
 
 Los checkouts activos son el coordinador principal y sus repositorios hermanos; `.tmp/scrum246-workspace` queda como referencia histórica. Los SHAs/ramas locales reales y hashes revisados figuran en `Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json`. No se representan esos HEADs como implementación comprometida o CI remota. Services y API tienen endurecimiento adicional; Repository/Models/DTOs conservan cambios de adjuntos previos.
+
+## Commits preparados y revision vinculada
+
+Cinco satelites y el coordinador tienen commits locales sobre baselines remotos comprobados. Datos en preparedCheckout y Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/prepared-commits.json. La PR coordinadora 756 sigue abierta en su rama original; se reconcilio su commit inicial sin modificar el arbol revisado, permitiendo actualizarla sin force push. La revision arquitectonica real paso en la copia preparada. No se ha publicado ni se certifica CI remota.
