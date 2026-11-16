@@ -1,0 +1,204 @@
+﻿{
+    "recordedAtUtc":  "2026-11-16T14:17:49.1670650Z",
+    "scope":  "Local Email working-tree review; not commit-bound architecture approval",
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchiCore",
+                             "head":  "06b329b66b90508682cbb760443b1f75446759a7",
+                             "branch":  "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "head":  "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
+                             "branch":  "main",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "head":  "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
+                             "branch":  "main",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "head":  "496ea91962cbe629c120d041d9d2a4d7dce17266",
+                             "branch":  "scrum-242-despacho-correo",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "head":  "bc98950867998efef44a154c6de5595f5ce24bc6",
+                             "branch":  "scrum-242-despacho-correo",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "head":  "42441993d8b61d10247dcd931e74092076520647",
+                             "branch":  "scrum-242-despacho-correo",
+                             "trackedWorkingTreeDirty":  true,
+                             "remoteImplementationVerified":  false
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "branch":  "main",
+                             "trackedWorkingTreeDirty":  false,
+                             "remoteImplementationVerified":  false
+                         }
+                     ],
+    "files":  [
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+                      "sha256":  "de8e2bdc956cdf1930140fa6f62d0d0b88ba650f31d43d7c6b8b2c55beeb8d63"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+                      "sha256":  "608c6b71f2da9b5e77e00db962080d2c8f09f7e2f9dee87bd159b17923a65e8d"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailQueueOptions.cs",
+                      "sha256":  "e9463e1f3bc0c4d8efbdccff623e8ab5e2a2b3e6a1a8d8cb4707eec93fdb08a0"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+                      "sha256":  "8c2b18034b7c33ef70ce090b3da478bfae1718d70ac716772676566ec7a2ce79"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+                      "sha256":  "783c429ab51998c6ca8c89e17c4dc0ef05c81c9dac6f2900464aa10212f462fc"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+                      "sha256":  "9e8ff68223e8337091f5ad26d7f727e984f13320fcfb80e8f0afb93c1142d33a"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+                      "sha256":  "5636ab4fdea2cc6462fa822408d6357e00ef3b8ca087a2916afa6dfd2623bf43"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/EmailWorkerTelemetry.cs",
+                      "sha256":  "badb12524fd7db49ed27cf703896c84b58749b5bb3f3d361c03de883a9c8a68d"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/Queue/QueueHealthCheck.cs",
+                      "sha256":  "f25b7dab17fad2d1976366544e251355fa16037378b86fb1f82575f665499d6a"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+                      "sha256":  "ecf776a531e1af87d858c641dfc88a3cf7778251aa24116180cacc5afe813a79"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/CertimailEmailProvider.cs",
+                      "sha256":  "1714605138824fd48f9cb2105f4201c5524795f454a0290cc32f623a0ae9c5bb"
+                  },
+                  {
+                      "repo":  "MiApp.Services",
+                      "path":  "Service/Email/IEmailProvider.cs",
+                      "sha256":  "5ed63e14b901cd5418d330c24c2d04d70ed2ce2173d572b902bab31de77a1d54"
+                  },
+                  {
+                      "repo":  "DocuArchi.Api",
+                      "path":  "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+                      "sha256":  "f576a93da0507d6f2149c655ddb49eac87c5425149ab2df03a62b46cb0062b5e"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "tests/EmailRepository.Tests/Scrum246WorkerHardeningTests.cs",
+                      "sha256":  "26acb9e82a5d058f950fa284ac1bfc72d2361c6dccc4a1b46f61a0c98337aaa5"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+                      "sha256":  "a3776dcda40e3073cd1055dfa5d259f63b893665ba414190faf3d92f44c21b5f"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "tests/EmailRepository.Tests/Scrum246MySqlAssertions.cs",
+                      "sha256":  "d3f5b5fba8bdf6b70b0b50f411f88fdbcd6d86b37981ca1f1b2b9edb1724f90b"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+                      "sha256":  "31436d5860eb08e89fa5d071047f2e4be3bf2fb2d9bfccf34c7413d6703ecf8a"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "Tools/documentation-tests/validate-worker-diagrams.mjs",
+                      "sha256":  "b4421ed5aacab135312b891e6b6214e77c0336d185784f6b36156f2c78132f28"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "Tools/documentation-tests/validate-worker-diagrams.test.mjs",
+                      "sha256":  "ea135e54dfdc4d4f2d4c9eaa1bde644909b6b7b41e13d327373b4c437d30ebaf"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "Tools/documentation-tests/test-reconstructed-workspace.ps1",
+                      "sha256":  "5a900d1306adb4e7980594e1678052563b4284223d4b85928f168445cda305fb"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  "Tools/e2e-agent/azure-servicebus-probe/ProductionConsumerProbe.cs",
+                      "sha256":  "a1e6990aaa5c2d59ec8a776e05c06327f29220921f41a07e6e6b20fe000ba7a4"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  ".github/workflows/multirepo-backend-build.yml",
+                      "sha256":  "0b9f347c6f54f8626378a0eae2e4e8f9aacd92c3722a4bef800dff62602ef1f6"
+                  },
+                  {
+                      "repo":  "DocuArchiCore",
+                      "path":  ".github/workflows/reusable-multirepo-backend-build.yml",
+                      "sha256":  "3f7239ff45e1c48197696e8ca11f70e44c723719915c84a9b4853c338b544907"
+                  }
+              ],
+    "fullRegression":  {
+                           "passed":  243,
+                           "failed":  0,
+                           "total":  245,
+                           "mysql":  "Fresh disposable MySQL 8.0.45; stopped by runner",
+                           "skipped":  2,
+                           "skippedTests":  [
+                                                "Scrum245LiveDatabaseTests.VerifyPersistedSenderAndNoDuplicateOutbox",
+                                                "Scrum244ApiE2eTests.EnviarCorreo_EndpointReal_PropagaTrazabilidad"
+                                            ]
+                       },
+    "subsequentFocusedTests":  {
+                                   "overlapsFullRegression":  true,
+                                   "failed":  0,
+                                   "passed":  8
+                               },
+    "apiBuild":  {
+                     "exitCode":  0,
+                     "errors":  0,
+                     "warnings":  6,
+                     "beforeAdditive403Declaration":  true
+                 },
+    "architectureReviewScope":  "existing_api_errors",
+    "architectureApproval":  false,
+    "published":  false,
+    "remainingGates":  [
+                           "Immutable remote implementation SHAs and actual PRs",
+                           "Isolated reconstruction of immutable implementation",
+                           "Commit-bound architecture/ERR-01..08 evidence; referenced rule file absent",
+                           "CI and publish/merge",
+                           "Consumer inventory, shared-storage and deployment validation"
+                       ]
+}

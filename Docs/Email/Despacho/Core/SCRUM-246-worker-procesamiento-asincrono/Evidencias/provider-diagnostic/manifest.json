@@ -1,0 +1,48 @@
+{
+    "createdAtUtc":  "2026-11-14T15:50:51.7066362Z",
+    "scope":  "working_tree_provider_diagnostic",
+    "domainConnectedOperatorConfirmed":  true,
+    "tests":  {
+                  "passed":  80,
+                  "failed":  0,
+                  "skipped":  0,
+                  "newDiagnosticCases":  16,
+                  "providerSimulated":  true,
+                  "exportSymbolsEnabledInFinalRun":  false
+              },
+    "apiBuild":  {
+                     "errors":  0,
+                     "warnings":  23
+                 },
+    "httpContractChanged":  false,
+    "schemaChanged":  false,
+    "realEmailRetried":  false,
+    "originalOutboxModified":  false,
+    "remoteCiVerified":  false,
+    "taskProgress":  {
+                         "complete":  49,
+                         "remaining":  14
+                     },
+    "sourceHashes":  [
+                         {
+                             "path":  "../MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+                             "sha256":  "608c6b71f2da9b5e77e00db962080d2c8f09f7e2f9dee87bd159b17923a65e8d"
+                         },
+                         {
+                             "path":  "../MiApp.Services/Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+                             "sha256":  "5d0dfe37f87c7d4ab03a49e8c4435a62d629734a82c00f07124dae812ba64490"
+                         },
+                         {
+                             "path":  "tests/EmailRepository.Tests/EmailProviderFailureDiagnosticTests.cs",
+                             "sha256":  "59d7ecc6feeba4ddcb5707f8a0094123268576f498c2e981944976f98f84657b"
+                         },
+                         {
+                             "path":  "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+                             "sha256":  "a3776dcda40e3073cd1055dfa5d259f63b893665ba414190faf3d92f44c21b5f"
+                         },
+                         {
+                             "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-symbols.json",
+                             "sha256":  "47b154ee0752f16d914b397f0bd15ec8135bd615129dc92984a0641f7dccb85f"
+                         }
+                     ]
+}

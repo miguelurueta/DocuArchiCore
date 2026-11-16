@@ -28,5 +28,10 @@
     <Compile Include="../TramiteDiasVencimiento.Tests/EmailContractsTests.cs" Link="EmailContractsTests.cs" />
     <Compile Include="$(SatelliteRoot)/DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs" Link="EmailServiceCollectionExtensions.cs" />
     <Compile Include="$(SatelliteRoot)/DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs" Link="ControladorCorreo.cs" />
+    <Compile Include="../../Tools/email-attachments-ops/AttachmentTestFixture.cs" Link="AttachmentTestFixture.cs" />
+    <Compile Include="../../Tools/email-attachments-ops/Scrum246WorkerBrokerChecks.cs" Link="Scrum246WorkerBrokerChecks.cs" />
+    <Compile Include="$(SatelliteRoot)/DocuArchi.Api/Infrastructure/DependencyInjection/EmailConfigurationExtensions.cs" Link="EmailConfigurationExtensions.cs" />
+    <Compile Include="$(SatelliteRoot)/DocuArchi.Api/Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs" Link="HttpEmailAttachmentContextAccessor.cs" />
+    <None Include="../../Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Database/001-adjuntos-correo.sql" Link="Database/001-adjuntos-correo.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

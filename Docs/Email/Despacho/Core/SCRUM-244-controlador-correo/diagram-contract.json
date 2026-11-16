@@ -542,6 +542,16 @@
       "structuralIdentity": null
     },
     {
+      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|.ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/ServicioDespachoCorreo.cs",
+      "type": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "structuralIdentity": null
+    },
+    {
       "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|.ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator? = default): No aplica",
       "repo": "MiApp.Services",
       "file": "Service/Email/ServicioDespachoCorreo.cs",
@@ -1129,6 +1139,26 @@
       "kind": "type",
       "name": "IRepositorioCorreo",
       "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/IRepositorioCorreo.cs",
+      "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+      "kind": "method",
+      "name": "ObtenerAdjuntosAsync",
+      "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/IRepositorioCorreo.cs",
+      "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+      "kind": "method",
+      "name": "RegistrarDespachoConAdjuntosAtomicoAsync",
+      "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
       "structuralIdentity": null
     },
     {
@@ -2072,6 +2102,36 @@
       "structuralIdentity": null
     },
     {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "RegistrarDespachoConAdjuntosAtomicoAsync",
+      "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "ObtenerAdjuntosAsync",
+      "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "AttachmentValues",
+      "signature": "AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?>",
+      "structuralIdentity": null
+    },
+    {
       "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ActualizarEstadoOutboxCondicionalAsync(entity: RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
       "repo": "MiApp.Repository",
       "file": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
@@ -2149,6 +2209,16 @@
       "kind": "constructor",
       "name": ".ctor",
       "signature": ".ctor(): No aplica",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto|Adjuntos",
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "type": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+      "kind": "property",
+      "name": "Adjuntos",
+      "signature": "Adjuntos: IReadOnlyList<string>; ",
       "structuralIdentity": null
     },
     {
@@ -2669,6 +2739,26 @@
       "kind": "constructor",
       "name": ".ctor",
       "signature": ".ctor(): No aplica",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Models.Models.Email.RaEmailOutbox|CantidadAdjuntos",
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailOutbox.cs",
+      "type": "MiApp.Models.Models.Email.RaEmailOutbox",
+      "kind": "property",
+      "name": "CantidadAdjuntos",
+      "signature": "CantidadAdjuntos: int; ",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Models.Models.Email.RaEmailOutbox|HashManifiestoAdjuntos",
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailOutbox.cs",
+      "type": "MiApp.Models.Models.Email.RaEmailOutbox",
+      "kind": "property",
+      "name": "HashManifiestoAdjuntos",
+      "signature": "HashManifiestoAdjuntos: string?; MaxLength(64)",
       "structuralIdentity": null
     },
     {

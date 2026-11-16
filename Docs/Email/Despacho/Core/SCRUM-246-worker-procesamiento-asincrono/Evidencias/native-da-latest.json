@@ -1,0 +1,167 @@
+{
+  "startedAtUtc": "2026-11-04T00:52:01.2177151Z",
+  "sourceAlias": "DA",
+  "sameServerAsSourceAlias": true,
+  "sourceDmlIssued": false,
+  "sourceSchemaModified": false,
+  "cabinetTouched": false,
+  "providerSimulated": true,
+  "scannerSimulated": true,
+  "emailSent": false,
+  "temporaryDatabase": "email_s246_test_92ef6d00a8704545",
+  "checks": [
+    {
+      "Name": "native_connection",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "source_attachment_schema_ready",
+      "Status": "blocked",
+      "Code": "EMAIL_MANIFEST_COLUMNS_MISSING"
+    },
+    {
+      "Name": "localhost_5022_initial_state",
+      "Status": "observed",
+      "Code": "LOCAL_API_INITIALLY_NOT_RUNNING"
+    },
+    {
+      "Name": "existing_account_interactive_login",
+      "Status": "not_exercised",
+      "Code": "ISOLATED_AUTHENTICATION_FIXTURE_USED"
+    },
+    {
+      "Name": "clone_native_email_schema_only",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "unmodified_schema_blocks_attachments_atomically",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "fourth_insert_failure_rolls_back_every_table",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "dispatch_and_worker_without_attachments",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "dispatch_manifest_and_attachment_rows_are_atomic",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "same_key_replays_without_second_publication",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "attachment_foreign_key_restricts_parent_deletion",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "size_limit_rejects_before_persistence_or_publication",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "same_key_different_attachment_conflicts",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "retry_keeps_original_snapshot_after_source_change",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "wrong_user_cannot_use_prepared_reference",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "missing_snapshot_blocks_entire_message",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "modified_snapshot_blocks_entire_message",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "owned_api_unauthenticated_request",
+      "Status": "passed",
+      "Code": "HTTP_401"
+    },
+    {
+      "Name": "owned_api_without_attachments",
+      "Status": "passed",
+      "Code": "HTTP_200"
+    },
+    {
+      "Name": "owned_api_authenticated_attachment_dispatch",
+      "Status": "passed",
+      "Code": "HTTP_200"
+    },
+    {
+      "Name": "owned_api_idempotent_replay",
+      "Status": "passed",
+      "Code": "HTTP_200"
+    },
+    {
+      "Name": "owned_api_different_attachment_conflict",
+      "Status": "passed",
+      "Code": "HTTP_409"
+    },
+    {
+      "Name": "owned_api_wrong_user_reference_rejected",
+      "Status": "passed",
+      "Code": "HTTP_403"
+    },
+    {
+      "Name": "owned_api_to_native_repository_and_worker",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "isolated_api_http_to_native_database_and_worker",
+      "Status": "passed",
+      "Code": null
+    },
+    {
+      "Name": "source_email_schema_unchanged",
+      "Status": "passed",
+      "Code": null
+    }
+  ],
+  "sourceSchemaFingerprintBefore": "bb1f9be994c644622463146a206cae0d235a4ac7df06e3153a5dd024f5d5cc84",
+  "serverVersion": "5.1.37-community",
+  "sourceDatabase": "docuarchi",
+  "missingSourceOutboxColumns": [
+    "cantidad_adjuntos",
+    "hash_manifiesto_adjuntos"
+  ],
+  "testSchemaOnlyManifestColumnsAdded": [
+    "cantidad_adjuntos",
+    "hash_manifiesto_adjuntos"
+  ],
+  "ownedApiBaseUrl": "http://localhost:5022",
+  "ownedApiAuthentication": "ephemeral_fixture_key_no_real_identity_or_login",
+  "ownedApiWorkersEnabled": false,
+  "ownedApiDispatchStatus": 200,
+  "ownedApiStopped": true,
+  "temporaryDatabaseRemoved": true,
+  "sourceSchemaFingerprintAfter": "bb1f9be994c644622463146a206cae0d235a4ac7df06e3153a5dd024f5d5cc84",
+  "finishedAtUtc": "2026-11-04T00:52:08.6209946Z",
+  "passed": 23,
+  "failed": 0,
+  "blocked": 1,
+  "deploymentReady": false
+}

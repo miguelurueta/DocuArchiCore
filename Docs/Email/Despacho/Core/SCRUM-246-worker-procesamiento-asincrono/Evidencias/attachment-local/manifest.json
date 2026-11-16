@@ -1,0 +1,72 @@
+{
+    "recordedAtUtc":  "2026-11-15T17:38:32.4879364Z",
+    "scope":  "local_synthetic_attachment_configuration_and_real_delivery_test",
+    "outboxId":  4,
+    "outboxState":  "ENVIADO",
+    "providerOperationId":  "7a1c2ebb-daad-4da0-8c31-0fd2ce227742",
+    "providerStatus":  "Succeeded",
+    "mailboxAndFileOpenConfirmed":  true,
+    "retentionPolicyConfirmed":  false,
+    "automaticCleanupEnabled":  false,
+    "fileSha256":  "1e50608b9e72a42e28a224a5ca435032204220741dcd25123e26e38c41f7606e",
+    "fileBytes":  714,
+    "realScanner":  true,
+    "realProvider":  true,
+    "realRepository":  true,
+    "source":  "restricted_synthetic_fixture_only",
+    "businessDocumentAuthorizationVerified":  false,
+    "historicalOutboxesPreserved":  true,
+    "localBackupVerified":  true,
+    "offHostBackupVerified":  false,
+    "sharedStorageAcrossServersVerified":  false,
+    "persistentAttachmentFlag":  false,
+    "productionConsumersDeploymentVerified":  false,
+    "tests":  {
+                  "passed":  32,
+                  "failed":  0,
+                  "skipped":  0,
+                  "newFixtureSecurityCases":  12
+              },
+    "build":  {
+                  "errors":  0,
+                  "existingWarnings":  5
+              },
+    "postSendSourceChange":  "Adjusted body label for future attachment trials; no additional send.",
+    "taskProgress":  {
+                         "complete":  50,
+                         "remaining":  13
+                     },
+    "sourceHashes":  [
+                         {
+                             "path":  "Tools/email-attachments-ops/Program.cs",
+                             "sha256":  "56789397d7700235adfc7a8b80e3641fa02142520f0515b6cfcb389f80d7ee32"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/LocalRealEmailTest.cs",
+                             "sha256":  "c85bea09629352244796233e91f7824cc4438fe3d5b660bcdfee344e6ff5941f"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/AttachmentTestFixture.cs",
+                             "sha256":  "890f8d88db8d23334c77d334761f525bab193c6027b54550af250a49480cc24e"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/AttachmentTrialSupport.cs",
+                             "sha256":  "383f4bc22c5c867e65b0034a3aa360d12f98d1d3eae675f89175acbaa33ca000"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/AttachmentTrialInspection.cs",
+                             "sha256":  "c94f1b59eb57c080ee7e4e2de033a9c436c5cd6c250f1eb4d15fab4ab92f966b"
+                         },
+                         {
+                             "path":  "tests/EmailRepository.Tests/AttachmentTestFixtureAuthorizationTests.cs",
+                             "sha256":  "d713f9e4c0a52a4b8a5fae796d8a1d2b3c5f1288f182f2ee89998e5769a114cf"
+                         },
+                         {
+                             "path":  "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+                             "sha256":  "c058da5d9d8bbb7f5897088edee629cf03337752d2509986b245a43d7988815e"
+                         }
+                     ],
+    "attachmentReceiptConfirmed":  true,
+    "pdfOpensCorrectlyConfirmed":  true,
+    "receiptEvidence":  "attachment-receipt-confirmation.json"
+}

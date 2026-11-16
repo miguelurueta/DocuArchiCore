@@ -154,7 +154,7 @@ jobs:
           # dotnet restore DocuArchiCore.sln --locked-mode --configfile NuGet.config
           dotnet build DocuArchiCore.sln --configuration Release --no-restore -warnaserror:MSB9008
 
-      - name: Validate SCRUM-242, SCRUM-244 and SCRUM-245 documentation references
+      - name: Validate SCRUM-242, SCRUM-244, SCRUM-245 and SCRUM-246 documentation references
         if: contains(steps.plan.outputs.profiles, 'backend') || contains(steps.plan.outputs.profiles, 'docs')
         working-directory: DocuArchiCore
         shell: pwsh

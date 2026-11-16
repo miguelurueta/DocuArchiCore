@@ -1,0 +1,36 @@
+{
+    "mode":  "attachment_post_send_integrity_and_owned_local_backup",
+    "emailsSubmitted":  0,
+    "databaseWrites":  0,
+    "filesDeleted":  0,
+    "automaticCleanupEnabled":  false,
+    "disasterRecoveryBackupVerified":  false,
+    "outboxId":  4,
+    "outboxState":  "ENVIADO",
+    "attachmentRows":  1,
+    "manifestAndFileIntegrityVerified":  true,
+    "fileReadAfterWorkerProcessExited":  true,
+    "attachmentSha256":  "1e50608b9e72a42e28a224a5ca435032204220741dcd25123e26e38c41f7606e",
+    "attachmentBytes":  714,
+    "historicalOutboxes":  [
+                               {
+                                   "outboxId":  1,
+                                   "state":  "ENVIO_INCIERTO",
+                                   "identityAndStateUnchanged":  true
+                               },
+                               {
+                                   "outboxId":  2,
+                                   "state":  "ENVIO_INCIERTO",
+                                   "identityAndStateUnchanged":  true
+                               },
+                               {
+                                   "outboxId":  3,
+                                   "state":  "ENVIADO",
+                                   "identityAndStateUnchanged":  true
+                               }
+                           ],
+    "ownedLocalBackupVerified":  true,
+    "backupOnSameDisk":  true,
+    "retentionDays":  null,
+    "checkedAtUtc":  "2026-11-15T18:43:20.3628182Z"
+}

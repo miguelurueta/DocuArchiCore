@@ -32,7 +32,11 @@ Resultado final: **43 aprobadas, 0 fallidas, 0 omitidas**. El lanzador creo una 
 
 El test real verifica rollback cuando falla el tercer INSERT, reintento correcto tras retirar el fallo y ocho escrituras concurrentes con una sola ganadora. Incluye regresion del servicio legado, restricciones de catalogos y unicidad persistente. Evidencia: [Evidencias/email-mysql.trx](Evidencias/email-mysql.trx). La omision por Docker registrada arriba describe la ejecucion anterior, ya superada mediante esta alternativa.
 
-Validacion OpenSpec estricta aprobada despues de concretar la secuencia de PR. La integracion real con broker/recuperacion continua pendiente de EMAIL-05.
+Validacion OpenSpec estricta aprobada despues de concretar la secuencia de PR. La integracion real con broker/recuperacion continua pendiente del E2E Azure de EMAIL-05/SCRUM-245.
+
+## Revalidacion local - 2026-10-22
+
+Se ejecuto `dotnet build DocuArchiCore.sln --no-restore`: compilacion aprobada con 0 errores y 31 advertencias. Tambien se ejecutaron 42 pruebas focales de ServicioDespachoCorreo, transaccion, publicador, remitentes y contratos de diagramas: 42 aprobadas, 0 fallidas. Esta revalidacion no sustituye el E2E contra Azure Service Bus porque el entorno no tiene configuracion del broker, sesion Azure CLI ni credenciales de API/base de pruebas cargadas.
 
 ## Validacion automatica de documentacion
 

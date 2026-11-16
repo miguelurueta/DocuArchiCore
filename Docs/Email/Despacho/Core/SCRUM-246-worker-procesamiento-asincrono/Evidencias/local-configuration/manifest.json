@@ -1,0 +1,71 @@
+{
+  "recordedAtUtc": "2026-11-13T21:20:03.195980+00:00",
+  "status": "local_dependencies_configured_not_activated",
+  "localDatabase": {
+    "engine": "MySQL 8.0.45",
+    "host": "127.0.0.1",
+    "port": 33460,
+    "database": "email_s246_local",
+    "alias": "email_local",
+    "source": "synthetic test fixtures plus Email attachment migration",
+    "businessDaModified": false
+  },
+  "scanner": {
+    "engine": "ClamAV 1.4.6 LTS",
+    "host": "127.0.0.1",
+    "port": 33310,
+    "officialPackageSignatureVerified": true,
+    "cleanPdfThroughProductionAdapter": true,
+    "eicarInMemoryDetection": true,
+    "automaticWindowsServiceInstalled": false,
+    "signatureUpdates": "manual FreshClam before future test sessions"
+  },
+  "storage": {
+    "root": ".local/email-tests/attachments",
+    "exclusiveEmailFolder": true,
+    "writeFlushReadAndOwnedProbeCleanupVerified": true,
+    "distributedSharingAndBackupVerified": false
+  },
+  "configuration": {
+    "profile": ".local/email-tests/email.local.json",
+    "loadedByApiAutomatically": false,
+    "gitIgnored": true,
+    "localCredentialsGenerated": true,
+    "credentialsExposed": false,
+    "automaticCleanup": false,
+    "retentionPolicy": "pending_user_choice"
+  },
+  "tests": {
+    "scannerRegressionPassed": 5,
+    "scannerRegressionFailed": 0
+  },
+  "activationPending": [
+    "Confirm Azure test resources and configure secrets privately",
+    "Review operational retention/cleanup policy",
+    "Validate local API/consumers with the new profile before enabling",
+    "Business document source adapters remain deferred",
+    "Controlled recipient and end-to-end real delivery"
+  ],
+  "files": [
+    {
+      "path": "Tools/email-attachments-ops/Program.cs",
+      "sha256": "0016d38a09a587196252e00ee9ccbbc9a56db9863d83b19b46879c9974df9a25"
+    },
+    {
+      "path": "Tools/email-attachments-ops/LocalEmailScannerChecks.cs",
+      "sha256": "11f36a37ca890cb9cf2b101984e363b90f8037a69221a8a248cd384c5f673e2e"
+    },
+    {
+      "path": "Tools/email-attachments-ops/NativeEmailAttachmentChecks.cs",
+      "sha256": "11dd5b38fb807ff9d2c74725a38815fb82eb59ae81fbe2717d8c660c8f0d40a1"
+    },
+    {
+      "path": "Tools/email-attachments-ops/Start-LocalEmailDependencies.ps1",
+      "sha256": "353294d2cdae7c2f85b42dbaf17f0cf4532c09a54f290e025819002d48b0a9f9"
+    },
+    {
+      "path": "Tools/email-attachments-ops/Stop-LocalEmailDependencies.ps1",
+      "sha256": "780526636c5e033a9e6260c2ec1a854831ee3064de2097d26d03eb58d7a35810"
+    }
+  ]
+}

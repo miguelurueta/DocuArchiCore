@@ -523,3 +523,19 @@ C# `required` exige inicialización y presencia en la deserialización compatibl
 | MiApp.DTOs / AppError | Message | Message: string;  | No aplica: salida/envelope | Contrato de salida o transporte; no atribuirle validación de entrada del endpoint. |
 | MiApp.DTOs / AppError | UserMessage | UserMessage: string?;  | No aplica: salida/envelope | Contrato de salida o transporte; no atribuirle validación de entrada del endpoint. |
 | MiApp.DTOs / AppError | Field | Field: string?;  | No aplica: salida/envelope | Contrato de salida o transporte; no atribuirle validación de entrada del endpoint. |
+
+## Actualizacion compilada SCRUM-246
+
+Inventario vigente: 456 simbolos. Filas nuevas de adjuntos y Worker; contratos publicados preservados.
+
+| Tipo | Repositorio | Archivo | Propietario | Firma implementada |
+|---|---|---|---|---|
+| constructor | MiApp.Services | `Service/Email/ServicioDespachoCorreo.cs` | `MiApp.Services.Service.Email.ServicioDespachoCorreo` | `.ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica` |
+| method | MiApp.Repository | `Repositorio/Email/IRepositorioCorreo.cs` | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` | `ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>` |
+| method | MiApp.Repository | `Repositorio/Email/IRepositorioCorreo.cs` | `MiApp.Repository.Repositorio.Email.IRepositorioCorreo` | `RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>` |
+| method | MiApp.Repository | `Repositorio/Email/RepositorioCorreo.Despacho.cs` | `MiApp.Repository.Repositorio.Email.RepositorioCorreo` | `RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>` |
+| method | MiApp.Repository | `Repositorio/Email/RepositorioCorreo.Despacho.cs` | `MiApp.Repository.Repositorio.Email.RepositorioCorreo` | `ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>` |
+| method | MiApp.Repository | `Repositorio/Email/RepositorioCorreo.Despacho.cs` | `MiApp.Repository.Repositorio.Email.RepositorioCorreo` | `AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?>` |
+| property | MiApp.DTOs | `DTOs/Email/Core/SolicitudEnvioCorreoDto.cs` | `MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto` | `Adjuntos: IReadOnlyList<string>; ` |
+| property | MiApp.Models | `Models/Email/RaEmailOutbox.cs` | `MiApp.Models.Models.Email.RaEmailOutbox` | `CantidadAdjuntos: int; ` |
+| property | MiApp.Models | `Models/Email/RaEmailOutbox.cs` | `MiApp.Models.Models.Email.RaEmailOutbox` | `HashManifiestoAdjuntos: string?; MaxLength(64)` |

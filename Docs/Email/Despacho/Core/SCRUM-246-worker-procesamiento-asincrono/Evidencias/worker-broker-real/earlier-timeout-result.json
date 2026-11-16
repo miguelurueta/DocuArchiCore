@@ -1,0 +1,96 @@
+{
+  "mode": "isolated_worker_broker_checks",
+  "runId": "792d76097eaa443cb460167f732a6992",
+  "temporaryQueue": "scrum246-worker-792d76097eaa443cb460167f732a6992",
+  "realBroker": true,
+  "realMySql": true,
+  "productionConsumerAndProcessor": true,
+  "providerSimulated": true,
+  "emailsSent": 0,
+  "originalQueueMutated": false,
+  "checks": [
+    {
+      "name": "temporary_queue_ownership_limits_and_duplicate_detection_verified",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "success_persisted_in_real_mysql_before_ack",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "sent_replay_does_not_call_provider_again",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "confirmed_transient_retry_then_success",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "processing_budget_exhaustion_persists_failed_before_dlq",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "broker_republication_does_not_reset_processing_budget",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "uncertain_replay_quarantined_without_second_provider_call",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "automatic_lock_renewal_keeps_ack_valid_beyond_two_lock_windows",
+      "passed": true,
+      "evidence": {
+        "providerElapsedMs": 22005,
+        "lockSeconds": 10
+      }
+    },
+    {
+      "name": "production_consumer_stopped_within_bound",
+      "passed": true,
+      "evidence": {
+        "elapsedMs": 23
+      }
+    },
+    {
+      "name": "forced_lock_loss_consumer_stopped_within_bound",
+      "passed": true,
+      "evidence": {
+        "elapsedMs": 42
+      }
+    }
+  ],
+  "startedAtUtc": "2026-11-15T18:58:17.5949381Z",
+  "originalQueueCountsBefore": {
+    "active": 0,
+    "dlq": 2
+  },
+  "originalOutboxFingerprintBefore": "acea2516ccd41bf830d01569afefef7a0e86f91c739be6b0b98ce8a2aed7700b",
+  "remoteMaxDeliveryCount": 3,
+  "remoteLockDurationSeconds": 10,
+  "stage": "forced_real_lock_loss",
+  "code": "EXPECTED_MESSAGE_NOT_RECEIVED",
+  "diagnostic": {
+    "Stage": "forced_real_lock_loss",
+    "ExceptionType": "OtherException",
+    "CauseType": "OtherException",
+    "HttpStatus": null,
+    "SocketCode": null,
+    "TransportCode": null,
+    "RequestId": null
+  },
+  "probeRowsRemoved": 6,
+  "originalOutboxFingerprintAfter": "acea2516ccd41bf830d01569afefef7a0e86f91c739be6b0b98ce8a2aed7700b",
+  "originalOutboxesUnchanged": true,
+  "ownedTemporaryQueueDeleted": true,
+  "originalQueueCountsUnchanged": true,
+  "success": false,
+  "finishedAtUtc": "2026-11-15T18:59:10.2108396Z"
+}

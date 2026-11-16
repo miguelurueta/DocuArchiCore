@@ -1,0 +1,42 @@
+[HTTP] [EXTERNAL] Cliente -> ServicioDespachoCorreo
++-------------------------------------------+
+| [CODE] Despacho existente: validar alias,  |
+| empresa, remitente y referencias          |
+| [DECISION] referencias autorizadas?       |
+| no -> error HTTP seguro; sin encolado     |
+| si -> transaccion Outbox y adjuntos       |
++-------------------------------------------+
+ -> respuesta HTTP existente (no espera entrega)
+ -> publicacion durable -> [EXTERNAL] Azure Service Bus
+[ASYNC] callback con lock y scope independiente
++-------------------------------------------+
+| [CODE] consumidor: validar broker/sobre   |
+| [DECISION] invalido -> DLQ sin proveedor |
+| [CODE] procesador: leer Outbox            |
+| [DECISION] fallo vs ausencia diferenciada |
+| ENVIADO -> Complete sin reenviar          |
+| incierto/fallido -> revision y DLQ        |
+| ENVIANDO -> no competir; recuperacion     |
+| [DECISION] presupuesto y CAS disponibles?|
+| no -> fallo durable/DLQ o retry acotado   |
+| si -> ENVIANDO antes del proveedor        |
+| adjuntos -> validar manifiesto y hashes   |
+| [EXTERNAL] proveedor con snapshot durable|
+| rechazo -> REINTENTO/FALLIDO durable      |
+| aceptacion -> ENVIADO durable -> Complete |
+| desconocido -> cuarentena; no reenviar    |
++-------------------------------------------+
+[CONCEPT] Entrega al buzon, apertura, Certimail real e integracion documental futura no se acreditan.
+Seguridad: alias confiable; sin cuerpo, SQL, secretos ni rutas en logs/DLQ. Un settlement; sin segundo intento tras error de settlement.
+
+[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs :: MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer
+ConsumirAsync(ct: CancellationToken): Task
+
+[CODE] MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs :: MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo
+ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>
+
+[CODE] MiApp.Services/Service/Email/IEmailProvider.cs :: MiApp.Services.Service.Email.IEmailProvider
+SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>
+
+[CODE] MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs :: MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService
+RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>
