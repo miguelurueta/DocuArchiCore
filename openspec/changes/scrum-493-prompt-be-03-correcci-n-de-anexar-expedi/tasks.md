@@ -22,11 +22,11 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 ## 3. Implementación por responsabilidad
 
-- [ ] 3.1 [M] Agregar contexto interno de identidades a acciones. Área/archivos: `MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Origen: D-02, D-03, RQ-02, RQ-06. Verificación: Origen/destino/alias internos viajan hasta revalidación sin campos HTTP nuevos.
+- [x] 3.1 [M] Agregar contexto interno de identidades a acciones. Área/archivos: `MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Origen: D-02, D-03, RQ-02, RQ-06. Verificación: Origen/destino/alias internos viajan hasta revalidación sin campos HTTP nuevos.
 
-- [ ] 3.2 [M] Adoptar resolución compartida en lecturas de acciones. Área/archivos: `MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs`. Origen: D-02, D-03, RQ-02, RQ-08. Verificación: GetRadicado y existencia validan índice/tabla/fila de ambos extremos; ausente y ambiguo no se confunden con éxito.
+- [x] 3.2 [M] Adoptar resolución compartida en lecturas de acciones. Área/archivos: `MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs`. Origen: D-02, D-03, RQ-02, RQ-08. Verificación: GetRadicado y existencia validan índice/tabla/fila de ambos extremos; ausente y ambiguo no se confunden con éxito.
 
-- [ ] 3.3 [M] Proyectar expediente desde la identidad acreditada. Área/archivos: `Repositorio de acciones, lecturas de expediente`. Origen: D-02, D-10, RQ-02, RQ-04. Verificación: Campos de expediente y columnas comprobadas del documento correcto; no tabla fija o SQL del cliente.
+- [x] 3.3 [M] Proyectar expediente desde la identidad acreditada. Área/archivos: `Repositorio de acciones, lecturas de expediente`. Origen: D-02, D-10, RQ-02, RQ-04. Verificación: Campos de expediente y columnas comprobadas del documento correcto; no tabla fija o SQL del cliente.
 
 - [ ] 3.4 [M] Revalidar anexo bajo la transacción propietaria. Área/archivos: `AnexarExpedienteAsync del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06, RQ-09. Verificación: Misma conexión/transacción para identidad y expediente; preparación obsoleta no cambia de destino.
 
