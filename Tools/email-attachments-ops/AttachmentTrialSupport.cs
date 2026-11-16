@@ -18,15 +18,17 @@ internal static class AttachmentTrialSupport
         return policy;
     }
 
-    internal static FileEmailAttachmentStore Store(IConfiguration config, EmailAttachmentContext context, EmailAttachmentOptions policy)
+    internal static FileEmailAttachmentStore Store(IConfiguration config, EmailAttachmentContext context, EmailAttachmentOptions policy, byte[]? payload = null,
+        string fileName = AttachmentTestFixture.FileName, string sourceId = AttachmentTestFixture.SourceId)
     {
         var scanner = config.GetSection("EmailDispatch:Attachments:Scanner").Get<EmailAttachmentScannerOptions>() ?? new();
         if (scanner.Provider != "ClamD" || !scanner.IsValid()) throw new InvalidOperationException("EMAIL_TEST_ATTACHMENT_SCANNER_INVALID");
-        return new(Options.Create(policy), new AttachmentTestFixture.Source(context),
+        return new(Options.Create(policy), new AttachmentTestFixture.Source(context, payload, fileName, sourceId),
             new ClamAvEmailAttachmentScanner(Options.Create(scanner), Options.Create(policy)));
     }
 
-    internal static async Task PrepareAsync(IConfiguration config, MySqlConnection db, Dictionary<string, object?> report, CancellationToken ct)
+    internal static async Task PrepareAsync(IConfiguration config, MySqlConnection db, Dictionary<string, object?> report, CancellationToken ct, int targetBytes = 0,
+        byte[]? selectedPdf = null, string fileName = AttachmentTestFixture.FileName)
     {
         var policy = Policy(config);
         var required = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
@@ -44,7 +46,17 @@ internal static class AttachmentTrialSupport
         }
         if (required.Count > 0) throw new InvalidOperationException("EMAIL_TEST_ATTACHMENT_SCHEMA_MISSING");
         report["attachmentSchemaVerified"] = true;
-        var bytes = AttachmentTestFixture.Pdf();
+        var bytes = selectedPdf ?? AttachmentTestFixture.Pdf(targetBytes);
+        if (bytes.Length > policy.MaxFileBytes) throw new InvalidOperationException("EMAIL_TEST_PDF_EXCEEDS_CONFIGURED_LIMIT");
+        if (targetBytes > 0 || selectedPdf is not null)
+        {
+            using var reader = new iText.Kernel.Pdf.PdfReader(new MemoryStream(bytes, writable: false));
+            using var document = new iText.Kernel.Pdf.PdfDocument(reader);
+            if (document.GetNumberOfPages() < 1 || selectedPdf is null && (document.GetNumberOfPages() != 1 || !iText.Kernel.Pdf.Canvas.Parser.PdfTextExtractor.GetTextFromPage(document.GetPage(1)).Contains("DocuArchi SCRUM-246", StringComparison.Ordinal)))
+                throw new InvalidOperationException("EMAIL_TEST_LARGE_PDF_NOT_READABLE");
+            report["fixturePdfParsedWithRealReader"] = true;
+            report["fixturePdfPageCount"] = document.GetNumberOfPages();
+        }
         var scannerOptions = config.GetSection("EmailDispatch:Attachments:Scanner").Get<EmailAttachmentScannerOptions>() ?? new();
         var scanner = new ClamAvEmailAttachmentScanner(Options.Create(scannerOptions), Options.Create(policy));
         using var input = new MemoryStream(bytes, writable: false);
@@ -54,15 +66,16 @@ internal static class AttachmentTrialSupport
         report["realMalwareDetectionControlPassed"] = true;
         report["fixturePdfSha256"] = Convert.ToHexStringLower(SHA256.HashData(bytes));
         report["fixturePdfByteCount"] = bytes.Length;
-        report["fixturePdfFileName"] = AttachmentTestFixture.FileName;
-        report["sourceIsSyntheticFixtureOnly"] = true;
+        report["fixturePdfFileName"] = fileName;
+        report["sourceIsSyntheticFixtureOnly"] = selectedPdf is null;
+        report["selectedDocumentAuthorizedByUser"] = selectedPdf is not null;
         report["businessDocumentAuthorizerChanged"] = false;
         report["persistentAttachmentFlag"] = config.GetValue<bool>("EmailDispatch:Attachments:Enabled");
         report["retentionDays"] = config.GetValue<int?>("EmailDispatch:Attachments:RetentionDays");
         report["automaticDeletionPerformed"] = false;
-        var artifactRoot = Path.GetFullPath(".local/email-tests/attachment-fixture");
+        var artifactRoot = Path.GetFullPath(selectedPdf is not null ? ".local/email-tests/attachment-fixture/decreto" : targetBytes > 0 ? ".local/email-tests/attachment-fixture/large-4mib" : ".local/email-tests/attachment-fixture");
         Directory.CreateDirectory(artifactRoot);
-        var artifact = Path.Combine(artifactRoot, AttachmentTestFixture.FileName);
+        var artifact = Path.Combine(artifactRoot, fileName);
         if (File.Exists(artifact) && !(await File.ReadAllBytesAsync(artifact, ct)).AsSpan().SequenceEqual(bytes))
             throw new InvalidOperationException("EMAIL_TEST_PDF_FIXTURE_FILE_CONFLICT");
         await File.WriteAllBytesAsync(artifact, bytes, ct);

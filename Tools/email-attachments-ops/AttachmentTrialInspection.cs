@@ -12,7 +12,7 @@ using MySql.Data.MySqlClient;
 
 internal static class AttachmentTrialInspection
 {
-    public static async Task<int> RunAsync(IConfiguration config)
+    public static async Task<int> RunAsync(IConfiguration config, bool largeAttachment = false, bool decreeAttachment = false)
     {
         var report = new Dictionary<string, object?> { ["mode"] = "attachment_post_send_integrity_and_owned_local_backup",
             ["emailsSubmitted"] = 0, ["databaseWrites"] = 0, ["filesDeleted"] = 0,
@@ -24,7 +24,7 @@ internal static class AttachmentTrialInspection
             if (connection.Database != "email_s246_local" || connection.Port != 33460
                 || !(connection.Server.Equals("localhost", StringComparison.OrdinalIgnoreCase)
                     || IPAddress.TryParse(connection.Server, out var ip) && IPAddress.IsLoopback(ip))) throw new ArgumentException();
-            using var result = JsonDocument.Parse(await File.ReadAllTextAsync(".local/email-tests/acs-attachment-result.json"));
+            using var result = JsonDocument.Parse(await File.ReadAllTextAsync(decreeAttachment ? ".local/email-tests/acs-attachment-decreto1080-result.json" : largeAttachment ? ".local/email-tests/acs-attachment-4mib-result.json" : ".local/email-tests/acs-attachment-result.json"));
             var expected = result.RootElement;
             var id = expected.GetProperty("outboxId").GetInt32();
             if (!expected.GetProperty("workerStopped").GetBoolean()) throw new InvalidOperationException();
@@ -43,7 +43,7 @@ internal static class AttachmentTrialInspection
             var policy = AttachmentTrialSupport.Policy(config);
             var store = new FileEmailAttachmentStore(Options.Create(policy), new DeniedEmailAttachmentSource(), new DeniedEmailAttachmentScanner());
             var actual = await store.ReadVerifiedAsync(file, ct);
-            if (!actual.Bytes.AsSpan().SequenceEqual(AttachmentTestFixture.Pdf())) throw new InvalidOperationException();
+            if (!actual.Bytes.AsSpan().SequenceEqual(decreeAttachment ? SelectedPdfTrial.Read() : AttachmentTestFixture.Pdf(largeAttachment ? 4 * 1024 * 1024 : 0))) throw new InvalidOperationException();
             report["outboxId"] = id;
             report["outboxState"] = parent.data.EstadoEnvio;
             report["attachmentRows"] = files.data.Count;
@@ -52,7 +52,11 @@ internal static class AttachmentTrialInspection
             report["attachmentSha256"] = file.HashSha256;
             report["attachmentBytes"] = actual.Bytes.Length;
             var historical = new List<object>();
-            foreach (var name in new[] { "real-send-result.json", "acs-diagnostic-result.json", "acs-corrected-result.json" })
+            foreach (var name in decreeAttachment
+                ? new[] { "real-send-result.json", "acs-diagnostic-result.json", "acs-corrected-result.json", "acs-attachment-result.json", "acs-attachment-4mib-result.json" }
+                : largeAttachment
+                ? new[] { "real-send-result.json", "acs-diagnostic-result.json", "acs-corrected-result.json", "acs-attachment-result.json" }
+                : new[] { "real-send-result.json", "acs-diagnostic-result.json", "acs-corrected-result.json" })
             {
                 using var oldReport = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(".local/email-tests", name), ct));
                 var old = oldReport.RootElement;
@@ -98,7 +102,7 @@ internal static class AttachmentTrialInspection
         {
             report["checkedAtUtc"] = DateTime.UtcNow;
             var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
-            await File.WriteAllTextAsync(".local/email-tests/acs-attachment-inspection.json", json);
+            await File.WriteAllTextAsync(decreeAttachment ? ".local/email-tests/acs-attachment-decreto1080-inspection.json" : largeAttachment ? ".local/email-tests/acs-attachment-4mib-inspection.json" : ".local/email-tests/acs-attachment-inspection.json", json);
             Console.WriteLine(json);
         }
     }

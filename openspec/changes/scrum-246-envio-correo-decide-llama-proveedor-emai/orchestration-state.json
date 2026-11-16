@@ -16,11 +16,11 @@
       "dependsOn": [
         "MiApp.Services"
       ],
-      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "branch": "scrum-246-preparacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/263",
+        "number": 263,
+        "state": "draft"
       },
       "validation": {
         "mode": "repo_build",
@@ -28,8 +28,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -50,8 +50,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
         "verifiedRemoteBase": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56"
     },
     {
       "name": "DocuArchiCore",
@@ -69,7 +70,7 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/756",
         "number": 756,
-        "state": "planned"
+        "state": "draft"
       },
       "validation": {
         "mode": "full_reconstruct",
@@ -77,8 +78,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -99,8 +100,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "7983ab3eb038e9f899b03018db337e3d86b1e2d4",
         "verifiedRemoteBase": "52f0cd2d0a08eb87e670db94519615dd69a85a00",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "3b56ab92db0c90fa0243dfa6cae523a796036b66"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -180,11 +182,11 @@
       "impactType": "implementation_required",
       "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
       "dependsOn": [],
-      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "branch": "scrum-246-preparacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/205",
+        "number": 205,
+        "state": "draft"
       },
       "validation": {
         "mode": "repo_build",
@@ -192,8 +194,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -214,8 +216,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
         "verifiedRemoteBase": "e954ae77480ea308e302566c3bd25538b05ec545",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
     },
     {
       "name": "MiApp.Services",
@@ -227,11 +230,11 @@
         "MiApp.DTOs",
         "MiApp.Repository"
       ],
-      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "branch": "scrum-246-preparacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/337",
+        "number": 337,
+        "state": "draft"
       },
       "validation": {
         "mode": "repo_build",
@@ -239,8 +242,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -261,8 +264,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "c09666c1a831725d4463cf20783f9886cdc21784",
         "verifiedRemoteBase": "3b70ef63743511849507620b300676066b0f8674",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "c09666c1a831725d4463cf20783f9886cdc21784"
     },
     {
       "name": "MiApp.Repository",
@@ -273,11 +277,11 @@
         "MiApp.Models",
         "MiApp.DTOs"
       ],
-      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "branch": "scrum-246-preparacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/227",
+        "number": 227,
+        "state": "draft"
       },
       "validation": {
         "mode": "repo_build",
@@ -285,8 +289,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -307,8 +311,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
         "verifiedRemoteBase": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f"
     },
     {
       "name": "MiApp.Models",
@@ -316,11 +321,11 @@
       "impactType": "implementation_required",
       "reason": "Ampliacion autorizada de adjuntos Email; gabinete excluido",
       "dependsOn": [],
-      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "branch": "scrum-246-preparacion-validada",
       "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/144",
+        "number": 144,
+        "state": "draft"
       },
       "validation": {
         "mode": "repo_build",
@@ -328,8 +333,8 @@
         "conclusion": "pending",
         "dependencySha": "",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Prepared commits and commit-bound architecture review passed locally; publish draft branches for remote CI, then verify deployment gates. No CI result invented."
+        "errorCode": "GITHUB_ACTIONS_BILLING_BLOCKED",
+        "nextAction": "GitHub rejected starting jobs due to failed payments or spending limit. Local remote-SHA reconstruction continues; do not infer CI success."
       },
       "merge": {
         "sha": "",
@@ -350,8 +355,9 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "0696016bd27684da079e222bcd71c411d64d0665",
         "verifiedRemoteBase": "2838739c1c157aeee1bc553374308406cbf1190c",
-        "implementationPublished": false
-      }
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "0696016bd27684da079e222bcd71c411d64d0665"
     }
   ],
   "dependencyResolution": {

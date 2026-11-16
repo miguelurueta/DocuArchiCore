@@ -30,6 +30,10 @@ try
     var inspectAttachment = false;
     var planWorkerBroker = false;
     var runWorkerBroker = false;
+    var sendLargeAttachment = false;
+    var inspectLargeAttachment = false;
+    var sendDecree = false;
+    var inspectDecree = false;
     for (var index = 0; index < args.Length; index++)
     {
         if (args[index] == "--config" && index + 1 < args.Length) configFiles.Add(Path.GetFullPath(args[++index]));
@@ -50,6 +54,10 @@ try
         else if (args[index] == "--prepare-corrected-local-acs-test") prepareCorrectedAcs = true;
         else if (args[index] == "--prepare-local-attachment-test") prepareAttachment = true;
         else if (args[index] == "--send-local-attachment-test") sendAttachment = true;
+        else if (args[index] == "--send-local-large-attachment-test") sendLargeAttachment = true;
+        else if (args[index] == "--send-local-decreto-test") sendDecree = true;
+        else if (args[index] == "--inspect-local-decreto-test") inspectDecree = true;
+        else if (args[index] == "--inspect-local-large-attachment-test") inspectLargeAttachment = true;
         else if (args[index] == "--inspect-local-attachment-test") inspectAttachment = true;
         else if (args[index] == "--plan-worker-broker-tests") planWorkerBroker = true;
         else if (args[index] == "--run-worker-broker-tests") runWorkerBroker = true;
@@ -60,6 +68,26 @@ try
     var builder = new ConfigurationBuilder();
     foreach (var path in configFiles) builder.AddJsonFile(path, optional: false, reloadOnChange: false);
     var config = builder.AddEnvironmentVariables().Build();
+    if (inspectDecree)
+    {
+        if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--inspect-local-decreto-test"))) throw new ArgumentException();
+        return await AttachmentTrialInspection.RunAsync(config, decreeAttachment: true);
+    }
+    if (sendDecree)
+    {
+        if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--send-local-decreto-test"))) throw new ArgumentException();
+        return await LocalRealEmailTest.RunAsync(config, true, diagnosticRun: true, correctedRun: true, attachmentRun: true, decreeAttachmentRun: true);
+    }
+    if (inspectLargeAttachment)
+    {
+        if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--inspect-local-large-attachment-test"))) throw new ArgumentException();
+        return await AttachmentTrialInspection.RunAsync(config, largeAttachment: true);
+    }
+    if (sendLargeAttachment)
+    {
+        if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--send-local-large-attachment-test"))) throw new ArgumentException();
+        return await LocalRealEmailTest.RunAsync(config, true, diagnosticRun: true, correctedRun: true, attachmentRun: true, largeAttachmentRun: true);
+    }
     if (planWorkerBroker || runWorkerBroker)
     {
         var allowed = new[] { "--config", "--plan-worker-broker-tests", "--run-worker-broker-tests" };

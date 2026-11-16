@@ -7,6 +7,22 @@ public sealed class AttachmentTestFixtureAuthorizationTests
     private static EmailAttachmentContext Context => new(2, 9, "email_local", "TEST", "email_local_test", "fixture-run");
     private static EmailAttachmentSourceRequest Request => new(AttachmentTestFixture.SourceId, AttachmentTestFixture.FileName, "application/pdf");
 
+    [Fact]
+    public async Task SelectedDocumentSourceOnlyAcceptsItsExplicitNameAndIdentity()
+    {
+        const string name = "DECRETO 1080 DEL 26 DE MAYO DE 2015.pdf";
+        const string sourceId = "SCRUM246_DECRETO1080_USER_APPROVED";
+        var bytes = AttachmentTestFixture.Pdf();
+        var source = new AttachmentTestFixture.Source(Context, bytes, name, sourceId);
+        await Assert.ThrowsAsync<EmailAttachmentException>(() => source.OpenAuthorizedAsync(Request, Context, default));
+        var selected = new EmailAttachmentSourceRequest(sourceId, name, "application/pdf");
+        await Assert.ThrowsAsync<EmailAttachmentException>(() => source.OpenAuthorizedAsync(selected, Context with { BusinessId = "other" }, default));
+        await using var stream = await source.OpenAuthorizedAsync(selected, Context, default);
+        using var copy = new MemoryStream();
+        await stream.CopyToAsync(copy);
+        Assert.Equal(bytes, copy.ToArray());
+    }
+
     [Theory]
     [InlineData("source")] [InlineData("file")] [InlineData("mime")] [InlineData("cabinet")] [InlineData("document")]
     [InlineData("company")] [InlineData("user")] [InlineData("alias")] [InlineData("business")]

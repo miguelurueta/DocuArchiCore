@@ -24,14 +24,18 @@ using MySql.Data.MySqlClient;
 // A durable exclusive-create journal prevents a second send after an interrupted/uncertain attempt.
 internal static class LocalRealEmailTest
 {
-    public static async Task<int> RunAsync(IConfiguration config, bool send, bool diagnosticRun = false, bool correctedRun = false, bool attachmentRun = false)
+    public static async Task<int> RunAsync(IConfiguration config, bool send, bool diagnosticRun = false, bool correctedRun = false, bool attachmentRun = false, bool largeAttachmentRun = false, bool decreeAttachmentRun = false)
     {
         var report = new Dictionary<string, object?> { ["startedAtUtc"] = DateTime.UtcNow,
             ["mode"] = send ? "local_real_email_test" : "local_real_email_prepare",
             ["httpApiExercised"] = false, ["attachmentsEnabled"] = attachmentRun,
             ["dispatchAttempted"] = false, ["mailboxReceiptVerified"] = false };
         var root = Path.GetFullPath(".local/email-tests");
-        var stem = attachmentRun ? "acs-attachment" : correctedRun ? "acs-corrected" : diagnosticRun ? "acs-diagnostic" : "real-send";
+        var stem = decreeAttachmentRun ? "acs-attachment-decreto1080" : largeAttachmentRun ? "acs-attachment-4mib" : attachmentRun ? "acs-attachment" : correctedRun ? "acs-corrected" : diagnosticRun ? "acs-diagnostic" : "real-send";
+        var targetBytes = largeAttachmentRun ? 4 * 1024 * 1024 : 0;
+        var fileName = decreeAttachmentRun ? SelectedPdfTrial.FileName : AttachmentTestFixture.FileName;
+        var sourceId = decreeAttachmentRun ? SelectedPdfTrial.SourceId : AttachmentTestFixture.SourceId;
+        byte[]? selectedPdf = null;
         report["diagnosticIsNewSyntheticMessage"] = diagnosticRun;
         report["historicalMessageReplayed"] = false;
         var journal = Path.Combine(root, stem + "-journal.json");
@@ -45,6 +49,7 @@ internal static class LocalRealEmailTest
                 || !config.GetValue<bool>("EmailDispatch:Testing:ServiceBusQueueIsolated"))
                 throw new InvalidOperationException("EMAIL_TEST_ISOLATION_REQUIRED");
             if (send && File.Exists(journal)) throw new InvalidOperationException("EMAIL_TEST_JOURNAL_EXISTS_NO_RESEND");
+            if (decreeAttachmentRun) selectedPdf = SelectedPdfTrial.Read();
             var connection = config.GetConnectionString("MySqlConnection_email_local")!;
             var settings = new MySqlConnectionStringBuilder(connection);
             if (settings.Database != "email_s246_local" || settings.Port != 33460
@@ -100,7 +105,7 @@ internal static class LocalRealEmailTest
             stage = "local_sender";
             await using var db = new MySqlConnection(connection);
             await db.OpenAsync(ct);
-            if (await Scalar(db, "SELECT COUNT(*) FROM ra_email_outbox", ct) != protectedCount + (attachmentRun ? 1 : 0))
+            if (await Scalar(db, "SELECT COUNT(*) FROM ra_email_outbox", ct) != protectedCount + (attachmentRun ? decreeAttachmentRun ? 3 : largeAttachmentRun ? 2 : 1 : 0))
                 throw new InvalidOperationException("EMAIL_TEST_DATABASE_HAS_OUTBOX_NO_NEW_SEND");
             if (diagnosticRun)
             {
@@ -131,7 +136,27 @@ internal static class LocalRealEmailTest
                 successfulRow.Parameters.AddWithValue("@correlation", successfulPrevious.RootElement.GetProperty("runId").GetString());
                 if (Convert.ToInt64(await successfulRow.ExecuteScalarAsync(ct)) != 1) throw new InvalidOperationException("EMAIL_TEST_PREVIOUS_SUCCESS_NOT_MATCHED");
                 stage = "attachment_preflight";
-                await AttachmentTrialSupport.PrepareAsync(config, db, report, ct);
+                if (largeAttachmentRun || decreeAttachmentRun)
+                {
+                    using var priorAttachment = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "acs-attachment-result.json"), ct));
+                    using var priorRow = new MySqlCommand("SELECT COUNT(*) FROM ra_email_outbox WHERE id_email_outbox=@id AND message_id=@message AND correlation_id=@correlation AND estado_envio='ENVIADO' AND cantidad_adjuntos=1", db);
+                    priorRow.Parameters.AddWithValue("@id", priorAttachment.RootElement.GetProperty("outboxId").GetInt32());
+                    priorRow.Parameters.AddWithValue("@message", priorAttachment.RootElement.GetProperty("messageId").GetString());
+                    priorRow.Parameters.AddWithValue("@correlation", priorAttachment.RootElement.GetProperty("runId").GetString());
+                    if (Convert.ToInt64(await priorRow.ExecuteScalarAsync(ct)) != 1) throw new InvalidOperationException("EMAIL_TEST_PRIOR_ATTACHMENT_NOT_PROTECTED");
+                    report["previousAttachmentOutboxProtected"] = true;
+                }
+                if (decreeAttachmentRun)
+                {
+                    using var priorLarge = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "acs-attachment-4mib-result.json"), ct));
+                    using var priorRow = new MySqlCommand("SELECT COUNT(*) FROM ra_email_outbox WHERE id_email_outbox=@id AND message_id=@message AND correlation_id=@correlation AND estado_envio='ENVIADO' AND cantidad_adjuntos=1", db);
+                    priorRow.Parameters.AddWithValue("@id", priorLarge.RootElement.GetProperty("outboxId").GetInt32());
+                    priorRow.Parameters.AddWithValue("@message", priorLarge.RootElement.GetProperty("messageId").GetString());
+                    priorRow.Parameters.AddWithValue("@correlation", priorLarge.RootElement.GetProperty("runId").GetString());
+                    if (Convert.ToInt64(await priorRow.ExecuteScalarAsync(ct)) != 1) throw new InvalidOperationException("EMAIL_TEST_PRIOR_LARGE_ATTACHMENT_NOT_PROTECTED");
+                    report["previousLargeAttachmentOutboxProtected"] = true;
+                }
+                await AttachmentTrialSupport.PrepareAsync(config, db, report, ct, targetBytes, selectedPdf, fileName);
                 report["previousSuccessfulOutboxProtected"] = true;
             }
             // Modify only the synthetic fixture's known sender; do not replace arbitrary configuration.
@@ -148,7 +173,7 @@ internal static class LocalRealEmailTest
 
             var run = (attachmentRun ? "scrum246-attach-" : correctedRun ? "scrum246-acs-fixed-" : diagnosticRun ? "scrum246-acs-diag-" : "scrum246-real-") + Guid.NewGuid().ToString("N");
             report["runId"] = run;
-            report["subject"] = attachmentRun ? "DocuArchi SCRUM-246 - Prueba con adjunto PDF" : correctedRun ? "DocuArchi SCRUM-246 - ACS corregido" : diagnosticRun ? "DocuArchi SCRUM-246 - Diagnostico ACS independiente" : "DocuArchi SCRUM-246 - Prueba sin adjuntos";
+            report["subject"] = decreeAttachmentRun ? "DocuArchi SCRUM-246 - Prueba DECRETO 1080" : largeAttachmentRun ? "DocuArchi SCRUM-246 - Prueba PDF pesado 4 MiB" : attachmentRun ? "DocuArchi SCRUM-246 - Prueba con adjunto PDF" : correctedRun ? "DocuArchi SCRUM-246 - ACS corregido" : diagnosticRun ? "DocuArchi SCRUM-246 - Diagnostico ACS independiente" : "DocuArchi SCRUM-246 - Prueba sin adjuntos";
             await using (var marker = new FileStream(journal, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 await JsonSerializer.SerializeAsync(marker, new { runId = run, createdAtUtc = DateTime.UtcNow,
@@ -169,10 +194,11 @@ internal static class LocalRealEmailTest
                 attachmentPolicy = AttachmentTrialSupport.Policy(config);
                 var context = new EmailAttachmentContext(2, 9, "email_local", "TEST", "email_local_test", run);
                 attachmentContext = new AttachmentTestFixture.ContextAccessor(context);
-                attachmentStore = AttachmentTrialSupport.Store(config, context, attachmentPolicy);
-                var reference = await attachmentStore.PrepareAsync(new(AttachmentTestFixture.SourceId, AttachmentTestFixture.FileName, "application/pdf"), context, ct);
+                var fixtureBytes = selectedPdf ?? AttachmentTestFixture.Pdf(targetBytes);
+                attachmentStore = AttachmentTrialSupport.Store(config, context, attachmentPolicy, fixtureBytes, fileName, sourceId);
+                var reference = await attachmentStore.PrepareAsync(new(sourceId, fileName, "application/pdf"), context, ct);
                 var prepared = await attachmentStore.DescribeAsync(reference, context, ct);
-                if (prepared.Metadata.HashSha256 != (string)report["fixturePdfSha256"]! || prepared.Metadata.TamanoBytes != AttachmentTestFixture.Pdf().Length)
+                if (prepared.Metadata.HashSha256 != (string)report["fixturePdfSha256"]! || prepared.Metadata.TamanoBytes != fixtureBytes.Length)
                     throw new InvalidOperationException("EMAIL_TEST_PREPARED_ATTACHMENT_NOT_MATCHED");
                 attachmentReferences = [reference];
                 report["attachmentReference"] = reference;
@@ -197,7 +223,8 @@ internal static class LocalRealEmailTest
                 CodigoProceso = "TEST", EntidadNegocio = "email_local_test", IdEntidadNegocio = run,
                 CorrelationId = run, IdempotencyKey = run, FromEmail = sender,
                 To = [new CorreoDestinatarioDto { Email = recipient }], Subject = (string)report["subject"]!,
-                TextBody = attachmentRun ? "Prueba de DocuArchi SCRUM-246 con el PDF sintetico Prueba-Adjuntos-DocuArchi.pdf adjunto, analizado con antivirus. No contiene documentos de negocio."
+                TextBody = decreeAttachmentRun ? "Prueba de DocuArchi SCRUM-246 con el PDF DECRETO 1080 autorizado por el usuario, adjunto sin modificar y analizado con antivirus."
+                    : attachmentRun ? "Prueba de DocuArchi SCRUM-246 con el PDF sintetico Prueba-Adjuntos-DocuArchi.pdf adjunto, analizado con antivirus. No contiene documentos de negocio."
                     : diagnosticRun ? "Prueba nueva e independiente para diagnosticar ACS. No corresponde a una repeticion del mensaje anterior. Sin adjuntos."
                     : "Prueba autorizada de DocuArchi SCRUM-246. Correo sin adjuntos enviado desde el entorno local mediante Outbox, Azure Service Bus y Email Worker.",
                 ProveedorEnvio = "AZURE_ACS", TipoEnvio = "NORMAL", Adjuntos = attachmentReferences }, "email_local", 2, ct);

@@ -3,7 +3,7 @@
 - [x] 1.1 Comparar Jira SCRUM-246 y prompt local; registrar coincidencia y hash de fuente en design.md.
 - [x] 1.2 Inspeccionar componentes Email, contratos y pruebas existentes; registrar SHAs, brechas, exclusiones y contexto multi-repo actualizado.
 - [x] 1.3 Refinar proposal/design/spec con W01..W10 y resolver aplicabilidad de reglas backend/ERR-01..08, sin modificar runtime.
-- [ ] 1.4 Reconciliar sync.md/orchestration-state.json con el plan de design: Services y API implementation_required, dependencias de build y exclusiones; resolver SHAs remotos inmutables y PRs reales antes de publish. No conservar todos los satélites como traceability_only.
+- [x] 1.4 Reconciliar sync.md/orchestration-state.json con el plan de design: Services y API implementation_required, dependencias de build y exclusiones; resolver SHAs remotos inmutables y PRs reales antes de publish. No conservar todos los satélites como traceability_only.
 - [x] 1.5 Reconstruir el workspace aislado usando infraestructura existente; comprobar baseline y ejecutar inventario E2E con npm.cmd --prefix Tools/e2e-agent run e2e:inventory -- --scope SCRUM-246 --format json; guardar decisión y evidencia en Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/05-Pruebas.md.
 
 ## 2. Contratos internos y clasificación de proveedor — W02/W05
@@ -192,3 +192,7 @@ Se completa 1.5 con baseline, inventario y reconstruccion local aislada. Core/AP
 ## Preparacion de commits y revision vinculada
 
 Se completa 8.2 sobre la copia preparada: seis commits locales, siete baselines remotos, 261 pruebas aprobadas, cero fallidas, dos omitidas; Node 28 aprobadas. Compatibilidad publicada y suites de otros tickets preservadas. Evidencia: 23-Preparacion-Commits.md. Sin push, CI remota, merge ni activacion. Estado: 56 completas y 7 pendientes.
+
+## PRs y referencias remotas comprobadas
+
+Se completa 1.4: cinco PR satelite en borrador y coordinadora 756 actualizada; seis SHA remotos comprobados, sin force push, merge ni despliegue. CI no inicia por facturacion/limite de gasto de GitHub; sus resultados no equivalen a fallo de compilacion ni a aprobacion. Se conserva pendiente 8.3 hasta reconstruir estos SHA desde los remotos. Estado: 57 completas y 6 pendientes.
