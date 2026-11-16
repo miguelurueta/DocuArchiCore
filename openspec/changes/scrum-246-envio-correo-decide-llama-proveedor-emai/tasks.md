@@ -53,7 +53,7 @@
 ## 8. Revisión arquitectónica y entrega
 
 - [x] 8.1 Revisar diff final, scope Email, compatibilidad y matriz W01..W10; resolver bloqueantes y enumerar pendientes/limitaciones reales.
-- [ ] 8.2 Generar architecture-review.json vinculado al commit revisado. La ampliacion de adjuntos cambia errores HTTP: apiErrorReview.scope existing_api_errors; exigir ERR-01..08, Production, correlacion, resultados y hashes de codigo/prueba/evidencia. Norma recuperada desde Git y controles locales verificados; falta vincular la revision a los commits definitivos.
+- [x] 8.2 Generar architecture-review.json vinculado al commit revisado. La ampliacion de adjuntos cambia errores HTTP: apiErrorReview.scope existing_api_errors; exigir ERR-01..08, Production, correlacion, resultados y hashes de codigo/prueba/evidencia. Norma recuperada desde Git y controles locales verificados; falta vincular la revision a los commits definitivos.
 - [ ] 8.3 Actualizar manifiesto y plan con SHAs reales de satélites, ejecutar full_reconstruct/regresión final y validar OpenSpec estricto; sin dependencias futuras ficticias.
 - [ ] 8.4 Ejecutar opsxj:orchestrate:publish solo tras aprobación vigente, CI y gates reales; ningún PASS textual reemplaza pruebas. <!-- opsxj:post-publish -->
 - [ ] 8.5 Entregar cambios, pruebas, diagramas, riesgos y gate de EN_COLA heredados antes de activación; Jira Done/archivo solo después de merges y cierre de criterios. <!-- opsxj:post-publish -->
@@ -188,3 +188,7 @@ Se completa 8.1: revision Email W01..W10, secuencia de PRs corregida y declaraci
 ## Reconstruccion aislada y norma recuperada — 2026-11-16
 
 Se completa 1.5 con baseline, inventario y reconstruccion local aislada. Core/API compilan; 247 pruebas MySQL aprobadas, cero fallidas, dos externas omitidas. Norma ERR-01..08 recuperada del commit 999c05f5fd9f999d4295c6650ec0a7a7aa68eb1a; controles HTTP locales aprobados con hashes en architecture-review.json, pero 8.2 conserva pendiente la vinculacion al commit definitivo. GitHub confirma PR coordinadora 756; busqueda acotada sin resultados satelite, sin certificar SHAs/CI. Evidencia: 22-Reconstruccion-Aislada.md. Estado: 55 completas y 8 pendientes.
+
+## Preparacion de commits y revision vinculada
+
+Se completa 8.2 sobre la copia preparada: seis commits locales, siete baselines remotos, 261 pruebas aprobadas, cero fallidas, dos omitidas; Node 28 aprobadas. Compatibilidad publicada y suites de otros tickets preservadas. Evidencia: 23-Preparacion-Commits.md. Sin push, CI remota, merge ni activacion. Estado: 56 completas y 7 pendientes.
