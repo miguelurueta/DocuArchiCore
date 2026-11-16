@@ -1,262 +1,290 @@
-﻿{
-    "status":  "implementation_review_pending_activation_dependencies",
-    "scope":  "SCRUM-246 additive optional email attachments; original W01-W10 backlog preserved",
-    "published":  false,
-    "cabinetStorageModified":  false,
-    "deferredByUser":  [
-                           "Business document selection, associations and send authorization until their architecture is defined"
-                       ],
-    "deliveryScopeClarification":  "Business adapters are deferred outside the current common-engine delivery. Authorized adapters remain a prerequisite for later business-process activation; defaults continue denying preparation.",
-    "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
-    "apiErrorReview":  {
-                           "scope":  "existing_api_errors",
-                           "reason":  "Additive attachment errors on the existing dispatch endpoint; local review against recovered normative source, with actual Production HTTP responses.",
-                           "status":  "local_checks_passed_commit_binding_pending",
-                           "requirements":  [
-                                                {
-                                                    "id":  "ERR-01",
-                                                    "status":  "passed",
-                                                    "explanation":  "Public Code and UserMessage deserialize through the shared AppError contract; functional message and HTTP status checked for seven Production error scenarios.",
-                                                    "code":  {
-                                                                 "path":  "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
-                                                                 "sha256":  "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-02",
-                                                    "status":  "passed",
-                                                    "explanation":  "Serialized Stage, Operation and TechnicalDetail asserted; known timeout/access/scanner causes produce controlled TechnicalCode; unknown causes omit TechnicalCode.",
-                                                    "code":  {
-                                                                 "path":  "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
-                                                                 "sha256":  "dba1fde573fa10e37f5f6667b97bad57e5b8d5a89c2462f2c5ec08bee1cd47cf"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-03",
-                                                    "status":  "passed",
-                                                    "explanation":  "Failed repository results propagate TimeoutException through service to HTTP without throwing; missing cause stays unknown; secondary rollback failure count remains separate from primary timeout.",
-                                                    "code":  {
-                                                                 "path":  "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
-                                                                 "sha256":  "dba1fde573fa10e37f5f6667b97bad57e5b8d5a89c2462f2c5ec08bee1cd47cf"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-04",
-                                                    "status":  "passed",
-                                                    "explanation":  "Controlled projection never copies arbitrary exception text. HTTP/log assertions reject password canary, SQL, absolute path and long raw prefix; no unsafe text is truncated into a public diagnostic.",
-                                                    "code":  {
-                                                                 "path":  "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
-                                                                 "sha256":  "dba1fde573fa10e37f5f6667b97bad57e5b8d5a89c2462f2c5ec08bee1cd47cf"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-05",
-                                                    "status":  "passed",
-                                                    "explanation":  "Response requestId is nonempty and observed in controller logs. Reviewed controller emits stage, operation, errorCode, metaStatus, durationMs and resolved usuarioId.",
-                                                    "code":  {
-                                                                 "path":  "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
-                                                                 "sha256":  "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-06",
-                                                    "status":  "passed",
-                                                    "explanation":  "Real loopback Kestrel host explicitly uses Production; assertions inspect actual HTTP JSON and status without developer error pages.",
-                                                    "code":  {
-                                                                 "path":  "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
-                                                                 "sha256":  "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-07",
-                                                    "status":  "passed",
-                                                    "explanation":  "Existing route and AppResponses/AppError consumer deserialization retained; exact message, Code and 403/500/503 statuses checked. Adjuntos remains optional; no frontend Console behavior claimed.",
-                                                    "code":  {
-                                                                 "path":  "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
-                                                                 "sha256":  "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                },
-                                                {
-                                                    "id":  "ERR-08",
-                                                    "status":  "passed",
-                                                    "explanation":  "Twelve attachment/HTTP tests pass, including seven HTTP scenarios; tests cover known/unknown causes, failed results, rollback, sanitization and correlation. Tests are not a commit-bound publication approval.",
-                                                    "code":  {
-                                                                 "path":  "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
-                                                                 "sha256":  "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
-                                                             },
-                                                    "test":  {
-                                                                 "path":  "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
-                                                                 "sha256":  "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
-                                                             },
-                                                    "result":  {
-                                                                   "path":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/api-error-review.trx",
-                                                                   "sha256":  "9b801e18681898b477b1e99dd6328b5c8da0e40224886ec115e569d93783c706"
-                                                               },
-                                                    "testCommand":  "dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --no-restore --filter \u0027FullyQualifiedName~EmailAttachmentDispatchTests\u0027 -v quiet --logger \u0027trx;LogFileName=api-error-review.trx\u0027 --results-directory .local/email-tests/api-error-review",
-                                                    "testOutcome":  "passed"
-                                                }
-                                            ],
-                           "normativeSource":  {
-                                                   "path":  "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
-                                                   "sha256":  "1d3bc78cdf4d32b894448b2456df6c399f314a22517a8a3660b925a30465a673"
-                                               },
-                           "normativeSourceCommit":  "999c05f5fd9f999d4295c6650ec0a7a7aa68eb1a",
-                           "testCounters":  {
-                                                "failed":  0,
-                                                "skipped":  0,
-                                                "total":  12,
-                                                "passed":  12
-                                            },
-                           "commitBindingVerified":  false,
-                           "publicationApproval":  false
-                       },
-    "activationDependencies":  [
-                                   "Per-process authorized document adapters and identity mapping",
-                                   "Approved scanner",
-                                   "Shared persistent email volume and operational security",
-                                   "Retention, orphan reconciliation and controlled cleanup policy",
-                                   "Target Email migration and all consumers upgraded before creation enabled",
-                                   "Official Certimail integration for that provider"
-                               ],
-    "mainWorkingTreeIntegration":  {
-                                       "date":  "2026-11-05",
-                                       "status":  "integrated_not_activated",
-                                       "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/integration-manifest.json",
-                                       "note":  "Local integration validated; full architectural/publication review remains pending."
-                                   },
-    "attachmentHistoricalEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
-    "workerHardeningReview":  {
-                                  "scope":  "asynchronous_worker_and_DI_only",
-                                  "status":  "locally_verified_external_gates_pending",
-                                  "httpRuntimeChangedThisStage":  false,
-                                  "tests":  "204 passed / 0 failed / 2 external skips; Node 23 passed",
-                                  "requirementsCompletedLocally":  [
-                                                                       "2.1",
-                                                                       "2.2",
-                                                                       "2.3",
-                                                                       "3.1",
-                                                                       "3.2",
-                                                                       "3.3",
-                                                                       "3.4",
-                                                                       "3.5",
-                                                                       "3.6",
-                                                                       "4.1",
-                                                                       "4.2",
-                                                                       "4.4",
-                                                                       "5.1",
-                                                                       "5.2",
-                                                                       "5.3",
-                                                                       "6.1",
-                                                                       "6.2",
-                                                                       "6.4",
-                                                                       "6.5",
-                                                                       "7.1",
-                                                                       "7.2",
-                                                                       "7.3",
-                                                                       "7.4",
-                                                                       "7.5"
-                                                                   ],
-                                  "remoteCommitApproval":  false
-                              },
-    "localLockLossContinuation":  {
-                                      "status":  "local_lock_loss_scenarios_verified_remote_validation_pending",
-                                      "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/manifest.json",
-                                      "runtimeCodeChanged":  false,
-                                      "task4_3Complete":  false
-                                  },
-    "localReviewUpdatedAtUtc":  "2026-11-16T14:57:58.4104202Z",
-    "isolatedLocalReconstruction":  {
-                                        "runId":  "f3c7e3f00c7e4ad6958c957fa3c06fd8",
-                                        "status":  "passed",
-                                        "repositories":  7,
-                                        "overlayFileHashes":  600,
-                                        "nodeTests":  {
-                                                          "passed":  23,
-                                                          "failed":  0
-                                                      },
-                                        "compiledDocumentationTests":  {
-                                                                           "passed":  13,
-                                                                           "failed":  0
-                                                                       },
-                                        "mysqlTests":  {
-                                                           "failed":  0,
-                                                           "skipped":  2,
-                                                           "total":  249,
-                                                           "passed":  247
-                                                       },
-                                        "apiBuildErrors":  0,
-                                        "coreBuildErrors":  0,
-                                        "remoteImplementationVerified":  false,
-                                        "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/source-snapshot.json"
-                                    }
+{
+  "status": "passed",
+  "scope": "SCRUM-246 additive optional email attachments; original W01-W10 backlog preserved",
+  "published": false,
+  "cabinetStorageModified": false,
+  "deferredByUser": [
+    "Business document selection, associations and send authorization until their architecture is defined"
+  ],
+  "deliveryScopeClarification": "Business adapters are deferred outside the current common-engine delivery. Authorized adapters remain a prerequisite for later business-process activation; defaults continue denying preparation.",
+  "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Existing dispatch API attachment errors; preserved published company contract; actual Production HTTP regression on prepared implementation commits.",
+    "status": "passed",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "Public Code and UserMessage deserialize through the shared AppError contract; functional message and HTTP status checked for seven Production error scenarios.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Serialized Stage, Operation and TechnicalDetail asserted; known timeout/access/scanner causes produce controlled TechnicalCode; unknown causes omit TechnicalCode.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Failed repository results propagate TimeoutException through service to HTTP without throwing; missing cause stays unknown; secondary rollback failure count remains separate from primary timeout.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "Controlled projection never copies arbitrary exception text. HTTP/log assertions reject password canary, SQL, absolute path and long raw prefix; no unsafe text is truncated into a public diagnostic.",
+        "code": {
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Response requestId is nonempty and observed in controller logs. Reviewed controller emits stage, operation, errorCode, metaStatus, durationMs and resolved usuarioId.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Real loopback Kestrel host explicitly uses Production; assertions inspect actual HTTP JSON and status without developer error pages.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Existing route and AppResponses/AppError consumer deserialization retained; exact message, Code and 403/500/503 statuses checked. Adjuntos remains optional; no frontend Console behavior claimed.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "Twelve attachment/HTTP tests pass, including seven HTTP scenarios; tests cover known/unknown causes, failed results, rollback, sanitization and correlation. Tests are not a commit-bound publication approval.",
+        "code": {
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
+        },
+        "test": {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+        },
+        "result": {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/release-preparation/email-mysql.trx",
+          "sha256": "b2393f892fd16262c7e8c473be03a203d7f5ed606203eadbfb5709728fa957f7"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
+        "testOutcome": "passed"
+      }
+    ],
+    "normativeSource": {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "1d3bc78cdf4d32b894448b2456df6c399f314a22517a8a3660b925a30465a673"
+    },
+    "normativeSourceCommit": "999c05f5fd9f999d4295c6650ec0a7a7aa68eb1a",
+    "testCounters": {
+      "failed": 0,
+      "skipped": 0,
+      "total": 12,
+      "passed": 12
+    },
+    "commitBindingVerified": true,
+    "publicationApproval": false,
+    "regressionResult": {
+      "total": 263,
+      "passed": 261,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "activationDependencies": [
+    "Per-process authorized document adapters and identity mapping",
+    "Approved scanner",
+    "Shared persistent email volume and operational security",
+    "Retention, orphan reconciliation and controlled cleanup policy",
+    "Target Email migration and all consumers upgraded before creation enabled",
+    "Official Certimail integration for that provider"
+  ],
+  "mainWorkingTreeIntegration": {
+    "date": "2026-11-05",
+    "status": "integrated_not_activated",
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/integration-manifest.json",
+    "note": "Local integration validated; full architectural/publication review remains pending."
+  },
+  "attachmentHistoricalEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
+  "workerHardeningReview": {
+    "scope": "asynchronous_worker_and_DI_only",
+    "status": "locally_verified_external_gates_pending",
+    "httpRuntimeChangedThisStage": false,
+    "tests": "204 passed / 0 failed / 2 external skips; Node 23 passed",
+    "requirementsCompletedLocally": [
+      "2.1",
+      "2.2",
+      "2.3",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5",
+      "3.6",
+      "4.1",
+      "4.2",
+      "4.4",
+      "5.1",
+      "5.2",
+      "5.3",
+      "6.1",
+      "6.2",
+      "6.4",
+      "6.5",
+      "7.1",
+      "7.2",
+      "7.3",
+      "7.4",
+      "7.5"
+    ],
+    "remoteCommitApproval": false
+  },
+  "localLockLossContinuation": {
+    "status": "local_lock_loss_scenarios_verified_remote_validation_pending",
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/manifest.json",
+    "runtimeCodeChanged": false,
+    "task4_3Complete": false
+  },
+  "localReviewUpdatedAtUtc": "2026-11-16T14:57:58.4104202Z",
+  "isolatedLocalReconstruction": {
+    "runId": "f3c7e3f00c7e4ad6958c957fa3c06fd8",
+    "status": "passed",
+    "repositories": 7,
+    "overlayFileHashes": 600,
+    "nodeTests": {
+      "passed": 23,
+      "failed": 0
+    },
+    "compiledDocumentationTests": {
+      "passed": 13,
+      "failed": 0
+    },
+    "mysqlTests": {
+      "failed": 0,
+      "skipped": 2,
+      "total": 249,
+      "passed": 247
+    },
+    "apiBuildErrors": 0,
+    "coreBuildErrors": 0,
+    "remoteImplementationVerified": false,
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-local/source-snapshot.json"
+  },
+  "schemaVersion": "1.0.0",
+  "changeName": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+  "issueKey": "SCRUM-246",
+  "skill": "backend-architecture-review",
+  "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "reviewedAtUtc": "2026-11-16T16:14:31.390793+00:00",
+  "reviewedBy": "Codex",
+  "commitSha": "11e48802a057e79a1af782ff8159172ffaf7464f",
+  "findings": [],
+  "requiredE2E": false,
+  "publicationApproval": false,
+  "reviewBasis": "Prepared Git worktrees on verified remote main; existing local worktrees are unchanged.",
+  "satelliteImplementationCommits": {
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.Models": "0696016bd27684da079e222bcd71c411d64d0665",
+    "MiApp.DTOs": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+    "MiApp.Repository": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+    "MiApp.Services": "c09666c1a831725d4463cf20783f9886cdc21784",
+    "DocuArchi.Api": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+    "DocuArchiCore": "7983ab3eb038e9f899b03018db337e3d86b1e2d4"
+  },
+  "implementationScope": "Email only; business document adapters deferred; deployment gates pending"
 }
