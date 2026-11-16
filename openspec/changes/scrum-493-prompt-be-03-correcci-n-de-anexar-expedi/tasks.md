@@ -8,11 +8,11 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 1.3 [S] Inventariar runners E2E y riesgos de autenticación/limpieza. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js; Docs493/Evidencias/inventario-e2e-inicial.json`. Origen: D-08, D-11, RQ-11, RQ-12. Verificación: Inventario local ejecutado; fallback JWT, rad_gestion y DELETE histórico detectados, sin ejecutar el runner vivo.
 
-- [ ] 1.4 [M] Levantar esquema y constraints reales del alcance. Área/archivos: `SQL de sólo lectura sobre configuración, tablas documentales y vínculos`. Origen: D-04, D-05, D-10, RQ-02, RQ-04, RQ-05, RQ-06. Verificación: Documentar PK/índices/FKs, nombres reales y affected/matched rows sin cambiar datos.
+- [x] 1.4 [M] Levantar esquema y constraints reales del alcance. Área/archivos: `SQL de sólo lectura sobre configuración, tablas documentales y vínculos`. Origen: D-04, D-05, D-10, RQ-02, RQ-04, RQ-05, RQ-06. Verificación: Documentar PK/índices/FKs, nombres reales y affected/matched rows sin cambiar datos.
 
 ## 2. Baseline y entorno de prueba
 
-- [ ] 2.1 [M] Preparar checkouts aislados preservando cambios ajenos. Área/archivos: `Cuatro repos de implementación; implementation-checkouts.json`. Origen: D-09, D-12, RQ-10, RQ-13. Verificación: Raíces propias, bases/HEAD, interfaces y estado local registrados; DTO/Abstractions/React intactos.
+- [x] 2.1 [M] Preparar checkouts aislados preservando cambios ajenos. Área/archivos: `Cuatro repos de implementación; implementation-checkouts.json`. Origen: D-09, D-12, RQ-10, RQ-13. Verificación: Raíces propias, bases/HEAD, interfaces y estado local registrados; DTO/Abstractions/React intactos.
 
 - [ ] 2.2 [M] Verificar checkpoint development de siete repositorios. Área/archivos: `opsxj:orchestrate:local-delivery SCRUM-493 -Stage development`. Origen: D-12, RQ-13. Verificación: Recibo y compilación reales antes de ensayar API; fallos conservados y recursos ajenos preservados.
 
