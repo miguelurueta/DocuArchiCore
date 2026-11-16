@@ -24,14 +24,14 @@ using MySql.Data.MySqlClient;
 // A durable exclusive-create journal prevents a second send after an interrupted/uncertain attempt.
 internal static class LocalRealEmailTest
 {
-    public static async Task<int> RunAsync(IConfiguration config, bool send, bool diagnosticRun = false, bool correctedRun = false, bool attachmentRun = false, bool largeAttachmentRun = false, bool decreeAttachmentRun = false)
+    public static async Task<int> RunAsync(IConfiguration config, bool send, bool diagnosticRun = false, bool correctedRun = false, bool attachmentRun = false, bool largeAttachmentRun = false, bool decreeAttachmentRun = false, bool httpE2eRun = false)
     {
         var report = new Dictionary<string, object?> { ["startedAtUtc"] = DateTime.UtcNow,
             ["mode"] = send ? "local_real_email_test" : "local_real_email_prepare",
             ["httpApiExercised"] = false, ["attachmentsEnabled"] = attachmentRun,
             ["dispatchAttempted"] = false, ["mailboxReceiptVerified"] = false };
         var root = Path.GetFullPath(".local/email-tests");
-        var stem = decreeAttachmentRun ? "acs-attachment-decreto1080" : largeAttachmentRun ? "acs-attachment-4mib" : attachmentRun ? "acs-attachment" : correctedRun ? "acs-corrected" : diagnosticRun ? "acs-diagnostic" : "real-send";
+        var stem = httpE2eRun ? "http-e2e-attachment" : decreeAttachmentRun ? "acs-attachment-decreto1080" : largeAttachmentRun ? "acs-attachment-4mib" : attachmentRun ? "acs-attachment" : correctedRun ? "acs-corrected" : diagnosticRun ? "acs-diagnostic" : "real-send";
         var targetBytes = largeAttachmentRun ? 4 * 1024 * 1024 : 0;
         var fileName = decreeAttachmentRun ? SelectedPdfTrial.FileName : AttachmentTestFixture.FileName;
         var sourceId = decreeAttachmentRun ? SelectedPdfTrial.SourceId : AttachmentTestFixture.SourceId;
@@ -105,7 +105,7 @@ internal static class LocalRealEmailTest
             stage = "local_sender";
             await using var db = new MySqlConnection(connection);
             await db.OpenAsync(ct);
-            if (await Scalar(db, "SELECT COUNT(*) FROM ra_email_outbox", ct) != protectedCount + (attachmentRun ? decreeAttachmentRun ? 3 : largeAttachmentRun ? 2 : 1 : 0))
+            if (await Scalar(db, "SELECT COUNT(*) FROM ra_email_outbox", ct) != (httpE2eRun ? 6 : protectedCount + (attachmentRun ? decreeAttachmentRun ? 3 : largeAttachmentRun ? 2 : 1 : 0)))
                 throw new InvalidOperationException("EMAIL_TEST_DATABASE_HAS_OUTBOX_NO_NEW_SEND");
             if (diagnosticRun)
             {
@@ -174,6 +174,7 @@ internal static class LocalRealEmailTest
             var run = (attachmentRun ? "scrum246-attach-" : correctedRun ? "scrum246-acs-fixed-" : diagnosticRun ? "scrum246-acs-diag-" : "scrum246-real-") + Guid.NewGuid().ToString("N");
             report["runId"] = run;
             report["subject"] = decreeAttachmentRun ? "DocuArchi SCRUM-246 - Prueba DECRETO 1080" : largeAttachmentRun ? "DocuArchi SCRUM-246 - Prueba PDF pesado 4 MiB" : attachmentRun ? "DocuArchi SCRUM-246 - Prueba con adjunto PDF" : correctedRun ? "DocuArchi SCRUM-246 - ACS corregido" : diagnosticRun ? "DocuArchi SCRUM-246 - Diagnostico ACS independiente" : "DocuArchi SCRUM-246 - Prueba sin adjuntos";
+            if (httpE2eRun) report["subject"] = "DocuArchi SCRUM-246 - Prueba E2E HTTP con adjunto PDF";
             await using (var marker = new FileStream(journal, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 await JsonSerializer.SerializeAsync(marker, new { runId = run, createdAtUtc = DateTime.UtcNow,
@@ -187,13 +188,16 @@ internal static class LocalRealEmailTest
             EmailAttachmentOptions? attachmentPolicy = null;
             IEmailAttachmentStore? attachmentStore = null;
             IEmailAttachmentContextAccessor? attachmentContext = null;
+            var httpAccessor = new Microsoft.AspNetCore.Http.HttpContextAccessor();
             IReadOnlyList<string> attachmentReferences = [];
             if (attachmentRun)
             {
                 stage = "attachment_preparation";
                 attachmentPolicy = AttachmentTrialSupport.Policy(config);
                 var context = new EmailAttachmentContext(2, 9, "email_local", "TEST", "email_local_test", run);
-                attachmentContext = new AttachmentTestFixture.ContextAccessor(context);
+                attachmentContext = httpE2eRun
+                    ? new DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor(httpAccessor)
+                    : new AttachmentTestFixture.ContextAccessor(context);
                 var fixtureBytes = selectedPdf ?? AttachmentTestFixture.Pdf(targetBytes);
                 attachmentStore = AttachmentTrialSupport.Store(config, context, attachmentPolicy, fixtureBytes, fileName, sourceId);
                 var reference = await attachmentStore.PrepareAsync(new(sourceId, fileName, "application/pdf"), context, ct);
@@ -219,7 +223,7 @@ internal static class LocalRealEmailTest
                 dispatchOptions, NullLogger<ServicioDespachoCorreo>.Instance, null, attachmentStore, attachmentContext, attachmentSettings);
             stage = "dispatch";
             report["dispatchAttempted"] = true;
-            var requested = await dispatch.SolicitarEnvioAsync(new SolicitudEnvioCorreoDto {
+            var request = new SolicitudEnvioCorreoDto {
                 CodigoProceso = "TEST", EntidadNegocio = "email_local_test", IdEntidadNegocio = run,
                 CorrelationId = run, IdempotencyKey = run, FromEmail = sender,
                 To = [new CorreoDestinatarioDto { Email = recipient }], Subject = (string)report["subject"]!,
@@ -227,7 +231,10 @@ internal static class LocalRealEmailTest
                     : attachmentRun ? "Prueba de DocuArchi SCRUM-246 con el PDF sintetico Prueba-Adjuntos-DocuArchi.pdf adjunto, analizado con antivirus. No contiene documentos de negocio."
                     : diagnosticRun ? "Prueba nueva e independiente para diagnosticar ACS. No corresponde a una repeticion del mensaje anterior. Sin adjuntos."
                     : "Prueba autorizada de DocuArchi SCRUM-246. Correo sin adjuntos enviado desde el entorno local mediante Outbox, Azure Service Bus y Email Worker.",
-                ProveedorEnvio = "AZURE_ACS", TipoEnvio = "NORMAL", Adjuntos = attachmentReferences }, "email_local", 2, ct);
+                ProveedorEnvio = "AZURE_ACS", TipoEnvio = "NORMAL", Adjuntos = attachmentReferences };
+            var requested = httpE2eRun
+                ? await HttpEmailE2eTransport.SendAsync(dispatch, httpAccessor, request, report, ct)
+                : await dispatch.SolicitarEnvioAsync(request, "email_local", 2, ct);
             report["dispatchSucceeded"] = requested.success;
             if (!requested.success || requested.data is null)
             {
@@ -291,6 +298,18 @@ internal static class LocalRealEmailTest
             if (report["outboxState"] is not "ENVIADO" || string.IsNullOrWhiteSpace(operationId))
                 throw new InvalidOperationException("EMAIL_TEST_PROVIDER_OUTCOME_UNCONFIRMED_NO_RESEND");
             report["providerAccepted"] = true;
+            if (httpE2eRun)
+            {
+                using var unique = new MySqlCommand("SELECT COUNT(*) FROM ra_email_outbox WHERE correlation_id=@run", db);
+                unique.Parameters.AddWithValue("@run", run);
+                if (Convert.ToInt64(await unique.ExecuteScalarAsync(ct)) != 1)
+                    throw new InvalidOperationException("EMAIL_TEST_HTTP_DUPLICATE_OUTBOX");
+                if (report["activeMessagesAfter"] is not long active || active != 0
+                    || report["deadLetterMessagesAfter"] is not long dead || dead != protectedCount)
+                    throw new InvalidOperationException("EMAIL_TEST_HTTP_QUEUE_SETTLEMENT_NOT_VERIFIED");
+                report["singleOutboxVerified"] = true;
+                report["historicalDlqCountUnchanged"] = true;
+            }
             report["providerOperationId"] = operationId;
             stage = "acs_real_operation_status";
             var clientOptions = new EmailClientOptions(); clientOptions.Retry.MaxRetries = 0;

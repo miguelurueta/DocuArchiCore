@@ -34,6 +34,7 @@ try
     var inspectLargeAttachment = false;
     var sendDecree = false;
     var inspectDecree = false;
+    var httpE2e = false;
     for (var index = 0; index < args.Length; index++)
     {
         if (args[index] == "--config" && index + 1 < args.Length) configFiles.Add(Path.GetFullPath(args[++index]));
@@ -57,6 +58,7 @@ try
         else if (args[index] == "--send-local-large-attachment-test") sendLargeAttachment = true;
         else if (args[index] == "--send-local-decreto-test") sendDecree = true;
         else if (args[index] == "--inspect-local-decreto-test") inspectDecree = true;
+        else if (args[index] == "--run-local-http-e2e") httpE2e = true;
         else if (args[index] == "--inspect-local-large-attachment-test") inspectLargeAttachment = true;
         else if (args[index] == "--inspect-local-attachment-test") inspectAttachment = true;
         else if (args[index] == "--plan-worker-broker-tests") planWorkerBroker = true;
@@ -68,6 +70,11 @@ try
     var builder = new ConfigurationBuilder();
     foreach (var path in configFiles) builder.AddJsonFile(path, optional: false, reloadOnChange: false);
     var config = builder.AddEnvironmentVariables().Build();
+    if (httpE2e)
+    {
+        if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--run-local-http-e2e"))) throw new ArgumentException();
+        return await LocalRealEmailTest.RunAsync(config, true, diagnosticRun: true, correctedRun: true, attachmentRun: true, httpE2eRun: true);
+    }
     if (inspectDecree)
     {
         if (args.Where(a => a.StartsWith("--", StringComparison.Ordinal)).Any(a => a is not ("--config" or "--inspect-local-decreto-test"))) throw new ArgumentException();
