@@ -92,7 +92,7 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 ## 7. Publicación e integración
 
-- [ ] 7.1 [M] Fijar manifiesto de integración y evidencia de la unidad. Área/archivos: `build-manifest.json y snapshots propios`. Origen: D-12, RQ-13. Verificación: Siete repositorios fijados, snapshotKind functional_commit y fuentes compatibles revisadas antes del CI final.
+- [x] 7.1 [M] Fijar manifiesto de integración y evidencia de la unidad. Área/archivos: `build-manifest.json y snapshots propios`. Origen: D-12, RQ-13. Verificación: Siete repositorios fijados, snapshotKind functional_commit y fuentes compatibles revisadas antes del CI final.
 
 - [ ] 7.2 [M] Publicar implementación con medición y gates vigentes. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-493 -NonInteractive -MeasurePublish`. Origen: D-11, D-12, RQ-12, RQ-13. Verificación: PRs de código real, sin PRs vacíos y con CI por dependencia; revisión/E2E vigentes antes de integrar. <!-- opsxj:post-publish -->
 
