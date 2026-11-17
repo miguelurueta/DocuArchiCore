@@ -54,7 +54,7 @@
 
 - [x] 8.1 Revisar diff final, scope Email, compatibilidad y matriz W01..W10; resolver bloqueantes y enumerar pendientes/limitaciones reales.
 - [x] 8.2 Generar architecture-review.json vinculado al commit revisado. La ampliacion de adjuntos cambia errores HTTP: apiErrorReview.scope existing_api_errors; exigir ERR-01..08, Production, correlacion, resultados y hashes de codigo/prueba/evidencia. Norma recuperada desde Git y controles locales verificados; falta vincular la revision a los commits definitivos.
-- [ ] 8.3 Actualizar manifiesto y plan con SHAs reales de satélites, ejecutar full_reconstruct/regresión final y validar OpenSpec estricto; sin dependencias futuras ficticias.
+- [x] 8.3 Actualizar manifiesto y plan con SHAs reales de satélites, ejecutar full_reconstruct/regresión final y validar OpenSpec estricto; sin dependencias futuras ficticias.
 - [ ] 8.4 Ejecutar opsxj:orchestrate:publish solo tras aprobación vigente, CI y gates reales; ningún PASS textual reemplaza pruebas. <!-- opsxj:post-publish -->
 - [ ] 8.5 Entregar cambios, pruebas, diagramas, riesgos y gate de EN_COLA heredados antes de activación; Jira Done/archivo solo después de merges y cierre de criterios. <!-- opsxj:post-publish -->
 
@@ -196,3 +196,7 @@ Se completa 8.2 sobre la copia preparada: seis commits locales, siete baselines 
 ## PRs y referencias remotas comprobadas
 
 Se completa 1.4: cinco PR satelite en borrador y coordinadora 756 actualizada; seis SHA remotos comprobados, sin force push, merge ni despliegue. CI no inicia por facturacion/limite de gasto de GitHub; sus resultados no equivalen a fallo de compilacion ni a aprobacion. Se conserva pendiente 8.3 hasta reconstruir estos SHA desde los remotos. Estado: 57 completas y 6 pendientes.
+
+## Reconstruccion final desde remotos verificada
+
+Se completa 8.3 con siete repositorios materializados desde GitHub usando SHA inmutables, restauracion bloqueada, compilacion Release de la solucion, 263 pruebas Email aprobadas/2 externas omitidas, 60 comprobaciones de documentacion compilada y 28 pruebas Node aprobadas. OpenSpec estricto aprobado. Evidencia: Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/28-Reconstruccion-Remota-Final.md. Estado actual: 58 completas y 5 pendientes. CI remota sigue bloqueada por facturacion; no se fusiona, despliega ni cierra Jira.

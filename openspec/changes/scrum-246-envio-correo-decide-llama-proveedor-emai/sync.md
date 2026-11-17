@@ -37,3 +37,7 @@ Cinco satelites y el coordinador tienen commits locales sobre baselines remotos 
 - DocuArchiCore: https://github.com/miguelurueta/DocuArchiCore/pull/756; SHA publicado 3b56ab92db0c90fa0243dfa6cae523a796036b66.
 
 Los jobs de CI fueron rechazados antes de ejecutar pasos por facturacion o limite de gasto. No se modifican facturacion, protecciones ni credenciales. Los ensayos posteriores de PDF 4 MiB y DECRETO 1080 se agregan a la entrega del coordinador, conservando su evidencia original.
+
+## Reconstruccion desde GitHub completada
+
+Siete repositorios reconstruidos desde SHA remotos: 2e47280236091387108a0033bb4f203011f51e4f como snapshot funcional del coordinador. Manifiesto y validation-plan.json versionados; regresion completa local aprobada, sin mas envios reales. Tarea 8.3 completa: 58/63. Las cinco restantes mantienen gates de CI, publicacion, cierre y despliegue. La evidencia HTTP previa corresponde al entorno principal; la herramienta ahora compila tambien desde el conjunto reconstruido.
