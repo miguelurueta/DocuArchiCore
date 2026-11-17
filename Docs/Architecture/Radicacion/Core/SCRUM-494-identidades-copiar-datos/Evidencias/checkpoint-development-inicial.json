@@ -1,0 +1,68 @@
+{
+  "issue": "SCRUM-494",
+  "stage": "development",
+  "result": "PASS",
+  "verifiedAtUtc": "2026-11-17T20:49:43.788Z",
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "projectFile": "DocuArchiCore.csproj",
+      "target": "ebdb8b8ef3a8badd637c5b1b5e168dd27dfecdf4",
+      "branch": "local-delivery/scrum-494",
+      "digest": "37fda8dbe8b63384c4c5cfae5a2ed92c565f7b4f9aeb5da11ec3da094f78e67c"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "projectFile": "DocuArchi.Api.csproj",
+      "target": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "branch": "local-delivery/scrum-494",
+      "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "projectFile": "DocuArchiCore.Abstractions.csproj",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "projectFile": "MiApp.DTOs.csproj",
+      "target": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "projectFile": "MiApp.Models.csproj",
+      "target": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "branch": "local-delivery/scrum-494",
+      "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+    },
+    {
+      "name": "MiApp.Repository",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "projectFile": "MiApp.Repository.csproj",
+      "target": "36adefc4653592f450823a9088c26449394ab003",
+      "branch": "local-delivery/scrum-494",
+      "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+    },
+    {
+      "name": "MiApp.Services",
+      "destination": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "projectFile": "MiApp.Services.csproj",
+      "target": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "branch": "local-delivery/scrum-494",
+      "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
+    }
+  ],
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  }
+}

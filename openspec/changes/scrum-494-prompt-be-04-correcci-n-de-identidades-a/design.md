@@ -33,7 +33,7 @@ Para remitente externo conservar Rol=remitente, Tipo=tercero_externo y NombreCam
 
 ### D-05 — Acreditar estado y coherencia, no sólo existencia numérica
 
-La identidad y el mapeo del escritor determinan el dominio antes de consultar el catálogo. Validar externo existente e interno existente/activo, acotados al alias; IDs públicos positivos dentro de int. Conservar contexto interno de origen y los valores documentales leídos junto a los IDs para detectar una preparación obsoleta respecto del detalle. Igualdad textual sólo es un contraste adicional de coherencia, nunca la prueba principal de identidad ni una búsqueda de ID por nombre.
+La identidad y el mapeo del escritor determinan el dominio antes de consultar el catálogo. Validar externo existente e interno existente/activo, acotados al alias; IDs públicos positivos dentro de int. Conservar contexto interno de origen y los valores documentales leídos junto a los IDs para detectar una preparación obsoleta respecto del detalle. Igualdad textual sólo es un contraste adicional de coherencia, nunca la prueba principal de identidad ni una búsqueda de ID por nombre. Si el catálogo consultado por ID contradice el nombre documental, conservar sugerencia sin buscar ni sustituir el ID; incluye cambios de nombre sin procedencia suficiente para aplicar automáticamente el par.
 
 ### D-06 — Evitar texto nuevo con un ID anterior
 

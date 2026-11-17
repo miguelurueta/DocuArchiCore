@@ -1,0 +1,65 @@
+{
+  "issueKey": "SCRUM-494",
+  "recordedAtUtc": "2026-11-17T21:28:19.655166+00:00",
+  "scope": "implemented_controlled_tests_passed_real_http_acceptance_pending",
+  "commits": {
+    "MiApp.Models": "3f7a94ae0eca86538438718f888a76b5d880128f",
+    "MiApp.Repository": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+    "MiApp.Services": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+    "DocuArchi.Api": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309"
+  },
+  "sources": [
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "commit": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "sha256": "ed3f217611d60b09bb872061d10d5b18b2b7126e331af5342a48959a457ad9c6"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "commit": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "sha256": "7a65dce9de02b11efc865da8ac17888f3e6a21266f7f304f8eb209c98ba53156"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs",
+      "commit": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "sha256": "06cbce2104ae688acb6626eef60a257bf943bdeaa8fad5b8bec2f490ccbea4aa"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "commit": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+      "sha256": "69824ff75320185dd975275c0ed621300ab26b874ac507a94bf610fa22e4bfc0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs",
+      "commit": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+      "sha256": "6cfca09fec9f3ca1751090d63fd8f18a1f1778c2dc73610602f4ff6d2d0a5439"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/IConsultaPreviaRadicadoActionService.cs",
+      "commit": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+      "sha256": "fa8b4e2ba393496eea1fd0d7b984772836bf8bcbcb0121136e48000c87cf2e7c"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+      "commit": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+      "sha256": "8bfb3266eb006c85c52808aede40ef33aa5a8584ea4827a6fd54fa80d0e3d4a7"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "commit": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "sha256": "98e8663dbb1e54740b2dac227d9dede411d432496f8fdac345f08487804481a8"
+    }
+  ],
+  "controlledPassed": 163,
+  "realAcceptance": false,
+  "reactChanged": false,
+  "databaseWritesExecuted": 0
+}
