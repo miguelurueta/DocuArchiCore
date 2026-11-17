@@ -65,7 +65,8 @@ async function request(name,route,origin,destination,extra={},withToken=true){
  const payload={RadicadoOrigen:origin.sequence,RadicadoDestino:destination.sequence,Modo:'agrega',Confirmar:true,...(route==='relacionar'?{TipoRelacion:'relacionado'}:{}),...extra};
  const response=await client.request({method:'POST',url:server.baseUrl+'/api/radicacion/consulta-previa/'+route,data:payload,headers:{Accept:'application/json',...(withToken?{Authorization:'Bearer '+token}:{})}});
  const body=response.data,data=ci(body,'data'),meta=ci(body,'meta');
- const safe={case:name,route:'/api/radicacion/consulta-previa/'+route,status:response.statusCode,success:ci(body,'success')??null,confirmar:payload.Confirmar,requestId:ci(meta,'RequestId')??null,elapsedMs:response.durationMs,errorCodes:(ci(body,'errors')||[]).map(e=>/^[A-Z0-9_]{1,120}$/.test(ci(e,'Code')||'')?ci(e,'Code'):null),dataFlags:{Aplicado:ci(data,'Aplicado')??null,DuplicadoEvitado:ci(data,'DuplicadoEvitado')??null,RequiereConfirmacion:ci(data,'RequiereConfirmacion')??null,Total:ci(data,'TotalRelaciones')??ci(data,'TotalExpedientesRelacionados')??null},responseSha256:hash(body)};
+ const technical=ci(meta,'Metadata'),technicalCode=ci(technical,'TechnicalCode'),technicalStage=ci(technical,'Stage');
+ const safe={case:name,route:'/api/radicacion/consulta-previa/'+route,status:response.statusCode,success:ci(body,'success')??null,confirmar:payload.Confirmar,requestId:ci(meta,'RequestId')??null,elapsedMs:response.durationMs,technicalCode:/^(?:DOCUMENTAL_[A-Z_]+|DB_-?\d{1,12}|VALIDACION_[A-Z0-9_]+)$/.test(technicalCode||'')?technicalCode:null,technicalStage:/^(validation|lookup|persistence|commit|cleanup|cancellation)$/.test(technicalStage||'')?technicalStage:null,errorCodes:(ci(body,'errors')||[]).map(e=>/^[A-Z0-9_]{1,120}$/.test(ci(e,'Code')||'')?ci(e,'Code'):null),dataFlags:{Aplicado:ci(data,'Aplicado')??null,DuplicadoEvitado:ci(data,'DuplicadoEvitado')??null,RequiereConfirmacion:ci(data,'RequiereConfirmacion')??null,Total:ci(data,'TotalRelaciones')??ci(data,'TotalExpedientesRelacionados')??null},responseSha256:hash(body)};
  report.http.push(safe);save();console.log(JSON.stringify({event:'real_http_case',...safe}));
  check('http_received_'+name,response.statusCode>0);return {response,summary:safe};
 }
@@ -134,8 +135,8 @@ async function cleanup(){
  try{
   const journal=path.join(own,'ownership.json');
   if(seedAttempted&&fs.existsSync(journal)&&readJson(journal).seedCommitConfirmed){report.phase='cleanup_owned_fixtures';save();report.cleanup=fixture('cleanup');}
-  if(before){const after=fixture('snapshot');report.outsideScopeAfterSha256=hash(after);report.outsideScopeUnchanged=hash(before)===hash(after);}
  }catch(error){report.cleanupFailure=/^[A-Z0-9_a-z]+$/.test(error.message)?error.message:'SCRUM493_CLEANUP_FAILED';process.exitCode=1;}
+ if(before){try{const after=fixture('snapshot');report.outsideScopeAfterSha256=hash(after);report.outsideScopeUnchanged=hash(before)===hash(after);}catch{report.finalSnapshotFailure=true;process.exitCode=1;}}
  if(report.status==='real_cases_passed_cleanup_pending'&&report.cleanup?.state==='cleaned'&&report.outsideScopeUnchanged&&report.ownedHostStopped&&report.ownedPortClosed){report.status='passed';report.phase='complete';}
  else{report.status='failed';process.exitCode=1;}
  report.finishedAtUtc=new Date().toISOString();report.runnerSha256=hash(fs.readFileSync(__filename));report.fixtureHelperSha256=hash(fs.readFileSync(path.join(__dirname,'src/scrum493OwnedFixtures.ps1')));save();

@@ -1,0 +1,56 @@
+{
+  "issue": "SCRUM-493",
+  "stage": "development",
+  "result": "PASS",
+  "tools": "742cf723d78c0e8436824a33d1f640f667ca3840f035ac20e79fd5bb2bd26dc6",
+  "catalog": "7b4fc6ef3a989eebb9a7c3c52984daf3ae1387c542c8177baba9ee110cb6f5ab",
+  "verifiedAtUtc": "2026-11-17T12:01:10.176Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "target": "aed502b9f03ee752c17ec1449496de227b45ae31",
+      "branch": "local-delivery/scrum-493",
+      "digest": "09724b36f22f18a7c61a47bb729bfa6b70f263f3c6100ad1744a63a3cb930367"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "target": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "branch": "local-delivery/scrum-493",
+      "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "target": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "target": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "branch": "local-delivery/scrum-493",
+      "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+    },
+    {
+      "name": "MiApp.Repository",
+      "target": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "branch": "local-delivery/scrum-493",
+      "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+    },
+    {
+      "name": "MiApp.Services",
+      "target": "1568c3e65d2167a8de0feaa3ef42f46991f52be7",
+      "branch": "local-delivery/scrum-493",
+      "digest": "9b9a94e43c25aa73e400429cf8a350bf73bb79f8d22fc1a734eedece86fe51f6"
+    }
+  ]
+}

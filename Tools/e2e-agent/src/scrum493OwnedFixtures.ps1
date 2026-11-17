@@ -100,7 +100,9 @@ try {
   if(@($identidades | Where-Object {[long]$_.indexId -ge [long]$maximo[0].Maximo}).Count){throw 'NO_AVANZAR_CONTADOR_INDICE'}
   $area=Leer-SqlPropio $plan.preflight.catalogQueries[0];$unidad=Leer-SqlPropio $plan.preflight.catalogQueries[1];$tipo=Leer-SqlPropio $plan.preflight.catalogQueries[2]
   if($area.Count -ne 1 -or $unidad.Count -ne 1 -or $tipo.Count -ne 1){throw 'CATALOGOS_NO_UNICOS'}
-  $sustituciones=@{'$realJwt.usuarioid'=[long]$actor.usuarioid;'$realJwt.emp'=[long]$actor.emp;'$preflight.existingAreaId'=[long]$area[0].Codigo_Area;'$preflight.existingUnitId'=[long]$unidad[0].ID_TIPO_UNIDAD_DOCUMENTAL;'$preflight.existingDocumentTypeDescription'=[string]$tipo[0].Descripcion_Doc;'$preflight.existingDocumentTypeId'=[long]$tipo[0].id_Tipo_Doc_Entrante}
+  $entrante=@($configuraciones | Where-Object {$_.id_Plantilla -eq 67})[0]
+  $saliente=@($configuraciones | Where-Object {$_.id_Plantilla -eq 69})[0]
+  $sustituciones=@{'$realJwt.usuarioid'=[long]$actor.usuarioid;'$realJwt.emp'=[long]$actor.emp;'$preflight.existingAreaId'=[long]$area[0].Codigo_Area;'$preflight.existingUnitId'=[long]$unidad[0].ID_TIPO_UNIDAD_DOCUMENTAL;'$preflight.existingDocumentTypeDescription'=[string]$tipo[0].Descripcion_Doc;'$preflight.existingDocumentTypeId'=[long]$tipo[0].id_Tipo_Doc_Entrante;'$preflight.configuredIncomingTable'=[string]$entrante.Nombre_Plantilla_Radicado;'$preflight.configuredOutgoingTable'=[string]$saliente.Nombre_Plantilla_Radicado}
   $diario=[ordered]@{issueKey='SCRUM-493';marker=$plan.marker;seedStartedUtc=[DateTime]::UtcNow.ToString('o');seedCommitAttempted=$false;seedCommitConfirmed=$false;insertedCommands=0;manifest=$plan;links=@();state='seeding'}
   Guardar-Diario
   foreach($insercion in $plan.seedTransaction.inserts){
@@ -129,6 +131,11 @@ try {
   $tabla=Nombre-Tabla $doc.table
   $filas=Leer-SqlPropio "SELECT id_Radicado,System_Plantilla_Radicado_id_Plantilla,Consecutivo_Rad,id_Expediente,Expediente FROM $tabla WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo" @{id=[long]$doc.id;plantilla=[long]$doc.templateId;consecutivo=[string]$doc.sequence}
   if($filas.Count -ne 1){throw 'IDENTIDAD_PROPIA_CAMBIO'};$estado.documents+=@($filas)
+  if($Operation -eq 'inspect'){
+   $indice=Leer-SqlPropio 'SELECT Nombre_plantilla_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Consecutivo_Rad FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id' @{id=[long]$doc.indexId}
+   $configurada=@($catalogo | Where-Object {$_.id_Plantilla -eq $doc.templateId})
+   if($indice.Count -ne 1 -or $configurada.Count -ne 1 -or $indice[0].Nombre_plantilla_radicado -cne $configurada[0].Nombre_Plantilla_Radicado -or $indice[0].System_Plantilla_Radicado_id_Plantilla -ne $doc.templateId -or $indice[0].id_Radicado_plantilla -ne $doc.id -or $indice[0].Consecutivo_Rad -cne $doc.sequence){throw 'INDICE_PROPIO_NO_CANONICO'}
+  }
   $vinculos=Leer-SqlPropio 'SELECT id_relacion_radicado_externo_expediente AS Id,expediente_archivo_ID_EXPEDIENTE AS IdExpediente,RadicadoExterno AS Consecutivo FROM ra_relacion_radicado_externo_expediente WHERE RadicadoExterno=@consecutivo' @{consecutivo=[string]$doc.sequence}
   foreach($v in $vinculos){if([long]$v.IdExpediente -notin @($expedientes.id)){throw 'VINCULO_EXPEDIENTE_EXTERNO_NO_BORRAR'};$estado.expedienteLinks+=@($v)}
   foreach($tablaVinculo in @('ra_entr_relacion_radicados','ra_relacion_radicados_respuestas')){
@@ -155,9 +162,12 @@ try {
  foreach($v in $estado.expedienteLinks){[void](Escribir-SqlPropio 'DELETE FROM ra_relacion_radicado_externo_expediente WHERE id_relacion_radicado_externo_expediente=@id AND RadicadoExterno=@consecutivo AND expediente_archivo_ID_EXPEDIENTE=@expediente' @{id=[long]$v.Id;consecutivo=[string]$v.Consecutivo;expediente=[long]$v.IdExpediente})}
  foreach($v in $estado.relations){$f=$v.row;[void](Escribir-SqlPropio ("DELETE FROM "+$v.table+" WHERE ID_RELACION=@id AND ID_PLANTILLA_RADICACION_PADRE=@pp AND ID_RADICADO_PLANTILLA_PADRE=@dp AND ID_RADICADO_GENERAL_PADRE=@cp AND ID_PLANTILLA_RADICACION_HIJO=@ph AND ID_RADICADO_PLANTILLA_HIJO=@dh AND ID_RADICADO_GENERAL_HIJO=@ch") @{id=[long]$f.ID_RELACION;pp=[long]$f.ID_PLANTILLA_RADICACION_PADRE;dp=[long]$f.ID_RADICADO_PLANTILLA_PADRE;cp=[string]$f.ID_RADICADO_GENERAL_PADRE;ph=[long]$f.ID_PLANTILLA_RADICACION_HIJO;dh=[long]$f.ID_RADICADO_PLANTILLA_HIJO;ch=[string]$f.ID_RADICADO_GENERAL_HIJO})}
  foreach($fila in $plan.cleanupTransaction.rowsAfterLinks){$valores=@{};foreach($p in $fila.parameters.PSObject.Properties){$valores[$p.Name]=$p.Value};[void](Escribir-SqlPropio $fila.sql $valores)}
- $transaccion.Commit();$transaccion.Dispose();$transaccion=$null;$diario.state='cleaned';$diario.cleanedAtUtc=[DateTime]::UtcNow.ToString('o');Guardar-Diario
+ $transaccion.Commit();$transaccion.Dispose();$transaccion=$null;$diario.state='cleaned'
+ $diario | Add-Member -MemberType NoteProperty -Name cleanedAtUtc -Value ([DateTime]::UtcNow.ToString('o')) -Force
+ Guardar-Diario
  @{state='cleaned';ownedRowsDeleted=14;ownedLinksDeleted=(@($estado.expedienteLinks).Count+@($estado.relations).Count)} | ConvertTo-Json -Compress
 }catch{
+ $lineaFallo=$_.InvocationInfo.ScriptLineNumber;$pilaFallo=$_.ScriptStackTrace
  $fallo=$_.Exception;$secundarios=@()
  if($null -ne $transaccion){try{$transaccion.Rollback()}catch{$secundarios+=@($_.Exception.GetType().Name)}}
  $codigo=if($fallo.Message -match '^[A-Z_]+$'){$fallo.Message}else{'FIXTURE_HELPER_FAILED'}
@@ -166,7 +176,7 @@ try {
   if($cadenaCausa -is [MySql.Data.MySqlClient.MySqlException]){$numeroProveedor=$cadenaCausa.Number;break}
   $cadenaCausa=$cadenaCausa.InnerException
  }
- [Console]::Error.WriteLine((@{state='failed';reason=$codigo;type=$fallo.GetType().Name;providerNumber=$numeroProveedor;secondaryTypes=$secundarios} | ConvertTo-Json -Compress))
+ [Console]::Error.WriteLine((@{state='failed';reason=$codigo;type=$fallo.GetType().Name;providerNumber=$numeroProveedor;line=$lineaFallo;stackLines=@([regex]::Matches($pilaFallo,'(?:line|línea) (\d+)') | ForEach-Object {$_.Groups[1].Value});secondaryTypes=$secundarios} | ConvertTo-Json -Compress))
  exit 1
 }finally{
  if($null -ne $transaccion){$transaccion.Dispose()}

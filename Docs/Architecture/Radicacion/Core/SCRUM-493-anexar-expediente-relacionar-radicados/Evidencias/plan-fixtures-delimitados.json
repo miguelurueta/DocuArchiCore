@@ -93,7 +93,8 @@
       "Validate current active configured tables/columns/FKs match read-only survey",
       "Resolve exact catalog ID/description pairs once; reject zero or multiple seed-source rows",
       "Bind parameters through MySql.Data; never interpolate arbitrary SQL or silently omit a required parameter",
-      "Record ordered SQL snapshot of document expediente columns, all three link tables, general identities, template config and system consecutive config before seed"
+      "Record ordered SQL snapshot of document expediente columns, all three link tables, general identities, template config and system consecutive config before seed",
+      "Persist the exact configured canonical table name in the general index, including letter case; the physical identifier may have a different case on local MySQL"
     ],
     "candidateEvidenceSha256": "d739f0a840c55ddb314166966ce0947a6dd2f72e68f01559d4d4200554a91a99"
   },
@@ -148,7 +149,7 @@
           "id": 7,
           "plantilla": 67,
           "documento": 5,
-          "tabla": "rad_gestion",
+          "tabla": "$preflight.configuredIncomingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-1"
         },
         "expectedAffectedRows": 1
@@ -175,7 +176,7 @@
           "id": 8,
           "plantilla": 67,
           "documento": 6,
-          "tabla": "rad_gestion",
+          "tabla": "$preflight.configuredIncomingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-2"
         },
         "expectedAffectedRows": 1
@@ -202,7 +203,7 @@
           "id": 9,
           "plantilla": 67,
           "documento": 7,
-          "tabla": "rad_gestion",
+          "tabla": "$preflight.configuredIncomingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-3"
         },
         "expectedAffectedRows": 1
@@ -229,7 +230,7 @@
           "id": 10,
           "plantilla": 69,
           "documento": 58,
-          "tabla": "rad_gestionsaliente",
+          "tabla": "$preflight.configuredOutgoingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-1"
         },
         "expectedAffectedRows": 1
@@ -256,7 +257,7 @@
           "id": 44,
           "plantilla": 69,
           "documento": 183,
-          "tabla": "rad_gestionsaliente",
+          "tabla": "$preflight.configuredOutgoingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-2"
         },
         "expectedAffectedRows": 1
@@ -283,7 +284,7 @@
           "id": 45,
           "plantilla": 69,
           "documento": 184,
-          "tabla": "rad_gestionsaliente",
+          "tabla": "$preflight.configuredOutgoingTable",
           "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-3"
         },
         "expectedAffectedRows": 1
