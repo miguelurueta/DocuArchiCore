@@ -1,0 +1,19 @@
+{
+  "scope": "documentary_boundary_not_functional_acceptance",
+  "reviewedAtUtc": "2026-11-17T14:47:27.963166+00:00",
+  "sourceDigest": "1ccd7fd2f49af268fbd6495ed692b48e3fafd4895ba50d834f6ec8b9c21901a4",
+  "symbols": 630,
+  "diagrams": 4,
+  "useCases": 4,
+  "endpoints": 7,
+  "programSha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb",
+  "observedGlobalConfiguration": [
+    "[Authorize]/[ApiController] del controller y JWT Bearer, UseAuthentication/UseAuthorization de Program existentes. No se crea política de rol. alias defaulalias y usuarioid proceden de claims; los dos servicios de acción conservan permiso específico o edición compatible. Resolver identidad no concede permiso.",
+    "Binding automático de ApiController y JSON PropertyNamingPolicy=null permanecen. No hay nuevo required en DTO; DeclaredRequired no expresa obligatoriedad funcional. Los validadores de acciones acreditan origen <=60, destino <=120, actor, alias, modo, tipo y rechazo temporal. Campos HTTP no incluyen tabla física ni identidad interna."
+  ],
+  "limits": [
+    "Sólo las 12 fuentes declaradas de cinco repositorios, incluyendo contexto intacto de modelos/DTOs/controller/copia.",
+    "Sin cambios ni aprobación UI React; API completa probada en Kestrel Production local, no certificación IIS.",
+    "Cuatro diagramas canónicos, firmas/constructores/propiedades/atributos contrastados; DOC no certifica totalidad del comportamiento."
+  ]
+}

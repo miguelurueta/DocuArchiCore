@@ -1,0 +1,89 @@
+{
+  "issueKey": "SCRUM-493",
+  "observedAtUtc": "2026-11-16T18:30:14.565Z",
+  "purpose": "Reviewable bounded fixture proposal; read only",
+  "candidateIds": [
+    {
+      "table": "rad_gestion",
+      "key": "id_Radicado",
+      "needed": 3,
+      "candidateIds": [
+        5,
+        6,
+        7
+      ],
+      "reservation": false
+    },
+    {
+      "table": "rad_gestionsaliente",
+      "key": "id_Radicado",
+      "needed": 3,
+      "candidateIds": [
+        58,
+        59,
+        60
+      ],
+      "reservation": false
+    },
+    {
+      "table": "ra_registro_general_radicacion",
+      "key": "id_registro_general_radicado",
+      "needed": 6,
+      "candidateIds": [
+        7,
+        8,
+        9,
+        10,
+        44,
+        45
+      ],
+      "reservation": false
+    },
+    {
+      "table": "expediente_archivo",
+      "key": "ID_EXPEDIENTE",
+      "needed": 2,
+      "candidateIds": [
+        4,
+        5
+      ],
+      "reservation": false
+    }
+  ],
+  "autoIncrement": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "AUTO_INCREMENT": 693
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "AUTO_INCREMENT": 1056
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "AUTO_INCREMENT": 450
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "AUTO_INCREMENT": 1229
+    }
+  ],
+  "ownedDocumentsProposed": 6,
+  "ownedIndexRowsProposed": 6,
+  "ownedFilesProposed": 2,
+  "documentWritesExecuted": 0,
+  "authorization": "pending_explicit_bounded_write_approval",
+  "maxLinkRowsPlanned": 12,
+  "markerPrefix": "SCRUM493-E2E-",
+  "candidateIdsAreNotReserved": true,
+  "executionGuard": "Recheck unused IDs and marker absence immediately inside transaction; abort on collision; no update to an existing ID",
+  "cleanup": "Only IDs actually inserted by this run and matching complete ownership manifest; links first, index/documents, then files; abort if an external reference exists",
+  "constraints": [
+    "No historical document, link, template, permission or system consecutive change",
+    "No ALTER TABLE, disabling FKs, DDL triggers, counter reset or ownership permission added to product",
+    "Selected interior gaps are below current maximum; do not advance document/index/file AUTO_INCREMENT",
+    "Link auto-increment may leave normal unused numbers after cleanup; do not reset it",
+    "Actual E2E requires real login/full Production API/existing local DA; controlled fault/concurrency cases remain labeled separately"
+  ],
+  "queriesSha256": "3cee53e9bb56ae481b2dfb9e1ee2bd1724188749b826e5cb3773e6ee3109ece2"
+}

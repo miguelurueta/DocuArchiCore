@@ -1,0 +1,21 @@
+{
+  "issueKey": "SCRUM-493",
+  "recordedAtUtc": "2026-11-16T19:25:31.988201+00:00",
+  "status": "approved",
+  "userMessage": "aprobada",
+  "authorizedScope": {
+    "documents": 6,
+    "indexRows": 6,
+    "files": 2,
+    "maxSimultaneousLinks": 12,
+    "environment": "existing_local_DA",
+    "cleanup": "exact owned identities only"
+  },
+  "prohibitions": [
+    "Historical document/link mutation",
+    "Template, permission or system consecutive changes",
+    "React changes",
+    "Docker startup"
+  ],
+  "preparedManifestSha256": "4c2e97e18db13618259e4690c8554bc01ae461856bdadef3440a53ca8405903a"
+}

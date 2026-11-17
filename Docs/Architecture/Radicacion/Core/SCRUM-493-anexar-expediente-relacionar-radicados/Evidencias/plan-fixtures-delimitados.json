@@ -1,0 +1,479 @@
+{
+  "issueKey": "SCRUM-493",
+  "schemaVersion": 1,
+  "preparedAtUtc": "2026-11-16T18:37:02.463Z",
+  "authorization": "approved_bounded_fixture_scope",
+  "state": "prepared_not_executed",
+  "writesExecuted": 0,
+  "marker": "SCRUM493-E2E-16f94c0a2d",
+  "files": [
+    {
+      "id": 4,
+      "code": "SCRUM493-E2E-16f94c0a2d-EX1"
+    },
+    {
+      "id": 5,
+      "code": "SCRUM493-E2E-16f94c0a2d-EX2"
+    }
+  ],
+  "documents": [
+    {
+      "table": "rad_gestion",
+      "templateId": 67,
+      "id": 5,
+      "indexId": 7,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-IN-1",
+      "direction": "IN",
+      "initialFileId": 4,
+      "initialFileCode": "SCRUM493-E2E-16f94c0a2d-EX1"
+    },
+    {
+      "table": "rad_gestion",
+      "templateId": 67,
+      "id": 6,
+      "indexId": 8,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-IN-2",
+      "direction": "IN",
+      "initialFileId": 0,
+      "initialFileCode": null
+    },
+    {
+      "table": "rad_gestion",
+      "templateId": 67,
+      "id": 7,
+      "indexId": 9,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-IN-3",
+      "direction": "IN",
+      "initialFileId": 0,
+      "initialFileCode": null
+    },
+    {
+      "table": "rad_gestionsaliente",
+      "templateId": 69,
+      "id": 58,
+      "indexId": 10,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-OUT-1",
+      "direction": "OUT",
+      "initialFileId": 5,
+      "initialFileCode": "SCRUM493-E2E-16f94c0a2d-EX2"
+    },
+    {
+      "table": "rad_gestionsaliente",
+      "templateId": 69,
+      "id": 183,
+      "indexId": 44,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-OUT-2",
+      "direction": "OUT",
+      "initialFileId": 0,
+      "initialFileCode": null
+    },
+    {
+      "table": "rad_gestionsaliente",
+      "templateId": 69,
+      "id": 184,
+      "indexId": 45,
+      "sequence": "SCRUM493-E2E-16f94c0a2d-OUT-3",
+      "direction": "OUT",
+      "initialFileId": 0,
+      "initialFileCode": null
+    }
+  ],
+  "preflight": {
+    "database": "Existing local DA only; connection remains private",
+    "identity": "Real login/JWT; positive usuarioid/emp and existing permitted alias; never forge token",
+    "catalogQueries": [
+      "SELECT Codigo_Area FROM areas_depart_radicacion WHERE Codigo_Area>0 ORDER BY Codigo_Area LIMIT 1",
+      "SELECT ID_TIPO_UNIDAD_DOCUMENTAL,NOMBRE_TIPO_UNIDAD_DOCUMENTAL FROM tipos_unidad_documental WHERE ID_TIPO_UNIDAD_DOCUMENTAL>0 ORDER BY ID_TIPO_UNIDAD_DOCUMENTAL LIMIT 1",
+      "SELECT id_Tipo_Doc_Entrante,Descripcion_Doc FROM tipo_doc_entrante WHERE id_Tipo_Doc_Entrante>0 ORDER BY id_Tipo_Doc_Entrante LIMIT 1"
+    ],
+    "guards": [
+      "Revalidate each ID is still unused and below current table MAX ID; not a reservation",
+      "Require no persisted general-index entry for each candidate template/document pair, including historical orphan references",
+      "Require no existing row with any owned sequence/code/marker",
+      "Validate current active configured tables/columns/FKs match read-only survey",
+      "Resolve exact catalog ID/description pairs once; reject zero or multiple seed-source rows",
+      "Bind parameters through MySql.Data; never interpolate arbitrary SQL or silently omit a required parameter",
+      "Record ordered SQL snapshot of document expediente columns, all three link tables, general identities, template config and system consecutive config before seed",
+      "Persist the exact configured canonical table name in the general index, including letter case; the physical identifier may have a different case on local MySQL"
+    ],
+    "candidateEvidenceSha256": "d739f0a840c55ddb314166966ce0947a6dd2f72e68f01559d4d4200554a91a99"
+  },
+  "seedTransaction": {
+    "ownership": "One connection/transaction; validate all affected row counts then commit; rollback on failure; no Ignore/Replace/upsert",
+    "inserts": [
+      {
+        "kind": "owned_file",
+        "sql": "INSERT INTO expediente_archivo\n (ID_EXPEDIENTE,CODIGO_UNICO,FECHA_CREACION,CODIGO_AREA_TRD,MODULO_PRODUCTOR,\n NUMERO_FOLIOS_CONTENIDOS,TIPO_EXPEDIENTE,ID_USUARIO_GESTION,ID_EMPRESA_EXPEDIENTE,\n ID_TIPO_UNIDAD_DOCUMENTAL,NOMBRE_TIPO_UNIDAD_DOCUMENTAL)\n SELECT @id,@codigo,CURDATE(),a.Codigo_Area,'SCRUM493-E2E',0,1,@usuarioId,@empresaId,\n u.ID_TIPO_UNIDAD_DOCUMENTAL,u.NOMBRE_TIPO_UNIDAD_DOCUMENTAL\n FROM areas_depart_radicacion a CROSS JOIN tipos_unidad_documental u\n WHERE a.Codigo_Area=@areaId AND u.ID_TIPO_UNIDAD_DOCUMENTAL=@unidadId",
+        "parameters": {
+          "id": 4,
+          "codigo": "SCRUM493-E2E-16f94c0a2d-EX1",
+          "usuarioId": "$realJwt.usuarioid",
+          "empresaId": "$realJwt.emp",
+          "areaId": "$preflight.existingAreaId",
+          "unidadId": "$preflight.existingUnitId"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_file",
+        "sql": "INSERT INTO expediente_archivo\n (ID_EXPEDIENTE,CODIGO_UNICO,FECHA_CREACION,CODIGO_AREA_TRD,MODULO_PRODUCTOR,\n NUMERO_FOLIOS_CONTENIDOS,TIPO_EXPEDIENTE,ID_USUARIO_GESTION,ID_EMPRESA_EXPEDIENTE,\n ID_TIPO_UNIDAD_DOCUMENTAL,NOMBRE_TIPO_UNIDAD_DOCUMENTAL)\n SELECT @id,@codigo,CURDATE(),a.Codigo_Area,'SCRUM493-E2E',0,1,@usuarioId,@empresaId,\n u.ID_TIPO_UNIDAD_DOCUMENTAL,u.NOMBRE_TIPO_UNIDAD_DOCUMENTAL\n FROM areas_depart_radicacion a CROSS JOIN tipos_unidad_documental u\n WHERE a.Codigo_Area=@areaId AND u.ID_TIPO_UNIDAD_DOCUMENTAL=@unidadId",
+        "parameters": {
+          "id": 5,
+          "codigo": "SCRUM493-E2E-16f94c0a2d-EX2",
+          "usuarioId": "$realJwt.usuarioid",
+          "empresaId": "$realJwt.emp",
+          "areaId": "$preflight.existingAreaId",
+          "unidadId": "$preflight.existingUnitId"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestion` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 5,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-1",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 4,
+          "expedienteCodigo": "SCRUM493-E2E-16f94c0a2d-EX1",
+          "modalidad": 1
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 7,
+          "plantilla": 67,
+          "documento": 5,
+          "tabla": "$preflight.configuredIncomingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestion` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 6,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-2",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 0,
+          "expedienteCodigo": null,
+          "modalidad": 1
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 8,
+          "plantilla": 67,
+          "documento": 6,
+          "tabla": "$preflight.configuredIncomingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestion` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 7,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-3",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 0,
+          "expedienteCodigo": null,
+          "modalidad": 1
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 9,
+          "plantilla": 67,
+          "documento": 7,
+          "tabla": "$preflight.configuredIncomingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-3"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestionsaliente` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`Remit_Dest_Interno_id_Remit_Dest_Int`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 58,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-1",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 5,
+          "expedienteCodigo": "SCRUM493-E2E-16f94c0a2d-EX2",
+          "modalidad": 2
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 10,
+          "plantilla": 69,
+          "documento": 58,
+          "tabla": "$preflight.configuredOutgoingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestionsaliente` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`Remit_Dest_Interno_id_Remit_Dest_Int`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 183,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-2",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 0,
+          "expedienteCodigo": null,
+          "modalidad": 2
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 44,
+          "plantilla": 69,
+          "documento": 183,
+          "tabla": "$preflight.configuredOutgoingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "INSERT INTO `rad_gestionsaliente` (`id_Radicado`,`Destinatario_Externo_id_Dest_Ext`,`Remit_Dest_Interno_id_Remit_Dest_Int`,`System_Plantilla_Radicado_id_Plantilla`,`Consecutivo_Rad`,`Consecutivo_CodBarra`,`Fecha_Radicado`,`Fecha_Documento`,`Descripcion_Documento`,`Numero_Folios`,`Flag_Flow`,`Estado_Radicado`,`Destinatario_Cor`,`Remitente_Cor`,`tipo_doc_entrante_id_tipo_doc_entrante`,`id_Expediente`,`Expediente`,`Tipo_radicado_plantilla`) VALUES (@id,0,0,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@tipoDocumentoDescripcion,0,0,0,'PRUEBA SCRUM-493','PRUEBA SCRUM-493',@tipoDocumentoId,@expedienteId,@expedienteCodigo,@modalidad)",
+        "parameters": {
+          "id": 184,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-3",
+          "tipoDocumentoDescripcion": "$preflight.existingDocumentTypeDescription",
+          "tipoDocumentoId": "$preflight.existingDocumentTypeId",
+          "expedienteId": 0,
+          "expedienteCodigo": null,
+          "modalidad": 2
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@id,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "id": 45,
+          "plantilla": 69,
+          "documento": 184,
+          "tabla": "$preflight.configuredOutgoingTable",
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-3"
+        },
+        "expectedAffectedRows": 1
+      }
+    ]
+  },
+  "allowedApiWrites": {
+    "routes": [
+      "POST /api/radicacion/consulta-previa/anexar-expediente",
+      "POST /api/radicacion/consulta-previa/relacionar"
+    ],
+    "restriction": "Origin and destination must both match this manifest exactly; never discover or mutate a historical pair",
+    "maxSimultaneousLinkRows": 12,
+    "modes": [
+      "agrega",
+      "remplaza"
+    ],
+    "types": [
+      "relacionado",
+      "antecedente",
+      "respuesta",
+      "otro"
+    ]
+  },
+  "cleanupTransaction": {
+    "guards": [
+      "Capture generated link IDs after own API calls and verify both endpoints against manifest",
+      "Delete generated links only by captured PK AND complete owned identities; no DELETE by a historically discovered sequence",
+      "Before removing documents/files, reject any incoming reference from outside the manifest",
+      "No DDL, disabling FKs, changing templates/permissions/system sequences or resetting AUTO_INCREMENT",
+      "Compare final outside-owned scope with original SQL snapshot and require equality; keep failure evidence"
+    ],
+    "linksFirst": {
+      "expediente": "DELETE FROM ra_relacion_radicado_externo_expediente WHERE id_relacion_radicado_externo_expediente=@ownedLinkId AND RadicadoExterno=@ownedSequence AND expediente_archivo_ID_EXPEDIENTE=@ownedFileId",
+      "relation": "DELETE FROM <allowlisted relation table> WHERE ID_RELACION=@ownedLinkId AND ID_PLANTILLA_RADICACION_PADRE=@ownedParentTemplate AND ID_RADICADO_PLANTILLA_PADRE=@ownedParentId AND ID_RADICADO_GENERAL_PADRE=@ownedParentSequence AND ID_PLANTILLA_RADICACION_HIJO=@ownedChildTemplate AND ID_RADICADO_PLANTILLA_HIJO=@ownedChildId AND ID_RADICADO_GENERAL_HIJO=@ownedChildSequence"
+    },
+    "rowsAfterLinks": [
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 7,
+          "plantilla": 67,
+          "documento": 5,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestion` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 5,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 8,
+          "plantilla": 67,
+          "documento": 6,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestion` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 6,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 9,
+          "plantilla": 67,
+          "documento": 7,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-3"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestion` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 7,
+          "plantilla": 67,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-IN-3"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 10,
+          "plantilla": 69,
+          "documento": 58,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestionsaliente` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 58,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 44,
+          "plantilla": 69,
+          "documento": 183,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestionsaliente` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 183,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-2"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_index",
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 45,
+          "plantilla": 69,
+          "documento": 184,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-3"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_document",
+        "sql": "DELETE FROM `rad_gestionsaliente` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 184,
+          "plantilla": 69,
+          "consecutivo": "SCRUM493-E2E-16f94c0a2d-OUT-3"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_file",
+        "sql": "DELETE FROM expediente_archivo WHERE ID_EXPEDIENTE=@id AND CODIGO_UNICO=@codigo",
+        "parameters": {
+          "id": 4,
+          "codigo": "SCRUM493-E2E-16f94c0a2d-EX1"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "kind": "owned_file",
+        "sql": "DELETE FROM expediente_archivo WHERE ID_EXPEDIENTE=@id AND CODIGO_UNICO=@codigo",
+        "parameters": {
+          "id": 5,
+          "codigo": "SCRUM493-E2E-16f94c0a2d-EX2"
+        },
+        "expectedAffectedRows": 1
+      }
+    ]
+  },
+  "limits": [
+    "Prepared parameterized commands, not an executed fixture or an E2E result",
+    "Fixture authorization does not approve production implementation or final acceptance",
+    "Existing catalog rows are read/referenced only; no personal or documentary content is cloned",
+    "Generated relation IDs may leave normal auto-increment gaps after cleanup; never reset counters"
+  ],
+  "authorizationEvidence": "autorizacion-fixtures.json",
+  "candidateRevisionEvidence": "revision-candidatos-indice.json"
+}

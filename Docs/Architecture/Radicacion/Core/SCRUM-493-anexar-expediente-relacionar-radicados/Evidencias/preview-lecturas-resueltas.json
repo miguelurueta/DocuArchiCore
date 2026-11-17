@@ -1,0 +1,1301 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "partial_identity_reads_real_http",
+  "startedAtUtc": "2026-11-16T19:20:56.274Z",
+  "acceptanceOfNewImplementation": false,
+  "newIdentityReadsUsed": true,
+  "confirmedWritesStillPending": true,
+  "documentWritesExecuted": 0,
+  "checks": [
+    {
+      "name": "local_database",
+      "passed": true
+    },
+    {
+      "name": "both_active_directions_available",
+      "passed": true
+    },
+    {
+      "name": "safe_template_id",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "safe_template_id",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "existing_origin_with_file",
+      "passed": true
+    },
+    {
+      "name": "distinct_destination",
+      "passed": true
+    },
+    {
+      "name": "safe_document_ids",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "safe_document_ids",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "table_identifier_safe",
+      "passed": true
+    },
+    {
+      "name": "selected_documents_have_persisted_index",
+      "passed": true
+    },
+    {
+      "name": "development_checkpoint_verified",
+      "passed": true
+    },
+    {
+      "name": "real_login_configured",
+      "passed": true
+    },
+    {
+      "name": "owned_api_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_api_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_api_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_api_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_api_alive",
+      "passed": true
+    },
+    {
+      "name": "real_alias_and_actor",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_preview_entrante",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_anexar-expediente_preview_entrante",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_sin_token",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_request_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_modo_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_temporal_sin_destino",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_origen_ausente",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_destino_ausente",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_preview_destino_saliente_identidad_resuelta",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_anexar-expediente_preview_destino_saliente_identidad_resuelta",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_entrante",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_entrante",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_sin_token",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_request_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_modo_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_temporal_sin_destino",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_origen_ausente",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_destino_ausente",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_destino_saliente_identidad_resuelta",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_destino_saliente_identidad_resuelta",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_antecedente",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_antecedente",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_respuesta",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_respuesta",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_otro",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_otro",
+      "passed": true
+    },
+    {
+      "name": "http_received_anexar-expediente_preview_remplaza",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_anexar-expediente_preview_remplaza",
+      "passed": true
+    },
+    {
+      "name": "http_received_relacionar_preview_remplaza",
+      "passed": true
+    },
+    {
+      "name": "preview_never_applied_relacionar_preview_remplaza",
+      "passed": true
+    },
+    {
+      "name": "independent_sql_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_baseline_expectations_recorded",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "case": "anexar-expediente_preview_entrante",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 204,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APDM:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "ExpedienteRelacionado": "string",
+          "Modo": "string",
+          "Aplicado": "boolean",
+          "RequiereConfirmacion": "boolean",
+          "TotalExpedientesRelacionados": "number",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "562df033725a778fa91e48dbc6743cda4c700b80c382bb3017dfa6057536253e",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": true,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_sin_token",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 401,
+      "expectedBaselineStatus": 401,
+      "matchedBaseline": true,
+      "durationMs": 9,
+      "success": null,
+      "errorCodes": [],
+      "requestId": null,
+      "contractSchema": "string",
+      "messageSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_request_invalido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 18,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_RADICADO_ORIGEN_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APDO:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "5723c0839a17c769a3250df2de593f93a5be44de8889df63628161b19e63043e",
+      "responseSha256": "3b6ae6c114f821db183b925a6a9166b215af786784baee6a1ccf432829e34976",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_modo_invalido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 27,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_MODO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APDP:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "f97c9c047c0fa33b3931c1c67d7c4ddd21f851aed25e6e5e51e8079342462769",
+      "responseSha256": "992c575d2f3fb20ae373063be31dbf8fb4d23a70c63704e000d8289c4814c847",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_temporal_sin_destino",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 6,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_DESTINO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APDQ:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "d69c0eb6faf1a0cda7b8f62795ab367887fb825eed03ac98c9203409a044843d",
+      "responseSha256": "d0772d06682fcedaee76ede64fb4b1cb63c05058fc8c7fc663a944afbd7df3a9",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_origen_ausente",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 404,
+      "expectedBaselineStatus": 404,
+      "matchedBaseline": true,
+      "durationMs": 14,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_RADICADO_ORIGEN_NOT_FOUND"
+      ],
+      "requestId": "0HNQ42RC9APDR:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "ac43ecd8e5fc12236bf3f155f8d79eccd5f59ef53417cf7b7e54d56233926e6d",
+      "responseSha256": "fb7ef9fff421587c9c49550869d8bf3581376a9b2e3319552f42e12befdf98c4",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_destino_ausente",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 28,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_DESTINO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APDS:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "e445dec8e0bf8f1435e52cba4ad564c67e8620383df27048536d278c7a809ee6",
+      "responseSha256": "90c288d65ffe63a192e51f53e0b499ebff7b221fe9ee31825fa7533fa065d289",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "anexar-expediente_preview_destino_saliente_identidad_resuelta",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 48,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APDT:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "ExpedienteRelacionado": "string",
+          "Modo": "string",
+          "Aplicado": "boolean",
+          "RequiereConfirmacion": "boolean",
+          "TotalExpedientesRelacionados": "number",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "80816b599bb9b83e591cddc5e0a5dff6fb4c32bea46133efa15ae7a4daec923b",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": true,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_preview_entrante",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 106,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APDU:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "55112758c4f1bfa4faa87f0f15d47331a3455d1a9d819392b8f0b497db54f35d",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    },
+    {
+      "case": "relacionar_sin_token",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 401,
+      "expectedBaselineStatus": 401,
+      "matchedBaseline": true,
+      "durationMs": 3,
+      "success": null,
+      "errorCodes": [],
+      "requestId": null,
+      "contractSchema": "string",
+      "messageSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "responseSha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_request_invalido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 5,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_RADICADO_ORIGEN_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APE0:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "43e163553053d0d84045cbe331a8a8a0e3098a40e3568421a9e1042d234bb606",
+      "responseSha256": "5c76eb544728ff0f548970f57b325ca2d08574bb68262f68967871f6dd4e1d37",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_modo_invalido",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 5,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_MODO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APE1:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "5e15aeffff0bfa3c81abb94c189039621823a6aeb92d5504b628f56009fbf097",
+      "responseSha256": "aaa03f6b089971128c1467ab0d6b47883db05bba8ca8b374696032088ab28d77",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_temporal_sin_destino",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 5,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_DESTINO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APE2:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "dc3e9c3687982081fb5822e1b07e0557c8a193742b85f755642dbd1b5fca7aed",
+      "responseSha256": "204698692ba52469cc99895984df38a827761a3fb81bb357b7057bbbe81ce231",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_origen_ausente",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 404,
+      "expectedBaselineStatus": 404,
+      "matchedBaseline": true,
+      "durationMs": 10,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_RADICADO_ORIGEN_NOT_FOUND"
+      ],
+      "requestId": "0HNQ42RC9APE3:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "f5a35d7d86bf05d4ebec4d6ce5e552cd7301f8f430f41f752b21df7a71828d6d",
+      "responseSha256": "05c64daf17e48da1d36a1e1a2c13d3000295fef4687af6db439ff4e685fb1cb8",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_destino_ausente",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 400,
+      "expectedBaselineStatus": 400,
+      "matchedBaseline": true,
+      "durationMs": 30,
+      "success": false,
+      "errorCodes": [
+        "CONSULTA_PREVIA_RELACION_DESTINO_INVALIDO"
+      ],
+      "requestId": "0HNQ42RC9APE4:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": "null",
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": "null"
+        },
+        "errors": {
+          "type": "array",
+          "length": 1,
+          "sample": {
+            "Type": "string",
+            "Code": "string",
+            "Message": "string",
+            "UserMessage": "string",
+            "Field": "string"
+          }
+        }
+      },
+      "messageSha256": "9bf91c51f60410ad0a65c375e74d4d283f42f8122c39323a68042833ef8b6a10",
+      "responseSha256": "7b0a0199892335555d8bce18a81717a9fc3519bd48d09d7935c663d072be9e97",
+      "dataFlags": {
+        "Aplicado": null,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_preview_destino_saliente_identidad_resuelta",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 79,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APE5:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "3216ff2a746365dbcde8843bee99e2fb3f09dc16c94249aaa6fb8603ff877309",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    },
+    {
+      "case": "relacionar_preview_antecedente",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 85,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APE6:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "273b5c8adae1d39418c401b829b5ccebc63ac2f80c40bfd1f765e1a2453d8901",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    },
+    {
+      "case": "relacionar_preview_respuesta",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 100,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APE7:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "740987d76a2d793faaace05ae6677fb36cbcad7a7017129724aec4b91f21cf6f",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    },
+    {
+      "case": "relacionar_preview_otro",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 83,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APE8:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "f602f69ec30c397bd3a747bc7cc7df2147bcaea95199c4aa6dd3ac3bbbb59326",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    },
+    {
+      "case": "anexar-expediente_preview_remplaza",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/anexar-expediente",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 39,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APE9:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "ExpedienteRelacionado": "string",
+          "Modo": "string",
+          "Aplicado": "boolean",
+          "RequiereConfirmacion": "boolean",
+          "TotalExpedientesRelacionados": "number",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "ed17b9c41db4d56116a123524ccef8261c80f776d79830f21d92f4e5d7915ae8",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": true,
+        "DuplicadoEvitado": null,
+        "TotalRelaciones": null
+      }
+    },
+    {
+      "case": "relacionar_preview_remplaza",
+      "method": "POST",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "expectedBaselineStatus": 200,
+      "matchedBaseline": true,
+      "durationMs": 85,
+      "success": true,
+      "errorCodes": [],
+      "requestId": "0HNQ42RC9APEA:00000001",
+      "contractSchema": {
+        "success": "boolean",
+        "message": "string",
+        "data": {
+          "RadicadoOrigen": "string",
+          "RadicadoDestino": "string",
+          "IdRadicacionTemporal": "null",
+          "Modo": "string",
+          "TipoRelacion": "string",
+          "TotalRelaciones": "number",
+          "Aplicado": "boolean",
+          "DuplicadoEvitado": "boolean",
+          "RequestId": "string"
+        },
+        "meta": {
+          "Total": "number",
+          "Page": "number",
+          "PageSize": "number",
+          "Status": "string",
+          "RequestId": "string",
+          "ResponseVersion": "string",
+          "RetryAfterMs": "null",
+          "Metadata": {
+            "responseType": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "length": 0,
+          "sample": null
+        }
+      },
+      "messageSha256": "98c4922bb641c65c7a30b7bcafdf230b9b00b6693631c56146ab25b2786ee4a3",
+      "responseSha256": "65d417ba0a7eb14a549bcf140a8b353bcfc4062ae2c2981080d69728cce5fd71",
+      "dataFlags": {
+        "Aplicado": false,
+        "RequiereConfirmacion": null,
+        "DuplicadoEvitado": false,
+        "TotalRelaciones": 0
+      }
+    }
+  ],
+  "phase": "complete",
+  "sql": {
+    "queryCount": 8,
+    "beforeSha256": "abbbf58ce8196d3d94913927b602c05cd358948a5f5eaf70ec58018dff786efa",
+    "scope": "Selected documents/index, complete three link sets, sequence configuration and template identities",
+    "identitySample": [
+      {
+        "templateId": 67,
+        "documentId": 1054,
+        "direction": "incoming"
+      },
+      {
+        "templateId": 67,
+        "documentId": 1044,
+        "direction": "incoming"
+      },
+      {
+        "templateId": 69,
+        "documentId": 381,
+        "direction": "outgoing"
+      }
+    ],
+    "afterSha256": "abbbf58ce8196d3d94913927b602c05cd358948a5f5eaf70ec58018dff786efa"
+  },
+  "checkpoint": {
+    "state": "verified",
+    "stage": "development"
+  },
+  "host": {
+    "completeApi": true,
+    "environment": "Production",
+    "baseUrl": "http://127.0.0.1:62404",
+    "ownedPid": 37844,
+    "assemblySha256": "74e90e95bbba51241e41951aaaedfbb2c3fa20239f07d0c3b34d0b46daf47e4d"
+  },
+  "auth": {
+    "realLogin": true,
+    "loginStatus": 200,
+    "actorResolved": true,
+    "aliasMatchesDatabase": true,
+    "noSyntheticJwt": true
+  },
+  "observations": [
+    {
+      "finding": "DESTINO_SALIENTE_RECONOCIDO_EN_PREVIEW",
+      "cases": [
+        {
+          "case": "anexar-expediente_preview_destino_saliente_identidad_resuelta",
+          "status": 200,
+          "errorCodes": []
+        },
+        {
+          "case": "relacionar_preview_destino_saliente_identidad_resuelta",
+          "status": 200,
+          "errorCodes": []
+        }
+      ],
+      "expectedAfterImplementation": 200,
+      "confirmedWritesCovered": false
+    },
+    {
+      "finding": "SIN_USUARIO_REAL_SIN_PERMISO_NO_SE_FABRICA_403",
+      "state": "pending_controlled_or_authorized_real_actor"
+    }
+  ],
+  "status": "baseline_captured",
+  "finishedAtUtc": "2026-11-16T19:21:56.279Z",
+  "runnerSha256": "36bc7ddc0a80c5c2eca5b5489e9bf17fcadcc553ba7603f1557ab159d739ee12",
+  "ownedHostStopped": true,
+  "hostExit": {
+    "exitCode": null,
+    "signalCode": "SIGTERM"
+  },
+  "ownedPortClosed": true
+}

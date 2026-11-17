@@ -1,0 +1,46 @@
+{
+  "issueKey": "SCRUM-493",
+  "attempts": [
+    {
+      "startedAtUtc": "2026-11-16T18:20:07.075Z",
+      "status": "failed",
+      "phase": "preflight",
+      "reason": "BASELINE_CHECK_FAILED_selected_documents_have_persisted_index",
+      "httpCases": 0,
+      "ownedHostStoppedReported": true,
+      "ownedPortClosedReported": null,
+      "historicalAttempt": true
+    },
+    {
+      "startedAtUtc": "2026-11-16T18:21:24.615Z",
+      "status": "failed",
+      "phase": "starting_production_host",
+      "reason": "OWNED_PRODUCTION_API_NOT_READY",
+      "httpCases": 0,
+      "ownedHostStoppedReported": false,
+      "ownedPortClosedReported": true,
+      "historicalAttempt": true
+    },
+    {
+      "startedAtUtc": "2026-11-16T18:24:44.297Z",
+      "status": "failed",
+      "phase": "readonly_action_requests",
+      "reason": "BASELINE_CHECK_FAILED_preview_never_applied_relacionar_preview_entrante",
+      "httpCases": 9,
+      "ownedHostStoppedReported": true,
+      "ownedPortClosedReported": true,
+      "historicalAttempt": true
+    },
+    {
+      "startedAtUtc": "2026-11-16T18:29:22.781Z",
+      "status": "baseline_captured",
+      "phase": "complete",
+      "reason": null,
+      "httpCases": 21,
+      "ownedHostStoppedReported": true,
+      "ownedPortClosedReported": true,
+      "historicalAttempt": true
+    }
+  ],
+  "explanation": "Los intentos previos conservan fallos de selección/entorno/arnés. Sólo baseline-http.json acredita 21 respuestas y SQL final idéntico. El segundo intento usaba exitCode solamente y marcó stopped=false pese al puerto cerrado; el arnés final también contempla signalCode."
+}

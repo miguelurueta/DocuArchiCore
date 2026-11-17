@@ -1,0 +1,4550 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "read_only_schema_survey",
+  "observedAtUtc": "2026-11-16T18:11:20.437Z",
+  "databaseNameHash": "30eca1d3eb51380f7912d453dc477e7cda45591440dbb8297ab24e401a3bf388",
+  "engineVersion": "5.1.37-community",
+  "lowerCaseTables": 1,
+  "documentWritesExecuted": 0,
+  "apiRequestsExecuted": 0,
+  "templates": [
+    {
+      "id": 67,
+      "table": "RAD_GESTION",
+      "type": "RADICACION ENTRANTE",
+      "active": true,
+      "missingActionColumns": [],
+      "total": 947,
+      "withFile": 61
+    },
+    {
+      "id": 69,
+      "table": "RAD_GESTIONSALIENTE",
+      "type": "RADICACION SALIENTE",
+      "active": true,
+      "missingActionColumns": [],
+      "total": 436,
+      "withFile": 0
+    },
+    {
+      "id": 74,
+      "table": "RAD_LIQUIDACION",
+      "type": "RADICACION ENTRANTE",
+      "active": false,
+      "missingActionColumns": [],
+      "total": 0,
+      "withFile": 0
+    },
+    {
+      "id": 75,
+      "table": "RAD_COMPRAS",
+      "type": "RADICACION ENTRANTE",
+      "active": false,
+      "missingActionColumns": [],
+      "total": 0,
+      "withFile": 0
+    },
+    {
+      "id": 76,
+      "table": "RAD_COMPRASSALIENTE",
+      "type": "RADICACION SALIENTE",
+      "active": false,
+      "missingActionColumns": [],
+      "total": 0,
+      "withFile": 0
+    },
+    {
+      "id": 82,
+      "table": "RAD_PRUEBA",
+      "type": "RADICACION SALIENTE",
+      "active": false,
+      "missingActionColumns": [],
+      "total": 0,
+      "withFile": 0
+    }
+  ],
+  "tables": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 520,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 0,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 0,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 865,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 457,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 0,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 0,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 6,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 1153,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 0,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 58,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ENGINE": "InnoDB",
+      "TABLE_ROWS": 6,
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "ID_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "UNIDAD_CONSERVACION_ID_UNIDAD_CONSERVACION",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "CONSECUTIVO_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "CODIGO_LARGO",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "CODIGO_UNICO",
+      "COLUMN_TYPE": "varchar(70)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "CONSECUTIVO_EXPEDIENTE_2",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "CONSECUTIVO_DOCUMENTO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "FECHA_CREACION",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "CODIGO_AREA_TRD",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "NOMBRE_AREA_TRD",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "CODIGO_SERIE_TRD",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "NOMBRE_SERIE_TRD",
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "CODIGO_SUB_SERIE_TRD",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "NOMBRE_SUBSERIE_TRD",
+      "COLUMN_TYPE": "varchar(255)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "FECHA_EXTREMA_INICIAL",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "FECHA_EXTREMA_FINAL",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "RANGO_EXTREMO_INICIAL",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "RANGO_EXTREMO_FINAL",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "COMPOSICION_EXPEDIENTE",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "MODULO_PRODUCTOR",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "NUMERO_FOLIOS_CONTENIDOS",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "ESTADO_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "TIPO_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "ID_USUARIO_GESTION",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "ESTADO_ARCHIVO_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "EXPEDIENTE_PADRE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "TEMA_EXPEDIENTE",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "ID_EMPRESA_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "NUMERO_DIGITALIZADO_CONTENIDO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "NUMERO_ELECTRONICO_CONTENIDO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 32,
+      "COLUMN_NAME": "ASUNTO_EXPEDIENTE",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 33,
+      "COLUMN_NAME": "VOLUMEN_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 34,
+      "COLUMN_NAME": "ENTRE_PAÑO_ID_ENTREPAÑO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 35,
+      "COLUMN_NAME": "TIPO_UNIDAD_CONSERVACION",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 36,
+      "COLUMN_NAME": "TIPO_UNIDAD_ID_TIPO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 37,
+      "COLUMN_NAME": "OBSERVACION_EXPEDIENTE",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 38,
+      "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 39,
+      "COLUMN_NAME": "NOMBRE_TIPO_UNIDAD_DOCUMENTAL",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 40,
+      "COLUMN_NAME": "ID_SUB_AREA",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 41,
+      "COLUMN_NAME": "NOMBRE_SUB_AREA",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 42,
+      "COLUMN_NAME": "RA_DE_REGISTRO_JERARQUIA_ID_REGISTRO_JERARQUIA",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 43,
+      "COLUMN_NAME": "Estado_Publico_Sub_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 44,
+      "COLUMN_NAME": "NOMBRE_PERSONA_EXPEDIENTE",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 45,
+      "COLUMN_NAME": "IDENTIFICACION_PERSONA_EXPEDIENTE",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 46,
+      "COLUMN_NAME": "ID_FONDO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 47,
+      "COLUMN_NAME": "NOMBRE_FONDO",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 48,
+      "COLUMN_NAME": "Id_tipos_ciclo_archivo",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 49,
+      "COLUMN_NAME": "NOMBRE_CICLO_ARCHIVO",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 50,
+      "COLUMN_NAME": "NOMBRE_RESPONSABLE_EXPEDIENTE",
+      "COLUMN_TYPE": "longtext",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 51,
+      "COLUMN_NAME": "IDENFICACION_RESPONSABLE_EXPEDIENTE",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 52,
+      "COLUMN_NAME": "ALEAS_EXPEDIENTE",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 53,
+      "COLUMN_NAME": "expediente_relacion_producion",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 54,
+      "COLUMN_NAME": "fecha_registro",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 55,
+      "COLUMN_NAME": "fecha_ret_central",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 56,
+      "COLUMN_NAME": "fecha_ret_gestion",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 57,
+      "COLUMN_NAME": "fecha_ret_historico",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 58,
+      "COLUMN_NAME": "id_instrumento",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 59,
+      "COLUMN_NAME": "GABINETE_PRODUCION",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": {
+        "redacted": true,
+        "sha256": "a05b9a90349fec0ce973c99bd8d3dcc0f7dc3493c3e1532e1c02a7ac1a222b70"
+      },
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 60,
+      "COLUMN_NAME": "Id_registro_procedimiento",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 61,
+      "COLUMN_NAME": "Id_registro_proceso",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 62,
+      "COLUMN_NAME": "ID_DISCO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 63,
+      "COLUMN_NAME": "ESTADO_FIRMA",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 64,
+      "COLUMN_NAME": "FECHA_FIRMA",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 65,
+      "COLUMN_NAME": "estado_expediente_electronico",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 66,
+      "COLUMN_NAME": "ORDEN_INDICE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 67,
+      "COLUMN_NAME": "ULTIMA_PAGINA_INDICE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "ORDINAL_POSITION": 68,
+      "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "CARGO_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "IDENTIFICACION_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "CARGO_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "IDENTIFICACION_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "bigint(20) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "IDENTIFICACION_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "CARGO_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "GRUPOSOCIAL",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 32,
+      "COLUMN_NAME": "GRUPOETNICO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 33,
+      "COLUMN_NAME": "MEDIORECEPCION",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 34,
+      "COLUMN_NAME": "NOMBREPETICIONA",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 35,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 36,
+      "COLUMN_NAME": "CODIGOCLIENTE",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 37,
+      "COLUMN_NAME": "PERIODOFACTURA",
+      "COLUMN_TYPE": "varchar(60)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 38,
+      "COLUMN_NAME": "id_tipo_flujo_workflow",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 39,
+      "COLUMN_NAME": "PLACA",
+      "COLUMN_TYPE": "varchar(20)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 40,
+      "COLUMN_NAME": "TipoRadicado",
+      "COLUMN_TYPE": "varchar(30)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": {
+        "redacted": true,
+        "sha256": "10ede58acabf6dcb11d48ac9955bf0c6dcdfa3367cae535e9b159a31c4576714"
+      },
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "ORDINAL_POSITION": 41,
+      "COLUMN_NAME": "IdTipoRadicado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "IDENTIFICACION_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "CARGO_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "GRUPOSOCIAL",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 32,
+      "COLUMN_NAME": "GRUPOETNICO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 33,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "ORDINAL_POSITION": 34,
+      "COLUMN_NAME": "id_tipo_flujo_workflow",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "CARGO_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "IDENTIFICACION_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Fecha_Radicado",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Fecha_Documento",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "Numero_Folios",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "Estado_Radicado",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "Destinatario_Cor",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Remitente_Cor",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Anexos_Cor",
+      "COLUMN_TYPE": "varchar(244)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "Asunto",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Expediente",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "id_Expediente",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "Codigo_Sede",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "Id_Imagen",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "Nombre_Gabinete",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "Estado_Leido",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "Id_area_remit_dest_interno",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "Area_remit_dest_interno",
+      "COLUMN_TYPE": "varchar(240)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "Tipo_radicado_plantilla",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "id_tipo_flujo_workflow",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "CARGO_REMITENTE",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 30,
+      "COLUMN_NAME": "CITARADICADO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 31,
+      "COLUMN_NAME": "FECHALIMITERESPUESTA",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "ORDINAL_POSITION": 32,
+      "COLUMN_NAME": "IDENTIFICACION_DESTINATARIO",
+      "COLUMN_TYPE": "varchar(100)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "ID_RELACION",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_PADRE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_HIJO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_registro_general_radicado",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "id_Radicado_plantilla",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Nombre_plantilla_radicado",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Flag_Flow",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "ID_RELACION",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_PADRE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "ID_RADICADO_PLANTILLA_HIJO",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "COLUMN_TYPE": "varchar(120)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_relacion_radicado_externo_expediente",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "RadicadoExterno",
+      "COLUMN_TYPE": "varchar(40)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "MUL",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "fechaRegistro",
+      "COLUMN_TYPE": "datetime",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_NAME": "id_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": "auto_increment"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_NAME": "Nombre_Plantilla_Radicado",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "UNI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_NAME": "Tipo_Plantilla",
+      "COLUMN_TYPE": "varchar(45)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_NAME": "Fecha_Creacion",
+      "COLUMN_TYPE": "date",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_NAME": "Estado_Plantilla",
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_NAME": "Consecutivo_Rad",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_NAME": "Consecutivo_CodBarra",
+      "COLUMN_TYPE": "bigint(20)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_NAME": "Valida_dest_Ext",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_NAME": "Util_Radic_General",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_NAME": "EMPRESA_GESTION_DOCUMENTAL_ID_EMPRESA",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_NAME": "util_fecha_vencimiento",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_NAME": "util_cita_respuesta",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_NAME": "util_default_respuesta",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_NAME": "util_codigo_corto_radicado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_NAME": "Util_activo_plantilla_pqr",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_NAME": "Util_activo_plantilla_codigo_simple",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_NAME": "util_activo_plantilla_flujo",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_NAME": "Util_activo_plantilla_default_rad_interno",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_NAME": "util_evalua_periodo_general",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_NAME": "utill_evalua_periodo_pqr",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_NAME": "util_evalua_periodo_interno",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_NAME": "util_evalua_festivo",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_NAME": "util_tipo_modulo_envio",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "1",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_NAME": "util_consecutivo_general",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_NAME": "util_default_simple",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_NAME": "util_estado_pendiente_rad",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_NAME": "utilIncuyeConsecutivoArea",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_NAME": "utilConseTipoRad",
+      "COLUMN_TYPE": "int(10)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_NAME": "util_default_radicado",
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "cod_sub_area",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_SUB_AREA",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "EXPEDIENTE_ARCHIVO_FKIndex1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "UNIDAD_CONSERVACION_ID_UNIDAD_CONSERVACION",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_archivo_FKIndex1_proces_1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Id_registro_proceso",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_archivo_FKIndex2_proceso",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Id_registro_procedimiento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_archivo_FKIndex_Fondo",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "RA_DE_REGISTRO_JERARQUIA_ID_REGISTRO_JERARQUIA",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_area_ibfk_1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "CODIGO_AREA_TRD",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_id_fondo_documental",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_FONDO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_id_tipo_ciclo_archivo_expediente_",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Id_tipos_ciclo_archivo",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_nombre_ciclo_archivo_expediente_",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "NOMBRE_CICLO_ARCHIVO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_nombre_fondo_documental",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "NOMBRE_FONDO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_nombre_tipo_unidad_documental",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "NOMBRE_TIPO_UNIDAD_DOCUMENTAL",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_Nonbre_tipo_unidad_ibfk_1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "TIPO_UNIDAD_CONSERVACION",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_tipo_unidad_documental",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "expediente_tipo_unidad_ibfk_1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "TIPO_UNIDAD_ID_TIPO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "nombre_cod_sub_area_",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "NOMBRE_SUB_AREA",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_EXPEDIENTE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "CODIGO_UNICO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "RA_TIPO_EXPEDIENTE_ibfk_12",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "INDEX_NAME": "tipo_doc_entrante_FKIndex_auto_registro_exp",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "INDEX_NAME": "descri_documento_COMPRAS",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "INDEX_NAME": "tipo_doc_entrante_COMPRAS",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "INDEX_NAME": "descri_documento_COMPRASSALIENTE",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "INDEX_NAME": "tipo_doc_entrante_COMPRASSALIENTE",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "INDEX_NAME": "descri_documento_RAD_GESTION",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "INDEX_NAME": "tipo_doc_entrante_11",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "INDEX_NAME": "tipo_doc_entrante_2",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "INDEX_NAME": "descri_documento_1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "INDEX_NAME": "tipo_doc_entrante_LIQUIDACION",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "INDEX_NAME": "descri_documento_PRUEBA",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Descripcion_Documento",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "INDEX_NAME": "tipo_doc_entrante_PRUEBA",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 4,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_RELACION",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_registro_general_radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "INDEX_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "INDEX_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "id_Radicado_plantilla",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 3,
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "INDEX_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 4,
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "ID_RELACION",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_relacion_radicado_externo_expediente",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "INDEX_NAME": "ra_relacion_radicado_externo_expediente_FKIndex1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "INDEX_NAME": "ra_relacion_radicado_externo_expediente_index3014",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "RadicadoExterno",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "INDEX_NAME": "Nombre_Plantilla_Radicado",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "Nombre_Plantilla_Radicado",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "id_Plantilla",
+      "SUB_PART": null,
+      "INDEX_TYPE": "BTREE"
+    }
+  ],
+  "keys": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "cod_sub_area",
+      "COLUMN_NAME": "ID_SUB_AREA",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "sub_areas_depart_radicacion",
+      "REFERENCED_COLUMN_NAME": "ID_SUB_AREA"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_1",
+      "COLUMN_NAME": "UNIDAD_CONSERVACION_ID_UNIDAD_CONSERVACION",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "unidad_conservacion",
+      "REFERENCED_COLUMN_NAME": "ID_UNIDAD_CONSERVACION"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_2",
+      "COLUMN_NAME": "Id_registro_proceso",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_registro_proceso",
+      "REFERENCED_COLUMN_NAME": "Id_registro_proceso"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_3",
+      "COLUMN_NAME": "Id_registro_procedimiento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_registro_procedimiento",
+      "REFERENCED_COLUMN_NAME": "Id_registro_procedimiento"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_4",
+      "COLUMN_NAME": "ra_auto_registro_expediente_id_auto_registro",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_auto_registro_expediente",
+      "REFERENCED_COLUMN_NAME": "id_auto_registro"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_area_ibfk_1",
+      "COLUMN_NAME": "CODIGO_AREA_TRD",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "areas_depart_radicacion",
+      "REFERENCED_COLUMN_NAME": "Codigo_Area"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_id_fondo_documental",
+      "COLUMN_NAME": "ID_FONDO",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_de_fondo_documental",
+      "REFERENCED_COLUMN_NAME": "Id_fondo_documental"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_id_tipo_ciclo_archivo_expediente_",
+      "COLUMN_NAME": "Id_tipos_ciclo_archivo",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_de_tipos_ciclos_archivo",
+      "REFERENCED_COLUMN_NAME": "Id_tipos_ciclo_archivo"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_ciclo_archivo_expediente_",
+      "COLUMN_NAME": "NOMBRE_CICLO_ARCHIVO",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_de_tipos_ciclos_archivo",
+      "REFERENCED_COLUMN_NAME": "Nombre_Tipo_ciclo_archivo"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_fondo_documental",
+      "COLUMN_NAME": "NOMBRE_FONDO",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_de_fondo_documental",
+      "REFERENCED_COLUMN_NAME": "Nombre_fondo_documental"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_tipo_unidad_documental",
+      "COLUMN_NAME": "NOMBRE_TIPO_UNIDAD_DOCUMENTAL",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipos_unidad_documental",
+      "REFERENCED_COLUMN_NAME": "NOMBRE_TIPO_UNIDAD_DOCUMENTAL"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_Nonbre_tipo_unidad_ibfk_1",
+      "COLUMN_NAME": "TIPO_UNIDAD_CONSERVACION",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_unidad_conservacion",
+      "REFERENCED_COLUMN_NAME": "NOMBRE_TIPO_UNIDAD"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_tipo_unidad_documental",
+      "COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipos_unidad_documental",
+      "REFERENCED_COLUMN_NAME": "ID_TIPO_UNIDAD_DOCUMENTAL"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_tipo_unidad_ibfk_1",
+      "COLUMN_NAME": "TIPO_UNIDAD_ID_TIPO",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_unidad_conservacion",
+      "REFERENCED_COLUMN_NAME": "ID_TIPO_UNIDAD"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "nombre_cod_sub_area_",
+      "COLUMN_NAME": "NOMBRE_SUB_AREA",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "sub_areas_depart_radicacion",
+      "REFERENCED_COLUMN_NAME": "Nombre_Area"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "ID_EXPEDIENTE",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "CODIGO_UNICO",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "RA_TIPO_EXPEDIENTE_ibfk_12",
+      "COLUMN_NAME": "RA_TIP_EXPE_ID_TIPO_EXPEDIENTE",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "ra_tipo_expediente",
+      "REFERENCED_COLUMN_NAME": "ID_TIPO_EXPEDIENTE"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "CONSTRAINT_NAME": "descri_documento_COMPRAS",
+      "COLUMN_NAME": "Descripcion_Documento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "Descripcion_Doc"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_COMPRAS",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "CONSTRAINT_NAME": "descri_documento_COMPRASSALIENTE",
+      "COLUMN_NAME": "Descripcion_Documento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "Descripcion_Doc"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_COMPRASSALIENTE",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "CONSTRAINT_NAME": "descri_documento_RAD_GESTION",
+      "COLUMN_NAME": "Descripcion_Documento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "Descripcion_Doc"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_11",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_2",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "CONSTRAINT_NAME": "descri_documento_1",
+      "COLUMN_NAME": "Descripcion_Documento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "Descripcion_Doc"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_LIQUIDACION",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "CONSTRAINT_NAME": "descri_documento_PRUEBA",
+      "COLUMN_NAME": "Descripcion_Documento",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "Descripcion_Doc"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_PRUEBA",
+      "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "REFERENCED_COLUMN_NAME": "id_Tipo_Doc_Entrante"
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "ORDINAL_POSITION": 3,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "ORDINAL_POSITION": 4,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_entr_relacion_radicados",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "ID_RELACION",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_registro_general_radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "CONSTRAINT_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_registro_general_radicacion",
+      "CONSTRAINT_NAME": "System_Plantilla_Radicado_id_Plantilla",
+      "COLUMN_NAME": "id_Radicado_plantilla",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_PADRE",
+      "ORDINAL_POSITION": 2,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_PLANTILLA_RADICACION_HIJO",
+      "ORDINAL_POSITION": 3,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "CONSTRAINT_NAME": "ID_PLANTILLA_RADICACION_PADRE",
+      "COLUMN_NAME": "ID_RADICADO_GENERAL_HIJO",
+      "ORDINAL_POSITION": 4,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicados_respuestas",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "ID_RELACION",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_relacion_radicado_externo_expediente",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "CONSTRAINT_NAME": "ra_relacion_radicado_externo_expediente_ibfk_1",
+      "COLUMN_NAME": "expediente_archivo_ID_EXPEDIENTE",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": "expediente_archivo",
+      "REFERENCED_COLUMN_NAME": "ID_EXPEDIENTE"
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "CONSTRAINT_NAME": "Nombre_Plantilla_Radicado",
+      "COLUMN_NAME": "Nombre_Plantilla_Radicado",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    },
+    {
+      "TABLE_NAME": "system_plantilla_radicado",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "id_Plantilla",
+      "ORDINAL_POSITION": 1,
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null
+    }
+  ],
+  "foreignKeys": [
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "cod_sub_area",
+      "REFERENCED_TABLE_NAME": "sub_areas_depart_radicacion",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_1",
+      "REFERENCED_TABLE_NAME": "unidad_conservacion",
+      "UPDATE_RULE": "NO ACTION",
+      "DELETE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_2",
+      "REFERENCED_TABLE_NAME": "ra_registro_proceso",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_3",
+      "REFERENCED_TABLE_NAME": "ra_registro_procedimiento",
+      "UPDATE_RULE": "NO ACTION",
+      "DELETE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_archivo_ibfk_4",
+      "REFERENCED_TABLE_NAME": "ra_auto_registro_expediente",
+      "UPDATE_RULE": "SET NULL",
+      "DELETE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_area_ibfk_1",
+      "REFERENCED_TABLE_NAME": "areas_depart_radicacion",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_id_fondo_documental",
+      "REFERENCED_TABLE_NAME": "ra_de_fondo_documental",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_id_tipo_ciclo_archivo_expediente_",
+      "REFERENCED_TABLE_NAME": "ra_de_tipos_ciclos_archivo",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_ciclo_archivo_expediente_",
+      "REFERENCED_TABLE_NAME": "ra_de_tipos_ciclos_archivo",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_fondo_documental",
+      "REFERENCED_TABLE_NAME": "ra_de_fondo_documental",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_nombre_tipo_unidad_documental",
+      "REFERENCED_TABLE_NAME": "tipos_unidad_documental",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_Nonbre_tipo_unidad_ibfk_1",
+      "REFERENCED_TABLE_NAME": "tipo_unidad_conservacion",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_tipo_unidad_documental",
+      "REFERENCED_TABLE_NAME": "tipos_unidad_documental",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "expediente_tipo_unidad_ibfk_1",
+      "REFERENCED_TABLE_NAME": "tipo_unidad_conservacion",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "nombre_cod_sub_area_",
+      "REFERENCED_TABLE_NAME": "sub_areas_depart_radicacion",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "expediente_archivo",
+      "CONSTRAINT_NAME": "RA_TIPO_EXPEDIENTE_ibfk_12",
+      "REFERENCED_TABLE_NAME": "ra_tipo_expediente",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "CONSTRAINT_NAME": "descri_documento_COMPRAS",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_compras",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_COMPRAS",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "CONSTRAINT_NAME": "descri_documento_COMPRASSALIENTE",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_comprassaliente",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_COMPRASSALIENTE",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "CONSTRAINT_NAME": "descri_documento_RAD_GESTION",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_gestion",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_11",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_gestionsaliente",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_2",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "CONSTRAINT_NAME": "descri_documento_1",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_liquidacion",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_LIQUIDACION",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "CONSTRAINT_NAME": "descri_documento_PRUEBA",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "rad_prueba",
+      "CONSTRAINT_NAME": "tipo_doc_entrante_PRUEBA",
+      "REFERENCED_TABLE_NAME": "tipo_doc_entrante",
+      "UPDATE_RULE": "RESTRICT",
+      "DELETE_RULE": "RESTRICT"
+    },
+    {
+      "TABLE_NAME": "ra_relacion_radicado_externo_expediente",
+      "CONSTRAINT_NAME": "ra_relacion_radicado_externo_expediente_ibfk_1",
+      "REFERENCED_TABLE_NAME": "expediente_archivo",
+      "UPDATE_RULE": "CASCADE",
+      "DELETE_RULE": "CASCADE"
+    }
+  ],
+  "engines": [
+    {
+      "ENGINE": "MEMORY",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "FEDERATED",
+      "SUPPORT": "NO",
+      "TRANSACTIONS": null,
+      "XA": null,
+      "SAVEPOINTS": null
+    },
+    {
+      "ENGINE": "MyISAM",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "BLACKHOLE",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "MRG_MYISAM",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "CSV",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "ARCHIVE",
+      "SUPPORT": "YES",
+      "TRANSACTIONS": "NO",
+      "XA": "NO",
+      "SAVEPOINTS": "NO"
+    },
+    {
+      "ENGINE": "InnoDB",
+      "SUPPORT": "DEFAULT",
+      "TRANSACTIONS": "YES",
+      "XA": "YES",
+      "SAVEPOINTS": "YES"
+    }
+  ],
+  "provider": {
+    "productionPackage": "MySql.Data",
+    "productionVersion": "9.5.0",
+    "factory": "DbConnectionFactoryImpl.CreateConnection -> new MySqlConnection(cs)",
+    "factorySourceHash": "f4f59cd65d0b553425165d61cff51bad84610268a8dd2a7ee1488b5c452f8feb",
+    "configuredUseAffectedRows": null,
+    "semanticsVerification": "actual_9_5_builder_no_DML",
+    "readerAssemblyVersion": "6.9.12",
+    "readerIsNotProductionProvider": true,
+    "effectiveUseAffectedRows": false,
+    "updateCountSemantics": "matched_rows",
+    "evidence": "proveedor-filas-coincidentes.json"
+  },
+  "queryCount": 20,
+  "queriesHash": "1f51bbc8c953dfb2cdcfe0f30849d569acf864801a30a9a522b9599fcd3befc5",
+  "limits": [
+    "Sólo SELECT de esquema/configuración/conteos/muestras existentes.",
+    "No acredita API ni transacciones; no se ejecutó UPDATE para inferir affected rows.",
+    "Muestras documentales privadas en .tmp; no publicar consecutivos ni expedientes."
+  ]
+}

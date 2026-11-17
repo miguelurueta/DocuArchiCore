@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "5e819acc78d8108aa94bd10de4ae97fd27b21d8a",
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "e589ba72f6663281881ed4cb3364df1a76870f0e"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "36adefc4653592f450823a9088c26449394ab003"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "2f5cae619a982ec347a2f9cc642d664bb54d2641"
+    }
+  ],
+  "validationProfiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ],
+  "runtimeAcceptanceEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/aceptacion-e2e.json",
+  "integrationEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/integracion-satelites.json"
+}

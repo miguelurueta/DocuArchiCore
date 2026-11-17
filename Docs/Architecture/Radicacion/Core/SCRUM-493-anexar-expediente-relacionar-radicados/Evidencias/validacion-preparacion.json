@@ -1,0 +1,220 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "baseline_and_prepared_fixture_plan",
+  "observedAtUtc": "2026-11-16T18:40:30.358110+00:00",
+  "checks": [
+    {
+      "name": "exactly_14_inserts",
+      "passed": true
+    },
+    {
+      "name": "6_documents_6_index_2_files",
+      "passed": true
+    },
+    {
+      "name": "authorization_pending_no_writes",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_0",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_0",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_0",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_1",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_1",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_1",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_2",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_2",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_2",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_3",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_3",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_3",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_4",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_4",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_4",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_5",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_5",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_5",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_6",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_6",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_6",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_7",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_7",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_7",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_8",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_8",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_8",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_9",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_9",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_9",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_10",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_10",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_10",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_11",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_11",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_11",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_12",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_12",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_12",
+      "passed": true
+    },
+    {
+      "name": "insert_columns_13",
+      "passed": true
+    },
+    {
+      "name": "insert_parameters_13",
+      "passed": true
+    },
+    {
+      "name": "expected_one_row_13",
+      "passed": true
+    },
+    {
+      "name": "21_real_http_baseline",
+      "passed": true
+    },
+    {
+      "name": "baseline_sql_unchanged",
+      "passed": true
+    },
+    {
+      "name": "owned_host_stopped",
+      "passed": true
+    },
+    {
+      "name": "tasks_7_of_42",
+      "passed": true
+    },
+    {
+      "name": "openspec_strict",
+      "passed": true
+    }
+  ],
+  "openspecOutput": "Change 'scrum-493-prompt-be-03-correcci-n-de-anexar-expedi' is valid",
+  "writesExecuted": 0,
+  "productionImplementationApproved": false,
+  "apiErrorApproval": false,
+  "limits": [
+    "Valida esquema, baseline y comandos preparados; no ejecuta fixture ni certifica corrección productiva."
+  ],
+  "sha256": {
+    "Tools/e2e-agent/prepare-scrum493-fixtures.cjs": "10d157c4f868bcdd37ec7ccf3b95cad1895860928d362e6dfc1b89d88a075a0a",
+    "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/plan-fixtures-delimitados.json": "4c2e97e18db13618259e4690c8554bc01ae461856bdadef3440a53ca8405903a",
+    "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/baseline-http.json": "300c63af9a0e7a783333790cf8d37bfb21e46c4276c62ae9469fcb4c9d16001c",
+    "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/checkpoint-development-baseline.json": "addc7bda8685568cf66114a811ce1a1e6387784db9f279ce8fbebfa12c8213b3"
+  }
+}

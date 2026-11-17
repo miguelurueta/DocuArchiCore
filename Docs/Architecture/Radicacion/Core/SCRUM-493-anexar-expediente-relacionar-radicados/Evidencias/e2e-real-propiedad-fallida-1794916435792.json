@@ -1,0 +1,85 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "real_complete_production_api_owned_mysql_fixtures",
+  "startedAtUtc": "2026-11-17T11:53:09.816Z",
+  "phase": "seed_owned_records",
+  "checks": [
+    {
+      "name": "explicit_scope_approved",
+      "passed": true
+    },
+    {
+      "name": "existing_local_database",
+      "passed": true
+    },
+    {
+      "name": "official_development_verified",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "real_actor_company_alias",
+      "passed": true
+    }
+  ],
+  "http": [],
+  "sqlOracles": [],
+  "scope": {
+    "documents": 6,
+    "indexRows": 6,
+    "files": 2,
+    "maxSimultaneousLinks": 12
+  },
+  "seeded": false,
+  "cleanup": null,
+  "checkpoint": {
+    "state": "verified",
+    "stage": "development"
+  },
+  "host": {
+    "environment": "Production",
+    "completeApi": true,
+    "ownedPid": 30432,
+    "baseUrl": "http://127.0.0.1:51586",
+    "logPrivatePath": ".tmp\\scrum493-live-1794916389815\\production-private.jsonl",
+    "assemblySha256": "1c8010efccb7176e5cb07f2abee8645d1266be0ceabe7739b0f88557f616cbd3"
+  },
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "noSyntheticJwt": true,
+    "actorResolved": true,
+    "companyResolved": true
+  },
+  "outsideScopeBeforeSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+  "status": "failed",
+  "failure": "SCRUM493_FIXTURE_HELPER_FAILED",
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "correlatedEvents": [],
+  "allActionResponsesCorrelated": true,
+  "outsideScopeAfterSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+  "outsideScopeUnchanged": true,
+  "finishedAtUtc": "2026-11-17T11:53:55.789Z",
+  "runnerSha256": "b511bebecbbe0d5fbf352fb68653235f9b4dc139bf7d32d17ddc5c226f99f727",
+  "fixtureHelperSha256": "1d1acfb779c53e40dc9e48f71529e6ab911274e4e6c272a54e34dbb31f98680c"
+}

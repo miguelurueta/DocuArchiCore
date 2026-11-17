@@ -1,0 +1,80 @@
+{
+  "issueKey": "SCRUM-493",
+  "recordedAtUtc": "2026-11-17T18:31:26.533541+00:00",
+  "scope": "merged_satellite_trees_identical_to_real_tested_sources_core_reviewed_functional_snapshot",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "5e819acc78d8108aa94bd10de4ae97fd27b21d8a",
+      "baseSha": null
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "baseSha": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "baseSha": null
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "baseSha": null
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "baseSha": "2838739c1c157aeee1bc553374308406cbf1190c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "36adefc4653592f450823a9088c26449394ab003",
+      "baseSha": "d12d0220b9139942f86d31cd7808ca7ff63031b2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "baseSha": "3b70ef63743511849507620b300676066b0f8674"
+    }
+  ],
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+      "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+      "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
+    }
+  ],
+  "sourceEquivalence": "Desde la E2E real sólo cambió la prueba estática de arquitectura y documentación/metadatos; los cuatro repos de producción y DTO/Abstractions permanecen en los mismos commits."
+}

@@ -4,6 +4,7 @@ using MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia;
 using MiApp.DTOs.DTOs.UI.MuiTable;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.Radicacion.ConsultaPrevia;
+using MiApp.Models.Models.Radicacion.ResolucionDocumental;
 using MiApp.Models.Models.GestorDocumental.usuario;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
@@ -640,11 +641,15 @@ public sealed class ConsultaPreviaRadicadoServiceTests
                 IdPlantilla = 67,
                 Radicado = "2500466700033",
                 IdExpediente = 526,
-                CodigoExpediente = "Egresos mayo 16-31 2025"
+                CodigoExpediente = "Egresos mayo 16-31 2025",
+                AliasDa = "DA",
+                IdentidadDocumental = new IdentidadDocumentalRadicacion { IdDocumento = 852, IdPlantilla = 67, Consecutivo = "2500466700033", Tabla = "RAD_GESTION" }
             });
         repository
-            .Setup(r => r.RadicadoExistsAsync("2500496700032", "DA", "req-354", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
+            .Setup(r => r.GetRadicadoAsync("2500496700032", "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ConsultaPreviaRadicadoRelacionRadicadoModel { Found = true, IdRadicado = 853, IdPlantilla = 67,
+                Radicado = "2500496700032", AliasDa = "DA", IdentidadDocumental = new IdentidadDocumentalRadicacion {
+                    IdDocumento = 853, IdPlantilla = 67, Consecutivo = "2500496700032", Tabla = "RAD_GESTION" } });
         repository
             .Setup(r => r.AnexarExpedienteAsync(It.Is<ConsultaPreviaRadicadoAnexarExpedienteCommand>(c => !c.Confirmar), "DA", "req-354", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ConsultaPreviaRadicadoRelacionResult
@@ -714,8 +719,11 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     {
         var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
         repository
-            .Setup(r => r.RadicadoExistsAsync(It.IsAny<string>(), "DA", "req-354", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
+            .Setup(r => r.GetRadicadoAsync(It.IsAny<string>(), "DA", "req-354", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((string secuencia, string alias, string correlacion, CancellationToken cancelacion) =>
+                new ConsultaPreviaRadicadoRelacionRadicadoModel { Found = true, IdRadicado = secuencia.EndsWith("33") ? 852 : 853,
+                    IdPlantilla = 67, Radicado = secuencia, AliasDa = alias, IdentidadDocumental = new IdentidadDocumentalRadicacion {
+                        IdDocumento = secuencia.EndsWith("33") ? 852 : 853, IdPlantilla = 67, Consecutivo = secuencia, Tabla = "RAD_GESTION" } });
         repository
             .Setup(r => r.RelacionarRadicadosAsync(It.Is<ConsultaPreviaRadicadoRelacionCommand>(c => c.Modo == "agrega"), "DA", "req-354", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ConsultaPreviaRadicadoRelacionResult

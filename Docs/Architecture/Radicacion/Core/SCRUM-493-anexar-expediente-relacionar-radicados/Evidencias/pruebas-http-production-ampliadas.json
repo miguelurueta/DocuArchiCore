@@ -1,0 +1,40 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "controlled_http_expanded_before_owned_mysql_run",
+  "observedAtUtc": "2026-11-17T13:38:45.430879+00:00",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum493-probar-acciones.ps1",
+  "passed": 116,
+  "failed": 0,
+  "disabledDeclaredOwnedMysqlCases": 13,
+  "skippedDiscoveredTestResults": 10,
+  "disabledIsNotPass": true,
+  "groups": {
+    "identity": 17,
+    "consultaPreviaRegression": 57,
+    "httpFailureMatrix": 32,
+    "httpPermissionMatrix": 4,
+    "controllerBoundaryAndUnsafeCorrelation": 4,
+    "tooLongDestinationCompatibility": 2
+  },
+  "serviceCommit": "4ddb9b4f445c7707bf5ed5629a73d10f76c3129d",
+  "serviceSource": {
+    "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+    "sha256": "13a108605467d6670081cfd97e4fbdaccb94790599ad7aae41fb41707be08bb2"
+  },
+  "testFiles": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesHttpProductionTests.cs",
+      "sha256": "a9738bd8187129e5fc4b216a1423e1b59d8e675e7d06c509079150d7787b35cb"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesMySqlPropiasTests.cs",
+      "sha256": "12010cb5b8efc0523eb901b56b5642cdeef57d3cca403b777c9d63fa76fad5a1"
+    }
+  ],
+  "rawTrxPrivatePath": ".tmp/scrum493-pruebas-acciones/maum__WORKFLOW_2026-11-17_08_32_09_net10.0.trx",
+  "rawTrxSha256": "c64b54d6c93dc05c898ed72b06740c934eb0333cf5b60dbc50797aa7493a7a59",
+  "limits": [
+    "13 escenarios MySQL sólo compilados y desactivados en esta invocación: 10 resultados skip porque las teorías desactivadas se agrupan; requieren seed y ejecución independiente.",
+    "E2E HTTP anterior está ligada al commit Services 1568c3e; repetir sobre la unidad final después del ajuste de validación."
+  ]
+}

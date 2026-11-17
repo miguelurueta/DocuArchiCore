@@ -1,0 +1,57 @@
+{
+  "issue": "SCRUM-493",
+  "stage": "development",
+  "result": "PASS",
+  "tools": "742cf723d78c0e8436824a33d1f640f667ca3840f035ac20e79fd5bb2bd26dc6",
+  "catalog": "7b4fc6ef3a989eebb9a7c3c52984daf3ae1387c542c8177baba9ee110cb6f5ab",
+  "verifiedAtUtc": "2026-11-16T18:19:19.773Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repos": [
+    {
+      "name": "DocuArchiCore",
+      "target": "4e3a14f32cd2c17501c18a3f99aacc02b47fb16c",
+      "branch": "local-delivery/scrum-493",
+      "digest": "25e45fe2ce517611a067fbd37fc3025792956b90b763cd3566118cb46e4315c4"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "target": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+      "branch": "local-delivery/scrum-493",
+      "digest": "aa89ababd32ce7e2621cee8bba1e24a2c7467dec41dc9a8084fbe8a15e9ebc61"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "target": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "target": "2838739c1c157aeee1bc553374308406cbf1190c",
+      "branch": "local-delivery/scrum-493",
+      "digest": "97837b1528dcf183ce1c8bcd5ac17a865e64d77308f9edbcb7d6dd6b6aa62917"
+    },
+    {
+      "name": "MiApp.Repository",
+      "target": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+      "branch": "local-delivery/scrum-493",
+      "digest": "7f0af9c8333aa003123219faf89c0ab3b5512de7cdb5e429eb7874a8b72d63e7"
+    },
+    {
+      "name": "MiApp.Services",
+      "target": "3b70ef63743511849507620b300676066b0f8674",
+      "branch": "local-delivery/scrum-493",
+      "digest": "cabdf027e3c7425829eeb94e3e3ad77a229720d2c8db65d93c12199294469e21"
+    }
+  ],
+  "scope": "Baseline de fuentes anteriores a la corrección productiva; no aceptación de SCRUM-493"
+}

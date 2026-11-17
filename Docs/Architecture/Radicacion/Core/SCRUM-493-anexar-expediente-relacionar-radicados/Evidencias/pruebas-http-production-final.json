@@ -1,0 +1,28 @@
+{
+  "issueKey": "SCRUM-493",
+  "observedAtUtc": "2026-11-17T14:15:44.106046+00:00",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum493-probar-acciones.ps1",
+  "passed": 116,
+  "failed": 0,
+  "disabledDeclaredOwnedMysqlCases": 13,
+  "skippedDiscoveredTestResults": 10,
+  "disabledIsNotPass": true,
+  "serviceCommit": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+  "factorySha256": "9346a05e51286f6a106a4a3f7fa69a9da407a1157c6e77bdf3fdf5eed7646810",
+  "testFiles": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesHttpProductionTests.cs",
+      "sha256": "7050485b30f76f55cb0cf9610483ece6dd5ca1be533393a3638e4dc23185ed91"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesMySqlPropiasTests.cs",
+      "sha256": "f2ff85a7c5c0c8709f4154b242d7c28a7981ee03f934a3ed6d9c3be71137e3fd"
+    }
+  ],
+  "rawTrxPrivatePath": ".tmp/scrum493-pruebas-acciones/maum__WORKFLOW_2026-11-17_09_06_10_net10.0.trx",
+  "rawTrxSha256": "818f5630c587e130e6eadd2e4c8191fc5725408f8fd0b733f89352db1387b966",
+  "limits": [
+    "TestServer Production controlado; no sustituye E2E de API completa con login real.",
+    "La integración MySQL debe repetirse para acreditar las nuevas aserciones MYSQL_1452 y commit incierto."
+  ]
+}

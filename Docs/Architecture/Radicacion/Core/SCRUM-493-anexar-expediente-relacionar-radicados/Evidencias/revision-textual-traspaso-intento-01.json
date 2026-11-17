@@ -1,0 +1,333 @@
+{
+  "report": {
+    "status": "fail",
+    "promptPath": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Traspaso-Implementacion.md",
+    "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc": "2026-11-16T17:44:50.4609420Z",
+    "summary": {
+      "blockers": 24,
+      "major": 21,
+      "minor": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "severity": "BLOCKER",
+        "code": "LEG_NAME_EXCEPTIONS_REQUIRED",
+        "message": "Instruccion LEG ausente, opcional o insuficiente.",
+        "expected": "Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible; no dispensar XML. Ver Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md.",
+        "evidence": "Patrones no acreditados: xml.*obligatori|no dispensar.*xml"
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "ENTERPRISE_SECTION_REQUIRED",
+        "message": "Falta seccion obligatoria: ROL ESPERADO.",
+        "expected": "ROL ESPERADO",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "ENTERPRISE_SECTION_REQUIRED",
+        "message": "Falta seccion obligatoria: RESTRICCIONES CRITICAS.",
+        "expected": "RESTRICCIONES CRITICAS",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "ENTERPRISE_SECTION_REQUIRED",
+        "message": "Falta seccion obligatoria: CRITERIOS DE ACEPTACION.",
+        "expected": "CRITERIOS DE ACEPTACION",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "ENTERPRISE_SECTION_RECOMMENDED",
+        "message": "Falta seccion recomendada: PRUEBAS OBLIGATORIAS.",
+        "expected": "PRUEBAS OBLIGATORIAS",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "ENTERPRISE_SECTION_RECOMMENDED",
+        "message": "Falta seccion recomendada: DOCUMENTACION TECNICA.",
+        "expected": "DOCUMENTACION TECNICA",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "ENTERPRISE_SECTION_RECOMMENDED",
+        "message": "Falta seccion recomendada: ENTREGABLE FINAL.",
+        "expected": "ENTREGABLE FINAL",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "DOCS_REQUIRED",
+        "message": "Falta ruta obligatoria de documentacion tecnica.",
+        "expected": "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 01-Resumen.md.",
+        "expected": "01-Resumen.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 02-Cambios-Tecnicos.md.",
+        "expected": "02-Cambios-Tecnicos.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 05-Pruebas.md.",
+        "expected": "05-Pruebas.md",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "FIX_DOC_UPDATE_REQUIRED",
+        "message": "FIX/actualizacion debe exigir ubicar y actualizar documentacion existente o solicitar ruta.",
+        "expected": "Ubicar documentacion existente, actualizarla y solicitar ruta si no se encuentra.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_ROUTE_REQUIRED",
+        "message": "API/controller debe exigir ruta fisica canonica.",
+        "expected": "DocuArchi.Api/Controllers/<Dominio>/<Componente>/",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir [ApiController].",
+        "expected": "[ApiController]",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir [Authorize].",
+        "expected": "[Authorize]",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir AppResponses<T>.",
+        "expected": "AppResponses<T>",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "SWAGGER_REQUIRED",
+        "message": "API nueva debe exigir Swagger/OpenAPI.",
+        "expected": "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses<T>.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_DOC_REQUIRED",
+        "message": "API/end-to-end debe exigir 05-Contratos-Api.md.",
+        "expected": "05-Contratos-Api.md",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_DOC_REQUIRED",
+        "message": "API/end-to-end debe exigir 06-Documento-Tecnico-Frontend.md.",
+        "expected": "06-Documento-Tecnico-Frontend.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/01-Casos-De-Uso.md.",
+        "expected": "Diagramas/01-Casos-De-Uso.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/02-Secuencia.md.",
+        "expected": "Diagramas/02-Secuencia.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/03-Estados.md.",
+        "expected": "Diagramas/03-Estados.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/04-Clases.md.",
+        "expected": "Diagramas/04-Clases.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorCatalog.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorDescriptor.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorResponseFactory.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "REPOSITORY_DAPPERCRUD_REQUIRED",
+        "message": "Repository debe exigir DapperCrudEngine.",
+        "expected": "DapperCrudEngine + QueryOptions.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "REPOSITORY_QUERYOPTIONS_REQUIRED",
+        "message": "Repository debe exigir QueryOptions.",
+        "expected": "DapperCrudEngine + QueryOptions.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "DI_EXTENSION_REQUIRED",
+        "message": "DI debe exigir extension method modular.",
+        "expected": "DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "DI_PROGRAM_HIGH_LEVEL_ONLY",
+        "message": "DI debe limitar Program.cs a llamada de alto nivel.",
+        "expected": "builder.Services.Add<Modulo>(builder.Configuration)",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "TEST_REQUIRED",
+        "message": "Falta exigir prueba build segun impacto.",
+        "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "TEST_REQUIRED",
+        "message": "Falta exigir prueba unit segun impacto.",
+        "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "TEST_REQUIRED",
+        "message": "Falta exigir prueba focal segun impacto.",
+        "expected": "build, unit/focal, contract/DI/repository/E2E segun aplique.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "OBSERVABILITY_REQUIRED",
+        "message": "Falta observabilidad requerida: usuarioId.",
+        "expected": "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "LOG_SANITIZATION_REQUIRED",
+        "message": "Falta prohibir logs de tokens.",
+        "expected": "No registrar secretos ni contenido sensible.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "LOG_SANITIZATION_REQUIRED",
+        "message": "Falta prohibir logs de passwords.",
+        "expected": "No registrar secretos ni contenido sensible.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "LOG_SANITIZATION_REQUIRED",
+        "message": "Falta prohibir logs de connection strings.",
+        "expected": "No registrar secretos ni contenido sensible.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "LOG_SANITIZATION_REQUIRED",
+        "message": "Falta prohibir logs de contenido documental.",
+        "expected": "No registrar secretos ni contenido sensible.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "LOG_SANITIZATION_REQUIRED",
+        "message": "Falta prohibir logs de SQL sensible.",
+        "expected": "No registrar secretos ni contenido sensible.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_DIAGNOSTIC_REQUIRED",
+        "message": "ERR-01/ERR-02: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir diagnostico publico sanitizado con etapa, operacion, codigo tecnico y detalle disponibles; separar Code/UserMessage y conservar message. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: separar|distinguir; errors\\[\\]\\.code|codigo publico. Revisar el texto; no es una conclusion sobre runtime."
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_CAUSE_PRESERVATION_REQUIRED",
+        "message": "ERR-03: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir preservar causa y cadena entre repositorio, servicio y HTTP, incluyendo resultados fallidos y errores secundarios de compensacion. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: cadena|innerexception. Revisar el texto; no es una conclusion sobre runtime."
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_SANITIZATION_REQUIRED",
+        "message": "ERR-04: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir sanitizacion antes de truncar y prohibir excepcion cruda, SQL, secretos, rutas, stack traces y datos sensibles; usar descripciones controladas. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: (?:no (?:exponer|devolver|publicar)|prohibir|no ex\\.message).*; stack trace; datos personales|datos sensibles; controlad[oa]. Revisar el texto; no es una conclusion sobre runtime."
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_CORRELATION_REQUIRED",
+        "message": "ERR-05: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir respuesta/logs correlacionados por RequestId y contexto estructurado; usuarioId cuando resuelto, sin secretos ni contenido documental. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: usuarioid; resuelto|pertinente; no registrar|prohibir; contenido documental|datos sensibles. Revisar el texto; no es una conclusion sobre runtime."
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_ERROR_PRODUCTION_REQUIRED",
+        "message": "ERR-06: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir diagnostico seguro en Production visible en Network sin depender de stdout ni Development; Console requiere frontend. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: stdout; development|depuracion; network. Revisar el texto; no es una conclusion sobre runtime."
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_ERROR_TESTS_REQUIRED",
+        "message": "ERR-08: instruccion verificable ausente o insuficiente.",
+        "expected": "Exigir pruebas de contrato, sanitizacion, propagacion, compatibilidad y correlacion; PASS textual no certifica runtime. Ver Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md.",
+        "evidence": "Patrones de instruccion no acreditados: pruebas[^.]{0,180}contrato; pruebas[^.]{0,180}sanitizacion. Revisar el texto; no es una conclusion sobre runtime."
+      }
+    ]
+  },
+  "reviewedText": "# Traspaso backend — SCRUM-493\n\n## OBJETIVO\n\nCorregir las funciones C# de producción de las APIs existentes de anexar expediente y relacionar radicados para resolver identidades reales, revalidar la escritura y conservar transacciones y contratos.\n\n## ALCANCE\n\nModificar métodos C# existentes de los dos POST de Consulta Previa y sus servicios/repositorios. Reutilizar la resolución documental compartida de SCRUM-491 para ambos extremos. Conservar contratos públicos y excluir implementación React, nuevas rutas y el trabajo de copiar-datos de SCRUM-494.\n\nAplicar explícitamente [AGENTS del coordinador](../../../../../AGENTS.md), [ERR-01..08](../../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG-01..08](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) y [DOC-01..08](../../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md). Estas obligaciones no se heredan automáticamente en repos hermanos. Leer sus instrucciones propias y preservar cambios ajenos.\n\nModels: modelos internos de acción en `Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs`. Repository: `Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs`, reutilizando el resolvedor compartido de SCRUM-491 sin otra implementación paralela. Services: carpetas `Service/Radicacion/ConsultaPrevia/Acciones/` y `Errors/`. API: dos métodos del controller actual y composición modular sólo si requiere ajustes. DTOs no cambia contrato; React es contexto de sólo lectura.\n\nConservar interfaces, rutas y serialización; no SQL en controller/service, no EF y no registros individuales en Program.cs. Los bloqueos/transacciones existentes requieren Dapper parametrizado y conexión/transacción comunes; no sustituirlos por una abstracción que pierda esa capacidad. Confirmar rutas y esquema real antes de introducir miembros/tablas; no hay migración autorizada.\n\n## LEGIBILIDAD DE FUNCIONES\n\nAplicar LEG-01..08 a métodos nuevos y modificados, privados y públicos, firmas de interfaces y constructores explícitos y primarios. Exigir nombres descriptivos en español con verbo y objeto/finalidad; conservar Async. Documentar con XML útil encima del miembro: summary explica propósito y comportamiento, param no vacío por cada parámetro real y returns no vacío cuando hay retorno. Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible. Inspeccionar semánticamente cada miembro y registrar id, sourceHash SHA256 vigente, status, explanation, reviewedBy y reviewedAtUtc en architecture-review.json.codeReadabilityReview. No renombrar histórico intacto ni atribuir revisión semántica a un PASS estructural.\n\n## APLICABILIDAD / CONTRATO DE ERRORES\n\nTipo: API existente. Alcance: manejo de errores de resolución y persistencia de POST /api/radicacion/consulta-previa/anexar-expediente y POST /api/radicacion/consulta-previa/relacionar, incluidos rollback, limpieza y logging. Inspeccionar antes de implementar consumidores, serialización, códigos HTTP y puntos donde se pierde la causa; reutilizar catálogo, fábrica y diagnóstico existentes.\n\nPara los dos POST aplicar ERR durante diseño, implementación y pruebas: conservar Code/UserMessage/status y significado de message; publicar diagnóstico seguro en meta.Metadata con Stage/Operation/TechnicalCode/TechnicalDetail disponibles y meta.RequestId. Preservar causa principal y fallos secundarios de rollback/dispose/logging, incluidos fallos sin excepción. Sanitizar antes de truncar, sin SQL, rutas, secretos, datos documentales ni ex.Message crudo en respuesta/logs. Correlacionar requestId, etapa, operación, errorCode, metaStatus, durationMs y actor conocido. Probar HTTP serializado en Production, compatibilidad, causas, secundarios, sanitización y correlación. Registrar ocho requisitos y hashes de código/prueba/resultado, comando realmente ejecutado y commits revisados en architecture-review.json.apiErrorReview.\n\nDocumentación propia exclusivamente en esta carpeta de SCRUM-493, enlazando antecedentes sin reescribirlos como resultados nuevos. DOC exige alcance, inventario real de firmas/propiedades/DTOs/autorización/validaciones, casos y cuatro diagramas canónicos, contratos local-documentation.json y documentation-local.json, revisión semántica sourceDigest y validación local vigente. No añadir jobs CI ni atribuir fidelidad funcional al chequeo estructural.\n\nAceptación: API completa Production, login/JWT real y MySQL local; no fallback JWT ni Docker por defecto. Inspeccionar el runner existente antes de ejecutarlo: descubre pares históricos y limpia relaciones por ellos. Delimitar fixtures propios, permiso de escritura y restauración/limpieza antes de probar persistencia. Contrastar cada operación con SQL independiente, integridad del alcance y evidencia sanitizada. No usar un POST repetido para demostrar qué escribió el anterior. Ningún escenario faltante recibe PASS ni hereda una exclusión de SCRUM-492.\n\nFuentes/HEAD iniciales y riesgos están en Evidencias/inspeccion-fuentes-planificacion.json. Antes de publicar registrar commits finales por repositorio y evidencia vigente; la revisión de este texto no aprueba el producto.\n",
+  "limits": "Historical textual review of the abbreviated handoff, not a product test."
+}
