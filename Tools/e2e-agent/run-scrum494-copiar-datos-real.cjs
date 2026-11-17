@@ -7,8 +7,9 @@ const {loadConfig}=require(path.join(agent,'src/config')),{createHttpClient}=req
 const delivery=require(path.join(root,'Tools/jira-open/local-delivery.cjs'));
 const baseline=process.argv.includes('--baseline');
 const additionalExisting=process.argv.includes('--additional-existing');
+const ownedFixture=process.argv.includes('--owned-fixture');
 const arg=process.argv.indexOf('--api-root'),api=arg<0?primaryApi:path.resolve(process.argv[arg+1]);
-const own=path.join(root,'.tmp/scrum494-'+(baseline?'baseline':'aceptacion')+'-'+Date.now());fs.mkdirSync(own,{recursive:true});
+const own=path.join(root,'.tmp/scrum494-'+(ownedFixture?'fixture':baseline?'baseline':'aceptacion')+'-'+Date.now());fs.mkdirSync(own,{recursive:true});
 const report={issueKey:'SCRUM-494',stage:baseline?'baseline_http':'acceptance_http',startedAtUtc:new Date().toISOString(),realLogin:false,syntheticJwt:false,documentWritesExecuted:0,cases:[],checks:[],phase:'preflight'};
 const ci=(o,k)=>o?.[Object.keys(o||{}).find(n=>n.toLowerCase()===k.toLowerCase())];
 const hash=o=>crypto.createHash('sha256').update(Buffer.isBuffer(o)?o:JSON.stringify(o)).digest('hex');
@@ -19,7 +20,8 @@ let child,baseUrl;
 async function main(){
  check('explicit_local_live_opt_in',process.argv.includes('--live')&&process.argv.includes('--current-test-db'));
  check('compatible_run_options',!additionalExisting||(!baseline&&!process.argv.includes('--metadata-only')));
- report.scenario=additionalExisting?'existing_outgoing_other_table':'existing_incoming';
+ check('owned_fixture_options',!ownedFixture||(!additionalExisting&&!baseline&&!process.argv.includes('--metadata-only')&&!process.argv.includes('--with-form-metadata')));
+ report.scenario=ownedFixture?'approved_owned_inactive_and_zero_ids':additionalExisting?'existing_outgoing_other_table':'existing_incoming';
  let connections={},jwt={};for(const name of ['appsettings.json','appsettings.Development.json']){const text=fs.readFileSync(path.join(primaryApi,name),'utf8');for(const a of ['DA','WF'])connections[a]=shared.configString(text,'MySqlConnection_'+a)||connections[a];const section=text.match(/"Jwt"\s*:\s*\{([^}]+)\}/);if(section)for(const k of ['Key','Issuer','Audience'])jwt[k]=shared.configString(section[1],k)||jwt[k];}
  check('local_database',connections.DA&&/(?:^|;)\s*(?:server|host|data source)\s*=\s*(?:localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connections.DA));
  const checkpoint=delivery.apiCheck(root,'SCRUM-494',path.join(api,'DocuArchi.Api.csproj'));check('development_checkpoint',checkpoint.state==='verified');report.runtimeUnit=checkpoint.repos;report.checkpointStage=checkpoint.stage;
@@ -57,6 +59,10 @@ async function main(){
  const cfg=loadConfig(path.join(agent,'config.local.json'));cfg.baseUrl=baseUrl;cfg.probe={...cfg.probe,timeoutMs:60000,disableKeepAlive:true};const client=createHttpClient(cfg);
  let ready=false;for(let i=0;i<90;i++){check('host_alive_'+i,child.exitCode===null);const r=await client.request({method:'POST',url:baseUrl+'/api/gestion-expedientes',data:{}});if(r.statusCode===401){ready=true;break;}await delay(500);}check('production_host_ready',ready);
  report.phase='real_login';save();const auth=await login(cfg,client);const claims=JSON.parse(Buffer.from(auth.token.split('.')[1],'base64url').toString());check('real_claims',String(claims.defaulalias).toUpperCase()==='DA'&&Number(claims.usuarioid)>0);report.realLogin=true;report.loginStatus=auth.statusCode;
+ if(ownedFixture){
+  await require('./src/scrum494OwnedFixture.cjs').run({root,own,connection:connections.DA,client,baseUrl,auth,claims,report,check,save});
+  report.status='real_owned_fixture_http_passed';report.phase='complete';report.finishedAtUtc=new Date().toISOString();report.runnerSha256=hash(fs.readFileSync(__filename));report.apiAssemblySha256=report.runtimeAssemblies['DocuArchi.Api'];save();return;
+ }
  if(process.argv.includes('--metadata-only')||process.argv.includes('--with-form-metadata')){
   const metadata=await client.request({method:'GET',url:baseUrl+'/api/PlantillaRadicado/listaPlantilla',headers:{Accept:'application/json',Authorization:'Bearer '+auth.token}});
   check('capture_form_metadata_http',metadata.statusCode===200&&ci(metadata.data,'success')===true&&Array.isArray(ci(metadata.data,'data')));
