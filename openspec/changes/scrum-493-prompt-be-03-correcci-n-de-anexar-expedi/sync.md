@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-493`) to decide exact
 | MiApp.DTOs | yes | traceability_only | contratos existentes inspeccionados sin cambios públicos | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | orquestación y diagnóstico compatible de acciones | pending | n/a | pending | planned |
 | MiApp.Repository | yes | implementation_required | resolución y persistencia transaccional de acciones | pending | n/a | pending | planned |
-| MiApp.Models | yes | implementation_required | contexto interno aditivo de identidades de acción | pending | n/a | pending | planned |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/145 | pending | in_review |
 
 ## Operating Rule
 
