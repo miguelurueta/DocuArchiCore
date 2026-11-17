@@ -11,7 +11,8 @@ const manifestPath=path.join(ev,'plan-fixtures-delimitados.json');
 const plan=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
 if(!process.argv.includes('--allow-owned-writes')||plan.authorization!=='approved_bounded_fixture_scope')throw Error('BOUNDED_WRITE_AUTHORIZATION_REQUIRED');
 const own=path.join(root,'.tmp/scrum493-live-'+Date.now());fs.mkdirSync(own,{recursive:true});
-const report={issueKey:'SCRUM-493',stage:'real_complete_production_api_owned_mysql_fixtures',startedAtUtc:new Date().toISOString(),phase:'preflight',checks:[],http:[],sqlOracles:[],scope:{documents:6,indexRows:6,files:2,maxSimultaneousLinks:12},seeded:false,cleanup:null};
+const repositoryIntegration=process.argv.includes('--repository-integration');
+const report={issueKey:'SCRUM-493',stage:repositoryIntegration?'controlled_repository_real_mysql_owned_fixtures':'real_complete_production_api_owned_mysql_fixtures',startedAtUtc:new Date().toISOString(),phase:'preflight',checks:[],http:[],sqlOracles:[],scope:{documents:6,indexRows:6,files:2,maxSimultaneousLinks:12},seeded:false,cleanup:null};
 const save=()=>fs.writeFileSync(path.join(own,'resultado.json'),JSON.stringify(report,null,2));
 const hash=v=>crypto.createHash('sha256').update(Buffer.isBuffer(v)?v:JSON.stringify(v)).digest('hex');
 const check=(name,value)=>{report.checks.push({name,passed:Boolean(value)});if(!value)throw Error('SCRUM493_CHECK_FAILED_'+name);};
@@ -91,6 +92,17 @@ async function main(){
  fs.writeFileSync(path.join(own,'identity-private.json'),JSON.stringify({realLogin:true,usuarioid:Number(claims.usuarioid),emp:Number(claims.emp),alias:'DA'}));
  report.phase='snapshot_before_seed';save();before=fixture('snapshot');report.outsideScopeBeforeSha256=hash(before);
  report.phase='seed_owned_records';save();seedAttempted=true;report.seed=fixture('seed');report.seeded=report.seed.state==='seeded';check('14_owned_records_seeded',report.seeded&&report.seed.insertedCommands===14);
+ if(repositoryIntegration){
+  report.phase='controlled_repository_mysql';save();const resultDir=path.join(own,'mysql-results');fs.mkdirSync(resultDir,{recursive:true});
+  const result=cp.spawnSync('dotnet',['test',path.join(root,'tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj'),'--no-build','--no-restore','--configuration','Debug','--filter','FullyQualifiedName~ConsultaPreviaAccionesMySqlPropiasTests','--logger','trx','--results-directory',resultDir],{cwd:root,windowsHide:true,timeout:240000,maxBuffer:32*1024*1024,env:{...process.env,SCRUM493_MYSQL_OWNED_INTEGRATION:'1',SCRUM493_MYSQL_CONNECTION_STRING:connection,SCRUM493_MANIFEST_PATH:manifestPath,SCRUM493_PRIVATE_DIRECTORY:own}});
+  fs.writeFileSync(path.join(own,'mysql-controlled-private.log'),String(result.stdout||'')+'\n'+String(result.stderr||''));
+  const files=fs.readdirSync(resultDir).filter(x=>x.endsWith('.trx'));check('mysql_trx_created',files.length===1);
+  const raw=fs.readFileSync(path.join(resultDir,files[0]),'utf8'),counterText=raw.match(/<Counters\s+([^>]+)/)?.[1]||'';
+  const counters=Object.fromEntries([...counterText.matchAll(/([A-Za-z]+)="(\d+)"/g)].map(m=>[m[1],Number(m[2])]));
+  report.repositoryIntegration={classification:'controlled_repository_mysql_not_business_http_e2e',exitCode:result.status,counters,rawTrxPrivatePath:path.relative(root,path.join(resultDir,files[0])),rawTrxSha256:hash(Buffer.from(raw)),testAssemblySha256:hash(fs.readFileSync(path.join(root,'tests/TramiteDiasVencimiento.Tests/bin/Debug/net10.0/TramiteDiasVencimiento.Tests.dll')))};
+  check('mysql_13_cases_no_skip',result.status===0&&counters.total===13&&counters.passed===13&&counters.failed===0&&counters.notExecuted===0);
+  inspect('mysql_controlled_final_owned_state');report.status='controlled_mysql_cases_passed_cleanup_pending';report.phase='cases_complete';save();return;
+ }
  const incoming=plan.documents.filter(d=>d.direction==='IN'),outgoing=plan.documents.filter(d=>d.direction==='OUT'),[fileA,fileB]=plan.files;
  report.phase='real_anexo_cases';save();let state=inspect('seeded');const initial=hash(state);
  let r=await request('anexo_preview_entrante_a_saliente','anexar-expediente',incoming[0],outgoing[1],{Confirmar:false});ok(r,'anexo_preview',false);check('preview_requires_confirmation',r.summary.dataFlags.RequiereConfirmacion===true);check('preview_sql_unchanged',hash(inspect('anexo_preview_after'))===initial);
@@ -137,11 +149,12 @@ async function cleanup(){
   if(seedAttempted&&fs.existsSync(journal)&&readJson(journal).seedCommitConfirmed){report.phase='cleanup_owned_fixtures';save();report.cleanup=fixture('cleanup');}
  }catch(error){report.cleanupFailure=/^[A-Z0-9_a-z]+$/.test(error.message)?error.message:'SCRUM493_CLEANUP_FAILED';process.exitCode=1;}
  if(before){try{const after=fixture('snapshot');report.outsideScopeAfterSha256=hash(after);report.outsideScopeUnchanged=hash(before)===hash(after);}catch{report.finalSnapshotFailure=true;process.exitCode=1;}}
- if(report.status==='real_cases_passed_cleanup_pending'&&report.cleanup?.state==='cleaned'&&report.outsideScopeUnchanged&&report.ownedHostStopped&&report.ownedPortClosed){report.status='passed';report.phase='complete';}
+ if(['real_cases_passed_cleanup_pending','controlled_mysql_cases_passed_cleanup_pending'].includes(report.status)&&report.cleanup?.state==='cleaned'&&report.outsideScopeUnchanged&&report.ownedHostStopped&&report.ownedPortClosed){report.status='passed';report.phase='complete';}
  else{report.status='failed';process.exitCode=1;}
  report.finishedAtUtc=new Date().toISOString();report.runnerSha256=hash(fs.readFileSync(__filename));report.fixtureHelperSha256=hash(fs.readFileSync(path.join(__dirname,'src/scrum493OwnedFixtures.ps1')));save();
- fs.writeFileSync(path.join(ev,'e2e-real-propiedad-'+report.status+'-'+Date.now()+'.json'),JSON.stringify(report,null,2));
- if(report.status==='passed')fs.writeFileSync(path.join(ev,'e2e-real-propiedad-aprobada.json'),JSON.stringify(report,null,2));
- console.log(JSON.stringify({event:'real_e2e_result',status:report.status,httpCases:report.http.length,ownedCleanup:report.cleanup?.state??null,outsideScopeUnchanged:report.outsideScopeUnchanged??null,ownedHostStopped:report.ownedHostStopped,ownedPortClosed:report.ownedPortClosed,evidence:path.relative(root,path.join(own,'resultado.json'))}));
+ const prefix=repositoryIntegration?'integracion-mysql-controlada':'e2e-real-propiedad';
+ fs.writeFileSync(path.join(ev,prefix+'-'+report.status+'-'+Date.now()+'.json'),JSON.stringify(report,null,2));
+ if(report.status==='passed')fs.writeFileSync(path.join(ev,prefix+'-aprobada.json'),JSON.stringify(report,null,2));
+ console.log(JSON.stringify({event:repositoryIntegration?'controlled_mysql_result':'real_e2e_result',status:report.status,httpCases:report.http.length,mysqlCases:report.repositoryIntegration?.counters??null,ownedCleanup:report.cleanup?.state??null,outsideScopeUnchanged:report.outsideScopeUnchanged??null,ownedHostStopped:report.ownedHostStopped,ownedPortClosed:report.ownedPortClosed,evidence:path.relative(root,path.join(own,'resultado.json'))}));
 }
 main().catch(error=>{report.status='failed';report.failure=/^[A-Z0-9_a-z]+$/.test(error.message)?error.message:'SCRUM493_RUNTIME_FAILED';save();process.exitCode=1;}).finally(cleanup);

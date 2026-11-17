@@ -25,6 +25,11 @@ using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using MiApp.Models.Models.Radicacion.ConsultaPrevia;
 using MiApp.Models.Models.Radicacion.ResolucionDocumental;
+using MiApp.DTOs.DTOs.Errors;
+using MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Detalle;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Estructura;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones;
@@ -150,10 +155,64 @@ public sealed class ConsultaPreviaAccionesHttpProductionTests
         }
     }
 
+    [Theory]
+    [InlineData("anexar-expediente", false)]
+    [InlineData("relacionar", false)]
+    [InlineData("anexar-expediente", true)]
+    [InlineData("relacionar", true)]
+    public async Task ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(string accion, bool correlacionInsegura)
+    {
+        const string secreto = "NO_PUBLICAR_FRONTERA_493";
+        var causa = new ProveedorControlado("password=" + secreto + " SELECT * FROM privada C:\\privado\\x.pdf");
+        var repo = new Mock<IConsultaPreviaRadicadoActionRepository>(MockBehavior.Strict);
+        var factory = new ConsultaPreviaRadicadoErrorResponseFactory();var logs = new RegistroLogs(false);
+        var capturas = new ConcurrentQueue<DatabaseOperationDiagnosticException>();var clave = new SymmetricSecurityKey(RandomNumberGenerator.GetBytes(32));
+        var correlacion = correlacionInsegura ? "password=" + secreto + " /ruta/privada" : "493:controller:" + accion;
+        await using var app = CrearAplicacion(repo, factory, logs, capturas, clave, correlacion, falloClaims: causa);await app.StartAsync();
+        using var http = app.GetTestClient();Autorizar(http, clave, permiso: true);
+        var respuesta = await http.PostAsJsonAsync("/api/radicacion/consulta-previa/" + accion,
+            new { RadicadoOrigen = "PRUEBA-ORIGEN", RadicadoDestino = "PRUEBA-DESTINO", Modo = "agrega", TipoRelacion = "relacionado", Confirmar = true });
+        Assert.Equal(HttpStatusCode.InternalServerError, respuesta.StatusCode);
+        var raw = await respuesta.Content.ReadAsStringAsync();using var json = JsonDocument.Parse(raw);var raiz = json.RootElement;
+        var descriptor = ConsultaPreviaRadicadoErrorCatalog.Get(ConsultaPreviaRadicadoErrorCatalog.RelacionUnexpected);
+        var requestId = raiz.GetProperty("meta").GetProperty("RequestId").GetString()!;
+        Assert.Matches("^[A-Za-z0-9:._-]{1,128}$", requestId);if (!correlacionInsegura) Assert.Equal(correlacion, requestId);
+        Assert.Equal(descriptor.Code, raiz.GetProperty("errors")[0].GetProperty("Code").GetString());
+        Assert.Equal(descriptor.UserMessage, raiz.GetProperty("errors")[0].GetProperty("UserMessage").GetString());
+        Assert.Equal(descriptor.TechnicalMessage + " | code=" + descriptor.Code + " | requestId=" + requestId, raiz.GetProperty("message").GetString());
+        Assert.DoesNotContain(secreto, raw);Assert.DoesNotContain("SELECT", raw);Assert.DoesNotContain("x.pdf", raw);
+        Assert.Same(causa, Assert.Single(capturas).Diagnostic.Cause);
+        var evento = Assert.Single(logs.Eventos);Assert.Equal(requestId, evento.Fields["RequestId"]);Assert.Null(evento.Fields["UsuarioId"]);Assert.Null(evento.Exception);
+        repo.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData("anexar-expediente")]
+    [InlineData("relacionar")]
+    public async Task DestinoQueExcedeCapacidadDelResolvedor_Conserva400SinAccederALaBase(string accion)
+    {
+        var repo = new Mock<IConsultaPreviaRadicadoActionRepository>(MockBehavior.Strict);
+        var factory = new ConsultaPreviaRadicadoErrorResponseFactory();
+        var service = new ConsultaPreviaRadicadoActionService(Mock.Of<IConsultaPreviaRadicadoDetalleService>(), Mock.Of<IConsultaPreviaRadicadoEstructuraService>(), factory, repo.Object);
+        string? codigo;
+        if (accion == "anexar-expediente")
+        {
+            var respuesta = await service.AnexarExpedienteAsync(new ConsultaPreviaRadicadoAnexarExpedienteRequestDto { RadicadoOrigen = "ORIGEN", RadicadoDestino = new string('D', 121), Modo = "agrega", Confirmar = true }, "DA", 5, [DocuArchiRAClaims.RadicadoEditar], "493:long", default);
+            codigo = respuesta.errors.OfType<AppError>().Single().Code;
+        }
+        else
+        {
+            var respuesta = await service.RelacionarAsync(new ConsultaPreviaRadicadoRelacionRequestDto { RadicadoOrigen = "ORIGEN", RadicadoDestino = new string('D', 121), Modo = "agrega", TipoRelacion = "relacionado", Confirmar = true }, "DA", 5, [DocuArchiRAClaims.RadicadoEditar], "493:long", default);
+            codigo = respuesta.errors.OfType<AppError>().Single().Code;
+        }
+        Assert.Equal(ConsultaPreviaRadicadoErrorCatalog.RelacionDestinoInvalido, codigo);
+        Assert.Equal(400, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(codigo));repo.VerifyNoOtherCalls();
+    }
+
     private static WebApplication CrearAplicacion(Mock<IConsultaPreviaRadicadoActionRepository> repo,
         ConsultaPreviaRadicadoErrorResponseFactory factory, RegistroLogs logs,
         ConcurrentQueue<DatabaseOperationDiagnosticException> capturas, SymmetricSecurityKey clave, string correlacion,
-        IDapperCrudEngine? motor = null, IResolucionDocumentoRadicacionRepository? resolvedor = null)
+        IDapperCrudEngine? motor = null, IResolucionDocumentoRadicacionRepository? resolvedor = null, Exception? falloClaims = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
         builder.WebHost.UseTestServer();builder.Logging.ClearProviders();builder.Logging.AddProvider(logs);
@@ -175,6 +234,7 @@ public sealed class ConsultaPreviaAccionesHttpProductionTests
         var claims = new Mock<IClaimValidationService>();
         claims.Setup(c => c.ValidateClaim<string>("defaulalias")).Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "DA" });
         claims.Setup(c => c.ValidateClaim<string>("usuarioid")).Returns(new ClaimValidationResult<string> { Success = true, ClaimValue = "5" });
+        if (falloClaims is not null) claims.Setup(c => c.ValidateClaim<string>("defaulalias")).Throws(falloClaims);
         builder.Services.AddSingleton(claims.Object);
         var app = builder.Build();app.Use(async (context, next) => { context.TraceIdentifier = correlacion;await next(); });
         app.UseAuthentication();app.UseAuthorization();app.MapControllers();return app;
