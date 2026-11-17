@@ -22,7 +22,7 @@ The system MUST expose backend actions to annex an expediente and relate radicad
 
 #### Scenario: Annex expediente dry-run
 - **WHEN** a user posts `radicadoOrigen`, `radicadoDestino`, `modo=agrega` and `confirmar=false` to `/api/radicacion/consulta-previa/anexar-expediente`
-- **THEN** the API validates real radicados in `rad_gestion`
+- **THEN** the API validates the persisted origin and destination identities against their configured documentary tables without selecting an arbitrary matching row
 - **AND** returns `AppResponses<ConsultaPreviaRadicadoAnexarExpedienteResponseDto>`
 - **AND** `aplicado=false`
 - **AND** `requiereConfirmacion=true`
