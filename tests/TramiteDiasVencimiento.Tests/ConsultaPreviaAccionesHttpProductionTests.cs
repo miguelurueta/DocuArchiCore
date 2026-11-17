@@ -112,6 +112,7 @@ public sealed class ConsultaPreviaAccionesHttpProductionTests
         Assert.Equal("consulta-previa." + accion, tecnico.GetProperty("Operation").GetString());
         Assert.Equal(tipoCausa switch { "timeout" => "DOCUMENTAL_CONSULTA_TIMEOUT", "proveedor" => "DB_1452", "desconocida" => "DOCUMENTAL_CAUSA_NO_CLASIFICADA", _ => "DOCUMENTAL_CAUSA_NO_DISPONIBLE" }, tecnico.GetProperty("TechnicalCode").GetString());
         Assert.False(string.IsNullOrWhiteSpace(tecnico.GetProperty("TechnicalDetail").GetString()));
+        if (etapa == "persistence") Assert.Contains("escritura", tecnico.GetProperty("TechnicalDetail").GetString());
         foreach (var sensible in new[] { secreto, "tabla_privada", "privado.invalid", "archivo.pdf", "password", "SELECT", new string('x', 200) }) Assert.DoesNotContain(sensible, json);
         var captura = Assert.Single(capturas);Assert.Same(original, captura.Diagnostic.Cause);
         if (frontera == "repository_throw")

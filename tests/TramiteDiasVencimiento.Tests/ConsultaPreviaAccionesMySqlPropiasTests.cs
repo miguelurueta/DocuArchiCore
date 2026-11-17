@@ -8,6 +8,8 @@ using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
 using MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones;
 using MiApp.Repository.Repositorio.Radicador.ResolucionDocumental;
+using MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors;
+using MiApp.DTOs.DTOs.Radicacion.ConsultaPrevia;
 using MySql.Data.MySqlClient;
 using Xunit;
 
@@ -74,6 +76,11 @@ public sealed class ConsultaPreviaAccionesMySqlPropiasTests
         var error = await Assert.ThrowsAsync<DatabaseOperationDiagnosticException>(() => repo.AnexarExpedienteAsync(comando, "DA", "493:mysql", default));
         var causa = Assert.IsType<MySqlException>(error.Diagnostic.Cause);Assert.Equal(1452, causa.Number);
         Assert.Equal("consulta-previa-accion-insertar-expediente", error.Diagnostic.Operation);
+        var respuesta = new ConsultaPreviaRadicadoErrorResponseFactory().CrearFalloAccionConsultaPrevia<ConsultaPreviaRadicadoAnexarExpedienteResponseDto>(
+            ConsultaPreviaRadicadoErrorCatalog.RelacionRepositoryError, "repository", "493:mysql", "anexar-expediente", error);
+        Assert.Equal("MYSQL_1452", respuesta.meta.Metadata!["TechnicalCode"]);
+        Assert.Contains("escritura", (string)respuesta.meta.Metadata["TechnicalDetail"]!);
+        Assert.Equal(500, ConsultaPreviaRadicadoErrorResponseFactory.ResolveHttpStatus(ConsultaPreviaRadicadoErrorCatalog.RelacionRepositoryError));
         Assert.Equal(1, fabrica.Reversiones);Assert.Equal(antes, await EstadoDestino());
     }
 
@@ -96,6 +103,10 @@ public sealed class ConsultaPreviaAccionesMySqlPropiasTests
         {
             var error = await Assert.ThrowsAsync<DatabaseOperationDiagnosticException>(() => repo.AnexarExpedienteAsync(comando, "DA", "493:mysql", default));
             Assert.True(error.Diagnostic.CommitAttempted);Assert.False(error.Diagnostic.CommitConfirmed);Assert.NotEmpty(error.Diagnostic.Secondary);
+            var respuesta = new ConsultaPreviaRadicadoErrorResponseFactory().CrearFalloAccionConsultaPrevia<ConsultaPreviaRadicadoAnexarExpedienteResponseDto>(
+                ConsultaPreviaRadicadoErrorCatalog.RelacionRepositoryError, "repository", "493:mysql", "anexar-expediente", error);
+            Assert.Equal("commit", respuesta.meta.Metadata!["Stage"]);
+            Assert.Contains("comprobar el estado persistido", (string)respuesta.meta.Metadata["TechnicalDetail"]!);
             Assert.Equal(1, fabrica.Commits);Assert.Equal(2, fabrica.Escrituras);
             await using var oracle = new MySqlConnection(_cadena);await oracle.OpenAsync();
             Assert.Equal(_expedientes[0].Id, await oracle.ExecuteScalarAsync<long>($"SELECT id_Expediente FROM `{Destino.Tabla}` WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo", Parametros(Destino)));
