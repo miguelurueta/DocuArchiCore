@@ -26,3 +26,11 @@ Pendientes: implementar las tareas de producción, pruebas HTTP/ERR en Productio
 La primera unidad implementada aprobó [74 pruebas controladas](Evidencias/pruebas-lecturas-controladas.json), sin skips: 17 nuevas de identidad y 57 de regresión. Contrasta tablas resueltas, filtros completos, ausencia/ambigüedad/contradicción, propagación de causa disponible o ausente y cancelación. No incluye confirmaciones ni es la E2E de escritura.
 
 Después de integrar localmente los commits de contexto/lecturas, la [comparación real antes/después](Evidencias/comparacion-preview-antes-despues.json) verificó 21 casos en Production con login real: los dos destinos salientes pasaron a HTTP 200/Aplicado=false; los otros 19 conservaron status, success, códigos de error y schema serializado. El oráculo SQL final siguió idéntico. Este resultado no incluye Confirmar=true ni acepta la parte transaccional pendiente. La compilación de la unidad parcial está en [su recibo](Evidencias/checkpoint-development-lecturas.json).
+
+## Confirmaciones reales y limpieza
+
+[Resultado ejecutado](Evidencias/e2e-real-propiedad-aprobada.json): 18 casos, login/JWT real, API completa Production y MySQL local existente. Anexo confirmó entrante→saliente y saliente→entrante; repetir conservó la misma PK del vínculo. Relacionar evitó duplicado y dos solicitudes concurrentes terminaron con un vínculo (una aplicada y otra duplicada). Remplaza consolidó dos padres del hijo solicitado y preservó el otro hijo. Antecedente/otro comparten la familia histórica de relacionado; respuesta usa su propia tabla.
+
+Se verificaron las columnas de las identidades completas mediante SQL independiente después de cada grupo y los seis encabezados al finalizar. Se limpiaron 14 registros propios y 5 vínculos, sin cambios en el ámbito anterior; el host/puerto propios quedaron detenidos/cerrados. Los 17 resultados de acción que alcanzaron el controller tienen correlación observable con logs; el 401 se resuelve en autenticación. Los intentos fallidos del seed se conservan y no se cuentan como PASS; la restauración del segundo está acreditada aparte.
+
+La prueba de rollback, fallos por escritura/commit, cancelación e intercalado sobre MySQL se ejecutará como integración controlada, distinguida de estas confirmaciones HTTP reales. No se declara cierre del ticket todavía.

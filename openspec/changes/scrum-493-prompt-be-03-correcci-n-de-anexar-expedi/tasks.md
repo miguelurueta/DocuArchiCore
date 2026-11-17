@@ -30,49 +30,49 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [ ] 3.4 [M] Revalidar anexo bajo la transacción propietaria. Área/archivos: `AnexarExpedienteAsync del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06, RQ-09. Verificación: Misma conexión/transacción para identidad y expediente; preparación obsoleta no cambia de destino.
 
-- [ ] 3.5 [M] Limitar escritura de anexo y vínculo a su identidad. Área/archivos: `UPDATE documental y vínculo de expediente del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06. Verificación: Un destino acreditado, vínculo coherente, cardinalidad controlada e idempotencia con proveedor real.
+- [x] 3.5 [M] Limitar escritura de anexo y vínculo a su identidad. Área/archivos: `UPDATE documental y vínculo de expediente del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06. Verificación: Un destino acreditado, vínculo coherente, cardinalidad controlada e idempotencia con proveedor real.
 
-- [ ] 3.6 [M] Resolver y bloquear ambos extremos de relación en transacción. Área/archivos: `RelacionarRadicadosAsync del repositorio de acciones`. Origen: D-02, D-04, D-05, RQ-02, RQ-05, RQ-06. Verificación: Identidades y conjunto del hijo acreditados dentro de recursos comunes, en orden de bloqueo estable.
+- [x] 3.6 [M] Resolver y bloquear ambos extremos de relación en transacción. Área/archivos: `RelacionarRadicadosAsync del repositorio de acciones`. Origen: D-02, D-04, D-05, RQ-02, RQ-05, RQ-06. Verificación: Identidades y conjunto del hijo acreditados dentro de recursos comunes, en orden de bloqueo estable.
 
-- [ ] 3.7 [M] Proteger agrega y duplicados concurrentes. Área/archivos: `Operación agrega y consultas de duplicados/conteos`. Origen: D-04, D-05, RQ-05, RQ-06. Verificación: Dos confirmaciones iguales no crean dos vínculos; filtros incluyen identidad completa y tipo autorizado.
+- [x] 3.7 [M] Proteger agrega y duplicados concurrentes. Área/archivos: `Operación agrega y consultas de duplicados/conteos`. Origen: D-04, D-05, RQ-05, RQ-06. Verificación: Dos confirmaciones iguales no crean dos vínculos; filtros incluyen identidad completa y tipo autorizado.
 
-- [ ] 3.8 [M] Preservar remplaza y sus vínculos completos. Área/archivos: `Operación remplaza y parámetros padre/hijo`. Origen: D-05, D-10, RQ-05, RQ-06. Verificación: Sustitución compatible limitada al hijo real y consistente con constraints observados; sin cambios ajenos.
+- [x] 3.8 [M] Preservar remplaza y sus vínculos completos. Área/archivos: `Operación remplaza y parámetros padre/hijo`. Origen: D-05, D-10, RQ-05, RQ-06. Verificación: Sustitución compatible limitada al hijo real y consistente con constraints observados; sin cambios ajenos.
 
 - [ ] 3.9 [M] Conservar causa primaria y fallos secundarios transaccionales. Área/archivos: `Catch/rollback/limpieza del repositorio de acciones`. Origen: D-06, RQ-06, RQ-07, RQ-09. Verificación: Error original y secundarios observables internamente; no catch vacío usado como garantía.
 
 - [ ] 3.10 [M] Propagar cancelación y propiedad de recursos. Área/archivos: `Comandos Dapper y llamadas al resolvedor dentro de acciones`. Origen: D-04, D-07, RQ-06, RQ-09. Verificación: Cancelación no confirma cambios parciales y el resolvedor no libera recursos prestados.
 
-- [ ] 3.11 [M] Integrar identidades y resultado de acciones en el servicio. Área/archivos: `MiApp.Services/Service/Radicacion/ConsultaPrevia/Acciones/`. Origen: D-01, D-03, D-07, D-09, RQ-01, RQ-02, RQ-03, RQ-08, RQ-10. Verificación: Validaciones, confirmación, permisos, DTOs y métodos de copia conservan su comportamiento fuera del delta.
+- [x] 3.11 [M] Integrar identidades y resultado de acciones en el servicio. Área/archivos: `MiApp.Services/Service/Radicacion/ConsultaPrevia/Acciones/`. Origen: D-01, D-03, D-07, D-09, RQ-01, RQ-02, RQ-03, RQ-08, RQ-10. Verificación: Validaciones, confirmación, permisos, DTOs y métodos de copia conservan su comportamiento fuera del delta.
 
-- [ ] 3.12 [M] Proyectar diagnóstico seguro de acciones. Área/archivos: `MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/`. Origen: D-06, D-11, RQ-07, RQ-12. Verificación: Code/status/message compatibles y metadata controlada; causa y secundarios preservados sin afectar otras fábricas.
+- [x] 3.12 [M] Proyectar diagnóstico seguro de acciones. Área/archivos: `MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/`. Origen: D-06, D-11, RQ-07, RQ-12. Verificación: Code/status/message compatibles y metadata controlada; causa y secundarios preservados sin afectar otras fábricas.
 
-- [ ] 3.13 [M] Actualizar fronteras HTTP de las dos acciones. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`. Origen: D-01, D-06, D-07, RQ-01, RQ-07, RQ-08. Verificación: Controller delega, captura fallos con diagnóstico seguro y conserva rutas, autorización y estados.
+- [x] 3.13 [M] Actualizar fronteras HTTP de las dos acciones. Área/archivos: `DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs`. Origen: D-01, D-06, D-07, RQ-01, RQ-07, RQ-08. Verificación: Controller delega, captura fallos con diagnóstico seguro y conserva rutas, autorización y estados.
 
-- [ ] 3.14 [S] Verificar composición modular y construcción de acciones. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-02, D-12, RQ-01, RQ-13. Verificación: Contenedor real resuelve las acciones y el resolvedor; modificar DI sólo si es necesario, sin registros en Program.cs.
+- [x] 3.14 [S] Verificar composición modular y construcción de acciones. Área/archivos: `DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs`. Origen: D-02, D-12, RQ-01, RQ-13. Verificación: Contenedor real resuelve las acciones y el resolvedor; modificar DI sólo si es necesario, sin registros en Program.cs.
 
 ## 4. Pruebas controladas e integración de persistencia
 
-- [ ] 4.1 [M] Cubrir validaciones y preview de acciones. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs y pruebas focales de acciones`. Origen: D-01, D-07, RQ-01, RQ-03, RQ-08, RQ-10. Verificación: Requests, permisos, temporal rechazado y Confirmar falso no persisten; ambos modos y tipos válidos contrastados.
+- [x] 4.1 [M] Cubrir validaciones y preview de acciones. Área/archivos: `tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs y pruebas focales de acciones`. Origen: D-01, D-07, RQ-01, RQ-03, RQ-08, RQ-10. Verificación: Requests, permisos, temporal rechazado y Confirmar falso no persisten; ambos modos y tipos válidos contrastados.
 
-- [ ] 4.2 [M] Cubrir resolución y alcance de consultas/escrituras. Área/archivos: `Pruebas de repositorio de acciones e identidad SCRUM-493`. Origen: D-02, D-03, D-05, D-10, RQ-02, RQ-04, RQ-05. Verificación: Parámetros, identificadores permitidos, ausencia/ambigüedad y alcance de ambas identidades observados.
+- [x] 4.2 [M] Cubrir resolución y alcance de consultas/escrituras. Área/archivos: `Pruebas de repositorio de acciones e identidad SCRUM-493`. Origen: D-02, D-03, D-05, D-10, RQ-02, RQ-04, RQ-05. Verificación: Parámetros, identificadores permitidos, ausencia/ambigüedad y alcance de ambas identidades observados.
 
 - [ ] 4.3 [M] Probar rollback y concurrencia en MySQL propio. Área/archivos: `Pruebas MySQL de acciones; schema/seed de fixtures autorizados`. Origen: D-04, D-05, D-06, D-08, D-10, RQ-04, RQ-05, RQ-06, RQ-09, RQ-11. Verificación: Fallo por cada escritura/commit, intercalado y duplicados contrastados con SQL final, no sólo Commit mock.
 
 - [ ] 4.4 [M] Probar contrato HTTP y diagnóstico en Production. Área/archivos: `Pruebas HTTP serializadas de acciones SCRUM-493`. Origen: D-01, D-06, D-07, D-11, RQ-01, RQ-07, RQ-08, RQ-12. Verificación: Causa conocida/desconocida, fallo sin excepción, secundarios, datos sensibles, truncado y requestId/logs cubren ERR-01..08.
 
-- [ ] 4.5 [M] Ejecutar regresión de consumidores compartidos. Área/archivos: `Pruebas ConsultaPrevia de copiar-datos, lecturas y DI`. Origen: D-09, D-12, RQ-10, RQ-13. Verificación: Cambios en clase/modelos/constructor no alteran las operaciones excluidas ni el resolvedor compartido.
+- [x] 4.5 [M] Ejecutar regresión de consumidores compartidos. Área/archivos: `Pruebas ConsultaPrevia de copiar-datos, lecturas y DI`. Origen: D-09, D-12, RQ-10, RQ-13. Verificación: Cambios en clase/modelos/constructor no alteran las operaciones excluidas ni el resolvedor compartido.
 
 ## 5. Aceptación E2E real
 
-- [ ] 5.1 [M] Adecuar el arnés live para fixtures propios y login real. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js y helpers del ticket`. Origen: D-08, RQ-11. Verificación: Sin fallback JWT ni discovery/DELETE histórico; flags explícitos, alcance comprobado y evidencia sanitizada.
+- [x] 5.1 [M] Adecuar el arnés live para fixtures propios y login real. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js y helpers del ticket`. Origen: D-08, RQ-11. Verificación: Sin fallback JWT ni discovery/DELETE histórico; flags explícitos, alcance comprobado y evidencia sanitizada.
 
-- [ ] 5.2 [M] Ejecutar E2E real de anexar expediente. Área/archivos: `API completa Production; MySQL local; Docs493/Evidencias/REAL-Anexar/`. Origen: D-01, D-04, D-08, D-10, RQ-01, RQ-03, RQ-04, RQ-06, RQ-11. Verificación: Preview y confirmación sobre tablas acreditadas, SQL independiente y única identidad/vínculo afectados.
+- [x] 5.2 [M] Ejecutar E2E real de anexar expediente. Área/archivos: `API completa Production; MySQL local; Docs493/Evidencias/REAL-Anexar/`. Origen: D-01, D-04, D-08, D-10, RQ-01, RQ-03, RQ-04, RQ-06, RQ-11. Verificación: Preview y confirmación sobre tablas acreditadas, SQL independiente y única identidad/vínculo afectados.
 
-- [ ] 5.3 [M] Ejecutar E2E real de relacionar radicados. Área/archivos: `API completa Production; MySQL local; Docs493/Evidencias/REAL-Relacionar/`. Origen: D-04, D-05, D-08, RQ-02, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Agrega, duplicado, remplaza y tipos en identidades reales; conteos/columnas y vínculos ajenos contrastados.
+- [x] 5.3 [M] Ejecutar E2E real de relacionar radicados. Área/archivos: `API completa Production; MySQL local; Docs493/Evidencias/REAL-Relacionar/`. Origen: D-04, D-05, D-08, RQ-02, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Agrega, duplicado, remplaza y tipos en identidades reales; conteos/columnas y vínculos ajenos contrastados.
 
 - [ ] 5.4 [M] Acreditar intercalado y fallos persistentes en fixtures. Área/archivos: `Pruebas de concurrencia/fallos controlados sobre MySQL delimitado`. Origen: D-04, D-06, D-08, RQ-06, RQ-07, RQ-09, RQ-11. Verificación: Cambio/eliminación entre preparación y escritura, rollback y causa primaria/secundaria observados sin mutar históricos.
 
-- [ ] 5.5 [M] Verificar integridad y limpieza del alcance. Área/archivos: `Docs493/Evidencias/integridad-fixtures.json`. Origen: D-08, D-11, RQ-11, RQ-12. Verificación: Limpieza limitada a IDs propios; comparación antes/después del alcance ajeno y hosts propios detenidos.
+- [x] 5.5 [M] Verificar integridad y limpieza del alcance. Área/archivos: `Docs493/Evidencias/integridad-fixtures.json`. Origen: D-08, D-11, RQ-11, RQ-12. Verificación: Limpieza limitada a IDs propios; comparación antes/después del alcance ajeno y hosts propios detenidos.
 
 ## 6. Documentación y revisión
 
