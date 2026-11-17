@@ -2,5 +2,12 @@
   "schemaVersion": 1,
   "scopes": [
     "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/documentation-local.json"
+  ],
+  "contextRepositories": [
+    {
+      "name": "MiApp.DTOs",
+      "reason": "Contratos públicos existentes incluidos por trazabilidad documental y compatibilidad; sin cambios de código ni PR de implementación.",
+      "commitSha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    }
   ]
 }

@@ -3,7 +3,7 @@
   "status": "passed",
   "reviewedBy": "Codex",
   "reviewedAtUtc": "2026-11-17T14:57:03.928970+00:00",
-  "commitSha": "587c062278a4cb14ad11bd78ca6e97ef7cb387d9",
+  "commitSha": "5b078dd2fc9db525e43164172a1272b5dcf57e29",
   "requiredE2E": true,
   "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/aceptacion-e2e.json",
   "findings": [],
@@ -451,5 +451,13 @@
     "path": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/revision-arquitectonica-final.json",
     "sha256": "31cef54131f8c5f23f4f02303c54303e6af6c8d45af2a66fa63bd603814ec649"
   },
-  "testedUnitEvidence": "build-manifest.json"
+  "testedUnitEvidence": "build-manifest.json",
+  "nativePreflightCorrection": {
+    "recordedAtUtc": "2026-11-17T15:01:54.531486+00:00",
+    "initialFindings": [
+      "DOC_LOCAL_SCOPE MiApp.DTOs sin declaración de contexto",
+      "Revisión apuntaba al padre anterior a manifiesto y evidencias"
+    ],
+    "correction": "Se declara DTOs como contexto fijo sin PR y se liga revisión al conjunto documental/manifiesto actual; sin cambios productivos ni pruebas nuevas atribuidas."
+  }
 }
