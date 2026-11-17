@@ -41,6 +41,14 @@ async function main(){
  const cfg=loadConfig(path.join(agent,'config.local.json'));cfg.baseUrl=baseUrl;cfg.probe={...cfg.probe,timeoutMs:60000,disableKeepAlive:true};const client=createHttpClient(cfg);
  let ready=false;for(let i=0;i<90;i++){check('host_alive_'+i,child.exitCode===null);const r=await client.request({method:'POST',url:baseUrl+'/api/gestion-expedientes',data:{}});if(r.statusCode===401){ready=true;break;}await delay(500);}check('production_host_ready',ready);
  report.phase='real_login';save();const auth=await login(cfg,client);const claims=JSON.parse(Buffer.from(auth.token.split('.')[1],'base64url').toString());check('real_claims',String(claims.defaulalias).toUpperCase()==='DA'&&Number(claims.usuarioid)>0);report.realLogin=true;report.loginStatus=auth.statusCode;
+ if(process.argv.includes('--metadata-only')){
+  const metadata=await client.request({method:'GET',url:baseUrl+'/api/PlantillaRadicado/listaPlantilla',headers:{Accept:'application/json',Authorization:'Bearer '+auth.token}});
+  check('capture_form_metadata_http',metadata.statusCode===200&&ci(metadata.data,'success')===true&&Array.isArray(ci(metadata.data,'data')));
+  fs.writeFileSync(path.join(own,'campos-formulario-privados.json'),JSON.stringify(metadata.data,null,2));
+  report.formMetadata={route:'/api/PlantillaRadicado/listaPlantilla',status:metadata.statusCode,sha256:hash(metadata.data),fieldNames:ci(metadata.data,'data').map(f=>ci(f,'name_campo'))};
+  const after=shared.readBatch(connections.DA,queries);report.sql.afterSha256=hash(after);check('metadata_document_rows_unchanged',hash(before)===hash(after));
+  report.apiAssemblySha256=hash(fs.readFileSync(path.join(api,'bin/Debug/net10.0/DocuArchi.Api.dll')));report.status='real_form_metadata_read';report.phase='complete';report.finishedAtUtc=new Date().toISOString();save();return;
+ }
  report.phase='copy_previews';save();const privateResponses=[];
  async function request(name,body,expectedStatus=200,token=true){
   const r=await client.request({method:'POST',url:baseUrl+'/api/radicacion/consulta-previa/copiar-datos',data:body,headers:{Accept:'application/json',...(token?{Authorization:'Bearer '+auth.token}:{})}});
