@@ -18,7 +18,7 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 2.3 [M] Capturar baseline HTTP de confirmación y permisos. Área/archivos: `API Production; Docs493/Evidencias/baseline-http.json`. Origen: D-01, D-07, RQ-01, RQ-03, RQ-08. Verificación: Login real, requests válidos/negativos y preview sin cambios acreditados mediante SQL independiente.
 
-- [ ] 2.4 [M] Concretar fixtures de prueba y autorización de escrituras delimitadas. Área/archivos: `Plan E2E y esquema/seed propios`. Origen: D-08, D-10, RQ-06, RQ-11. Verificación: Identidades, propiedad, operaciones permitidas, oráculo y limpieza revisables; ninguna escritura histórica ni JWT sustituto.
+- [x] 2.4 [M] Concretar fixtures de prueba y autorización de escrituras delimitadas. Área/archivos: `Plan E2E y esquema/seed propios`. Origen: D-08, D-10, RQ-06, RQ-11. Verificación: Identidades, propiedad, operaciones permitidas, oráculo y limpieza revisables; ninguna escritura histórica ni JWT sustituto.
 
 ## 3. Implementación por responsabilidad
 

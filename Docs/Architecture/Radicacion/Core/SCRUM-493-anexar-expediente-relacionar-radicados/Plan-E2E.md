@@ -1,6 +1,6 @@
 # Alcance preparado para las pruebas de escritura
 
-Estado: preparado, sin ejecución ni autorización explícita de escrituras delimitadas. Se cumple la restricción del [traspaso](Traspaso-Implementacion.md): «No mutar datos históricos ni ejecutar pruebas de escritura sobre fixtures sin autorización». La tarea 2.4 sigue abierta hasta resolver esa autorización y completar el arnés que ejecute los comandos con sus guardas.
+Estado: alcance aprobado explícitamente por el usuario mediante «aprobada»; ejecución pendiente. Se cumple la restricción del [traspaso](Traspaso-Implementacion.md): «No mutar datos históricos ni ejecutar pruebas de escritura sobre fixtures sin autorización». La autorización está registrada en [su evidencia](Evidencias/autorizacion-fixtures.json). El arnés debe implementar las guardas antes de ejecutar los comandos; la aprobación no acredita una ejecución.
 
 El [manifiesto](Evidencias/plan-fixtures-delimitados.json) contiene las identidades, 14 INSERT parametrizados con cardinalidad esperada y las condiciones/DELETE de limpieza. El [preparador](../../../../../Tools/e2e-agent/prepare-scrum493-fixtures.cjs) únicamente genera ese archivo; no ejecuta SQL ni sobrescribe un manifiesto preparado. La [validación](Evidencias/validacion-preparacion.json) comprobó 50 condiciones, incluidos columnas reales, parámetros exactos, evidencia del baseline y OpenSpec estricto. No acredita que los INSERT hayan funcionado.
 

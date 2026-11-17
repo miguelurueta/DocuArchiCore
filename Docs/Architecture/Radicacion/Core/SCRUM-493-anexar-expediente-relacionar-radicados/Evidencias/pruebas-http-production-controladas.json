@@ -1,0 +1,73 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "controlled_production_http_and_regression",
+  "executedAtUtc": "2026-11-17T11:50:19.981798+00:00",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum493-probar-acciones.ps1",
+  "total": 110,
+  "passed": 110,
+  "failed": 0,
+  "skipped": 0,
+  "groups": {
+    "identity": 17,
+    "consulta_previa_regression": 57,
+    "production_http_errors": 32,
+    "production_http_permissions": 4
+  },
+  "sources": [
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "commit": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "sha256": "7c733a5b5a9fe4f4d087e7e81d8e1afb207969a7720621b394f3c682fbe70051"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs",
+      "commit": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "sha256": "15dd4c6eea3ba89c8ee612ed0ffcd467c70b48cc33994acbbd5239cb33f6a146"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "commit": "1568c3e65d2167a8de0feaa3ef42f46991f52be7",
+      "sha256": "c80b466f8a2fc09f215e435185a83e97ee707d6aba6b320bd19196d81bbbc378"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+      "commit": "1568c3e65d2167a8de0feaa3ef42f46991f52be7",
+      "sha256": "f9e394dd1df0b744e31ad38c35ffbb8abc0cde41b50d00603945a7ebca384254"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs",
+      "commit": "1568c3e65d2167a8de0feaa3ef42f46991f52be7",
+      "sha256": "232a2db960cf88a3b58ebc16db4a5c36afd449e4f344d9c0fa2d3dc8f5580788"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "commit": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "sha256": "b501e60af66b0016f481f7b053c19a324fa1dc7fb91601302513e1e1b4942240"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesHttpProductionTests.cs",
+      "sha256": "a84f0b6a2eb7ddf97df9c97ed03484370aae733b8afa2b0ab08d7cb51bf2dd7e"
+    },
+    {
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "sha256": "ce1db9d33c54867e15e7dfa6f8103644f1a13ccd7b96fe46beea4b5021bb2dd7"
+    }
+  ],
+  "rawTrxPrivatePath": ".tmp/scrum493-pruebas-acciones/maum__WORKFLOW_2026-11-17_06_44_11_net10.0.trx",
+  "rawTrxSha256": "908b6ddd51bea75bc2143b5ec9843a413726607fb295a735ba656505499ce35b",
+  "databaseWritesExecuted": 0,
+  "e2eAcceptance": false,
+  "limits": [
+    "Production TestServer con transporte HTTP/controller/fachada/servicio y autenticación controlada; no equivale a login real/MySQL.",
+    "Incluye Repository real sobre motor Success=false, con causa/sin causa, timeout/proveedor/desconocida, sanitización anterior al truncado, secundarios y correlación.",
+    "Persistencia real, rollback/concurrencia y limpieza todavía deben ejecutarse."
+  ]
+}

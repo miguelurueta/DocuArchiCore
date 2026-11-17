@@ -15,3 +15,5 @@ El [esquema observado](02-Esquema-Baseline.md) y [las pruebas](05-Pruebas.md) di
 Las [pruebas controladas de lectura](Evidencias/pruebas-lecturas-controladas.json) aprobaron 74 casos: 17 nuevos de identidad y 57 de regresión. Se conservan los DTOs públicos. Las transacciones y la proyección segura de errores de acciones siguen pendientes; no publicar ni aceptar esta unidad parcial como corrección completa.
 
 El [preview con la unidad de lecturas](Evidencias/preview-lecturas-resueltas.json), ejecutado después del nuevo checkpoint development, obtuvo 21 respuestas reales válidas sin escrituras. Los destinos salientes pasaron de 400 a 200 en ambos endpoints y los otros 19 casos conservaron status, success, códigos y estructura serializada. Las confirmaciones siguen fuera de este resultado.
+
+El alcance de fixtures fue aprobado explícitamente. La implementación transaccional y las fronteras seguras están integradas en checkouts propios y aprobaron [110 pruebas controladas](Evidencias/pruebas-http-production-controladas.json). Las confirmaciones reales y la limpieza aún deben ejecutarse; architecture-review permanece pending.

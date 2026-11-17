@@ -2,7 +2,7 @@
   "issueKey": "SCRUM-493",
   "schemaVersion": 1,
   "preparedAtUtc": "2026-11-16T18:37:02.463Z",
-  "authorization": "pending_explicit_bounded_write_approval",
+  "authorization": "approved_bounded_fixture_scope",
   "state": "prepared_not_executed",
   "writesExecuted": 0,
   "marker": "SCRUM493-E2E-16f94c0a2d",
@@ -471,5 +471,6 @@
     "No production C# changes yet; implementation tasks remain pending",
     "Existing catalog rows are read/referenced only; no personal or documentary content is cloned",
     "Generated relation IDs may leave normal auto-increment gaps after cleanup; never reset counters"
-  ]
+  ],
+  "authorizationEvidence": "autorizacion-fixtures.json"
 }
