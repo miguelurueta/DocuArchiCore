@@ -28,7 +28,7 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 3.3 [M] Proyectar expediente desde la identidad acreditada. Área/archivos: `Repositorio de acciones, lecturas de expediente`. Origen: D-02, D-10, RQ-02, RQ-04. Verificación: Campos de expediente y columnas comprobadas del documento correcto; no tabla fija o SQL del cliente.
 
-- [ ] 3.4 [M] Revalidar anexo bajo la transacción propietaria. Área/archivos: `AnexarExpedienteAsync del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06, RQ-09. Verificación: Misma conexión/transacción para identidad y expediente; preparación obsoleta no cambia de destino.
+- [x] 3.4 [M] Revalidar anexo bajo la transacción propietaria. Área/archivos: `AnexarExpedienteAsync del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06, RQ-09. Verificación: Misma conexión/transacción para identidad y expediente; preparación obsoleta no cambia de destino.
 
 - [x] 3.5 [M] Limitar escritura de anexo y vínculo a su identidad. Área/archivos: `UPDATE documental y vínculo de expediente del repositorio de acciones`. Origen: D-04, D-10, RQ-04, RQ-06. Verificación: Un destino acreditado, vínculo coherente, cardinalidad controlada e idempotencia con proveedor real.
 
@@ -38,9 +38,9 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 3.8 [M] Preservar remplaza y sus vínculos completos. Área/archivos: `Operación remplaza y parámetros padre/hijo`. Origen: D-05, D-10, RQ-05, RQ-06. Verificación: Sustitución compatible limitada al hijo real y consistente con constraints observados; sin cambios ajenos.
 
-- [ ] 3.9 [M] Conservar causa primaria y fallos secundarios transaccionales. Área/archivos: `Catch/rollback/limpieza del repositorio de acciones`. Origen: D-06, RQ-06, RQ-07, RQ-09. Verificación: Error original y secundarios observables internamente; no catch vacío usado como garantía.
+- [x] 3.9 [M] Conservar causa primaria y fallos secundarios transaccionales. Área/archivos: `Catch/rollback/limpieza del repositorio de acciones`. Origen: D-06, RQ-06, RQ-07, RQ-09. Verificación: Error original y secundarios observables internamente; no catch vacío usado como garantía.
 
-- [ ] 3.10 [M] Propagar cancelación y propiedad de recursos. Área/archivos: `Comandos Dapper y llamadas al resolvedor dentro de acciones`. Origen: D-04, D-07, RQ-06, RQ-09. Verificación: Cancelación no confirma cambios parciales y el resolvedor no libera recursos prestados.
+- [x] 3.10 [M] Propagar cancelación y propiedad de recursos. Área/archivos: `Comandos Dapper y llamadas al resolvedor dentro de acciones`. Origen: D-04, D-07, RQ-06, RQ-09. Verificación: Cancelación no confirma cambios parciales y el resolvedor no libera recursos prestados.
 
 - [x] 3.11 [M] Integrar identidades y resultado de acciones en el servicio. Área/archivos: `MiApp.Services/Service/Radicacion/ConsultaPrevia/Acciones/`. Origen: D-01, D-03, D-07, D-09, RQ-01, RQ-02, RQ-03, RQ-08, RQ-10. Verificación: Validaciones, confirmación, permisos, DTOs y métodos de copia conservan su comportamiento fuera del delta.
 
@@ -56,9 +56,9 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 4.2 [M] Cubrir resolución y alcance de consultas/escrituras. Área/archivos: `Pruebas de repositorio de acciones e identidad SCRUM-493`. Origen: D-02, D-03, D-05, D-10, RQ-02, RQ-04, RQ-05. Verificación: Parámetros, identificadores permitidos, ausencia/ambigüedad y alcance de ambas identidades observados.
 
-- [ ] 4.3 [M] Probar rollback y concurrencia en MySQL propio. Área/archivos: `Pruebas MySQL de acciones; schema/seed de fixtures autorizados`. Origen: D-04, D-05, D-06, D-08, D-10, RQ-04, RQ-05, RQ-06, RQ-09, RQ-11. Verificación: Fallo por cada escritura/commit, intercalado y duplicados contrastados con SQL final, no sólo Commit mock.
+- [x] 4.3 [M] Probar rollback y concurrencia en MySQL propio. Área/archivos: `Pruebas MySQL de acciones; schema/seed de fixtures autorizados`. Origen: D-04, D-05, D-06, D-08, D-10, RQ-04, RQ-05, RQ-06, RQ-09, RQ-11. Verificación: Fallo por cada escritura/commit, intercalado y duplicados contrastados con SQL final, no sólo Commit mock.
 
-- [ ] 4.4 [M] Probar contrato HTTP y diagnóstico en Production. Área/archivos: `Pruebas HTTP serializadas de acciones SCRUM-493`. Origen: D-01, D-06, D-07, D-11, RQ-01, RQ-07, RQ-08, RQ-12. Verificación: Causa conocida/desconocida, fallo sin excepción, secundarios, datos sensibles, truncado y requestId/logs cubren ERR-01..08.
+- [x] 4.4 [M] Probar contrato HTTP y diagnóstico en Production. Área/archivos: `Pruebas HTTP serializadas de acciones SCRUM-493`. Origen: D-01, D-06, D-07, D-11, RQ-01, RQ-07, RQ-08, RQ-12. Verificación: Causa conocida/desconocida, fallo sin excepción, secundarios, datos sensibles, truncado y requestId/logs cubren ERR-01..08.
 
 - [x] 4.5 [M] Ejecutar regresión de consumidores compartidos. Área/archivos: `Pruebas ConsultaPrevia de copiar-datos, lecturas y DI`. Origen: D-09, D-12, RQ-10, RQ-13. Verificación: Cambios en clase/modelos/constructor no alteran las operaciones excluidas ni el resolvedor compartido.
 
@@ -70,25 +70,25 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 5.3 [M] Ejecutar E2E real de relacionar radicados. Área/archivos: `API completa Production; MySQL local; Docs493/Evidencias/REAL-Relacionar/`. Origen: D-04, D-05, D-08, RQ-02, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Agrega, duplicado, remplaza y tipos en identidades reales; conteos/columnas y vínculos ajenos contrastados.
 
-- [ ] 5.4 [M] Acreditar intercalado y fallos persistentes en fixtures. Área/archivos: `Pruebas de concurrencia/fallos controlados sobre MySQL delimitado`. Origen: D-04, D-06, D-08, RQ-06, RQ-07, RQ-09, RQ-11. Verificación: Cambio/eliminación entre preparación y escritura, rollback y causa primaria/secundaria observados sin mutar históricos.
+- [x] 5.4 [M] Acreditar intercalado y fallos persistentes en fixtures. Área/archivos: `Pruebas de concurrencia/fallos controlados sobre MySQL delimitado`. Origen: D-04, D-06, D-08, RQ-06, RQ-07, RQ-09, RQ-11. Verificación: Cambio/eliminación entre preparación y escritura, rollback y causa primaria/secundaria observados sin mutar históricos.
 
 - [x] 5.5 [M] Verificar integridad y limpieza del alcance. Área/archivos: `Docs493/Evidencias/integridad-fixtures.json`. Origen: D-08, D-11, RQ-11, RQ-12. Verificación: Limpieza limitada a IDs propios; comparación antes/después del alcance ajeno y hosts propios detenidos.
 
 ## 6. Documentación y revisión
 
-- [ ] 6.1 [M] Actualizar documentación técnica propia y enlaces anteriores. Área/archivos: `Docs493/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Pruebas.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-09, D-11, RQ-01, RQ-10, RQ-11, RQ-12. Verificación: Documentos distinguen implementación, baseline, pruebas y pendientes; enlace previo sin acumular otro SCRUM.
+- [x] 6.1 [M] Actualizar documentación técnica propia y enlaces anteriores. Área/archivos: `Docs493/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Pruebas.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-09, D-11, RQ-01, RQ-10, RQ-11, RQ-12. Verificación: Documentos distinguen implementación, baseline, pruebas y pendientes; enlace previo sin acumular otro SCRUM.
 
-- [ ] 6.2 [M] Contrastar inventario y casos con símbolos reales. Área/archivos: `Docs493/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-11, RQ-12. Verificación: Firmas, propiedades, autorización global, validaciones, DTOs y dos endpoints mapeados al código vigente.
+- [x] 6.2 [M] Contrastar inventario y casos con símbolos reales. Área/archivos: `Docs493/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-11, RQ-12. Verificación: Firmas, propiedades, autorización global, validaciones, DTOs y dos endpoints mapeados al código vigente.
 
-- [ ] 6.3 [M] Construir diagramas requeridos del alcance. Área/archivos: `Docs493/Diagramas/01-Casos-De-Uso.md; 02-Secuencia.md; 03-Estados.md; 04-Clases.md`. Origen: D-04, D-11, RQ-04, RQ-05, RQ-06, RQ-12. Verificación: Cuatro canónicos declarados independientemente, firmas reales y actores/conceptos justificados.
+- [x] 6.3 [M] Construir diagramas requeridos del alcance. Área/archivos: `Docs493/Diagramas/01-Casos-De-Uso.md; 02-Secuencia.md; 03-Estados.md; 04-Clases.md`. Origen: D-04, D-11, RQ-04, RQ-05, RQ-06, RQ-12. Verificación: Cuatro canónicos declarados independientemente, firmas reales y actores/conceptos justificados.
 
-- [ ] 6.4 [M] Validar documentación local vigente. Área/archivos: `Docs493/documentation-local.json; local-documentation.json del cambio`. Origen: D-11, RQ-12. Verificación: DOC-01..08 con sourceDigest y revisión semántica actuales, sin jobs nuevos en CI ni aprobación funcional implícita.
+- [x] 6.4 [M] Validar documentación local vigente. Área/archivos: `Docs493/documentation-local.json; local-documentation.json del cambio`. Origen: D-11, RQ-12. Verificación: DOC-01..08 con sourceDigest y revisión semántica actuales, sin jobs nuevos en CI ni aprobación funcional implícita.
 
-- [ ] 6.5 [M] Revisar legibilidad por miembro afectado. Área/archivos: `architecture-review.json.codeReadabilityReview; inventario LEG`. Origen: D-11, RQ-12. Verificación: Nombres/XML útiles, excepciones por contrato justificadas y Verify sobre hashes actuales; sin renombrado general.
+- [x] 6.5 [M] Revisar legibilidad por miembro afectado. Área/archivos: `architecture-review.json.codeReadabilityReview; inventario LEG`. Origen: D-11, RQ-12. Verificación: Nombres/XML útiles, excepciones por contrato justificadas y Verify sobre hashes actuales; sin renombrado general.
 
-- [ ] 6.6 [M] Registrar evidencia ejecutada por requisito de errores. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-06, D-11, RQ-07, RQ-12. Verificación: Ocho entradas ERR con código/prueba/resultado/comando/commit verificables; sin PASS por redacción o compilación.
+- [x] 6.6 [M] Registrar evidencia ejecutada por requisito de errores. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-06, D-11, RQ-07, RQ-12. Verificación: Ocho entradas ERR con código/prueba/resultado/comando/commit verificables; sin PASS por redacción o compilación.
 
-- [ ] 6.7 [M] Revisar arquitectura y aceptación del conjunto. Área/archivos: `architecture-review.json; evidencia E2E y revisión de código`. Origen: D-11, D-12, RQ-11, RQ-12, RQ-13. Verificación: Revisión ligada al commit probado, sin bloqueantes ni aceptación ficticia de escenarios no disponibles.
+- [x] 6.7 [M] Revisar arquitectura y aceptación del conjunto. Área/archivos: `architecture-review.json; evidencia E2E y revisión de código`. Origen: D-11, D-12, RQ-11, RQ-12, RQ-13. Verificación: Revisión ligada al commit probado, sin bloqueantes ni aceptación ficticia de escenarios no disponibles.
 
 ## 7. Publicación e integración
 

@@ -1,0 +1,174 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "controlled_repository_real_mysql_owned_fixtures",
+  "startedAtUtc": "2026-11-17T14:26:06.018Z",
+  "phase": "complete",
+  "checks": [
+    {
+      "name": "explicit_scope_approved",
+      "passed": true
+    },
+    {
+      "name": "existing_local_database",
+      "passed": true
+    },
+    {
+      "name": "official_development_verified",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "owned_host_alive",
+      "passed": true
+    },
+    {
+      "name": "real_actor_company_alias",
+      "passed": true
+    },
+    {
+      "name": "14_owned_records_seeded",
+      "passed": true
+    },
+    {
+      "name": "mysql_trx_created",
+      "passed": true
+    },
+    {
+      "name": "mysql_13_cases_no_skip",
+      "passed": true
+    }
+  ],
+  "http": [],
+  "sqlOracles": [
+    {
+      "case": "mysql_controlled_final_owned_state",
+      "sha256": "625e3f5a4beec96ac5d144aa9371d3bb17f15e8513250c49db898e10116249a8",
+      "documentRows": 6,
+      "expedienteLinks": 0,
+      "relations": 0
+    }
+  ],
+  "scope": {
+    "documents": 6,
+    "indexRows": 6,
+    "files": 2,
+    "maxSimultaneousLinks": 12
+  },
+  "seeded": true,
+  "cleanup": {
+    "ownedRowsDeleted": 14,
+    "ownedLinksDeleted": 0,
+    "state": "cleaned"
+  },
+  "checkpoint": {
+    "state": "verified",
+    "stage": "development",
+    "issueKey": "SCRUM-493",
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+        "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+        "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+        "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+        "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+        "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
+      }
+    ],
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    }
+  },
+  "host": {
+    "environment": "Production",
+    "completeApi": true,
+    "ownedPid": 33356,
+    "baseUrl": "http://127.0.0.1:62999",
+    "logPrivatePath": ".tmp\\scrum493-live-1794925566017\\production-private.jsonl",
+    "assemblySha256": "32d12f1e236b0c12c62dea0127ce32cd37dde7dd594c4437e70a41f5e87bcb82"
+  },
+  "auth": {
+    "realLogin": true,
+    "status": 200,
+    "noSyntheticJwt": true,
+    "actorResolved": true,
+    "companyResolved": true
+  },
+  "outsideScopeBeforeSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+  "seed": {
+    "indexRows": 6,
+    "documents": 6,
+    "insertedCommands": 14,
+    "files": 2,
+    "state": "seeded"
+  },
+  "repositoryIntegration": {
+    "classification": "controlled_repository_mysql_not_business_http_e2e",
+    "exitCode": 0,
+    "counters": {
+      "total": 13,
+      "executed": 13,
+      "passed": 13,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "rawTrxPrivatePath": ".tmp\\scrum493-live-1794925566017\\mysql-results\\maum__WORKFLOW_2026-11-17_09_26_39_net10.0.trx",
+    "rawTrxSha256": "24ae26c24009b7342c21ab5baebc245d840eca2d9ba09fdeb4df24dcb03411bb",
+    "testAssemblySha256": "72dec671a0cfd65e0c08d979f7f9edddbe8f6d69a7568447312195888f53bed1"
+  },
+  "status": "passed",
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "correlatedEvents": [],
+  "allActionResponsesCorrelated": true,
+  "outsideScopeAfterSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+  "outsideScopeUnchanged": true,
+  "finishedAtUtc": "2026-11-17T14:27:13.294Z",
+  "runnerSha256": "e44f1093ea4dfa65809a4dcde683e42f52dce8de7e55adbd911677cdb9668d89",
+  "fixtureHelperSha256": "d6dc49c50e73675b8dabe1296dfe3754e02fe57f7c34fc22497d3ab474baff53"
+}

@@ -1,0 +1,47 @@
+{
+  "issueKey": "SCRUM-493",
+  "status": "passed_for_authorized_backend_scope",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-17T14:57:03.928970+00:00",
+  "productionCommits": {
+    "DocuArchiCore": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+    "DocuArchi.Api": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.DTOs": "e954ae77480ea308e302566c3bd25538b05ec545",
+    "MiApp.Models": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+    "MiApp.Repository": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+    "MiApp.Services": "51e3dec06e69394d2d4c250139791b1011b64f7a"
+  },
+  "observed": {
+    "controlledActions": 116,
+    "controlledShared": 104,
+    "controlledRealMysql": 13,
+    "realHttp": 18,
+    "legMembers": 32,
+    "docSymbols": 630,
+    "diagrams": 4
+  },
+  "sourceVerification": {
+    "productionTreesMatchRealAcceptance": true,
+    "factoryAndTestHashesMatchControlledExecution": true,
+    "coordinatorChangesAfterRealAcceptance": [
+      "ConsultaPreviaRadicadoArchitectureTests.cs ajustado para parciales",
+      "Documentación y metadatos del cambio"
+    ],
+    "noNewRealExecutionAttributedToDocumentation": true
+  },
+  "semanticReview": [
+    "Identidades globales y tablas acreditadas en ambos extremos; sin fallback fijo ni SQL del cliente.",
+    "Tx/conexión propietarias y prestadas al resolvedor; bloqueos de identidad/conjunto en orden estable; InnoDB comprobado antes de mutar.",
+    "Idempotencia y remplaza contrastados mediante SQL final, con preservación de otro hijo/familia.",
+    "Causa/secondary/cancelación/commit incierto preservados; no reintento automático.",
+    "Contratos/DI/claims/permisos/JSON global compatibles; DTOs internos aditivos.",
+    "Copiar-datos y referencias especiales no migrados; alcance separado de SCRUM-494.",
+    "Regresión y DOC/LEG contrastados con fuentes actuales y límites explícitos."
+  ],
+  "limits": [
+    "Sin cambios ni aprobación React, sin Docker.",
+    "CI/merges/entrega final/archivo/Jira todavía deben verificarse por el flujo nativo.",
+    "No se afirma cobertura de toda concurrencia posible, todos los motores o IIS."
+  ]
+}

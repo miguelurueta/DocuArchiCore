@@ -1,0 +1,62 @@
+{
+  "issueKey": "SCRUM-493",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum493-regresion-compartida.ps1",
+  "passed": 104,
+  "failed": 0,
+  "skipped": 0,
+  "attempts": [
+    {
+      "path": ".tmp/scrum493-regresion-compartida/maum__WORKFLOW_2026-11-17_09_48_11_net10.0.trx",
+      "sha256": "09f9ffbe030d852d30360dbd1f59dec1b73bcfedce6947f68521517eed817440",
+      "counters": {
+        "total": "104",
+        "executed": "104",
+        "passed": "103",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "path": ".tmp/scrum493-regresion-compartida/maum__WORKFLOW_2026-11-17_09_53_42_net10.0.trx",
+      "sha256": "f15c159c9b114ad448c18dff18b2daf64c34b29e5670a758af4be5788290d567",
+      "counters": {
+        "total": "104",
+        "executed": "104",
+        "passed": "104",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    }
+  ],
+  "architectureTestAdjustment": "El primer intento falló porque el control estático buscaba toda la transacción en un único archivo. Se inspeccionaron y agregaron los parciales reales, conservando los controles de propiedad/commit/rollback y exigiendo SERIALIZABLE. No se cambió producción para satisfacer la prueba.",
+  "scope": [
+    "Resolvedor compartido, contexto ajeno y composición",
+    "Identidad histórica/inactiva controlada, listado/detalle/selecciones de SCRUM-492",
+    "32 respuestas HTTP Production de lecturas y contrato/arquitectura de Consulta Previa"
+  ],
+  "limits": [
+    "No es E2E adicional sobre documentos históricos; las pruebas reales de acciones conservan su evidencia propia."
+  ]
+}

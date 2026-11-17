@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-493",
   "stage": "controlled_repository_real_mysql_owned_fixtures",
-  "startedAtUtc": "2026-11-17T13:55:33.855Z",
+  "startedAtUtc": "2026-11-17T14:26:06.018Z",
   "phase": "complete",
   "checks": [
     {
@@ -74,8 +74,8 @@
     "repos": [
       {
         "name": "DocuArchiCore",
-        "sha": "d7c4158fe4b4b971f510cb5b4ddea73bdd3ce604",
-        "digest": "ef86da1979b4580301d027cb4fbaa3b67a5a6c655ceb0151587eda86b2086476"
+        "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+        "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
       },
       {
         "name": "DocuArchi.Api",
@@ -104,8 +104,8 @@
       },
       {
         "name": "MiApp.Services",
-        "sha": "4ddb9b4f445c7707bf5ed5629a73d10f76c3129d",
-        "digest": "4c9f7fcfee331105eb9447799439fea9e7a781ccbcb5f2345d50e5781e11da14"
+        "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+        "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
       }
     ],
     "build": {
@@ -116,10 +116,10 @@
   "host": {
     "environment": "Production",
     "completeApi": true,
-    "ownedPid": 16968,
-    "baseUrl": "http://127.0.0.1:17074",
-    "logPrivatePath": ".tmp\\scrum493-live-1794923733855\\production-private.jsonl",
-    "assemblySha256": "2057b4c08cd3947a30011c1a97b34e25010ee1dff2eb274c1953b50965c83949"
+    "ownedPid": 33356,
+    "baseUrl": "http://127.0.0.1:62999",
+    "logPrivatePath": ".tmp\\scrum493-live-1794925566017\\production-private.jsonl",
+    "assemblySha256": "32d12f1e236b0c12c62dea0127ce32cd37dde7dd594c4437e70a41f5e87bcb82"
   },
   "auth": {
     "realLogin": true,
@@ -157,9 +157,9 @@
       "inProgress": 0,
       "pending": 0
     },
-    "rawTrxPrivatePath": ".tmp\\scrum493-live-1794923733855\\mysql-results\\maum__WORKFLOW_2026-11-17_08_56_07_net10.0.trx",
-    "rawTrxSha256": "763d9f4a6f01edb49f42d26bc60667b0512cafb132bf996fa87c8790d2739edb",
-    "testAssemblySha256": "7ee9240c75732464a3119ec7a334a49b0552eb575926c2a255deda302c702071"
+    "rawTrxPrivatePath": ".tmp\\scrum493-live-1794925566017\\mysql-results\\maum__WORKFLOW_2026-11-17_09_26_39_net10.0.trx",
+    "rawTrxSha256": "24ae26c24009b7342c21ab5baebc245d840eca2d9ba09fdeb4df24dcb03411bb",
+    "testAssemblySha256": "72dec671a0cfd65e0c08d979f7f9edddbe8f6d69a7568447312195888f53bed1"
   },
   "status": "passed",
   "ownedHostStopped": true,
@@ -168,7 +168,7 @@
   "allActionResponsesCorrelated": true,
   "outsideScopeAfterSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
   "outsideScopeUnchanged": true,
-  "finishedAtUtc": "2026-11-17T13:56:42.205Z",
+  "finishedAtUtc": "2026-11-17T14:27:13.294Z",
   "runnerSha256": "e44f1093ea4dfa65809a4dcde683e42f52dce8de7e55adbd911677cdb9668d89",
   "fixtureHelperSha256": "d6dc49c50e73675b8dabe1296dfe3754e02fe57f7c34fc22497d3ab474baff53"
 }

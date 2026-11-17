@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-493",
   "stage": "real_complete_production_api_owned_mysql_fixtures",
-  "startedAtUtc": "2026-11-17T13:04:02.690Z",
+  "startedAtUtc": "2026-11-17T14:40:52.241Z",
   "phase": "complete",
   "checks": [
     {
@@ -572,8 +572,8 @@
       "status": 200,
       "success": true,
       "confirmar": false,
-      "requestId": "0HNQ4LD2IO999:00000001",
-      "elapsedMs": 200,
+      "requestId": "0HNQ4N363MNC2:00000001",
+      "elapsedMs": 162,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -583,7 +583,7 @@
         "RequiereConfirmacion": true,
         "Total": 0
       },
-      "responseSha256": "e522cb62ad5f05e232fe0fbd90f72c76e5adab4e4bf57c541ee5076fd1dcd87a"
+      "responseSha256": "cc4c30d87069c161d8495de92dd812ad646459f0889cdc540a0e3eff50a30fe2"
     },
     {
       "case": "anexo_confirmado_entrante_a_saliente",
@@ -591,8 +591,8 @@
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99A:00000001",
-      "elapsedMs": 96,
+      "requestId": "0HNQ4N363MNC3:00000001",
+      "elapsedMs": 94,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -602,7 +602,7 @@
         "RequiereConfirmacion": false,
         "Total": 1
       },
-      "responseSha256": "cd416abd8978192286a84401373ba92f14a9323221cc45e122a87c8b4956e2d8"
+      "responseSha256": "26a5cc74ca8c86deda0919653a8c3afde85904e9d43dde6ed1baba69754f9834"
     },
     {
       "case": "anexo_repetido_idempotente",
@@ -610,8 +610,8 @@
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99B:00000001",
-      "elapsedMs": 72,
+      "requestId": "0HNQ4N363MNC4:00000001",
+      "elapsedMs": 66,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -621,7 +621,7 @@
         "RequiereConfirmacion": false,
         "Total": 1
       },
-      "responseSha256": "11c046f4b01dee29e864f6b85b578c13eb48fc0bec5c4b4703eaa2ccd94f2fe1"
+      "responseSha256": "267776b79343429ca693f46195c01fcf96148ecc0b6870555d119e884686b3da"
     },
     {
       "case": "anexo_confirmado_saliente_a_entrante_remplaza",
@@ -629,8 +629,8 @@
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99C:00000001",
-      "elapsedMs": 55,
+      "requestId": "0HNQ4N363MNC5:00000001",
+      "elapsedMs": 52,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -640,7 +640,7 @@
         "RequiereConfirmacion": false,
         "Total": 1
       },
-      "responseSha256": "abfa013d708924dcd17b64a0f12ffffbb6915853abc6ee4abcf2844a5d749d1c"
+      "responseSha256": "2637acc261d9b0f0d2e8a16056baaf452d9a0ccd2661b69bb966ca42dcc2f864"
     },
     {
       "case": "anexo_origen_sin_expediente",
@@ -648,8 +648,8 @@
       "status": 409,
       "success": false,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99D:00000001",
-      "elapsedMs": 47,
+      "requestId": "0HNQ4N363MNC6:00000001",
+      "elapsedMs": 44,
       "technicalCode": "VALIDACION_CONSULTA_PREVIA_RELACION_EXPEDIENTE_NO_EXISTE",
       "technicalStage": "validation",
       "errorCodes": [
@@ -661,7 +661,7 @@
         "RequiereConfirmacion": null,
         "Total": null
       },
-      "responseSha256": "4cc60b2d1a337d33ea44be7ef3346e2139578ce5a2f745335d30fefd9424b007"
+      "responseSha256": "3d646e8ec0e2bc5c6304ebf87f88882e90d50dc8133431c5d9afa45b85176cb7"
     },
     {
       "case": "anexo_sin_token",
@@ -670,7 +670,7 @@
       "success": null,
       "confirmar": true,
       "requestId": null,
-      "elapsedMs": 3,
+      "elapsedMs": 4,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -688,8 +688,8 @@
       "status": 200,
       "success": true,
       "confirmar": false,
-      "requestId": "0HNQ4LD2IO99F:00000001",
-      "elapsedMs": 77,
+      "requestId": "0HNQ4N363MNC8:00000001",
+      "elapsedMs": 62,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -699,7 +699,7 @@
         "RequiereConfirmacion": null,
         "Total": 0
       },
-      "responseSha256": "d620a96e9229ba7b6b2fcec7664a32ffca4e8c5fde60917770c16cd4e9e1b2f9"
+      "responseSha256": "f182472943621440f54c94f30deb5516a52392b2a9afb3aeeb37695360cfebc5"
     },
     {
       "case": "relacion_agrega",
@@ -707,8 +707,8 @@
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99G:00000001",
-      "elapsedMs": 55,
+      "requestId": "0HNQ4N363MNC9:00000001",
+      "elapsedMs": 53,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -718,7 +718,7 @@
         "RequiereConfirmacion": null,
         "Total": 1
       },
-      "responseSha256": "e14615cfbfc306583eb42e1e314ca3212ff1e5bcdc3f237d407ed756ac5f1bc6"
+      "responseSha256": "37f93d75bde06c13ade6b07cca7010a04ad75edf7d3a5e97537e704482ac698e"
     },
     {
       "case": "relacion_agrega_duplicada",
@@ -726,121 +726,7 @@
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99H:00000001",
-      "elapsedMs": 47,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": false,
-        "DuplicadoEvitado": true,
-        "RequiereConfirmacion": null,
-        "Total": 1
-      },
-      "responseSha256": "789533fb81e887154518e7a37f00d422344e0c5d1462c62c68ab6cb05d411169"
-    },
-    {
-      "case": "relacion_concurrente_2",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99J:00000001",
-      "elapsedMs": 57,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": true,
-        "DuplicadoEvitado": false,
-        "RequiereConfirmacion": null,
-        "Total": 1
-      },
-      "responseSha256": "59f141c69c3fde7f834950ed707472ed25749d173c387335368635d649449529"
-    },
-    {
-      "case": "relacion_concurrente_1",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99I:00000001",
-      "elapsedMs": 75,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": false,
-        "DuplicadoEvitado": true,
-        "RequiereConfirmacion": null,
-        "Total": 1
-      },
-      "responseSha256": "1b0f50d0af9063ddaf96566422ef726a60cd9827cf39495e2a1ffbed288ef27a"
-    },
-    {
-      "case": "relacion_segundo_padre",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99K:00000001",
-      "elapsedMs": 96,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": true,
-        "DuplicadoEvitado": false,
-        "RequiereConfirmacion": null,
-        "Total": 2
-      },
-      "responseSha256": "08d310de9e73465bcf713aab22baf8da0f37c4e226ad7a3e75b91cab262b4718"
-    },
-    {
-      "case": "relacion_remplaza_multiples",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99L:00000001",
-      "elapsedMs": 49,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": true,
-        "DuplicadoEvitado": false,
-        "RequiereConfirmacion": null,
-        "Total": 1
-      },
-      "responseSha256": "92411e42d7797489265776291a284ac6d00633ff0f387ea7465505b8b43587b3"
-    },
-    {
-      "case": "relacion_tipo_antecedente",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99M:00000001",
-      "elapsedMs": 45,
-      "technicalCode": null,
-      "technicalStage": null,
-      "errorCodes": [],
-      "dataFlags": {
-        "Aplicado": false,
-        "DuplicadoEvitado": true,
-        "RequiereConfirmacion": null,
-        "Total": 1
-      },
-      "responseSha256": "dd817bb3807e12def3e0b81105f3618c521324c918761f8452c186bc9c46aad4"
-    },
-    {
-      "case": "relacion_tipo_otro",
-      "route": "/api/radicacion/consulta-previa/relacionar",
-      "status": 200,
-      "success": true,
-      "confirmar": true,
-      "requestId": "0HNQ4LD2IO99N:00000001",
+      "requestId": "0HNQ4N363MNCA:00000001",
       "elapsedMs": 43,
       "technicalCode": null,
       "technicalStage": null,
@@ -851,16 +737,16 @@
         "RequiereConfirmacion": null,
         "Total": 1
       },
-      "responseSha256": "14f14d977ddc405e04da0f2ce7577337b8e4a99febc5a7aefade498c168943f7"
+      "responseSha256": "ee4fd30a7d924e1d69e4a2c7600c0cf993d899ae887c128a64b42a7efb439227"
     },
     {
-      "case": "relacion_respuesta",
+      "case": "relacion_concurrente_2",
       "route": "/api/radicacion/consulta-previa/relacionar",
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99O:00000001",
-      "elapsedMs": 47,
+      "requestId": "0HNQ4N363MNCC:00000001",
+      "elapsedMs": 50,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -870,16 +756,16 @@
         "RequiereConfirmacion": null,
         "Total": 1
       },
-      "responseSha256": "28bebe3839c3f49622fe97f9d76497cc8e047e397f938fe3d90d91c6b8ff4eb4"
+      "responseSha256": "2b97a8d0ad69bf7cbeebb1a38fe6fe8a8db75c63d946e458bef2986f59cb65e3"
     },
     {
-      "case": "relacion_respuesta_duplicada",
+      "case": "relacion_concurrente_1",
       "route": "/api/radicacion/consulta-previa/relacionar",
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99P:00000001",
-      "elapsedMs": 40,
+      "requestId": "0HNQ4N363MNCB:00000001",
+      "elapsedMs": 66,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -889,16 +775,35 @@
         "RequiereConfirmacion": null,
         "Total": 1
       },
-      "responseSha256": "6dd45e061b48cea6e903d890cfbd977876765b3c48c281e53e97d229f3b73cca"
+      "responseSha256": "628f2fd751ef55454b0ac3785c8a22182c7b652089ccf732974695303ea0ca4e"
     },
     {
-      "case": "relacion_respuesta_remplaza",
+      "case": "relacion_segundo_padre",
       "route": "/api/radicacion/consulta-previa/relacionar",
       "status": 200,
       "success": true,
       "confirmar": true,
-      "requestId": "0HNQ4LD2IO99Q:00000001",
-      "elapsedMs": 45,
+      "requestId": "0HNQ4N363MNCD:00000001",
+      "elapsedMs": 43,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": true,
+        "DuplicadoEvitado": false,
+        "RequiereConfirmacion": null,
+        "Total": 2
+      },
+      "responseSha256": "98b174e3baeb22d2ac08af58f564b77d5ed2edfb0739cb240401e1cbfd747993"
+    },
+    {
+      "case": "relacion_remplaza_multiples",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCE:00000001",
+      "elapsedMs": 46,
       "technicalCode": null,
       "technicalStage": null,
       "errorCodes": [],
@@ -908,7 +813,102 @@
         "RequiereConfirmacion": null,
         "Total": 1
       },
-      "responseSha256": "4ce27d3cfc2aaf05903a40bdabb3b7b66210a04a981a78483d837f061f7055e7"
+      "responseSha256": "9982c40f2ed3c5be42ca216613b41ac250fdb96a312c7c2dea9dfe56a9c6e5fd"
+    },
+    {
+      "case": "relacion_tipo_antecedente",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCF:00000001",
+      "elapsedMs": 42,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": false,
+        "DuplicadoEvitado": true,
+        "RequiereConfirmacion": null,
+        "Total": 1
+      },
+      "responseSha256": "2c4b0fa6559296694b012e0457e904aaef7fbf0524492ee86e0a9891f2c6b411"
+    },
+    {
+      "case": "relacion_tipo_otro",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCG:00000001",
+      "elapsedMs": 42,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": false,
+        "DuplicadoEvitado": true,
+        "RequiereConfirmacion": null,
+        "Total": 1
+      },
+      "responseSha256": "856dfedcec77667f714a8503c8c0a8ad740c617ce391629b058f57676cc088be"
+    },
+    {
+      "case": "relacion_respuesta",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCH:00000001",
+      "elapsedMs": 44,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": true,
+        "DuplicadoEvitado": false,
+        "RequiereConfirmacion": null,
+        "Total": 1
+      },
+      "responseSha256": "d8f2008d6e57b700dab49e6e5f49bb1359edbefd206dc9af4f97c7cb264f02cb"
+    },
+    {
+      "case": "relacion_respuesta_duplicada",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCI:00000001",
+      "elapsedMs": 44,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": false,
+        "DuplicadoEvitado": true,
+        "RequiereConfirmacion": null,
+        "Total": 1
+      },
+      "responseSha256": "1e569784959d10cfd4f18ed67a8a440403389dfa8728299c3773884c048c6039"
+    },
+    {
+      "case": "relacion_respuesta_remplaza",
+      "route": "/api/radicacion/consulta-previa/relacionar",
+      "status": 200,
+      "success": true,
+      "confirmar": true,
+      "requestId": "0HNQ4N363MNCJ:00000001",
+      "elapsedMs": 43,
+      "technicalCode": null,
+      "technicalStage": null,
+      "errorCodes": [],
+      "dataFlags": {
+        "Aplicado": true,
+        "DuplicadoEvitado": false,
+        "RequiereConfirmacion": null,
+        "Total": 1
+      },
+      "responseSha256": "d333364d81d46262a23aefcbae2dccac6602ec2c8d6433365d024b72d411b0db"
     }
   ],
   "sqlOracles": [
@@ -928,84 +928,84 @@
     },
     {
       "case": "anexo_after",
-      "sha256": "da303a6612347eae573a2f4af173f6956a2cc1d13175c293564599795651d096",
+      "sha256": "2e438c4460e3e3d5caf8802a6db16c6b550f8b67c02d5fe46b84e944254d015a",
       "documentRows": 6,
       "expedienteLinks": 1,
       "relations": 0
     },
     {
       "case": "anexo_repeated_after",
-      "sha256": "da303a6612347eae573a2f4af173f6956a2cc1d13175c293564599795651d096",
+      "sha256": "2e438c4460e3e3d5caf8802a6db16c6b550f8b67c02d5fe46b84e944254d015a",
       "documentRows": 6,
       "expedienteLinks": 1,
       "relations": 0
     },
     {
       "case": "reverse_anexo_after",
-      "sha256": "9841224f028eb66f3f0281dad2d6712b388ac8d4cb2bc6ec761a2bdec91044c3",
+      "sha256": "fef0240d7bfbe43a74c3ecd0dd2c9523b64792cc8922e8bdf0ae12bed3906bc5",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 0
     },
     {
       "case": "missing_file_after",
-      "sha256": "9841224f028eb66f3f0281dad2d6712b388ac8d4cb2bc6ec761a2bdec91044c3",
+      "sha256": "fef0240d7bfbe43a74c3ecd0dd2c9523b64792cc8922e8bdf0ae12bed3906bc5",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 0
     },
     {
       "case": "unauthorized_after",
-      "sha256": "9841224f028eb66f3f0281dad2d6712b388ac8d4cb2bc6ec761a2bdec91044c3",
+      "sha256": "fef0240d7bfbe43a74c3ecd0dd2c9523b64792cc8922e8bdf0ae12bed3906bc5",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 0
     },
     {
       "case": "relation_preview_after",
-      "sha256": "9841224f028eb66f3f0281dad2d6712b388ac8d4cb2bc6ec761a2bdec91044c3",
+      "sha256": "fef0240d7bfbe43a74c3ecd0dd2c9523b64792cc8922e8bdf0ae12bed3906bc5",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 0
     },
     {
       "case": "relation_add_after",
-      "sha256": "1ad53b34ff02863939c9f753db7d9551f63d4f5c78fcef77b6d477b237e7f6dd",
+      "sha256": "db37d49ab650c814455335a1b8ad379b0c36967d350e3894bf09cdacffb954e5",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 1
     },
     {
       "case": "concurrent_after",
-      "sha256": "1dcca09270209902a6e2734b5a54182e5b8e99fabcd246155db2f97f395c6fb9",
+      "sha256": "c5458c6729f00cc21d6c5325d20a0e2721f29429d1c4fdb164138c4ec1f18af1",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 2
     },
     {
       "case": "second_parent_after",
-      "sha256": "737af9c75a594e51a6cfdab7693121eda1c977f2ed5214a5509cdd8655a510eb",
+      "sha256": "51d22bb3a1bd57a9ca5cda588d7e0c4695bce40e66f0b42429af7670dac59720",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 3
     },
     {
       "case": "replace_multiple_after",
-      "sha256": "3231e58dad92e2dbefaa8c7673832679b2413dc5d7ab562dea6ed0fe5ccb25e5",
+      "sha256": "261ed2cd780ef12d3e1da35d8aa65cf083471105b9131e8700738b26c681f9df",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 2
     },
     {
       "case": "response_family_after",
-      "sha256": "bed7950263fadacb343e293efdb8b7eeeca94617c5fd64e01d4cecc13d5e6314",
+      "sha256": "e4df7533e8c718e74bb3d0f13ae7db2748b223130b96b7c71d6f288aa4cf1606",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 3
     },
     {
       "case": "response_replace_after",
-      "sha256": "5beb02c725c77309389dde9f6202db9854e88e46e5d273b4b9e5810c4ed9edc3",
+      "sha256": "4fdbcf86977554c9f1ed4cd7717d68fb24130b8b61585c5aeab32e09c2d74af7",
       "documentRows": 6,
       "expedienteLinks": 2,
       "relations": 3
@@ -1030,8 +1030,8 @@
     "repos": [
       {
         "name": "DocuArchiCore",
-        "sha": "c0f22076264cd7d140b1e817c5fb5853deb4f287",
-        "digest": "2ae10832d82c0b7d7ceaf1ae3d9bf90bfca5c13cfd9393977d6d0324ea9d9558"
+        "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+        "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
       },
       {
         "name": "DocuArchi.Api",
@@ -1060,8 +1060,8 @@
       },
       {
         "name": "MiApp.Services",
-        "sha": "1568c3e65d2167a8de0feaa3ef42f46991f52be7",
-        "digest": "9b9a94e43c25aa73e400429cf8a350bf73bb79f8d22fc1a734eedece86fe51f6"
+        "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+        "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
       }
     ],
     "build": {
@@ -1072,10 +1072,10 @@
   "host": {
     "environment": "Production",
     "completeApi": true,
-    "ownedPid": 24748,
-    "baseUrl": "http://127.0.0.1:12904",
-    "logPrivatePath": ".tmp\\scrum493-live-1794920642690\\production-private.jsonl",
-    "assemblySha256": "1c8010efccb7176e5cb07f2abee8645d1266be0ceabe7739b0f88557f616cbd3"
+    "ownedPid": 34820,
+    "baseUrl": "http://127.0.0.1:7973",
+    "logPrivatePath": ".tmp\\scrum493-live-1794926452241\\production-private.jsonl",
+    "assemblySha256": "32d12f1e236b0c12c62dea0127ce32cd37dde7dd594c4437e70a41f5e87bcb82"
   },
   "auth": {
     "realLogin": true,
@@ -1097,16 +1097,16 @@
   "ownedPortClosed": true,
   "correlatedEvents": [
     {
-      "RequestId": "0HNQ4LD2IO999:00000001",
+      "RequestId": "0HNQ4N363MNC2:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 107,
+      "DurationMs": 88,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99A:00000001",
+      "RequestId": "0HNQ4N363MNC3:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
@@ -1115,52 +1115,88 @@
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99B:00000001",
+      "RequestId": "0HNQ4N363MNC4:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 51,
+      "DurationMs": 46,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99C:00000001",
+      "RequestId": "0HNQ4N363MNC5:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 50,
+      "DurationMs": 47,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99D:00000001",
+      "RequestId": "0HNQ4N363MNC6:00000001",
       "Stage": "validation",
       "Operation": "consulta-previa.anexar-expediente",
       "ErrorCode": "CONSULTA_PREVIA_RELACION_EXPEDIENTE_NO_EXISTE",
       "MetaStatus": "CONSULTA_PREVIA_RELACION_EXPEDIENTE_NO_EXISTE",
-      "DurationMs": 37,
+      "DurationMs": 34,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99F:00000001",
+      "RequestId": "0HNQ4N363MNC8:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 53,
+      "DurationMs": 45,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99G:00000001",
+      "RequestId": "0HNQ4N363MNC9:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 49,
+      "DurationMs": 48,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99H:00000001",
+      "RequestId": "0HNQ4N363MNCA:00000001",
+      "Stage": "complete",
+      "Operation": "consulta-previa.accion",
+      "ErrorCode": null,
+      "MetaStatus": "ok",
+      "DurationMs": 38,
+      "UsuarioId": 141
+    },
+    {
+      "RequestId": "0HNQ4N363MNCC:00000001",
+      "Stage": "complete",
+      "Operation": "consulta-previa.accion",
+      "ErrorCode": null,
+      "MetaStatus": "ok",
+      "DurationMs": 45,
+      "UsuarioId": 141
+    },
+    {
+      "RequestId": "0HNQ4N363MNCB:00000001",
+      "Stage": "complete",
+      "Operation": "consulta-previa.accion",
+      "ErrorCode": null,
+      "MetaStatus": "ok",
+      "DurationMs": 60,
+      "UsuarioId": 141
+    },
+    {
+      "RequestId": "0HNQ4N363MNCD:00000001",
+      "Stage": "complete",
+      "Operation": "consulta-previa.accion",
+      "ErrorCode": null,
+      "MetaStatus": "ok",
+      "DurationMs": 39,
+      "UsuarioId": 141
+    },
+    {
+      "RequestId": "0HNQ4N363MNCE:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
@@ -1169,43 +1205,34 @@
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99J:00000001",
+      "RequestId": "0HNQ4N363MNCF:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 52,
+      "DurationMs": 38,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99I:00000001",
+      "RequestId": "0HNQ4N363MNCG:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 70,
+      "DurationMs": 38,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99K:00000001",
+      "RequestId": "0HNQ4N363MNCH:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
       "MetaStatus": "ok",
-      "DurationMs": 89,
+      "DurationMs": 41,
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99L:00000001",
-      "Stage": "complete",
-      "Operation": "consulta-previa.accion",
-      "ErrorCode": null,
-      "MetaStatus": "ok",
-      "DurationMs": 44,
-      "UsuarioId": 141
-    },
-    {
-      "RequestId": "0HNQ4LD2IO99M:00000001",
+      "RequestId": "0HNQ4N363MNCI:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
@@ -1214,34 +1241,7 @@
       "UsuarioId": 141
     },
     {
-      "RequestId": "0HNQ4LD2IO99N:00000001",
-      "Stage": "complete",
-      "Operation": "consulta-previa.accion",
-      "ErrorCode": null,
-      "MetaStatus": "ok",
-      "DurationMs": 39,
-      "UsuarioId": 141
-    },
-    {
-      "RequestId": "0HNQ4LD2IO99O:00000001",
-      "Stage": "complete",
-      "Operation": "consulta-previa.accion",
-      "ErrorCode": null,
-      "MetaStatus": "ok",
-      "DurationMs": 44,
-      "UsuarioId": 141
-    },
-    {
-      "RequestId": "0HNQ4LD2IO99P:00000001",
-      "Stage": "complete",
-      "Operation": "consulta-previa.accion",
-      "ErrorCode": null,
-      "MetaStatus": "ok",
-      "DurationMs": 36,
-      "UsuarioId": 141
-    },
-    {
-      "RequestId": "0HNQ4LD2IO99Q:00000001",
+      "RequestId": "0HNQ4N363MNCJ:00000001",
       "Stage": "complete",
       "Operation": "consulta-previa.accion",
       "ErrorCode": null,
@@ -1253,7 +1253,7 @@
   "allActionResponsesCorrelated": true,
   "outsideScopeAfterSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
   "outsideScopeUnchanged": true,
-  "finishedAtUtc": "2026-11-17T13:07:27.011Z",
-  "runnerSha256": "8777a3a53f05ef793e28e9c429447fe8063cee4c1f924c1b8da9763b91e14f2c",
+  "finishedAtUtc": "2026-11-17T14:44:16.594Z",
+  "runnerSha256": "e44f1093ea4dfa65809a4dcde683e42f52dce8de7e55adbd911677cdb9668d89",
   "fixtureHelperSha256": "d6dc49c50e73675b8dabe1296dfe3754e02fe57f7c34fc22497d3ab474baff53"
 }
