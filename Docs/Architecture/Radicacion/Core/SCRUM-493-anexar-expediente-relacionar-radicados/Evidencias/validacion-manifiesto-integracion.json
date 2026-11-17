@@ -1,0 +1,26 @@
+{
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "Tools/jira-open/multirepo-manifest.ps1",
+    "-Command",
+    "validate",
+    "-ManifestPath",
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/build-manifest.json",
+    "-Output",
+    "json"
+  ],
+  "result": {
+    "status": "PASS",
+    "command": "validate",
+    "manifestPath": "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/build-manifest.json",
+    "repositoryCount": 7,
+    "coordinatorSha": "5e819acc78d8108aa94bd10de4ae97fd27b21d8a",
+    "manifestDigest": "sha256:2b5dbb39626d7338af483eaaf0a26fdaa5988b26e45cfc46043363661bcd180f",
+    "remoteVerification": false
+  },
+  "limits": "Contrato local, no CI remoto nuevo."
+}
