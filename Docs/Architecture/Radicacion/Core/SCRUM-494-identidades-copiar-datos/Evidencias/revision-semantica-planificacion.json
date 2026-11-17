@@ -1,0 +1,46 @@
+{
+  "issueKey": "SCRUM-494",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-17T20:24:22.621706+00:00",
+  "status": "planning_only",
+  "checks": [
+    "Los IDs físicos del origen se distinguen de las claves lógicas aceptadas por React.",
+    "La restricción existente de tipos compatibles y los DTO públicos se conservan.",
+    "La inversión del escritor entrante no se extiende por inferencia a saliente o históricos.",
+    "Una referencia no acreditada produce sugerencia; una lectura técnicamente fallida conserva error y causa.",
+    "El oráculo histórico defectuoso debe corregirse antes de aceptar resultados reales.",
+    "Las pruebas usan API, login real y MySQL local; los fixtures requieren alcance propio.",
+    "El puente del consumidor se distingue de E2E visual y no autoriza modificar React.",
+    "Las revisiones DOC, LEG y ERR de implementación permanecen pendientes.",
+    "La composición y dependencias Models, Repository, Services, API y Core coinciden con el estado."
+  ],
+  "sourceHashes": [
+    {
+      "path": "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/proposal.md",
+      "sha256": "46f27f3794dbee3d48bf2998121b3ce5deb32ec2176a6948294bf35997f760b9"
+    },
+    {
+      "path": "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/design.md",
+      "sha256": "c898bc263a2f54d3895b591fa7831b5f53c4496cb167c37558f8ac809f737efb"
+    },
+    {
+      "path": "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/tasks.md",
+      "sha256": "9cdf714a5de7f8db17d61c45824959c9ea7399025ecbe3671bff50158b2e4d3c"
+    },
+    {
+      "path": "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/specs/jira-scrum-391/spec.md",
+      "sha256": "fc3cced9fd2b7ec7baa8ef18191677a3f0a5aa39a6fd0ebbb0f3fb9538d527a0"
+    },
+    {
+      "path": "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/specs/jira-scrum-494/spec.md",
+      "sha256": "0d398c1c14ca6f4a07ad2d35b2df5f4003dc6bba18ad2f657797c76a555c2505"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Traspaso-Implementacion.md",
+      "sha256": "59df3427fb7a70b634aba888007ac3bf2e396ff035fea754ae12caabcbf24183"
+    }
+  ],
+  "implementationAccepted": false,
+  "realE2EExecuted": false,
+  "remainingTasks": 38
+}

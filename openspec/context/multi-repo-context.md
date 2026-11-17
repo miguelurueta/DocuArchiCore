@@ -1,6 +1,6 @@
 # Multi-Repo Context
 
-- Generated: 2026-11-13T23:23:47.043462+00:00
+- Generated: 2026-11-17T20:07:33.656699+00:00
 - OpenSpec root: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\openspec
 - Scan root: D:\imagenesda\GestorDocumental\DocuArchiCore
 - Source: openspec/context/repo-catalog.json; Git de cada checkout primario.
@@ -12,42 +12,42 @@
 ### DocuArchiCore
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore
-- Branch: scrum-492-prompt-be-02-correcci-n-de-consultas-de
-- Last commit: 965fc83b87c2857fa96714e6effdee6675e95b44
-- origin/main: 5893778d40b8b7c0a5c5ac0ef5ff2d47d18d0bfe
+- Branch: scrum-494-prompt-be-04-correcci-n-de-identidades-a
+- Last commit: 6b17b8082cbd1599297e54478691e2cfdcacdddd
+- origin/main: d360423ff7861ad3af2d8e661622a92724883ff0
 - Remote: https://github.com/miguelurueta/DocuArchiCore.git
 - Working tree: limpio
 - Build artifacts:
   - DocuArchiCore.csproj
   - DocuArchiCore.sln
   - Tools/MySqlToSqlServerMigration/MySqlToSqlServerMigration.csproj
+  - Tools/documentation-tests/package.json
   - Tools/documentation-tests/source-contract/SourceContract.csproj
   - Tools/e2e-agent/Scrum496.BarreraMySql/Scrum496.BarreraMySql.csproj
   - Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj
   - Tools/e2e-agent/helpers/Scrum428FixtureToken/Scrum428FixtureToken.csproj
+  - Tools/e2e-agent/package.json
+  - Tools/iis-deploy/package.json
   - Tools/jira-open/code-readability/CodeReadability.csproj
+  - Tools/jira-open/package.json
   - tests/EmailRepository.Tests/EmailRepository.Tests.csproj
   - tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj
   - tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj
   - tests/WorkflowRealFaultHost/WorkflowRealFaultHost.csproj
-  - package.json: Tools/documentation-tests/package.json
-  - package.json: Tools/e2e-agent/package.json
-  - package.json: Tools/iis-deploy/package.json
-  - package.json: Tools/jira-open/package.json
-  - package.json: wwwroot/MDBLibrary/package.json
+  - wwwroot/MDBLibrary/package.json
 
 ### DocuArchi.Api
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchi.Api
 - Branch: main
-- Last commit: d65dd09c4115fb076ade777ebe71a2e915445843
-- origin/main: d65dd09c4115fb076ade777ebe71a2e915445843
+- Last commit: e589ba72f6663281881ed4cb3364df1a76870f0e
+- origin/main: e589ba72f6663281881ed4cb3364df1a76870f0e
 - Remote: https://github.com/miguelurueta/DocuArchi.Api.git
-- Working tree: con modificaciones locales
+- Working tree: M DocuArchi.Api.csproj.user;  M appsettings.Development.json
 - Build artifacts:
   - DocuArchi.Api.csproj
+  - Tools/jira-open/package.json
   - tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj
-  - package.json: Tools/jira-open/package.json
 
 ### DocuArchiCore.Abstractions
 
@@ -56,7 +56,7 @@
 - Last commit: d3208150e16bdebeeddbbb50b018fedd77f0fd65
 - origin/main: d3208150e16bdebeeddbbb50b018fedd77f0fd65
 - Remote: https://github.com/miguelurueta/DocuArchiCore.Abstractions.git
-- Working tree: con modificaciones locales
+- Working tree: ?? packages.lock.json
 - Build artifacts:
   - DocuArchiCore.Abstractions.csproj
 
@@ -70,92 +70,43 @@
 - Working tree: limpio
 - Build artifacts:
   - MiApp.DTOs.csproj
+  - Tools/jira-open/package.json
   - tests/MiApp.DTOs.Tests/MiApp.DTOs.Tests.csproj
-  - package.json: Tools/jira-open/package.json
 
 ### MiApp.Models
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Models
 - Branch: main
-- Last commit: 1a80d27c5557cd86835118de50b6664bae217c2f
-- origin/main: 1a80d27c5557cd86835118de50b6664bae217c2f
+- Last commit: 79ad2e7881096a7bfd5c66bb69c649f88515ecf7
+- origin/main: 79ad2e7881096a7bfd5c66bb69c649f88515ecf7
 - Remote: https://github.com/miguelurueta/MiApp.Models.git
 - Working tree: limpio
 - Build artifacts:
   - MiApp.Models.csproj
-  - package.json: Tools/jira-open/package.json
+  - Tools/jira-open/package.json
 
 ### MiApp.Repository
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Repository
 - Branch: main
-- Last commit: 911bf0769b699fc77e233fdc1047ac3f704e4068
-- origin/main: 911bf0769b699fc77e233fdc1047ac3f704e4068
+- Last commit: 36adefc4653592f450823a9088c26449394ab003
+- origin/main: 36adefc4653592f450823a9088c26449394ab003
 - Remote: https://github.com/miguelurueta/MiApp.Repository.git
 - Working tree: limpio
 - Build artifacts:
   - MiApp.Repository.csproj
+  - Tools/jira-open/package.json
   - tests/MiApp.Repository.Tests/MiApp.Repository.Tests.csproj
-  - package.json: Tools/jira-open/package.json
 
 ### MiApp.Services
 
 - Path: D:\imagenesda\GestorDocumental\DocuArchiCore\MiApp.Services
 - Branch: main
-- Last commit: 7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc
-- origin/main: 7bbae5d87c6f07a1429c6ae7f8a040ebd29620cc
+- Last commit: 2f5cae619a982ec347a2f9cc642d664bb54d2641
+- origin/main: 2f5cae619a982ec347a2f9cc642d664bb54d2641
 - Remote: https://github.com/miguelurueta/MiApp.Services.git
 - Working tree: limpio
 - Build artifacts:
   - MiApp.Services.csproj
+  - Tools/jira-open/package.json
   - tests/MiApp.Services.Tests/MiApp.Services.Tests.csproj
-  - package.json: Tools/jira-open/package.json
-
-### DocuArchiCore.Web
-
-- Path: D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore.Web
-- Estado: checkout no disponible; no se materializó por esta inspección.
-
-## Cross-Repo Project References
-
-- DocuArchiCore/DocuArchiCore.csproj:55: <ProjectReference Include="$(SatelliteRoot)\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- DocuArchiCore/DocuArchiCore.csproj:56: <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
-- DocuArchiCore/DocuArchiCore.csproj:57: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
-- DocuArchiCore/DocuArchiCore.csproj:58: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
-- DocuArchiCore/DocuArchiCore.csproj:59: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
-- DocuArchiCore/Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj:10: <ProjectReference Include="../../../../MiApp.Services/MiApp.Services.csproj" />
-- DocuArchiCore/Tools/e2e-agent/helpers/Scrum428FixtureToken/Scrum428FixtureToken.csproj:3: <ItemGroup><FrameworkReference Include="Microsoft.AspNetCore.App" /><ProjectReference Include="../../../../../MiApp.Services/MiApp.Services.csproj" /></ItemGroup>
-- DocuArchiCore/tests/EmailRepository.Tests/EmailRepository.Tests.csproj:19: <ProjectReference Include="$(SatelliteRoot)/MiApp.Repository/MiApp.Repository.csproj" />
-- DocuArchiCore/tests/EmailRepository.Tests/EmailRepository.Tests.csproj:20: <ProjectReference Include="$(SatelliteRoot)/MiApp.Services/MiApp.Services.csproj" />
-- DocuArchiCore/tests/PlantillaPredeterminadaDireccion.Tests/PlantillaPredeterminadaDireccion.Tests.csproj:21: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:34: <ProjectReference Include="..\..\DocuArchiCore.csproj" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:35: <ProjectReference Include="$(SatelliteRoot)\DocuArchi.Api\DocuArchi.Api.csproj" Aliases="global,DocuArchiApi" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:36: <ProjectReference Include="$(SatelliteRoot)\MiApp.Repository\MiApp.Repository.csproj" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:37: <ProjectReference Include="$(SatelliteRoot)\MiApp.Services\MiApp.Services.csproj" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:38: <ProjectReference Include="$(SatelliteRoot)\MiApp.DTOs\MiApp.DTOs.csproj" />
-- DocuArchiCore/tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj:39: <ProjectReference Include="$(SatelliteRoot)\MiApp.Models\MiApp.Models.csproj" />
-- DocuArchiCore/tests/WorkflowRealFaultHost/WorkflowRealFaultHost.csproj:9: <ProjectReference Include="../../../DocuArchi.Api/DocuArchi.Api.csproj" Aliases="DocuArchiApi" />
-- DocuArchiCore/tests/WorkflowRealFaultHost/WorkflowRealFaultHost.csproj:10: <ProjectReference Include="../../../MiApp.Repository/MiApp.Repository.csproj" />
-- DocuArchi.Api/DocuArchi.Api.csproj:19: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- DocuArchi.Api/DocuArchi.Api.csproj:20: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- DocuArchi.Api/DocuArchi.Api.csproj:21: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- DocuArchi.Api/DocuArchi.Api.csproj:22: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
-- DocuArchi.Api/DocuArchi.Api.csproj:23: <ProjectReference Include="..\MiApp.Services\MiApp.Services.csproj" />
-- DocuArchi.Api/tests/DocuArchi.Api.Tests/DocuArchi.Api.Tests.csproj:18: <ProjectReference Include="..\..\DocuArchi.Api.csproj" />
-- MiApp.DTOs/tests/MiApp.DTOs.Tests/MiApp.DTOs.Tests.csproj:20: <ProjectReference Include="..\..\MiApp.DTOs.csproj" />
-- MiApp.Models/MiApp.Models.csproj:10: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- MiApp.Repository/MiApp.Repository.csproj:19: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- MiApp.Repository/MiApp.Repository.csproj:20: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- MiApp.Repository/MiApp.Repository.csproj:21: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- MiApp.Repository/tests/MiApp.Repository.Tests/MiApp.Repository.Tests.csproj:21: <ProjectReference Include="..\..\MiApp.Repository.csproj" />
-- MiApp.Services/MiApp.Services.csproj:38: <ProjectReference Include="..\DocuArchiCore.Abstractions\DocuArchiCore.Abstractions.csproj" />
-- MiApp.Services/MiApp.Services.csproj:39: <ProjectReference Include="..\MiApp.DTOs\MiApp.DTOs.csproj" />
-- MiApp.Services/MiApp.Services.csproj:40: <ProjectReference Include="..\MiApp.Models\MiApp.Models.csproj" />
-- MiApp.Services/MiApp.Services.csproj:41: <ProjectReference Include="..\MiApp.Repository\MiApp.Repository.csproj" />
-- MiApp.Services/tests/MiApp.Services.Tests/MiApp.Services.Tests.csproj:17: <ProjectReference Include="..\..\MiApp.Services.csproj" />
-
-## Suggested OpenSpec Usage
-
-- Reference this file from proposal and design docs for cross-repo changes.
-- Regenerate before each relevant cross-repo change. This inventory does not certify runtime behavior.
-- Se incluyen únicamente proyectos versionados del catálogo; no se recorren directorios de build ni temporales.

@@ -1,0 +1,177 @@
+{
+  "issueKey": "SCRUM-494",
+  "recordedAtUtc": "2026-11-17T20:07:33.656699+00:00",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "sha": "6b17b8082cbd1599297e54478691e2cfdcacdddd",
+      "branch": "scrum-494-prompt-be-04-correcci-n-de-identidades-a",
+      "originMain": "d360423ff7861ad3af2d8e661622a92724883ff0",
+      "dirtyPaths": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "sha": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "branch": "main",
+      "originMain": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "dirtyPaths": [
+        "M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ]
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "originMain": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "dirtyPaths": [
+        "?? packages.lock.json"
+      ]
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "originMain": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "dirtyPaths": []
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "sha": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "branch": "main",
+      "originMain": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "dirtyPaths": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "sha": "36adefc4653592f450823a9088c26449394ab003",
+      "branch": "main",
+      "originMain": "36adefc4653592f450823a9088c26449394ab003",
+      "dirtyPaths": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sha": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "branch": "main",
+      "originMain": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "dirtyPaths": []
+    }
+  ],
+  "files": [
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "sha256": "7c733a5b5a9fe4f4d087e7e81d8e1afb207969a7720621b394f3c682fbe70051"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+      "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/Tramite/RegistroPlantillaBuilder.cs",
+      "sha256": "4ce35812e007b91034c39b11aaea3e6c36c81537c2450d56d596a9d223a352cf"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/GestorDocumental/usuario/RemitDestInternoR.cs",
+      "sha256": "23379febfbb5096fefb4a7a229fd038580fb9261aadf9d8ac8918ed264b71e53"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "sha256": "13a108605467d6670081cfd97e4fbdaccb94790599ad7aae41fb41707be08bb2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+      "sha256": "f9e394dd1df0b744e31ad38c35ffbb8abc0cde41b50d00603945a7ebca384254"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs",
+      "sha256": "9346a05e51286f6a106a4a3f7fa69a9da407a1157c6e77bdf3fdf5eed7646810"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/Tramite/CamposRadicacionRequestMap.cs",
+      "sha256": "b4d82a0c70551914666a7c5ba9827a14aef445d46e2027fe9831ffa27dcce5f0"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs",
+      "sha256": "9e93ccd71d79beb5a35155dc939ee49a608ef94a0adef4769514641d084f56b0"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "sha256": "6ca0d6d50db1bf5a1cd37242fac612017b4e028001097245c6b5dae47c80ee10"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "sha256": "b501e60af66b0016f481f7b053c19a324fa1dc7fb91601302513e1e1b4942240"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "72f71d299bba7f6ff9987ee597bdc2976c99749eed7603c99f4b3edf42ba4e21"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "sha256": "ce1db9d33c54867e15e7dfa6f8103644f1a13ccd7b96fe46beea4b5021bb2dd7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "sha256": "5b9992c28fd6cb4fa6d51f7ae1ebb3e40fa8cbb07594da7465582a1f10f01c49"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-04-identidades-copiar-datos.md",
+      "sha256": "206908c95b2d7d7032b3d6ddee562466b9ab83a2909751f8a377a432a2b37071"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/01-Exploracion-Consolidada.md",
+      "sha256": "fb9ecd6886151f5e7547009c29c9f96dc8c0591ee6578615ba4f0722e8c3eea5"
+    }
+  ],
+  "consumerContext": {
+    "root": "D:\\imagenesda\\React\\DocuArchiCore.react",
+    "access": "read_only_no_frontend_execution",
+    "sha": "59e6f2f5fa766a0b8cffb7f9f9b1aae6015d5650",
+    "files": [
+      {
+        "path": "src/modules/radicacion/consulta/hooks/useCopiarDatosRadicado.ts",
+        "sha256": "601b9df6eadce05075cfec02bb7a5c08f40496978dd50b6944ca9bd8e7cfdafc"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/adapters/RadicacionFormCopyAdapter.ts",
+        "sha256": "56fd4e282909a4511b79977bdd964e0cd11538e154a103e1eabc169474c6d933"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/types/consultaPreviaRadicado.types.ts",
+        "sha256": "170538f23d5f9a3134b72adbd013061268b183c09d81c1dfe07bd7e86480e0b9"
+      }
+    ]
+  },
+  "observed": [
+    "Lectura de referencias fija rad_gestion y deduce dirección desde modalidad 1/2.",
+    "Proyección de IDs contraria al escritor entrante actual; existencia numérica no acredita rol.",
+    "NombreCampoIdDestino pertenece a la whitelist lógica del consumidor, distinta de columna física origen.",
+    "RemitDestInternoR dispone de sobrecarga con DatabaseOperationDiagnostics.",
+    "Factory ya preserva diagnóstico de lecturas/acciones por scope; copiar todavía usa ex.Message y pierde causa de dependencias."
+  ],
+  "runtimeAcceptance": false,
+  "databaseAccessExecuted": false
+}

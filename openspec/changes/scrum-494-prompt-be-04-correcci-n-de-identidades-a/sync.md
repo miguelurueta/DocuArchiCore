@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-494`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP de copiar datos y composición | pending | n/a | pending | planned |
+| DocuArchiCore | yes | implementation_required | pruebas reales, documentación, prompt FE-04 y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/782 | pending | planned |
+| DocuArchiCore.Abstractions | no | no_code_change | sin cambios de código | n/a | n/a | n/a | n_a |
+| DocuArchiCore.Web | no | no_code_change | sin cambios de código | n/a | n/a | n/a | n_a |
+| MiApp.DTOs | yes | traceability_only | contratos públicos existentes inspeccionados sin cambios | pending | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | preparación compatible, validación y errores de copia | pending | n/a | pending | planned |
+| MiApp.Repository | yes | implementation_required | resolución, proyección semántica y diagnóstico de lectura | pending | n/a | pending | planned |
+| MiApp.Models | yes | implementation_required | contexto interno aditivo de referencias y origen | pending | n/a | pending | planned |
 
 ## Operating Rule
 

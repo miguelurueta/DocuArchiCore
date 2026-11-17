@@ -1,0 +1,67 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "pending",
+  "reviewedBy": null,
+  "reviewedAtUtc": null,
+  "commitSha": null,
+  "requiredE2E": true,
+  "e2eEvidence": null,
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "code": "IMPLEMENTATION_AND_REAL_ACCEPTANCE_PENDING",
+      "message": "Plan refinado; esquema/datos/baseline, implementación, pruebas reales y revisiones de código pendientes."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "POST copiar-datos y sus referencias opcionales; no migración global de errores.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": null,
+    "reviewedAtUtc": null,
+    "members": []
+  }
+}
