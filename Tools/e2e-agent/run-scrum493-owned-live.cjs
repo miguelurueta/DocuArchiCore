@@ -27,7 +27,7 @@ function fixture(operation){
   return JSON.parse(text.replace(/^\uFEFF/,''));
  }catch(error){
   const stderr=String(error.stderr||'');const safe=stderr.match(/"reason"\s*:\s*"([A-Z_]+)"/)?.[1]||'FIXTURE_HELPER_FAILED';
-  fs.writeFileSync(path.join(own,'fixture-failure-safe.json'),JSON.stringify({operation,reason:safe,exitCode:error.status,timeout:error.code==='ETIMEDOUT'},null,2));
+  fs.writeFileSync(path.join(own,'fixture-failure-safe.json'),JSON.stringify({operation,reason:safe,type:stderr.match(/"type"\s*:\s*"([A-Za-z]+)"/)?.[1]??null,providerNumber:stderr.match(/"providerNumber"\s*:\s*(\d+)/)?.[1]??null,exitCode:error.status,timeout:error.code==='ETIMEDOUT'},null,2));
   throw Error('SCRUM493_'+safe);
  }
 }
@@ -78,7 +78,7 @@ async function main(){
  }
  connection=connections.DA;check('existing_local_database',Boolean(connection&&/(?:^|;)\s*(?:server|host|data source)\s*=\s*(?:localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connection)));
  const checkpoint=delivery.apiCheck(root,'SCRUM-493',path.join(api,'DocuArchi.Api.csproj'));check('official_development_verified',checkpoint.state==='verified');
- report.checkpoint={state:checkpoint.state,stage:'development'};
+ report.checkpoint=checkpoint;
  const extra={DbEngine:'mysql',ConnectionStrings__MySqlConnection_DA:connections.DA,ConnectionStrings__MySqlConnection_WF:connections.WF};for(const [k,v]of Object.entries(jwt))extra['Jwt__'+k]=v;
  report.phase='real_production_login';save();await startApi(extra);
  require('./node_modules/dotenv').config({path:path.join(__dirname,'.env'),quiet:true});
@@ -139,7 +139,8 @@ async function cleanup(){
  if(report.status==='real_cases_passed_cleanup_pending'&&report.cleanup?.state==='cleaned'&&report.outsideScopeUnchanged&&report.ownedHostStopped&&report.ownedPortClosed){report.status='passed';report.phase='complete';}
  else{report.status='failed';process.exitCode=1;}
  report.finishedAtUtc=new Date().toISOString();report.runnerSha256=hash(fs.readFileSync(__filename));report.fixtureHelperSha256=hash(fs.readFileSync(path.join(__dirname,'src/scrum493OwnedFixtures.ps1')));save();
- fs.writeFileSync(path.join(ev,'e2e-real-propiedad-'+(report.status==='passed'?'aprobada':'fallida-'+Date.now())+'.json'),JSON.stringify(report,null,2));
+ fs.writeFileSync(path.join(ev,'e2e-real-propiedad-'+report.status+'-'+Date.now()+'.json'),JSON.stringify(report,null,2));
+ if(report.status==='passed')fs.writeFileSync(path.join(ev,'e2e-real-propiedad-aprobada.json'),JSON.stringify(report,null,2));
  console.log(JSON.stringify({event:'real_e2e_result',status:report.status,httpCases:report.http.length,ownedCleanup:report.cleanup?.state??null,outsideScopeUnchanged:report.outsideScopeUnchanged??null,ownedHostStopped:report.ownedHostStopped,ownedPortClosed:report.ownedPortClosed,evidence:path.relative(root,path.join(own,'resultado.json'))}));
 }
 main().catch(error=>{report.status='failed';report.failure=/^[A-Z0-9_a-z]+$/.test(error.message)?error.message:'SCRUM493_RUNTIME_FAILED';save();process.exitCode=1;}).finally(cleanup);

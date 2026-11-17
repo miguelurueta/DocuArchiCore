@@ -81,7 +81,7 @@ try {
    if([long]$fila[0].Total -ne 0){throw 'COLISION_DOCUMENTO_NO_SOBRESCRIBIR'}
    $fila=Leer-SqlPropio "SELECT MAX(id_Radicado) AS Maximo FROM $tabla"
    if([long]$doc.id -ge [long]$fila[0].Maximo){throw 'NO_AVANZAR_CONTADOR_DOCUMENTAL'}
-   $fila=Leer-SqlPropio 'SELECT COUNT(*) AS Total FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id OR Consecutivo_Rad=@consecutivo FOR UPDATE' @{id=[long]$doc.indexId;consecutivo=[string]$doc.sequence}
+   $fila=Leer-SqlPropio 'SELECT COUNT(*) AS Total FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@id OR Consecutivo_Rad=@consecutivo OR (System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento) FOR UPDATE' @{id=[long]$doc.indexId;consecutivo=[string]$doc.sequence;plantilla=[long]$doc.templateId;documento=[long]$doc.id}
    if([long]$fila[0].Total -ne 0){throw 'COLISION_INDICE_NO_SOBRESCRIBIR'}
    foreach($tablaVinculo in @('ra_entr_relacion_radicados','ra_relacion_radicados_respuestas')){
     $fila=Leer-SqlPropio "SELECT COUNT(*) AS Total FROM $tablaVinculo WHERE ID_RADICADO_GENERAL_PADRE=@consecutivo OR ID_RADICADO_GENERAL_HIJO=@consecutivo FOR UPDATE" @{consecutivo=[string]$doc.sequence}
@@ -161,7 +161,12 @@ try {
  $fallo=$_.Exception;$secundarios=@()
  if($null -ne $transaccion){try{$transaccion.Rollback()}catch{$secundarios+=@($_.Exception.GetType().Name)}}
  $codigo=if($fallo.Message -match '^[A-Z_]+$'){$fallo.Message}else{'FIXTURE_HELPER_FAILED'}
- [Console]::Error.WriteLine((@{state='failed';reason=$codigo;type=$fallo.GetType().Name;secondaryTypes=$secundarios} | ConvertTo-Json -Compress))
+ $numeroProveedor=$null;$cadenaCausa=$fallo
+ for($nivel=0;$null -ne $cadenaCausa -and $nivel -lt 8;$nivel++){
+  if($cadenaCausa -is [MySql.Data.MySqlClient.MySqlException]){$numeroProveedor=$cadenaCausa.Number;break}
+  $cadenaCausa=$cadenaCausa.InnerException
+ }
+ [Console]::Error.WriteLine((@{state='failed';reason=$codigo;type=$fallo.GetType().Name;providerNumber=$numeroProveedor;secondaryTypes=$secundarios} | ConvertTo-Json -Compress))
  exit 1
 }finally{
  if($null -ne $transaccion){$transaccion.Dispose()}

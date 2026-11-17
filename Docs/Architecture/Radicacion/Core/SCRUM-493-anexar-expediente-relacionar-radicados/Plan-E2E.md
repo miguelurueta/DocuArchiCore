@@ -7,7 +7,7 @@ El [manifiesto](Evidencias/plan-fixtures-delimitados.json) contiene las identida
 | Objeto nuevo | Cantidad | IDs candidatos leídos |
 |---|---:|---|
 | Radicados entrantes, plantilla 67 | 3 | 5, 6, 7 |
-| Radicados salientes, plantilla 69 | 3 | 58, 59, 60 |
+| Radicados salientes, plantilla 69 | 3 | 58, 183, 184 |
 | Entradas en el índice general | 6 | 7, 8, 9, 10, 44, 45 |
 | Expedientes propios | 2 | 4, 5 |
 | Vínculos creados por las dos APIs | hasta 12 simultáneos | capturar PK generada y referencias completas |
@@ -21,3 +21,5 @@ Las escrituras permitidas son exclusivamente las dos APIs de este ticket sobre o
 La limpieza elimina primero vínculos por PK capturada y ambas identidades propias; después, índice y documentos por PK/plantilla/consecutivo; finalmente, expedientes por ID/código. Si aparece una referencia externa, se detiene la limpieza y se informa. Se contrasta el ámbito ajeno por SQL antes/después. No se modifican plantillas, permisos, tablas, constraints, registros históricos ni consecutivos del sistema, ni se desactivan FKs.
 
 Una autorización de este alcance habilita crear, usar y limpiar estos fixtures una vez implementadas las guardas; no acredita la E2E, no aprueba código pendiente ni autoriza ampliar operaciones a documentos ajenos.
+
+La [revisión de candidatos](Evidencias/revision-candidatos-indice.json) conserva el intento inicial revertido y su comparación SQL idéntica. Los huecos físicos 59/60 tienen identidad persistida en el índice general y no se usan ni se corrigen. Los candidatos deben estar ausentes también por plantilla/documento en ese índice; el alcance aprobado no cambia.
