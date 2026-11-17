@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "612b05628c5a4d63ab230a5ce8d08f2e",
+    "issueKey":  "SCRUM-493",
+    "changeName":  "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+    "capturedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-16T16:17:05.6831438Z",
+                                    "completedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-16T16:17:05.6831438Z",
+                                       "completedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                                    "completedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-17T19:12:56.8117105Z",
+                                   "completedAtUtc":  "2026-11-17T19:16:47.4433334Z",
+                                   "durationMs":  230632,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

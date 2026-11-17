@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-493`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | frontera HTTP de acciones y composición modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/264 | pending | merged |
-| DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/779 | pending | ci_pending |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP de acciones y composición modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/264 | done | archived |
+| DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/779 | done | archived |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | contratos existentes inspeccionados sin cambios públicos | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | orquestación y diagnóstico compatible de acciones | done | https://github.com/miguelurueta/MiApp.Services/pull/338 | pending | merged |
-| MiApp.Repository | yes | implementation_required | resolución y persistencia transaccional de acciones | done | https://github.com/miguelurueta/MiApp.Repository/pull/228 | pending | merged |
-| MiApp.Models | yes | implementation_required | contexto interno aditivo de identidades de acción | done | https://github.com/miguelurueta/MiApp.Models/pull/145 | pending | merged |
+| MiApp.DTOs | yes | traceability_only | contratos existentes inspeccionados sin cambios públicos | pending | n/a | done | archived |
+| MiApp.Services | yes | implementation_required | orquestación y diagnóstico compatible de acciones | done | https://github.com/miguelurueta/MiApp.Services/pull/338 | done | archived |
+| MiApp.Repository | yes | implementation_required | resolución y persistencia transaccional de acciones | done | https://github.com/miguelurueta/MiApp.Repository/pull/228 | done | archived |
+| MiApp.Models | yes | implementation_required | contexto interno aditivo de identidades de acción | done | https://github.com/miguelurueta/MiApp.Models/pull/145 | done | archived |
 
 ## Operating Rule
 

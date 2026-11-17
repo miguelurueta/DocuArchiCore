@@ -94,6 +94,6 @@ Docs493 = `Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacio
 
 - [x] 7.1 [M] Fijar manifiesto de integración y evidencia de la unidad. Área/archivos: `build-manifest.json y snapshots propios`. Origen: D-12, RQ-13. Verificación: Siete repositorios fijados, snapshotKind functional_commit y fuentes compatibles revisadas antes del CI final.
 
-- [ ] 7.2 [M] Publicar implementación con medición y gates vigentes. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-493 -NonInteractive -MeasurePublish`. Origen: D-11, D-12, RQ-12, RQ-13. Verificación: PRs de código real, sin PRs vacíos y con CI por dependencia; revisión/E2E vigentes antes de integrar. <!-- opsxj:post-publish -->
+- [x] 7.2 [M] Publicar implementación con medición y gates vigentes. Área/archivos: `opsxj:orchestrate:publish -- SCRUM-493 -NonInteractive -MeasurePublish`. Origen: D-11, D-12, RQ-12, RQ-13. Verificación: PRs de código real, sin PRs vacíos y con CI por dependencia; revisión/E2E vigentes antes de integrar. <!-- opsxj:post-publish -->
 
 - [ ] 7.3 [M] Verificar merges, entrega final, archivo y Jira. Área/archivos: `opsxj:orchestrate:archive y recibo final de siete repositorios`. Origen: D-11, D-12, RQ-11, RQ-12, RQ-13. Verificación: CI/gate aprobados, archivo sincronizado, entrega verificada y repositorios privados antes del cierre. <!-- opsxj:post-publish -->
