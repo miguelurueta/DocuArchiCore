@@ -6,7 +6,7 @@
     "flowRunId":  "612b05628c5a4d63ab230a5ce8d08f2e",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-16T16:17:05.6831438Z",
-    "updatedAtUtc":  "2026-11-17T17:38:07.0757216Z",
+    "updatedAtUtc":  "2026-11-17T17:44:06.4533530Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,9 +20,9 @@
                                     ],
                       "branch":  "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/264",
+                                 "number":  264,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -37,9 +37,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   },
                   {
                       "name":  "DocuArchiCore",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -181,24 +181,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/338",
                                  "number":  338,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "44137748091",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.Models=79ad2e7881096a7bfd5c66bb69c649f88515ecf7;MiApp.Repository=36adefc4653592f450823a9088c26449394ab003",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-17T17:43:57.2530632Z",
                                          "errorCode":  "",
-                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+                                    "mergedAtUtc":  "2026-11-17T17:43:59.9353786Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Repository",

@@ -12,12 +12,12 @@ Use this template at the start of each Jira ticket (`SCRUM-493`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | frontera HTTP de acciones y composición modular | pending | n/a | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP de acciones y composición modular | done | https://github.com/miguelurueta/DocuArchi.Api/pull/264 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | pruebas, E2E real, documentación y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/779 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | contratos existentes inspeccionados sin cambios públicos | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | orquestación y diagnóstico compatible de acciones | done | https://github.com/miguelurueta/MiApp.Services/pull/338 | pending | ci_pending |
+| MiApp.Services | yes | implementation_required | orquestación y diagnóstico compatible de acciones | done | https://github.com/miguelurueta/MiApp.Services/pull/338 | pending | merged |
 | MiApp.Repository | yes | implementation_required | resolución y persistencia transaccional de acciones | done | https://github.com/miguelurueta/MiApp.Repository/pull/228 | pending | merged |
 | MiApp.Models | yes | implementation_required | contexto interno aditivo de identidades de acción | done | https://github.com/miguelurueta/MiApp.Models/pull/145 | pending | merged |
 
