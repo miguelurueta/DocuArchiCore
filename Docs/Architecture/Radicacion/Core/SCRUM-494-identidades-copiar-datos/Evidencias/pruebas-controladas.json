@@ -1,6 +1,6 @@
 {
   "issueKey": "SCRUM-494",
-  "executedAtUtc": "2026-11-17T21:25:21.213805+00:00",
+  "executedAtUtc": "2026-11-17T22:00:12.618019+00:00",
   "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
   "total": 163,
   "passed": 163,
@@ -9,11 +9,11 @@
   "tests": [
     {
       "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaIdentidadTests.cs",
-      "sha256": "aa08c06cd51ede8b4d7cebb75736e8a14f3ff7ee2a1bc1bdfe77aef142ce55ee"
+      "sha256": "4c327cdf128ab8da8b7105c57b1269a5e950f3156c6c88dbd72d75afc93d2f73"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
-      "sha256": "3d6ad81096772f9a17dd74eaa15a402e0b4d5869bab12e6ffc4edfc62cdc6b78"
+      "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
     },
     {
       "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
@@ -22,11 +22,79 @@
   ],
   "cases": [
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCompatible_RetornaCamposYDetectaSobrescritura",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"merge\", tipoRelacion: \"relacionado\", expectedCode: \"CONSULTA_PREVIA_RELACION_MODO_INVALIDO\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ErrorResponseFactory_SanitizaSqlPathsYSecretos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: ReferenciaAmbigua)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_UsaFilaResueltaYRolesDelEscritorEntrante(tabla: \"DOCUMENTO_OTRA_PLANTILLA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: False, estado: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.IdentificadorNoAcreditable_NoLlegaAlMotor(tabla: \"otra.tabla\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"campoOculto\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_UsaConsultasParametrizadasDelOrigen",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoExiste_RetornaCamposVerticalesYDestacados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoMetadataLegacy_RetornaCamposCanonicos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CatalogoContradiceTextoConservaSugerenciaSinBuscarOtroId(dominio: \"externo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: ReferenciaHuerfana)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoPermisoInsuficiente_RetornaForbidden",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"agrega\", tipoRelacion: \"legacy\", expectedCode: \"CONSULTA_PREVIA_RELACION_TIPO_INVALIDO\")",
       "outcome": "Passed"
     },
     {
@@ -34,7 +102,23 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: -1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CancelacionTrasReferenciasSePropagaSinConsultarPersonas",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_FalloInternoConservaCausaYNoSeConvierteEnAusencia",
       "outcome": "Passed"
     },
     {
@@ -42,11 +126,43 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"query_result\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"documento\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"anexar-expediente\", correlacionInsegura: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.Lectura_ProyectaUnicamenteLaIdentidadResuelta(tabla: \"RAD_SALIENTE\", plantilla: 69, direccion: Saliente)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"sideways\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 501, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_PAGE_SIZE_INVALIDO\")",
       "outcome": "Passed"
     },
     {
@@ -54,23 +170,7 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"remitente\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_CAMPO_NO_VISIBLE\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"relacionar\", correlacionInsegura: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 3)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"interno\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.FalloSinLanzar_ConservaCausaInternaSinConvertirMensajesEnExcepcion(conCausa: False)",
       "outcome": "Passed"
     },
     {
@@ -78,7 +178,291 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoExiste_RetornaReferenciaSinUsarCamposDestinoActuales",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CatalogoContradiceTextoConservaSugerenciaSinBuscarOtroId(dominio: \"interno\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoActivo_RetornaReferencia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_SalienteNoInfiereReferenciasDesdeExistenciaNumerica",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.FalloSinLanzar_ConservaCausaInternaSinConvertirMensajesEnExcepcion(conCausa: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 0, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Fabrica_FalloDeLoggingNoConvierteExitoEnError",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_ID_PLANTILLA_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"anexar-expediente\", correlacionInsegura: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CuandoTipoInvalido_RetornaBadRequestCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"relacionar\", correlacionInsegura: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSearchGeneral_RetornaResultadosSinNombreCanonico",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_GetDetalleAsync_DelegaYMapeaStatus",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCampoOrdinario_OmiteReferenciaSinConsultarIdentificadoresTecnicos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: EsquemaIncompatible)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.AusenciaEnIndice_DevuelveNuloSinConsultarTablaFija",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"remitente\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_CAMPO_NO_VISIBLE\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.FieldResolver_MapeaCamposFijosYRechazaDinamicosNoAutorizados",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantilla: 10, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_RADICADO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: IdentidadInconsistente)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: True, estado: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 3)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_QueryAsync_ValidaRequestNullClaimsYServiceOk",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: 7)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoOrigenNoExiste_RetornaNotFoundCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoFrecuenteAusente_NoCreaColumnaArtificial",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoNoPermitido_RetornaErrorCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryRadicadosAsync_UsaQueryOptionsParametrosYWhitelist",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"relacionar\", correlacionInsegura: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.IdentificadorNoAcreditable_NoLlegaAlMotor(tabla: \"rad_gestion; DELETE FROM x\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.Lectura_ProyectaUnicamenteLaIdentidadResuelta(tabla: \"RAD_ENTRANTE\", plantilla: 67, direccion: Entrante)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_RechazaColumnaNoResueltaAntesDeConsultar",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.CancelacionTrasResolver_NoEjecutaProyeccion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AnexarExpedienteAsync_CuandoConfirmarFalse_RetornaRequiereConfirmacionSinPersistir",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoFiltroRangoFecha_NormalizaHastaFinDeDia",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: TablaNoPermitida)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_CuandoCancelado_NoConsultaDatos",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_MapeoNoAcreditadoNoConsultaPersonasAunqueCoincidanIds",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AddConsultaPreviaRadicado_RegistraServiceRepositoryFactory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"anexar-expediente\", autenticado: False, esperado: 401)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.DestinoQueExcedeCapacidadDelResolvedor_Conserva400SinAccederALaBase(accion: \"anexar-expediente\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.DestinoQueExcedeCapacidadDelResolvedor_Conserva400SinAccederALaBase(accion: \"relacionar\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FalloSinExcepcionConservaCausaONula(disponible: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"plantilla\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: ReferenciaAmbigua)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoNoExiste_RetornaNotFoundCatalogado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
       "outcome": "Passed"
     },
     {
@@ -86,7 +470,11 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"anexar-expediente\", autenticado: False, esperado: 401)",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoExiste_RetornaReferenciaSinUsarCamposDestinoActuales",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FronteraDeClaimsNormalizaCorrelacionYSinActorNoLoInventa(insegura: False)",
       "outcome": "Passed"
     },
     {
@@ -98,263 +486,7 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FronteraDeClaimsNormalizaCorrelacionYSinActorNoLoInventa(insegura: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_SalienteNoInfiereReferenciasDesdeExistenciaNumerica",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_MapeoNoAcreditadoNoConsultaPersonasAunqueCoincidanIds",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ConservaParesLogicosConIdsDelDominioCorrecto(externo: 32, interno: 190)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.Lectura_ProyectaUnicamenteLaIdentidadResuelta(tabla: \"RAD_SALIENTE\", plantilla: 69, direccion: Saliente)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.ProyeccionDesaparecidaDuplicadaOContradictoria_NoDevuelveOtraFila(variante: 2)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"agrega\", tipoRelacion: \"legacy\", expectedCode: \"CONSULTA_PREVIA_RELACION_TIPO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"startsWith\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.FieldResolver_MapeaCamposFijosYRechazaDinamicosNoAutorizados",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_QueryAsync_ValidaRequestNullClaimsYServiceOk",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"plantilla\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_CuandoCancelado_NoConsultaDatos",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: ReferenciaHuerfana)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_UsaFilaResueltaYRolesDelEscritorEntrante(tabla: \"RAD_GESTION\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Fabrica_FalloDeLoggingNoConvierteExitoEnError",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoMetadataLegacy_RetornaCamposCanonicos",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"texto\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 321)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: ReferenciaAmbigua)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 501, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_PAGE_SIZE_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: True, estado: 0)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CatalogoContradiceTextoConservaSugerenciaSinBuscarOtroId(dominio: \"interno\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"anexar-expediente\", correlacionInsegura: False)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AnexarExpedienteAsync_CuandoConfirmarFalse_RetornaRequiereConfirmacionSinPersistir",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSinResultados_RetornaTablaVaciaConAcciones",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CopiarDatosAsync_DelegaYMapeaStatus",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoNoExiste_RetornaNotFoundCatalogado",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FalloSinExcepcionConservaCausaONula(disponible: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: False)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ConservaParesLogicosConIdsDelDominioCorrecto(externo: 7, interno: 136)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"campoOculto\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.CancelacionTrasResolver_NoEjecutaProyeccion",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_UsaFilaResueltaYRolesDelEscritorEntrante(tabla: \"DOCUMENTO_OTRA_PLANTILLA\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.DestinoQueExcedeCapacidadDelResolvedor_Conserva400SinAccederALaBase(accion: \"anexar-expediente\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CancelacionTrasReferenciasSePropagaSinConsultarPersonas",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_GetDetalleAsync_DelegaYMapeaStatus",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_GetDetalleRadicadoAsync_UsaQueryOptionsParametrosYWhitelist",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoRequestValido_RetornaDynamicUiTableConAcciones",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.IdentificadorNoAcreditable_NoLlegaAlMotor(tabla: \"rad_gestion; DELETE FROM x\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.FalloSinLanzar_ConservaCausaInternaSinConvertirMensajesEnExcepcion(conCausa: False)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoFiltroRangoFecha_NormalizaHastaFinDeDia",
-      "outcome": "Passed"
-    },
-    {
       "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"merge\", expectedCode: \"CONSULTA_PREVIA_COPIAR_MODO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FalloSinExcepcionConservaCausaONula(disponible: False)",
       "outcome": "Passed"
     },
     {
@@ -362,215 +494,19 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"sideways\", expectedCode: \"CONSULTA_PREVIA_QUERY_SORT_INVALIDO\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 0, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_DESTINO_INVALIDA\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 0)",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"repository_throw\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoNoEstaDisponible_OmiteReferencia(existe: False, estado: 0)",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_DETALLE_TIPO_INVALIDO\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"relacionar\", autenticado: False, esperado: 401)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"anexar-expediente\", correlacionInsegura: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AddConsultaPreviaRadicado_RegistraServiceRepositoryFactory",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.DestinoQueExcedeCapacidadDelResolvedor_Conserva400SinAccederALaBase(accion: \"relacionar\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.FalloSinLanzar_ConservaCausaInternaSinConvertirMensajesEnExcepcion(conCausa: True)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 0)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: 0)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: ReferenciaAmbigua)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_TIPO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.AusenciaEnIndice_DevuelveNuloSinConsultarTablaFija",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: EsquemaIncompatible)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 0, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryRadicadosAsync_UsaQueryOptionsParametrosYWhitelist",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CuandoTipoInvalido_RetornaBadRequestCatalogado",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.IdentificadorNoAcreditable_NoLlegaAlMotor(tabla: \"otra.tabla\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_ID_PLANTILLA_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoExiste_RetornaCamposVerticalesYDestacados",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.EstructuraRepository_ProyectaCampoSistemaComoMetadataNullable",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantilla: 10, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_RADICADO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoFrecuenteAusente_NoCreaColumnaArtificial",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoOrigenNoExiste_RetornaNotFoundCatalogado",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.Lectura_ProyectaUnicamenteLaIdentidadResuelta(tabla: \"RAD_ENTRANTE\", plantilla: 67, direccion: Entrante)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.RechazoDelResolvedor_FallaCerradoSinProyeccion(motivo: IdentidadInconsistente)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(modo: \"merge\", tipoRelacion: \"relacionado\", expectedCode: \"CONSULTA_PREVIA_RELACION_MODO_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"relacionar\", autenticado: True, esperado: 403)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"anexar-expediente\", autenticado: True, esperado: 403)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_CatalogoContradiceTextoConservaSugerenciaSinBuscarOtroId(dominio: \"externo\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"contains\", page: 0, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_REQUEST_INVALIDO\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoDuplicadoAgrega_RetornaDuplicadoEvitado",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.ProyeccionDesaparecidaDuplicadaOContradictoria_NoDevuelveOtraFila(variante: 0)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_UsaDistinctParametrosYLimitMasUno",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: -1)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.ExcepcionDeFrontera_AntesDeActor_ConservaContratoYSaneaCorrelacion(accion: \"relacionar\", correlacionInsegura: False)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 2)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"alias\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoDestinatarioInternoActivo_RetornaReferencia",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_FalloInternoConservaCausaYNoSeConvierteEnAusencia",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_UsaFilaResueltaYRolesDelEscritorEntrante(tabla: \"RAD_GESTION\")",
       "outcome": "Passed"
     },
     {
@@ -578,31 +514,7 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 0, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_DESTINO_INVALIDA\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCampoOrdinario_OmiteReferenciaSinConsultarIdentificadoresTecnicos",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: False, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ActionRepository_ReferenciasEspeciales_UsaConsultasParametrizadasDelOrigen",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"documento\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetDetalleAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantilla: 0, tipo: \"entrante\", expectedCode: \"CONSULTA_PREVIA_DETALLE_ID_PLANTILLA_INVALIDO\")",
       "outcome": "Passed"
     },
     {
@@ -610,51 +522,11 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSinResultados_RetornaTablaVaciaConAcciones",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_RechazaColumnaNoResueltaAntesDeConsultar",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoCampoNoPermitido_RetornaErrorCatalogado",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoPermisoInsuficiente_RetornaForbidden",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ReferenciaNoDisponibleSugiereSinCambiarCamposOrdinarios(id: 7)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.ErrorResponseFactory_SanitizaSqlPathsYSecretos",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: True, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_RechazoDeIdentidadNoLlegaALaProyeccion(motivo: TablaNoPermitida)",
-      "outcome": "Passed"
-    },
-    {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FalloSinExcepcionConservaCausaONula(disponible: False)",
       "outcome": "Passed"
     },
     {
@@ -662,20 +534,148 @@
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoSearchGeneral_RetornaResultadosSinNombreCanonico",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FronteraDeClaimsNormalizaCorrelacionYSinActorNoLoInventa(insegura: False)",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: False)",
       "outcome": "Passed"
     },
     {
-      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"anexar-expediente\", tipoCausa: \"timeout\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.RelacionarAsync_CuandoDuplicadoAgrega_RetornaDuplicadoEvitado",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.EstructuraRepository_ProyectaCampoSistemaComoMetadataNullable",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FronteraDeClaimsNormalizaCorrelacionYSinActorNoLoInventa(insegura: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.AutocompleteRepository_UsaDistinctParametrosYLimitMasUno",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"alias\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"relacionar\", autenticado: True, esperado: 403)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 0, idPlantillaDestino: 20, tipoDestino: \"entrante\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoRequestValido_RetornaDynamicUiTableConAcciones",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRemitenteExternoNoExiste_OmiteReferenciaDelJson(idTerceroExterno: 321)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"relacionar\", autenticado: False, esperado: 401)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Controller_CopiarDatosAsync_DelegaYMapeaStatus",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.ProyeccionDesaparecidaDuplicadaOContradictoria_NoDevuelveOtraFila(variante: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"proveedor\", fallaLogger: True, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"no_disponible\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.QueryAsync_CuandoValidacionInvalida_RetornaCodigoEsperado(campo: \"radicado\", operador: \"startsWith\", page: 1, pageSize: 25, sortField: \"radicado\", sortDir: \"desc\", expectedCode: \"CONSULTA_PREVIA_QUERY_OPERADOR_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesIdentidadTests.ProyeccionDesaparecidaDuplicadaOContradictoria_NoDevuelveOtraFila(variante: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ConservaParesLogicosConIdsDelDominioCorrecto(externo: 7, interno: 136)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.Error_ConservaCausaSecundariosContratoSanitizacionYCorrelacionProduction(accion: \"relacionar\", tipoCausa: \"desconocida\", fallaLogger: False, frontera: \"repository_throw\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_ConservaParesLogicosConIdsDelDominioCorrecto(externo: 32, interno: 190)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.GetEstructuraAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(idPlantilla: 10, tipo: \"interno\", expectedCode: \"CONSULTA_PREVIA_ESTRUCTURA_TIPO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoCompatible_RetornaCamposYDetectaSobrescritura",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Servicio_OrigenIncoherenteRechazaAntesDeConsultarCatalogos(cambio: \"texto\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: True, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.CopiarDatosAsync_CuandoRequestInvalido_RetornaCodigoCatalogado(radicado: \"2796\", idPlantillaOrigen: 10, idPlantillaDestino: 20, tipoDestino: \"interno\", modo: \"remplaza\", expectedCode: \"CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaIdentidadTests.Repositorio_FilaDesaparecidaDuplicadaOContradictoriaNoDevuelveId(variante: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaRadicadoServiceTests.Repository_QueryEntrePlantillasNoReutilizaFuenteNiParametros(tablaCompartida: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaCopiaHttpProductionTests.FalloDeCopiaConservaCausaContratoSanitizacionYCorrelacionEnProduction(tipo: \"timeout\", fallaLogger: False, frontera: \"query_result\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TramiteDiasVencimiento.Tests.ConsultaPreviaAccionesHttpProductionTests.FaltaTokenOPermiso_ConservaHttpSinLlamarRepositorio(accion: \"anexar-expediente\", autenticado: True, esperado: 403)",
       "outcome": "Passed"
     }
   ],
-  "trxPrivatePath": ".tmp/scrum494-pruebas/maum__WORKFLOW_2026-11-17_16_21_42_net10.0.trx",
-  "trxSha256": "cde119d8ea0a780e204578b4e2da7599d8c761e0fe714652fe8e8ce86cdc4f0e",
+  "trxPrivatePath": ".tmp/scrum494-pruebas/maum__WORKFLOW_2026-11-17_16_58_21_net10.0.trx",
+  "trxSha256": "c7d905673b82ba7964d3a0424ef52a3ee093251aacfc9b1b6fb5b7ce3e02353f",
   "realE2E": false,
   "databaseWritesExecuted": 0
 }

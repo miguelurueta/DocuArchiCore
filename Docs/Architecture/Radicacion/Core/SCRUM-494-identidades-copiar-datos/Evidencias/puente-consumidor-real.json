@@ -1,0 +1,279 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "passed_consumer_contract_bridge",
+  "executedAtUtc": "2026-11-17T21:45:43.623Z",
+  "realHttpResultSha256": "11ab07d6b301e04466e1a3aa43cf82b7b48a291ea696a20ea92bd7b077ef1eb9",
+  "realMetadataResultSha256": "491a5da0ec193d6fb2f3685df00e0676c1e2cd8703c54ba9eab4b23f8473f53c",
+  "realLoginSource": true,
+  "reactRoot": "D:\\imagenesda\\React\\DocuArchiCore.react",
+  "sourceHashes": [
+    {
+      "path": "src/modules/radicacion/consulta/hooks/useCopiarDatosRadicado.ts",
+      "sha256": "601b9df6eadce05075cfec02bb7a5c08f40496978dd50b6944ca9bd8e7cfdafc"
+    },
+    {
+      "path": "src/modules/radicacion/consulta/adapters/RadicacionFormCopyAdapter.ts",
+      "sha256": "56fd4e282909a4511b79977bdd964e0cd11538e154a103e1eabc169474c6d933"
+    },
+    {
+      "path": "src/modules/radicacion/adapters/radicacionRegistroRequest.mapper.ts",
+      "sha256": "ca6afc95d277a4c71608422a15fe6fe18504fd658ab649eec578d3055e07ff69"
+    },
+    {
+      "path": "src/modules/radicacion/utils/radicacionOptionMappers.ts",
+      "sha256": "81b441395d398e8ad649a2732fd5ab1d03875749ab5602823d163dbc294cd993"
+    },
+    {
+      "path": "src/modules/radicacion/services/mapCamposPlantillaToPlantillaRadicado.ts",
+      "sha256": "34ecdb0fbe0cf85dd77cd398bb9547ed9412d79a98eb28555840f02712ca797c"
+    }
+  ],
+  "normalizerSourceSlice": {
+    "start": 2430,
+    "end": 10175,
+    "sha256": "de16dfd309df05736470b6647c3d38351faf4084a98b082cacdf421325aea77b",
+    "implementationChanged": false
+  },
+  "bundleSha256": "ad7ed86c4274c85e7cc55e1101b82681b21a2291b69f6add8eedff9e3c705347",
+  "cases": [
+    {
+      "name": "documento_0_agrega",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": false,
+          "strategy": "sugerir",
+          "typedId": 5001,
+          "logicalKey": null,
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": false,
+          "strategy": "sugerir",
+          "typedId": 5002,
+          "logicalKey": null,
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_0_remplaza",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": false,
+          "strategy": "sugerir",
+          "typedId": 5001,
+          "logicalKey": null,
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": false,
+          "strategy": "sugerir",
+          "typedId": 5002,
+          "logicalKey": null,
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_1_agrega",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 190,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 32,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_1_remplaza",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 190,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 32,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_2_agrega",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 7,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 136,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_2_remplaza",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 7,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 136,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_3_agrega",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 190,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 144,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_3_remplaza",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 190,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 144,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_4_agrega",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 269,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 32,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    },
+    {
+      "name": "documento_4_remplaza",
+      "fields": [
+        {
+          "canonical": "remitente",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 269,
+          "logicalKey": "Destinatario_Externo_id_Dest_Ext",
+          "coherentPair": true
+        },
+        {
+          "canonical": "destinatario",
+          "hasReference": true,
+          "strategy": "copiar",
+          "typedId": 32,
+          "logicalKey": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "coherentPair": true
+        }
+      ],
+      "stale": false,
+      "typedRequestSubmitted": false
+    }
+  ],
+  "reactFilesChanged": false,
+  "networkRequestsByBridge": 0,
+  "typedRequestsSubmitted": 0,
+  "visualE2E": false,
+  "limits": [
+    "Ejecuta el normalizador puro extraído sin alterar sus instrucciones, el adaptador y los mappers originales.",
+    "El estado inicial del formulario es controlado en memoria; preview y metadata provienen de API completa/login/MySQL real.",
+    "No ejecuta hooks de React, selector visual, navegador, servicios de red ni alta de radicación."
+  ]
+}

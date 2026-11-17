@@ -1,0 +1,19 @@
+{
+  "scope": "documentary_boundary_not_functional_acceptance",
+  "reviewedAtUtc": "2026-11-17T21:51:37.867903+00:00",
+  "sourceDigest": "5b72427101597a2a2f0be304f97d66744e691cfedb8f5afa5d45609d54e481c0",
+  "symbols": 597,
+  "diagrams": 4,
+  "useCases": 4,
+  "endpoints": 7,
+  "programSha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb",
+  "observedGlobalConfiguration": [
+    "Controller [Authorize]/[ApiController] y JWT Bearer con UseAuthentication/UseAuthorization existentes. La copia conserva defaulalias y usuarioid positivos, sin política nueva de propietario o permiso de escritura. Las acciones de anexo/relación conservan permisos propios de SCRUM-493. Resolver identidad no concede permiso.",
+    "Binding automático de ApiController y JSON PropertyNamingPolicy=null se conservan. No se agregan required a DTOs; DeclaredRequired no acredita obligatoriedad funcional. Copia valida consecutivo <=60, IDs de plantilla positivos, dirección entrante/saliente, modo agrega/remplaza y actor/alias. Tabla física e identidad interna no se aceptan del cliente. Anexo/relación y lecturas conservan validación previa."
+  ],
+  "limits": [
+    "Sólo fuentes y contexto declarados en documentation-local.json de cinco repositorios.",
+    "Miembros intactos incluidos mantienen su contrato previo y descripciones del antecedente contrastadas con el inventario actual.",
+    "No certifica totalidad del comportamiento ni UI visual/IIS; no agrega CI."
+  ]
+}

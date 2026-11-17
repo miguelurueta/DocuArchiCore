@@ -124,6 +124,7 @@ public sealed class ConsultaPreviaCopiaHttpProductionTests
         var respuesta=await http.PostAsJsonAsync("/api/radicacion/consulta-previa/copiar-datos",ConsultaPreviaCopiaPruebas.Request());
         Assert.Equal(HttpStatusCode.InternalServerError,respuesta.StatusCode);var raw=await respuesta.Content.ReadAsStringAsync();using var doc=JsonDocument.Parse(raw);
         var id=doc.RootElement.GetProperty("meta").GetProperty("RequestId").GetString()!;Assert.Matches("^[A-Za-z0-9:._-]{1,128}$",id);
+        Assert.Equal("preparation",doc.RootElement.GetProperty("meta").GetProperty("Metadata").GetProperty("Stage").GetString());
         Assert.DoesNotContain("NO_PUBLICAR_SECRET_494",raw);Assert.DoesNotContain("SELECT",raw);Assert.Same(causa,Assert.Single(capturas).Diagnostic.Cause);
         var evento=Assert.Single(logs.Eventos);Assert.Equal(id,evento.Fields["RequestId"]);Assert.Null(evento.Fields["UsuarioId"]);repo.VerifyNoOtherCalls();
     }

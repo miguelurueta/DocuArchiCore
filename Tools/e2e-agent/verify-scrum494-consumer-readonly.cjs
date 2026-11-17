@@ -5,11 +5,11 @@ const ci=(o,k)=>o?.[Object.keys(o||{}).find(n=>n.toLowerCase()===k.toLowerCase()
 const hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const check=(name,v)=>{if(!v)throw Error(name);};
 async function main(){
- const [reactArg,resultArg,metadataArg]=process.argv.slice(2);check('REACT_ROOT_AND_REAL_RESULT_AND_METADATA_REQUIRED',reactArg&&resultArg&&metadataArg);
+ const [reactArg,resultArg,metadataArg=resultArg]=process.argv.slice(2);check('REACT_ROOT_AND_REAL_RESULT_REQUIRED',reactArg&&resultArg);
  const react=path.resolve(reactArg),resultFile=path.resolve(resultArg);check('REAL_RESULT_MUST_BE_LOCAL',resultFile.startsWith(path.join(root,'.tmp')+path.sep));
  const actual=JSON.parse(fs.readFileSync(resultFile,'utf8'));check('SUCCESSFUL_REAL_HTTP_REQUIRED',actual.status==='real_http_passed'&&actual.realLogin===true&&actual.syntheticJwt===false);
  const metadataFile=path.resolve(metadataArg);check('METADATA_RESULT_MUST_BE_LOCAL',metadataFile.startsWith(path.join(root,'.tmp')+path.sep));
- const metadataReport=JSON.parse(fs.readFileSync(metadataFile,'utf8'));check('REAL_CAPTURE_METADATA_REQUIRED',metadataReport.status==='real_form_metadata_read'&&metadataReport.realLogin&&metadataReport.apiAssemblySha256===actual.apiAssemblySha256);
+ const metadataReport=JSON.parse(fs.readFileSync(metadataFile,'utf8'));check('REAL_CAPTURE_METADATA_REQUIRED',['real_form_metadata_read','real_http_passed'].includes(metadataReport.status)&&metadataReport.formMetadata?.status===200&&metadataReport.realLogin&&metadataReport.apiAssemblySha256===actual.apiAssemblySha256&&JSON.stringify(metadataReport.runtimeAssemblies??{})===JSON.stringify(actual.runtimeAssemblies??{}));
  const metadata=JSON.parse(fs.readFileSync(path.join(path.dirname(metadataFile),'campos-formulario-privados.json'),'utf8'));
  const realFields=ci(metadata,'data');check('REAL_FIELDS_AVAILABLE',Array.isArray(realFields)&&realFields.some(f=>f.name_campo==='REMITENTE_COR'));
  const responses=JSON.parse(fs.readFileSync(path.join(path.dirname(resultFile),'respuestas-privadas.json'),'utf8'));

@@ -19,7 +19,8 @@ async function main(){
  check('explicit_local_live_opt_in',process.argv.includes('--live')&&process.argv.includes('--current-test-db'));
  let connections={},jwt={};for(const name of ['appsettings.json','appsettings.Development.json']){const text=fs.readFileSync(path.join(primaryApi,name),'utf8');for(const a of ['DA','WF'])connections[a]=shared.configString(text,'MySqlConnection_'+a)||connections[a];const section=text.match(/"Jwt"\s*:\s*\{([^}]+)\}/);if(section)for(const k of ['Key','Issuer','Audience'])jwt[k]=shared.configString(section[1],k)||jwt[k];}
  check('local_database',connections.DA&&/(?:^|;)\s*(?:server|host|data source)\s*=\s*(?:localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connections.DA));
- check('development_checkpoint',delivery.apiCheck(root,'SCRUM-494',path.join(api,'DocuArchi.Api.csproj')).state==='verified');
+ const checkpoint=delivery.apiCheck(root,'SCRUM-494',path.join(api,'DocuArchi.Api.csproj'));check('development_checkpoint',checkpoint.state==='verified');report.runtimeUnit=checkpoint.repos;report.checkpointStage=checkpoint.stage;
+ report.runtimeAssemblies=Object.fromEntries(['DocuArchi.Api','MiApp.Models','MiApp.Repository','MiApp.Services','MiApp.DTOs','DocuArchiCore.Abstractions'].map(n=>[n,hash(fs.readFileSync(path.join(api,'bin/Debug/net10.0',n+'.dll')))]));
  const ddl=path.join(process.env.USERPROFILE,'.nuget/packages/mysql.data/6.9.12/lib/net45/MySql.Data.dll');if(fs.existsSync(ddl))process.env.SCRUM307_MYSQL_DATA_DLL=ddl;
  const queries=["SELECT r.* FROM rad_gestion r WHERE r.id_Radicado IN (1049,1055,1051,1024,957) ORDER BY r.id_Radicado","SELECT * FROM ra_registro_general_radicacion WHERE System_Plantilla_Radicado_id_Plantilla=67 AND id_Radicado_plantilla IN (1049,1055,1051,1024,957) ORDER BY id_Radicado_plantilla"];
  const before=shared.readBatch(connections.DA,queries);check('five_real_documents',before[0].length===5&&before[1].length===5);report.sql={beforeSha256:hash(before),queryCount:queries.length};
@@ -41,13 +42,15 @@ async function main(){
  const cfg=loadConfig(path.join(agent,'config.local.json'));cfg.baseUrl=baseUrl;cfg.probe={...cfg.probe,timeoutMs:60000,disableKeepAlive:true};const client=createHttpClient(cfg);
  let ready=false;for(let i=0;i<90;i++){check('host_alive_'+i,child.exitCode===null);const r=await client.request({method:'POST',url:baseUrl+'/api/gestion-expedientes',data:{}});if(r.statusCode===401){ready=true;break;}await delay(500);}check('production_host_ready',ready);
  report.phase='real_login';save();const auth=await login(cfg,client);const claims=JSON.parse(Buffer.from(auth.token.split('.')[1],'base64url').toString());check('real_claims',String(claims.defaulalias).toUpperCase()==='DA'&&Number(claims.usuarioid)>0);report.realLogin=true;report.loginStatus=auth.statusCode;
- if(process.argv.includes('--metadata-only')){
+ if(process.argv.includes('--metadata-only')||process.argv.includes('--with-form-metadata')){
   const metadata=await client.request({method:'GET',url:baseUrl+'/api/PlantillaRadicado/listaPlantilla',headers:{Accept:'application/json',Authorization:'Bearer '+auth.token}});
   check('capture_form_metadata_http',metadata.statusCode===200&&ci(metadata.data,'success')===true&&Array.isArray(ci(metadata.data,'data')));
   fs.writeFileSync(path.join(own,'campos-formulario-privados.json'),JSON.stringify(metadata.data,null,2));
   report.formMetadata={route:'/api/PlantillaRadicado/listaPlantilla',status:metadata.statusCode,sha256:hash(metadata.data),fieldNames:ci(metadata.data,'data').map(f=>ci(f,'name_campo'))};
-  const after=shared.readBatch(connections.DA,queries);report.sql.afterSha256=hash(after);check('metadata_document_rows_unchanged',hash(before)===hash(after));
-  report.apiAssemblySha256=hash(fs.readFileSync(path.join(api,'bin/Debug/net10.0/DocuArchi.Api.dll')));report.status='real_form_metadata_read';report.phase='complete';report.finishedAtUtc=new Date().toISOString();save();return;
+  if(process.argv.includes('--metadata-only')){
+   const after=shared.readBatch(connections.DA,queries);report.sql.afterSha256=hash(after);check('metadata_document_rows_unchanged',hash(before)===hash(after));
+   report.apiAssemblySha256=hash(fs.readFileSync(path.join(api,'bin/Debug/net10.0/DocuArchi.Api.dll')));report.status='real_form_metadata_read';report.phase='complete';report.finishedAtUtc=new Date().toISOString();save();return;
+  }
  }
  report.phase='copy_previews';save();const privateResponses=[];
  async function request(name,body,expectedStatus=200,token=true){
