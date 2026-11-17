@@ -8,4 +8,4 @@ Selección existente: documentos 1049, 1055 y 1051 (roles distintos y colisiones
 
 La búsqueda por lectura no encontró destinatarios internos inactivos ni IDs vacíos en estos candidatos. Esos límites no son PASS de E2E real: están cubiertos por pruebas controladas y quedan identificados para completar aceptación. No se crean fixtures, se reparan históricos ni se heredan autorizaciones de SCRUM-493. Otra tabla y saliente sin mapeo acreditado tienen comprobación controlada; falta aceptación HTTP de un candidato real válido de esos contextos.
 
-El puente de consumidor se ejecutará desde un arnés del coordinador usando fuentes React de lectura y sin enviar un alta; su resultado se distinguirá de interacción visual.
+El puente de consumidor se ejecutó desde el arnés del coordinador con respuestas/metadata HTTP reales y fuentes React de lectura: diez casos aprobados, sin enviar un alta y separados de interacción visual.

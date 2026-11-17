@@ -1,0 +1,699 @@
+{
+  "issueKey": "SCRUM-494",
+  "stage": "acceptance_http",
+  "startedAtUtc": "2026-11-17T21:33:17.247Z",
+  "realLogin": true,
+  "syntheticJwt": false,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "name": "documento_0_agrega",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 195,
+      "errorCodes": [],
+      "references": [],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "sugerir",
+          "hasReference": false
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "hasReference": false
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_0_remplaza",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 48,
+      "errorCodes": [],
+      "references": [],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "sugerir",
+          "hasReference": false
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "hasReference": false
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_1_agrega",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 63,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 190,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 32,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_1_remplaza",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 39,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 190,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 32,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_2_agrega",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 41,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 7,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 136,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_2_remplaza",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 40,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 7,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 136,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_3_agrega",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 44,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 190,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 144,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_3_remplaza",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 40,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 190,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 144,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_4_agrega",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 39,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 269,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 32,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "documento_4_remplaza",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 38,
+      "errorCodes": [],
+      "references": [
+        {
+          "canonical": "remitente",
+          "role": "remitente",
+          "type": "tercero_externo",
+          "id": 269,
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "role": "destinatario",
+          "type": "remitente_interno",
+          "id": 32,
+          "targetKey": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        }
+      ],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": true
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": true
+        }
+      ],
+      "matchesStorage": true
+    },
+    {
+      "name": "sin_autenticacion",
+      "status": 401,
+      "expectedStatus": 401,
+      "success": null,
+      "durationMs": 3,
+      "errorCodes": [],
+      "references": [],
+      "fieldCount": 0,
+      "specialFields": [],
+      "matchesStorage": false
+    },
+    {
+      "name": "request_invalido",
+      "status": 400,
+      "expectedStatus": 400,
+      "success": false,
+      "durationMs": 12,
+      "errorCodes": [
+        "CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA"
+      ],
+      "references": [],
+      "fieldCount": 0,
+      "specialFields": [],
+      "matchesStorage": false
+    },
+    {
+      "name": "tipo_invalido",
+      "status": 400,
+      "expectedStatus": 400,
+      "success": false,
+      "durationMs": 5,
+      "errorCodes": [
+        "CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO"
+      ],
+      "references": [],
+      "fieldCount": 0,
+      "specialFields": [],
+      "matchesStorage": false
+    },
+    {
+      "name": "origen_ausente",
+      "status": 404,
+      "expectedStatus": 404,
+      "success": false,
+      "durationMs": 12,
+      "errorCodes": [
+        "CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_NOT_FOUND"
+      ],
+      "references": [],
+      "fieldCount": 0,
+      "specialFields": [],
+      "matchesStorage": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "explicit_local_live_opt_in",
+      "passed": true
+    },
+    {
+      "name": "local_database",
+      "passed": true
+    },
+    {
+      "name": "development_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "five_real_documents",
+      "passed": true
+    },
+    {
+      "name": "real_credentials_available",
+      "passed": true
+    },
+    {
+      "name": "host_alive_0",
+      "passed": true
+    },
+    {
+      "name": "host_alive_1",
+      "passed": true
+    },
+    {
+      "name": "host_alive_2",
+      "passed": true
+    },
+    {
+      "name": "host_alive_3",
+      "passed": true
+    },
+    {
+      "name": "production_host_ready",
+      "passed": true
+    },
+    {
+      "name": "real_claims",
+      "passed": true
+    },
+    {
+      "name": "http_documento_0_agrega",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_0_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_0_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_0_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_0_remplaza",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_0_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_0_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_0_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_1_agrega",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_1_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_1_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_1_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_1_remplaza",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_1_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_1_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_1_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_2_agrega",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_2_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_2_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_2_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_2_remplaza",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_2_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_2_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_2_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_3_agrega",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_3_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_3_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_3_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_3_remplaza",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_3_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_3_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_3_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_4_agrega",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_4_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_4_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_4_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_documento_4_remplaza",
+      "passed": true
+    },
+    {
+      "name": "correct_references_documento_4_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_4_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_documento_4_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_sin_autenticacion",
+      "passed": true
+    },
+    {
+      "name": "http_request_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_tipo_invalido",
+      "passed": true
+    },
+    {
+      "name": "http_origen_ausente",
+      "passed": true
+    },
+    {
+      "name": "document_rows_and_index_unchanged",
+      "passed": true
+    }
+  ],
+  "phase": "complete",
+  "sql": {
+    "beforeSha256": "ec0000662a6958c8b7a42e1db6c564ba8a570abf7201a8802782b3f7aaac43a9",
+    "queryCount": 2,
+    "afterSha256": "ec0000662a6958c8b7a42e1db6c564ba8a570abf7201a8802782b3f7aaac43a9"
+  },
+  "loginStatus": 200,
+  "status": "real_http_passed",
+  "finishedAtUtc": "2026-11-17T21:33:59.089Z",
+  "runnerSha256": "32d59c5e9e65952bacdcb40a920e30e20196759d723c0b65f9f5c2bfc2ace2e9",
+  "apiAssemblySha256": "484a64904eb281f058f27f7a88a631bb1e868205a707b226463e9e30139c83fc",
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "target": "f0054dba7d8e1327c7494a7fe2e39bed0fb6e617",
+      "digest": "52f3697d2fe26c61589f24b76cdb7d096ee388be03e85fda189b3fefd80dc5f0"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "target": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "target": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "target": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "target": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "target": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
+      "digest": "8afeee832d2ca86603f1f2a934606296407b02f349b71b0134af04d527e0f8a9"
+    }
+  ],
+  "sourceResultPath": ".tmp/scrum494-aceptacion-1794951197247/resultado.json",
+  "sourceResultSha256": "11ab07d6b301e04466e1a3aa43cf82b7b48a291ea696a20ea92bd7b077ef1eb9",
+  "command": "node Tools/e2e-agent/run-scrum494-copiar-datos-real.cjs --live --current-test-db",
+  "limits": [
+    "API completa Production/login real/MySQL local existente: catorce casos sin crear fixtures ni modificar documentos.",
+    "Se cubren cuatro documentos con referencias válidas, una colisión recíproca y un documento con referencias no disponibles.",
+    "No acredita E2E visual, interno inactivo/vacío ni otra tabla real válida; no se excluyen automáticamente.",
+    "La metadata del formulario se consulta por separado con el mismo assembly de API; el cuerpo privado no se publica."
+  ]
+}

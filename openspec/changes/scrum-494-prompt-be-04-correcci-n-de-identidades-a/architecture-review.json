@@ -5,63 +5,180 @@
   "reviewedAtUtc": null,
   "commitSha": null,
   "requiredE2E": true,
-  "e2eEvidence": null,
+  "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real.json",
   "findings": [
     {
       "severity": "MAJOR",
-      "code": "REAL_ACCEPTANCE_AND_FINAL_DOCUMENTATION_PENDING",
-      "message": "Implementación y 163 pruebas controladas aprobadas. Aceptación HTTP real de la corrección, puente de consumidor y revisión/documentación final pendientes."
+      "code": "REAL_CASES_WITHOUT_CANDIDATES_PENDING",
+      "message": "14 casos reales y puente de 10 previews aprobados. Interno inactivo/ID vacío y otra tabla real válida siguen sin candidato acreditado; tareas 5.2/5.3 pendientes, sin excluirlas ni heredar autorización de fixtures."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "INTEGRATION_FLOW_PENDING",
+      "message": "Revisión global final, manifiesto de publicación, CI, merges, entrega final, archivo y Jira no completados. No declarar SCRUM cerrado ni invocar publish con la aceptación pendiente."
     }
   ],
   "apiErrorReview": {
     "scope": "existing_api_errors",
-    "reason": "POST copiar-datos y sus referencias opcionales; no migración global de errores.",
+    "reason": "Delta exclusivo de POST copiar-datos; causa y diagnóstico compatibles, sin migración general ni aceptación de los casos reales faltantes.",
     "requirements": [
       {
         "id": "ERR-01",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "HTTP serializado conserva Code/UserMessage y separa message técnico, RequestId y metadata controlada Stage/Operation/TechnicalCode/TechnicalDetail. Causas conocidas, desconocidas y nulas tienen diagnóstico seguro; no sólo lista de campos. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "Reutiliza catálogo y FromDescriptor existentes, proyección documental controlada y CWT scoped propia; no migra las fábricas de cuatro lecturas ni anexo/relación. Etapa preparation en frontera previa a claims y lookup en consultas comprobadas. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "QueryResult Success=false conserva Cause incluso nula sin fabricar una excepción desde ErrorMessage; servicio mantiene diagnóstico de detalle y sobrecarga interna. Pruebas observan misma causa/cadena y secundarios del logger, distinguiendo ausencia válida. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-494-pr\\Repositorio\\Radicador\\ConsultaPrevia\\Acciones\\ConsultaPreviaRadicadoActionRepository.Copia.cs",
+          "sha256": "06cbce2104ae688acb6626eef60a257bf943bdeaa8fad5b8bec2f490ccbea4aa"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "La proyección no traslada texto libre del proveedor; publica valores controlados antes de cualquier límite de mensaje. HTTP y logs no exponen SQL/rutas/secreto al final de texto de 3000 caracteres ni excepción cruda; no se usa sanitización posterior a truncado. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "Tests HTTP correlacionan RequestId normalizado, operación/etapa/código/status/duración y actor conocido o nulo en frontera. En el host real, trece respuestas tienen un único evento correlacionado; el 401 no llega al controller. Logger secundario no cambia éxito ni causa primaria. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "Dieciocho pruebas de HTTP controlado ejecutan controller/DI/servicio reales en Production y observan diagnóstico seguro también antes de claims. Catorce casos con Kestrel/API completa, login real y MySQL local confirman el recorrido de producción configurado; no certifican IIS. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-494-pr\\Controllers\\Radicacion\\ConsultaPrevia\\ConsultaPreviaRadicadoController.cs",
+          "sha256": "98e8663dbb1e54740b2dac227d9dede411d432496f8fdac345f08487804481a8"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "Catálogo, Code/UserMessage/message/HTTP y DTO públicos preservados; FromDescriptor y DTOs no cambian. Se documenta la variación segura Estrategia=sugerir sin Referencia; diez previews HTTP reales atraviesan normalizador/adaptador/mappers React originales con metadata real, sin cambio de código o alta. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
-        "status": "pending",
-        "explanation": "Requiere código y evidencia ejecutada vigente conforme a la norma; no aprobado por el plan."
+        "status": "passed",
+        "explanation": "163 pruebas pasan sin omisiones: 29 de copia/identidad, 18 de HTTP Production y 116 regresiones compartidas. Se añaden 14 HTTP reales y diez puentes de contrato. Casos reales sin datos y E2E visual permanecen explícitos, no se atribuyen como aprobados. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Acciones\\ConsultaPreviaRadicadoActionService.Copia.cs",
+          "sha256": "6cfca09fec9f3ca1751090d63fd8f18a1f1778c2dc73610602f4ff6d2d0a5439"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
       }
     ]
   },
   "codeReadabilityReview": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-17T21:23:05.426809+00:00",
+    "reviewedAtUtc": "2026-11-17T22:00:04.844881+00:00",
     "members": [
       {
         "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarReferenciasCopiaAsync`0(:string,:long,:string,:string,:CancellationToken)",
@@ -165,7 +282,7 @@
       },
       {
         "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CrearFalloCopiaConsultaPrevia`1(:string,:string,:string?,:Exception?,:AppMeta?,:ILogger?,:long?,:long?)",
-        "sourceHash": "9230340977b77a3350f31c4eb2238b7a1c3b7ca9403753430f48853869bf0403",
+        "sourceHash": "74c7fb9d5a498acdddab00cdb57c59301f8f79ae6eacf596ca5c4b1db6e01c17",
         "status": "passed",
         "explanation": "Reutiliza catálogo y proyección segura sin cambiar FromDescriptor ni scopes previos; mantiene message/HTTP y conserva causa/cadena/secondary en CWT interna. Campo/operación/correlación controlados también en Production. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
       },

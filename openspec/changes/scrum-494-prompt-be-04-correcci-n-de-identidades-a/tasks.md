@@ -64,32 +64,32 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 ## 5. Aceptación real y consumidor
 
-- [ ] 5.1 [M] Adecuar el arnés real y su oráculo independiente. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js y runner propio`. Origen: D-03, D-10, RQ-03, RQ-11. Verificación: Expectativas desde escritor/datos autorizados; login real sin fallback; no live por defecto.
+- [x] 5.1 [M] Adecuar el arnés real y su oráculo independiente. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js y runner propio`. Origen: D-03, D-10, RQ-03, RQ-11. Verificación: Expectativas desde escritor/datos autorizados; login real sin fallback; no live por defecto.
 
 - [ ] 5.2 [M] Ejecutar preview real con procedencia acreditada. Área/archivos: `API Production completa y SQL de MySQL existente`. Origen: D-03, D-05, D-10, RQ-02, RQ-03, RQ-05, RQ-11. Verificación: Ambos roles, otra tabla y direcciones acreditadas coinciden con almacenamiento independiente.
 
 - [ ] 5.3 [M] Acreditar colisiones y referencias no disponibles. Área/archivos: `Casos reales autorizados o fixtures propios delimitados`. Origen: D-05, D-06, D-10, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Colisión recíproca y ausencia/inactividad no asocian IDs cruzados; distinguir casos controlados y reales.
 
-- [ ] 5.4 [M] Verificar integridad del alcance y limpieza propia. Área/archivos: `Oráculo antes/después y recursos del runner`. Origen: D-09, D-10, RQ-08, RQ-11. Verificación: Preview no modifica SQL; seed propio limpiado si lo hubo; hosts propios detenidos.
+- [x] 5.4 [M] Verificar integridad del alcance y limpieza propia. Área/archivos: `Oráculo antes/después y recursos del runner`. Origen: D-09, D-10, RQ-08, RQ-11. Verificación: Preview no modifica SQL; seed propio limpiado si lo hubo; hosts propios detenidos.
 
-- [ ] 5.5 [M] Verificar puente de contrato con consumidores originales. Área/archivos: `Arnés del coordinador y React de lectura`. Origen: D-04, D-06, D-11, RQ-04, RQ-06, RQ-11. Verificación: Respuesta HTTP real llega coherente a normalización/adaptador/request sin enviar alta; no llamarlo E2E visual.
+- [x] 5.5 [M] Verificar puente de contrato con consumidores originales. Área/archivos: `Arnés del coordinador y React de lectura`. Origen: D-04, D-06, D-11, RQ-04, RQ-06, RQ-11. Verificación: Respuesta HTTP real llega coherente a normalización/adaptador/request sin enviar alta; no llamarlo E2E visual.
 
 
 ## 6. Documentación y revisión
 
-- [ ] 6.1 [M] Redactar prompt FE-04 autocontenido y muestras. Área/archivos: `Docs494/Prompt-React-FE04.md y evidencia HTTP sanitizada`. Origen: D-04, D-11, RQ-04, RQ-11, RQ-12. Verificación: Contrato/límites/oráculo/IDs/ausencias disponibles sin editar ni requerir archivos backend en React.
+- [x] 6.1 [M] Redactar prompt FE-04 autocontenido y muestras. Área/archivos: `Docs494/Prompt-React-FE04.md y evidencia HTTP sanitizada`. Origen: D-04, D-11, RQ-04, RQ-11, RQ-12. Verificación: Contrato/límites/oráculo/IDs/ausencias disponibles sin editar ni requerir archivos backend en React.
 
-- [ ] 6.2 [M] Actualizar documentación técnica propia y antecedentes. Área/archivos: `Docs494/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Pruebas.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-12, RQ-01, RQ-11, RQ-12. Verificación: Separar baseline, ejecución real, límites y commits; enlazar 391/485/491/492/493.
+- [x] 6.2 [M] Actualizar documentación técnica propia y antecedentes. Área/archivos: `Docs494/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Pruebas.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md`. Origen: D-12, RQ-01, RQ-11, RQ-12. Verificación: Separar baseline, ejecución real, límites y commits; enlazar 391/485/491/492/493.
 
-- [ ] 6.3 [M] Contrastar inventario y casos con código real. Área/archivos: `Docs494/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-09, D-12, RQ-08, RQ-10, RQ-12. Verificación: Símbolos/propiedades/DTOs/global auth/binding y siete endpoints del archivo compartido reflejados.
+- [x] 6.3 [M] Contrastar inventario y casos con código real. Área/archivos: `Docs494/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json`. Origen: D-09, D-12, RQ-08, RQ-10, RQ-12. Verificación: Símbolos/propiedades/DTOs/global auth/binding y siete endpoints del archivo compartido reflejados.
 
-- [ ] 6.4 [M] Construir cuatro diagramas canónicos. Área/archivos: `Docs494/Diagramas/01-Casos-De-Uso.md; 02-Secuencia.md; 03-Estados.md; 04-Clases.md`. Origen: D-09, D-12, RQ-07, RQ-08, RQ-12. Verificación: Firmas y propietarios exactos; conceptos/externos justificados y archivos exigidos independientemente.
+- [x] 6.4 [M] Construir cuatro diagramas canónicos. Área/archivos: `Docs494/Diagramas/01-Casos-De-Uso.md; 02-Secuencia.md; 03-Estados.md; 04-Clases.md`. Origen: D-09, D-12, RQ-07, RQ-08, RQ-12. Verificación: Firmas y propietarios exactos; conceptos/externos justificados y archivos exigidos independientemente.
 
-- [ ] 6.5 [M] Validar documentación local vigente. Área/archivos: `Docs494/documentation-local.json y local-documentation.json del cambio`. Origen: D-12, RQ-12. Verificación: DOC-01..08 PASS local con revisión semántica y hashes actuales; sin añadir CI ni certificar comportamiento.
+- [x] 6.5 [M] Validar documentación local vigente. Área/archivos: `Docs494/documentation-local.json y local-documentation.json del cambio`. Origen: D-12, RQ-12. Verificación: DOC-01..08 PASS local con revisión semántica y hashes actuales; sin añadir CI ni certificar comportamiento.
 
 - [x] 6.6 [M] Revisar legibilidad de los miembros afectados. Área/archivos: `architecture-review.json.codeReadabilityReview y reporte LEG`. Origen: D-09, D-12, RQ-12. Verificación: Nombres/XML/param/returns y excepciones por miembro revisados; Verify en hashes actuales.
 
-- [ ] 6.7 [M] Registrar evidencia ejecutada por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-07, D-08, D-12, RQ-09, RQ-12. Verificación: Ocho requisitos con código/prueba/resultado/comando/commit y hash vigentes; sin PASS textual.
+- [x] 6.7 [M] Registrar evidencia ejecutada por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-07, D-08, D-12, RQ-09, RQ-12. Verificación: Ocho requisitos con código/prueba/resultado/comando/commit y hash vigentes; sin PASS textual.
 
 - [ ] 6.8 [M] Revisar aceptación arquitectónica del conjunto. Área/archivos: `architecture-review.json y evidencias del ticket`. Origen: D-12, RQ-10, RQ-11, RQ-12. Verificación: Revisión ligada al commit probado; faltantes/omisiones reales explícitos y bloqueantes corregidos.
 

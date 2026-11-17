@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-494",
   "stage": "acceptance_http",
-  "startedAtUtc": "2026-11-17T21:33:17.247Z",
+  "startedAtUtc": "2026-11-17T22:06:09.676Z",
   "realLogin": true,
   "syntheticJwt": false,
   "documentWritesExecuted": 0,
@@ -11,7 +11,7 @@
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 195,
+      "durationMs": 135,
       "errorCodes": [],
       "references": [],
       "fieldCount": 14,
@@ -27,14 +27,15 @@
           "hasReference": false
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_0_remplaza",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 48,
+      "durationMs": 39,
       "errorCodes": [],
       "references": [],
       "fieldCount": 14,
@@ -50,14 +51,15 @@
           "hasReference": false
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_1_agrega",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 63,
+      "durationMs": 50,
       "errorCodes": [],
       "references": [
         {
@@ -88,14 +90,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_1_remplaza",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 39,
+      "durationMs": 34,
       "errorCodes": [],
       "references": [
         {
@@ -126,14 +129,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_2_agrega",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 41,
+      "durationMs": 32,
       "errorCodes": [],
       "references": [
         {
@@ -164,14 +168,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_2_remplaza",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 40,
+      "durationMs": 33,
       "errorCodes": [],
       "references": [
         {
@@ -202,14 +207,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_3_agrega",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 44,
+      "durationMs": 33,
       "errorCodes": [],
       "references": [
         {
@@ -240,14 +246,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_3_remplaza",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 40,
+      "durationMs": 29,
       "errorCodes": [],
       "references": [
         {
@@ -278,14 +285,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_4_agrega",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 39,
+      "durationMs": 30,
       "errorCodes": [],
       "references": [
         {
@@ -316,14 +324,15 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "documento_4_remplaza",
       "status": 200,
       "expectedStatus": 200,
       "success": true,
-      "durationMs": 38,
+      "durationMs": 37,
       "errorCodes": [],
       "references": [
         {
@@ -354,7 +363,8 @@
           "hasReference": true
         }
       ],
-      "matchesStorage": true
+      "matchesStorage": true,
+      "referenceCheckApplicable": true
     },
     {
       "name": "sin_autenticacion",
@@ -366,49 +376,53 @@
       "references": [],
       "fieldCount": 0,
       "specialFields": [],
-      "matchesStorage": false
+      "matchesStorage": false,
+      "referenceCheckApplicable": false
     },
     {
       "name": "request_invalido",
       "status": 400,
       "expectedStatus": 400,
       "success": false,
-      "durationMs": 12,
+      "durationMs": 9,
       "errorCodes": [
         "CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA"
       ],
       "references": [],
       "fieldCount": 0,
       "specialFields": [],
-      "matchesStorage": false
+      "matchesStorage": false,
+      "referenceCheckApplicable": false
     },
     {
       "name": "tipo_invalido",
       "status": 400,
       "expectedStatus": 400,
       "success": false,
-      "durationMs": 5,
+      "durationMs": 4,
       "errorCodes": [
         "CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO"
       ],
       "references": [],
       "fieldCount": 0,
       "specialFields": [],
-      "matchesStorage": false
+      "matchesStorage": false,
+      "referenceCheckApplicable": false
     },
     {
       "name": "origen_ausente",
       "status": 404,
       "expectedStatus": 404,
       "success": false,
-      "durationMs": 12,
+      "durationMs": 9,
       "errorCodes": [
         "CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_NOT_FOUND"
       ],
       "references": [],
       "fieldCount": 0,
       "specialFields": [],
-      "matchesStorage": null
+      "matchesStorage": null,
+      "referenceCheckApplicable": false
     }
   ],
   "checks": [
@@ -445,15 +459,15 @@
       "passed": true
     },
     {
-      "name": "host_alive_3",
-      "passed": true
-    },
-    {
       "name": "production_host_ready",
       "passed": true
     },
     {
       "name": "real_claims",
+      "passed": true
+    },
+    {
+      "name": "capture_form_metadata_http",
       "passed": true
     },
     {
@@ -638,62 +652,91 @@
     }
   ],
   "phase": "complete",
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "593bee19ba9e6c717f34e007649c23b7c350400a",
+      "digest": "0160a8a3fcda3c7ce9ee03d238d02d102f5a295e824d5f3ca45626b0eb861c93"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "digest": "94ba6c720c9abd234c4ab8cf28d363928186bc7e30427bf04e92c240c6d0a625"
+    }
+  ],
+  "checkpointStage": "development",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "795042f8577b0002b3cd64f9deb79e8f9538cfe8b65768db1f6a6ad98afe358a",
+    "MiApp.Models": "b7e11f823d48b392e349899627ad9e24d2e993566d63b491eabefa4ccd10fab9",
+    "MiApp.Repository": "51034eeaec0fa5c86d9e2ae43ab752d472126fcc5ffd3a524e1c3ab0c1846267",
+    "MiApp.Services": "35fe5ad85a53439a5396afda9114f1ff70271e49bfd77cdd1273c03a63a730d2",
+    "MiApp.DTOs": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+  },
   "sql": {
     "beforeSha256": "ec0000662a6958c8b7a42e1db6c564ba8a570abf7201a8802782b3f7aaac43a9",
     "queryCount": 2,
     "afterSha256": "ec0000662a6958c8b7a42e1db6c564ba8a570abf7201a8802782b3f7aaac43a9"
   },
   "loginStatus": 200,
+  "formMetadata": {
+    "route": "/api/PlantillaRadicado/listaPlantilla",
+    "status": 200,
+    "sha256": "1298d616b514cdf2d056c47011813d21b1b6902d41b282b07c9321e00b2c76f0",
+    "fieldNames": [
+      "Descripcion_Documento",
+      "TipoRadicado",
+      "RE_flujo_trabajo",
+      "ASUNTO",
+      "REMITENTE_COR",
+      "Destinatario_Cor",
+      "FECHALIMITERESPUESTA",
+      "ANEXOS_COR",
+      "IDENTIFICACION_REMITENTE",
+      "GRUPOSOCIAL",
+      "MEDIORECEPCION",
+      "CODIGOCLIENTE",
+      "PLACA"
+    ]
+  },
   "status": "real_http_passed",
-  "finishedAtUtc": "2026-11-17T21:33:59.089Z",
-  "runnerSha256": "32d59c5e9e65952bacdcb40a920e30e20196759d723c0b65f9f5c2bfc2ace2e9",
-  "apiAssemblySha256": "484a64904eb281f058f27f7a88a631bb1e868205a707b226463e9e30139c83fc",
+  "finishedAtUtc": "2026-11-17T22:06:51.771Z",
+  "runnerSha256": "479e4824e4a4fccaa9225e2f63a49edb175480814b802b37064cf06986a54db3",
+  "apiAssemblySha256": "795042f8577b0002b3cd64f9deb79e8f9538cfe8b65768db1f6a6ad98afe358a",
   "ownedHostStopped": true,
   "ownedPortClosed": true,
-  "runtimeUnit": [
-    {
-      "name": "DocuArchiCore",
-      "target": "f0054dba7d8e1327c7494a7fe2e39bed0fb6e617",
-      "digest": "52f3697d2fe26c61589f24b76cdb7d096ee388be03e85fda189b3fefd80dc5f0"
-    },
-    {
-      "name": "DocuArchi.Api",
-      "target": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
-      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
-    },
-    {
-      "name": "DocuArchiCore.Abstractions",
-      "target": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
-    },
-    {
-      "name": "MiApp.DTOs",
-      "target": "e954ae77480ea308e302566c3bd25538b05ec545",
-      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
-    },
-    {
-      "name": "MiApp.Models",
-      "target": "3f7a94ae0eca86538438718f888a76b5d880128f",
-      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
-    },
-    {
-      "name": "MiApp.Repository",
-      "target": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
-      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
-    },
-    {
-      "name": "MiApp.Services",
-      "target": "f51c58f6b516f899bf7bd93bcca48574087a71e9",
-      "digest": "8afeee832d2ca86603f1f2a934606296407b02f349b71b0134af04d527e0f8a9"
-    }
-  ],
-  "sourceResultPath": ".tmp/scrum494-aceptacion-1794951197247/resultado.json",
-  "sourceResultSha256": "11ab07d6b301e04466e1a3aa43cf82b7b48a291ea696a20ea92bd7b077ef1eb9",
-  "command": "node Tools/e2e-agent/run-scrum494-copiar-datos-real.cjs --live --current-test-db",
+  "command": "node Tools/e2e-agent/run-scrum494-copiar-datos-real.cjs --live --current-test-db --with-form-metadata",
+  "sourceResultPath": ".tmp/scrum494-aceptacion-1794953169675/resultado.json",
+  "sourceResultSha256": "ac123975713b6e706823e71d3b108c34dd1530f1aca311d509608f6c834f20cd",
   "limits": [
-    "API completa Production/login real/MySQL local existente: catorce casos sin crear fixtures ni modificar documentos.",
-    "Se cubren cuatro documentos con referencias válidas, una colisión recíproca y un documento con referencias no disponibles.",
-    "No acredita E2E visual, interno inactivo/vacío ni otra tabla real válida; no se excluyen automáticamente.",
-    "La metadata del formulario se consulta por separado con el mismo assembly de API; el cuerpo privado no se publica."
+    "Catorce casos HTTP con API completa Production/login real/MySQL local, sobre cinco documentos existentes.",
+    "Integridad SQL acreditada sólo para las filas documentales e índice seleccionados; login no se presenta como operación sin efectos de autenticación.",
+    "Interno inactivo, ID vacío y otra tabla real válida no tienen candidatos acreditados en esta ejecución; no se marcan como PASS.",
+    "No E2E visual, nuevas altas, fixtures nuevos ni despliegue IIS."
   ]
 }

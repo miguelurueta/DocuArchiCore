@@ -1,0 +1,156 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "passed_real_http_log_correlation",
+  "correlatedControllerResponses": 13,
+  "authenticationMiddlewareOnly": 1,
+  "events": [
+    {
+      "case": "documento_0_agrega",
+      "requestId": "0HNQ4US73L7A7:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_0_remplaza",
+      "requestId": "0HNQ4US73L7A8:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_1_agrega",
+      "requestId": "0HNQ4US73L7A9:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_1_remplaza",
+      "requestId": "0HNQ4US73L7AA:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_2_agrega",
+      "requestId": "0HNQ4US73L7AB:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_2_remplaza",
+      "requestId": "0HNQ4US73L7AC:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_3_agrega",
+      "requestId": "0HNQ4US73L7AD:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_3_remplaza",
+      "requestId": "0HNQ4US73L7AE:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_4_agrega",
+      "requestId": "0HNQ4US73L7AF:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "documento_4_remplaza",
+      "requestId": "0HNQ4US73L7AG:00000001",
+      "singleMatchingEvent": true,
+      "stage": "complete",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": null,
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "request_invalido",
+      "requestId": "0HNQ4US73L7AI:00000001",
+      "singleMatchingEvent": true,
+      "stage": "validation",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": "CONSULTA_PREVIA_COPIAR_PLANTILLA_ORIGEN_INVALIDA",
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "tipo_invalido",
+      "requestId": "0HNQ4US73L7AJ:00000001",
+      "singleMatchingEvent": true,
+      "stage": "validation",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": "CONSULTA_PREVIA_COPIAR_TIPO_DESTINO_INVALIDO",
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    },
+    {
+      "case": "origen_ausente",
+      "requestId": "0HNQ4US73L7AK:00000001",
+      "singleMatchingEvent": true,
+      "stage": "validation",
+      "operation": "consulta-previa.copiar-datos",
+      "errorCode": "CONSULTA_PREVIA_COPIAR_RADICADO_ORIGEN_NOT_FOUND",
+      "actorAccredited": true,
+      "durationObserved": true,
+      "rawExceptionLogged": false
+    }
+  ],
+  "privateLogSha256": "ffbeeff868f463bb38a8c8395b1aa0cc00430a00094d98317a73be6019b4694f",
+  "limits": [
+    "Comprueba la ejecución real registrada; no adjunta el log privado completo ni contenido documental.",
+    "El 401 de autenticación no alcanza el controller ni requiere fabricar un evento de la operación."
+  ]
+}

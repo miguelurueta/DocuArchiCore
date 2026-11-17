@@ -12,4 +12,6 @@ Controller conserva POST, DTO, autorización y resolución HTTP. Normaliza corre
 
 La composición modular existente resolvió las capacidades sin nuevos registros en Program.cs. React, DTOs públicos y Abstractions no recibieron cambios de implementación.
 
-[Fuentes y commits](Evidencias/fuentes-implementacion.json), [163 pruebas](Evidencias/pruebas-controladas.json), [LEG de 19 miembros](Evidencias/validacion-legibilidad.json) y [HTTP real](Evidencias/e2e-http-real.json). La revisión DOC estructural final y aceptación arquitectónica completa siguen pendientes.
+[Fuentes y commits](Evidencias/fuentes-implementacion.json), [163 pruebas](Evidencias/pruebas-controladas.json), [LEG de 19 miembros](Evidencias/validacion-legibilidad.json) y [HTTP real](Evidencias/e2e-http-real.json). La revisión DOC estructural local se registra con fuentes finales; la aceptación arquitectónica completa sigue pendiente por casos reales sin candidato.
+
+Los fallos inesperados de frontera usan Stage=preparation; las lecturas fallidas conservan lookup y los rechazos controlados validation. La revisión no atribuye una consulta SQL a un fallo previo de claims.

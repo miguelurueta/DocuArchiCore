@@ -24,4 +24,8 @@ No se encontraron candidatos reales de interno inactivo ni IDs vacíos en la sel
 
 El puente del consumidor usa respuestas reales y metadata de captura del mismo assembly; el primer intento usó campos derivados del preview y falló por metadata de entrada incorrecta. Se conserva como intento del arnés, no como fallo demostrado de UI. El resultado definitivo se registra aparte. Ningún puente en memoria se presenta como E2E visual.
 
-La documentación DOC final, revisión arquitectónica, publicación, CI, merge y cierre Jira siguen pendientes. No se ejecutó Docker ni un alta de radicación.
+La validación DOC local se completa contra fuentes finales; la aceptación arquitectónica, publicación, CI, merge y cierre Jira siguen pendientes. No se ejecutó Docker ni un alta de radicación.
+
+## Versión final vinculada
+
+La última ejecución usa siete commits fijados y hashes de las seis DLL del host, registrados en e2e-http-real.json. Se repitieron 163 pruebas después de precisar Stage=preparation para fallos de frontera previos a claims, sin atribuirles SQL. Los 14 casos reales y los 10 puentes con metadata del mismo host pasaron nuevamente. Trece respuestas del controller tienen exactamente un evento correlacionado y actor acreditado; el 401 se resuelve en autenticación.

@@ -2,9 +2,13 @@
 
 Fecha: 2026-11-17. Backend relacionado: SCRUM-494. Estado: traspaso frontend autocontenido; no asigna un SCRUM frontend ni acredita implementación o E2E visual de React. Este archivo incluye los contratos y criterios necesarios para su responsabilidad y puede utilizarse individualmente.
 
-## ROL Y ENTORNO DE TRABAJO
+## ROL ESPERADO
 
 Actúa como arquitecto frontend y desarrollador senior React/TypeScript en el workspace React donde se ejecute este prompt. Lee sus AGENTS.md, package.json, convenciones, configuración de pruebas y documentación local. Todas las rutas de código mencionadas son relativas a ese workspace; localizar los símbolos por nombre si cambiaron de carpeta. Registrar la rama/commit y preservar trabajo ajeno.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: frontend. El alcance es consumo React/TypeScript y documentación local. Las rutas y respuestas del servidor sólo definen el contrato consumido; no se crean ni modifican APIs, controllers, servicios C# o bases de datos desde este prompt.
 
 ## OBJETIVO Y ALCANCE
 
@@ -106,7 +110,11 @@ Ejemplo sintético: destinatario esperado 7001, remitente externo 8002. El nombr
 9. Separar error técnico de ausencia/inactividad de referencia; un fallo del servicio no se presenta como copia exitosa con IDs vacíos.
 10. Mantener el preview como lectura; aplicar datos al formulario no realiza un alta ni una modificación del documento origen.
 
-## PRUEBAS Y CRITERIOS DE ACEPTACIÓN
+## PRUEBAS OBLIGATORIAS
+
+Ejecutar las pruebas focales del workspace y distinguir respuestas reales, dobles controlados y recorrido visual.
+
+## CRITERIOS DE ACEPTACION
 
 - Preview normalizado → adaptador → form.setFieldsValue → selector → mapper final: comprobar nombre e ID en cada frontera.
 - IDs internos/externos distintos, colisión numérica entre dominios, mismo nombre con IDs distintos y el ejemplo 7001/8002.
@@ -116,7 +124,7 @@ Ejemplo sintético: destinatario esperado 7001, remitente externo 8002. El nombr
 - Probar ambos roles y direcciones realmente soportadas. Las expectativas se basan en identidades conocidas del fixture, no en el mismo mapping que se quiere corregir.
 - Probar el mapper sin enviar altas reales. Un recorrido persistente se ejecuta solo en ambiente y fixtures autorizados, con evidencia separada.
 
-## RESTRICCIONES Y TRATAMIENTO DE ERRORES
+## RESTRICCIONES CRITICAS
 
 Tipo: frontend. Cambiar únicamente React/TypeScript y documentación local de esta responsabilidad. Mantener tipos estrictos, clientes HTTP, autenticación y helpers existentes. Las APIs son fronteras de consumo: cualquier corrección servidor necesaria se comunica mediante contrato, caso reproducible y respuesta HTTP, sin editar servidor desde esta implementación.
 
@@ -124,15 +132,17 @@ Distinguir éxito vacío, error HTTP, success=false, respuesta incompatible y ca
 
 Reutilizar componentes, estado y normalizadores del módulo. Conservar trabajos ajenos y contratos públicos del detalle y alta. Cambios en controles compartidos deben ser compatibles u opt-in y verificarse sobre sus consumidores. No crear mocks de producción ni identidades a partir de texto.
 
-## DOCUMENTACIÓN, VERIFICACIÓN Y ENTREGA
+## DOCUMENTACION TECNICA
 
-Ubicar la documentación del componente dentro del propio workspace React y actualizarla con el cambio, contratos consumidos, decisiones, pruebas y límites. Si hay SCRUM asignado, crear su carpeta técnica propia según convenciones locales y enlazar la documentación previa sin acumular tickets distintos en la implementación original ni reescribir evidencias históricas. No inventar un ticket.
+Ubicar y actualizar documentación existente del componente dentro del propio workspace React, o solicitar ruta si sus convenciones no fijan una ubicación. Mantenerla con el cambio, contratos consumidos, decisiones, pruebas y límites. Si hay SCRUM asignado, crear su carpeta técnica propia según convenciones locales y enlazar la documentación previa sin acumular tickets distintos en la implementación original ni reescribir evidencias históricas. No inventar un ticket.
 
 Documentar componentes/hooks/funciones afectados, parámetros, retornos, estados y errores reales, así como flujos y diagramas que correspondan al cambio. Mantener documentación y evidencia junto al proyecto frontend según sus instrucciones locales; no exigir herramientas, rutas o archivos que no existan allí.
 
 Leer package.json y la configuración de pruebas del workspace. Ejecutar pruebas unitarias/componentes focales de los archivos afectados, build con el script local y recorrido de navegador cuando exista el entorno autorizado. Usar los comandos reales del proyecto; por ejemplo, npm test -- --run <archivos> y npm run build si esos scripts están declarados. Adaptar la invocación a la shell. No instalar dependencias ni crear scripts de validación solo para suplir convenciones inexistentes.
 
 Registrar comandos efectivamente ejecutados, resultados, omisiones y bloqueos, junto con versión/commit frontend y versión del servicio integrada cuando estén disponibles. Ejemplos y fixtures incluidos en el prompt no son capturas reales. Las pruebas con mocks no acreditan funcionamiento del servidor. No declarar aceptación de integración solo por build ni por una revisión textual.
+
+## ENTREGABLE FINAL
 
 Entregar archivos cambiados, comportamiento final, contratos utilizados, pruebas/evidencia y pendientes. Conservar autonomía entre documento de instrucciones e implementación: este prompt no acredita que el código o las pruebas ya estén realizados.
 
