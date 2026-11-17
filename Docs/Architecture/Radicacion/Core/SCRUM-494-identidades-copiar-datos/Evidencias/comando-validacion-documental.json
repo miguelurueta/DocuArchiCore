@@ -1,14 +1,12 @@
 {
-  "executedAtUtc": "2026-11-17T22:31:38.169983+00:00",
+  "executedAtUtc": "2026-11-17T23:34:54.816086+00:00",
   "command": "python .tmp/scrum494-validar-documentacion.py validate",
-  "runnerCommand": "node Tools/documentation-tests/validate-local.mjs --config Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/documentation-local.json --repo-map .tmp/scrum494-repo-map.json --report .tmp/scrum494-documentacion-validacion.json --refresh",
   "exitCode": 0,
   "status": "passed",
   "symbols": 597,
   "requiredDiagrams": 4,
   "requiredUseCases": 4,
   "controllerEndpoints": 7,
-  "scope": "Fuentes/contexto/referencias de cinco repositorios, descritos en documentation-local.json",
-  "resultSha256": "e70bc84c417c33c8c0a791f04bd085144445f692523776c094d6c03709117a05",
-  "limits": "Correspondencia estructural y revisión documental local; no acredita totalidad de comportamiento ni añade CI."
+  "resultSha256": "05856d03493f4c58a3ab3064799c6dc9df9e3b114f91fa413413f7b56c1aa7cc",
+  "scope": "Documentación actualizada con seis casos HTTP salientes adicionales. Validación local, sin CI y sin certificar totalidad de comportamiento."
 }

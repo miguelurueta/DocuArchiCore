@@ -1,0 +1,182 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "prepared_scope_checks_passed_not_executed",
+  "verifiedAtUtc": "2026-11-17T23:22:53.618856+00:00",
+  "planSha256": "6da91734a32053d74323cd507c1d08865c7f9ccec37ffcfc0062b51d7601506c",
+  "checks": [
+    {
+      "name": "own_pending_authorization",
+      "passed": true
+    },
+    {
+      "name": "no_execution",
+      "passed": true
+    },
+    {
+      "name": "exact_scope",
+      "passed": true
+    },
+    {
+      "name": "two_inserts",
+      "passed": true
+    },
+    {
+      "name": "two_deletes",
+      "passed": true
+    },
+    {
+      "name": "four_http_previews",
+      "passed": true
+    },
+    {
+      "name": "parameters_exact_0",
+      "passed": true
+    },
+    {
+      "name": "one_statement_0",
+      "passed": true
+    },
+    {
+      "name": "cardinality_one_0",
+      "passed": true
+    },
+    {
+      "name": "no_ddl_upsert_0",
+      "passed": true
+    },
+    {
+      "name": "parameters_exact_1",
+      "passed": true
+    },
+    {
+      "name": "one_statement_1",
+      "passed": true
+    },
+    {
+      "name": "cardinality_one_1",
+      "passed": true
+    },
+    {
+      "name": "no_ddl_upsert_1",
+      "passed": true
+    },
+    {
+      "name": "parameters_exact_2",
+      "passed": true
+    },
+    {
+      "name": "one_statement_2",
+      "passed": true
+    },
+    {
+      "name": "cardinality_one_2",
+      "passed": true
+    },
+    {
+      "name": "no_ddl_upsert_2",
+      "passed": true
+    },
+    {
+      "name": "full_owned_identity_2",
+      "passed": true
+    },
+    {
+      "name": "exact_own_sequence_2",
+      "passed": true
+    },
+    {
+      "name": "no_expansive_or_2",
+      "passed": true
+    },
+    {
+      "name": "parameters_exact_3",
+      "passed": true
+    },
+    {
+      "name": "one_statement_3",
+      "passed": true
+    },
+    {
+      "name": "cardinality_one_3",
+      "passed": true
+    },
+    {
+      "name": "no_ddl_upsert_3",
+      "passed": true
+    },
+    {
+      "name": "full_owned_identity_3",
+      "passed": true
+    },
+    {
+      "name": "exact_own_sequence_3",
+      "passed": true
+    },
+    {
+      "name": "no_expansive_or_3",
+      "passed": true
+    },
+    {
+      "name": "parameters_exact_4",
+      "passed": true
+    },
+    {
+      "name": "one_statement_4",
+      "passed": true
+    },
+    {
+      "name": "cardinality_one_4",
+      "passed": true
+    },
+    {
+      "name": "no_ddl_upsert_4",
+      "passed": true
+    },
+    {
+      "name": "full_owned_identity_4",
+      "passed": true
+    },
+    {
+      "name": "exact_own_sequence_4",
+      "passed": true
+    },
+    {
+      "name": "no_expansive_or_4",
+      "passed": true
+    },
+    {
+      "name": "all_required_columns_rad_gestion",
+      "passed": true
+    },
+    {
+      "name": "only_real_columns_rad_gestion",
+      "passed": true
+    },
+    {
+      "name": "all_required_columns_ra_registro_general_radicacion",
+      "passed": true
+    },
+    {
+      "name": "only_real_columns_ra_registro_general_radicacion",
+      "passed": true
+    },
+    {
+      "name": "owned_zero_transition_only",
+      "passed": true
+    },
+    {
+      "name": "inactive_still_observed",
+      "passed": true
+    },
+    {
+      "name": "catalogue_names_nonempty",
+      "passed": true
+    },
+    {
+      "name": "sequence_marker_and_length",
+      "passed": true
+    }
+  ],
+  "writesExecuted": 0,
+  "limits": "Validación estática y preflight SELECT; no acredita semilla, limpieza ni E2E de esos casos. El ejecutor acotado y sus guardas deben existir antes de cualquier escritura autorizada."
+}

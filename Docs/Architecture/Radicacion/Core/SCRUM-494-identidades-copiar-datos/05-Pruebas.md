@@ -29,3 +29,7 @@ La validación DOC local se completa contra fuentes finales; la aceptación arqu
 ## Versión final vinculada
 
 La última ejecución usa siete commits fijados y hashes de las seis DLL del host, registrados en e2e-http-real.json. Se repitieron 163 pruebas después de precisar Stage=preparation para fallos de frontera previos a claims, sin atribuirles SQL. Los 14 casos reales y los 10 puentes con metadata del mismo host pasaron nuevamente. Trece respuestas del controller tienen exactamente un evento correlacionado y actor acreditado; el 401 se resuelve en autenticación.
+
+## Ampliación real a tabla saliente
+
+[Evidencia adicional](Evidencias/e2e-http-real-salientes.json): login real, API completa Production y MySQL existente; tres documentos históricos 379/380/381 de plantilla 69, dos modos cada uno. Se verificaron unicidad global del índice y coincidencia PK/plantilla/consecutivo/tabla configurada. Los seis previews HTTP 200 preservaron nombres y asunto del almacenamiento, ambos roles en sugerir y sin referencia por mapeo saliente no acreditado. Snapshot SQL antes/después idéntico; cero escrituras; host detenido y puerto cerrado. Total acumulado: 20 HTTP reales. No acredita interacción visual ni los casos de inactividad/ID cero pendientes.

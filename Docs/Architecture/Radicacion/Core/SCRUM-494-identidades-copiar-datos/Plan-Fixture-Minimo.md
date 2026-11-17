@@ -1,0 +1,9 @@
+# Alcance mínimo pendiente de autorización — SCRUM-494
+
+El [preflight de lectura](Evidencias/preflight-fixture-solo-lectura.json) propone un documento entrante propio: plantilla 67, `rad_gestion`, ID 5; una fila propia del índice general, ID 7; consecutivo `SCRUM494-E2E-8f5a2a3ec7-IN`. Los huecos no están reservados: se vuelven a comprobar dentro de la transacción. Ambas tablas son InnoDB y los IDs candidatos están bajo sus máximos.
+
+El [manifiesto revisable](Evidencias/plan-fixture-minimo.json) contiene exactamente dos INSERT parametrizados, un UPDATE limitado al documento propio y dos DELETE de limpieza por identidad completa. Reutiliza el externo 7 y el interno inactivo 178 existentes, sin cambiar sus catálogos. Primero ejecutará agrega/remplaza con el interno inactivo; después pondrá ambos IDs en cero exclusivamente en el documento de prueba y repetirá ambos modos. Son cuatro previews HTTP reales con datos preparados, separados de los históricos existentes.
+
+Se comprobará que el preview no escribe, que la referencia interna inactiva se omite, que IDs cero producen sugerir y que el ámbito ajeno queda idéntico tras retirar las dos filas. No crea usuarios, expedientes, relaciones ni anexos; no edita históricos, plantillas, permisos, contadores o React. El futuro arnés debe implementar las guardas y el diario de propiedad del manifiesto antes de ejecutarlo. Una colisión o referencia ajena aborta sin ampliar la limpieza.
+
+**Estado: preparado; autorización propia pendiente; cero escrituras ejecutadas.** D-10 del [diseño](../../../../../openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/design.md) exige «preparar alcance y autorización propia; no heredar escrituras ni exclusiones de otro SCRUM». Este documento delimita la aprobación requerida; no acredita una ejecución.

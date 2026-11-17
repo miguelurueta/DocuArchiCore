@@ -66,7 +66,7 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 - [x] 5.1 [M] Adecuar el arnés real y su oráculo independiente. Área/archivos: `Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js y runner propio`. Origen: D-03, D-10, RQ-03, RQ-11. Verificación: Expectativas desde escritor/datos autorizados; login real sin fallback; no live por defecto.
 
-- [ ] 5.2 [M] Ejecutar preview real con procedencia acreditada. Área/archivos: `API Production completa y SQL de MySQL existente`. Origen: D-03, D-05, D-10, RQ-02, RQ-03, RQ-05, RQ-11. Verificación: Ambos roles, otra tabla y direcciones acreditadas coinciden con almacenamiento independiente.
+- [x] 5.2 [M] Ejecutar preview real con procedencia acreditada. Área/archivos: `API Production completa y SQL de MySQL existente`. Origen: D-03, D-05, D-10, RQ-02, RQ-03, RQ-05, RQ-11. Verificación: Ambos roles, otra tabla y direcciones acreditadas coinciden con almacenamiento independiente.
 
 - [ ] 5.3 [M] Acreditar colisiones y referencias no disponibles. Área/archivos: `Casos reales autorizados o fixtures propios delimitados`. Origen: D-05, D-06, D-10, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Colisión recíproca y ausencia/inactividad no asocian IDs cruzados; distinguir casos controlados y reales.
 
@@ -96,7 +96,7 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 ## 7. Publicación e integración
 
-- [ ] 7.1 [M] Fijar la unidad inmutable de siete repositorios. Área/archivos: `build-manifest.json e implementation-snapshots.json`. Origen: D-12, RQ-13. Verificación: snapshotKind functional_commit, commits compatibles y fuentes realmente revisadas.
+- [x] 7.1 [M] Fijar la unidad inmutable de siete repositorios. Área/archivos: `build-manifest.json e implementation-snapshots.json`. Origen: D-12, RQ-13. Verificación: snapshotKind functional_commit, commits compatibles y fuentes realmente revisadas.
 
 - [ ] 7.2 [M] Publicar implementación y verificar CI por dependencias. Área/archivos: `opsxj:orchestrate:publish SCRUM-494 -NonInteractive`. Origen: D-12, RQ-12, RQ-13. Verificación: PRs de diff real y gates actuales; sin PRs vacíos <!-- opsxj:post-publish -->.
 

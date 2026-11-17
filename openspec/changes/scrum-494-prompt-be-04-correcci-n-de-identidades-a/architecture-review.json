@@ -10,12 +10,12 @@
     {
       "severity": "MAJOR",
       "code": "REAL_CASES_WITHOUT_CANDIDATES_PENDING",
-      "message": "14 casos reales y puente de 10 previews aprobados. Interno inactivo/ID vacío y otra tabla real válida siguen sin candidato acreditado; tareas 5.2/5.3 pendientes, sin excluirlas ni heredar autorización de fixtures."
+      "message": "20 casos HTTP reales y puente de 10 previews aprobados. Otra tabla/dirección saliente acreditadas por seis casos nuevos. Interno inactivo e IDs cero siguen pendientes de fixture propio delimitado y autorización; tarea 5.3 abierta."
     },
     {
       "severity": "MAJOR",
       "code": "INTEGRATION_FLOW_PENDING",
-      "message": "Revisión global final, manifiesto de publicación, CI, merges, entrega final, archivo y Jira no completados. No declarar SCRUM cerrado ni invocar publish con la aceptación pendiente."
+      "message": "Revisión global y aceptación pendientes del alcance mínimo; manifiesto local de siete commits probado fijado sin verificación remota. Publicación, CI, merges, entrega final, archivo y Jira no completados."
     }
   ],
   "apiErrorReview": {
@@ -311,5 +311,6 @@
         "explanation": "Según propietario: interfaz/servicio conservan firma pública y delegan a preparación de sólo lectura; controller conserva POST/binding/DTO/status/claims, actor positivo y correlación normalizada. Propaga cancelación y proyecta errores seguros incluso antes de acreditar actor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
       }
     ]
-  }
+  },
+  "additionalE2EEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-salientes.json"
 }
