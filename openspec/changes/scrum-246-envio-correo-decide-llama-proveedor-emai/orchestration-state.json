@@ -6,7 +6,7 @@
     "flowRunId":  "faeb3cf533b24f0396fbccba30ccd9dc",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-29T22:17:36.5344656Z",
-    "updatedAtUtc":  "2026-11-18T23:12:41.0544503Z",
+    "updatedAtUtc":  "2026-11-18T23:20:29.1094896Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,16 +20,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/263",
                                  "number":  263,
-                                 "state":  "waiting_dependencies"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "44413469785",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending"
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies",
+                      "status":  "ci_pending",
                       "localCheckout":  {
                                             "repo":  "DocuArchi.Api",
                                             "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchi.Api",
@@ -80,7 +80,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: ci_pending; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -245,24 +245,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/337",
                                  "number":  337,
-                                 "state":  "ci_pending"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
                                          "runId":  "44413455930",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-18T23:20:20.5498498Z",
                                          "errorCode":  "",
-                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+                                    "mergedAtUtc":  "2026-11-18T23:20:23.2204404Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending",
+                      "status":  "merged",
                       "localCheckout":  {
                                             "repo":  "MiApp.Services",
                                             "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Services",
@@ -302,11 +302,11 @@
                                          "dependencySha":  "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac",
                                          "lastCheckedAtUtc":  "2026-11-18T23:12:34.2666582Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "2fddae54bc57599fb1bd140330d825df548f201f",
-                                    "mergedAtUtc":  "2026-11-18T23:12:36.5205719Z"
+                                    "mergedAtUtc":  "2026-11-18T23:12:36Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
