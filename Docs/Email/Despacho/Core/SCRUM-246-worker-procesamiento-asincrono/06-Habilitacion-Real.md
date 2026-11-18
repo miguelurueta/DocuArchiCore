@@ -1,5 +1,8 @@
 # Habilitación real de adjuntos
 
+> Estado documental 2026-11-18: este documento conserva la evidencia y condiciones de su etapa. Arquitectura vigente: [43-Revision-Arquitectura-Email.md](43-Revision-Arquitectura-Email.md); prueba documental actual: [44-Prueba-Automatica-Documentacion.md](44-Prueba-Automatica-Documentacion.md). La operaci?n local manual y sus l?mites se documentan en [40-Worker-DA-Manual-Verificado.md](40-Worker-DA-Manual-Verificado.md). Las cifras hist?ricas no se suman con las pruebas actuales.
+
+
 > Actualización 2026-11-05: código integrado al proyecto principal; resultado actual: 164 pruebas aprobadas, 0 fallidas y 2 omitidas. Véase [integración y límites](08-Integracion-Proyecto-Principal.md). Las referencias al workspace y pruebas previas que siguen son históricas.
 
 El usuario solicita completar selección/autorización, almacenamiento, scanner, conservación, migración, despliegue y prueba de correo real. La autorización para avanzar está dada; faltan los datos concretos de destino y las reglas operativas para ejecutar las acciones dependientes.

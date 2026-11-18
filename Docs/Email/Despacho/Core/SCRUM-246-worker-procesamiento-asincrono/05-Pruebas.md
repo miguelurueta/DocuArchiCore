@@ -1,8 +1,11 @@
 # Pruebas de adjuntos SCRUM-246
 
-> Continuación 2026-11-05: resultado actual 204 aprobadas, 0 fallidas y 2 omitidas con MySQL temporal; Node 23 aprobadas. Véase [endurecimiento del Worker](09-Endurecimiento-Worker.md). Los resultados de 178 y 164 descritos después son históricos y no se suman.
+> Estado documental 2026-11-18: este documento conserva la evidencia y condiciones de su etapa. Arquitectura vigente: [43-Revision-Arquitectura-Email.md](43-Revision-Arquitectura-Email.md); prueba documental actual: [44-Prueba-Automatica-Documentacion.md](44-Prueba-Automatica-Documentacion.md). La operaci?n local manual y sus l?mites se documentan en [40-Worker-DA-Manual-Verificado.md](40-Worker-DA-Manual-Verificado.md). Las cifras hist?ricas no se suman con las pruebas actuales.
 
-> Actualización 2026-11-05: código integrado al proyecto principal; resultado actual: 164 pruebas aprobadas, 0 fallidas y 2 omitidas. Véase [integración y límites](08-Integracion-Proyecto-Principal.md). Las referencias al workspace y pruebas previas que siguen son históricas.
+
+> Continuación 2026-11-05: resultado observado entonces: 204 aprobadas, 0 fallidas y 2 omitidas con MySQL temporal; Node 23 aprobadas. Véase [endurecimiento del Worker](09-Endurecimiento-Worker.md). Los resultados de 178 y 164 descritos después son históricos y no se suman.
+
+> Actualización 2026-11-05: código integrado al proyecto principal; resultado observado entonces: 164 pruebas aprobadas, 0 fallidas y 2 omitidas. Véase [integración y límites](08-Integracion-Proyecto-Principal.md). Las referencias al workspace y pruebas previas que siguen son históricas.
 
 Validación adicional en el servidor histórico MySQL 5.1.37 y API local: [07-Pruebas-Entorno-DA.md](07-Pruebas-Entorno-DA.md). Se conserva separada de la suite xUnit/MySQL 8 descrita aquí; no se suman ambas coberturas como si fueran casos independientes.
 

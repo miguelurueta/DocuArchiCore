@@ -1,6 +1,6 @@
 # Inventario técnico compilado — Worker y contratos compartidos
 
-Generado desde los ensamblados del proyecto principal. Incluye interfaces, implementaciones y DTO/modelos inspeccionados. Los tipos y firmas conservan nulabilidad, opcionalidad y sobrecargas; las propiedades incluyen validaciones declaradas. No acredita comportamiento por sí solo.
+Subconjunto hist?rico del Worker; inventario integral actual: [07-Inventario-Email-Completo.md](07-Inventario-Email-Completo.md). Generado desde los ensamblados del proyecto principal. Incluye interfaces, implementaciones y DTO/modelos inspeccionados. Los tipos y firmas conservan nulabilidad, opcionalidad y sobrecargas; las propiedades incluyen validaciones declaradas. No acredita comportamiento por sí solo.
 
 | Repositorio | Archivo | Propietario | Tipo | Firma |
 |---|---|---|---|---|

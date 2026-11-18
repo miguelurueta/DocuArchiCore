@@ -1,44 +1,28 @@
-[HTTP] [EXTERNAL] Cliente -> ServicioDespachoCorreo
-[CONCEPT] Origen autenticado DA o WF autorizado por configuracion.
-[CONCEPT] Persistencia en DA; adjuntos conservan contexto original DA/WF.
-+-------------------------------------------+
-| [CODE] Despacho existente: validar alias,  |
-| empresa, remitente y referencias          |
-| [DECISION] referencias autorizadas?       |
-| no -> error HTTP seguro; sin encolado     |
-| si -> transaccion Outbox y adjuntos       |
-+-------------------------------------------+
- -> respuesta HTTP existente (no espera entrega)
- -> publicacion durable -> [EXTERNAL] Azure Service Bus
-[ASYNC] callback con lock y scope independiente
-+-------------------------------------------+
-| [CODE] consumidor: validar broker/sobre   |
-| [DECISION] invalido -> DLQ sin proveedor |
-| [CODE] procesador: leer Outbox            |
-| [DECISION] fallo vs ausencia diferenciada |
-| ENVIADO -> Complete sin reenviar          |
-| incierto/fallido -> revision y DLQ        |
-| ENVIANDO -> no competir; recuperacion     |
-| [DECISION] presupuesto y CAS disponibles?|
-| no -> fallo durable/DLQ o retry acotado   |
-| si -> ENVIANDO antes del proveedor        |
-| adjuntos -> validar manifiesto y hashes   |
-| [EXTERNAL] proveedor con snapshot durable|
-| rechazo -> REINTENTO/FALLIDO durable      |
-| aceptacion -> ENVIADO durable -> Complete |
-| desconocido -> cuarentena; no reenviar    |
-+-------------------------------------------+
-[CONCEPT] Entrega al buzon, apertura, Certimail real e integracion documental futura no se acreditan.
-Seguridad: alias confiable; sin cuerpo, SQL, secretos ni rutas en logs/DLQ. Un settlement; sin segundo intento tras error de settlement.
+# Flujo técnico HTTP y asíncrono
 
-[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs :: MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer
-ConsumirAsync(ct: CancellationToken): Task
+Mapa conceptual; las llamadas con firmas se detallan en las secuencias.
 
-[CODE] MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs :: MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo
-ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>
+Convención: `[CODE]` símbolo resuelto contra código; `[EXTERNAL]` actor/sistema externo; `[CONCEPT]` estado o regla, nunca método inventado. Las llamadas CODE incluyen tipos totalmente cualificados. Flechas discontinuas son resultados.
 
-[CODE] MiApp.Services/Service/Email/IEmailProvider.cs :: MiApp.Services.Service.Email.IEmailProvider
-SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>
+[HTTP] external_cliente -> code_controller -> code_service -> code_repo -> concept_db
+[ASYNC] code_service -> code_queue -> external_broker -> code_consumer -> code_processor -> code_acs
+[DECISION] [CONCEPT] DA destino, WF solo como origen autorizado. La cola no transporta binarios.
+[CODE] Preparar adjuntos requiere fuente autorizada y antivirus, copia .bin + .json en volumen Email.
+[EXTERNAL] Broker y ACS son externos. Certimail no está integrado.
+[CONCEPT] ENVIADO es aceptación inicial, ENVIO_INCIERTO no se reenvía automáticamente.
 
-[CODE] MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs :: MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService
-RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>
+## Trazabilidad
+
+| Repositorio | Ruta relativa | Símbolo CODE | Firma exacta |
+|---|---|---|---|
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | MiApp.Services.Service.Email.ServicioDespachoCorreo |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | MiApp.Repository.Repositorio.Email.RepositorioCorreo |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo> |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProvider | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryService.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService | RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int> |

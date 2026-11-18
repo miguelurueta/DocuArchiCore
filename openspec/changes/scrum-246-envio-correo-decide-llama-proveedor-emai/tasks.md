@@ -222,3 +222,28 @@ Usuario autoriza cancelar los cuatro LOGIN_OTP. Outbox 1–4 pasan a FALLIDO/EMA
 ## Worker DA manual verificado — 2026-11-18
 
 Se completa 10.7 para el equipo local y ejecución manual acordados: API/Worker/recuperación reales con DA y Service Bus, diez muestras saludables, una instancia de cada consumidor y acceso al repositorio. Primero se verifica sin adjuntos y después con el motor común habilitado, manteniendo el origen documental de negocio denegado. Perfil EmailDaManual instalado con credenciales centrales y opciones no sensibles; otros perfiles preservados e instalación idempotente. Cierre ordenado, cero correos creados/enviados, cuatro cancelaciones conservadas, cola vacía y dos DLQ históricos intactos. No queda proceso de prueba activo. Evidencia: 40-Worker-DA-Manual-Verificado.md. Estado 61/63; pendientes 8.4 y 8.5, sin publicación ni merge.
+
+
+## Comprobacion de cierre y CI ? 2026-11-18
+
+61/63 tareas completas. Reintento real de GitHub Actions 43987157185, intento 2: fallo antes de ejecutar pasos por facturacion/limite de gasto. Revision historica: 40 coincidencias pendientes en Core, ninguna en Services; busqueda de credenciales actuales conocidas sin coincidencias en seis historiales. Sin merges, cambios de visibilidad ni cierre de Jira. Evidencia y pasos restantes: Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/41-Estado-Cierre-2026-11-18.md. Las tareas 8.4 y 8.5 permanecen abiertas.
+
+
+## Revision historica resuelta ? 2026-11-18
+
+Las 40 coincidencias pendientes tienen resolucion: 39 falsos positivos y un valor ambiguo sustituido en el documento de trabajo y en la copia local Core v4. Comparadas 1.331 referencias: solo cambia el documento del ejemplo. Escaneo 396 -> 395, sin hallazgos nuevos ni otras desapariciones. Revision adicional de 44 expresiones completada. Evidencia: 42-Revision-Historica-Completada.md. No se modifican referencias remotas ni visibilidad; CI sigue bloqueado por facturacion/limite de gasto. Estado 61/63; 8.4 y 8.5 abiertas.
+
+
+## Revision de arquitectura y diagramas ? 2026-11-18
+
+Revision documental del codigo de trabajo actual de Email: 81 archivos, 1.032 entradas de declaracion, 9 diagramas requeridos, 17 casos de uso y endpoint publico unico. Contrato semantico Roslyn mas Mermaid AST incorporado al gate documental existente. Aceptacion local: 22 pruebas .NET y 37 Node aprobadas, cero fallidas. Documentos 43/44 e inventario integral contienen alcance, correcciones y limites. No se modifico logica de aplicacion; no se certifica CI remoto ni arquitectura de publicacion ni se marcan 8.4/8.5 completadas.
+
+
+## Esquema tecnico adicional en texto
+
+Se agrega Esquemas-Texto/01-Flujo-Tecnico-Email-Completo.txt con cajas, flechas y decisiones reales; incluye 52 firmas y 36 mapeos HTTP. Los nueve archivos de Diagramas conservan sus SHA-256 originales. Contrato adicional integrado al filtro documental existente; 23 pruebas .NET aprobadas, cero fallidas y omitidas. Sin cambios de logica de aplicacion ni certificacion de CI remoto. Publicacion y cierre permanecen pendientes.
+
+
+## Preparacion documental de entrega validada
+
+Composicion preparada: 81 fuentes, 1.033 entradas documentales, 28 pruebas .NET y 37 Node aprobadas. Se conserva contrato publicado y se adapta el lector semantico al workspace reconstruido. Los diagramas principales permanecen intactos. CI remoto reintentado (43987157185, intento 3): bloqueo de facturacion antes de ejecutar pasos. Sin merges ni cambios de visibilidad. Evidencia: 45-Preparacion-Documental-Entrega.md. 8.4/8.5 siguen pendientes.

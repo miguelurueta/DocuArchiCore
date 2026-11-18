@@ -1,0 +1,73 @@
+{
+  "recordedAtUtc": "2026-11-18T21:39:03.528972+00:00",
+  "scope": "working_source_email_and_explicit_shared_boundary_files",
+  "sourceFiles": 81,
+  "declarationRows": 1032,
+  "distinctClasses": 93,
+  "requiredDiagrams": 9,
+  "publicEmailEndpoints": 1,
+  "documentedUseCases": 17,
+  "dotnet": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "trxRelativeToRoot": ".local/email-tests/documentation-review/documentation-final.trx"
+  },
+  "node": {
+    "passed": 37,
+    "failed": 0,
+    "logRelativeToRoot": ".local/email-tests/documentation-review/node-all-documentation.log"
+  },
+  "localEnvironment": {
+    "dotnetSdk": "10.0.401",
+    "node": "v24.12.0"
+  },
+  "relativeDocumentationLinksChecked": 42,
+  "missingDocumentationLinks": [],
+  "ciIntegration": "existing_multirepo_documentation_gate",
+  "remoteCiExecutedForThisReview": false,
+  "architectureReleaseApproved": false,
+  "applicationLogicChanged": false,
+  "behavioralCompletenessProven": false,
+  "modifiedDocumentationFiles": [
+    "01-Resumen.md",
+    "02-Cambios-Tecnicos.md",
+    "03-Persistencia-Email.md",
+    "04-Funciones.md",
+    "05-Contratos-Api.md",
+    "05-Pruebas.md",
+    "06-Habilitacion-Real.md",
+    "07-Inventario-Email-Completo.md",
+    "07-Inventario-Tecnico.md",
+    "43-Revision-Arquitectura-Email.md",
+    "44-Prueba-Automatica-Documentacion.md",
+    "Diagramas/01-Casos-De-Uso.md",
+    "Diagramas/02-Secuencia.md",
+    "Diagramas/03-Estados.md",
+    "Diagramas/04-Clases.md",
+    "Diagramas/05-Flujo-Tecnico.txt",
+    "Diagramas/06-Secuencia-HTTP.md",
+    "Diagramas/07-Secuencia-Adjuntos.md",
+    "Diagramas/08-Secuencia-Recuperacion.md",
+    "Diagramas/09-Componentes.md",
+    "email-diagrams.json",
+    "email-source-inventory.json"
+  ],
+  "modifiedTestAndCiFiles": [
+    "tests/EmailRepository.Tests/EmailArchitectureDocumentationContractTests.cs",
+    "Tools/documentation-tests/validate-email-architecture.mjs",
+    "Tools/documentation-tests/validate-email-architecture.test.mjs",
+    "Tools/documentation-tests/render-email-inventory.py",
+    "Tools/documentation-tests/package.json",
+    "Tools/documentation-tests/test-reconstructed-workspace.ps1",
+    ".github/workflows/multirepo-backend-build.yml",
+    ".github/workflows/reusable-multirepo-backend-build.yml"
+  ],
+  "pending": [
+    "Remote execution on final published composition",
+    "Full functional validation of excluded modules and other target environments",
+    "Publication and merge gates remain open"
+  ],
+  "workflowYamlParsed": true,
+  "openSpecStrictValidationPassed": true
+}

@@ -11,6 +11,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Documentation npm ci failed.' }
     npm.cmd --prefix Tools/documentation-tests test
     if ($LASTEXITCODE -ne 0) { throw 'Documentation negative tests failed.' }
+    # Never use maintainer export mode as CI acceptance.
+    Remove-Item Env:EMAIL_DOCS_EXPORT -ErrorAction SilentlyContinue
     dotnet test tests/EmailRepository.Tests/EmailRepository.Tests.csproj --configuration Release -p:SatelliteRoot="$WorkspaceRoot" --filter 'FullyQualifiedName~DocumentationDiagramsContractTests|FullyQualifiedName~Scrum246DocumentationContractTests' --verbosity minimal
     if ($LASTEXITCODE -ne 0) { throw 'Compiled documentation contracts failed.' }
 }

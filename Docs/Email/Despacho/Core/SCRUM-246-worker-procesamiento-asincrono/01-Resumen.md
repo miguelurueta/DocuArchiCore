@@ -1,11 +1,22 @@
-# SCRUM-246 — Worker de correo y adjuntos opcionales
+# SCRUM-246 ? Worker de correo y adjuntos opcionales
 
-El cambio continúa en los repositorios principales. El Worker usa el contenido persistido, adquiere exclusión mediante CAS y confirma el mensaje únicamente tras persistir el resultado que corresponde. La capacidad de adjuntos conserva copias independientes e integridad; su activación operativa sigue pendiente.
+El flujo implementado valida solicitudes autenticadas, resuelve remitente de empresa, persiste Outbox e idempotencia antes de publicar y procesa mensajes mediante Worker alojado en el host API. El consumidor usa lock/settlement manual; el procesador adquiere exclusi?n CAS y persiste el resultado antes de confirmar. DA es el destino configurado y WF puede admitirse expl?citamente como origen, conservando el contexto de adjuntos.
 
-El endurecimiento diferencia ausencia de Outbox y error de lectura, limita entregas y versiones persistentes, impide republicar reintentos agotados, crea un scope por callback, separa concurrencia y prefetch, acota cancelación/apagado y agrega salud pasiva y telemetría con dimensiones acotadas. Certimail permanece bloqueado.
+La operaci?n local manual de Worker y adjuntos comunes tiene evidencia en [40-Worker-DA-Manual-Verificado.md](40-Worker-DA-Manual-Verificado.md). No debe confundirse con despliegue permanente o habilitaci?n en otro servidor. La fuente documental por gabinete/tr?mite contin?a denegada por defecto; Certimail devuelve un bloqueo controlado y no est? integrado externamente.
 
-La aceptación de ACS se registra como ENVIADO; no acredita recepción, entrega certificada ni apertura. La integración documental de cada trámite continúa diferida por decisión del usuario.
+ACS usa aceptaci?n inicial: ENVIADO no demuestra entrega, apertura ni certificaci?n. La respuesta HTTP conserva ENVIANDO tras publicar, mientras la persistencia intenta PUBLICADO. Las copias de adjuntos se conservan en volumen independiente, con .bin/.json, metadatos en tabla y manifiesto en Outbox; no existe borrado autom?tico de adjuntos persistidos.
 
-Documentación: [cambios](02-Cambios-Tecnicos.md), [funciones y casos de uso](04-Funciones.md), [pruebas](05-Pruebas.md), [contrato HTTP](05-Contratos-Api.md), [frontend](06-Documento-Tecnico-Frontend.md), [inventario compilado](07-Inventario-Tecnico.md), [habilitación pendiente](06-Habilitacion-Real.md). El detalle histórico de adjuntos se conserva en [01-Adjuntos.md](01-Adjuntos.md).
+## Documentación vigente
 
-Se reutilizan los contratos de [SCRUM-242](../SCRUM-242-servicio-despacho-correo/01-Resumen.md) y [SCRUM-245](../SCRUM-245-mensaje-cola/01-Resumen.md); no se reemplazan sus evidencias históricas.
+- [Esquema técnico adicional en texto con cajas y decisiones](Esquemas-Texto/01-Flujo-Tecnico-Email-Completo.txt), organizado en [Esquemas-Texto](Esquemas-Texto/README.md).
+
+- [Arquitectura contrastada, alcance y l?mites](43-Revision-Arquitectura-Email.md).
+- [Funciones y 17 casos de uso](04-Funciones.md).
+- [Tablas, campos y consultas de persistencia](03-Persistencia-Email.md).
+- [Contrato HTTP y reglas efectivas](05-Contratos-Api.md).
+- [Inventario completo de Email y frontera Dapper](07-Inventario-Email-Completo.md).
+- [Inventario compilado del subconjunto Worker](07-Inventario-Tecnico.md), conservado para compatibilidad con pruebas anteriores.
+- [Diagramas: casos de uso](Diagramas/01-Casos-De-Uso.md), [consumo](Diagramas/02-Secuencia.md), [estados](Diagramas/03-Estados.md), [clases](Diagramas/04-Clases.md), [mapa textual](Diagramas/05-Flujo-Tecnico.txt), [HTTP](Diagramas/06-Secuencia-HTTP.md), [adjuntos](Diagramas/07-Secuencia-Adjuntos.md), [recuperaci?n](Diagramas/08-Secuencia-Recuperacion.md) y [componentes](Diagramas/09-Componentes.md).
+- [Prueba autom?tica, comandos, resultados y limitaciones](44-Prueba-Automatica-Documentacion.md).
+
+Los documentos 06 a 42 conservan evidencia operacional e hist?rica de sus fechas; una afirmaci?n hist?rica de pendiente no invalida una verificaci?n posterior ni acredita por s? sola otro entorno. La composici?n local a?n debe publicarse y validarse sobre sus SHAs definitivos. La documentaci?n actual no marca merge, CI ni Jira Done como completados.
