@@ -1,0 +1,696 @@
+{
+  "recordedAtUtc": "2026-11-16T17:41:04.504645+00:00",
+  "taskCount": 42,
+  "completed": 3,
+  "byComplexity": {
+    "S": 4,
+    "M": 38,
+    "L": 0
+  },
+  "decisions": {
+    "D-01": [
+      "1.1",
+      "1.2",
+      "2.3",
+      "3.11",
+      "3.13",
+      "4.1",
+      "4.4",
+      "5.2"
+    ],
+    "D-02": [
+      "1.1",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.6",
+      "3.14",
+      "4.2"
+    ],
+    "D-03": [
+      "3.1",
+      "3.2",
+      "3.11",
+      "4.2"
+    ],
+    "D-04": [
+      "1.4",
+      "3.4",
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.10",
+      "4.3",
+      "5.2",
+      "5.3",
+      "5.4",
+      "6.3"
+    ],
+    "D-05": [
+      "1.4",
+      "3.6",
+      "3.7",
+      "3.8",
+      "4.2",
+      "4.3",
+      "5.3"
+    ],
+    "D-06": [
+      "3.9",
+      "3.12",
+      "3.13",
+      "4.3",
+      "4.4",
+      "5.4",
+      "6.6"
+    ],
+    "D-07": [
+      "1.2",
+      "2.3",
+      "3.10",
+      "3.11",
+      "3.13",
+      "4.1",
+      "4.4"
+    ],
+    "D-08": [
+      "1.3",
+      "2.4",
+      "4.3",
+      "5.1",
+      "5.2",
+      "5.3",
+      "5.4",
+      "5.5"
+    ],
+    "D-09": [
+      "1.1",
+      "1.2",
+      "2.1",
+      "3.11",
+      "4.5",
+      "6.1"
+    ],
+    "D-10": [
+      "1.4",
+      "2.4",
+      "3.3",
+      "3.4",
+      "3.5",
+      "3.8",
+      "4.2",
+      "4.3",
+      "5.2"
+    ],
+    "D-11": [
+      "1.1",
+      "1.3",
+      "3.12",
+      "4.4",
+      "5.5",
+      "6.1",
+      "6.2",
+      "6.3",
+      "6.4",
+      "6.5",
+      "6.6",
+      "6.7",
+      "7.2",
+      "7.3"
+    ],
+    "D-12": [
+      "2.1",
+      "2.2",
+      "3.14",
+      "4.5",
+      "6.7",
+      "7.1",
+      "7.2",
+      "7.3"
+    ]
+  },
+  "requirements": {
+    "RQ-01": [
+      "1.1",
+      "1.2",
+      "2.3",
+      "3.11",
+      "3.13",
+      "3.14",
+      "4.1",
+      "4.4",
+      "5.2",
+      "6.1"
+    ],
+    "RQ-02": [
+      "1.1",
+      "1.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.6",
+      "3.11",
+      "4.2",
+      "5.3"
+    ],
+    "RQ-03": [
+      "1.2",
+      "2.3",
+      "3.11",
+      "4.1",
+      "5.2",
+      "5.3"
+    ],
+    "RQ-04": [
+      "1.4",
+      "3.3",
+      "3.4",
+      "3.5",
+      "4.2",
+      "4.3",
+      "5.2",
+      "6.3"
+    ],
+    "RQ-05": [
+      "1.4",
+      "3.6",
+      "3.7",
+      "3.8",
+      "4.2",
+      "4.3",
+      "5.3",
+      "6.3"
+    ],
+    "RQ-06": [
+      "1.4",
+      "2.4",
+      "3.1",
+      "3.4",
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.8",
+      "3.9",
+      "3.10",
+      "4.3",
+      "5.2",
+      "5.3",
+      "5.4",
+      "6.3"
+    ],
+    "RQ-07": [
+      "3.9",
+      "3.12",
+      "3.13",
+      "4.4",
+      "5.4",
+      "6.6"
+    ],
+    "RQ-08": [
+      "1.2",
+      "2.3",
+      "3.2",
+      "3.11",
+      "3.13",
+      "4.1",
+      "4.4"
+    ],
+    "RQ-09": [
+      "3.4",
+      "3.9",
+      "3.10",
+      "4.3",
+      "5.4"
+    ],
+    "RQ-10": [
+      "1.1",
+      "1.2",
+      "2.1",
+      "3.11",
+      "4.1",
+      "4.5",
+      "6.1"
+    ],
+    "RQ-11": [
+      "1.3",
+      "2.4",
+      "4.3",
+      "5.1",
+      "5.2",
+      "5.3",
+      "5.4",
+      "5.5",
+      "6.1",
+      "6.7",
+      "7.3"
+    ],
+    "RQ-12": [
+      "1.1",
+      "1.3",
+      "3.12",
+      "4.4",
+      "5.5",
+      "6.1",
+      "6.2",
+      "6.3",
+      "6.4",
+      "6.5",
+      "6.6",
+      "6.7",
+      "7.2",
+      "7.3"
+    ],
+    "RQ-13": [
+      "2.1",
+      "2.2",
+      "3.14",
+      "4.5",
+      "6.7",
+      "7.1",
+      "7.2",
+      "7.3"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "1.1",
+      "complexity": "S",
+      "title": "Registrar fuentes actuales y responsabilidades del cambio",
+      "area": "Docs493/Evidencias/inspeccion-fuentes-planificacion.json",
+      "decisions": "01,02,09,11",
+      "requirements": "01,02,10,12",
+      "verification": "HEAD y hashes de fuentes reales, sin atribuir aceptación runtime al análisis",
+      "done": true
+    },
+    {
+      "id": "1.2",
+      "complexity": "S",
+      "title": "Contrastar contratos y consumidores existentes",
+      "area": "Controller, DTOs, ActionService y consumidor React de sólo lectura",
+      "decisions": "01,07,09",
+      "requirements": "01,03,08,10",
+      "verification": "Rutas, casing, permisos, agrega/remplaza y rechazo temporal identificados sin editar React",
+      "done": true
+    },
+    {
+      "id": "1.3",
+      "complexity": "S",
+      "title": "Inventariar runners E2E y riesgos de autenticación/limpieza",
+      "area": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js; Docs493/Evidencias/inventario-e2e-inicial.json",
+      "decisions": "08,11",
+      "requirements": "11,12",
+      "verification": "Inventario local ejecutado; fallback JWT, rad_gestion y DELETE histórico detectados, sin ejecutar el runner vivo",
+      "done": true
+    },
+    {
+      "id": "1.4",
+      "complexity": "M",
+      "title": "Levantar esquema y constraints reales del alcance",
+      "area": "SQL de sólo lectura sobre configuración, tablas documentales y vínculos",
+      "decisions": "04,05,10",
+      "requirements": "02,04,05,06",
+      "verification": "Documentar PK/índices/FKs, nombres reales y affected/matched rows sin cambiar datos",
+      "done": false
+    },
+    {
+      "id": "2.1",
+      "complexity": "M",
+      "title": "Preparar checkouts aislados preservando cambios ajenos",
+      "area": "Cuatro repos de implementación; implementation-checkouts.json",
+      "decisions": "09,12",
+      "requirements": "10,13",
+      "verification": "Raíces propias, bases/HEAD, interfaces y estado local registrados; DTO/Abstractions/React intactos",
+      "done": false
+    },
+    {
+      "id": "2.2",
+      "complexity": "M",
+      "title": "Verificar checkpoint development de siete repositorios",
+      "area": "opsxj:orchestrate:local-delivery SCRUM-493 -Stage development",
+      "decisions": "12",
+      "requirements": "13",
+      "verification": "Recibo y compilación reales antes de ensayar API; fallos conservados y recursos ajenos preservados",
+      "done": false
+    },
+    {
+      "id": "2.3",
+      "complexity": "M",
+      "title": "Capturar baseline HTTP de confirmación y permisos",
+      "area": "API Production; Docs493/Evidencias/baseline-http.json",
+      "decisions": "01,07",
+      "requirements": "01,03,08",
+      "verification": "Login real, requests válidos/negativos y preview sin cambios acreditados mediante SQL independiente",
+      "done": false
+    },
+    {
+      "id": "2.4",
+      "complexity": "M",
+      "title": "Concretar fixtures de prueba y autorización de escrituras delimitadas",
+      "area": "Plan E2E y esquema/seed propios",
+      "decisions": "08,10",
+      "requirements": "06,11",
+      "verification": "Identidades, propiedad, operaciones permitidas, oráculo y limpieza revisables; ninguna escritura histórica ni JWT sustituto",
+      "done": false
+    },
+    {
+      "id": "3.1",
+      "complexity": "M",
+      "title": "Agregar contexto interno de identidades a acciones",
+      "area": "MiApp.Models/Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "decisions": "02,03",
+      "requirements": "02,06",
+      "verification": "Origen/destino/alias internos viajan hasta revalidación sin campos HTTP nuevos",
+      "done": false
+    },
+    {
+      "id": "3.2",
+      "complexity": "M",
+      "title": "Adoptar resolución compartida en lecturas de acciones",
+      "area": "MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "decisions": "02,03",
+      "requirements": "02,08",
+      "verification": "GetRadicado y existencia validan índice/tabla/fila de ambos extremos; ausente y ambiguo no se confunden con éxito",
+      "done": false
+    },
+    {
+      "id": "3.3",
+      "complexity": "M",
+      "title": "Proyectar expediente desde la identidad acreditada",
+      "area": "Repositorio de acciones, lecturas de expediente",
+      "decisions": "02,10",
+      "requirements": "02,04",
+      "verification": "Campos de expediente y columnas comprobadas del documento correcto; no tabla fija o SQL del cliente",
+      "done": false
+    },
+    {
+      "id": "3.4",
+      "complexity": "M",
+      "title": "Revalidar anexo bajo la transacción propietaria",
+      "area": "AnexarExpedienteAsync del repositorio de acciones",
+      "decisions": "04,10",
+      "requirements": "04,06,09",
+      "verification": "Misma conexión/transacción para identidad y expediente; preparación obsoleta no cambia de destino",
+      "done": false
+    },
+    {
+      "id": "3.5",
+      "complexity": "M",
+      "title": "Limitar escritura de anexo y vínculo a su identidad",
+      "area": "UPDATE documental y vínculo de expediente del repositorio de acciones",
+      "decisions": "04,10",
+      "requirements": "04,06",
+      "verification": "Un destino acreditado, vínculo coherente, cardinalidad controlada e idempotencia con proveedor real",
+      "done": false
+    },
+    {
+      "id": "3.6",
+      "complexity": "M",
+      "title": "Resolver y bloquear ambos extremos de relación en transacción",
+      "area": "RelacionarRadicadosAsync del repositorio de acciones",
+      "decisions": "02,04,05",
+      "requirements": "02,05,06",
+      "verification": "Identidades y conjunto del hijo acreditados dentro de recursos comunes, en orden de bloqueo estable",
+      "done": false
+    },
+    {
+      "id": "3.7",
+      "complexity": "M",
+      "title": "Proteger agrega y duplicados concurrentes",
+      "area": "Operación agrega y consultas de duplicados/conteos",
+      "decisions": "04,05",
+      "requirements": "05,06",
+      "verification": "Dos confirmaciones iguales no crean dos vínculos; filtros incluyen identidad completa y tipo autorizado",
+      "done": false
+    },
+    {
+      "id": "3.8",
+      "complexity": "M",
+      "title": "Preservar remplaza y sus vínculos completos",
+      "area": "Operación remplaza y parámetros padre/hijo",
+      "decisions": "05,10",
+      "requirements": "05,06",
+      "verification": "Sustitución compatible limitada al hijo real y consistente con constraints observados; sin cambios ajenos",
+      "done": false
+    },
+    {
+      "id": "3.9",
+      "complexity": "M",
+      "title": "Conservar causa primaria y fallos secundarios transaccionales",
+      "area": "Catch/rollback/limpieza del repositorio de acciones",
+      "decisions": "06",
+      "requirements": "06,07,09",
+      "verification": "Error original y secundarios observables internamente; no catch vacío usado como garantía",
+      "done": false
+    },
+    {
+      "id": "3.10",
+      "complexity": "M",
+      "title": "Propagar cancelación y propiedad de recursos",
+      "area": "Comandos Dapper y llamadas al resolvedor dentro de acciones",
+      "decisions": "04,07",
+      "requirements": "06,09",
+      "verification": "Cancelación no confirma cambios parciales y el resolvedor no libera recursos prestados",
+      "done": false
+    },
+    {
+      "id": "3.11",
+      "complexity": "M",
+      "title": "Integrar identidades y resultado de acciones en el servicio",
+      "area": "MiApp.Services/Service/Radicacion/ConsultaPrevia/Acciones/",
+      "decisions": "01,03,07,09",
+      "requirements": "01,02,03,08,10",
+      "verification": "Validaciones, confirmación, permisos, DTOs y métodos de copia conservan su comportamiento fuera del delta",
+      "done": false
+    },
+    {
+      "id": "3.12",
+      "complexity": "M",
+      "title": "Proyectar diagnóstico seguro de acciones",
+      "area": "MiApp.Services/Service/Radicacion/ConsultaPrevia/Errors/",
+      "decisions": "06,11",
+      "requirements": "07,12",
+      "verification": "Code/status/message compatibles y metadata controlada; causa y secundarios preservados sin afectar otras fábricas",
+      "done": false
+    },
+    {
+      "id": "3.13",
+      "complexity": "M",
+      "title": "Actualizar fronteras HTTP de las dos acciones",
+      "area": "DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "decisions": "01,06,07",
+      "requirements": "01,07,08",
+      "verification": "Controller delega, captura fallos con diagnóstico seguro y conserva rutas, autorización y estados",
+      "done": false
+    },
+    {
+      "id": "3.14",
+      "complexity": "S",
+      "title": "Verificar composición modular y construcción de acciones",
+      "area": "DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "decisions": "02,12",
+      "requirements": "01,13",
+      "verification": "Contenedor real resuelve las acciones y el resolvedor; modificar DI sólo si es necesario, sin registros en Program.cs",
+      "done": false
+    },
+    {
+      "id": "4.1",
+      "complexity": "M",
+      "title": "Cubrir validaciones y preview de acciones",
+      "area": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs y pruebas focales de acciones",
+      "decisions": "01,07",
+      "requirements": "01,03,08,10",
+      "verification": "Requests, permisos, temporal rechazado y Confirmar falso no persisten; ambos modos y tipos válidos contrastados",
+      "done": false
+    },
+    {
+      "id": "4.2",
+      "complexity": "M",
+      "title": "Cubrir resolución y alcance de consultas/escrituras",
+      "area": "Pruebas de repositorio de acciones e identidad SCRUM-493",
+      "decisions": "02,03,05,10",
+      "requirements": "02,04,05",
+      "verification": "Parámetros, identificadores permitidos, ausencia/ambigüedad y alcance de ambas identidades observados",
+      "done": false
+    },
+    {
+      "id": "4.3",
+      "complexity": "M",
+      "title": "Probar rollback y concurrencia en MySQL propio",
+      "area": "Pruebas MySQL de acciones; schema/seed de fixtures autorizados",
+      "decisions": "04,05,06,08,10",
+      "requirements": "04,05,06,09,11",
+      "verification": "Fallo por cada escritura/commit, intercalado y duplicados contrastados con SQL final, no sólo Commit mock",
+      "done": false
+    },
+    {
+      "id": "4.4",
+      "complexity": "M",
+      "title": "Probar contrato HTTP y diagnóstico en Production",
+      "area": "Pruebas HTTP serializadas de acciones SCRUM-493",
+      "decisions": "01,06,07,11",
+      "requirements": "01,07,08,12",
+      "verification": "Causa conocida/desconocida, fallo sin excepción, secundarios, datos sensibles, truncado y requestId/logs cubren ERR-01..08",
+      "done": false
+    },
+    {
+      "id": "4.5",
+      "complexity": "M",
+      "title": "Ejecutar regresión de consumidores compartidos",
+      "area": "Pruebas ConsultaPrevia de copiar-datos, lecturas y DI",
+      "decisions": "09,12",
+      "requirements": "10,13",
+      "verification": "Cambios en clase/modelos/constructor no alteran las operaciones excluidas ni el resolvedor compartido",
+      "done": false
+    },
+    {
+      "id": "5.1",
+      "complexity": "M",
+      "title": "Adecuar el arnés live para fixtures propios y login real",
+      "area": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js y helpers del ticket",
+      "decisions": "08",
+      "requirements": "11",
+      "verification": "Sin fallback JWT ni discovery/DELETE histórico; flags explícitos, alcance comprobado y evidencia sanitizada",
+      "done": false
+    },
+    {
+      "id": "5.2",
+      "complexity": "M",
+      "title": "Ejecutar E2E real de anexar expediente",
+      "area": "API completa Production; MySQL local; Docs493/Evidencias/REAL-Anexar/",
+      "decisions": "01,04,08,10",
+      "requirements": "01,03,04,06,11",
+      "verification": "Preview y confirmación sobre tablas acreditadas, SQL independiente y única identidad/vínculo afectados",
+      "done": false
+    },
+    {
+      "id": "5.3",
+      "complexity": "M",
+      "title": "Ejecutar E2E real de relacionar radicados",
+      "area": "API completa Production; MySQL local; Docs493/Evidencias/REAL-Relacionar/",
+      "decisions": "04,05,08",
+      "requirements": "02,03,05,06,11",
+      "verification": "Agrega, duplicado, remplaza y tipos en identidades reales; conteos/columnas y vínculos ajenos contrastados",
+      "done": false
+    },
+    {
+      "id": "5.4",
+      "complexity": "M",
+      "title": "Acreditar intercalado y fallos persistentes en fixtures",
+      "area": "Pruebas de concurrencia/fallos controlados sobre MySQL delimitado",
+      "decisions": "04,06,08",
+      "requirements": "06,07,09,11",
+      "verification": "Cambio/eliminación entre preparación y escritura, rollback y causa primaria/secundaria observados sin mutar históricos",
+      "done": false
+    },
+    {
+      "id": "5.5",
+      "complexity": "M",
+      "title": "Verificar integridad y limpieza del alcance",
+      "area": "Docs493/Evidencias/integridad-fixtures.json",
+      "decisions": "08,11",
+      "requirements": "11,12",
+      "verification": "Limpieza limitada a IDs propios; comparación antes/después del alcance ajeno y hosts propios detenidos",
+      "done": false
+    },
+    {
+      "id": "6.1",
+      "complexity": "M",
+      "title": "Actualizar documentación técnica propia y enlaces anteriores",
+      "area": "Docs493/01-Resumen.md; 02-Cambios-Tecnicos.md; 05-Pruebas.md; 05-Contratos-Api.md; 06-Documento-Tecnico-Frontend.md",
+      "decisions": "09,11",
+      "requirements": "01,10,11,12",
+      "verification": "Documentos distinguen implementación, baseline, pruebas y pendientes; enlace previo sin acumular otro SCRUM",
+      "done": false
+    },
+    {
+      "id": "6.2",
+      "complexity": "M",
+      "title": "Contrastar inventario y casos con símbolos reales",
+      "area": "Docs493/04-Funciones.md; 02-Modelo-De-Requerimientos.md; diagram-contract.json",
+      "decisions": "11",
+      "requirements": "12",
+      "verification": "Firmas, propiedades, autorización global, validaciones, DTOs y dos endpoints mapeados al código vigente",
+      "done": false
+    },
+    {
+      "id": "6.3",
+      "complexity": "M",
+      "title": "Construir diagramas requeridos del alcance",
+      "area": "Docs493/Diagramas/01-Casos-De-Uso.md; 02-Secuencia.md; 03-Estados.md; 04-Clases.md",
+      "decisions": "04,11",
+      "requirements": "04,05,06,12",
+      "verification": "Cuatro canónicos declarados independientemente, firmas reales y actores/conceptos justificados",
+      "done": false
+    },
+    {
+      "id": "6.4",
+      "complexity": "M",
+      "title": "Validar documentación local vigente",
+      "area": "Docs493/documentation-local.json; local-documentation.json del cambio",
+      "decisions": "11",
+      "requirements": "12",
+      "verification": "DOC-01..08 con sourceDigest y revisión semántica actuales, sin jobs nuevos en CI ni aprobación funcional implícita",
+      "done": false
+    },
+    {
+      "id": "6.5",
+      "complexity": "M",
+      "title": "Revisar legibilidad por miembro afectado",
+      "area": "architecture-review.json.codeReadabilityReview; inventario LEG",
+      "decisions": "11",
+      "requirements": "12",
+      "verification": "Nombres/XML útiles, excepciones por contrato justificadas y Verify sobre hashes actuales; sin renombrado general",
+      "done": false
+    },
+    {
+      "id": "6.6",
+      "complexity": "M",
+      "title": "Registrar evidencia ejecutada por requisito de errores",
+      "area": "architecture-review.json.apiErrorReview",
+      "decisions": "06,11",
+      "requirements": "07,12",
+      "verification": "Ocho entradas ERR con código/prueba/resultado/comando/commit verificables; sin PASS por redacción o compilación",
+      "done": false
+    },
+    {
+      "id": "6.7",
+      "complexity": "M",
+      "title": "Revisar arquitectura y aceptación del conjunto",
+      "area": "architecture-review.json; evidencia E2E y revisión de código",
+      "decisions": "11,12",
+      "requirements": "11,12,13",
+      "verification": "Revisión ligada al commit probado, sin bloqueantes ni aceptación ficticia de escenarios no disponibles",
+      "done": false
+    },
+    {
+      "id": "7.1",
+      "complexity": "M",
+      "title": "Fijar manifiesto de integración y evidencia de la unidad",
+      "area": "build-manifest.json y snapshots propios",
+      "decisions": "12",
+      "requirements": "13",
+      "verification": "Siete repositorios fijados, snapshotKind functional_commit y fuentes compatibles revisadas antes del CI final",
+      "done": false
+    },
+    {
+      "id": "7.2",
+      "complexity": "M",
+      "title": "Publicar implementación con medición y gates vigentes",
+      "area": "opsxj:orchestrate:publish -- SCRUM-493 -NonInteractive -MeasurePublish",
+      "decisions": "11,12",
+      "requirements": "12,13",
+      "verification": "PRs de código real, sin PRs vacíos y con CI por dependencia; revisión/E2E vigentes antes de integrar",
+      "done": false
+    },
+    {
+      "id": "7.3",
+      "complexity": "M",
+      "title": "Verificar merges, entrega final, archivo y Jira",
+      "area": "opsxj:orchestrate:archive y recibo final de siete repositorios",
+      "decisions": "11,12",
+      "requirements": "11,12,13",
+      "verification": "CI/gate aprobados, archivo sincronizado, entrega verificada y repositorios privados antes del cierre",
+      "done": false
+    }
+  ]
+}

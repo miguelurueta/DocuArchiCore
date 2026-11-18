@@ -1,0 +1,47 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "controlled_action_identity_reads",
+  "executedAtUtc": "2026-11-16T19:02:18.767912+00:00",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum493-probar-lecturas.ps1",
+  "result": "passed",
+  "total": 74,
+  "passed": 74,
+  "failed": 0,
+  "skipped": 0,
+  "groups": {
+    "new_identity_tests": 17,
+    "consulta_previa_regression": 57
+  },
+  "sources": [
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "commit": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "workingTreeSha256": "6ca0d6d50db1bf5a1cd37242fac612017b4e028001097245c6b5dae47c80ee10"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "commit": "69b3019dcd17248b504721a09dafbce8c9b4d1ff",
+      "workingTreeSha256": "6cad95dc6ed86df364e7a2033a8a0e7dce09872c6a4e899e018d7b5704681494"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Lecturas.cs",
+      "commit": "69b3019dcd17248b504721a09dafbce8c9b4d1ff",
+      "workingTreeSha256": "0d540c16dcd58b96d9c991f914bf04a76c06774f68d9168f61da2cce8397a318"
+    }
+  ],
+  "test": {
+    "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaAccionesIdentidadTests.cs",
+    "sha256": "110f57f3bee35f6877cc9d0eb99ae47e503ccebce1f4652aa19eba6f7a65bcb1"
+  },
+  "rawTrxPrivatePath": ".tmp/scrum493-pruebas-lecturas/maum__WORKFLOW_2026-11-16_13_57_56_net10.0.trx",
+  "rawTrxSha256": "855544c4192e19f9d575b9509326cc2b29c3e5f253c30717dc03171ce2fefa75",
+  "fixtureWritesExecuted": 0,
+  "limits": [
+    "Pruebas controladas sobre lectura/modelos y regresión; no confirma acciones ni acredita rollback o E2E de escrituras.",
+    "El primer restore rechazó RestorePackagesWithLockFile=false; se conservó el log y la ejecución aprobada usa RestoreLockedMode=true.",
+    "Proyección pública de errores y transacciones aún pendientes."
+  ]
+}

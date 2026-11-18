@@ -1,0 +1,19 @@
+{
+  "stage": "connection_string_builder_no_database_connection",
+  "productionAssembly": "9.5.0.0",
+  "effectiveUseAffectedRows": false,
+  "defaultUseAffectedRows": false,
+  "interpretation": "matched_rows",
+  "databaseWritesExecuted": 0,
+  "databaseConnectionsOpened": 0,
+  "observedAtUtc": "2026-11-16T18:17:39.081634+00:00",
+  "command": "dotnet run --project .tmp/scrum493-proveedor/Proveedor.csproj --no-build --verbosity quiet",
+  "sourceHashes": {
+    ".tmp/scrum493-proveedor/Program.cs": "65d495c7a2a6ee851c56e7faf697a16ea26a41be11924e5d8dfc70b4514fc7de",
+    ".tmp/scrum493-proveedor/Proveedor.csproj": "26b3ccd922a94eff7bac48f6084f3373cdf69de751b43d95cb7d575933432875"
+  },
+  "documentation": "MySql.Data/9.5.0/lib/net9.0/MySql.Data.xml: MySqlConnectionStringBuilder.UseAffectedRows",
+  "limits": [
+    "Configuración efectiva comprobada con el assembly de producción, sin abrir conexión ni ejecutar DML. Idempotencia real pendiente de fixtures autorizados."
+  ]
+}

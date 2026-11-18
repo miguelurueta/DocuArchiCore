@@ -1,0 +1,65 @@
+﻿{
+    "schemaVersion":  1,
+    "flowRunId":  "8ede57efff2c489c81e2170319869f68",
+    "issueKey":  "SCRUM-494",
+    "changeName":  "scrum-494-prompt-be-04-correcci-n-de-identidades-a",
+    "capturedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+    "phases":  {
+                   "planning":  {
+                                    "state":  "observed",
+                                    "startedAtUtc":  "2026-11-17T19:56:28.5950363Z",
+                                    "completedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                                    "durationMs":  0,
+                                    "source":  "orchestration-state"
+                                },
+                   "publication":  {
+                                       "state":  "observed",
+                                       "startedAtUtc":  "2026-11-17T19:56:28.5950363Z",
+                                       "completedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                                       "durationMs":  0,
+                                       "source":  "orchestration-state"
+                                   },
+                   "dependencyWait":  {
+                                          "state":  "not_measured",
+                                          "startedAtUtc":  "",
+                                          "completedAtUtc":  "",
+                                          "durationMs":  0,
+                                          "source":  "not_available"
+                                      },
+                   "ci":  {
+                              "state":  "pending",
+                              "startedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                              "completedAtUtc":  "",
+                              "durationMs":  0,
+                              "source":  "github_checks"
+                          },
+                   "merge":  {
+                                 "state":  "pending",
+                                 "startedAtUtc":  "",
+                                 "completedAtUtc":  "",
+                                 "durationMs":  0,
+                                 "source":  "github_pull_request"
+                             },
+                   "evidence":  {
+                                    "state":  "completed",
+                                    "startedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                                    "completedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                                    "durationMs":  0,
+                                    "source":  "validation-evidence.json"
+                                },
+                   "archive":  {
+                                   "state":  "prepared",
+                                   "startedAtUtc":  "2026-11-18T04:49:27.8705970Z",
+                                   "completedAtUtc":  "2026-11-18T04:52:01.1702625Z",
+                                   "durationMs":  153300,
+                                   "source":  "opsxj"
+                               },
+                   "jira":  {
+                                "state":  "pending_remote_verification",
+                                "startedAtUtc":  "",
+                                "completedAtUtc":  "",
+                                "durationMs":  0,
+                                "source":  "jira"
+                            }
+               }
+}

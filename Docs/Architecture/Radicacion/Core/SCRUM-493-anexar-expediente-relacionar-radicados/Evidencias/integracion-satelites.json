@@ -1,0 +1,1230 @@
+{
+  "issueKey": "SCRUM-493",
+  "recordedAtUtc": "2026-11-17T18:31:26.533541+00:00",
+  "repositories": [
+    {
+      "repo": "MiApp.Models",
+      "pr": 145,
+      "url": "https://github.com/miguelurueta/MiApp.Models/pull/145",
+      "testedSha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "mergeSha": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "mergedAt": "2026-11-17T15:50:06Z",
+      "treeEquivalent": true,
+      "filesChangedAfterTest": [],
+      "ciRunId": 44115812246,
+      "ciConclusion": "success",
+      "executedBuildStep": "Build validation target",
+      "ciRuns": [
+        {
+          "id": 44115812246,
+          "headSha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/44115812246",
+          "jobs": [
+            {
+              "id": 134153414829,
+              "run_id": 44115812246,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Models/actions/runs/44115812246",
+              "run_attempt": 1,
+              "node_id": "CR_kwDOQe_SHc8AAAAfPCqorQ",
+              "head_sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Models/actions/jobs/134153414829",
+              "html_url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/44115812246/job/134153414829",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T15:34:06Z",
+              "started_at": "2026-11-17T15:34:08Z",
+              "completed_at": "2026-11-17T15:34:21Z",
+              "name": "Detect Build-Relevant Changes",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T15:34:09Z",
+                  "completed_at": "2026-11-17T15:34:12Z"
+                },
+                {
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T15:34:12Z",
+                  "completed_at": "2026-11-17T15:34:18Z"
+                },
+                {
+                  "name": "Detect build-relevant changes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T15:34:18Z",
+                  "completed_at": "2026-11-17T15:34:18Z"
+                },
+                {
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T15:34:18Z",
+                  "completed_at": "2026-11-17T15:34:18Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T15:34:18Z",
+                  "completed_at": "2026-11-17T15:34:18Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Models/check-runs/134153414829",
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_id": 1000010335,
+              "runner_name": "GitHub Actions 1000010335",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            },
+            {
+              "id": 134153592307,
+              "run_id": 44115812246,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Models/actions/runs/44115812246",
+              "run_attempt": 1,
+              "node_id": "CR_kwDOQe_SHc8AAAAfPC1d8w",
+              "head_sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Models/actions/jobs/134153592307",
+              "html_url": "https://github.com/miguelurueta/MiApp.Models/actions/runs/44115812246/job/134153592307",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T15:34:21Z",
+              "started_at": "2026-11-17T15:34:24Z",
+              "completed_at": "2026-11-17T15:38:58Z",
+              "name": "Multi Repo Backend Build",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T15:34:25Z",
+                  "completed_at": "2026-11-17T15:34:29Z"
+                },
+                {
+                  "name": "Enable long Git paths",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T15:34:29Z",
+                  "completed_at": "2026-11-17T15:34:31Z"
+                },
+                {
+                  "name": "Validate multi-repo read token",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T15:34:31Z",
+                  "completed_at": "2026-11-17T15:34:32Z"
+                },
+                {
+                  "name": "Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-11-17T15:34:32Z",
+                  "completed_at": "2026-11-17T15:34:42Z"
+                },
+                {
+                  "name": "Normalize DocuArchiCore origin",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-11-17T15:34:42Z",
+                  "completed_at": "2026-11-17T15:34:42Z"
+                },
+                {
+                  "name": "Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T15:34:42Z",
+                  "completed_at": "2026-11-17T15:35:23Z"
+                },
+                {
+                  "name": "Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T15:35:23Z",
+                  "completed_at": "2026-11-17T15:35:32Z"
+                },
+                {
+                  "name": "Configure private repository access",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-11-17T15:35:32Z",
+                  "completed_at": "2026-11-17T15:35:33Z"
+                },
+                {
+                  "name": "Reconstruct multi-repo workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-11-17T15:35:33Z",
+                  "completed_at": "2026-11-17T15:38:11Z"
+                },
+                {
+                  "name": "Checkout changed satellite repository ref",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-11-17T15:38:11Z",
+                  "completed_at": "2026-11-17T15:38:12Z"
+                },
+                {
+                  "name": "Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-11-17T15:38:12Z",
+                  "completed_at": "2026-11-17T15:38:21Z"
+                },
+                {
+                  "name": "Print reconstructed repository heads",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12,
+                  "started_at": "2026-11-17T15:38:21Z",
+                  "completed_at": "2026-11-17T15:38:22Z"
+                },
+                {
+                  "name": "Select validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-11-17T15:38:22Z",
+                  "completed_at": "2026-11-17T15:38:23Z"
+                },
+                {
+                  "name": "Restore validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-11-17T15:38:23Z",
+                  "completed_at": "2026-11-17T15:38:31Z"
+                },
+                {
+                  "name": "Build validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-11-17T15:38:31Z",
+                  "completed_at": "2026-11-17T15:38:48Z"
+                },
+                {
+                  "name": "Test backend solution",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 16,
+                  "started_at": "2026-11-17T15:38:48Z",
+                  "completed_at": "2026-11-17T15:38:48Z"
+                },
+                {
+                  "name": "Upload validation artifacts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17,
+                  "started_at": "2026-11-17T15:38:48Z",
+                  "completed_at": "2026-11-17T15:38:52Z"
+                },
+                {
+                  "name": "Post Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31,
+                  "started_at": "2026-11-17T15:38:52Z",
+                  "completed_at": "2026-11-17T15:38:55Z"
+                },
+                {
+                  "name": "Post Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 32,
+                  "started_at": "2026-11-17T15:38:55Z",
+                  "completed_at": "2026-11-17T15:38:55Z"
+                },
+                {
+                  "name": "Post Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 33,
+                  "started_at": "2026-11-17T15:38:55Z",
+                  "completed_at": "2026-11-17T15:38:55Z"
+                },
+                {
+                  "name": "Post Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 34,
+                  "started_at": "2026-11-17T15:38:55Z",
+                  "completed_at": "2026-11-17T15:38:56Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 35,
+                  "started_at": "2026-11-17T15:38:56Z",
+                  "completed_at": "2026-11-17T15:38:56Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Models/check-runs/134153592307",
+              "labels": [
+                "windows-latest"
+              ],
+              "runner_id": 1000010337,
+              "runner_name": "GitHub Actions 1000010337",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": 228,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/228",
+      "testedSha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "mergeSha": "36adefc4653592f450823a9088c26449394ab003",
+      "mergedAt": "2026-11-17T17:30:22Z",
+      "treeEquivalent": true,
+      "filesChangedAfterTest": [],
+      "ciRunId": 44118886970,
+      "ciConclusion": "success",
+      "executedBuildStep": "Build validation target",
+      "ciRuns": [
+        {
+          "id": 44118886970,
+          "headSha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/44118886970",
+          "jobs": [
+            {
+              "id": 134198041865,
+              "run_id": 44118886970,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/actions/runs/44118886970",
+              "run_attempt": 2,
+              "node_id": "CR_kwDOQe_aIc8AAAAfPtOdCQ",
+              "head_sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/actions/jobs/134198041865",
+              "html_url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/44118886970/job/134198041865",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T16:39:44Z",
+              "started_at": "2026-11-17T16:39:46Z",
+              "completed_at": "2026-11-17T16:39:52Z",
+              "name": "Detect Build-Relevant Changes",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T16:39:47Z",
+                  "completed_at": "2026-11-17T16:39:47Z"
+                },
+                {
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T16:39:47Z",
+                  "completed_at": "2026-11-17T16:39:48Z"
+                },
+                {
+                  "name": "Detect build-relevant changes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T16:39:48Z",
+                  "completed_at": "2026-11-17T16:39:49Z"
+                },
+                {
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T16:39:49Z",
+                  "completed_at": "2026-11-17T16:39:49Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T16:39:49Z",
+                  "completed_at": "2026-11-17T16:39:49Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/check-runs/134198041865",
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_id": 1000010353,
+              "runner_name": "GitHub Actions 1000010353",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            },
+            {
+              "id": 134198126809,
+              "run_id": 44118886970,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/actions/runs/44118886970",
+              "run_attempt": 2,
+              "node_id": "CR_kwDOQe_aIc8AAAAfPtTo2Q",
+              "head_sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/actions/jobs/134198126809",
+              "html_url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/44118886970/job/134198126809",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T16:39:52Z",
+              "started_at": "2026-11-17T16:39:53Z",
+              "completed_at": "2026-11-17T16:45:36Z",
+              "name": "Multi Repo Backend Build",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T16:39:54Z",
+                  "completed_at": "2026-11-17T16:39:56Z"
+                },
+                {
+                  "name": "Enable long Git paths",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T16:39:56Z",
+                  "completed_at": "2026-11-17T16:39:57Z"
+                },
+                {
+                  "name": "Validate multi-repo read token",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T16:39:57Z",
+                  "completed_at": "2026-11-17T16:39:57Z"
+                },
+                {
+                  "name": "Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-11-17T16:39:57Z",
+                  "completed_at": "2026-11-17T16:40:07Z"
+                },
+                {
+                  "name": "Normalize DocuArchiCore origin",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-11-17T16:40:07Z",
+                  "completed_at": "2026-11-17T16:40:08Z"
+                },
+                {
+                  "name": "Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T16:40:08Z",
+                  "completed_at": "2026-11-17T16:40:37Z"
+                },
+                {
+                  "name": "Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T16:40:37Z",
+                  "completed_at": "2026-11-17T16:40:42Z"
+                },
+                {
+                  "name": "Configure private repository access",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-11-17T16:40:42Z",
+                  "completed_at": "2026-11-17T16:40:43Z"
+                },
+                {
+                  "name": "Reconstruct multi-repo workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-11-17T16:40:43Z",
+                  "completed_at": "2026-11-17T16:44:46Z"
+                },
+                {
+                  "name": "Checkout changed satellite repository ref",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-11-17T16:44:46Z",
+                  "completed_at": "2026-11-17T16:44:47Z"
+                },
+                {
+                  "name": "Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-11-17T16:44:47Z",
+                  "completed_at": "2026-11-17T16:44:55Z"
+                },
+                {
+                  "name": "Print reconstructed repository heads",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12,
+                  "started_at": "2026-11-17T16:44:55Z",
+                  "completed_at": "2026-11-17T16:44:56Z"
+                },
+                {
+                  "name": "Select validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-11-17T16:44:56Z",
+                  "completed_at": "2026-11-17T16:44:56Z"
+                },
+                {
+                  "name": "Restore validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-11-17T16:44:56Z",
+                  "completed_at": "2026-11-17T16:45:02Z"
+                },
+                {
+                  "name": "Build validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-11-17T16:45:02Z",
+                  "completed_at": "2026-11-17T16:45:23Z"
+                },
+                {
+                  "name": "Test backend solution",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 16,
+                  "started_at": "2026-11-17T16:45:23Z",
+                  "completed_at": "2026-11-17T16:45:23Z"
+                },
+                {
+                  "name": "Upload validation artifacts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17,
+                  "started_at": "2026-11-17T16:45:23Z",
+                  "completed_at": "2026-11-17T16:45:29Z"
+                },
+                {
+                  "name": "Post Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31,
+                  "started_at": "2026-11-17T16:45:29Z",
+                  "completed_at": "2026-11-17T16:45:33Z"
+                },
+                {
+                  "name": "Post Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 32,
+                  "started_at": "2026-11-17T16:45:33Z",
+                  "completed_at": "2026-11-17T16:45:33Z"
+                },
+                {
+                  "name": "Post Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 33,
+                  "started_at": "2026-11-17T16:45:33Z",
+                  "completed_at": "2026-11-17T16:45:33Z"
+                },
+                {
+                  "name": "Post Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 34,
+                  "started_at": "2026-11-17T16:45:33Z",
+                  "completed_at": "2026-11-17T16:45:34Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 35,
+                  "started_at": "2026-11-17T16:45:34Z",
+                  "completed_at": "2026-11-17T16:45:34Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Repository/check-runs/134198126809",
+              "labels": [
+                "windows-latest"
+              ],
+              "runner_id": 1000010354,
+              "runner_name": "GitHub Actions 1000010354",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": 338,
+      "url": "https://github.com/miguelurueta/MiApp.Services/pull/338",
+      "testedSha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+      "mergeSha": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "mergedAt": "2026-11-17T17:43:58Z",
+      "treeEquivalent": true,
+      "filesChangedAfterTest": [],
+      "ciRunId": 44137748091,
+      "ciConclusion": "success",
+      "executedBuildStep": "Build validation target",
+      "ciRuns": [
+        {
+          "id": 44137748091,
+          "headSha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/44137748091",
+          "jobs": [
+            {
+              "id": 134236811476,
+              "run_id": 44137748091,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/runs/44137748091",
+              "run_attempt": 2,
+              "node_id": "CR_kwDOQe_hQc8AAAAfQSMw1A",
+              "head_sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/jobs/134236811476",
+              "html_url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/44137748091/job/134236811476",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T17:38:07Z",
+              "started_at": "2026-11-17T17:38:09Z",
+              "completed_at": "2026-11-17T17:38:13Z",
+              "name": "Detect Build-Relevant Changes",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T17:38:10Z",
+                  "completed_at": "2026-11-17T17:38:10Z"
+                },
+                {
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T17:38:10Z",
+                  "completed_at": "2026-11-17T17:38:11Z"
+                },
+                {
+                  "name": "Detect build-relevant changes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T17:38:11Z",
+                  "completed_at": "2026-11-17T17:38:11Z"
+                },
+                {
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T17:38:11Z",
+                  "completed_at": "2026-11-17T17:38:11Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T17:38:11Z",
+                  "completed_at": "2026-11-17T17:38:11Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/check-runs/134236811476",
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_id": 1000010367,
+              "runner_name": "GitHub Actions 1000010367",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            },
+            {
+              "id": 134236870913,
+              "run_id": 44137748091,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/runs/44137748091",
+              "run_attempt": 2,
+              "node_id": "CR_kwDOQe_hQc8AAAAfQSQZAQ",
+              "head_sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+              "url": "https://api.github.com/repos/miguelurueta/MiApp.Services/actions/jobs/134236870913",
+              "html_url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/44137748091/job/134236870913",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T17:38:13Z",
+              "started_at": "2026-11-17T17:38:15Z",
+              "completed_at": "2026-11-17T17:42:49Z",
+              "name": "Multi Repo Backend Build",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T17:38:16Z",
+                  "completed_at": "2026-11-17T17:38:18Z"
+                },
+                {
+                  "name": "Enable long Git paths",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T17:38:18Z",
+                  "completed_at": "2026-11-17T17:38:19Z"
+                },
+                {
+                  "name": "Validate multi-repo read token",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T17:38:19Z",
+                  "completed_at": "2026-11-17T17:38:20Z"
+                },
+                {
+                  "name": "Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-11-17T17:38:20Z",
+                  "completed_at": "2026-11-17T17:38:30Z"
+                },
+                {
+                  "name": "Normalize DocuArchiCore origin",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-11-17T17:38:30Z",
+                  "completed_at": "2026-11-17T17:38:31Z"
+                },
+                {
+                  "name": "Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T17:38:31Z",
+                  "completed_at": "2026-11-17T17:39:03Z"
+                },
+                {
+                  "name": "Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T17:39:03Z",
+                  "completed_at": "2026-11-17T17:39:08Z"
+                },
+                {
+                  "name": "Configure private repository access",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-11-17T17:39:08Z",
+                  "completed_at": "2026-11-17T17:39:08Z"
+                },
+                {
+                  "name": "Reconstruct multi-repo workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-11-17T17:39:08Z",
+                  "completed_at": "2026-11-17T17:41:46Z"
+                },
+                {
+                  "name": "Checkout changed satellite repository ref",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-11-17T17:41:46Z",
+                  "completed_at": "2026-11-17T17:41:47Z"
+                },
+                {
+                  "name": "Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-11-17T17:41:47Z",
+                  "completed_at": "2026-11-17T17:41:54Z"
+                },
+                {
+                  "name": "Print reconstructed repository heads",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12,
+                  "started_at": "2026-11-17T17:41:54Z",
+                  "completed_at": "2026-11-17T17:41:55Z"
+                },
+                {
+                  "name": "Select validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-11-17T17:41:55Z",
+                  "completed_at": "2026-11-17T17:41:56Z"
+                },
+                {
+                  "name": "Restore validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-11-17T17:41:56Z",
+                  "completed_at": "2026-11-17T17:42:03Z"
+                },
+                {
+                  "name": "Build validation target",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15,
+                  "started_at": "2026-11-17T17:42:03Z",
+                  "completed_at": "2026-11-17T17:42:38Z"
+                },
+                {
+                  "name": "Test backend solution",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 16,
+                  "started_at": "2026-11-17T17:42:38Z",
+                  "completed_at": "2026-11-17T17:42:38Z"
+                },
+                {
+                  "name": "Upload validation artifacts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17,
+                  "started_at": "2026-11-17T17:42:38Z",
+                  "completed_at": "2026-11-17T17:42:43Z"
+                },
+                {
+                  "name": "Post Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31,
+                  "started_at": "2026-11-17T17:42:43Z",
+                  "completed_at": "2026-11-17T17:42:46Z"
+                },
+                {
+                  "name": "Post Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 32,
+                  "started_at": "2026-11-17T17:42:46Z",
+                  "completed_at": "2026-11-17T17:42:46Z"
+                },
+                {
+                  "name": "Post Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 33,
+                  "started_at": "2026-11-17T17:42:46Z",
+                  "completed_at": "2026-11-17T17:42:46Z"
+                },
+                {
+                  "name": "Post Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 34,
+                  "started_at": "2026-11-17T17:42:46Z",
+                  "completed_at": "2026-11-17T17:42:47Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 35,
+                  "started_at": "2026-11-17T17:42:47Z",
+                  "completed_at": "2026-11-17T17:42:47Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/MiApp.Services/check-runs/134236870913",
+              "labels": [
+                "windows-latest"
+              ],
+              "runner_id": 1000010368,
+              "runner_name": "GitHub Actions 1000010368",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "pr": 264,
+      "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/264",
+      "testedSha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "mergeSha": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "mergedAt": "2026-11-17T17:56:17Z",
+      "treeEquivalent": true,
+      "filesChangedAfterTest": [],
+      "ciRunId": 44140227523,
+      "ciConclusion": "success",
+      "executedBuildStep": "Build backend solution",
+      "ciRuns": [
+        {
+          "id": 44140227523,
+          "headSha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/44140227523",
+          "jobs": [
+            {
+              "id": 134245655474,
+              "run_id": 44140227523,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/actions/runs/44140227523",
+              "run_attempt": 2,
+              "node_id": "CR_kwDORPGvmc8AAAAfQaojsg",
+              "head_sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+              "url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/actions/jobs/134245655474",
+              "html_url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/44140227523/job/134245655474",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T17:51:55Z",
+              "started_at": "2026-11-17T17:51:57Z",
+              "completed_at": "2026-11-17T17:52:05Z",
+              "name": "Detect Build-Relevant Changes",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T17:51:58Z",
+                  "completed_at": "2026-11-17T17:51:59Z"
+                },
+                {
+                  "name": "Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T17:51:59Z",
+                  "completed_at": "2026-11-17T17:52:01Z"
+                },
+                {
+                  "name": "Detect build-relevant changes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T17:52:01Z",
+                  "completed_at": "2026-11-17T17:52:02Z"
+                },
+                {
+                  "name": "Post Checkout repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T17:52:02Z",
+                  "completed_at": "2026-11-17T17:52:02Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T17:52:02Z",
+                  "completed_at": "2026-11-17T17:52:02Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/check-runs/134245655474",
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "runner_id": 1000010381,
+              "runner_name": "GitHub Actions 1000010381",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            },
+            {
+              "id": 134245765226,
+              "run_id": 44140227523,
+              "workflow_name": "Multi Repo Backend Build",
+              "head_branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+              "run_url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/actions/runs/44140227523",
+              "run_attempt": 2,
+              "node_id": "CR_kwDORPGvmc8AAAAfQavQag",
+              "head_sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+              "url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/actions/jobs/134245765226",
+              "html_url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/44140227523/job/134245765226",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-17T17:52:05Z",
+              "started_at": "2026-11-17T17:52:07Z",
+              "completed_at": "2026-11-17T17:55:13Z",
+              "name": "Multi Repo Backend Build",
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1,
+                  "started_at": "2026-11-17T17:52:07Z",
+                  "completed_at": "2026-11-17T17:52:08Z"
+                },
+                {
+                  "name": "Enable long Git paths",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2,
+                  "started_at": "2026-11-17T17:52:08Z",
+                  "completed_at": "2026-11-17T17:52:09Z"
+                },
+                {
+                  "name": "Validate multi-repo read token",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3,
+                  "started_at": "2026-11-17T17:52:09Z",
+                  "completed_at": "2026-11-17T17:52:10Z"
+                },
+                {
+                  "name": "Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4,
+                  "started_at": "2026-11-17T17:52:10Z",
+                  "completed_at": "2026-11-17T17:52:17Z"
+                },
+                {
+                  "name": "Normalize DocuArchiCore origin",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5,
+                  "started_at": "2026-11-17T17:52:17Z",
+                  "completed_at": "2026-11-17T17:52:18Z"
+                },
+                {
+                  "name": "Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6,
+                  "started_at": "2026-11-17T17:52:18Z",
+                  "completed_at": "2026-11-17T17:52:42Z"
+                },
+                {
+                  "name": "Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7,
+                  "started_at": "2026-11-17T17:52:42Z",
+                  "completed_at": "2026-11-17T17:52:47Z"
+                },
+                {
+                  "name": "Configure private repository access",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8,
+                  "started_at": "2026-11-17T17:52:47Z",
+                  "completed_at": "2026-11-17T17:52:48Z"
+                },
+                {
+                  "name": "Reconstruct multi-repo workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9,
+                  "started_at": "2026-11-17T17:52:48Z",
+                  "completed_at": "2026-11-17T17:54:34Z"
+                },
+                {
+                  "name": "Checkout changed satellite repository ref",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10,
+                  "started_at": "2026-11-17T17:54:34Z",
+                  "completed_at": "2026-11-17T17:54:34Z"
+                },
+                {
+                  "name": "Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11,
+                  "started_at": "2026-11-17T17:54:34Z",
+                  "completed_at": "2026-11-17T17:54:41Z"
+                },
+                {
+                  "name": "Print reconstructed repository heads",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12,
+                  "started_at": "2026-11-17T17:54:41Z",
+                  "completed_at": "2026-11-17T17:54:42Z"
+                },
+                {
+                  "name": "Restore backend solution",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13,
+                  "started_at": "2026-11-17T17:54:42Z",
+                  "completed_at": "2026-11-17T17:54:44Z"
+                },
+                {
+                  "name": "Build backend solution",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14,
+                  "started_at": "2026-11-17T17:54:44Z",
+                  "completed_at": "2026-11-17T17:55:05Z"
+                },
+                {
+                  "name": "Test backend solution",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 15,
+                  "started_at": "2026-11-17T17:55:05Z",
+                  "completed_at": "2026-11-17T17:55:05Z"
+                },
+                {
+                  "name": "Upload validation artifacts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 16,
+                  "started_at": "2026-11-17T17:55:05Z",
+                  "completed_at": "2026-11-17T17:55:08Z"
+                },
+                {
+                  "name": "Post Cache NuGet packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 29,
+                  "started_at": "2026-11-17T17:55:08Z",
+                  "completed_at": "2026-11-17T17:55:10Z"
+                },
+                {
+                  "name": "Post Setup Node.js",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 30,
+                  "started_at": "2026-11-17T17:55:10Z",
+                  "completed_at": "2026-11-17T17:55:10Z"
+                },
+                {
+                  "name": "Post Setup .NET",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31,
+                  "started_at": "2026-11-17T17:55:10Z",
+                  "completed_at": "2026-11-17T17:55:10Z"
+                },
+                {
+                  "name": "Post Checkout DocuArchiCore",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 32,
+                  "started_at": "2026-11-17T17:55:10Z",
+                  "completed_at": "2026-11-17T17:55:11Z"
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 33,
+                  "started_at": "2026-11-17T17:55:11Z",
+                  "completed_at": "2026-11-17T17:55:11Z"
+                }
+              ],
+              "check_run_url": "https://api.github.com/repos/miguelurueta/DocuArchi.Api/check-runs/134245765226",
+              "labels": [
+                "windows-latest"
+              ],
+              "runner_id": 1000010383,
+              "runner_name": "GitHub Actions 1000010383",
+              "runner_group_id": 0,
+              "runner_group_name": "GitHub Actions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coordinatorFunctionalSnapshot": "5e819acc78d8108aa94bd10de4ae97fd27b21d8a",
+  "runtimeOriginalUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+      "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+      "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
+    }
+  ],
+  "productionSourceDriftAfterRealAcceptance": [],
+  "freshRealExecutionAttributedToMerges": false,
+  "limits": [
+    "Commits mergeados tienen árboles completos idénticos a los commits probados.",
+    "La reconstrucción remota de Core y la entrega final conservan resultados independientes."
+  ]
+}

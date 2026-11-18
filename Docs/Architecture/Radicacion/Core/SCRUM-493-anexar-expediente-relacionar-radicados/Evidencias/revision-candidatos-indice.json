@@ -1,0 +1,67 @@
+{
+  "issueKey": "SCRUM-493",
+  "recordedAtUtc": "2026-11-17T11:57:46.020961+00:00",
+  "reason": "Physical gaps 59/60 still have persisted general-index identity; seed failed before commit and rolled back all eleven preceding inserts.",
+  "historicalCorrectionsExecuted": 0,
+  "previousOutgoingCandidates": [
+    58,
+    59,
+    60
+  ],
+  "currentOutgoingCandidates": [
+    58,
+    183,
+    184
+  ],
+  "authorizationUnchanged": {
+    "documents": 6,
+    "indexRows": 6,
+    "files": 2,
+    "maxSimultaneousLinks": 12,
+    "candidateIdsWereNeverReserved": true
+  },
+  "previousManifestSha256": "c375734de0c91e6a3d3c7f30a9de4db13acd2b28cc9a3a25a1cafaa381f7c8c1",
+  "currentManifestSha256": "13fcb4ef98105864a7807b0b375dbb7ebc02a8a13bc8df78267baed7814bbf85",
+  "readOnlySurvey": {
+    "issueKey": "SCRUM-493",
+    "observedAtUtc": "2026-11-17T11:56:35.984Z",
+    "writesExecuted": 0,
+    "existingIndexForPhysicalGaps": [
+      {
+        "Plantilla": 69,
+        "Documento": 59
+      },
+      {
+        "Plantilla": 69,
+        "Documento": 60
+      }
+    ],
+    "unoccupiedAndUnindexedCandidates": {
+      "incoming": [
+        {
+          "id": 5
+        },
+        {
+          "id": 6
+        },
+        {
+          "id": 7
+        }
+      ],
+      "outgoing": [
+        {
+          "id": 58
+        },
+        {
+          "id": 183
+        },
+        {
+          "id": 184
+        }
+      ]
+    },
+    "seedAttemptOutcome": "Rolled back before commit; independent outside-scope snapshot unchanged"
+  },
+  "failedRunEvidence": "e2e-real-propiedad-fallida-1794916435792.json",
+  "independentSqlBeforeAfterEqual": true
+}

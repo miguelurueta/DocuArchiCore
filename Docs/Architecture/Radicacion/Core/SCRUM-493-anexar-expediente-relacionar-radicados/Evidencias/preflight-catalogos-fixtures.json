@@ -1,0 +1,25 @@
+{
+  "issueKey": "SCRUM-493",
+  "stage": "read_only_fixture_catalog_preflight",
+  "observedAtUtc": "2026-11-16T18:41:11.276Z",
+  "writesExecuted": 0,
+  "checks": [
+    {
+      "catalog": "area",
+      "rows": 1,
+      "hasPositiveIdentifier": true
+    },
+    {
+      "catalog": "documentary_unit",
+      "rows": 1,
+      "hasPositiveIdentifier": true
+    },
+    {
+      "catalog": "document_type",
+      "rows": 1,
+      "hasPositiveIdentifier": true
+    }
+  ],
+  "authorization": "pending_explicit_bounded_write_approval",
+  "passed": true
+}

@@ -1,0 +1,65 @@
+{
+    "issueKey":  "SCRUM-494",
+    "schemaVersion":  1,
+    "recordedAtUtc":  "2026-11-17T20:48:16.3226761Z",
+    "reason":  "Aislamiento previo a implementación y checkpoint development",
+    "checkouts":  [
+                      {
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "isolation":  "worktree",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-mo-scrum-494-pr",
+                          "baseSha":  "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+                          "baseRef":  "origin/main",
+                          "primaryChangesPreserved":  true,
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+                          "repo":  "MiApp.Models",
+                          "reason":  "Implementación aislada; preservar checkout principal y archivos locales ajenos",
+                          "head":  "79ad2e7881096a7bfd5c66bb69c649f88515ecf7"
+                      },
+                      {
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "isolation":  "worktree",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-494-pr",
+                          "baseSha":  "36adefc4653592f450823a9088c26449394ab003",
+                          "baseRef":  "origin/main",
+                          "primaryChangesPreserved":  true,
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+                          "repo":  "MiApp.Repository",
+                          "reason":  "Implementación aislada; preservar checkout principal y archivos locales ajenos",
+                          "head":  "36adefc4653592f450823a9088c26449394ab003"
+                      },
+                      {
+                          "originalDirtyPaths":  [
+
+                                                 ],
+                          "isolation":  "worktree",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr",
+                          "baseSha":  "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+                          "baseRef":  "origin/main",
+                          "primaryChangesPreserved":  true,
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+                          "repo":  "MiApp.Services",
+                          "reason":  "Implementación aislada; preservar checkout principal y archivos locales ajenos",
+                          "head":  "2f5cae619a982ec347a2f9cc642d664bb54d2641"
+                      },
+                      {
+                          "originalDirtyPaths":  [
+                                                     "M DocuArchi.Api.csproj.user",
+                                                     " M appsettings.Development.json"
+                                                 ],
+                          "isolation":  "worktree",
+                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-494-pr",
+                          "baseSha":  "e589ba72f6663281881ed4cb3364df1a76870f0e",
+                          "baseRef":  "origin/main",
+                          "primaryChangesPreserved":  true,
+                          "sourceRoot":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+                          "repo":  "DocuArchi.Api",
+                          "reason":  "Implementación aislada; preservar checkout principal y archivos locales ajenos",
+                          "head":  "e589ba72f6663281881ed4cb3364df1a76870f0e"
+                      }
+                  ]
+}

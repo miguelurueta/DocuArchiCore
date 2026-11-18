@@ -1,0 +1,127 @@
+{
+  "issueKey": "SCRUM-494",
+  "schemaVersion": 1,
+  "preparedAtUtc": "2026-11-17T23:20:54.741349+00:00",
+  "authorization": "pending_explicit_bounded_fixture_scope",
+  "state": "prepared_not_executed",
+  "writesExecuted": 0,
+  "marker": "SCRUM494-E2E-8f5a2a3ec7",
+  "document": {
+    "table": "rad_gestion",
+    "templateId": 67,
+    "id": 5,
+    "indexId": 7,
+    "sequence": "SCRUM494-E2E-8f5a2a3ec7-IN"
+  },
+  "newRows": 2,
+  "catalogWrites": 0,
+  "historicalWrites": 0,
+  "apiWrites": 0,
+  "preflightEvidence": "Evidencias/preflight-fixture-solo-lectura.json",
+  "preflightSha256": "96aec55a9f57eef587a7fff17948b305e7c3dabe2cf701ad7f100a675abb1cd6",
+  "seedTransaction": {
+    "inserts": [
+      {
+        "sql": "INSERT INTO rad_gestion (id_Radicado,Destinatario_Externo_id_Dest_Ext,Remit_Dest_Interno_id_Remit_Dest_Int,System_Plantilla_Radicado_id_Plantilla,Consecutivo_Rad,Consecutivo_CodBarra,Fecha_Radicado,Fecha_Documento,Descripcion_Documento,Numero_Folios,Flag_Flow,Estado_Radicado,Destinatario_Cor,Remitente_Cor,tipo_doc_entrante_id_tipo_doc_entrante,id_Expediente,Tipo_radicado_plantilla) VALUES (@id,@interno,@externo,@plantilla,@consecutivo,@consecutivo,NOW(),CURDATE(),@descripcionDocumento,0,0,0,@nombreInterno,@nombreExterno,@tipoDocumento,0,1)",
+        "parameters": {
+          "id": 5,
+          "plantilla": 67,
+          "consecutivo": "SCRUM494-E2E-8f5a2a3ec7-IN",
+          "externo": 7,
+          "interno": 178,
+          "nombreExterno": "$preflight.external7.Nombre_Remitente",
+          "nombreInterno": "$preflight.inactive178.Nombre_Remitente",
+          "tipoDocumento": 1,
+          "descripcionDocumento": "$preflight.documentType.Descripcion_Doc"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "sql": "INSERT INTO ra_registro_general_radicacion (id_registro_general_radicado,System_Plantilla_Radicado_id_Plantilla,id_Radicado_plantilla,Nombre_plantilla_radicado,Consecutivo_Rad,Consecutivo_CodBarra,Flag_Flow) VALUES (@indice,@plantilla,@documento,@tabla,@consecutivo,@consecutivo,0)",
+        "parameters": {
+          "indice": 7,
+          "plantilla": 67,
+          "documento": 5,
+          "tabla": "$preflight.configuredIncomingTable",
+          "consecutivo": "SCRUM494-E2E-8f5a2a3ec7-IN"
+        },
+        "expectedAffectedRows": 1
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "inactive_internal_agrega_y_remplaza",
+      "storedExternalId": 7,
+      "storedInternalId": 178,
+      "expectedSenderReference": 7,
+      "expectedRecipientReference": null,
+      "expectedRecipientStrategy": "sugerir"
+    },
+    {
+      "name": "zero_ids_agrega_y_remplaza",
+      "storedExternalId": 0,
+      "storedInternalId": 0,
+      "expectedSenderReference": null,
+      "expectedRecipientReference": null,
+      "expectedStrategies": [
+        "sugerir",
+        "sugerir"
+      ]
+    }
+  ],
+  "ownedRowTransition": {
+    "sql": "UPDATE rad_gestion SET Remit_Dest_Interno_id_Remit_Dest_Int=0,Destinatario_Externo_id_Dest_Ext=0 WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo AND Remit_Dest_Interno_id_Remit_Dest_Int=@externo AND Destinatario_Externo_id_Dest_Ext=@interno",
+    "parameters": {
+      "id": 5,
+      "plantilla": 67,
+      "consecutivo": "SCRUM494-E2E-8f5a2a3ec7-IN",
+      "externo": 7,
+      "interno": 178
+    },
+    "expectedAffectedRows": 1
+  },
+  "cleanupTransaction": {
+    "deletes": [
+      {
+        "sql": "DELETE FROM ra_registro_general_radicacion WHERE id_registro_general_radicado=@indice AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND id_Radicado_plantilla=@documento AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "indice": 7,
+          "plantilla": 67,
+          "documento": 5,
+          "consecutivo": "SCRUM494-E2E-8f5a2a3ec7-IN"
+        },
+        "expectedAffectedRows": 1
+      },
+      {
+        "sql": "DELETE FROM rad_gestion WHERE id_Radicado=@id AND System_Plantilla_Radicado_id_Plantilla=@plantilla AND Consecutivo_Rad=@consecutivo",
+        "parameters": {
+          "id": 5,
+          "plantilla": 67,
+          "consecutivo": "SCRUM494-E2E-8f5a2a3ec7-IN"
+        },
+        "expectedAffectedRows": 1
+      }
+    ]
+  },
+  "requiredExecutionGuards": [
+    "Explicit approval of this exact SCRUM-494 scope; no inherited SCRUM-493 authorization",
+    "Real login with positive actor and existing DA alias; full local API Production; existing MySQL only",
+    "Implement bounded runner and journal; no generic arbitrary-SQL interface",
+    "Recheck InnoDB, current schema/required columns and active incoming template 67 configured as rad_gestion",
+    "Recheck both PK gaps and full template/document pair absent from general index, unique sequence absent globally; IDs strictly below current maxima",
+    "Recheck external7, internal178 inactive and their nonempty names by ID; no name-based identity search, no catalogue edits",
+    "Parameterized commands only; SERIALIZABLE transaction and exact affected row count; rollback on any failed precondition",
+    "Snapshot document/index rows, relation tables, templates, catalogue rows and consecutive configuration before seed; compare outside-owned scope after cleanup",
+    "Persist ownership journal with exact IDs, template, sequence and seed commit state; never clean an unconfirmed seed",
+    "Before cleanup reject external references to owned document/index/sequence; delete only exact two owned rows; never expand cleanup",
+    "No ALTER, disabling constraints, counter reset, Docker, React changes or API alta/anexar/relacionar",
+    "Check preview itself leaves SQL unchanged for both phases; stop owned host and verify closed port"
+  ],
+  "limits": [
+    "Candidates are not reservations; collision aborts without modifying an existing row",
+    "Four HTTP previews on deliberately prepared local data, distinct from historical-business-data E2E",
+    "Existing names are read by catalogue ID only to keep the inactivity case coherent; do not publish names/JWT/connection strings",
+    "No seed, update or cleanup executed by this preparation"
+  ]
+}

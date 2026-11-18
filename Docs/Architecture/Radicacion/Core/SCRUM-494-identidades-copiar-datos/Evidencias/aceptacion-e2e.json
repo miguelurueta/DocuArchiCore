@@ -1,0 +1,98 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "local_runtime_acceptance_passed",
+  "observedAtUtc": "2026-11-18T02:46:44.762844+00:00",
+  "httpCases": 24,
+  "historicalSelectionAndNegatives": 14,
+  "existingOutgoingOtherTable": 6,
+  "ownedPreparedDataCases": 4,
+  "controlledCSharpTests": 163,
+  "consumerReadOnlyBridge": 10,
+  "browserVisualE2E": false,
+  "reactChanged": false,
+  "fixtureRowsRemaining": 0,
+  "previewDatabaseWrites": 0,
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+      "digest": "6b10740f05b3cced8ec435488c190a99a6cbb2b1e0dcc0966e3e7e067a803bf6"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "digest": "94ba6c720c9abd234c4ab8cf28d363928186bc7e30427bf04e92c240c6d0a625"
+    }
+  ],
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "795042f8577b0002b3cd64f9deb79e8f9538cfe8b65768db1f6a6ad98afe358a",
+    "MiApp.Models": "b7e11f823d48b392e349899627ad9e24d2e993566d63b491eabefa4ccd10fab9",
+    "MiApp.Repository": "51034eeaec0fa5c86d9e2ae43ab752d472126fcc5ffd3a524e1c3ab0c1846267",
+    "MiApp.Services": "35fe5ad85a53439a5396afda9114f1ff70271e49bfd77cdd1273c03a63a730d2",
+    "MiApp.DTOs": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+  },
+  "sameProductionRepositoryCommitsAsPreviousRuns": true,
+  "sameRuntimeAssemblyHashesAsInitialAcceptance": true,
+  "evidence": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real.json",
+      "sha256": "5528a66d6b0e5e678ae703003aa5bf74a296ac348886cc8c16e01220b7a05587"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-salientes.json",
+      "sha256": "7cd77ecddd1b5ec7768626054fbeef213475f639c03ac569a4ab7f95be13aed7"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-fixture-minimo.json",
+      "sha256": "d7ab9c36e5a5060d1cb333dc72c4cf87160eb640e69542044d25e0e66add6251"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/limpieza-fixture-minimo.json",
+      "sha256": "9c548162b412e0d5597da9bfbb0a66269cd3f27b2119e8a2b6dece67a7e44571"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/correlacion-fixture-minimo.json",
+      "sha256": "1b278af3f41b3de3b66daa90d9546f1a75a6f282798878e0d5bc6c116fbf6b49"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+      "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/puente-consumidor-real.json",
+      "sha256": "3f56c37f10bd648e077283f18334e74adff59e53ab7627ec0220303d374a0633"
+    }
+  ],
+  "limits": [
+    "24 checks are not 24 historical documents: 14 initial HTTP cases, six previews on three existing outgoing documents, four previews on one temporary owned document.",
+    "SQL/configuration/technical failures are induced in controlled tests, not by corrupting shared local metadata.",
+    "Frontend bridge uses original read-only sources; visual browser E2E remains a separate frontend activity.",
+    "Remote publication, CI, merges, archive and Jira are still pending."
+  ]
+}

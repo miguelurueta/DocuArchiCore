@@ -136,6 +136,13 @@ public sealed class ConsultaPreviaRadicadoArchitectureTests
             "ConsultaPrevia",
             "Acciones",
             "ConsultaPreviaRadicadoActionRepository.cs");
+        // La clase parcial conserva lecturas y propiedad transaccional en archivos separados.
+        actionRepository += ReadSatellite(
+            "MiApp.Repository", "Repositorio", "Radicador", "ConsultaPrevia", "Acciones",
+            "ConsultaPreviaRadicadoActionRepository.Lecturas.cs");
+        actionRepository += ReadSatellite(
+            "MiApp.Repository", "Repositorio", "Radicador", "ConsultaPrevia", "Acciones",
+            "ConsultaPreviaRadicadoActionRepository.Transacciones.cs");
 
         Assert.Contains("IDapperCrudEngine", queryRepository, StringComparison.Ordinal);
         Assert.Contains("new QueryOptions", queryRepository, StringComparison.Ordinal);
@@ -154,9 +161,9 @@ public sealed class ConsultaPreviaRadicadoArchitectureTests
         Assert.Contains("new QueryOptions", actionRepository, StringComparison.Ordinal);
         Assert.Contains("IDbConnectionFactory", actionRepository, StringComparison.Ordinal);
         Assert.Contains("BeginTransaction", actionRepository, StringComparison.Ordinal);
-        Assert.Contains("trans.Commit()", actionRepository, StringComparison.Ordinal);
-        Assert.Contains("trans.Rollback()", actionRepository, StringComparison.Ordinal);
-        Assert.Contains("ResolveRelacionTable", actionRepository, StringComparison.Ordinal);
+        Assert.Contains("transaccion.Commit()", actionRepository, StringComparison.Ordinal);
+        Assert.Contains("transaccion.Rollback()", actionRepository, StringComparison.Ordinal);
+        Assert.Contains("IsolationLevel.Serializable", actionRepository, StringComparison.Ordinal);
         Assert.Contains("ra_relacion_radicados_respuestas", actionRepository, StringComparison.Ordinal);
         Assert.Contains("ra_entr_relacion_radicados", actionRepository, StringComparison.Ordinal);
 

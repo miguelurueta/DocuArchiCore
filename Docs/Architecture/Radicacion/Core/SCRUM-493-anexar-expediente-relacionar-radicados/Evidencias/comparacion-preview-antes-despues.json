@@ -1,0 +1,102 @@
+{
+  "issueKey": "SCRUM-493",
+  "observedAtUtc": "2026-11-16T19:23:21.913117+00:00",
+  "realLogin": true,
+  "apiEnvironment": "Production",
+  "cases": [
+    {
+      "case": "anexar-expediente_preview_entrante",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_sin_token",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_request_invalido",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_modo_invalido",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_temporal_sin_destino",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_origen_ausente",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_destino_ausente",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_preview_destino_saliente_identidad_resuelta",
+      "before": 400,
+      "after": 200,
+      "applied": false,
+      "correctedReadOnly": true
+    },
+    {
+      "case": "relacionar_preview_entrante",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_sin_token",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_request_invalido",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_modo_invalido",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_temporal_sin_destino",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_origen_ausente",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_destino_ausente",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_preview_destino_saliente_identidad_resuelta",
+      "before": 400,
+      "after": 200,
+      "applied": false,
+      "correctedReadOnly": true
+    },
+    {
+      "case": "relacionar_preview_antecedente",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_preview_respuesta",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_preview_otro",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "anexar-expediente_preview_remplaza",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    },
+    {
+      "case": "relacionar_preview_remplaza",
+      "sameStatusSuccessErrorCodesAndSerializedSchema": true
+    }
+  ],
+  "documentWritesExecuted": 0,
+  "finalProductAcceptance": false,
+  "beforeEvidence": "baseline-http.json",
+  "afterEvidence": "preview-lecturas-resueltas.json"
+}

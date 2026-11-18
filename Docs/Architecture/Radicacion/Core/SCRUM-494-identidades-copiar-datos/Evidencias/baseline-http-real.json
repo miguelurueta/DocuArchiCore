@@ -1,0 +1,89 @@
+{
+  "issueKey": "SCRUM-494",
+  "stage": "baseline_http",
+  "startedAtUtc": "2026-11-17T20:55:17.765Z",
+  "realLogin": true,
+  "syntheticJwt": false,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "name": "radicado_confirmado_antes",
+      "status": 200,
+      "expectedStatus": 200,
+      "success": true,
+      "durationMs": 185,
+      "errorCodes": [],
+      "references": [],
+      "fieldCount": 14,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "hasReference": false
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "copiar",
+          "hasReference": false
+        }
+      ],
+      "matchesStorage": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "local_database",
+      "passed": true
+    },
+    {
+      "name": "development_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "three_real_documents",
+      "passed": true
+    },
+    {
+      "name": "real_credentials_available",
+      "passed": true
+    },
+    {
+      "name": "host_alive_0",
+      "passed": true
+    },
+    {
+      "name": "host_alive_1",
+      "passed": true
+    },
+    {
+      "name": "production_host_ready",
+      "passed": true
+    },
+    {
+      "name": "real_claims",
+      "passed": true
+    },
+    {
+      "name": "http_radicado_confirmado_antes",
+      "passed": true
+    },
+    {
+      "name": "document_rows_and_index_unchanged",
+      "passed": true
+    }
+  ],
+  "phase": "complete",
+  "sql": {
+    "beforeSha256": "14c0e9c18046a377c6693faa99a8d1058fa1fa30a692b13db5ab6c5cbd11c81f",
+    "queryCount": 2,
+    "afterSha256": "14c0e9c18046a377c6693faa99a8d1058fa1fa30a692b13db5ab6c5cbd11c81f"
+  },
+  "loginStatus": 200,
+  "status": "baseline_captured",
+  "finishedAtUtc": "2026-11-17T20:55:49.208Z",
+  "runnerSha256": "edf08c912f1e8f9fba4c73383018373bc5d23dcc4516c4406e314fd65e8dda02",
+  "apiAssemblySha256": "c53b70d7f89f9198e8f43b9db36590a83ef552fd9257a2ffc7e34d74b9db4efc",
+  "ownedHostStopped": true,
+  "privateResultPath": ".tmp/scrum494-baseline-1794948917764/resultado.json",
+  "acceptanceOfNewImplementation": false
+}

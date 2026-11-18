@@ -1,0 +1,221 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Models",
+      "baseSha": "2838739c1c157aeee1bc553374308406cbf1190c",
+      "head": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+      "head": "ac64a19a9ccce02b51a7460145cb1733a973bc12"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "3b70ef63743511849507620b300676066b0f8674",
+      "head": "51e3dec06e69394d2d4c250139791b1011b64f7a"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+      "head": "08016ead7ef3d8539e2792f8f5407e34775e80ae"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Lecturas.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarRadicadoAccionAsync`0(:string,:string,:CancellationToken)",
+      "sourceHash": "0acdbd43840d61944af9ca6bb1ab6a0aba6b012a38dd679b91e6f1749d7aa134",
+      "nombre": "ConsultarRadicadoAccionAsync",
+      "line": 16
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Lecturas.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.CrearRechazoIdentidadAccion`0(:DatabaseOperationDiagnostics,:MotivoResolucionDocumental)",
+      "sourceHash": "1f7f8df5ed597a5b0d19374efac9515f145ba7998c1dc302c8d1798f3b5e1438",
+      "nombre": "CrearRechazoIdentidadAccion",
+      "line": 90
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.EjecutarAnexoDocumentalAsync`0(:ConsultaPreviaRadicadoAnexarExpedienteCommand,:string,:CancellationToken)",
+      "sourceHash": "8985c3c1ebed14d0ee7218fd37730050776bc763a2c8a9486fbcf29ee99872f6",
+      "nombre": "EjecutarAnexoDocumentalAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.EjecutarRelacionDocumentalAsync`0(:ConsultaPreviaRadicadoRelacionCommand,:string,:CancellationToken)",
+      "sourceHash": "86f3d17a0a94678f4a6086051cdad64af2aef9d170b4192321d54bdf342ab9a0",
+      "nombre": "EjecutarRelacionDocumentalAsync",
+      "line": 78
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.EjecutarConRecursosAccionAsync`0(:string,:bool,:CancellationToken,:Func<ContextoPersistenciaAccion, Task<ConsultaPreviaRadicadoRelacionResult>>)",
+      "sourceHash": "b4493f28851ad27e44f7571822fba2d822554664aab01346a39e26c1ae9f5ffd",
+      "nombre": "EjecutarConRecursosAccionAsync",
+      "line": 126
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.RevalidarExtremosAccionAsync`0(:ContextoPersistenciaAccion,:string,:IdentidadDocumentalRadicacion,:IdentidadDocumentalRadicacion)",
+      "sourceHash": "c462ba3d1372065775eb5ed317c96177c99935c832dd3d78f183aaa2db301364",
+      "nombre": "RevalidarExtremosAccionAsync",
+      "line": 187
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ProyectarDocumentoAccionAsync`0(:ContextoPersistenciaAccion,:IdentidadDocumentalRadicacion)",
+      "sourceHash": "05e46657305c9bdad70c79683619a6f2dd7b5163810d2c24a998992c3958ab94",
+      "nombre": "ProyectarDocumentoAccionAsync",
+      "line": 213
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ValidarTablasAtomicasAccionAsync`0(:ContextoPersistenciaAccion,:string[])",
+      "sourceHash": "bbdb815c6b4fe31c6ac85b9ae8e804c853523689d5e48e4f86364c5022ac8457",
+      "nombre": "ValidarTablasAtomicasAccionAsync",
+      "line": 230
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarVinculosExpedienteAccionAsync`0(:ContextoPersistenciaAccion,:string)",
+      "sourceHash": "3b59bc467fe6d5c7ef539d3967e3f10bcf5fa76ccd5eab6864855b117848045f",
+      "nombre": "ConsultarVinculosExpedienteAccionAsync",
+      "line": 244
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarRelacionesHijoAccionAsync`0(:ContextoPersistenciaAccion,:string,:object)",
+      "sourceHash": "615aebee53b5dc2b3997a90dbcc3b621a198d117f420d956df1092dc5d365928",
+      "nombre": "ConsultarRelacionesHijoAccionAsync",
+      "line": 253
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarFilasAccionAsync`1(:ContextoPersistenciaAccion,:string,:string,:object?)",
+      "sourceHash": "12979c86372c81feecc12d6fc1197339f9583e54c778aa9fa8a1506c07f18ed7",
+      "nombre": "ConsultarFilasAccionAsync",
+      "line": 264
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.EscribirFilasAccionAsync`0(:ContextoPersistenciaAccion,:string,:string,:object)",
+      "sourceHash": "32a6c66626939fa9ba5f64c22d6b084b96728864e70d6ad96495d5c3f74eb7cf",
+      "nombre": "EscribirFilasAccionAsync",
+      "line": 277
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ValidarPreparacionAccion`0(:IdentidadDocumentalRadicacion?,:IdentidadDocumentalRadicacion?,:string,:string,:string,:string?,:DatabaseOperationDiagnostics)",
+      "sourceHash": "3d6db1ad18a8d5b7b56e564c097efc24bab314b471739c9e13066a6577da53dd",
+      "nombre": "ValidarPreparacionAccion",
+      "line": 293
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ValidarFilasAccion`0(:int,:int,:DatabaseOperationDiagnostics,:bool)",
+      "sourceHash": "9712c520e50c4e4308d80a2e3efa56bcc27e1772b22023fb4f9ae493430627df",
+      "nombre": "ValidarFilasAccion",
+      "line": 307
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.DelimitarTablaAccion`0(:string)",
+      "sourceHash": "9110ac75d3be889588953746199b2694dda479da5d8b90059e6a08cf8200f4e0",
+      "nombre": "DelimitarTablaAccion",
+      "line": 316
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.CrearParametrosRelacionAccion`0(:IdentidadDocumentalRadicacion,:IdentidadDocumentalRadicacion)",
+      "sourceHash": "55ceffd2ebfef40d27e6fa1d26203c872cc4908e70f077f5694e9abfd823676c",
+      "nombre": "CrearParametrosRelacionAccion",
+      "line": 324
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Transacciones.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ContextoPersistenciaAccion.primary(:IDbConnection,:IDbTransaction?,:DatabaseOperationDiagnostics,:CancellationToken)",
+      "sourceHash": "5d45e70a241d237e43f5610a008c7df1df08afcad8bdace8af34ffb00c6bdfb0",
+      "nombre": "ContextoPersistenciaAccion",
+      "line": 335
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultaPreviaRadicadoActionRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory,:IResolucionDocumentoRadicacionRepository?)",
+      "sourceHash": "8eb50dab5b8caa703ebc3249d627e7a4aad3caf26a95a36485a14b9d1a750cc2",
+      "nombre": "ConsultaPreviaRadicadoActionRepository",
+      "line": 60
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.GetRadicadoAsync`0(:string,:string,:string,:CancellationToken)",
+      "sourceHash": "f6b87b571eee1855c80cae7ef63d0526f368ed45bbd9e947a13df1a00acbb67e",
+      "nombre": "GetRadicadoAsync",
+      "line": 76
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.AnexarExpedienteAsync`0(:ConsultaPreviaRadicadoAnexarExpedienteCommand,:string,:string,:CancellationToken)",
+      "sourceHash": "2b65126e4df74886ebb2dbda0a32d756a719b8982032ce698f3e4d5266d56fc2",
+      "nombre": "AnexarExpedienteAsync",
+      "line": 169
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.RelacionarRadicadosAsync`0(:ConsultaPreviaRadicadoRelacionCommand,:string,:string,:CancellationToken)",
+      "sourceHash": "1c54d909010af6894c659303e2e5c1abb919eaff36a804fdb57e2fba34e49067",
+      "nombre": "RelacionarRadicadosAsync",
+      "line": 182
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.AnexarExpedienteAsync`0(:ConsultaPreviaRadicadoAnexarExpedienteRequestDto,:string,:long,:IReadOnlyCollection<string>,:string,:CancellationToken)",
+      "sourceHash": "5821aac4c4934e5ed0b7c65045d979c39301d9d8ab7c7b98327db800cf9bd7cc",
+      "nombre": "AnexarExpedienteAsync",
+      "line": 184
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.RelacionarAsync`0(:ConsultaPreviaRadicadoRelacionRequestDto,:string,:long,:IReadOnlyCollection<string>,:string,:CancellationToken)",
+      "sourceHash": "d9923384e6373327657e85bd1ec80d47aa09e67962d1c1bd6fe5f06ea2006fac",
+      "nombre": "RelacionarAsync",
+      "line": 298
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.AcreditarPreparacionAccion`0(:ConsultaPreviaRadicadoRelacionRadicadoModel,:ConsultaPreviaRadicadoRelacionRadicadoModel,:string)",
+      "sourceHash": "ce28646f073d9d9b027a1251d2eb1eaa300f780296807a89e8ba440aca348dd8",
+      "nombre": "AcreditarPreparacionAccion",
+      "line": 391
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.ValidarSolicitudAnexoExpediente`0(:ConsultaPreviaRadicadoAnexarExpedienteCommand,:string,:string)",
+      "sourceHash": "a354b69184b04bc0852885665b28600a55dc9b4211a3afe9f86c06a3aef85977",
+      "nombre": "ValidarSolicitudAnexoExpediente",
+      "line": 499
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.ValidarSolicitudRelacionRadicados`0(:ConsultaPreviaRadicadoRelacionCommand,:string,:string)",
+      "sourceHash": "f6f64c1201a8b0231dfc560bfbf38154ec1f0ead028754136397c14499bf4b3c",
+      "nombre": "ValidarSolicitudRelacionRadicados",
+      "line": 545
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CrearFalloAccionConsultaPrevia`1(:string,:string,:string?,:string,:Exception?,:ILogger?,:long?,:long?)",
+      "sourceHash": "92598283949598e6100f6ae5c0f87dc1cb63a89982855f53eda342cd46cd8e3a",
+      "nombre": "CrearFalloAccionConsultaPrevia",
+      "line": 26
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CompletarDiagnosticoAccionConsultaPrevia`1(:AppResponses<T>,:string,:string,:ILogger?,:long?,:long?)",
+      "sourceHash": "be2698987499188e3e949f094e9ea61dfe6a6b7f8f47dc8be39338eda7226ad5",
+      "nombre": "CompletarDiagnosticoAccionConsultaPrevia",
+      "line": 107
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ObtenerDiagnosticoAccionConsultaPrevia`0(:object)",
+      "sourceHash": "2b0d88dd8a38f6d18cae14fbde4bdb142e506bbf2a86c4640af2ea4f5e4880af",
+      "nombre": "ObtenerDiagnosticoAccionConsultaPrevia",
+      "line": 126
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Acciones.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.RegistrarEventoAccionSeguro`1(:AppResponses<T>,:DatabaseOperationDiagnostics,:ILogger?,:long?,:long?)",
+      "sourceHash": "17ba32db859fd1c51a469ae723372cf6fab44481e5b3e4c175f2187f5f1b0445",
+      "nombre": "RegistrarEventoAccionSeguro",
+      "line": 137
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.AnexarExpedienteAsync`0(:ConsultaPreviaRadicadoAnexarExpedienteRequestDto,:CancellationToken)",
+      "sourceHash": "c2c0372f2b8f159f42e195220837add342603b5d0e19dc1829db4eb129e588c6",
+      "nombre": "AnexarExpedienteAsync",
+      "line": 429
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.RelacionarAsync`0(:ConsultaPreviaRadicadoRelacionRequestDto,:CancellationToken)",
+      "sourceHash": "ef4e7b1efa7137fd5876b41cc1347155f2046564836f9c58d06099734a26315e",
+      "nombre": "RelacionarAsync",
+      "line": 494
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

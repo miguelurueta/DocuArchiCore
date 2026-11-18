@@ -1,0 +1,494 @@
+{
+  "issueKey": "SCRUM-494",
+  "stage": "acceptance_http",
+  "startedAtUtc": "2026-11-18T02:41:00.108Z",
+  "realLogin": true,
+  "syntheticJwt": false,
+  "documentWritesExecuted": 5,
+  "cases": [
+    {
+      "name": "inactive_internal_agrega",
+      "status": 200,
+      "success": true,
+      "durationMs": 205,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "referenceId": 7,
+          "referenceRole": "remitente",
+          "referenceType": "tercero_externo",
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        }
+      ],
+      "requestId": "0HNQ53LPOTBPG:00000001",
+      "oracleMatches": true
+    },
+    {
+      "name": "inactive_internal_remplaza",
+      "status": 200,
+      "success": true,
+      "durationMs": 43,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "copiar",
+          "referenceId": 7,
+          "referenceRole": "remitente",
+          "referenceType": "tercero_externo",
+          "targetKey": "Destinatario_Externo_id_Dest_Ext"
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        }
+      ],
+      "requestId": "0HNQ53LPOTBPH:00000001",
+      "oracleMatches": true
+    },
+    {
+      "name": "zero_ids_agrega",
+      "status": 200,
+      "success": true,
+      "durationMs": 64,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        }
+      ],
+      "requestId": "0HNQ53LPOTBPI:00000001",
+      "oracleMatches": true
+    },
+    {
+      "name": "zero_ids_remplaza",
+      "status": 200,
+      "success": true,
+      "durationMs": 42,
+      "specialFields": [
+        {
+          "canonical": "remitente",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        },
+        {
+          "canonical": "destinatario",
+          "strategy": "sugerir",
+          "referenceId": null,
+          "referenceRole": null,
+          "referenceType": null,
+          "targetKey": null
+        }
+      ],
+      "requestId": "0HNQ53LPOTBPJ:00000001",
+      "oracleMatches": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "explicit_local_live_opt_in",
+      "passed": true
+    },
+    {
+      "name": "compatible_run_options",
+      "passed": true
+    },
+    {
+      "name": "owned_fixture_options",
+      "passed": true
+    },
+    {
+      "name": "local_database",
+      "passed": true
+    },
+    {
+      "name": "development_checkpoint",
+      "passed": true
+    },
+    {
+      "name": "selected_real_documents",
+      "passed": true
+    },
+    {
+      "name": "real_credentials_available",
+      "passed": true
+    },
+    {
+      "name": "host_alive_0",
+      "passed": true
+    },
+    {
+      "name": "host_alive_1",
+      "passed": true
+    },
+    {
+      "name": "host_alive_2",
+      "passed": true
+    },
+    {
+      "name": "production_host_ready",
+      "passed": true
+    },
+    {
+      "name": "real_claims",
+      "passed": true
+    },
+    {
+      "name": "owned_fixture_authorization",
+      "passed": true
+    },
+    {
+      "name": "exact_owned_fixture_scope",
+      "passed": true
+    },
+    {
+      "name": "safe_snapshot_tables",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_baseline",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_inactive-before",
+      "passed": true
+    },
+    {
+      "name": "http_inactive_internal_agrega",
+      "passed": true
+    },
+    {
+      "name": "both_special_fields_inactive_internal_agrega",
+      "passed": true
+    },
+    {
+      "name": "independent_oracle_inactive_internal_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_inactive_internal_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "source_text_inactive_internal_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "external_reference_inactive_internal_agrega",
+      "passed": true
+    },
+    {
+      "name": "external_catalog_match_inactive_internal_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_inactive_internal_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "source_text_inactive_internal_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_inactive_internal_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_inactive_internal_remplaza",
+      "passed": true
+    },
+    {
+      "name": "both_special_fields_inactive_internal_remplaza",
+      "passed": true
+    },
+    {
+      "name": "independent_oracle_inactive_internal_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_inactive_internal_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "source_text_inactive_internal_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "external_reference_inactive_internal_remplaza",
+      "passed": true
+    },
+    {
+      "name": "external_catalog_match_inactive_internal_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_inactive_internal_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "source_text_inactive_internal_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_inactive_internal_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_inactive-after",
+      "passed": true
+    },
+    {
+      "name": "inactive_preview_sql_unchanged",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_zero-before",
+      "passed": true
+    },
+    {
+      "name": "http_zero_ids_agrega",
+      "passed": true
+    },
+    {
+      "name": "both_special_fields_zero_ids_agrega",
+      "passed": true
+    },
+    {
+      "name": "independent_oracle_zero_ids_agrega",
+      "passed": true
+    },
+    {
+      "name": "strategy_zero_ids_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "source_text_zero_ids_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_zero_ids_agrega_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_zero_ids_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "source_text_zero_ids_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_zero_ids_agrega_destinatario",
+      "passed": true
+    },
+    {
+      "name": "http_zero_ids_remplaza",
+      "passed": true
+    },
+    {
+      "name": "both_special_fields_zero_ids_remplaza",
+      "passed": true
+    },
+    {
+      "name": "independent_oracle_zero_ids_remplaza",
+      "passed": true
+    },
+    {
+      "name": "strategy_zero_ids_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "source_text_zero_ids_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_zero_ids_remplaza_remitente",
+      "passed": true
+    },
+    {
+      "name": "strategy_zero_ids_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "source_text_zero_ids_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "omitted_reference_zero_ids_remplaza_destinatario",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_zero-after",
+      "passed": true
+    },
+    {
+      "name": "zero_preview_sql_unchanged",
+      "passed": true
+    },
+    {
+      "name": "read_only_snapshot_final",
+      "passed": true
+    },
+    {
+      "name": "outside_scope_and_auto_increments_unchanged",
+      "passed": true
+    },
+    {
+      "name": "four_owned_fixture_cases",
+      "passed": true
+    },
+    {
+      "name": "owned_fixture_cleaned",
+      "passed": true
+    }
+  ],
+  "phase": "complete",
+  "scenario": "approved_owned_inactive_and_zero_ids",
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+      "digest": "6b10740f05b3cced8ec435488c190a99a6cbb2b1e0dcc0966e3e7e067a803bf6"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "digest": "94ba6c720c9abd234c4ab8cf28d363928186bc7e30427bf04e92c240c6d0a625"
+    }
+  ],
+  "checkpointStage": "development",
+  "runtimeAssemblies": {
+    "DocuArchi.Api": "795042f8577b0002b3cd64f9deb79e8f9538cfe8b65768db1f6a6ad98afe358a",
+    "MiApp.Models": "b7e11f823d48b392e349899627ad9e24d2e993566d63b491eabefa4ccd10fab9",
+    "MiApp.Repository": "51034eeaec0fa5c86d9e2ae43ab752d472126fcc5ffd3a524e1c3ab0c1846267",
+    "MiApp.Services": "35fe5ad85a53439a5396afda9114f1ff70271e49bfd77cdd1273c03a63a730d2",
+    "MiApp.DTOs": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab",
+    "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
+  },
+  "sql": {
+    "beforeSha256": "23c6edd10082e7843d9d1ff04caa1560ce92d5b440bb5fd42a96d978e0d3fbb2",
+    "queryCount": 15,
+    "querySha256": "812350bda11a60afa95e5250b5cba1f06326991fd74548e09f5f071235428ae3",
+    "scope": "Full configured document tables, general index, three link tables, templates/consecutive config, referenced catalogue rows and two auto-increments",
+    "afterSha256": "23c6edd10082e7843d9d1ff04caa1560ce92d5b440bb5fd42a96d978e0d3fbb2"
+  },
+  "loginStatus": 200,
+  "fixtureOperations": [
+    {
+      "operation": "seed",
+      "indexId": 7,
+      "insertedCommands": 2,
+      "documentId": 5,
+      "state": "seeded"
+    },
+    {
+      "operation": "inspect",
+      "identityMatches": true,
+      "indexId": 7,
+      "documentId": 5,
+      "internalId": 178,
+      "state": "seeded",
+      "internalActive": false,
+      "externalId": 7
+    },
+    {
+      "operation": "zero",
+      "state": "zeroed",
+      "updatedOwnedDocuments": 1
+    },
+    {
+      "operation": "inspect",
+      "identityMatches": true,
+      "indexId": 7,
+      "documentId": 5,
+      "internalId": 0,
+      "state": "zeroed",
+      "internalActive": false,
+      "externalId": 0
+    },
+    {
+      "operation": "cleanup",
+      "state": "cleaned",
+      "ownedRowsDeleted": 2
+    }
+  ],
+  "fixtureRowsInserted": 2,
+  "fixtureOwnedUpdates": 1,
+  "phaseSnapshots": {
+    "inactiveBefore": "b42d8af7ee687c7c15801cedc7a7da06f16f559cba056af1fc1236ddd762f0fe",
+    "inactiveAfter": "b42d8af7ee687c7c15801cedc7a7da06f16f559cba056af1fc1236ddd762f0fe",
+    "zeroBefore": "0535dcb3473d0c734d5a9a2735aa316496a14930eb8dc72aea28a540b563f4cd",
+    "zeroAfter": "0535dcb3473d0c734d5a9a2735aa316496a14930eb8dc72aea28a540b563f4cd"
+  },
+  "fixtureRowsDeleted": 2,
+  "fixtureCleanupConfirmed": true,
+  "fixtureSecondaryErrors": [],
+  "fixturePlanSha256": "6da91734a32053d74323cd507c1d08865c7f9ccec37ffcfc0062b51d7601506c",
+  "fixtureAuthorizationSha256": "6a3592b4134c63f8c677b554e016ae1ad23fa4d22a6dd6e350d24d6554b63a31",
+  "fixtureHelperSha256": "19839e21c38b31bc8d430522b70a0bfa479059a4641792b46c21beb4d4148cab",
+  "fixtureModuleSha256": "1875e0602cfb805e4cb73104ec5ad8b94b3e6b7b9a32cf9e6628b6974dab0cf8",
+  "previewDatabaseWrites": 0,
+  "status": "real_owned_fixture_http_passed",
+  "finishedAtUtc": "2026-11-18T02:45:52.772Z",
+  "runnerSha256": "c47a51245b1a8a798df9dd58deaea5753504e6e7e660783a7563b60b1512f6a4",
+  "apiAssemblySha256": "795042f8577b0002b3cd64f9deb79e8f9538cfe8b65768db1f6a6ad98afe358a",
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "command": "node Tools/e2e-agent/run-scrum494-copiar-datos-real.cjs --live --current-test-db --owned-fixture",
+  "rawResultSha256": "c89098b603783cadb9935367d21546ea85ee00c5e5757095222e68bb8f9a28b3",
+  "ownershipJournalSha256": "1b50940c2942f0c1f8c644c422d8f473f851267964ae2f2c7056e24adb27500e",
+  "level": "Full API Production and real login/MySQL; deliberately prepared owned data, not historical business cases",
+  "visualE2E": false
+}

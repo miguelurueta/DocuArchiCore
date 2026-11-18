@@ -1,0 +1,62 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "implementation_review_passed_before_remote_integration",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-18T02:47:41.730686+00:00",
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+      "digest": "6b10740f05b3cced8ec435488c190a99a6cbb2b1e0dcc0966e3e7e067a803bf6"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "digest": "94ba6c720c9abd234c4ab8cf28d363928186bc7e30427bf04e92c240c6d0a625"
+    }
+  ],
+  "productionSourceEvidence": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/fuentes-implementacion.json",
+    "sha256": "d0b8bfe98fa83557c5cd851bc71c6cded00c189e6a1e6bbf6300ef9f8024676a"
+  },
+  "checks": [
+    "Responsabilidades: modelos internos aditivos; repositorio resuelve identidad y tabla validadas; servicio decide disponibilidad/estrategia; controller conserva contrato y delegación. Sin SQL en el servicio/controller ni altas dentro del preview.",
+    "Entrante usa el mapeo acreditado del escritor, distinto de las claves lógicas del frontend. Saliente sin mapeo probado no inventa IDs; seis previews reales conservan texto y sugerir.",
+    "Identidad completa y coherencia de lecturas se revisaron en fuentes, con tests de ambigüedad/corrupción/cancelación; no se provocaron alteraciones de metadatos compartidos.",
+    "24 verificaciones HTTP, 163 tests controlados y 10 puentes originales de consumidor separan niveles de prueba. Cuatro previews propios prueban inactividad y cero; dos filas retiradas y ámbitos/contadores idénticos.",
+    "ERR-01..08: inspección de código y aserciones ejecutadas de HTTP Production, causa conocida/desconocida/nula, sanitización antes de truncado, logger secundario y correlación; hashes vigentes verificados.",
+    "LEG: 19 miembros revisados semánticamente y verificación actual aprobada; cuatro excepciones individuales de nombre por compatibilidad, sin migración histórica.",
+    "DOC: documentación propia SCRUM-494, antecedentes preservados, inventario/firmas/casos/siete endpoints y cuatro diagramas contrastados localmente; 597 símbolos. El PASS estructural no reemplaza esta revisión.",
+    "React intacto. El fallo textual del checker genérico de backend para el prompt frontend se conserva; revisión manual por alcance y contrato acreditada. No se declara E2E visual.",
+    "Unidad local de siete repositorios fijada por commit probado; publicaciones/CI/merges y entrega posterior siguen pendientes y no son una precondición fingida del resultado local."
+  ],
+  "limits": [
+    "Acepta implementación local para publicar; no marca integración remota, Jira ni SCRUM terminados.",
+    "La E2E visual frontend y su implementación corresponden al prompt separado."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "recordedAtUtc": "2026-11-16T17:47:56.629120+00:00",
+  "reviewedBy": "Codex",
+  "status": "reviewed_planning_only",
+  "scope": "Proposal/design/specifications/task map and handoff; not implemented product",
+  "observations": [
+    "Existing two POST routes, DTOs/casing and agrega/remplaza preserved.",
+    "Existing shared resolver accepts caller connection/transaction and lock flag; reused inside action repository.",
+    "Primary/secondary diagnostics reuse existing capabilities; no global error migration.",
+    "Real schema/constraints and affected rows remain pending before SQL changes.",
+    "Read-only E2E inventory identified synthetic-login fallback and historical-pair cleanup; live runner not executed.",
+    "React was read only, and no SCRUM-492 E2E exclusion is treated as a new PASS.",
+    "All 12 decisions and 13 requirements map to atomic tasks; 3 static inspections completed out of 42."
+  ],
+  "documents": {
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/proposal.md": "b9fd3c71431edf33464f1a32da20798fae30fcfd581a4c0cf9e5453196b5506f",
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/design.md": "12f611b2c0734b9cdbada68ca2d6ad9703b27b0e9925f515e9b4e7357d968f99",
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/tasks.md": "9f07fc8168211ff9f320d1fd641ddd8b316a81b1be08ae602e21fab65b4642c6",
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/specs/jira-scrum-493/spec.md": "82252bf72de90bb6e183e7a0d1c57ae51a933fe1b4224fcd8c6288313621d742",
+    "openspec/changes/scrum-493-prompt-be-03-correcci-n-de-anexar-expedi/specs/jira-scrum-354/spec.md": "71a9d5cd9867cd6259764904e06b3bc6592f7e2261468cb6afbcfa398afd9de1",
+    "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Traspaso-Implementacion.md": "ab30ff0dcf96ce1dd5aaba80db0f65b0783f6e3b8a47d3d65bc784109b0eca98"
+  },
+  "runtimeAcceptance": false,
+  "semanticProductionMemberApproval": false,
+  "docCodeDiagramApproval": false
+}

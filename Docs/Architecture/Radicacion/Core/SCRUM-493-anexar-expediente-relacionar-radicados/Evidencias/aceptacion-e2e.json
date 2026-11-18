@@ -1,0 +1,65 @@
+{
+  "issueKey": "SCRUM-493",
+  "acceptanceComplete": true,
+  "pending": [],
+  "controlled": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/pruebas-http-production-final.json",
+    "sha256": "12bb880e5a41afd5f17e766c5348a86458f0e607e8894972cd68a8406b2f0364"
+  },
+  "controlledSharedRegression": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/regresion-compartida.json",
+    "sha256": "60d0750428595940b6d22b09317b0f23e14ab01165d898611257fd4e067d061a"
+  },
+  "realApi": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/e2e-real-propiedad-aprobada.json",
+    "sha256": "3eed09bb04beb53b4d098fdcdb9a2c28dc4ab986a3bb6a8d3a6a30047c2e14a9"
+  },
+  "realMysqlFaults": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/Evidencias/integracion-mysql-controlada-aprobada.json",
+    "sha256": "9260fdf687166cb661815d8a764a8fbc6f5e8cd788629e1d0153d9dc30413730"
+  },
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "f21a5a6c4fa5fceda906d358f40aeaa393d769d2",
+      "digest": "0f70974eaf0570cc7c1df0963aaf040ff4bbf2c18cb08f7b99cdc8891a3771c7"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "08016ead7ef3d8539e2792f8f5407e34775e80ae",
+      "digest": "8535f5cbc819a63d938827e4b275df9b0599dee84142bbc1279ee24c63793580"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "076b5dfa0a30e4c78ca393ffc9b7a3e8551b127e",
+      "digest": "52c8c8f31f75dce4afba05dfacb96e9da1f53d8b9fd35e4372da1b6eca6302fe"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "ac64a19a9ccce02b51a7460145cb1733a973bc12",
+      "digest": "7ded0ad47d34ab555da281c15edc54ac6c2b185198e13ae6d170fa0c1d2fe39a"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "51e3dec06e69394d2d4c250139791b1011b64f7a",
+      "digest": "4a4ea7a8cd70b08fdece17b6cc2dab0b1afdb6d1c8716116c10b3c6d96c8a01a"
+    }
+  ],
+  "fixtures": "approved_bounded_scope_six_documents_six_indexes_two_files_cleaned",
+  "limits": [
+    "No UI React ni despliegue IIS.",
+    "Fixtures nuevos aprobados en MySQL existente; no modificaciones a históricos.",
+    "Los escenarios de histórico/contexto ajeno se acreditan con regresión controlada, no se hereda exclusión de SCRUM-492.",
+    "Fallo de login aborta el arnés antes del seed; revisión del código sin alegar ejecución de fallo del login en esta tanda."
+  ]
+}

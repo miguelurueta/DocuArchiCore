@@ -1,0 +1,31 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "read_only_fixture_preflight_complete",
+  "observedAtUtc": "2026-11-17T23:18:35.015Z",
+  "writesExecuted": 0,
+  "candidateDocument": {
+    "table": "rad_gestion",
+    "templateId": 67,
+    "id": 5,
+    "indexId": 7
+  },
+  "existingExternalId": 7,
+  "existingInactiveInternalId": 178,
+  "existingDocumentTypeId": 1,
+  "tables": [
+    {
+      "table": "ra_registro_general_radicacion",
+      "engine": "InnoDB",
+      "autoIncrement": 1229
+    },
+    {
+      "table": "rad_gestion",
+      "engine": "InnoDB",
+      "autoIncrement": 1056
+    }
+  ],
+  "queryCount": 8,
+  "queriesSha256": "e62f8edc787422f381ef1d173924621919e7721bbc44e66b557433988a8291f6",
+  "reservation": false,
+  "authorization": "pending_explicit_bounded_fixture_scope"
+}

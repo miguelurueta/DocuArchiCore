@@ -1,0 +1,319 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-18T04:25:00.975581+00:00",
+  "commitSha": "12a351562e0e350f4855726c1852ba8290080b74",
+  "requiredE2E": true,
+  "e2eEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/aceptacion-e2e.json",
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "FRONTEND_SCOPE_SEPARATE",
+      "message": "React no tiene implementación en este ticket. Puente original en lectura aprobado; E2E visual corresponde al prompt FE-04 separado. Checker textual genérico de backend FAIL conservado con revisión manual por alcance."
+    },
+    {
+      "severity": "INFO",
+      "code": "REMOTE_INTEGRATION_PENDING",
+      "message": "Implementación local aceptada para publicación. Tareas 7.2/7.3 siguen abiertas: CI, merges, entrega final, archivo/Jira y privacidad."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "existing_api_errors",
+    "reason": "Delta exclusivo de POST copiar-datos: diagnóstico, causa y contrato compatibles verificados con código y pruebas HTTP Production; sin migración general.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP serializado conserva Code/UserMessage y separa message técnico, RequestId y metadata controlada Stage/Operation/TechnicalCode/TechnicalDetail. Causas conocidas, desconocidas y nulas tienen diagnóstico seguro; no sólo lista de campos. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "Reutiliza catálogo y FromDescriptor existentes, proyección documental controlada y CWT scoped propia; no migra las fábricas de cuatro lecturas ni anexo/relación. Etapa preparation en frontera previa a claims y lookup en consultas comprobadas. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "QueryResult Success=false conserva Cause incluso nula sin fabricar una excepción desde ErrorMessage; servicio mantiene diagnóstico de detalle y sobrecarga interna. Pruebas observan misma causa/cadena y secundarios del logger, distinguiendo ausencia válida. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-re-scrum-494-pr\\Repositorio\\Radicador\\ConsultaPrevia\\Acciones\\ConsultaPreviaRadicadoActionRepository.Copia.cs",
+          "sha256": "06cbce2104ae688acb6626eef60a257bf943bdeaa8fad5b8bec2f490ccbea4aa"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "La proyección no traslada texto libre del proveedor; publica valores controlados antes de cualquier límite de mensaje. HTTP y logs no exponen SQL/rutas/secreto al final de texto de 3000 caracteres ni excepción cruda; no se usa sanitización posterior a truncado. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Tests HTTP correlacionan RequestId normalizado, operación/etapa/código/status/duración y actor conocido o nulo en frontera. En el host real, trece respuestas tienen un único evento correlacionado; el 401 no llega al controller. Logger secundario no cambia éxito ni causa primaria. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Dieciocho pruebas de HTTP controlado ejecutan controller/DI/servicio reales en Production y observan diagnóstico seguro también antes de claims. Catorce casos con Kestrel/API completa, login real y MySQL local confirman el recorrido de producción configurado; no certifican IIS. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-docuarch-scrum-494-pr\\Controllers\\Radicacion\\ConsultaPrevia\\ConsultaPreviaRadicadoController.cs",
+          "sha256": "98e8663dbb1e54740b2dac227d9dede411d432496f8fdac345f08487804481a8"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Catálogo, Code/UserMessage/message/HTTP y DTO públicos preservados; FromDescriptor y DTOs no cambian. Se documenta la variación segura Estrategia=sugerir sin Referencia; diez previews HTTP reales atraviesan normalizador/adaptador/mappers React originales con metadata real, sin cambio de código o alta. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Errors\\ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+          "sha256": "299ab6d47ad047eea541c0b9c3feb7c113704f7d047de568d37c380cc7c84843"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "163 pruebas pasan sin omisiones: 29 de copia/identidad, 18 de HTTP Production y 116 regresiones compartidas. Se añaden 14 HTTP reales y diez puentes de contrato. Casos reales sin datos y E2E visual permanecen explícitos, no se atribuyen como aprobados. Commits revisados: Models 3f7a94a, Repository d3b9733, Services 2e79cd3, API 4e6a3e7; fuentes completas en fuentes-implementacion.json.",
+        "code": {
+          "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj\\scrum-49-miapp-se-scrum-494-pr\\Service\\Radicacion\\ConsultaPrevia\\Acciones\\ConsultaPreviaRadicadoActionService.Copia.cs",
+          "sha256": "6cfca09fec9f3ca1751090d63fd8f18a1f1778c2dc73610602f4ff6d2d0a5439"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+          "sha256": "a3f3d28f475a66f04bb0dbfdc6ae6434c8ae7fba9c7235b3ace705468ac4cd3f"
+        },
+        "result": {
+          "path": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/pruebas-controladas.json",
+          "sha256": "a0d4cae8a3399df0750a7a06eff24bfbd33d3244c8037a9a2741b5eb5b9d0525"
+        },
+        "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-probar.ps1",
+        "testOutcome": "passed"
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-17T22:00:04.844881+00:00",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarReferenciasCopiaAsync`0(:string,:long,:string,:string,:CancellationToken)",
+        "sourceHash": "c57a336c85cdf65cf984f4af133de47e4df23c367185568d62257e8d54369578",
+        "status": "passed",
+        "explanation": "Resuelve globalmente, contrasta plantilla/dirección/consecutivo, limita la tabla a identificador backend y proyecta exactamente PK/plantilla/consecutivo con cardinalidad uno. El mapeo entrante sigue al escritor; saliente no proyecta IDs. Preserva Cause incluso nula y observa cancelación entre llamadas del motor sin token. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarExistenciaExternaCopiaAsync`0(:long,:string,:CancellationToken)",
+        "sourceHash": "d89317be0706d1d940e6270cd3741d441d42dbea0e085c0c575964cd99ad508b",
+        "status": "passed",
+        "explanation": "Consulta por ID externo parametrizado y alias autenticado; éxito sin filas significa ausencia. Success=false o excepción conserva la causa original y no se interpreta como ausencia. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.CrearRechazoReferenciasCopia`0(:DatabaseOperationDiagnostics,:MotivoResolucionDocumental)",
+        "sourceHash": "b126d2c3a948aa1414aa206dd6731b037ae57ef61d7500213013e400657f32bf",
+        "status": "passed",
+        "explanation": "Captura únicamente el motivo documental controlado sin reemplazar causas previas ni introducir texto de proveedor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionRepository.GetReferenciasEspecialesOrigenAsync`0(:string,:long,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "69da7f2759ffaa7e0a715b7648717a04227ac9399fe4f9c7a54af832ffd8abd0",
+        "status": "passed",
+        "explanation": "Firma pública existente delega al método privado español y mantiene nulabilidad, alias, parámetros y token. La interfaz transporta la misma obligación y documenta ausencia frente a fallo. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Miembro existente de IConsultaPreviaRadicadoActionRepository y su implementación, consumido por ConsultaPreviaRadicadoActionService y dobles del coordinador. Se conserva su firma para evitar migrar consumidores ajenos al cambio; la nueva lógica privada ConsultarReferenciasCopiaAsync/ConsultarExistenciaExternaCopiaAsync está nombrada en español. Excepción individual de nombre, no de XML."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionRepository.TerceroExternoExistsAsync`0(:long,:string,:string,:CancellationToken)",
+        "sourceHash": "313b62cb5117b99fb0857c4b95a0af0e0c7563431c56f9b8e7d8d8b5fb73521b",
+        "status": "passed",
+        "explanation": "Firma previa conserva contrato bool, alias/requestId/token y delega a consulta española con causa preservada; no usa el nombre de persona como filtro. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Miembro existente de IConsultaPreviaRadicadoActionRepository y su implementación, consumido por ConsultaPreviaRadicadoActionService y dobles del coordinador. Se conserva su firma para evitar migrar consumidores ajenos al cambio; la nueva lógica privada ConsultarReferenciasCopiaAsync/ConsultarExistenciaExternaCopiaAsync está nombrada en español. Excepción individual de nombre, no de XML."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.GetReferenciasEspecialesOrigenAsync`0(:string,:long,:string,:string,:string,:CancellationToken)",
+        "sourceHash": "16795ac4f0b3a21d3093a416b377672fc0aab033ad928aceee698c23fdcbc3b3",
+        "status": "passed",
+        "explanation": "Firma pública existente delega al método privado español y mantiene nulabilidad, alias, parámetros y token. La interfaz transporta la misma obligación y documenta ausencia frente a fallo. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Miembro existente de IConsultaPreviaRadicadoActionRepository y su implementación, consumido por ConsultaPreviaRadicadoActionService y dobles del coordinador. Se conserva su firma para evitar migrar consumidores ajenos al cambio; la nueva lógica privada ConsultarReferenciasCopiaAsync/ConsultarExistenciaExternaCopiaAsync está nombrada en español. Excepción individual de nombre, no de XML."
+        }
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.TerceroExternoExistsAsync`0(:long,:string,:string,:CancellationToken)",
+        "sourceHash": "73b7a8aea37d54d858063c7014f4f39b59d8b7369c7772a39d748df1c5449204",
+        "status": "passed",
+        "explanation": "Firma previa conserva contrato bool, alias/requestId/token y delega a consulta española con causa preservada; no usa el nombre de persona como filtro. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Miembro existente de IConsultaPreviaRadicadoActionRepository y su implementación, consumido por ConsultaPreviaRadicadoActionService y dobles del coordinador. Se conserva su firma para evitar migrar consumidores ajenos al cambio; la nueva lógica privada ConsultarReferenciasCopiaAsync/ConsultarExistenciaExternaCopiaAsync está nombrada en español. Excepción individual de nombre, no de XML."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.PrepararCopiaDatosRadicadoAsync`0(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+        "sourceHash": "ea6bc54c71b52f147fdb827ba97b4ce560adad4f64e2dd6bd979779d1d5b0754",
+        "status": "passed",
+        "explanation": "Normaliza correlación, valida contrato previo y consulta detalle/estructura; conserva causas de dependencias y fallos técnicos. Prepara referencias sin DML y registra resultado mediante fábrica scoped segura; OCE se propaga. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.EnriquecerReferenciasCopiaAsync`0(:IReadOnlyList<ConsultaPreviaRadicadoCampoCopiableModel>,:ConsultaPreviaRadicadoDetalleDto,:ConsultaPreviaRadicadoCopiarDatosCommand,:string,:string,:CancellationToken)",
+        "sourceHash": "dad3cbda0834dde0e8a7c5ed2ec413414799baf06c48ca159c91c7e240766172",
+        "status": "passed",
+        "explanation": "Parte de sugerencia sin referencia para todos los campos especiales. Sólo adjunta IDs positivos representables y del mapeo acreditado tras validar dominio/estado/coherencia; conserva claves lógicas públicas. La sobrecarga diagnóstica existente distingue interno ausente de fallo. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CoincideTextoReferenciaCopia`0(:string?,:string?)",
+        "sourceHash": "2f0c79076efc8a0197d6c1224ddffbf726436f50d4d7f56b016c26be64557e60",
+        "status": "passed",
+        "explanation": "Contraste suplementario de texto no vacío del documento y catálogo obtenido por ID; desacuerdo conserva sugerencia. Nunca busca otro ID ni decide el dominio por coincidencia textual. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.ValidarCoherenciaOrigenCopia`0(:ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel?,:ConsultaPreviaRadicadoDetalleDto,:IReadOnlyList<ConsultaPreviaRadicadoCampoCopiableModel>,:ConsultaPreviaRadicadoCopiarDatosCommand,:string)",
+        "sourceHash": "202e6f86ed5767626957335c24491cef41527e0e5a60a2c53cd446f10b771574",
+        "status": "passed",
+        "explanation": "Contrasta PK, plantilla, dirección, consecutivo, alias y valores proyectados con el detalle anterior. Rechaza mezcla de estados documentales antes de consultar personas; no compara el nombre con el catálogo como oráculo único de identidad. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CopiarDatosAsync`0(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+        "sourceHash": "0c6129cd27bbd85b53616e486def40e43f3160f714c7b832e8252d14b7f800f9",
+        "status": "passed",
+        "explanation": "Según propietario: interfaz/servicio conservan firma pública y delegan a preparación de sólo lectura; controller conserva POST/binding/DTO/status/claims, actor positivo y correlación normalizada. Propaga cancelación y proyecta errores seguros incluso antes de acreditar actor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CrearFalloDependenciaCopia`1(:AppResponses<T>,:string,:string,:long,:long)",
+        "sourceHash": "8a5f7f4c42f9452292ec48aac7564fb14b76c6bbf217d3aab75f2276bc05ea34",
+        "status": "passed",
+        "explanation": "Mapea exactamente los códigos previos de detalle/estructura y transporta el diagnóstico interno de la fábrica del mismo scope, junto a metadata controlada; no devuelve excepción o mensaje de proveedor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/IConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionService.CopiarDatosAsync`0(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+        "sourceHash": "be53846d651925d6ff237ede2e53a7ebc05277fd991a85eb5b703cfa1af98caf",
+        "status": "passed",
+        "explanation": "Según propietario: interfaz/servicio conservan firma pública y delegan a preparación de sólo lectura; controller conserva POST/binding/DTO/status/claims, actor positivo y correlación normalizada. Propaga cancelación y proyecta errores seguros incluso antes de acreditar actor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CrearFalloCopiaConsultaPrevia`1(:string,:string,:string?,:Exception?,:AppMeta?,:ILogger?,:long?,:long?)",
+        "sourceHash": "74c7fb9d5a498acdddab00cdb57c59301f8f79ae6eacf596ca5c4b1db6e01c17",
+        "status": "passed",
+        "explanation": "Reutiliza catálogo y proyección segura sin cambiar FromDescriptor ni scopes previos; mantiene message/HTTP y conserva causa/cadena/secondary en CWT interna. Campo/operación/correlación controlados también en Production. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CompletarDiagnosticoCopiaConsultaPrevia`1(:AppResponses<T>,:string,:ILogger?,:long?,:long?)",
+        "sourceHash": "5b9bf236c78d912c5d8e1da1170a383dda0b97bebba5937173de8c04d55cdb92",
+        "status": "passed",
+        "explanation": "No reproyecta respuestas propias, completa validaciones heredadas y conserva el mismo objeto de éxito. El fallo del logger se captura sin alterar success ni contenido documental. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ObtenerDiagnosticoCopiaConsultaPrevia`0(:object)",
+        "sourceHash": "5dadf83fd6c9eccdc6ee6fb421fc4b97517ad16cd6a510ceb4fcb7253374cbda",
+        "status": "passed",
+        "explanation": "Recupera exclusivamente en memoria el portador asociado a un objeto del scope; no incorpora la excepción al DTO ni al JSON. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.RegistrarEventoCopiaSeguro`1(:AppResponses<T>,:DatabaseOperationDiagnostics,:ILogger?,:long?,:long?)",
+        "sourceHash": "57b123ac909edcf6e438b25b056d57e9574ada9c3accce16d002aca931753242",
+        "status": "passed",
+        "explanation": "Log estructurado acotado a correlación/etapa/operación/código/status/duración/actor conocido. No registra nombres, documentos ni Exception.Message/ToString; captura fallo del logger como secundario. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.CopiarDatosAsync`0(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:CancellationToken)",
+        "sourceHash": "a19be3db03282d8a47b9360fc0c6087d832dea9fa239e2c9f1101e804f4ab0a9",
+        "status": "passed",
+        "explanation": "Según propietario: interfaz/servicio conservan firma pública y delegan a preparación de sólo lectura; controller conserva POST/binding/DTO/status/claims, actor positivo y correlación normalizada. Propaga cancelación y proyecta errores seguros incluso antes de acreditar actor. XML revisado con parámetros reales, retorno y efectos; sin renombrar miembros históricos no modificados."
+      }
+    ]
+  },
+  "additionalE2EEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-salientes.json",
+  "finalReviewEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/revision-arquitectonica-final.json",
+  "fixtureE2EEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-fixture-minimo.json",
+  "documentationFollowup": "Referencia del diseño ligada a commit histórico para sobrevivir al archivo; estado de fixture limpiado y revisión aprobada actualizados. DOC 597 símbolos PASS, sin cambios de código ni del contrato. Tres árboles satélite mergeados idénticos a los probados."
+}

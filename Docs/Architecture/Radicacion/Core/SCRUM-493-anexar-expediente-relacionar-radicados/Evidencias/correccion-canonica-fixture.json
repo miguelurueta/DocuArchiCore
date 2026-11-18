@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-493",
+  "observedAtUtc": "2026-11-17T13:01:56.806605+00:00",
+  "finding": "Fixture index stored lowercase physical table name while persisted configuration uses uppercase canonical name; shared resolver correctly rejects identity inconsistency.",
+  "productionCodeChangedForThisFinding": false,
+  "manifestPreviousSha256": "13fcb4ef98105864a7807b0b375dbb7ebc02a8a13bc8df78267baed7814bbf85",
+  "manifestCurrentSha256": "a036f23d5db654b3edce7a980e198fa0dbb569e6e19d91a8093d4246e7278509",
+  "sourceInspection": {
+    "path": "../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+    "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f",
+    "observedComparison": "StringComparison.Ordinal between reference.Table and configured Table"
+  },
+  "cleanupFinding": {
+    "issueKey": "SCRUM-493",
+    "observedAtUtc": "2026-11-17T12:58:21.879Z",
+    "afterSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+    "beforeSha256": "7777dc9280ed957609b6368067683531cba3f4c1b2e69340461efdf76f5741f6",
+    "outsideAndFixtureScopeRestored": true,
+    "businessE2EStatus": "failed_first_preview_500",
+    "cleanupFinding": "Database cleanup committed; assigning absent cleanedAtUtc on PSCustomObject failed after commit. Metadata reporting corrected.",
+    "readOnlyVerification": true
+  },
+  "approvedScopeUnchanged": true
+}

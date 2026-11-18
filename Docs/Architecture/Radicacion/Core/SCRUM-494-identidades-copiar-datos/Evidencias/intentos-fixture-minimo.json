@@ -1,0 +1,14 @@
+{
+  "issueKey": "SCRUM-494",
+  "previousAttempt": {
+    "status": "failed_before_seed",
+    "phase": "fixture_snapshot",
+    "reason": "Read-only legacy wrapper stdout limit 1 MiB; complete comparison measured 1925927 bytes",
+    "writesExecuted": 0,
+    "ownershipJournalCreated": false,
+    "hostStopped": true,
+    "resultSha256": "79f153656a1e62c8c5904ef4f70c6f6821589c28a4d4eced5e95ea471563f359"
+  },
+  "correction": "Bounded 16 MiB stdout capacity for full read-only snapshot, preserving the existing SELECT-only exporter. No production C# change.",
+  "acceptedRunSha256": "c89098b603783cadb9935367d21546ea85ee00c5e5757095222e68bb8f9a28b3"
+}

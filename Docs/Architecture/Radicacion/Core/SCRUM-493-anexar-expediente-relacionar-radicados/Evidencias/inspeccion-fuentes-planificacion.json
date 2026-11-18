@@ -1,0 +1,177 @@
+{
+  "recordedAtUtc": "2026-11-16T17:41:04.504645+00:00",
+  "kind": "static_source_inspection_not_runtime_acceptance",
+  "coordinatorHead": "104780634c9048cef305d25b361fc4664ee51426",
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "head": "104780634c9048cef305d25b361fc4664ee51426",
+      "branch": "scrum-493-prompt-be-03-correcci-n-de-anexar-expedi",
+      "workingTree": [
+        "?? Docs/Architecture/Radicacion/Core/SCRUM-493-anexar-expediente-relacionar-radicados/"
+      ],
+      "instructionsPresent": true
+    },
+    {
+      "name": "DocuArchi.Api",
+      "head": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+      "branch": "main",
+      "workingTree": [
+        "M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ],
+      "instructionsPresent": false
+    },
+    {
+      "name": "MiApp.Models",
+      "head": "2838739c1c157aeee1bc553374308406cbf1190c",
+      "branch": "main",
+      "workingTree": [],
+      "instructionsPresent": false
+    },
+    {
+      "name": "MiApp.Repository",
+      "head": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+      "branch": "main",
+      "workingTree": [],
+      "instructionsPresent": false
+    },
+    {
+      "name": "MiApp.Services",
+      "head": "3b70ef63743511849507620b300676066b0f8674",
+      "branch": "main",
+      "workingTree": [],
+      "instructionsPresent": false
+    },
+    {
+      "name": "MiApp.DTOs",
+      "head": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "workingTree": [],
+      "instructionsPresent": false
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "workingTree": [
+        "?? packages.lock.json"
+      ],
+      "instructionsPresent": false
+    }
+  ],
+  "files": [
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "sha256": "1969a8789fa9cd8b61c2254c2e52f673387c9dd927009b38e792a3dd65357f2a"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "72f71d299bba7f6ff9987ee597bdc2976c99749eed7603c99f4b3edf42ba4e21"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "sha256": "ee8684d3ebfd8ae0ee2300836b16fc72b0ab439efe78d709322a84fc7ef7d5fe"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+      "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "sha256": "26543b8059129296d0c3312eb8abd3b37ef7affbee3d5f33501a0708ce3e4840"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/IConsultaPreviaRadicadoActionService.cs",
+      "sha256": "a7b26c6f6fdda366403eb55493936937f4166152d0958977ea6b3d1c78bb93b0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.cs",
+      "sha256": "9e046c5fb142297b135924973a788963b040f061ca44027f00bbecd0d51c15ed"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorCatalog.cs",
+      "sha256": "405ecf1fc8ab4757a44381220b65708da12d4d8c9758d118736a799c08edce37"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Core/ConsultaPreviaRadicadoService.cs",
+      "sha256": "48e71f5f9614c3af0e9733446c2e840c6697452c119b9d0a0abb1d6dd1c5d059"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+      "sha256": "93a7bdc36ae725297191dd5e426cc0442150a4ef7bb648b6a0d0211a7960dba5"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "sha256": "5929b4206018f964a6f77a9434dffcaab407945da4be8ea53cf0d8d8fffe7b91"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs",
+      "sha256": "42fda007d64e2c5366fd06998f430a66542af3c3cab1f86f89dc442f3e85e070"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoDtos.cs",
+      "sha256": "9e93ccd71d79beb5a35155dc939ee49a608ef94a0adef4769514641d084f56b0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "sha256": "78ae0cb4d6a2392f4d4a91056dc5c0efcb66b051bc0fd351279132950eb081b6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "sha256": "9c0ed4a72d5323132a563c21b1bfbedc9df91c60af04a79e2c13033f7e42de2d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoArchitectureTests.cs",
+      "sha256": "1d0ad62a987f8a52bfe66d4df0edaa440933a85d6ae8c334e8c0a4eea1944a6f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-03-anexar-y-relacionar.md",
+      "sha256": "3e4ca512770e58a94dab17be4acd391698b0d20767b1258b99833bf6b21443e0"
+    }
+  ],
+  "productTestsExecuted": false,
+  "databaseAccessExecuted": false,
+  "reactEditsAuthorized": false,
+  "consumerContext": {
+    "root": "D:\\imagenesda\\React\\DocuArchiCore.react",
+    "head": "3880ef70b0bf89c7667c154da5e03574e6b07eb3",
+    "readOnly": true,
+    "files": [
+      {
+        "path": "src/modules/radicacion/consulta/services/consultaPreviaRadicado.service.ts",
+        "sha256": "7cdf432a174b628e6a6309645cf0727f8036b32fc1518635f426fd08c2cfa0c8"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/hooks/useConsultaPreviaRadicadoActions.ts",
+        "sha256": "036659bbc8578b7a34929d9a3e7e624e583941dfe017b8571f8a518bb3e753da"
+      },
+      {
+        "path": "src/modules/radicacion/consulta/types/consultaPreviaRadicado.types.ts",
+        "sha256": "170538f23d5f9a3134b72adbd013061268b183c09d81c1dfe07bd7e86480e0b9"
+      }
+    ]
+  }
+}
