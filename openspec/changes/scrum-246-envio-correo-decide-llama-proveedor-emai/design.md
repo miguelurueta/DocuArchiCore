@@ -148,15 +148,17 @@ Topology template: none
 
 Final integration PR: https://github.com/miguelurueta/DocuArchiCore/pull/756
 
-Full reconstruct policy: final_integration
+Full reconstruct policy: final_pr_only
+
+PR Plan:
 
 | Order | Repo | PR Type | Validation Mode | Depends On | Merge Gate |
 |---|---|---|---|---|---|
-| 1 | MiApp.Models | compatible_change | repo_build | none | Modelos Email y manifiesto de adjuntos; compatibilidad aditiva |
-| 2 | MiApp.DTOs | compatible_change | repo_build | none | Referencias opcionales de adjuntos; contrato sin adjuntos preservado |
-| 3 | MiApp.Repository | compatible_change | repo_build | MiApp.Models, MiApp.DTOs | Persistencia atomica Email; migracion entregada y consumidores inventariados antes de activar |
-| 4 | MiApp.Services | compatible_change | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | Worker y almacenamiento; pruebas focales y referencias inmutables de dependencias |
-| 5 | DocuArchi.Api | compatible_change | repo_build | MiApp.Services | Composicion/scopes/health y perfil privado; SHA inmutable de Services |
+| 1 | MiApp.Models | implementation | repo_build | none | Modelos Email y manifiesto de adjuntos; compatibilidad aditiva |
+| 2 | MiApp.DTOs | implementation | repo_build | none | Referencias opcionales de adjuntos; contrato sin adjuntos preservado |
+| 3 | MiApp.Repository | implementation | repo_build | MiApp.Models, MiApp.DTOs | Persistencia atomica Email; migracion entregada y consumidores inventariados antes de activar |
+| 4 | MiApp.Services | implementation | repo_build | MiApp.Models, MiApp.DTOs, MiApp.Repository | Worker y almacenamiento; pruebas focales y referencias inmutables de dependencias |
+| 5 | DocuArchi.Api | implementation | repo_build | MiApp.Services | Composicion/scopes/health y perfil privado; SHA inmutable de Services |
 | 6 | DocuArchiCore | final_integration | full_reconstruct | MiApp.Services, DocuArchi.Api, MiApp.Repository, MiApp.DTOs, MiApp.Models, DocuArchiCore.Abstractions | Reconstruccion y regresion; satelites requeridos mergeados |
 
 La ampliacion autorizada de adjuntos requiere PRs de Models, DTOs y Repository, ademas de Services y API. Abstractions permanece como dependencia de build sin cambios y Web no aplica. sync.md/orchestration-state.json ya distinguen estos impactos; los HEAD locales y hashes de archivos no certifican publicacion ni CI. La tarea 1.4 conserva pendiente resolver SHAs remotos inmutables y PRs reales antes de publicar; no sustituirlos por SHAs futuros ficticios.
