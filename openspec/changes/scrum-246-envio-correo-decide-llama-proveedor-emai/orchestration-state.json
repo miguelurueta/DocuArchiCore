@@ -71,16 +71,59 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/756",
                                  "number":  756,
-                                 "state":  "blocked"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
+                                         "runId":  "44420585657",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "DocuArchi.Api=02cce8433e41915e0649b8ffe5260bfa1005a4d0;MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f;MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "errorCode":  "",
+                                         "nextAction":  "New PR-head CI started after all dependency merges; await actual required checks.",
+                                         "automaticPushRevalidation":  {
+                                                                           "runId":  44420585657,
+                                                                           "headSha":  "40a4c15c485934a18cf55cf7aff2d91be4be8a56",
+                                                                           "createdAtUtc":  "2026-11-18T23:25:12Z",
+                                                                           "dependencyMerges":  [
+                                                                                                    {
+                                                                                                        "name":  "DocuArchi.Api",
+                                                                                                        "merge":  {
+                                                                                                                      "sha":  "02cce8433e41915e0649b8ffe5260bfa1005a4d0",
+                                                                                                                      "mergedAtUtc":  "2026-11-18T23:24:59.7040023Z"
+                                                                                                                  }
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "name":  "MiApp.DTOs",
+                                                                                                        "merge":  {
+                                                                                                                      "sha":  "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+                                                                                                                      "mergedAtUtc":  "2026-11-18T23:04:44Z"
+                                                                                                                  }
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "name":  "MiApp.Services",
+                                                                                                        "merge":  {
+                                                                                                                      "sha":  "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+                                                                                                                      "mergedAtUtc":  "2026-11-18T23:20:22Z"
+                                                                                                                  }
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "name":  "MiApp.Repository",
+                                                                                                        "merge":  {
+                                                                                                                      "sha":  "2fddae54bc57599fb1bd140330d825df548f201f",
+                                                                                                                      "mergedAtUtc":  "2026-11-18T23:12:36Z"
+                                                                                                                  }
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "name":  "MiApp.Models",
+                                                                                                        "merge":  {
+                                                                                                                      "sha":  "67bd181880fcd6bb373d590d72907d28a9a38bac",
+                                                                                                                      "mergedAtUtc":  "2026-11-18T23:04:47Z"
+                                                                                                                  }
+                                                                                                    }
+                                                                                                ],
+                                                                           "rerunAttemptRejectedWhilePreviousRunActive":  true
+                                                                       }
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -88,7 +131,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "blocked",
+                      "status":  "ci_pending",
                       "localCheckout":  {
                                             "repo":  "DocuArchiCore",
                                             "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
