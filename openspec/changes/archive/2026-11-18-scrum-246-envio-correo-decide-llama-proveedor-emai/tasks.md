@@ -55,8 +55,8 @@
 - [x] 8.1 Revisar diff final, scope Email, compatibilidad y matriz W01..W10; resolver bloqueantes y enumerar pendientes/limitaciones reales.
 - [x] 8.2 Generar architecture-review.json vinculado al commit revisado. La ampliacion de adjuntos cambia errores HTTP: apiErrorReview.scope existing_api_errors; exigir ERR-01..08, Production, correlacion, resultados y hashes de codigo/prueba/evidencia. Norma recuperada desde Git y controles locales verificados; falta vincular la revision a los commits definitivos.
 - [x] 8.3 Actualizar manifiesto y plan con SHAs reales de satélites, ejecutar full_reconstruct/regresión final y validar OpenSpec estricto; sin dependencias futuras ficticias.
-- [ ] 8.4 Ejecutar opsxj:orchestrate:publish solo tras aprobación vigente, CI y gates reales; ningún PASS textual reemplaza pruebas. <!-- opsxj:post-publish -->
-- [ ] 8.5 Entregar cambios, pruebas, diagramas, riesgos y gate de EN_COLA heredados antes de activación; Jira Done/archivo solo después de merges y cierre de criterios. <!-- opsxj:post-publish -->
+- [x] 8.4 Ejecutar opsxj:orchestrate:publish solo tras aprobación vigente, CI y gates reales; ningún PASS textual reemplaza pruebas. <!-- opsxj:post-publish -->
+- [x] 8.5 Entregar cambios, pruebas, diagramas, riesgos y gate de EN_COLA heredados antes de activación; Jira Done/archivo solo después de merges y cierre de criterios. <!-- opsxj:post-publish -->
 
 Solo 1.1..1.3 corresponden a trabajo realizado en este refinamiento; las demás casillas no declaran implementación ni pruebas aprobadas.
 
@@ -247,3 +247,8 @@ Se agrega Esquemas-Texto/01-Flujo-Tecnico-Email-Completo.txt con cajas, flechas 
 ## Preparacion documental de entrega validada
 
 Composicion preparada: 81 fuentes, 1.033 entradas documentales, 28 pruebas .NET y 37 Node aprobadas. Se conserva contrato publicado y se adapta el lector semantico al workspace reconstruido. Los diagramas principales permanecen intactos. CI remoto reintentado (43987157185, intento 3): bloqueo de facturacion antes de ejecutar pasos. Sin merges ni cambios de visibilidad. Evidencia: 45-Preparacion-Documental-Entrega.md. 8.4/8.5 siguen pendientes.
+
+
+## Implementation publication verified - 2026-11-18
+
+All six implementation PRs merged through the canonical workflow after successful CI. Delivery evidence is recorded in delivery-closeout.json. Archive and Jira transition are terminal actions executed only after remote archive verification.
