@@ -12,14 +12,14 @@ Use this template at the start of each Jira ticket (`SCRUM-494`) to decide exact
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | frontera HTTP de copiar datos y composición | pending | n/a | pending | planned |
-| DocuArchiCore | yes | implementation_required | pruebas reales, documentación, prompt FE-04 y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/782 | pending | planned |
+| DocuArchi.Api | yes | implementation_required | frontera HTTP de copiar datos y composición | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | pruebas reales, documentación, prompt FE-04 y coordinación | pending | https://github.com/miguelurueta/DocuArchiCore/pull/782 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambios de código | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | sin cambios de código | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | contratos públicos existentes inspeccionados sin cambios | pending | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | preparación compatible, validación y errores de copia | pending | n/a | pending | planned |
-| MiApp.Repository | yes | implementation_required | resolución, proyección semántica y diagnóstico de lectura | pending | n/a | pending | planned |
-| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/146 | pending | in_review |
+| MiApp.Services | yes | implementation_required | preparación compatible, validación y errores de copia | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | resolución, proyección semántica y diagnóstico de lectura | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | contexto interno aditivo de referencias y origen | done | https://github.com/miguelurueta/MiApp.Models/pull/146 | pending | in_review |
 
 ## Operating Rule
 
