@@ -68,7 +68,7 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 - [x] 5.2 [M] Ejecutar preview real con procedencia acreditada. Área/archivos: `API Production completa y SQL de MySQL existente`. Origen: D-03, D-05, D-10, RQ-02, RQ-03, RQ-05, RQ-11. Verificación: Ambos roles, otra tabla y direcciones acreditadas coinciden con almacenamiento independiente.
 
-- [ ] 5.3 [M] Acreditar colisiones y referencias no disponibles. Área/archivos: `Casos reales autorizados o fixtures propios delimitados`. Origen: D-05, D-06, D-10, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Colisión recíproca y ausencia/inactividad no asocian IDs cruzados; distinguir casos controlados y reales.
+- [x] 5.3 [M] Acreditar colisiones y referencias no disponibles. Área/archivos: `Casos reales autorizados o fixtures propios delimitados`. Origen: D-05, D-06, D-10, RQ-03, RQ-05, RQ-06, RQ-11. Verificación: Colisión recíproca y ausencia/inactividad no asocian IDs cruzados; distinguir casos controlados y reales.
 
 - [x] 5.4 [M] Verificar integridad del alcance y limpieza propia. Área/archivos: `Oráculo antes/después y recursos del runner`. Origen: D-09, D-10, RQ-08, RQ-11. Verificación: Preview no modifica SQL; seed propio limpiado si lo hubo; hosts propios detenidos.
 
@@ -91,7 +91,7 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 - [x] 6.7 [M] Registrar evidencia ejecutada por ERR-01..08. Área/archivos: `architecture-review.json.apiErrorReview`. Origen: D-07, D-08, D-12, RQ-09, RQ-12. Verificación: Ocho requisitos con código/prueba/resultado/comando/commit y hash vigentes; sin PASS textual.
 
-- [ ] 6.8 [M] Revisar aceptación arquitectónica del conjunto. Área/archivos: `architecture-review.json y evidencias del ticket`. Origen: D-12, RQ-10, RQ-11, RQ-12. Verificación: Revisión ligada al commit probado; faltantes/omisiones reales explícitos y bloqueantes corregidos.
+- [x] 6.8 [M] Revisar aceptación arquitectónica del conjunto. Área/archivos: `architecture-review.json y evidencias del ticket`. Origen: D-12, RQ-10, RQ-11, RQ-12. Verificación: Revisión ligada al commit probado; faltantes/omisiones reales explícitos y bloqueantes corregidos.
 
 
 ## 7. Publicación e integración

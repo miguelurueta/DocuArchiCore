@@ -1,0 +1,214 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "passed",
+  "checks": [
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Models",
+      "path": "Models/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoModels.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Acciones/IConsultaPreviaRadicadoActionService.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "MiApp.Services",
+      "path": "Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs",
+      "passed": true
+    },
+    {
+      "kind": "production_source",
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "passed": true
+    },
+    {
+      "kind": "controlled_test_source",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaIdentidadTests.cs",
+      "passed": true
+    },
+    {
+      "kind": "controlled_test_source",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaCopiaHttpProductionTests.cs",
+      "passed": true
+    },
+    {
+      "kind": "controlled_test_source",
+      "path": "tests/TramiteDiasVencimiento.Tests/ConsultaPreviaRadicadoServiceTests.cs",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-01",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-01",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-01",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-02",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-02",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-02",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-03",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-03",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-03",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-04",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-04",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-04",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-05",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-05",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-05",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-06",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-06",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-06",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-07",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-07",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-07",
+      "evidence": "result",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-08",
+      "evidence": "code",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-08",
+      "evidence": "test",
+      "passed": true
+    },
+    {
+      "kind": "error_review_evidence",
+      "id": "ERR-08",
+      "evidence": "result",
+      "passed": true
+    }
+  ],
+  "limits": "Integridad y continuidad de fuentes revisadas previamente; no sustituye revisión semántica ni ejecución."
+}

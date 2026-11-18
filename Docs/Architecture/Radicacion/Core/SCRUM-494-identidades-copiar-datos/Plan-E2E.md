@@ -11,3 +11,7 @@ La búsqueda por lectura no encontró destinatarios internos inactivos ni IDs va
 El puente de consumidor se ejecutó desde el arnés del coordinador con respuestas/metadata HTTP reales y fuentes React de lectura: diez casos aprobados, sin enviar un alta y separados de interacción visual.
 
 Para interno inactivo e IDs cero se preparó el [alcance mínimo de dos filas](Plan-Fixture-Minimo.md). Continúa pendiente de autorización propia; no se ha ejecutado seed ni actualización.
+
+## Resultado del alcance propio autorizado
+
+Los casos pendientes de interno inactivo e IDs cero se ejecutaron con el alcance aprobado y pasaron en ambos modos. La [aceptación](Evidencias/aceptacion-e2e.json) y la [limpieza](Evidencias/limpieza-fixture-minimo.json) cierran ese faltante sin excluirlo ni modificar históricos. Las afirmaciones anteriores de pendiente describen la selección inicial y su búsqueda previa.

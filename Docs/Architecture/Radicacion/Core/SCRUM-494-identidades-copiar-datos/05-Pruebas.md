@@ -33,3 +33,7 @@ La última ejecución usa siete commits fijados y hashes de las seis DLL del hos
 ## Ampliación real a tabla saliente
 
 [Evidencia adicional](Evidencias/e2e-http-real-salientes.json): login real, API completa Production y MySQL existente; tres documentos históricos 379/380/381 de plantilla 69, dos modos cada uno. Se verificaron unicidad global del índice y coincidencia PK/plantilla/consecutivo/tabla configurada. Los seis previews HTTP 200 preservaron nombres y asunto del almacenamiento, ambos roles en sugerir y sin referencia por mapeo saliente no acreditado. Snapshot SQL antes/después idéntico; cero escrituras; host detenido y puerto cerrado. Total acumulado: 20 HTTP reales. No acredita interacción visual ni los casos de inactividad/ID cero pendientes.
+
+## Cierre de referencias no disponibles
+
+La [aceptación agregada](Evidencias/aceptacion-e2e.json) y [07-Pruebas](07-Pruebas.md) registran los cuatro casos propios aprobados con interno inactivo e IDs cero. Se completó el faltante; las dos filas se retiraron y los snapshots globales y de cada fase coincidieron. Total acumulado: 24 verificaciones HTTP; no se presentan como 24 documentos históricos ni E2E visual.

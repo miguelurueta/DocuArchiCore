@@ -1,12 +1,12 @@
 {
   "issueKey": "SCRUM-494",
-  "recordedAtUtc": "2026-11-17T23:21:47.201758+00:00",
+  "recordedAtUtc": "2026-11-18T02:46:44.825660+00:00",
   "scope": "local_immutable_tested_unit_not_merged_or_remotely_verified",
   "repositories": [
     {
       "repo": "DocuArchiCore",
       "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
-      "sha": "cd18417ac74bca247e4120aeea060e43fa23827b",
+      "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
       "snapshotKind": "functional_commit",
       "baseSha": null
     },
@@ -50,8 +50,8 @@
   "runtimeUnit": [
     {
       "name": "DocuArchiCore",
-      "sha": "cd18417ac74bca247e4120aeea060e43fa23827b",
-      "digest": "60ea6b1305bef248765f06476b101e47668976fd23abcbc5813cea05084b757d"
+      "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+      "digest": "6b10740f05b3cced8ec435488c190a99a6cbb2b1e0dcc0966e3e7e067a803bf6"
     },
     {
       "name": "DocuArchi.Api",
@@ -92,7 +92,7 @@
     "MiApp.DTOs": "70e4642e3ca59c9869cec5bd0cb60307d548714f8f88f01611f6fb17773674ab",
     "DocuArchiCore.Abstractions": "e3f907d521d53121bdac8317889bcc563886d2247693d5ee1fa62bc78d0251a3"
   },
-  "sourceEquivalence": "Los seis repos satélite coinciden por SHA con las 163 pruebas controladas y 14 casos HTTP anteriores. Core cd18417a incorpora exclusivamente el arnés adicional y documentación desde el snapshot previo.",
-  "acceptanceStatus": "pending_inactive_and_zero_id_real_cases",
+  "sourceEquivalence": "Los seis repos satélite conservan sus commits probados. Core 0b4c1faa incorpora el ejecutor del alcance aprobado y amplía la salida del snapshot SQL; no modifica C# productivo ni React.",
+  "acceptanceStatus": "local_runtime_acceptance_passed",
   "remoteVerified": false
 }
