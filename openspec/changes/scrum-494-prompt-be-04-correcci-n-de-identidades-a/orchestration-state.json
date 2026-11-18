@@ -6,7 +6,7 @@
     "flowRunId":  "8ede57efff2c489c81e2170319869f68",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-17T19:56:28.5950363Z",
-    "updatedAtUtc":  "2026-11-18T04:00:01.6213156Z",
+    "updatedAtUtc":  "2026-11-18T04:01:30.2919720Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -31,7 +31,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -190,7 +190,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -221,7 +221,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
+                                         "nextAction":  "Wait for: MiApp.Models: ci_pending"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -243,16 +243,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/146",
                                  "number":  146,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "44234113093",
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-18T04:01:28.6066047Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Implementar y verificar el alcance antes de publicar."
+                                         "nextAction":  "Wait for required GitHub checks to complete."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -260,7 +260,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   }
               ],
     "dependencyResolution":  {
