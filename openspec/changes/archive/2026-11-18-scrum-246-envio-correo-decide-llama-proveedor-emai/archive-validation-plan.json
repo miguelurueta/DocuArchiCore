@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "decision": "reuse_attestation",
+  "reason": "compatible_remote_attestation_with_allowlisted_evidence",
+  "failureCode": "",
+  "classifierVersion": "2.1",
+  "eventName": "pull_request",
+  "baseSha": "13aca46fa0d5fe26eacf6a37b13bd73c4677d28f",
+  "headSha": "730d11e08888a8f211ee44e0a8885741c5b51c0e",
+  "functionalSha": "771bf7884d629f8c3e40b4934857151e2cb4c603",
+  "manifestDigest": "sha256:db5b53bf76704db450fbf7bbc77892538dfe3f214e03694fc69613ff851bb017",
+  "validationUnitId": "sha256:8ce25908325b78b86166e1f5415343acde6f571e032a893ec495807c8b468c34",
+  "profiles": [
+    "backend",
+    "docs"
+  ],
+  "requiredChecks": [
+    "backend-build",
+    "docs-structure"
+  ],
+  "attestedRequiredChecks": [
+    "backend-build",
+    "docs-structure"
+  ],
+  "materializedHeads": [
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "a10254fe6803cae33267521bbd661b9359fcbe0b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "sha": "771bf7884d629f8c3e40b4934857151e2cb4c603"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "sha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
+    },
+    {
+      "repo": "MiApp.Models",
+      "sha": "673f1303713e4e5af1d7863bd018ae65d64b4110"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "363fa02822a0175834afcb2ffc904e9adc51cf26"
+    },
+    {
+      "repo": "MiApp.Services",
+      "sha": "2eb60193d7578c28ddceb8c57148ca3154d9744c"
+    }
+  ],
+  "postSnapshotAllowlist": [
+    "Docs/**",
+    "docs/**",
+    "openspec/**/validation-evidence.json",
+    "openspec/**/architecture-review.json",
+    "openspec/**/operationalSnapshot.json",
+    "openspec/**/flow-metrics.json",
+    "openspec/**/orchestration-state.json",
+    "openspec/**/sync.md",
+    "openspec/changes/archive/**",
+    "openspec/specs/*/spec.md (archive sync only)"
+  ],
+  "changedPaths": [
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/.openspec.yaml",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/architecture-review.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/delivery-closeout.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/design.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/flow-metrics.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/operationalSnapshot.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/orchestration-state.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/proposal.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/specs/jira-scrum-246/spec.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/sync.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/tasks.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json",
+    "openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/orchestration-state.json",
+    "openspec/specs/jira-scrum-246/spec.md"
+  ],
+  "postSnapshotChangedPaths": [
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/.openspec.yaml",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/architecture-review.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/delivery-closeout.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/design.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/flow-metrics.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/operationalSnapshot.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/orchestration-state.json",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/proposal.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/specs/jira-scrum-246/spec.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/sync.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/tasks.md",
+    "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json",
+    "openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/orchestration-state.json",
+    "openspec/specs/jira-scrum-246/spec.md"
+  ],
+  "archiveEvidence": true,
+  "requiresHeavyValidation": false,
+  "reusedRemoteAttestation": true,
+  "attestationRunId": "44417578908"
+}
