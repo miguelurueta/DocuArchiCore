@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "scope": "SCRUM-246 additive optional email attachments; original W01-W10 backlog preserved",
-  "published": false,
+  "published": true,
   "cabinetStorageModified": false,
   "deferredByUser": [
     "Business document selection, associations and send authorization until their architecture is defined"
@@ -276,7 +276,7 @@
   "commitSha": "575b33ece4cc2705f9e956273a31bfcdac3009d1",
   "findings": [],
   "requiredE2E": false,
-  "publicationApproval": false,
+  "publicationApproval": true,
   "reviewBasis": "Inspected email controller, implementation contracts and existing error assertions; all 81 inventoried source files structurally validated by compiled documentation tests. After merging current upstream mains, actual MySQL regression passed 284, failed 0, skipped 2 external tests. Review covers email scope; remote CI and merges remain pending. CI exposed a source-location assumption in the documentation test; corrected only its workspace resolution to honor the existing satellite root. Canonical impact matrix and dependency plan normalized.",
   "satelliteImplementationCommits": {
     "DocuArchiCore": "771bf7884d629f8c3e40b4934857151e2cb4c603",
@@ -289,7 +289,7 @@
   },
   "implementationScope": "Email only; business document adapters deferred; deployment gates pending",
   "draftBranchesPublished": true,
-  "officialPublishCompleted": false,
+  "officialPublishCompleted": true,
   "immutableRemoteReconstruction": {
     "status": "passed",
     "kind": "local_regression_of_actual_remote_commits",
@@ -356,7 +356,8 @@
         "repo": "MiApp.Services",
         "sha": "c09666c1a831725d4463cf20783f9886cdc21784"
       }
-    ]
+    ],
+    "historicalRecord": true
   },
   "reviewedWorkspace": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore",
   "scopeOfApproval": "Prepared published commits only; unrelated main working-tree changes are outside this review.",
@@ -370,7 +371,7 @@
     "commitSha": "8ebb49da109e060da1b3c654cb3e57ccde8d492d"
   },
   "candidateLocalComposition": {
-    "functionalCoreCommitSha": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+    "functionalCoreCommitSha": "771bf7884d629f8c3e40b4934857151e2cb4c603",
     "runtimeFunctionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
     "repositories": [
       {
@@ -425,7 +426,7 @@
     },
     "approvalRequired": false,
     "remoteMaterializationRequired": false,
-    "ciApproved": false
+    "ciApproved": true
   },
   "currentRegressionReceipt": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
   "previousSecurityReview": {
@@ -460,5 +461,12 @@
     "configurationChangeCommitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2",
     "resolvedByCurrentReview": true,
     "historicalRecord": true
+  },
+  "publicationCloseout": {
+    "implementationPRsMerged": 6,
+    "immutableAttestationRunId": "44417578908",
+    "headValidationRunId": "44421263060",
+    "archiveAndJira": "pending_remote_archive_verification",
+    "scope": "Existing reviewed Email implementation; no application code changed by archive."
   }
 }
