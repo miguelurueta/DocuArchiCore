@@ -6,7 +6,7 @@
     "flowRunId":  "faeb3cf533b24f0396fbccba30ccd9dc",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-29T22:17:36.5344656Z",
-    "updatedAtUtc":  "2026-11-18T23:25:02.0754692Z",
+    "updatedAtUtc":  "2026-11-18T23:29:54.8188184Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -29,11 +29,11 @@
                                          "dependencySha":  "MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
                                          "lastCheckedAtUtc":  "2026-11-18T23:24:57.1737941Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "02cce8433e41915e0649b8ffe5260bfa1005a4d0",
-                                    "mergedAtUtc":  "2026-11-18T23:24:59.7040023Z"
+                                    "mergedAtUtc":  "2026-11-18T23:24:59Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
@@ -71,16 +71,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/756",
                                  "number":  756,
-                                 "state":  "ci_pending"
+                                 "state":  "ci_failed"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "44420585657",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "failed",
                                          "dependencySha":  "DocuArchi.Api=02cce8433e41915e0649b8ffe5260bfa1005a4d0;MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f;MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-18T23:29:54.8188184Z",
                                          "errorCode":  "",
-                                         "nextAction":  "New PR-head CI started after all dependency merges; await actual required checks.",
+                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks.",
                                          "automaticPushRevalidation":  {
                                                                            "runId":  44420585657,
                                                                            "headSha":  "40a4c15c485934a18cf55cf7aff2d91be4be8a56",
@@ -131,7 +131,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "ci_pending",
+                      "status":  "ci_failed",
                       "localCheckout":  {
                                             "repo":  "DocuArchiCore",
                                             "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
