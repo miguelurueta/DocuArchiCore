@@ -1,5 +1,5 @@
 {
-  "status": "pending",
+  "status": "passed",
   "scope": "SCRUM-246 additive optional email attachments; original W01-W10 backlog preserved",
   "published": false,
   "cabinetStorageModified": false,
@@ -11,23 +11,23 @@
   "apiErrorReview": {
     "scope": "existing_api_errors",
     "reason": "Existing dispatch API attachment errors; preserved published company contract; actual Production HTTP regression on prepared implementation commits.",
-    "status": "pending",
+    "status": "passed",
     "requirements": [
       {
         "id": "ERR-01",
         "status": "passed",
         "explanation": "Public Code and UserMessage deserialize through the shared AppError contract; functional message and HTTP status checked for seven Production error scenarios.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Controllers\\Email\\Despacho\\ControladorCorreo.cs",
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
           "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -37,16 +37,16 @@
         "status": "passed",
         "explanation": "Serialized Stage, Operation and TechnicalDetail asserted; known timeout/access/scanner causes produce controlled TechnicalCode; unknown causes omit TechnicalCode.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\EmailFailureDiagnostics.cs",
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
           "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -56,16 +56,16 @@
         "status": "passed",
         "explanation": "Failed repository results propagate TimeoutException through service to HTTP without throwing; missing cause stays unknown; secondary rollback failure count remains separate from primary timeout.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\EmailFailureDiagnostics.cs",
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
           "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -75,16 +75,16 @@
         "status": "passed",
         "explanation": "Controlled projection never copies arbitrary exception text. HTTP/log assertions reject password canary, SQL, absolute path and long raw prefix; no unsafe text is truncated into a public diagnostic.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\EmailFailureDiagnostics.cs",
+          "path": "../MiApp.Services/Service/Email/EmailFailureDiagnostics.cs",
           "sha256": "a7edf8a5a56ee774678e49e549e35595022a8b2fb4ada8e4ace43f9639b230f7"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -94,16 +94,16 @@
         "status": "passed",
         "explanation": "Response requestId is nonempty and observed in controller logs. Reviewed controller emits stage, operation, errorCode, metaStatus, durationMs and resolved usuarioId.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Controllers\\Email\\Despacho\\ControladorCorreo.cs",
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
           "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -113,16 +113,16 @@
         "status": "passed",
         "explanation": "Real loopback Kestrel host explicitly uses Production; assertions inspect actual HTTP JSON and status without developer error pages.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Controllers\\Email\\Despacho\\ControladorCorreo.cs",
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
           "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -132,16 +132,16 @@
         "status": "passed",
         "explanation": "Existing route and AppResponses/AppError consumer deserialization retained; exact message, Code and 403/500/503 statuses checked. Adjuntos remains optional; no frontend Console behavior claimed.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Controllers\\Email\\Despacho\\ControladorCorreo.cs",
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
           "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -151,16 +151,16 @@
         "status": "passed",
         "explanation": "Twelve attachment/HTTP tests pass, including seven HTTP scenarios; tests cover known/unknown causes, failed results, rollback, sanitization and correlation. Tests are not a commit-bound publication approval.",
         "code": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Controllers\\Email\\Despacho\\ControladorCorreo.cs",
+          "path": "../DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs",
           "sha256": "f76be9104c998ca7ea1ba5fb809404aae2c74dfbc38934e84e4d4d2b2035e901"
         },
         "test": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\tests\\EmailRepository.Tests\\EmailAttachmentDispatchTests.cs",
-          "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "c972322ed7551412dce01e5cee45be4a9ff24bc7afb0c2331688910253e9651b"
         },
         "result": {
-          "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-246-worker-procesamiento-asincrono\\Evidencias\\reconstruction-remote\\email-mysql.trx",
-          "sha256": "bad39c6fa656ee25794531b0ff3f51af9b6ee33fafe4d8c2c2b7d18f5d932f88"
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+          "sha256": "e1f312a323f7c359898bca29e585e64ed1ed8074890b84bccd29fc4c1af5c54c"
         },
         "testCommand": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin \"C:\\Users\\Melissa Urueta\\AppData\\Local\\Temp\\email-mysql-8.0.45\\mysql-8.0.45-winx64\\bin\"",
         "testOutcome": "passed"
@@ -271,21 +271,21 @@
   "issueKey": "SCRUM-246",
   "skill": "backend-architecture-review",
   "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
-  "reviewedAtUtc": "2026-11-17T00:22:07.267975+00:00",
+  "reviewedAtUtc": "2026-11-18T22:45:28.619442+00:00",
   "reviewedBy": "Codex",
-  "commitSha": "8ebb49da109e060da1b3c654cb3e57ccde8d492d",
+  "commitSha": "411dbf3bbb1a7dc9c2f6e57c59b529211e9c733a",
   "findings": [],
   "requiredE2E": false,
   "publicationApproval": false,
-  "reviewBasis": "Seven immutable official-remote commits reconstructed; locked restore, Release solution and operations-tool builds, 263 Email tests, compiled documentation and 28 Node tests passed. Remote CI remains blocked by billing.",
+  "reviewBasis": "Inspected email controller, implementation contracts and existing error assertions; all 81 inventoried source files structurally validated by compiled documentation tests. After merging current upstream mains, actual MySQL regression passed 284, failed 0, skipped 2 external tests. Review covers email scope; remote CI and merges remain pending.",
   "satelliteImplementationCommits": {
+    "DocuArchiCore": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+    "DocuArchi.Api": "a10254fe6803cae33267521bbd661b9359fcbe0b",
     "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-    "MiApp.Models": "0696016bd27684da079e222bcd71c411d64d0665",
     "MiApp.DTOs": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-    "MiApp.Repository": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-    "MiApp.Services": "c09666c1a831725d4463cf20783f9886cdc21784",
-    "DocuArchi.Api": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
-    "DocuArchiCore": "2e47280236091387108a0033bb4f203011f51e4f"
+    "MiApp.Models": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+    "MiApp.Repository": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+    "MiApp.Services": "2eb60193d7578c28ddceb8c57148ca3154d9744c"
   },
   "implementationScope": "Email only; business document adapters deferred; deployment gates pending",
   "draftBranchesPublished": true,
@@ -365,7 +365,70 @@
     "status": "passed",
     "scope": "Published immutable snapshot before local API security commit"
   },
-  "pendingSecurityChange": {
+  "approvedCompositionBeforeLocalContinuation": {
+    "status": "pending",
+    "commitSha": "8ebb49da109e060da1b3c654cb3e57ccde8d492d"
+  },
+  "candidateLocalComposition": {
+    "functionalCoreCommitSha": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+    "runtimeFunctionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
+    "repositories": [
+      {
+        "name": "DocuArchiCore",
+        "commitSha": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+        "freshRemoteHeadSha": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "DocuArchi.Api",
+        "commitSha": "a10254fe6803cae33267521bbd661b9359fcbe0b",
+        "freshRemoteHeadSha": "a10254fe6803cae33267521bbd661b9359fcbe0b",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "commitSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "freshRemoteHeadSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.DTOs",
+        "commitSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "freshRemoteHeadSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Models",
+        "commitSha": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+        "freshRemoteHeadSha": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Repository",
+        "commitSha": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+        "freshRemoteHeadSha": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Services",
+        "commitSha": "2eb60193d7578c28ddceb8c57148ca3154d9744c",
+        "freshRemoteHeadSha": "2eb60193d7578c28ddceb8c57148ca3154d9744c",
+        "sameAsFreshRemoteHead": true
+      }
+    ],
+    "documentationValidation": {
+      "preparedDotnetPassed": 28,
+      "preparedNodePassed": 37,
+      "mainArchitectureDotnetPassed": 10,
+      "sourceBinding": "prepared_satellite_commits",
+      "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json"
+    },
+    "approvalRequired": false,
+    "remoteMaterializationRequired": false,
+    "ciApproved": false
+  },
+  "currentRegressionReceipt": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/publication-246/mysql-regression-receipt.json",
+  "previousSecurityReview": {
     "reason": "Local sanitation and backend-exclusive database credential rotation verified. Security commit remains local; integration manifest, historical findings and coordinated remote cutover remain pending before publication.",
     "additionalLocalChange": {
       "scope": "Explicit WF-to-DA routing, sender reconciliation and local operational readiness",
@@ -394,75 +457,8 @@
         }
       ]
     },
-    "configurationChangeCommitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2"
-  },
-  "approvedCompositionBeforeLocalContinuation": {
-    "status": "pending",
-    "commitSha": "8ebb49da109e060da1b3c654cb3e57ccde8d492d"
-  },
-  "candidateLocalComposition": {
-    "functionalCoreCommitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
-    "runtimeFunctionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
-    "repositories": [
-      {
-        "name": "MiApp.Models",
-        "commitSha": "0696016bd27684da079e222bcd71c411d64d0665",
-        "branch": "scrum-246-preparacion-validada",
-        "freshRemoteHeadSha": "0696016bd27684da079e222bcd71c411d64d0665",
-        "sameAsFreshRemoteHead": true
-      },
-      {
-        "name": "MiApp.DTOs",
-        "commitSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-        "branch": "scrum-246-preparacion-validada",
-        "freshRemoteHeadSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-        "sameAsFreshRemoteHead": true
-      },
-      {
-        "name": "MiApp.Repository",
-        "commitSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-        "branch": "scrum-246-preparacion-validada",
-        "freshRemoteHeadSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-        "sameAsFreshRemoteHead": true
-      },
-      {
-        "name": "MiApp.Services",
-        "commitSha": "4022911d8dae56b7ffa621f5efb0b35f0e3ceeab",
-        "branch": "scrum-246-centralizacion-da-wf",
-        "freshRemoteHeadSha": "c09666c1a831725d4463cf20783f9886cdc21784",
-        "sameAsFreshRemoteHead": false
-      },
-      {
-        "name": "DocuArchi.Api",
-        "commitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2",
-        "branch": "scrum-246-saneamiento-configuracion",
-        "freshRemoteHeadSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
-        "sameAsFreshRemoteHead": false
-      },
-      {
-        "name": "DocuArchiCore.Abstractions",
-        "commitSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-        "branch": "scrum-246-preparacion-validada",
-        "freshRemoteHeadSha": null,
-        "sameAsFreshRemoteHead": null
-      },
-      {
-        "name": "DocuArchiCore",
-        "commitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
-        "branch": "scrum-246-integracion-da-wf-segura",
-        "freshRemoteHeadSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
-        "sameAsFreshRemoteHead": false
-      }
-    ],
-    "documentationValidation": {
-      "preparedDotnetPassed": 28,
-      "preparedNodePassed": 37,
-      "mainArchitectureDotnetPassed": 10,
-      "sourceBinding": "prepared_satellite_commits",
-      "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json"
-    },
-    "approvalRequired": true,
-    "remoteMaterializationRequired": true,
-    "ciApproved": false
+    "configurationChangeCommitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2",
+    "resolvedByCurrentReview": true,
+    "historicalRecord": true
   }
 }
