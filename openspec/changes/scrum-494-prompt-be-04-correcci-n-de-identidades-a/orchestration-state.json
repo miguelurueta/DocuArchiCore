@@ -6,7 +6,7 @@
     "flowRunId":  "8ede57efff2c489c81e2170319869f68",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-17T19:56:28.5950363Z",
-    "updatedAtUtc":  "2026-11-18T04:04:04.9267585Z",
+    "updatedAtUtc":  "2026-11-18T04:05:21.5589202Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -31,7 +31,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: blocked; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -65,7 +65,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Repository: blocked; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -190,7 +190,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
+                                         "nextAction":  "Wait for: MiApp.Repository: blocked"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -212,7 +212,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/229",
                                  "number":  229,
-                                 "state":  "pr_created"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -220,8 +220,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: ci_pending"
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -229,7 +229,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "blocked"
                   },
                   {
                       "name":  "MiApp.Models",
@@ -252,11 +252,11 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-11-18T04:03:55.4016206Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "d654f0686def2662c614d72cdbed4b17fa208bd4",
-                                    "mergedAtUtc":  "2026-11-18T04:03:58.1837705Z"
+                                    "mergedAtUtc":  "2026-11-18T04:03:57Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
