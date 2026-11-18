@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "verified_final_delivery",
+  "verifiedAtUtc": "2026-11-18T04:54:31.158Z",
+  "build": {
+    "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+    "exitCode": 0
+  },
+  "repositories": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "6be42a67090f19dd28a3a59777efe0758c117038",
+      "branch": "main",
+      "digest": "f658e193b6de6db96b30db2f4a7de93309b34080959108d68df6189ce8d016ee"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "branch": "main",
+      "digest": "efc0cdac65c06d0daa89ea1863fe7f48c5dfcfbba5b9854bad7ab9f3718bc979"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "digest": "e718c4525b3059f3d80a9c02a7ba683293c823aaa5af61c89b6a1271c7eca065"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "branch": "main",
+      "digest": "535a784fc0165e4d0691b71ae024930d75e4352de6b5aa9619c2ab1e63686465"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "branch": "main",
+      "digest": "b480536cf9fe1ceb64dcb3c74cb49558309a7c7d3d01ba3313e1d7d41b0d99f8"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "branch": "main",
+      "digest": "94ba6c720c9abd234c4ab8cf28d363928186bc7e30427bf04e92c240c6d0a625"
+    }
+  ],
+  "privateReceiptSha256": "2ee7e513e8179a417dc10f30a8ae854e199cc6e0f5db5b1d32f30de10bbdebb6",
+  "limits": "Recibo observado tras archivo/Jira y antes de la publicación documental de estos comprobantes; la entrega se verifica de nuevo después de ella."
+}

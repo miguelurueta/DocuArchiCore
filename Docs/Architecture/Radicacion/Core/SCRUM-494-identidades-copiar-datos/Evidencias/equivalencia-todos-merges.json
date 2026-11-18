@@ -1,0 +1,66 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "all_five_merge_trees_identical_to_reviewed_heads",
+  "comparisons": [
+    {
+      "repo": "miguelurueta/MiApp.Models",
+      "reviewedSha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "mergedSha": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/MiApp.Repository",
+      "reviewedSha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "mergedSha": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/MiApp.Services",
+      "reviewedSha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "mergedSha": "611480a0606506c9b33188ed65490e3d095a5611",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "reviewedSha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "mergedSha": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/DocuArchiCore",
+      "reviewedSha": "edf1beba8ea32b4f704cc901e7c8fb9b8a84853a",
+      "mergedSha": "a262ee2db33786476ab4a1fccf0d6953051b4eb3",
+      "changedFiles": 0
+    }
+  ],
+  "coordinatorFunctionalContinuity": {
+    "testedFunctionalSha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+    "observedHead": "edf1beba8ea32b4f704cc901e7c8fb9b8a84853a",
+    "metadataOnlyChanges": [
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/01-Resumen.md",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/05-Pruebas.md",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/07-Pruebas.md",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/aceptacion-e2e.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/comando-validacion-documental.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/correlacion-fixture-minimo.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/e2e-http-real-fixture-minimo.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/equivalencia-primeros-merges.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/intentos-fixture-minimo.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/limpieza-fixture-minimo.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/revision-arquitectonica-final.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/validacion-documental-local.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/validacion-legibilidad.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/validacion-manifiesto-local.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/vigencia-fuentes-final.json",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Plan-E2E.md",
+      "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Plan-Fixture-Minimo.md",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/architecture-review.json",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/build-manifest.json",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/implementation-snapshots.json",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/orchestration-state.json",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/sync.md",
+      "openspec/changes/scrum-494-prompt-be-04-correcci-n-de-identidades-a/tasks.md"
+    ],
+    "functionalDrift": false
+  }
+}
