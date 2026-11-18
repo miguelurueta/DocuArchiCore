@@ -6,7 +6,7 @@
     "flowRunId":  "8ede57efff2c489c81e2170319869f68",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-17T19:56:28.5950363Z",
-    "updatedAtUtc":  "2026-11-18T04:31:00.7690035Z",
+    "updatedAtUtc":  "2026-11-18T04:44:10.2263156Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -56,24 +56,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/782",
                                  "number":  782,
-                                 "state":  "blocked"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "",
-                                         "conclusion":  "pending",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "errorCode":  "",
+                                         "nextAction":  ""
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "a262ee2db33786476ab4a1fccf0d6953051b4eb3",
+                                    "mergedAtUtc":  "2026-11-18T04:43:23Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "merged"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
