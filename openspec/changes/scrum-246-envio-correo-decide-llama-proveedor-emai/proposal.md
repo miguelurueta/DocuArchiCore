@@ -37,3 +37,7 @@ La selección de documentos definitivos, su asociación por trámite y la polít
 
 Esta integración futura no impide entregar ni probar el motor común. Sí es condición para habilitar adjuntos de un trámite concreto: sin adaptador autorizado se mantiene la denegación existente; no se envían archivos por asumir que su existencia o visualización equivale a permiso. Los correos sin adjuntos conservan su recorrido. Completar esa conexión puede requerir código además de configuración; no se promete resolver una arquitectura aún indefinida con una sola bandera.
 - Contexto regenerado: openspec/context/multi-repo-context.md. Normas: openspec/context/OPSXJ_BACKEND_RULES.md y Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md, con aplicabilidad y conflictos resueltos en design.md.
+
+## Centralización DA/WF autorizada — 2026-11-17
+
+El usuario aprueba centralizar Email en DA para ambos módulos. WF conserva sus datos y el alias de su sesión; solo la persistencia Email se enruta al alias configurado cuando WF está en la lista explícita de orígenes permitidos. No se duplican tablas Email en WF ni se activan consumidores contra correos heredados por inferencia.

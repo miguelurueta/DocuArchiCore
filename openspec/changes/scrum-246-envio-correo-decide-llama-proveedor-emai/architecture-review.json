@@ -1,5 +1,5 @@
 {
-  "status": "passed",
+  "status": "pending",
   "scope": "SCRUM-246 additive optional email attachments; original W01-W10 backlog preserved",
   "published": false,
   "cabinetStorageModified": false,
@@ -11,7 +11,7 @@
   "apiErrorReview": {
     "scope": "existing_api_errors",
     "reason": "Existing dispatch API attachment errors; preserved published company contract; actual Production HTTP regression on prepared implementation commits.",
-    "status": "passed",
+    "status": "pending",
     "requirements": [
       {
         "id": "ERR-01",
@@ -184,7 +184,8 @@
       "passed": 261,
       "failed": 0,
       "skipped": 2
-    }
+    },
+    "previousCompositionStatus": "passed"
   },
   "activationDependencies": [
     "Per-process authorized document adapters and identity mapping",
@@ -356,5 +357,66 @@
         "sha": "c09666c1a831725d4463cf20783f9886cdc21784"
       }
     ]
+  },
+  "approvedCompositionBeforeLocalContinuation": {
+    "status": "passed",
+    "commitSha": "8ebb49da109e060da1b3c654cb3e57ccde8d492d"
+  },
+  "candidateLocalComposition": {
+    "functionalCoreCommitSha": "566a39f02b7886a446144122cc7365d2da729cf9",
+    "repositories": [
+      {
+        "name": "MiApp.Models",
+        "commitSha": "0696016bd27684da079e222bcd71c411d64d0665",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "0696016bd27684da079e222bcd71c411d64d0665",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.DTOs",
+        "commitSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Repository",
+        "commitSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Services",
+        "commitSha": "4022911d8dae56b7ffa621f5efb0b35f0e3ceeab",
+        "branch": "scrum-246-centralizacion-da-wf",
+        "freshRemoteHeadSha": "c09666c1a831725d4463cf20783f9886cdc21784",
+        "sameAsFreshRemoteHead": false
+      },
+      {
+        "name": "DocuArchi.Api",
+        "commitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2",
+        "branch": "scrum-246-saneamiento-configuracion",
+        "freshRemoteHeadSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+        "sameAsFreshRemoteHead": false
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "commitSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": null,
+        "sameAsFreshRemoteHead": null
+      },
+      {
+        "name": "DocuArchiCore",
+        "commitSha": "566a39f02b7886a446144122cc7365d2da729cf9",
+        "branch": "scrum-246-integracion-da-wf-segura",
+        "freshRemoteHeadSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
+        "sameAsFreshRemoteHead": false
+      }
+    ],
+    "approvalRequired": true,
+    "remoteMaterializationRequired": true,
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/38-Composicion-Local-Entrega-DA-WF.md"
   }
 }

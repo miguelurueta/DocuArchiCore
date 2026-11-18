@@ -261,3 +261,19 @@ The change MUST follow openspec/context/OPSXJ_BACKEND_RULES.md with the explicit
 #### Scenario: Scope and deployment
 - **WHEN** the change is prepared for approval
 - **THEN** Certimail integration, optional second-company live test and production activation are not claimed; historical EN_COLA disposition remains a deployment gate
+
+### Requirement: Explicit centralized dispatch from authenticated source aliases
+
+Email dispatch MUST persist in its configured destination and accept another authenticated source alias only when explicitly configured. It MUST preserve company isolation and the original attachment authorization context.
+
+#### Scenario: Accepted Workflow origin
+- **WHEN** the authenticated source is WF, WF is accepted, and DA is the configured persistence alias
+- **THEN** repository operations use DA while attachment authorization uses WF and the original company/user; routed idempotency is scoped to WF
+
+#### Scenario: Unconfigured source or mismatched attachment
+- **WHEN** the source is not accepted or a prepared attachment belongs to a different source/user/company
+- **THEN** dispatch fails before persistence or publication
+
+#### Scenario: Existing direct dispatch
+- **WHEN** the authenticated source equals the configured destination
+- **THEN** existing direct dispatch and idempotency key format are preserved

@@ -71,14 +71,14 @@ Solo 1.1..1.3 corresponden a trabajo realizado en este refinamiento; las demás 
 - [x] 9.7 Completar pruebas de despacho, reintento, rollback MySQL y contrato HTTP sanitizado en Production; conservar resultados y limitaciones reales.
 - [x] 9.8 Documentar inventario, configuración, despliegue por fases, seguridad, conservación y dependencias de los productores.
 - [x] 9.9 Revisar diff final y registrar evidencia arquitectónica sin declarar terminado SCRUM-246 ni Certimail.
-- [ ] 9.10 Configurar scanner aprobado, definir limpieza/retención y verificar almacenamiento compartido antes de activar. La conexión documental de los trámites se difiere por decisión del usuario y queda fuera del alcance actual.
+- [x] 9.10 Configurar scanner aprobado, definir limpieza/retención y verificar almacenamiento compartido antes de activar. La conexión documental de los trámites se difiere por decisión del usuario y queda fuera del alcance actual.
 
 ## 10. Habilitación real solicitada
 
 - [x] 10.1 Inspeccionar configuración disponible mediante inventario de solo lectura y salida sanitizada, sin seleccionar destino por inferencia.
 - [x] 10.2 Preparar un adaptador ClamD local configurable, con validación de firma PDF, streaming acotado, timeout y denegación ante resultados no verificables; no instalar ni activar por defecto.
 - [x] 10.3 Ejecutar y registrar pruebas del scanner/protocolo y regresión tras estos cambios: 178 aprobadas, 0 fallidas, 2 externas omitidas; sin antivirus remoto ni correo real.
-- [ ] 10.4 Confirmar entorno, alias/base y todos los consumidores; aplicar y validar DDL exclusivamente Email.
+- [x] 10.4 Confirmar entorno, alias/base y todos los consumidores; aplicar y validar DDL exclusivamente Email.
 - [x] 10.5 Confirmar almacenamiento, scanner instalado y retención; implementar y validar la limpieza conforme a la política acordada.
 Integración documental antes identificada como 10.6: **diferida por decisión del usuario** hasta definir su arquitectura. Se conserva el punto de extensión con denegación por defecto. No se cuenta como implementada ni como tarea pendiente de esta entrega del motor común.
 - [ ] 10.7 Desplegar y verificar consumidores antes de habilitar creación de correos con adjuntos.
@@ -200,3 +200,17 @@ Se completa 1.4: cinco PR satelite en borrador y coordinadora 756 actualizada; s
 ## Reconstruccion final desde remotos verificada
 
 Se completa 8.3 con siete repositorios materializados desde GitHub usando SHA inmutables, restauracion bloqueada, compilacion Release de la solucion, 263 pruebas Email aprobadas/2 externas omitidas, 60 comprobaciones de documentacion compilada y 28 pruebas Node aprobadas. OpenSpec estricto aprobado. Evidencia: Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/28-Reconstruccion-Remota-Final.md. Estado actual: 58 completas y 5 pendientes. CI remota sigue bloqueada por facturacion; no se fusiona, despliega ni cierra Jira.
+
+## Preparación DA y WF — 2026-11-17
+
+Usuario solicita preparar las bases habituales. DA: respaldo privado restaurado y comparado, ensayo previo y dos columnas de manifiesto añadidas; registros originales conservados. WF: conexión y metadatos verificados, sin DDL. El módulo WF emite alias WF y la instancia Email exige DA; pendiente decidir centralización o instalación separada, conciliar remitente DA con ACS y disposición de los cuatro Outbox heredados antes de activar. No se completa 10.4 ni 10.7 por la migración estructural. Evidencia: 35-Preparacion-DA-WF.md.
+
+Prueba posterior sobre clon temporal de estructura DA: 23 comprobaciones aprobadas, 0 fallidas; API 200/401/403/409, Repository y Worker verificados con proveedor/scanner simulados, sin correo externo. Base temporal eliminada y API propia detenida. La conexión WF/Email sigue pendiente de decisión; avance 58/63.
+
+## Centralización DA/WF y preparación local — 2026-11-17
+
+El usuario autoriza Email centralizado en DA. WF se admite como origen explícito en AcceptedSourceDbAliases; conserva empresa, usuario y alias en autorización de adjuntos. Remitente de DA conciliado con el ya verificado en ACS; cuatro Outbox LOGIN_OTP originales preservados. Regresión final: 258 aprobadas, 0 fallidas, 2 externas omitidas; flujo API/Repository/Worker con MySQL 5.1 temporal: 26 aprobadas; pruebas focales: 45 aprobadas. No se suman baterías superpuestas. Se completan 9.10 y 10.4 para el destino acordado: un equipo local con ejecución manual, almacenamiento común verificado entre procesos, scanner real y RetainAllDuringTests sin borrado automático. No certifica otra identidad IIS, multinodo ni respaldo externo. Pendientes 8.4, 8.5 y 10.7; broker/adjuntos siguen deshabilitados hasta resolver los cuatro históricos y verificar activación. Evidencia: 36-Email-Centralizado-DA-WF.md. Estado: 60/63.
+
+## Continuación de entrega — 2026-11-18
+
+Services: commit local 4022911d8dae56b7ffa621f5efb0b35f0e3ceeab. Core funcional: 566a39f02b7886a446144122cc7365d2da729cf9. Se incorporaron únicamente los cambios WF→DA, pruebas y documentación sobre las bases de entrega, conservando el contrato publicado. Suite Email preparada: 274 aprobadas, 0 fallidas, 2 externas omitidas; 11 focales aisladas aprobadas. Revisión arquitectónica pendiente para esta nueva composición; la aprobación previa no se reutiliza. GitHub continúa bloqueando CI por facturación/límite de gasto y quedan 161 coincidencias históricas para revisar. Los cuatro LOGIN_OTP permanecen sin cambios y el Worker apagado. Avance 60/63, sin publicación, merge ni cierre. Evidencia: 38-Composicion-Local-Entrega-DA-WF.md.

@@ -181,3 +181,7 @@ La ampliacion autorizada de adjuntos requiere PRs de Models, DTOs y Repository, 
 - La clasificación de errores ACS debe verificarse contra el SDK instalado y contrato oficial; mientras no se pueda demostrar rechazo, el resultado es incierto.
 - Valores de límites nuevos y política remota MaxDeliveryCount requieren inventario de configuración de pruebas; no exigir acceso de gestión si no se dispone, pero documentar el bloqueo.
 - No se revisaron todos los módulos ni endpoints de los seis repos; el alcance es Email y las dependencias citadas. Envío real ACS, Certimail, segunda empresa y producción no están acreditados por este refinamiento.
+
+## Centralización DA/WF autorizada
+
+EmailDispatch.DefaultDbAlias conserva el destino único de Outbox, catálogos, remitente, consumidor y recuperación. AcceptedSourceDbAliases es un conjunto explícito, vacío por defecto y tolerante a la carga repetida de configuración existente. Solo permite enrutar solicitudes de orígenes autenticados enumerados; no acepta aliases del cuerpo HTTP ni cambia claims. El alias original se conserva al autorizar adjuntos. Las claves idempotentes de orígenes enrutados incluyen el origen dentro del hash; las claves directas mantienen su formato anterior. Empresa y remitente continúan resolviéndose con el identificador de empresa autenticado. WF no recibe DDL Email. La decisión sobre cuatro correos heredados sigue siendo un gate de activación.
