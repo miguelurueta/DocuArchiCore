@@ -98,6 +98,6 @@ Docs494 = `Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos`
 
 - [x] 7.1 [M] Fijar la unidad inmutable de siete repositorios. Área/archivos: `build-manifest.json e implementation-snapshots.json`. Origen: D-12, RQ-13. Verificación: snapshotKind functional_commit, commits compatibles y fuentes realmente revisadas.
 
-- [ ] 7.2 [M] Publicar implementación y verificar CI por dependencias. Área/archivos: `opsxj:orchestrate:publish SCRUM-494 -NonInteractive`. Origen: D-12, RQ-12, RQ-13. Verificación: PRs de diff real y gates actuales; sin PRs vacíos <!-- opsxj:post-publish -->.
+- [x] 7.2 [M] Publicar implementación y verificar CI por dependencias. Área/archivos: `opsxj:orchestrate:publish SCRUM-494 -NonInteractive`. Origen: D-12, RQ-12, RQ-13. Verificación: PRs de diff real y gates actuales; sin PRs vacíos <!-- opsxj:post-publish -->.
 
-- [ ] 7.3 [M] Cerrar merges, entrega, archivo, Jira y privacidad. Área/archivos: `opsxj:orchestrate:archive y recibo final de siete repos`. Origen: D-12, RQ-11, RQ-12, RQ-13. Verificación: CI y archivo remoto verificados, Jira final y repos privados después de ventana autorizada <!-- opsxj:post-publish -->.
+- [x] 7.3 [M] Cerrar merges, entrega, archivo, Jira y privacidad. Área/archivos: `opsxj:orchestrate:archive y recibo final de siete repos`. Origen: D-12, RQ-11, RQ-12, RQ-13. Verificación: CI y archivo remoto verificados, Jira final y repos privados después de ventana autorizada <!-- opsxj:post-publish -->.

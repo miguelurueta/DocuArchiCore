@@ -1,0 +1,13 @@
+{
+  "issueKey": "SCRUM-494",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum494-guard.ps1",
+  "exitCode": 0,
+  "status": "WARN",
+  "summary": {
+    "violations": 763,
+    "baselineHits": 0,
+    "warnings": 763
+  },
+  "privateReportSha256": "64c63311ba30af7548a7833258808f2b3504242816bda036e4813d7df3fc3c24",
+  "limits": "Guard completo no bloqueante; no publica el detalle privado del análisis ni lo confunde con certificación de comportamiento."
+}

@@ -1,0 +1,120 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "implementation_archive_delivery_and_jira_verified",
+  "observedAtUtc": "2026-11-18T04:57:10.606984+00:00",
+  "implementationComparisons": [
+    {
+      "repo": "miguelurueta/MiApp.Models",
+      "reviewedSha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "mergedSha": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/MiApp.Repository",
+      "reviewedSha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "mergedSha": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/MiApp.Services",
+      "reviewedSha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "mergedSha": "611480a0606506c9b33188ed65490e3d095a5611",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/DocuArchi.Api",
+      "reviewedSha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "mergedSha": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+      "changedFiles": 0
+    },
+    {
+      "repo": "miguelurueta/DocuArchiCore",
+      "reviewedSha": "edf1beba8ea32b4f704cc901e7c8fb9b8a84853a",
+      "mergedSha": "a262ee2db33786476ab4a1fccf0d6953051b4eb3",
+      "changedFiles": 0
+    }
+  ],
+  "implementationCoreCI": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44237876721/job/134582812800",
+      "name": "CI flow summary",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44237876721/job/134582745617",
+      "name": "Immutable validation gate",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44237876721/job/134580627257",
+      "name": "Validate immutable unit / Validate immutable multi-repo unit",
+      "state": "SUCCESS"
+    },
+    {
+      "bucket": "skipping",
+      "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44237876721/job/134580629165",
+      "name": "Validate submitted documentation without heavy build",
+      "state": "SKIPPED"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44237876721/job/134580442998",
+      "name": "Detect immutable validation plan",
+      "state": "SUCCESS"
+    }
+  ],
+  "archive": {
+    "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/783",
+    "mergeSha": "6be42a67090f19dd28a3a59777efe0758c117038",
+    "checks": [
+      {
+        "bucket": "pass",
+        "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44240274643/job/134586361009",
+        "name": "CI flow summary",
+        "state": "SUCCESS"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44240274643/job/134586253473",
+        "name": "Immutable validation gate",
+        "state": "SUCCESS"
+      },
+      {
+        "bucket": "skipping",
+        "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44240274643/job/134586255706",
+        "name": "Validate immutable unit",
+        "state": "SKIPPED"
+      },
+      {
+        "bucket": "skipping",
+        "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44240274643/job/134586255738",
+        "name": "Validate submitted documentation without heavy build",
+        "state": "SKIPPED"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44240274643/job/134586188513",
+        "name": "Detect immutable validation plan",
+        "state": "SUCCESS"
+      }
+    ],
+    "remoteVerified": true,
+    "path": "openspec/changes/archive/2026-11-17-scrum-494-prompt-be-04-correcci-n-de-identidades-a"
+  },
+  "jiraState": "Finalizado",
+  "jiraConfirmationLogSha256": "09924e8e85a8925e131119f123ff28c642ac9ab313339ef0ef0e56ce3f4ba01c",
+  "tasksComplete": 41,
+  "tasksTotal": 41,
+  "controlledTestsPassed": 163,
+  "realHttpChecksPassed": 24,
+  "ownedFixtureRowsRemaining": 0,
+  "consumerBridgePassed": 10,
+  "visualBrowserE2E": false,
+  "reactChanged": false,
+  "privacyEvidence": "privacidad-cierre.json",
+  "localDeliveryEvidence": "entrega-final-siete-repositorios.json",
+  "terminalTaskTiming": "Las dos tareas terminales se marcaron sólo después de verificar archivo remoto, entrega final, Jira y siete repositorios privados. El commit de archivo conserva correctamente el snapshot anterior a esas acciones."
+}
