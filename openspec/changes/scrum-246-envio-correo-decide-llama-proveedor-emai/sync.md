@@ -41,3 +41,16 @@ Los jobs de CI fueron rechazados antes de ejecutar pasos por facturacion o limit
 ## Reconstruccion desde GitHub completada
 
 Siete repositorios reconstruidos desde SHA remotos: 2e47280236091387108a0033bb4f203011f51e4f como snapshot funcional del coordinador. Manifiesto y validation-plan.json versionados; regresion completa local aprobada, sin mas envios reales. Tarea 8.3 completa: 58/63. Las cinco restantes mantienen gates de CI, publicacion, cierre y despliegue. La evidencia HTTP previa corresponde al entorno principal; la herramienta ahora compila tambien desde el conjunto reconstruido.
+
+## Impact Matrix
+
+| Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
+|---|---|---|---|---|---|---|---|
+| DocuArchi.Api | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/DocuArchi.Api/pull/263 | pending | in_review |
+| DocuArchiCore | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/DocuArchiCore/pull/756 | pending | in_review |
+| DocuArchiCore.Abstractions | yes | traceability_only | Reviewed Email delivery | done | n/a | pending | in_review |
+| DocuArchiCore.Web | no | traceability_only | Reviewed Email delivery | done | n/a | pending | not_required |
+| MiApp.DTOs | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/MiApp.DTOs/pull/205 | pending | in_review |
+| MiApp.Services | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/MiApp.Services/pull/337 | pending | in_review |
+| MiApp.Repository | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/MiApp.Repository/pull/227 | pending | in_review |
+| MiApp.Models | yes | implementation_required | Reviewed Email delivery | done | https://github.com/miguelurueta/MiApp.Models/pull/144 | pending | in_review |

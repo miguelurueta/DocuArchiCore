@@ -49,13 +49,14 @@ public sealed class Scrum246DocumentationDiagramsContractTests
         get { var p = new DirectoryInfo(AppContext.BaseDirectory); while (p is not null && !File.Exists(Path.Combine(p.FullName, "DocuArchiCore.csproj"))) p = p.Parent; return p!.FullName; }
     }
     private static string Docs => Path.Combine(Root, "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono");
+    private static string SatelliteRoot => Environment.GetEnvironmentVariable("SCRUM244_SATELLITE_ROOT") ?? Path.GetFullPath(Path.Combine(Root, ".."));
     public sealed record Symbol(string Owner, string Repo, string File, string Kind, string Signature);
     private static Symbol[] Current()
     {
         var result = new List<Symbol>();
         foreach (var source in Sources)
         {
-            var path = Path.GetFullPath(Path.Combine(Root, "..", source.Repo, source.File));
+            var path = Path.GetFullPath(Path.Combine(SatelliteRoot, source.Repo, source.File));
             var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path));
             Assert.Contains(tree.GetRoot().DescendantNodes().OfType<TypeDeclarationSyntax>(), t => t.Identifier.ValueText == source.Type.Name
                 && string.Join(".", t.Ancestors().OfType<BaseNamespaceDeclarationSyntax>().Reverse().Select(n => n.Name.ToString())) == source.Type.Namespace);
