@@ -8,14 +8,14 @@ Historical evidence remains in Git and Docs/Email/Despacho/Core/SCRUM-246-worker
 
 | Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/263 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchiCore/pull/756 | pending | ci_failed |
-| DocuArchiCore.Abstractions | yes | traceability_only | Reviewed Email backend delivery; cabinet excluded | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/263 | done | archived |
+| DocuArchiCore | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchiCore/pull/756 | done | archived |
+| DocuArchiCore.Abstractions | yes | traceability_only | Reviewed Email backend delivery; cabinet excluded | pending | n/a | done | archived |
 | DocuArchiCore.Web | no | traceability_only | Reviewed Email backend delivery; cabinet excluded | pending | n/a | pending | not_required |
-| MiApp.DTOs | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.DTOs/pull/205 | pending | merged |
-| MiApp.Services | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Services/pull/337 | pending | merged |
-| MiApp.Repository | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Repository/pull/227 | pending | merged |
-| MiApp.Models | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Models/pull/144 | pending | merged |
+| MiApp.DTOs | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.DTOs/pull/205 | done | archived |
+| MiApp.Services | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Services/pull/337 | done | archived |
+| MiApp.Repository | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Repository/pull/227 | done | archived |
+| MiApp.Models | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.Models/pull/144 | done | archived |
 
 ## Verified implementation
 
