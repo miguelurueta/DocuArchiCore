@@ -19,7 +19,7 @@ Use this template at the start of each Jira ticket (`SCRUM-494`) to decide exact
 | MiApp.DTOs | yes | traceability_only | contratos públicos existentes inspeccionados sin cambios | pending | n/a | pending | tracked |
 | MiApp.Services | yes | implementation_required | preparación compatible, validación y errores de copia | pending | n/a | pending | planned |
 | MiApp.Repository | yes | implementation_required | resolución, proyección semántica y diagnóstico de lectura | pending | n/a | pending | planned |
-| MiApp.Models | yes | implementation_required | contexto interno aditivo de referencias y origen | pending | n/a | pending | planned |
+| MiApp.Models | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Models/pull/146 | pending | in_review |
 
 ## Operating Rule
 
