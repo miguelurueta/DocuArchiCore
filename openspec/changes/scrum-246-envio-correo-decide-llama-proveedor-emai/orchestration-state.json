@@ -1,538 +1,528 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-246",
-    "changeName":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-    "phase":  "publishing",
-    "flowRunId":  "faeb3cf533b24f0396fbccba30ccd9dc",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-10-29T22:17:36.5344656Z",
-    "updatedAtUtc":  "2026-11-18T23:20:29.1094896Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Services"
-                                    ],
-                      "branch":  "scrum-246-preparacion-validada",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/263",
-                                 "number":  263,
-                                 "state":  "ci_pending"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "44413469785",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "ci_pending",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchi.Api",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchi.Api",
-                                            "head":  "42441993d8b61d10247dcd931e74092076520647",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
-                                               "verifiedRemoteBase":  "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
-                                               "implementationPublished":  true
-                                           },
-                      "publishedImplementationSha":  "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
-                      "immutableReconstructedSha":  "eb971b2058e4fa2ed3ce80fc9a80371162b10e56"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository",
-                                        "MiApp.Services",
-                                        "DocuArchi.Api"
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/756",
-                                 "number":  756,
-                                 "state":  "waiting_dependencies"
-                             },
-                      "validation":  {
-                                         "mode":  "full_reconstruct",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: ci_pending"
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "waiting_dependencies",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchiCore",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
-                                            "head":  "06b329b66b90508682cbb760443b1f75446759a7",
-                                            "branch":  "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "2e47280236091387108a0033bb4f203011f51e4f",
-                                               "verifiedRemoteBase":  "52f0cd2d0a08eb87e670db94519615dd69a85a00",
-                                               "implementationPublished":  true,
-                                               "latestPublishedHead":  "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c"
-                                           },
-                      "publishedImplementationSha":  "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
-                      "immutableReconstructedSha":  "2e47280236091387108a0033bb4f203011f51e4f"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked",
-                      "localCheckout":  {
-                                            "repo":  "DocuArchiCore.Abstractions",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore.Abstractions",
-                                            "head":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  false
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore.Abstractions",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                                               "verifiedRemoteBase":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                                               "implementationPublished":  false
-                                           },
-                      "immutableReconstructedSha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "traceability_only",
-                      "reason":  "Sin cambios frontend",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-envio-correo-decide-llama-proveedor-emai",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "not_required"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-preparacion-validada",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/205",
-                                 "number":  205,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "43977695910",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-18T23:04:42.0579240Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "410c232fc4b94e7b28655554e220a6aa59cdd91d",
-                                    "mergedAtUtc":  "2026-11-18T23:04:44Z"
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.DTOs",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.DTOs",
-                                            "head":  "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.DTOs",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-                                               "verifiedRemoteBase":  "e954ae77480ea308e302566c3bd25538b05ec545",
-                                               "implementationPublished":  true
-                                           },
-                      "publishedImplementationSha":  "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-                      "immutableReconstructedSha":  "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs",
-                                        "MiApp.Repository"
-                                    ],
-                      "branch":  "scrum-246-preparacion-validada",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/337",
-                                 "number":  337,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "44413455930",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f",
-                                         "lastCheckedAtUtc":  "2026-11-18T23:20:20.5498498Z",
-                                         "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
-                                     },
-                      "merge":  {
-                                    "sha":  "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
-                                    "mergedAtUtc":  "2026-11-18T23:20:23.2204404Z"
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Services",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Services",
-                                            "head":  "bc98950867998efef44a154c6de5595f5ce24bc6",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "c09666c1a831725d4463cf20783f9886cdc21784",
-                                               "verifiedRemoteBase":  "3b70ef63743511849507620b300676066b0f8674",
-                                               "implementationPublished":  true
-                                           },
-                      "publishedImplementationSha":  "c09666c1a831725d4463cf20783f9886cdc21784",
-                      "immutableReconstructedSha":  "c09666c1a831725d4463cf20783f9886cdc21784"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-                                        "MiApp.Models",
-                                        "MiApp.DTOs"
-                                    ],
-                      "branch":  "scrum-246-preparacion-validada",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/227",
-                                 "number":  227,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "44413441077",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac",
-                                         "lastCheckedAtUtc":  "2026-11-18T23:12:34.2666582Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "2fddae54bc57599fb1bd140330d825df548f201f",
-                                    "mergedAtUtc":  "2026-11-18T23:12:36Z"
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Repository",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Repository",
-                                            "head":  "496ea91962cbe629c120d041d9d2a4d7dce17266",
-                                            "branch":  "scrum-242-despacho-correo",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Repository",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-                                               "verifiedRemoteBase":  "d12d0220b9139942f86d31cd7808ca7ff63031b2",
-                                               "implementationPublished":  true
-                                           },
-                      "publishedImplementationSha":  "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-                      "immutableReconstructedSha":  "0c5070a364c5dcfcb1b1f8947a011a96ff62848f"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "Ampliacion autorizada de adjuntos Email; gabinete excluido",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-246-preparacion-validada",
-                      "pr":  {
-                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/144",
-                                 "number":  144,
-                                 "state":  "merged"
-                             },
-                      "validation":  {
-                                         "mode":  "repo_build",
-                                         "runId":  "44413338500",
-                                         "conclusion":  "success",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "2026-11-18T23:04:45.4637471Z",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "67bd181880fcd6bb373d590d72907d28a9a38bac",
-                                    "mergedAtUtc":  "2026-11-18T23:04:47Z"
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "merged",
-                      "localCheckout":  {
-                                            "repo":  "MiApp.Models",
-                                            "path":  "C:\\imagenesda\\GestorDocumental\\MiApp.Models",
-                                            "head":  "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
-                                            "branch":  "main",
-                                            "workingTreeDirty":  true
-                                        },
-                      "preparedCheckout":  {
-                                               "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Models",
-                                               "branch":  "scrum-246-preparacion-validada",
-                                               "implementationCommit":  "0696016bd27684da079e222bcd71c411d64d0665",
-                                               "verifiedRemoteBase":  "2838739c1c157aeee1bc553374308406cbf1190c",
-                                               "implementationPublished":  true
-                                           },
-                      "publishedImplementationSha":  "0696016bd27684da079e222bcd71c411d64d0665",
-                      "immutableReconstructedSha":  "0696016bd27684da079e222bcd71c411d64d0665"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-10-29T22:17:36.3646359Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                },
-    "localAttachmentEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
-    "localValidationEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
-    "immutableRemoteReconstruction":  {
-                                          "status":  "passed",
-                                          "functionalSha":  "2e47280236091387108a0033bb4f203011f51e4f",
-                                          "manifestDigest":  "sha256:5b6d50702f00c08513aa2f9ac571899edf673d5add317e287f29bed90507dcb7",
-                                          "validationUnitId":  "sha256:01ac03ef552a6210bb6e9a4d6245dda90abb74a281b10c5115bd409e465ea6c4",
-                                          "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/summary.json",
-                                          "remoteCiApproved":  false
-                                      },
-    "secretHygiene":  {
-                          "status":  "local_validation_passed_remote_cutover_pending",
-                          "securityBranch":  "scrum-246-saneamiento-configuracion",
-                          "remoteChanged":  false,
-                          "publicExposureGatePassed":  false,
-                          "sharedDatabaseRotationPending":  false,
-                          "historicalFindingsReviewPending":  true,
-                          "forcePushPerformed":  false,
-                          "backendExclusiveConfirmedByUser":  true,
-                          "backendCredentialRotationVerified":  true,
-                          "preexistingMissingSchemaAlias":  "WFR",
-                          "configurationChangeCommitSha":  "3518804d76e181da03aaa0a2452e2dd0190a46e2"
-                      },
-    "databaseReadiness":  {
-                              "userRequestedDaAndWfPreparation":  true,
-                              "daManifestMigrationApplied":  true,
-                              "daExistingEmailRowsPreserved":  true,
-                              "wfSchemaModified":  false,
-                              "wfEmailIntegrationDecisionPending":  false,
-                              "sourceAcsSenderReconciliationPending":  false,
-                              "inheritedDaOutboxRequiresDisposition":  0,
-                              "consumersActivated":  false,
-                              "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/36-Email-Centralizado-DA-WF.md",
-                              "nativeFixtureChecksPassed":  23,
-                              "nativeFixtureChecksFailed":  0,
-                              "nativeApiAndFixtureStopped":  true,
-                              "wfAcceptedAsSource":  true,
-                              "daSchemaValidated":  true,
-                              "consumerDeploymentPending":  false,
-                              "scannerVerifiedForDaProfile":  true,
-                              "localSingleHostStorageVerified":  true,
-                              "completedTasks":  [
-                                                     "9.10",
-                                                     "10.4"
-                                                 ],
-                              "legacyCancellationAuthorized":  true,
-                              "legacyCancellationVerified":  true,
-                              "legacyOutboxRowsCancelled":  4,
-                              "manualWorkerDeploymentVerified":  true,
-                              "manualWorkerProfile":  "EmailDaManual",
-                              "workerCurrentlyRunning":  false,
-                              "manualProfileCommonAttachmentsEnabled":  true,
-                              "businessDocumentSourceConnected":  false,
-                              "workerEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md"
-                          },
-    "localDeliveryCandidate":  {
-                                   "status":  "local_candidate_not_remote_materialized",
-                                   "functionalCoreCommitSha":  "7740d721e81920d3fe4dcf90f036fb14849f8d40",
-                                   "repositories":  [
-                                                        {
-                                                            "name":  "MiApp.Models",
-                                                            "commitSha":  "0696016bd27684da079e222bcd71c411d64d0665",
-                                                            "branch":  "scrum-246-preparacion-validada",
-                                                            "freshRemoteHeadSha":  "0696016bd27684da079e222bcd71c411d64d0665",
-                                                            "sameAsFreshRemoteHead":  true
-                                                        },
-                                                        {
-                                                            "name":  "MiApp.DTOs",
-                                                            "commitSha":  "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-                                                            "branch":  "scrum-246-preparacion-validada",
-                                                            "freshRemoteHeadSha":  "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
-                                                            "sameAsFreshRemoteHead":  true
-                                                        },
-                                                        {
-                                                            "name":  "MiApp.Repository",
-                                                            "commitSha":  "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-                                                            "branch":  "scrum-246-preparacion-validada",
-                                                            "freshRemoteHeadSha":  "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
-                                                            "sameAsFreshRemoteHead":  true
-                                                        },
-                                                        {
-                                                            "name":  "MiApp.Services",
-                                                            "commitSha":  "4022911d8dae56b7ffa621f5efb0b35f0e3ceeab",
-                                                            "branch":  "scrum-246-centralizacion-da-wf",
-                                                            "freshRemoteHeadSha":  "c09666c1a831725d4463cf20783f9886cdc21784",
-                                                            "sameAsFreshRemoteHead":  false
-                                                        },
-                                                        {
-                                                            "name":  "DocuArchi.Api",
-                                                            "commitSha":  "3518804d76e181da03aaa0a2452e2dd0190a46e2",
-                                                            "branch":  "scrum-246-saneamiento-configuracion",
-                                                            "freshRemoteHeadSha":  "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
-                                                            "sameAsFreshRemoteHead":  false
-                                                        },
-                                                        {
-                                                            "name":  "DocuArchiCore.Abstractions",
-                                                            "commitSha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                                                            "branch":  "scrum-246-preparacion-validada",
-                                                            "freshRemoteHeadSha":  null,
-                                                            "sameAsFreshRemoteHead":  null
-                                                        },
-                                                        {
-                                                            "name":  "DocuArchiCore",
-                                                            "commitSha":  "7740d721e81920d3fe4dcf90f036fb14849f8d40",
-                                                            "branch":  "scrum-246-integracion-da-wf-segura",
-                                                            "freshRemoteHeadSha":  "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
-                                                            "sameAsFreshRemoteHead":  false
-                                                        }
-                                                    ],
-                                   "remoteChanged":  false,
-                                   "ciApproved":  false,
-                                   "architectureApproved":  false,
-                                   "legacyDispositionPending":  false,
-                                   "legacyRowsModified":  true,
-                                   "workersActivated":  false,
-                                   "publishedManifestUnchanged":  true,
-                                   "readOnlyRemoteAuditAtUtc":  "2026-11-18T22:03:07.865281+00:00",
-                                   "preparedWorktreesClean":  true,
-                                   "subsequentOperationalEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/39-Cancelacion-OTP-Heredados.md",
-                                   "manualActivationVerified":  true,
-                                   "workerCurrentlyRunning":  false,
-                                   "manualProfile":  "EmailDaManual",
-                                   "operationalEvidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md",
-                                   "workerActivationVerified":  true,
-                                   "deploymentScope":  "main_working_backend_local_manual_only",
-                                   "immutableDeliveryApprovalPending":  true,
-                                   "previousMetadataCoreCommitSha":  "5f740d4f18041f20f62fb42cee419f5b86ff10f5",
-                                   "metadataCoreCommitSha":  "aeac76cff7f824b12d472301c6bd0ed15a92c4a9",
-                                   "runtimeFunctionalCoreCommitSha":  "5232dc678797c5ba81f3ed455291495f1fabf942",
-                                   "documentationCoreCommitSha":  "7740d721e81920d3fe4dcf90f036fb14849f8d40",
-                                   "documentationValidation":  {
-                                                                   "preparedDotnetPassed":  28,
-                                                                   "preparedNodePassed":  37,
-                                                                   "mainArchitectureDotnetPassed":  10,
-                                                                   "sourceBinding":  "prepared_satellite_commits",
-                                                                   "evidence":  "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json"
-                                                               },
-                                   "latestCiAttempt":  3,
-                                   "ciBlocker":  "github_billing_before_steps"
-                               }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-246",
+  "changeName": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+  "phase": "publishing",
+  "flowRunId": "faeb3cf533b24f0396fbccba30ccd9dc",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-10-29T22:17:36.5344656Z",
+  "updatedAtUtc": "2026-11-18T23:20:29.1094896Z",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [
+        "MiApp.Services"
+      ],
+      "branch": "scrum-246-preparacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/263",
+        "number": 263,
+        "state": "ci_pending"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413469785",
+        "conclusion": "pending",
+        "dependencySha": "MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "CI was restarted for the newly merged dependency SHA."
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "ci_pending",
+      "localCheckout": {
+        "repo": "DocuArchi.Api",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchi.Api",
+        "head": "42441993d8b61d10247dcd931e74092076520647",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+        "verifiedRemoteBase": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+      "immutableReconstructedSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository",
+        "MiApp.Services",
+        "DocuArchi.Api"
+      ],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/756",
+        "number": 756,
+        "state": "waiting_dependencies"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": "Wait for: DocuArchi.Api: ci_pending"
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "waiting_dependencies",
+      "localCheckout": {
+        "repo": "DocuArchiCore",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
+        "head": "06b329b66b90508682cbb760443b1f75446759a7",
+        "branch": "scrum-245-mensaje-envio-a-cola-servicio-email-serv",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "2e47280236091387108a0033bb4f203011f51e4f",
+        "verifiedRemoteBase": "52f0cd2d0a08eb87e670db94519615dd69a85a00",
+        "implementationPublished": true,
+        "latestPublishedHead": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c"
+      },
+      "publishedImplementationSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
+      "immutableReconstructedSha": "2e47280236091387108a0033bb4f203011f51e4f"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked",
+      "localCheckout": {
+        "repo": "DocuArchiCore.Abstractions",
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore.Abstractions",
+        "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "branch": "main",
+        "workingTreeDirty": false
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore.Abstractions",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "verifiedRemoteBase": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "implementationPublished": false
+      },
+      "immutableReconstructedSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "traceability_only",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [],
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "not_required"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [],
+      "branch": "scrum-246-preparacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/205",
+        "number": 205,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "43977695910",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-18T23:04:42.0579240Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+        "mergedAtUtc": "2026-11-18T23:04:44Z"
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "merged",
+      "localCheckout": {
+        "repo": "MiApp.DTOs",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.DTOs",
+        "head": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
+        "branch": "main",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.DTOs",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "verifiedRemoteBase": "e954ae77480ea308e302566c3bd25538b05ec545",
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+      "immutableReconstructedSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs",
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-246-preparacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/337",
+        "number": 337,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413455930",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f",
+        "lastCheckedAtUtc": "2026-11-18T23:20:20.5498498Z",
+        "errorCode": "",
+        "nextAction": "PR is ready to merge."
+      },
+      "merge": {
+        "sha": "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+        "mergedAtUtc": "2026-11-18T23:20:23.2204404Z"
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "merged",
+      "localCheckout": {
+        "repo": "MiApp.Services",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Services",
+        "head": "bc98950867998efef44a154c6de5595f5ce24bc6",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "c09666c1a831725d4463cf20783f9886cdc21784",
+        "verifiedRemoteBase": "3b70ef63743511849507620b300676066b0f8674",
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "c09666c1a831725d4463cf20783f9886cdc21784",
+      "immutableReconstructedSha": "c09666c1a831725d4463cf20783f9886cdc21784"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [
+        "MiApp.Models",
+        "MiApp.DTOs"
+      ],
+      "branch": "scrum-246-preparacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/227",
+        "number": 227,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413441077",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac",
+        "lastCheckedAtUtc": "2026-11-18T23:12:34.2666582Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "2fddae54bc57599fb1bd140330d825df548f201f",
+        "mergedAtUtc": "2026-11-18T23:12:36Z"
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "merged",
+      "localCheckout": {
+        "repo": "MiApp.Repository",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Repository",
+        "head": "496ea91962cbe629c120d041d9d2a4d7dce17266",
+        "branch": "scrum-242-despacho-correo",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Repository",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "verifiedRemoteBase": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+      "immutableReconstructedSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Reviewed Email backend delivery; cabinet excluded",
+      "dependsOn": [],
+      "branch": "scrum-246-preparacion-validada",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/144",
+        "number": 144,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413338500",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-18T23:04:45.4637471Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "67bd181880fcd6bb373d590d72907d28a9a38bac",
+        "mergedAtUtc": "2026-11-18T23:04:47Z"
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "merged",
+      "localCheckout": {
+        "repo": "MiApp.Models",
+        "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Models",
+        "head": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
+        "branch": "main",
+        "workingTreeDirty": true
+      },
+      "preparedCheckout": {
+        "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Models",
+        "branch": "scrum-246-preparacion-validada",
+        "implementationCommit": "0696016bd27684da079e222bcd71c411d64d0665",
+        "verifiedRemoteBase": "2838739c1c157aeee1bc553374308406cbf1190c",
+        "implementationPublished": true
+      },
+      "publishedImplementationSha": "0696016bd27684da079e222bcd71c411d64d0665",
+      "immutableReconstructedSha": "0696016bd27684da079e222bcd71c411d64d0665"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-10-29T22:17:36.3646359Z",
+    "source": "opsxj:orchestrate:new",
+    "entries": []
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "localAttachmentEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
+  "localValidationEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
+  "immutableRemoteReconstruction": {
+    "status": "passed",
+    "functionalSha": "2e47280236091387108a0033bb4f203011f51e4f",
+    "manifestDigest": "sha256:5b6d50702f00c08513aa2f9ac571899edf673d5add317e287f29bed90507dcb7",
+    "validationUnitId": "sha256:01ac03ef552a6210bb6e9a4d6245dda90abb74a281b10c5115bd409e465ea6c4",
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/summary.json",
+    "remoteCiApproved": false
+  },
+  "secretHygiene": {
+    "status": "local_validation_passed_remote_cutover_pending",
+    "securityBranch": "scrum-246-saneamiento-configuracion",
+    "remoteChanged": false,
+    "publicExposureGatePassed": false,
+    "sharedDatabaseRotationPending": false,
+    "historicalFindingsReviewPending": true,
+    "forcePushPerformed": false,
+    "backendExclusiveConfirmedByUser": true,
+    "backendCredentialRotationVerified": true,
+    "preexistingMissingSchemaAlias": "WFR",
+    "configurationChangeCommitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2"
+  },
+  "databaseReadiness": {
+    "userRequestedDaAndWfPreparation": true,
+    "daManifestMigrationApplied": true,
+    "daExistingEmailRowsPreserved": true,
+    "wfSchemaModified": false,
+    "wfEmailIntegrationDecisionPending": false,
+    "sourceAcsSenderReconciliationPending": false,
+    "inheritedDaOutboxRequiresDisposition": 0,
+    "consumersActivated": false,
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/36-Email-Centralizado-DA-WF.md",
+    "nativeFixtureChecksPassed": 23,
+    "nativeFixtureChecksFailed": 0,
+    "nativeApiAndFixtureStopped": true,
+    "wfAcceptedAsSource": true,
+    "daSchemaValidated": true,
+    "consumerDeploymentPending": false,
+    "scannerVerifiedForDaProfile": true,
+    "localSingleHostStorageVerified": true,
+    "completedTasks": [
+      "9.10",
+      "10.4"
+    ],
+    "legacyCancellationAuthorized": true,
+    "legacyCancellationVerified": true,
+    "legacyOutboxRowsCancelled": 4,
+    "manualWorkerDeploymentVerified": true,
+    "manualWorkerProfile": "EmailDaManual",
+    "workerCurrentlyRunning": false,
+    "manualProfileCommonAttachmentsEnabled": true,
+    "businessDocumentSourceConnected": false,
+    "workerEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md"
+  },
+  "localDeliveryCandidate": {
+    "status": "local_candidate_not_remote_materialized",
+    "functionalCoreCommitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
+    "repositories": [
+      {
+        "name": "MiApp.Models",
+        "commitSha": "0696016bd27684da079e222bcd71c411d64d0665",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "0696016bd27684da079e222bcd71c411d64d0665",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.DTOs",
+        "commitSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Repository",
+        "commitSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f",
+        "sameAsFreshRemoteHead": true
+      },
+      {
+        "name": "MiApp.Services",
+        "commitSha": "4022911d8dae56b7ffa621f5efb0b35f0e3ceeab",
+        "branch": "scrum-246-centralizacion-da-wf",
+        "freshRemoteHeadSha": "c09666c1a831725d4463cf20783f9886cdc21784",
+        "sameAsFreshRemoteHead": false
+      },
+      {
+        "name": "DocuArchi.Api",
+        "commitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2",
+        "branch": "scrum-246-saneamiento-configuracion",
+        "freshRemoteHeadSha": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56",
+        "sameAsFreshRemoteHead": false
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "commitSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "branch": "scrum-246-preparacion-validada",
+        "freshRemoteHeadSha": null,
+        "sameAsFreshRemoteHead": null
+      },
+      {
+        "name": "DocuArchiCore",
+        "commitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
+        "branch": "scrum-246-integracion-da-wf-segura",
+        "freshRemoteHeadSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
+        "sameAsFreshRemoteHead": false
+      }
+    ],
+    "remoteChanged": false,
+    "ciApproved": false,
+    "architectureApproved": false,
+    "legacyDispositionPending": false,
+    "legacyRowsModified": true,
+    "workersActivated": false,
+    "publishedManifestUnchanged": true,
+    "readOnlyRemoteAuditAtUtc": "2026-11-18T22:03:07.865281+00:00",
+    "preparedWorktreesClean": true,
+    "subsequentOperationalEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/39-Cancelacion-OTP-Heredados.md",
+    "manualActivationVerified": true,
+    "workerCurrentlyRunning": false,
+    "manualProfile": "EmailDaManual",
+    "operationalEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md",
+    "workerActivationVerified": true,
+    "deploymentScope": "main_working_backend_local_manual_only",
+    "immutableDeliveryApprovalPending": true,
+    "previousMetadataCoreCommitSha": "5f740d4f18041f20f62fb42cee419f5b86ff10f5",
+    "metadataCoreCommitSha": "aeac76cff7f824b12d472301c6bd0ed15a92c4a9",
+    "runtimeFunctionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
+    "documentationCoreCommitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
+    "documentationValidation": {
+      "preparedDotnetPassed": 28,
+      "preparedNodePassed": 37,
+      "mainArchitectureDotnetPassed": 10,
+      "sourceBinding": "prepared_satellite_commits",
+      "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json"
+    },
+    "latestCiAttempt": 3,
+    "ciBlocker": "github_billing_before_steps"
+  }
 }
