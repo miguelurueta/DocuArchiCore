@@ -18,7 +18,15 @@ async function run({root,own,connection,client,baseUrl,auth,claims,report,check,
   if(result.status!==0){let code;try{code=JSON.parse(result.stderr.trim()).reason;}catch{}throw Error(/^[A-Z_]+$/.test(code||'')?code:'OWNED_FIXTURE_HELPER_FAILED');}
   const output=JSON.parse(result.stdout.replace(/^\uFEFF/,''));report.fixtureOperations??=[];report.fixtureOperations.push({operation,...output});save();return output;
  }
- function snapshot(label){const rows=shared.readBatch(connection,queries);fs.writeFileSync(path.join(own,'sql-'+label+'-private.json'),JSON.stringify(rows));return hash(rows);}
+ function snapshot(label){
+  check('read_only_snapshot_'+label,queries.every(q=>/^SELECT\s/i.test(q)&&!q.includes(';')));
+  // The full comparison is about 2 MB; the legacy wrapper limits stdout to 1 MB.
+  const result=cp.spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(__dirname,'scrum426ReadCatalog.ps1')],{input:JSON.stringify(queries),encoding:'utf8',windowsHide:true,maxBuffer:16*1024*1024,timeout:180000,env:{...process.env,SCRUM307_MYSQL_CONNECTION_STRING:connection}});
+  if(result.status!==0){
+   report.snapshotFailure={label,exitCode:result.status,errorCode:result.error?.code??null,helperFailure:(result.stderr||'').match(/SCRUM426_READ_ONLY_BATCH_FAILED query=\d+ type=[A-Za-z]+(?: phase=[A-Za-z]+)?/)?.[0]??null};save();throw Error('OWNED_SNAPSHOT_READ_FAILED');
+  }
+  const rows=JSON.parse(result.stdout).map(r=>r.rows);fs.writeFileSync(path.join(own,'sql-'+label+'-private.json'),JSON.stringify(rows));return hash(rows);
+ }
  async function preview(phase,mode,expectedSender){
   const body={RadicadoOrigen:plan.document.sequence,IdPlantillaOrigen:67,IdPlantillaDestino:67,TipoDestino:'entrante',Modo:mode,CamposDestinoActuales:{}};
   const response=await client.request({method:'POST',url:baseUrl+'/api/radicacion/consulta-previa/copiar-datos',data:body,headers:{Accept:'application/json',Authorization:'Bearer '+auth.token}});
