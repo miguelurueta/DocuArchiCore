@@ -732,3 +732,11 @@ Inventario vigente: 632 simbolos. Filas nuevas de adjuntos y Worker; contratos p
 | property | MiApp.Services | `Service/Email/IEmailProvider.cs` | `MiApp.Services.Service.Email.EmailProviderResult` | `PermanentFailure: bool; ` |
 | method | MiApp.Services | `Service/Email/AzureCommunicationServicesEmailProvider.cs` | `MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider` | `SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>` |
 | method | MiApp.Services | `Service/Email/AzureCommunicationServicesEmailProvider.cs` | `MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider` | `SendCoreAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>` |
+
+## Orígenes Email centralizados — SCRUM-246
+
+| Repositorio | Archivo | Propietario | Firma |
+|---|---|---|---|
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | AcceptedSourceDbAliases: HashSet<string>;  |
+
+WF se admite solo por configuración explícita; persiste en el destino común y conserva empresa y contexto de adjuntos originales.

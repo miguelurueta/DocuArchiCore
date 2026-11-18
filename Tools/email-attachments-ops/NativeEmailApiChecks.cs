@@ -17,7 +17,8 @@ internal static class NativeEmailApiChecks
 {
     public static async Task RunAsync(string root, string testConnection, string snapshots, string reference,
         IConfiguration configuration, IRepositorioCorreo repository, IProcesadorMensajeCorreo worker,
-        List<NativeEmailAttachmentChecks.Check> checks, Dictionary<string, object?> report, Func<Task<string>> prepareDifferent)
+        List<NativeEmailAttachmentChecks.Check> checks, Dictionary<string, object?> report, Func<Task<string>> prepareDifferent,
+        Func<Task<string>> prepareWorkflow)
     {
         var apiRoot = Path.GetFullPath(Path.Combine(root, "..", "DocuArchi.Api"));
         var dll = Path.Combine(apiRoot, "bin/Debug/net10.0/DocuArchi.Api.dll");
@@ -44,6 +45,8 @@ internal static class NativeEmailApiChecks
         start.Environment["Jwt__Key"] = key;
         start.Environment["Jwt__Issuer"] = issuer;
         start.Environment["Jwt__Audience"] = issuer;
+        start.Environment.Remove("DOCUARCHI_EMAIL_CONFIG_FILE");
+        start.Environment["PermissionTest__Secret"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
         start.Environment["DbEngine"] = "mysql";
         foreach (var alias in configuration.GetSection("ConnectionStrings").GetChildren().Select(c => c.Key).Where(k => k.StartsWith("mysqlconnection_", StringComparison.OrdinalIgnoreCase)))
             start.Environment["ConnectionStrings__" + alias] = testConnection;
@@ -51,6 +54,7 @@ internal static class NativeEmailApiChecks
         start.Environment["ConnectionStrings__OdbcServices"] = "";
         start.Environment["ConnectionStrings__OdbcServicesGestor"] = "";
         start.Environment["EmailDispatch__DefaultDbAlias"] = "native";
+        start.Environment["EmailDispatch__AcceptedSourceDbAliases__0"] = "WF";
         start.Environment["EmailDispatch__EnableDispatchService"] = "true";
         start.Environment["EmailDispatch__Broker__UseAzureServiceBus"] = "false";
         start.Environment["EmailDispatch__Broker__ConnectionString"] = "";
@@ -121,6 +125,29 @@ internal static class NativeEmailApiChecks
                 MessageId = first.data.MessageId, CorrelationId = first.data.CorrelationId, ProveedorEnvio = first.data.ProveedorEnvio }, 1, "native", default);
             Ensure(outcome.Confirmar, "HTTP_EMAIL_NOT_PROCESSED");
             checks.Add(new("owned_api_to_native_repository_and_worker", "passed"));
+
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token(key, issuer, sourceAlias: "WFR"));
+            using var unknownSource = await client.PostAsJsonAsync("/api/correo/enviar", Request(null, "-unconfigured-source"));
+            Ensure(unknownSource.StatusCode == HttpStatusCode.BadRequest, "UNCONFIGURED_SOURCE_WAS_ACCEPTED");
+            checks.Add(new("owned_api_unconfigured_source_rejected", "passed", "HTTP_400"));
+
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token(key, issuer, sourceAlias: "WF"));
+            using var crossSource = await client.PostAsJsonAsync("/api/correo/enviar", Request(reference, "-cross-source"));
+            Ensure(crossSource.StatusCode == HttpStatusCode.Forbidden, "CROSS_SOURCE_ATTACHMENT_WAS_ACCEPTED");
+            checks.Add(new("owned_api_cross_source_attachment_rejected", "passed", "HTTP_403"));
+
+            var workflowReference = await prepareWorkflow();
+            using var workflowRequest = await client.PostAsJsonAsync("/api/correo/enviar", Request(workflowReference, "-wf"));
+            Ensure(workflowRequest.StatusCode == HttpStatusCode.OK, "WORKFLOW_CENTRAL_DISPATCH_FAILED");
+            var workflowResult = await workflowRequest.Content.ReadFromJsonAsync<AppResponses<RespuestaEnvioCorreoDto>>();
+            Ensure(workflowResult?.success == true, "WORKFLOW_PERSISTENCE_NOT_CONFIRMED");
+            var workflowStored = await repository.ObtenerOutboxPorIdAsync(checked((int)workflowResult!.data.IdEmailOutbox), "native");
+            Ensure(workflowStored.success && workflowStored.data?.CantidadAdjuntos == 1, "WORKFLOW_MANIFEST_NOT_CENTRALIZED");
+            var workflowOutcome = await worker.ProcesarAsync(new EmailQueueMessageV1 { IdEmailOutbox = workflowResult.data.IdEmailOutbox,
+                MessageId = workflowResult.data.MessageId, CorrelationId = workflowResult.data.CorrelationId,
+                ProveedorEnvio = workflowResult.data.ProveedorEnvio }, 1, "native", default);
+            Ensure(workflowOutcome.Confirmar, "WORKFLOW_CENTRAL_WORKER_FAILED");
+            checks.Add(new("owned_api_workflow_to_central_repository_and_worker", "passed", "HTTP_200"));
         }
         finally
         {
@@ -128,17 +155,24 @@ internal static class NativeEmailApiChecks
             using var stopped = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             await process.WaitForExitAsync(stopped.Token);
             await Task.WhenAll(stdout, stderr);
+            var diagnostics = (await stdout) + (await stderr);
+            // Export only fixed diagnostic categories, never captured application output.
+            report["ownedApiDiagnosticCategories"] = new[] { "OptionsValidationException", "UnauthorizedAccessException",
+                "DirectoryNotFoundException", "AddressInUseException", "PermissionTest", "EmailAttachmentOptions",
+                "EmailQueueOptions", "DllNotFoundException", "FileNotFoundException" }
+                .Where(category => diagnostics.Contains(category, StringComparison.Ordinal)).ToArray();
+            report["ownedApiExitCode"] = process.ExitCode;
             report["ownedApiStopped"] = process.HasExited;
         }
     }
 
     private static void Ensure(bool condition, string code) { if (!condition) throw new InvalidOperationException(code); }
-    private static string Token(string key, string issuer, int user = 9)
+    private static string Token(string key, string issuer, int user = 9, string sourceAlias = "native")
     {
         static string Encode(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
         var header = Encode(Encoding.UTF8.GetBytes("{\"alg\":\"HS256\",\"typ\":\"JWT\"}"));
         var payload = Encode(JsonSerializer.SerializeToUtf8Bytes(new { iss = issuer, aud = issuer, sub = user.ToString(), uid = user.ToString(), usuarioid = user.ToString(),
-            emp = "2", defaulalias = "native", login = "synthetic-fixture", exp = DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds() }));
+            emp = "2", defaulalias = sourceAlias, login = "synthetic-fixture", exp = DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds() }));
         var message = header + "." + payload;
         return message + "." + Encode(HMACSHA256.HashData(Encoding.UTF8.GetBytes(key), Encoding.ASCII.GetBytes(message)));
     }

@@ -119,7 +119,7 @@ internal static class NativeEmailAttachmentChecks
                     [Q("ra_email_outbox_adjunto", a), Q("ra_email_outbox_adjunto", a)]);
                 Require(!failed.Success, "DUPLICATE_ORDER_NOT_REJECTED");
                 // Test-only inspection of the server-only cause; never serialize it or broaden the public contract.
-                var cause = failed.GetType().GetProperty("Cause", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(failed);
+                var cause = failed.GetType().GetProperty("Cause", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(failed);
                 Require(cause is DatabaseOperationDiagnosticException diagnostic
                     && diagnostic.Diagnostic.Operation == "insert-attachment"
                     && diagnostic.Diagnostic.Cause is MySqlException { Number: 1062 }, "FAILURE_WAS_NOT_ATTACHMENT_UNIQUE_CONSTRAINT");
@@ -220,7 +220,8 @@ internal static class NativeEmailAttachmentChecks
             await CaseAsync(checks, "isolated_api_http_to_native_database_and_worker", async () =>
                 await NativeEmailApiChecks.RunAsync(root.FullName, testSettings.ConnectionString, files, preparedRef,
                     configuration, repository, worker, checks, report,
-                    () => store.PrepareAsync(new("synthetic-original", "Different.pdf", "application/pdf"), context, default)));
+                    () => store.PrepareAsync(new("synthetic-original", "Different.pdf", "application/pdf"), context, default),
+                    () => store.PrepareAsync(new("synthetic-original", "Workflow.pdf", "application/pdf"), context with { DatabaseAlias = "WF" }, default)));
         }
         catch (Exception e) { checks.Add(new("native_fixture_execution", "failed", SafeCode(e))); }
         finally
@@ -254,7 +255,14 @@ internal static class NativeEmailAttachmentChecks
     private static async Task CaseAsync(List<Check> checks, string name, Func<Task> test)
     { try { await test(); checks.Add(new(name, "passed")); } catch (Exception e) { checks.Add(new(name, "failed", SafeCode(e))); } }
     private static void Require(bool condition, string code) { if (!condition) throw new InvalidOperationException(code); }
-    private static string SafeCode(Exception error) => error is MySqlException sql ? "MYSQL_" + sql.Number : "NATIVE_ASSERTION_OR_DEPENDENCY_FAILED";
+    private static string SafeCode(Exception error) => error switch
+    {
+        MySqlException sql => "MYSQL_" + sql.Number,
+        InvalidOperationException { Message: "API_START_NOT_CONFIRMED" } => "API_START_NOT_CONFIRMED",
+        InvalidOperationException { Message: "API_BUILD_REQUIRED" } => "API_BUILD_REQUIRED",
+        InvalidOperationException { Message: "FAILURE_WAS_NOT_ATTACHMENT_UNIQUE_CONSTRAINT" } => "FAILURE_WAS_NOT_ATTACHMENT_UNIQUE_CONSTRAINT",
+        _ => "NATIVE_ASSERTION_OR_DEPENDENCY_FAILED"
+    };
     private static string Identifier(string value) => Regex.IsMatch(value, "^[A-Za-z0-9_]+$") ? "`" + value + "`" : throw new ArgumentException();
     private static async Task ExecuteAsync(MySqlConnection db, string sql)
     { using var cmd = new MySqlCommand(sql, db) { CommandTimeout = 15 }; await cmd.ExecuteNonQueryAsync(); }

@@ -1,0 +1,49 @@
+{
+  "alias": "DA",
+  "emailsSent": 0,
+  "wfSchemaModified": false,
+  "sourceDmlIssued": false,
+  "stage": "completed",
+  "backupSha256": "b3916d5f1964921e3b173f883841b2706fded445bb256b384acb878e80756667",
+  "backedUpTables": [
+    "empresa_gestion_documental",
+    "ra_email_configuracion_empresa",
+    "ra_email_dlq",
+    "ra_email_estado",
+    "ra_email_estado_catalogo",
+    "ra_email_evidencia_certificada",
+    "ra_email_idempotencia",
+    "ra_email_outbox",
+    "ra_email_outbox_adjunto",
+    "ra_email_proceso",
+    "ra_email_proveedor",
+    "ra_email_tipo_envio",
+    "ra_email_webhook_evento"
+  ],
+  "backupRestoreVerified": true,
+  "migrationRehearsalPassed": true,
+  "sourceColumnsAdded": [
+    "cantidad_adjuntos",
+    "hash_manifiesto_adjuntos"
+  ],
+  "existingRowsPreserved": true,
+  "newManifestDefaultsVerified": true,
+  "sourceRowCounts": {
+    "empresa_gestion_documental": 1,
+    "ra_email_configuracion_empresa": 1,
+    "ra_email_dlq": 0,
+    "ra_email_estado": 4,
+    "ra_email_estado_catalogo": 10,
+    "ra_email_evidencia_certificada": 0,
+    "ra_email_idempotencia": 4,
+    "ra_email_outbox": 4,
+    "ra_email_outbox_adjunto": 0,
+    "ra_email_proceso": 8,
+    "ra_email_proveedor": 2,
+    "ra_email_tipo_envio": 2,
+    "ra_email_webhook_evento": 0
+  },
+  "passed": true,
+  "ownedFixtureRemoved": true,
+  "finishedAtUtc": "2026-11-17T20:06:04.4674211Z"
+}

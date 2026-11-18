@@ -6701,6 +6701,16 @@
       "name": "Classify",
       "signature": "Classify(cause: Exception?): ValueTuple<string?, string>",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailFailureDiagnostics::Classify`0(System.Exception):System.ValueTuple`2<System.String,System.String>"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailDispatchOptions|AcceptedSourceDbAliases",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailDispatchOptions.cs",
+      "type": "MiApp.Services.Service.Email.EmailDispatchOptions",
+      "kind": "property",
+      "name": "AcceptedSourceDbAliases",
+      "signature": "AcceptedSourceDbAliases: HashSet<string>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::AcceptedSourceDbAliases:System.Collections.Generic.HashSet`1<System.String>"
     }
   ],
   "diagrams": [

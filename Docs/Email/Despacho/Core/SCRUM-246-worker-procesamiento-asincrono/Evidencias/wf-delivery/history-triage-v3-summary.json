@@ -1,0 +1,24 @@
+{
+  "repositories": {
+    "DocuArchiCore": {
+      "verified_existing_git_commit_id": 93,
+      "structured_evidence_hash_or_operation_id": 93,
+      "explicit_synthetic_or_placeholder_control": 9,
+      "requires_manual_review": 160,
+      "symbolic_variable_or_member_expression": 39,
+      "comparison_or_lambda_operator_capture": 1,
+      "verified_csharp_default_value": 1
+    },
+    "MiApp.Services": {
+      "requires_manual_review": 1,
+      "verified_csharp_member_assignment": 1,
+      "symbolic_variable_or_member_expression": 5
+    }
+  },
+  "remainingManualReview": 161,
+  "rawValuesExported": false,
+  "remoteChanged": false,
+  "publicExposureApproved": false,
+  "classificationControlsPassed": 5,
+  "note": "Only exact unquoted C# assignments classified; quoted literals and remaining history still require review."
+}

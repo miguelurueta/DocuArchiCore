@@ -35,8 +35,8 @@ public sealed class EmailAttachmentDispatchTests
     private readonly RaEmailOutboxAdjunto metadata = new() { ReferenciaArchivo = new string('a', 32), NombreArchivo = "Respuesta.pdf",
         TipoContenido = "application/pdf", TamanoBytes = 3, HashSha256 = new string('b', 64), Orden = 1,
         RolAdjunto = "PRINCIPAL", CreatedBy = "9" };
-    private ServicioDespachoCorreo Service(bool enabled = true) => new(repo.Object, queue.Object, new IdempotencyKeyFactory(),
-        Options.Create(new EmailDispatchOptions { DefaultDbAlias = "db" }), NullLogger<ServicioDespachoCorreo>.Instance,
+    private ServicioDespachoCorreo Service(bool enabled = true, EmailDispatchOptions? dispatch = null) => new(repo.Object, queue.Object, new IdempotencyKeyFactory(),
+        Options.Create(dispatch ?? new EmailDispatchOptions { DefaultDbAlias = "db" }), NullLogger<ServicioDespachoCorreo>.Instance,
         recipientExistenceValidator: null, attachmentStore: store.Object, attachmentContext: context.Object,
         attachmentOptions: Options.Create(new EmailAttachmentOptions { Enabled = enabled }));
     private SolicitudEnvioCorreoDto Request() => new() { CodigoProceso = "TEST", EntidadNegocio = "document", IdEntidadNegocio = "123",
@@ -56,6 +56,29 @@ public sealed class EmailAttachmentDispatchTests
         context.Setup(c => c.Get(It.IsAny<SolicitudEnvioCorreoDto>(), "db", 2)).Returns(identity);
         store.Setup(s => s.DescribeAsync(reference, identity, It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => new PreparedEmailAttachment(reference, identity, metadata));
+    }
+
+    [Fact]
+    public async Task WorkflowAttachmentsKeepAuthenticatedSourceContextWhilePersistingCentrally()
+    {
+        Configure();
+        var workflow = identity with { DatabaseAlias = "WF" };
+        context.Setup(c => c.Get(It.IsAny<SolicitudEnvioCorreoDto>(), "WF", 2)).Returns(workflow);
+        store.Setup(s => s.DescribeAsync(reference, workflow, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new PreparedEmailAttachment(reference, workflow, metadata));
+        repo.Setup(r => r.ObtenerEnvioPorIdempotenciaAsync(It.IsAny<string>(), "db", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<RaEmailOutbox?> { success = true });
+        repo.Setup(r => r.RegistrarDespachoConAdjuntosAtomicoAsync(It.IsAny<RaEmailOutbox>(), It.IsAny<RaEmailIdempotencia>(),
+            It.IsAny<RaEmailEstado>(), It.IsAny<IReadOnlyList<RaEmailOutboxAdjunto>>(), "db", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<int> { success = true, data = 42 });
+        repo.Setup(r => r.ActualizarEstadoOutboxCondicionalAsync(It.IsAny<RaEmailOutbox>(), "EN_COLA", It.IsAny<int>(), "db", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<bool> { success = true, data = true });
+        queue.Setup(q => q.PublicarAsync(It.IsAny<EmailQueueMessageV1>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        var result = await Service(dispatch: new EmailDispatchOptions { DefaultDbAlias = "db", AcceptedSourceDbAliases = ["WF"] })
+            .SolicitarEnvioAsync(Request(), "WF", 2, CancellationToken.None);
+        Assert.True(result.success);
+        store.Verify(s => s.DescribeAsync(reference, workflow, It.IsAny<CancellationToken>()), Times.Once);
+        context.Verify(c => c.Get(It.IsAny<SolicitudEnvioCorreoDto>(), "db", 2), Times.Never);
     }
 
     [Fact]

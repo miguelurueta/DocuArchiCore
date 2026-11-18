@@ -11,8 +11,14 @@ sequenceDiagram
   participant store as IEmailAttachmentStore CODE
   participant provider as IEmailProvider CODE
   client->>dispatch: Solicitud existente [EXTERNAL]
-  dispatch-->>client: Respuesta HTTP de encolado [EXTERNAL]
+  Note over client,dispatch: Alias autenticado DA o WF autorizado con empresa original [CONCEPT]
+  dispatch->>repo: Catalogos y remitente en destino DA [CONCEPT]
+  opt Referencias de adjuntos
+    dispatch->>store: Autorizar con alias origen, empresa y usuario originales [CONCEPT]
+  end
+  dispatch->>repo: Persistir Outbox y adjuntos atomicamente en DA [CONCEPT]
   dispatch->>broker: Publicacion durable [EXTERNAL]
+  dispatch-->>client: Respuesta HTTP de encolado [EXTERNAL]
   broker->>consumer: Sobre y lock [EXTERNAL]
   consumer->>worker: ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>
   worker->>repo: Leer Outbox y adquirir CAS [CONCEPT]
