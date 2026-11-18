@@ -1,0 +1,207 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "pending",
+  "reviewedBy": null,
+  "reviewedAtUtc": null,
+  "commitSha": null,
+  "requiredE2E": true,
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "code": "IMPLEMENTATION_AND_RUNTIME_PENDING",
+      "message": "Refinamiento completo; código, pruebas y aceptación todavía no ejecutados."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "Nuevo POST /api/radicacion/radicados/autocomplete con contrato/errores propios; preservar contratos anteriores.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-02",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-03",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-04",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-05",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-06",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-07",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      },
+      {
+        "id": "ERR-08",
+        "status": "pending",
+        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-18T13:50:11.890813+00:00",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.BusquedaRadicadosRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+        "sourceHash": "3d08151e9b572205f1ff7e92e8e49d882bb2c77be6f1d314d37db205f87be73a",
+        "status": "passed",
+        "explanation": "Constructor de BusquedaRadicadosRepository: Implementación de lectura metadata/documentos con motor y fábrica existentes, acotada por plantilla.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "70a7ae19d6a8e8cadc5f2ae0302dcda49d623f535d2168ed95f458122578c86e",
+        "status": "passed",
+        "explanation": "Lee metadata y lote de límite más uno sobre la tabla/plantilla acreditada. Contrasta unicidad documental y referencias concordantes; usa conexión propia con motor existente sin BEGIN ni auditoría sensible. Conserva primaria/secundarias y observa cancelación entre lecturas. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.DelimitarTablaRadicados`0(:string,:string)",
+        "sourceHash": "63ea5a644dd2f0a84b8a13e9dce484eca1ccfcb241c5daeffb50cbe2d21f4fe2",
+        "status": "passed",
+        "explanation": "Delimita el nombre de tabla ya validado para el proveedor reconocido; nunca acepta un identificador del request. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConstruirPatronLiteralConsecutivo`0(:string)",
+        "sourceHash": "654a9f8aa4ad6cb81d6e6de7f6284dd65d6ab2e2d3d0531da067019b99912e1a",
+        "status": "passed",
+        "explanation": "Escapa ! antes de %, _, [ y agrega contiene. El patrón es parámetro, no texto SQL concatenado del cliente. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarLoteDocumentalAsync`1(:QueryOptions,:IDbConnection,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "862cbf38fe768858ffa303c2845f1feb0c381b0673accd984f0df590af9830f0",
+        "status": "passed",
+        "explanation": "Reutiliza GetAllBeginTransAsync con conexión propia y transacción nula/bloqueo falso. Conserva Cause incluso si el resultado fallido no contiene excepción; no libera recursos desde el motor. Cancelación antes/después del motor heredado. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/IBusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.IBusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "1ddbee4b9da37d22ab9ee9ad027674e727125b9caee07aca6c6786b3915ee69f",
+        "status": "passed",
+        "explanation": "Lee metadata y lote de límite más uno sobre la tabla/plantilla acreditada. Contrasta unicidad documental y referencias concordantes; usa conexión propia con motor existente sin BEGIN ni auditoría sensible. Conserva primaria/secundarias y observa cancelación entre lecturas. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BusquedaRadicadosService.ctor(:IResolucionDocumentoRadicacionService,:IBusquedaRadicadosRepository,:ErroresSugerenciasRadicados,:ILogger<BusquedaRadicadosService>)",
+        "sourceHash": "4df3b41cd9a150f25f32e861edc7ef2dc10196ff674e80507cbcebe98e685820",
+        "status": "passed",
+        "explanation": "Constructor de BusquedaRadicadosService: Orquestación de validación, resolución compartida, lectura y proyección v1.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+        "sourceHash": "30774d01503f3e9c0bb0c6e923d28ba80c8586f5338e6f1e9b613a2b9f2bebf6",
+        "status": "passed",
+        "explanation": "Valida request/contexto, resuelve tabla explícita y única activa/default por dirección sin sustituir selección. Consulta lote y proyecta identidad/contexto/fecha civil/hasMore y meta v1. Preserva diagnóstico y propaga cancelación. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.ValidarSolicitudSugerenciasRadicados`0(:SolicitudSugerenciasRadicadosDto?)",
+        "sourceHash": "0b34a99d040b509c05f847f6d980efa0d4c1844bf4b300ad64649d04faa96822",
+        "status": "passed",
+        "explanation": "Valida ID seguro, texto normalizado 2..60, dirección admitida y límite omitido 10 o explícito 1..20; no consulta documentos. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.NormalizarContextoDocumental`0(:string?)",
+        "sourceHash": "720cc7739a6ae50fa0f017560508c61febc0a26bf795de2341d53152262f1400",
+        "status": "passed",
+        "explanation": "Convierte sólo ausencia/blancos a null y conserva íntegro el contenido documental no vacío, sin truncado. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.CatalogoErroresSugerenciasRadicados.ConsultarDescriptorErrorSugerencias`0(:string)",
+        "sourceHash": "a41d3a56f6d554fc2ba20cdf27be1ec2511e569d0852fa73b126b9c31e4ff6ee",
+        "status": "passed",
+        "explanation": "Catálogo exclusivo de once códigos del autocomplete, con estado/Type/Field/mensaje funcional; conserva catálogos de APIs existentes. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ErroresSugerenciasRadicados.ctor(:ILogger<ErroresSugerenciasRadicados>)",
+        "sourceHash": "a4258c9c6fb1813530c34da9082a500bb9b550a1b1660619ac6cf52f52dcbb84",
+        "status": "passed",
+        "explanation": "Constructor de ErroresSugerenciasRadicados: Fábrica de errores y proyección controlada de diagnóstico/correlación.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.CrearErrorSugerenciasRadicados`0(:string,:string?,:DatabaseOperationDiagnostics?,:string?,:int?,:long)",
+        "sourceHash": "bb1a9a2a0b67ef40ad7ad1e9b542d76169185cd38ae088ec205a6ea14fc7048f",
+        "status": "passed",
+        "explanation": "Construye AppResponses de error con mensaje funcional, data nulo, AppError y metadata controlada. No copia Message/ToString del proveedor; registra evento seguro y preserva fallo secundario del logger. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ProyectarCausaTecnicaSugerencias`0(:Exception?)",
+        "sourceHash": "34987fdef84af6af8cdab4f6e9f8fe317d87eef76f98ab12194db5fc2c7ce8bb",
+        "status": "passed",
+        "explanation": "Inspecciona tipos/códigos numéricos de hasta ocho causas, sin leer mensajes sensibles. Indisponibilidad sólo para conexión/socket o códigos confirmados; timeout no demuestra dependencia caída. Causa sin clasificación mantiene código nulo. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ConsultarEstadoHttpSugerencias`0(:AppResponses<ResultadoSugerenciasRadicadosDto>)",
+        "sourceHash": "8ad9355b2a57b77815aa177f8b2b4c14156463f214728c7961c3d4d1e46e6a7b",
+        "status": "passed",
+        "explanation": "Resuelve estado desde success o código del AppError propio. No decide por message ni interpreta texto técnico. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/IBusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.IBusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+        "sourceHash": "1b567595eee8b9453bb225a566fdef24157a85147c2f84d8da18beb08de4d142",
+        "status": "passed",
+        "explanation": "Valida request/contexto, resuelve tabla explícita y única activa/default por dirección sin sustituir selección. Consulta lote y proyecta identidad/contexto/fecha civil/hasMore y meta v1. Preserva diagnóstico y propaga cancelación. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.SugerenciasRadicadosController.ctor(:IBusquedaRadicadosService,:IClaimValidationService,:ErroresSugerenciasRadicados)",
+        "sourceHash": "7c9fdc601276d307805c8c5879d4fb3066548ded8c75e08825e92d51c7329fb8",
+        "status": "passed",
+        "explanation": "Constructor de SugerenciasRadicadosController: Frontera HTTP autenticada de la nueva búsqueda, sin SQL.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.ConsultarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:CancellationToken)",
+        "sourceHash": "8c7e76b654cf9bd20ead0b5cded5d1293b6d04d6c024ea933e007c2ff5b3e013",
+        "status": "passed",
+        "explanation": "POST autenticado que valida claims existentes y delega al caso de uso, sin SQL ni repositorio directo. Publica correlación/no-store y estado del catálogo; conserva cancelación y errores seguros previos al servicio. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.BusquedaRadicadosServiceCollectionExtensions.AddBusquedaRadicados`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "b1327f355e21c320822fca4d0157c1d8341c2104f93ba0f8112aa815d80c6382",
+        "status": "passed",
+        "explanation": "Compone implementaciones de repositorio, servicio y error propios en módulo DI; Program sólo llama la extensión y la resolución compartida se reutiliza. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Extensión de composición IServiceCollection con patrón Add<Modulo> exigido por la arquitectura y llamada de alto nivel Program.cs. El objeto BusquedaRadicados identifica la capacidad; no es un helper genérico ni se cambia la convención del contenedor."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.ValidacionSolicitudSugerenciasRadicadosAttribute.ctor()",
+        "sourceHash": "bd8c5d87c1f44fa458f6b8a742bc9d0bdabf79fdd41150dcffee1be1d51bff49",
+        "status": "passed",
+        "explanation": "Constructor de ValidacionSolicitudSugerenciasRadicadosAttribute: Filtro local de binding anterior al filtro automático de ApiController.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.OnActionExecuting`0(:ActionExecutingContext)",
+        "sourceHash": "592f3f7ccabf3fda1f05df605f84f88bdb013bca55b214984eafa3d6736d747d",
+        "status": "passed",
+        "explanation": "Interviene antes del ModelStateInvalidFilter sólo en la acción anotada y mapea claves conocidas a errores v1 sin publicar JsonException ni cambiar otras APIs. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Override obligatorio de Microsoft.AspNetCore.Mvc.Filters.ActionFilterAttribute.OnActionExecuting(ActionExecutingContext); cambiar el nombre impediría la interceptación local del binding."
+        }
+      }
+    ]
+  },
+  "typeNamingReview": {
+    "status": "passed",
+    "mode": "manual",
+    "manifest": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+    "reason": "Revisión manual de 16 tipos y 30 propiedades Roslyn del alcance, con propósito, justificación y hash de cada fuente; independiente de LEG v1."
+  }
+}

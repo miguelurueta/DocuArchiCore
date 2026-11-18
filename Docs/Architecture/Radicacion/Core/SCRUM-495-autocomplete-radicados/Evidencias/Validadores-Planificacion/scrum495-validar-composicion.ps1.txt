@@ -1,0 +1,33 @@
+$ErrorActionPreference = 'Stop'
+$source = (Resolve-Path 'Tools/jira-open/opsxj.ps1').Path
+$tokens = $null
+$parseErrors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseFile($source, [ref]$tokens, [ref]$parseErrors)
+$functionNames = @('Normalize-PrCompositionValue', 'Get-PrCompositionStrategyFromText')
+foreach ($name in $functionNames) {
+    $node = $ast.Find({ param($item) $item -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $item.Name -eq $name }, $true)
+    if ($null -eq $node) { throw "No existe parser nativo: $name" }
+    . ([scriptblock]::Create($node.Extent.Text))
+}
+$design = Get-Content 'openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/design.md' -Raw -Encoding UTF8
+$composition = Get-PrCompositionStrategyFromText -Raw $design
+if (-not $composition.exists -or $composition.strategy -ne 'multi_repo_compatible_sequence' -or $composition.plan.Count -ne 6 -or $composition.fullReconstructPolicy -ne 'final_pr_only') {
+    throw 'El parser nativo no reconoce la composición esperada.'
+}
+$result = [ordered]@{
+    issueKey = 'SCRUM-495'
+    status = 'passed'
+    scope = 'planning_parser_only'
+    strategy = $composition.strategy
+    finalIntegrationPr = $composition.finalIntegrationPr
+    fullReconstructPolicy = $composition.fullReconstructPolicy
+    rows = $composition.plan
+    sourceParser = 'Tools/jira-open/opsxj.ps1'
+    sourceSha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
+    designSha256 = (Get-FileHash -LiteralPath 'openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/design.md' -Algorithm SHA256).Hash.ToLowerInvariant()
+    command = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum495-validar-composicion.ps1'
+    remoteChecksExecuted = $false
+}
+$target = Join-Path (Get-Location) 'Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/composicion-planificacion.json'
+[IO.File]::WriteAllText($target, ($result | ConvertTo-Json -Depth 8) + "`n", (New-Object Text.UTF8Encoding($false)))
+'PASS: parser nativo reconoce seis repos y estrategia compatible; sin CI ni publicación.'

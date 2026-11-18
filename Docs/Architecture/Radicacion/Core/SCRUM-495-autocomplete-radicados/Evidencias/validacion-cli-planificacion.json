@@ -1,0 +1,82 @@
+{
+  "issueKey": "SCRUM-495",
+  "scope": "planning_only",
+  "status": "passed",
+  "checkedAtUtc": "2026-11-18T12:06:23.040708+00:00",
+  "results": [
+    {
+      "command": [
+        "node",
+        "C:/Users/maum_/AppData/Roaming/npm/node_modules/@fission-ai/openspec/bin/openspec.js",
+        "validate",
+        "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+        "--strict"
+      ],
+      "exitCode": 0,
+      "stdout": "Change 'scrum-495-prompt-be-05-api-nueva-de-autocomplete-c' is valid",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "Tools/Validate-OpenSpecContextReference.ps1",
+        "-ChangeName",
+        "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c"
+      ],
+      "exitCode": 0,
+      "stdout": "OK: Context-reference checks passed for change 'scrum-495-prompt-be-05-api-nueva-de-autocomplete-c'.\n- proposal.md references context\n- design.md references context\n- design.md includes '## Context Reference'",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        ".tmp/scrum495-validar-refinamiento.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\": \"passed\", \"scope\": \"planning_only\", \"decisionsCovered\": 14, \"requirementsCovered\": 14, \"tasks\": {\"total\": 67, \"completedPlanning\": 3, \"pending\": 64, \"complexity\": {\"S\": 23, \"M\": 44}}, \"localLinksChecked\": 17, \"sourceHashesCurrent\": 25}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".tmp/scrum495-validar-composicion.ps1"
+      ],
+      "exitCode": 0,
+      "stdout": "PASS: parser nativo reconoce seis repos y estrategia compatible; sin CI ni publicación.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "validatorSnapshots": [
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Planificacion/scrum495-validar-composicion.ps1.txt",
+      "sha256": "579299f5643a919d8b9527d88b612220448c76827b289438259de448a85e13f9"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Planificacion/scrum495-validar-refinamiento.py.txt",
+      "sha256": "85da01a4005e08bf626d3bb4698222885bd3c5343d0da3f3b4abe9dc64562284"
+    }
+  ],
+  "runtimeTestsExecuted": false,
+  "ciExecuted": false,
+  "reactModified": false,
+  "databaseAccessed": false,
+  "publicationPerformed": false
+}

@@ -1,0 +1,648 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T12:31:18.572Z",
+  "scope": "read_only_local_mysql",
+  "databaseWrites": 0,
+  "templates": [
+    {
+      "idPlantilla": 67,
+      "direction": "RADICACION ENTRANTE",
+      "table": "RAD_GESTION",
+      "default": 1,
+      "columns": [
+        {
+          "COLUMN_NAME": "id_Radicado",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+          "DATA_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "DATA_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Consecutivo_Rad",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 120
+        },
+        {
+          "COLUMN_NAME": "Consecutivo_CodBarra",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 120
+        },
+        {
+          "COLUMN_NAME": "Fecha_Radicado",
+          "DATA_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Fecha_Documento",
+          "DATA_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Descripcion_Documento",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "MUL",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "Numero_Folios",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Flag_Flow",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Estado_Radicado",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Destinatario_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "Remitente_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "IDENTIFICACION_REMITENTE",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "Anexos_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 244
+        },
+        {
+          "COLUMN_NAME": "Asunto",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Expediente",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "id_Expediente",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Codigo_Sede",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Id_Imagen",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Nombre_Gabinete",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Estado_Leido",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "CITARADICADO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "FECHALIMITERESPUESTA",
+          "DATA_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Id_area_remit_dest_interno",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Area_remit_dest_interno",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Tipo_radicado_plantilla",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "CARGO_DESTINATARIO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "GRUPOSOCIAL",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "GRUPOETNICO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "MEDIORECEPCION",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "NOMBREPETICIONA",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 60
+        },
+        {
+          "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "CODIGOCLIENTE",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 60
+        },
+        {
+          "COLUMN_NAME": "PERIODOFACTURA",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 60
+        },
+        {
+          "COLUMN_NAME": "id_tipo_flujo_workflow",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "PLACA",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 20
+        },
+        {
+          "COLUMN_NAME": "TipoRadicado",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 30
+        },
+        {
+          "COLUMN_NAME": "IdTipoRadicado",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        }
+      ],
+      "totals": [
+        {
+          "Documentos": 948,
+          "LongitudMaxima": 15,
+          "FueraLimite": 0,
+          "AsuntoMaximo": 240
+        }
+      ],
+      "ambiguity": [
+        {
+          "ConsecutivosAmbiguos": 4
+        }
+      ],
+      "indexAmbiguity": [
+        {
+          "ReferenciasAmbiguas": 3
+        }
+      ],
+      "sampleCount": 25,
+      "sampleDocumentIds": [
+        3,
+        9,
+        32,
+        33,
+        70,
+        72,
+        73,
+        74,
+        75,
+        77,
+        80,
+        81,
+        82,
+        83,
+        104,
+        109,
+        133,
+        138,
+        139,
+        143,
+        148,
+        162,
+        163,
+        180,
+        181
+      ],
+      "sampleSha256": "d05c49e337fda9e8a82d6380c49fb4757db62e40f5f124eb335b076c2f4f944e"
+    },
+    {
+      "idPlantilla": 69,
+      "direction": "RADICACION SALIENTE",
+      "table": "RAD_GESTIONSALIENTE",
+      "default": 0,
+      "columns": [
+        {
+          "COLUMN_NAME": "id_Radicado",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "PRI",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Destinatario_Externo_id_Dest_Ext",
+          "DATA_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Remit_Dest_Interno_id_Remit_Dest_Int",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "System_Plantilla_Radicado_id_Plantilla",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Consecutivo_Rad",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 120
+        },
+        {
+          "COLUMN_NAME": "Consecutivo_CodBarra",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 120
+        },
+        {
+          "COLUMN_NAME": "Fecha_Radicado",
+          "DATA_TYPE": "datetime",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Fecha_Documento",
+          "DATA_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Descripcion_Documento",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "Numero_Folios",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Flag_Flow",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Estado_Radicado",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Destinatario_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "Remitente_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Anexos_Cor",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 244
+        },
+        {
+          "COLUMN_NAME": "Asunto",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Expediente",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "id_Expediente",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Codigo_Sede",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Id_Imagen",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Nombre_Gabinete",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "Estado_Leido",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Id_area_remit_dest_interno",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Area_remit_dest_interno",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 240
+        },
+        {
+          "COLUMN_NAME": "IDENTIFICACION_DESTINATARIO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "CARGO_REMITENTE",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "CITARADICADO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "FECHALIMITERESPUESTA",
+          "DATA_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "Tipo_radicado_plantilla",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "GRUPOSOCIAL",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "GRUPOETNICO",
+          "DATA_TYPE": "varchar",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": 100
+        },
+        {
+          "COLUMN_NAME": "tipo_doc_entrante_id_tipo_doc_entrante",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "MUL",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        },
+        {
+          "COLUMN_NAME": "id_tipo_flujo_workflow",
+          "DATA_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_KEY": "",
+          "CHARACTER_MAXIMUM_LENGTH": null
+        }
+      ],
+      "totals": [
+        {
+          "Documentos": 436,
+          "LongitudMaxima": 15,
+          "FueraLimite": 0,
+          "AsuntoMaximo": 86
+        }
+      ],
+      "ambiguity": [
+        {
+          "ConsecutivosAmbiguos": 0
+        }
+      ],
+      "indexAmbiguity": [
+        {
+          "ReferenciasAmbiguas": 0
+        }
+      ],
+      "sampleCount": 25,
+      "sampleDocumentIds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        33,
+        36,
+        37,
+        3,
+        22,
+        23,
+        24
+      ],
+      "sampleSha256": "d1a3380027b99e9db0fd5fc27c814af3ddf5bc78e458ace7332c13d3afd78744"
+    }
+  ],
+  "sourceWriters": [
+    "MiApp.Services/Service/Radicacion/Tramite/CamposRadicacionRequestMap.cs",
+    "MiApp.Services/Service/Radicacion/Tramite/CamposFijosRadicacionEntrante.cs"
+  ],
+  "status": "inspected_not_runtime_accepted"
+}
