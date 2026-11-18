@@ -81,7 +81,7 @@ Solo 1.1..1.3 corresponden a trabajo realizado en este refinamiento; las demás 
 - [x] 10.4 Confirmar entorno, alias/base y todos los consumidores; aplicar y validar DDL exclusivamente Email.
 - [x] 10.5 Confirmar almacenamiento, scanner instalado y retención; implementar y validar la limpieza conforme a la política acordada.
 Integración documental antes identificada como 10.6: **diferida por decisión del usuario** hasta definir su arquitectura. Se conserva el punto de extensión con denegación por defecto. No se cuenta como implementada ni como tarea pendiente de esta entrega del motor común.
-- [ ] 10.7 Desplegar y verificar consumidores antes de habilitar creación de correos con adjuntos.
+- [x] 10.7 Desplegar y verificar consumidores antes de habilitar creación de correos con adjuntos.
 - [x] 10.8 Enviar prueba sintética al destinatario autorizado y verificar archivos recibidos; no confundir aceptación del proveedor con recepción.
 
 ## 11. Pruebas en el entorno histórico DA solicitadas por el usuario
@@ -214,3 +214,11 @@ El usuario autoriza Email centralizado en DA. WF se admite como origen explícit
 ## Continuación de entrega — 2026-11-18
 
 Services: commit local 4022911d8dae56b7ffa621f5efb0b35f0e3ceeab. Core funcional: 566a39f02b7886a446144122cc7365d2da729cf9. Se incorporaron únicamente los cambios WF→DA, pruebas y documentación sobre las bases de entrega, conservando el contrato publicado. Suite Email preparada: 274 aprobadas, 0 fallidas, 2 externas omitidas; 11 focales aisladas aprobadas. Revisión arquitectónica pendiente para esta nueva composición; la aprobación previa no se reutiliza. GitHub continúa bloqueando CI por facturación/límite de gasto y quedan 161 coincidencias históricas para revisar. Los cuatro LOGIN_OTP permanecen sin cambios y el Worker apagado. Avance 60/63, sin publicación, merge ni cierre. Evidencia: 38-Composicion-Local-Entrega-DA-WF.md.
+
+## Cancelación de OTP heredados autorizada — 2026-11-18
+
+Usuario autoriza cancelar los cuatro LOGIN_OTP. Outbox 1–4 pasan a FALLIDO/EMAIL_LEGACY_OTP_CANCELLED con cuatro entradas de auditoría en una transacción; contenido e identificadores conservados, sin eliminación ni envío. Verificación posterior aprobada. Resuelto el gate de disposición de históricos; 10.7 sigue pendiente de despliegue/verificación del Worker. Avance 60/63. Evidencia: 39-Cancelacion-OTP-Heredados.md.
+
+## Worker DA manual verificado — 2026-11-18
+
+Se completa 10.7 para el equipo local y ejecución manual acordados: API/Worker/recuperación reales con DA y Service Bus, diez muestras saludables, una instancia de cada consumidor y acceso al repositorio. Primero se verifica sin adjuntos y después con el motor común habilitado, manteniendo el origen documental de negocio denegado. Perfil EmailDaManual instalado con credenciales centrales y opciones no sensibles; otros perfiles preservados e instalación idempotente. Cierre ordenado, cero correos creados/enviados, cuatro cancelaciones conservadas, cola vacía y dos DLQ históricos intactos. No queda proceso de prueba activo. Evidencia: 40-Worker-DA-Manual-Verificado.md. Estado 61/63; pendientes 8.4 y 8.5, sin publicación ni merge.

@@ -1,0 +1,54 @@
+{
+  "userAuthorized": true,
+  "emailsSent": 0,
+  "rowsDeleted": 0,
+  "workerActivated": false,
+  "committed": true,
+  "protectedFieldsPreserved": true,
+  "outbox": [
+    {
+      "id_email_outbox": 1,
+      "estado_envio": "FALLIDO",
+      "error_code": "EMAIL_LEGACY_OTP_CANCELLED",
+      "intento": 0
+    },
+    {
+      "id_email_outbox": 2,
+      "estado_envio": "FALLIDO",
+      "error_code": "EMAIL_LEGACY_OTP_CANCELLED",
+      "intento": 0
+    },
+    {
+      "id_email_outbox": 3,
+      "estado_envio": "FALLIDO",
+      "error_code": "EMAIL_LEGACY_OTP_CANCELLED",
+      "intento": 0
+    },
+    {
+      "id_email_outbox": 4,
+      "estado_envio": "FALLIDO",
+      "error_code": "EMAIL_LEGACY_OTP_CANCELLED",
+      "intento": 1
+    }
+  ],
+  "cancellationAuditRows": [
+    {
+      "id_email_outbox": 1,
+      "count": 1
+    },
+    {
+      "id_email_outbox": 2,
+      "count": 1
+    },
+    {
+      "id_email_outbox": 3,
+      "count": 1
+    },
+    {
+      "id_email_outbox": 4,
+      "count": 1
+    }
+  ],
+  "passed": true,
+  "finishedAtUtc": "2026-11-18T17:11:28.6408142Z"
+}

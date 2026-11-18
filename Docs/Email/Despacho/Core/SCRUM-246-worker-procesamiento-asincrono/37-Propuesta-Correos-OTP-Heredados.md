@@ -1,8 +1,8 @@
 # Propuesta de disposición de los cuatro correos heredados
 
-Esta propuesta no se ha ejecutado. Los cuatro registros de DA permanecen idénticos al respaldo anterior a la migración.
+Actualización del 18 de noviembre de 2026: el usuario autorizó esta propuesta y se ejecutó la cancelación con auditoría, sin envío ni eliminación. Véase [resultado verificado](39-Cancelacion-OTP-Heredados.md). La tabla siguiente conserva el estado previo para trazabilidad.
 
-| Outbox | Proceso | Estado actual | Intento | Identificador del proveedor presente |
+| Outbox | Proceso | Estado previo | Intento | Identificador del proveedor presente |
 |---|---|---|---:|---|
 | 1 | LOGIN_OTP | EN_COLA | 0 | No |
 | 2 | LOGIN_OTP | EN_COLA | 0 | No |
@@ -22,4 +22,4 @@ Si el usuario autoriza:
 5. Añadir la transición al historial ra_email_estado en la misma transacción; si algo falla, revertir toda la transacción.
 6. Verificar el estado terminal y la exclusión de recuperación. No enviar correos como parte de esta operación.
 
-Hasta contar con esa autorización, el broker del perfil DA permanece deshabilitado y no se inicia recuperación sobre estos registros. La alternativa es conservarlos sin cambios y posponer la activación del Worker en DA.
+La autorización fue recibida y la cancelación ya está verificada. El broker del perfil DA permanece deshabilitado hasta completar la activación y verificación del Worker.
