@@ -1,0 +1,11 @@
+# SCRUM-494 — Identidades al copiar datos
+
+Se corrigió POST `/api/radicacion/consulta-previa/copiar-datos` para resolver el origen por su identidad completa y tabla configurada, y obtener IDs del dominio acreditado por el escritor entrante. Conserva las claves lógicas públicas, agrega/remplaza y el preview de lectura. Referencias ausentes, inactivas, cero, incoherentes o sin mapeo saliente acreditado dejan sugerir sin adjuntar IDs. El diagnóstico de copia preserva causa y correlación con salida segura en Production.
+
+La [aceptación local](Evidencias/aceptacion-e2e.json) reúne 163 pruebas controladas, 24 verificaciones HTTP con API completa/login real/MySQL local y 10 puentes del consumidor original en lectura. Las 24 se separan en 14 casos iniciales, seis previews salientes sobre otra tabla y cuatro previews con datos propios autorizados. El radicado temporal y su índice se retiraron; snapshots completos, catálogos, configuración y contadores quedaron idénticos. React no tiene cambios; el puente no es E2E visual.
+
+[Matriz de procedencia](02-Matriz-Referencias.md), [contrato](05-Contratos-Api.md), [pruebas](07-Pruebas.md), [traspaso](Traspaso-Implementacion.md) y [prompt frontend separado](Prompt-React-FE04.md). Antecedentes: [SCRUM-491](../SCRUM-491-resolucion-documental-compartida/01-Resumen.md), [SCRUM-492](../SCRUM-492-consultas-consulta-previa/01-Resumen.md), [SCRUM-493](../SCRUM-493-anexar-expediente-relacionar-radicados/01-Resumen.md) y [exploración original](../AutocompleteRadicadosYDetalleDocumental/Exploracion/01-Exploracion-Consolidada.md).
+
+La validación DOC contrasta 597 símbolos, cuatro diagramas, cuatro casos y siete endpoints del controller compartido; no certifica totalidad de comportamiento. LEG revisa 19 miembros, con cuatro excepciones de nombre por compatibilidad. ERR conserva evidencia ejecutada de sus ocho requisitos. El revisor textual genérico de backend rechazó el prompt frontend; su contrato y alcance se revisaron manualmente sin alterar ese resultado ni inventar instrucciones backend en React.
+
+Aceptación runtime local completada. La revisión arquitectónica local está aprobada y ligada al snapshot revisado. Publicación/CI, merges, entrega final, archivo y Jira se verifican en el estado operativo; no declarar el ticket cerrado antes de completarlos.

@@ -1,0 +1,37 @@
+{
+  "issueKey": "SCRUM-494",
+  "status": "passed_planning_checks_only",
+  "recordedAtUtc": "2026-11-17T20:18:42.295334+00:00",
+  "command": [
+    "node",
+    "C:/Users/maum_/AppData/Roaming/npm/node_modules/@fission-ai/openspec/bin/openspec.js",
+    "validate",
+    "scrum-494-prompt-be-04-correcci-n-de-identidades-a",
+    "--strict"
+  ],
+  "exitCode": 0,
+  "output": "Change 'scrum-494-prompt-be-04-correcci-n-de-identidades-a' is valid",
+  "decisions": 12,
+  "requirements": 13,
+  "tasks": 41,
+  "completedStatic": 3,
+  "remaining": 38,
+  "complexity": {
+    "S": 4,
+    "M": 37
+  },
+  "newScenarios": 32,
+  "modifiedExistingRequirements": 2,
+  "preservedExistingScenarioNames": [
+    "Remitente externo compatible",
+    "Destinatario interno compatible",
+    "Referencia inválida o no disponible"
+  ],
+  "sourceHashesCurrent": true,
+  "consumerHashesUnchanged": true,
+  "ownDocumentLinksResolved": true,
+  "productCodeChanged": false,
+  "productTestsExecuted": false,
+  "databaseAccessExecuted": false,
+  "limits": "Valida artefactos, trazabilidad e integridad; no acredita runtime, E2E, conformidad LEG del código o DOC final."
+}

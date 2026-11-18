@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "RadicadoOrigen": "RAD-EJEMPLO-001",
+    "IdPlantillaOrigen": 67,
+    "IdPlantillaDestino": 67,
+    "TipoDestino": "entrante",
+    "Modo": "agrega",
+    "Campos": [
+      {
+        "NombreCampoOrigen": "REMITENTE",
+        "NombreCampoDestino": "REMITENTE",
+        "NombreCanonico": "remitente",
+        "Etiqueta": "REMITENTE",
+        "Valor": "Remitente anonimizado",
+        "Referencia": {
+          "Rol": "remitente",
+          "Tipo": "tercero_externo",
+          "Id": 7,
+          "NombreCampoIdDestino": "Destinatario_Externo_id_Dest_Ext"
+        },
+        "Estrategia": "copiar",
+        "SobrescribeValorExistente": false
+      },
+      {
+        "NombreCampoOrigen": "DESTINATARIO",
+        "NombreCampoDestino": "DESTINATARIO",
+        "NombreCanonico": "destinatario",
+        "Etiqueta": "DESTINATARIO",
+        "Valor": "Destinatario anonimizado",
+        "Referencia": {
+          "Rol": "destinatario",
+          "Tipo": "remitente_interno",
+          "Id": 136,
+          "NombreCampoIdDestino": "Remit_Dest_Interno_id_Remit_Dest_Int"
+        },
+        "Estrategia": "copiar",
+        "SobrescribeValorExistente": false
+      }
+    ],
+    "CamposNoMapeados": [],
+    "RequiereConfirmacionSobrescritura": false,
+    "RequestId": "scrum494-ejemplo"
+  },
+  "errors": [],
+  "meta": {
+    "Status": "ok",
+    "RequestId": "scrum494-ejemplo",
+    "ResponseVersion": "1.0"
+  }
+}

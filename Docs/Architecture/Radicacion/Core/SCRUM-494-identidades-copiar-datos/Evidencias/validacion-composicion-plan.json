@@ -1,0 +1,82 @@
+﻿{
+    "composition":  {
+                        "valid":  true,
+                        "errors":  [
+
+                                   ],
+                        "strategy":  {
+                                         "exists":  true,
+                                         "sourcePath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\openspec\\changes\\scrum-494-prompt-be-04-correcci-n-de-identidades-a\\design.md",
+                                         "strategy":  "multi_repo_compatible_sequence",
+                                         "finalIntegrationPr":  "DocuArchiCore",
+                                         "fullReconstructPolicy":  "final_pr_only",
+                                         "plan":  [
+                                                      {
+                                                          "order":  "1",
+                                                          "repo":  "MiApp.Models",
+                                                          "prType":  "implementation",
+                                                          "validationMode":  "repo_build",
+                                                          "dependsOn":  "none",
+                                                          "mergeGate":  "Contexto interno aditivo y CI"
+                                                      },
+                                                      {
+                                                          "order":  "2",
+                                                          "repo":  "MiApp.Repository",
+                                                          "prType":  "implementation",
+                                                          "validationMode":  "repo_build",
+                                                          "dependsOn":  "MiApp.Models",
+                                                          "mergeGate":  "Identidad, procedencia y causa preservadas; CI"
+                                                      },
+                                                      {
+                                                          "order":  "3",
+                                                          "repo":  "MiApp.Services",
+                                                          "prType":  "implementation",
+                                                          "validationMode":  "repo_build",
+                                                          "dependsOn":  "MiApp.Models, MiApp.Repository",
+                                                          "mergeGate":  "Contrato y preparación segura; CI"
+                                                      },
+                                                      {
+                                                          "order":  "4",
+                                                          "repo":  "DocuArchi.Api",
+                                                          "prType":  "implementation",
+                                                          "validationMode":  "repo_build",
+                                                          "dependsOn":  "MiApp.Models, MiApp.Repository, MiApp.Services",
+                                                          "mergeGate":  "HTTP Production, DI y CI"
+                                                      },
+                                                      {
+                                                          "order":  "5",
+                                                          "repo":  "DocuArchiCore",
+                                                          "prType":  "final_integration",
+                                                          "validationMode":  "full_reconstruct",
+                                                          "dependsOn":  "MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api",
+                                                          "mergeGate":  "Pruebas reales, ERR/LEG/DOC, manifiesto y entrega"
+                                                      }
+                                                  ]
+                                     }
+                    },
+    "status":  "passed_planning_graph",
+    "dependencies":  {
+                         "miapp.repository":  [
+                                                  "MiApp.Models"
+                                              ],
+                         "docuarchi.api":  [
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services"
+                                           ],
+                         "miapp.services":  [
+                                                "MiApp.Models",
+                                                "MiApp.Repository"
+                                            ],
+                         "docuarchicore":  [
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services",
+                                               "DocuArchi.Api"
+                                           ],
+                         "miapp.models":  [
+
+                                          ]
+                     },
+    "runtimeApproval":  false
+}

@@ -5,6 +5,8 @@ using MiApp.DTOs.DTOs.UI.MuiTable;
 using MiApp.DTOs.DTOs.Utilidades;
 using MiApp.Models.Models.Radicacion.ConsultaPrevia;
 using MiApp.Models.Models.Radicacion.ResolucionDocumental;
+using MiApp.Models.Models.Radicacion.PlantillaRadicado;
+using MiApp.Repository.Repositorio.Radicador.ResolucionDocumental;
 using MiApp.Models.Models.GestorDocumental.usuario;
 using MiApp.Repository.DataAccess;
 using MiApp.Repository.Repositorio.DataAccess;
@@ -297,7 +299,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
         repository
             .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdTerceroExterno = 321 });
+            .ReturnsAsync(CrearReferenciasCopiaPrueba(externo: 321));
         repository
             .Setup(r => r.TerceroExternoExistsAsync(321, "DA", "req-391", It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
@@ -341,7 +343,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
         repository
             .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdTerceroExterno = idTerceroExterno });
+            .ReturnsAsync(CrearReferenciasCopiaPrueba(externo: idTerceroExterno));
         repository
             .Setup(r => r.TerceroExternoExistsAsync(321, "DA", "req-391", It.IsAny<CancellationToken>()))
             .ReturnsAsync(false);
@@ -368,10 +370,10 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
         repository
             .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdRemitenteInterno = 40 });
+            .ReturnsAsync(CrearReferenciasCopiaPrueba(interno: 40));
         var interno = new Mock<IRemitDestInternoR>();
         interno
-            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA"))
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(RespuestaUsuarioInterno(existe: true, estado: 1));
 
         var service = new ConsultaPreviaRadicadoActionService(
@@ -402,10 +404,10 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         var repository = new Mock<IConsultaPreviaRadicadoActionRepository>();
         repository
             .Setup(r => r.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel { IdRemitenteInterno = 40 });
+            .ReturnsAsync(CrearReferenciasCopiaPrueba(interno: 40));
         var interno = new Mock<IRemitDestInternoR>();
         interno
-            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA"))
+            .Setup(r => r.SolicitaEstructuraIdUsuarioGestion(40, "DA", It.IsAny<DatabaseOperationDiagnostics>()))
             .ReturnsAsync(RespuestaUsuarioInterno(existe, estado));
 
         var service = new ConsultaPreviaRadicadoActionService(
@@ -1746,22 +1748,30 @@ public sealed class ConsultaPreviaRadicadoServiceTests
     public async Task ActionRepository_ReferenciasEspeciales_UsaConsultasParametrizadasDelOrigen()
     {
         var dapper = new CapturingDapperCrudEngine();
-        var repository = new ConsultaPreviaRadicadoActionRepository(dapper, Mock.Of<IDbConnectionFactory>());
+        var resolvedor = new Mock<IResolucionDocumentoRadicacionRepository>();
+        resolvedor.Setup(x => x.ConsultarIdentidadDocumentoRadicacionAsync("2796", "DA", It.IsAny<DatabaseOperationDiagnostics>(),
+            null, null, null, null, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ResultadoResolucionDocumental<IdentidadDocumentalRadicacion> { Valor = CrearReferenciasCopiaPrueba().IdentidadDocumental });
+        var repository = new ConsultaPreviaRadicadoActionRepository(dapper, Mock.Of<IDbConnectionFactory>(), resolvedor.Object);
 
         await repository.GetReferenciasEspecialesOrigenAsync("2796", 10, "entrante", "DA", "req-391", CancellationToken.None);
         await repository.TerceroExternoExistsAsync(321, "DA", "req-391", CancellationToken.None);
 
         var origen = dapper.Captured[0];
-        Assert.Equal("rad_gestion AS r", origen.TableName);
+        Assert.Equal("doc_copia_prueba AS r", origen.TableName);
         Assert.Equal("DA", origen.DefaultAlias);
-        Assert.Equal(1, origen.Limit);
+        Assert.Equal(2, origen.Limit);
         Assert.Contains("Destinatario_Externo_id_Dest_Ext", origen.RawSelect);
         Assert.Contains("Remit_Dest_Interno_id_Remit_Dest_Int", origen.RawSelect);
         Assert.Contains("@idPlantilla", origen.SubQuery);
-        Assert.Contains("@tipoCodigo", origen.SubQuery);
+        Assert.DoesNotContain("@tipoCodigo", origen.SubQuery);
+        Assert.Contains("@idDocumento", origen.SubQuery);
         Assert.Contains("@radicado", origen.SubQuery);
-        Assert.Equal(10L, origen.RawParameters["idPlantilla"]);
-        Assert.Equal(1, origen.RawParameters["tipoCodigo"]);
+        Assert.Equal(10L, Convert.ToInt64(origen.RawParameters["idPlantilla"]));
+        Assert.False(origen.RawParameters.ContainsKey("tipoCodigo"));
+        Assert.Equal(77L, origen.RawParameters["idDocumento"]);
+        Assert.Contains("r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) AS IdTerceroExterno", origen.RawSelect);
+        Assert.Contains("r.Destinatario_Externo_id_Dest_Ext, 0) AS IdRemitenteInterno", origen.RawSelect);
         Assert.Equal("2796", origen.RawParameters["radicado"]);
 
         var tercero = dapper.Captured[1];
@@ -1813,6 +1823,17 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         return claimService;
     }
 
+    private static ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel CrearReferenciasCopiaPrueba(long? externo = null, long? interno = null)
+        => new()
+        {
+            IdRadicado = 77, IdPlantilla = 10, Radicado = "2796", AliasDa = "DA", MapeoAcreditado = true,
+            RemitenteTexto = "valor visible", DestinatarioTexto = "valor visible", NombreTerceroExterno = "valor visible", IdTerceroExterno = externo, IdRemitenteInterno = interno,
+            IdentidadDocumental = new IdentidadDocumentalRadicacion
+            {
+                IdDocumento = 77, IdPlantilla = 10, Consecutivo = "2796", Tabla = "doc_copia_prueba", Direccion = DireccionPlantillaRadicacion.Entrante
+            }
+        };
+
     private static Mock<IConsultaPreviaRadicadoDetalleService> BuildDetalleEspecial(string nombreCanonico)
     {
         var detalle = new Mock<IConsultaPreviaRadicadoDetalleService>();
@@ -1824,6 +1845,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
                 message = "OK",
                 data = new ConsultaPreviaRadicadoDetalleDto
                 {
+                    IdRadicado = 77,
                     Radicado = "2796",
                     IdPlantilla = 10,
                     Tipo = "entrante",
@@ -1892,6 +1914,7 @@ public sealed class ConsultaPreviaRadicadoServiceTests
 
         var usuario = new Mock<RemitDestInterno>();
         usuario.Object.Estado_Usuario = estado;
+        usuario.Object.Nombre_Remitente = "valor visible";
         return new AppResponses<RemitDestInterno>
         {
             success = true,
@@ -1995,6 +2018,9 @@ public sealed class ConsultaPreviaRadicadoServiceTests
         public Task<QueryResult<T>> GetAllAsync<T>(QueryOptions option) where T : class
         {
             Captured.Add(option);
+
+            if (typeof(T) == typeof(ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel))
+                return Task.FromResult(new QueryResult<T> { Success = true, Data = [(T)(object)CrearReferenciasCopiaPrueba()] });
 
             if (typeof(T).Name == "ConsultaPreviaRadicadoReferenciaExisteRow")
             {

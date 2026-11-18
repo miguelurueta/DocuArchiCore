@@ -106,16 +106,16 @@ function discoverScenario() {
     SELECT
       r.Consecutivo_Rad,
       r.System_Plantilla_Radicado_id_Plantilla,
-      CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END AS tipo,
+      'entrante' AS tipo,
       r.id_Radicado,
       COUNT(d.id_detalle_plantilla_radicado) AS camposVisibles
     FROM rad_gestion r
     INNER JOIN detalle_plantilla_radicado d
       ON d.System_Plantilla_Radicado_id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla
     INNER JOIN destinatario_externo de
-      ON de.id_Dest_Ext = r.Destinatario_Externo_id_Dest_Ext
+      ON de.id_Dest_Ext = r.Remit_Dest_Interno_id_Remit_Dest_Int
     INNER JOIN remit_dest_interno rdi
-      ON rdi.id_Remit_Dest_Int = r.Remit_Dest_Interno_id_Remit_Dest_Int
+      ON rdi.id_Remit_Dest_Int = r.Destinatario_Externo_id_Dest_Ext
     WHERE r.System_Plantilla_Radicado_id_Plantilla IS NOT NULL
       AND r.Consecutivo_Rad IS NOT NULL
       AND r.Consecutivo_Rad <> ''
@@ -125,7 +125,10 @@ function discoverScenario() {
       AND COALESCE(r.Destinatario_Externo_id_Dest_Ext, 0) > 0
       AND COALESCE(r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) > 0
       AND rdi.Estado_Usuario = 1
-    GROUP BY r.Consecutivo_Rad, r.System_Plantilla_Radicado_id_Plantilla, CASE WHEN r.Tipo_radicado_plantilla = 2 THEN 'saliente' ELSE 'entrante' END, r.id_Radicado
+      AND TRIM(de.Nombre_Remitente) = TRIM(r.Remitente_Cor)
+      AND TRIM(rdi.Nombre_Remitente) = TRIM(r.Destinatario_Cor)
+      AND EXISTS (SELECT 1 FROM system_plantilla_radicado p WHERE p.id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla AND UPPER(TRIM(p.Tipo_Plantilla)) = 'RADICACION ENTRANTE' AND p.Estado_Plantilla = 1 AND UPPER(p.Nombre_Plantilla_Radicado) = 'RAD_GESTION')
+    GROUP BY r.Consecutivo_Rad, r.System_Plantilla_Radicado_id_Plantilla, 'entrante', r.id_Radicado
     HAVING camposVisibles > 0
     ORDER BY r.id_Radicado DESC
     LIMIT 1
@@ -145,22 +148,24 @@ function discoverScenario() {
 }
 
 function withReferenciasEspeciales(scenario) {
-  const tipoCodigo = String(scenario.tipo).toLowerCase() === 'saliente' ? 2 : 1;
+  assert.equal(String(scenario.tipo).toLowerCase(), 'entrante', 'el mapeo real de este runner sólo está acreditado para entrante');
   const referencias = rows(`
     SELECT
-      r.Destinatario_Externo_id_Dest_Ext,
-      r.Remit_Dest_Interno_id_Remit_Dest_Int
+      r.Remit_Dest_Interno_id_Remit_Dest_Int,
+      r.Destinatario_Externo_id_Dest_Ext
     FROM rad_gestion r
     INNER JOIN destinatario_externo de
-      ON de.id_Dest_Ext = r.Destinatario_Externo_id_Dest_Ext
+      ON de.id_Dest_Ext = r.Remit_Dest_Interno_id_Remit_Dest_Int
     INNER JOIN remit_dest_interno rdi
-      ON rdi.id_Remit_Dest_Int = r.Remit_Dest_Interno_id_Remit_Dest_Int
+      ON rdi.id_Remit_Dest_Int = r.Destinatario_Externo_id_Dest_Ext
     WHERE r.System_Plantilla_Radicado_id_Plantilla = ${Number(scenario.idPlantillaOrigen)}
-      AND r.Tipo_radicado_plantilla = ${tipoCodigo}
       AND r.Consecutivo_Rad = '${String(scenario.radicado).replace(/'/g, "''")}'
       AND COALESCE(r.Destinatario_Externo_id_Dest_Ext, 0) > 0
       AND COALESCE(r.Remit_Dest_Interno_id_Remit_Dest_Int, 0) > 0
       AND rdi.Estado_Usuario = 1
+      AND TRIM(de.Nombre_Remitente) = TRIM(r.Remitente_Cor)
+      AND TRIM(rdi.Nombre_Remitente) = TRIM(r.Destinatario_Cor)
+      AND EXISTS (SELECT 1 FROM system_plantilla_radicado p WHERE p.id_Plantilla = r.System_Plantilla_Radicado_id_Plantilla AND UPPER(TRIM(p.Tipo_Plantilla)) = 'RADICACION ENTRANTE' AND p.Estado_Plantilla = 1 AND UPPER(p.Nombre_Plantilla_Radicado) = 'RAD_GESTION')
     LIMIT 1
   `);
 

@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.Models",
+      "baseSha": "79ad2e7881096a7bfd5c66bb69c649f88515ecf7",
+      "head": "3f7a94ae0eca86538438718f888a76b5d880128f"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "36adefc4653592f450823a9088c26449394ab003",
+      "head": "d3b97336b0bb73a088c234f5725cd560b4ac335f"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "2f5cae619a982ec347a2f9cc642d664bb54d2641",
+      "head": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "e589ba72f6663281881ed4cb3364df1a76870f0e",
+      "head": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarReferenciasCopiaAsync\u00600(:string,:long,:string,:string,:CancellationToken)",
+      "sourceHash": "c57a336c85cdf65cf984f4af133de47e4df23c367185568d62257e8d54369578",
+      "nombre": "ConsultarReferenciasCopiaAsync",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.ConsultarExistenciaExternaCopiaAsync\u00600(:long,:string,:CancellationToken)",
+      "sourceHash": "d89317be0706d1d940e6270cd3741d441d42dbea0e085c0c575964cd99ad508b",
+      "nombre": "ConsultarExistenciaExternaCopiaAsync",
+      "line": 98
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.Copia.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.CrearRechazoReferenciasCopia\u00600(:DatabaseOperationDiagnostics,:MotivoResolucionDocumental)",
+      "sourceHash": "b126d2c3a948aa1414aa206dd6731b037ae57ef61d7500213013e400657f32bf",
+      "nombre": "CrearRechazoReferenciasCopia",
+      "line": 131
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionRepository.GetReferenciasEspecialesOrigenAsync\u00600(:string,:long,:string,:string,:string,:CancellationToken)",
+      "sourceHash": "69da7f2759ffaa7e0a715b7648717a04227ac9399fe4f9c7a54af832ffd8abd0",
+      "nombre": "GetReferenciasEspecialesOrigenAsync",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionRepository.TerceroExternoExistsAsync\u00600(:long,:string,:string,:CancellationToken)",
+      "sourceHash": "313b62cb5117b99fb0857c4b95a0af0e0c7563431c56f9b8e7d8d8b5fb73521b",
+      "nombre": "TerceroExternoExistsAsync",
+      "line": 45
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.GetReferenciasEspecialesOrigenAsync\u00600(:string,:long,:string,:string,:string,:CancellationToken)",
+      "sourceHash": "16795ac4f0b3a21d3093a416b377672fc0aab033ad928aceee698c23fdcbc3b3",
+      "nombre": "GetReferenciasEspecialesOrigenAsync",
+      "line": 114
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionRepository.cs:MiApp.Repository.Repositorio.Radicador.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionRepository.TerceroExternoExistsAsync\u00600(:long,:string,:string,:CancellationToken)",
+      "sourceHash": "73b7a8aea37d54d858063c7014f4f39b59d8b7369c7772a39d748df1c5449204",
+      "nombre": "TerceroExternoExistsAsync",
+      "line": 124
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.PrepararCopiaDatosRadicadoAsync\u00600(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+      "sourceHash": "ea6bc54c71b52f147fdb827ba97b4ce560adad4f64e2dd6bd979779d1d5b0754",
+      "nombre": "PrepararCopiaDatosRadicadoAsync",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.EnriquecerReferenciasCopiaAsync\u00600(:IReadOnlyList\u003CConsultaPreviaRadicadoCampoCopiableModel\u003E,:ConsultaPreviaRadicadoDetalleDto,:ConsultaPreviaRadicadoCopiarDatosCommand,:string,:string,:CancellationToken)",
+      "sourceHash": "dad3cbda0834dde0e8a7c5ed2ec413414799baf06c48ca159c91c7e240766172",
+      "nombre": "EnriquecerReferenciasCopiaAsync",
+      "line": 71
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CoincideTextoReferenciaCopia\u00600(:string?,:string?)",
+      "sourceHash": "2f0c79076efc8a0197d6c1224ddffbf726436f50d4d7f56b016c26be64557e60",
+      "nombre": "CoincideTextoReferenciaCopia",
+      "line": 133
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.ValidarCoherenciaOrigenCopia\u00600(:ConsultaPreviaRadicadoReferenciasEspecialesOrigenModel?,:ConsultaPreviaRadicadoDetalleDto,:IReadOnlyList\u003CConsultaPreviaRadicadoCampoCopiableModel\u003E,:ConsultaPreviaRadicadoCopiarDatosCommand,:string)",
+      "sourceHash": "202e6f86ed5767626957335c24491cef41527e0e5a60a2c53cd446f10b771574",
+      "nombre": "ValidarCoherenciaOrigenCopia",
+      "line": 143
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CopiarDatosAsync\u00600(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+      "sourceHash": "0c6129cd27bbd85b53616e486def40e43f3160f714c7b832e8252d14b7f800f9",
+      "nombre": "CopiarDatosAsync",
+      "line": 68
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/ConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.ConsultaPreviaRadicadoActionService.CrearFalloDependenciaCopia\u00601(:AppResponses\u003CT\u003E,:string,:string,:long,:long)",
+      "sourceHash": "8a5f7f4c42f9452292ec48aac7564fb14b76c6bbf217d3aab75f2276bc05ea34",
+      "nombre": "CrearFalloDependenciaCopia",
+      "line": 649
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Acciones/IConsultaPreviaRadicadoActionService.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Acciones.IConsultaPreviaRadicadoActionService.CopiarDatosAsync\u00600(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:string,:long,:string,:CancellationToken)",
+      "sourceHash": "be53846d651925d6ff237ede2e53a7ebc05277fd991a85eb5b703cfa1af98caf",
+      "nombre": "CopiarDatosAsync",
+      "line": 15
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CrearFalloCopiaConsultaPrevia\u00601(:string,:string,:string?,:Exception?,:AppMeta?,:ILogger?,:long?,:long?)",
+      "sourceHash": "74c7fb9d5a498acdddab00cdb57c59301f8f79ae6eacf596ca5c4b1db6e01c17",
+      "nombre": "CrearFalloCopiaConsultaPrevia",
+      "line": 25
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.CompletarDiagnosticoCopiaConsultaPrevia\u00601(:AppResponses\u003CT\u003E,:string,:ILogger?,:long?,:long?)",
+      "sourceHash": "5b9bf236c78d912c5d8e1da1170a383dda0b97bebba5937173de8c04d55cdb92",
+      "nombre": "CompletarDiagnosticoCopiaConsultaPrevia",
+      "line": 65
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.ObtenerDiagnosticoCopiaConsultaPrevia\u00600(:object)",
+      "sourceHash": "5dadf83fd6c9eccdc6ee6fb421fc4b97517ad16cd6a510ceb4fcb7253374cbda",
+      "nombre": "ObtenerDiagnosticoCopiaConsultaPrevia",
+      "line": 84
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/ConsultaPrevia/Errors/ConsultaPreviaRadicadoErrorResponseFactory.Copia.cs:MiApp.Services.Service.Radicacion.ConsultaPrevia.Errors.ConsultaPreviaRadicadoErrorResponseFactory.RegistrarEventoCopiaSeguro\u00601(:AppResponses\u003CT\u003E,:DatabaseOperationDiagnostics,:ILogger?,:long?,:long?)",
+      "sourceHash": "57b123ac909edcf6e438b25b056d57e9574ada9c3accce16d002aca931753242",
+      "nombre": "RegistrarEventoCopiaSeguro",
+      "line": 95
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs:DocuArchi.Api.Controllers.Radicacion.ConsultaPrevia.ConsultaPreviaRadicadoController.CopiarDatosAsync\u00600(:ConsultaPreviaRadicadoCopiarDatosRequestDto,:CancellationToken)",
+      "sourceHash": "a19be3db03282d8a47b9360fc0c6087d832dea9fa239e2c9f1101e804f4ab0a9",
+      "nombre": "CopiarDatosAsync",
+      "line": 352
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

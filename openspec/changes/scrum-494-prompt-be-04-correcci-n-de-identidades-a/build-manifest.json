@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "0b4c1faa7f313e631d5d98caab0cc3d2a8700f70",
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545"
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa"
+    }
+  ],
+  "validationProfiles": [
+    "backend",
+    "docs",
+    "e2e-node"
+  ],
+  "runtimeAcceptanceEvidence": "Docs/Architecture/Radicacion/Core/SCRUM-494-identidades-copiar-datos/Evidencias/aceptacion-e2e.json",
+  "acceptanceStatus": "local_runtime_acceptance_passed",
+  "publicationStatus": "local_not_published"
+}

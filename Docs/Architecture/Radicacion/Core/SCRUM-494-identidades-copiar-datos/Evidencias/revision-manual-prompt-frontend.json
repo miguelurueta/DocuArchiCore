@@ -1,0 +1,185 @@
+{
+  "status": "frontend_scope_reviewed_automatic_backend_checks_not_applicable",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-17T22:27:48.764856+00:00",
+  "promptSha256": "6528e771e5041d104f3c2497ae52bacb0638516fcf2f96d3aa557228e078b489",
+  "scope": "Consumo React/TypeScript y documentación local, sin cambios backend ni ejecución frontend desde el coordinador.",
+  "checks": {
+    "standaloneContractAndExamples": true,
+    "exactLogicalPairsPreserved": true,
+    "suggestionAndMissingReferenceBehaviorSpecified": true,
+    "actualCaptureMetadataRequired": true,
+    "typedRequestIdsAndLabelsVerifiedByExistingBridge": true,
+    "realApiAndVisualE2ELevelsSeparated": true,
+    "existingFrontendDocumentationAndTestsRequired": true,
+    "backendImplementationNotRequested": true
+  },
+  "automaticFindings": [
+    {
+      "code": "DOCS_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "DOCS_FILE_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "DOCS_FILE_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "DOCS_FILE_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "CONTROLLER_ROUTE_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "CONTROLLER_CONTRACT_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "CONTROLLER_CONTRACT_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "CONTROLLER_CONTRACT_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_BASE_ERROR_SANITIZATION_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "CONTROLLER_BOUNDARY_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "SWAGGER_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DOC_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DOC_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DIAGRAM_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DIAGRAM_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DIAGRAM_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_DIAGRAM_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_ERROR_PATTERN_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_ERROR_PATTERN_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_ERROR_PATTERN_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "API_ERROR_PATTERN_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "E2E_REQUIRED",
+      "severity": "BLOCKER",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "OBSERVABILITY_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "OBSERVABILITY_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "OBSERVABILITY_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    },
+    {
+      "code": "OBSERVABILITY_REQUIRED",
+      "severity": "MAJOR",
+      "disposition": "not_applicable_backend_creation_rule",
+      "reason": "El prompt no construye controllers, servicios C#, Swagger, fábricas de errores o el arnés backend. Exige usar convenciones, documentación y pruebas del workspace React. El contrato del servidor sólo es una entrada de consumo."
+    }
+  ],
+  "limits": [
+    "No altera el reporte automático FAIL ni amplía el alcance a backend para satisfacerlo.",
+    "No aprueba implementación frontend, UI visual ni publicación Jira de un nuevo ticket."
+  ]
+}

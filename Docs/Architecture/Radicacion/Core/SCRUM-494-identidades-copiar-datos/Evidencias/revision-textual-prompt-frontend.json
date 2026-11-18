@@ -1,0 +1,207 @@
+{
+  "promptSha256": "6528e771e5041d104f3c2497ae52bacb0638516fcf2f96d3aa557228e078b489",
+  "report": {
+    "status": "fail",
+    "promptPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\Radicacion\\Core\\SCRUM-494-identidades-copiar-datos\\Prompt-React-FE04.md",
+    "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc": "2026-11-17T22:21:36.3812025Z",
+    "summary": {
+      "blockers": 16,
+      "major": 11,
+      "minor": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "severity": "BLOCKER",
+        "code": "DOCS_REQUIRED",
+        "message": "Falta ruta obligatoria de documentacion tecnica.",
+        "expected": "Docs/<Dominio>/<Componente>[/<Subcomponente>]/Core/SCRUM-000-resumen-del-asunto/",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 01-Resumen.md.",
+        "expected": "01-Resumen.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 02-Cambios-Tecnicos.md.",
+        "expected": "02-Cambios-Tecnicos.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "DOCS_FILE_REQUIRED",
+        "message": "Falta documento tecnico esperado: 05-Pruebas.md.",
+        "expected": "05-Pruebas.md",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_ROUTE_REQUIRED",
+        "message": "API/controller debe exigir ruta fisica canonica.",
+        "expected": "DocuArchi.Api/Controllers/<Dominio>/<Componente>/",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir [ApiController].",
+        "expected": "[ApiController]",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir [Authorize].",
+        "expected": "[Authorize]",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_CONTRACT_REQUIRED",
+        "message": "Controller debe exigir AppResponses<T>.",
+        "expected": "AppResponses<T>",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_BASE_ERROR_SANITIZATION_REQUIRED",
+        "message": "API debe exigir sanitizacion de errores tecnicos.",
+        "expected": "Sanitizacion de SQL, rutas, secretos, stack trace y ex.Message crudo.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_RAW_EXCEPTION_FORBIDDEN_REQUIRED",
+        "message": "API debe prohibir ex.Message crudo hacia frontend.",
+        "expected": "No ex.Message crudo hacia frontend; usar mensaje sanitizado y UserMessage.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "CONTROLLER_BOUNDARY_REQUIRED",
+        "message": "Controller debe prohibir SQL/acceso directo a repositorios y delegar a service/use case.",
+        "expected": "No SQL, no repository directo, delegar a service/use case.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "SWAGGER_REQUIRED",
+        "message": "API nueva debe exigir Swagger/OpenAPI.",
+        "expected": "Swagger/OpenAPI, request/response, codigos HTTP y AppResponses<T>.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_DOC_REQUIRED",
+        "message": "API/end-to-end debe exigir 05-Contratos-Api.md.",
+        "expected": "05-Contratos-Api.md",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_DOC_REQUIRED",
+        "message": "API/end-to-end debe exigir 06-Documento-Tecnico-Frontend.md.",
+        "expected": "06-Documento-Tecnico-Frontend.md",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/01-Casos-De-Uso.md.",
+        "expected": "Diagramas/01-Casos-De-Uso.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/02-Secuencia.md.",
+        "expected": "Diagramas/02-Secuencia.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/03-Estados.md.",
+        "expected": "Diagramas/03-Estados.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "API_DIAGRAM_REQUIRED",
+        "message": "API/end-to-end debe exigir diagrama: Diagramas/04-Clases.md.",
+        "expected": "Diagramas/04-Clases.md con Mermaid o representacion renderizable.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorCatalog.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorDescriptor.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: ErrorResponseFactory.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "API_ERROR_PATTERN_REQUIRED",
+        "message": "API critica debe exigir patron de errores: Sanitizacion.",
+        "expected": "ErrorCatalog, ErrorDescriptor, ErrorResponseFactory, Tests y Sanitizacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "BLOCKER",
+        "code": "E2E_REQUIRED",
+        "message": "Implementacion grande/end-to-end debe exigir E2E en Tools/e2e-agent o justificacion formal.",
+        "expected": "Tools/e2e-agent/ o justificacion.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "OBSERVABILITY_REQUIRED",
+        "message": "Falta observabilidad requerida: usuarioId.",
+        "expected": "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "OBSERVABILITY_REQUIRED",
+        "message": "Falta observabilidad requerida: durationMs.",
+        "expected": "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "OBSERVABILITY_REQUIRED",
+        "message": "Falta observabilidad requerida: errorCode.",
+        "expected": "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+        "evidence": ""
+      },
+      {
+        "severity": "MAJOR",
+        "code": "OBSERVABILITY_REQUIRED",
+        "message": "Falta observabilidad requerida: metaStatus.",
+        "expected": "requestId, usuarioId, fase/stage, durationMs, errorCode, metaStatus.",
+        "evidence": ""
+      }
+    ]
+  },
+  "interpretation": "Revisor genérico de backend activa reglas de construcción de API al detectar contratos consumidos en un prompt exclusivamente frontend. Se conserva FAIL; no se presenta como aprobación textual automática."
+}
