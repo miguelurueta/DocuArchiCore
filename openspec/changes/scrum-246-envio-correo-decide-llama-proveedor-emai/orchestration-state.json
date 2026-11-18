@@ -101,9 +101,10 @@
         "branch": "scrum-246-preparacion-validada",
         "implementationCommit": "2e47280236091387108a0033bb4f203011f51e4f",
         "verifiedRemoteBase": "52f0cd2d0a08eb87e670db94519615dd69a85a00",
-        "implementationPublished": true
+        "implementationPublished": true,
+        "latestPublishedHead": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c"
       },
-      "publishedImplementationSha": "3b56ab92db0c90fa0243dfa6cae523a796036b66",
+      "publishedImplementationSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
       "immutableReconstructedSha": "2e47280236091387108a0033bb4f203011f51e4f"
     },
     {
@@ -394,9 +395,54 @@
     "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/reconstruction-remote/summary.json",
     "remoteCiApproved": false
   },
+  "secretHygiene": {
+    "status": "local_validation_passed_remote_cutover_pending",
+    "securityBranch": "scrum-246-saneamiento-configuracion",
+    "remoteChanged": false,
+    "publicExposureGatePassed": false,
+    "sharedDatabaseRotationPending": false,
+    "historicalFindingsReviewPending": true,
+    "forcePushPerformed": false,
+    "backendExclusiveConfirmedByUser": true,
+    "backendCredentialRotationVerified": true,
+    "preexistingMissingSchemaAlias": "WFR",
+    "configurationChangeCommitSha": "3518804d76e181da03aaa0a2452e2dd0190a46e2"
+  },
+  "databaseReadiness": {
+    "userRequestedDaAndWfPreparation": true,
+    "daManifestMigrationApplied": true,
+    "daExistingEmailRowsPreserved": true,
+    "wfSchemaModified": false,
+    "wfEmailIntegrationDecisionPending": false,
+    "sourceAcsSenderReconciliationPending": false,
+    "inheritedDaOutboxRequiresDisposition": 0,
+    "consumersActivated": false,
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/36-Email-Centralizado-DA-WF.md",
+    "nativeFixtureChecksPassed": 23,
+    "nativeFixtureChecksFailed": 0,
+    "nativeApiAndFixtureStopped": true,
+    "wfAcceptedAsSource": true,
+    "daSchemaValidated": true,
+    "consumerDeploymentPending": false,
+    "scannerVerifiedForDaProfile": true,
+    "localSingleHostStorageVerified": true,
+    "completedTasks": [
+      "9.10",
+      "10.4"
+    ],
+    "legacyCancellationAuthorized": true,
+    "legacyCancellationVerified": true,
+    "legacyOutboxRowsCancelled": 4,
+    "manualWorkerDeploymentVerified": true,
+    "manualWorkerProfile": "EmailDaManual",
+    "workerCurrentlyRunning": false,
+    "manualProfileCommonAttachmentsEnabled": true,
+    "businessDocumentSourceConnected": false,
+    "workerEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md"
+  },
   "localDeliveryCandidate": {
     "status": "local_candidate_not_remote_materialized",
-    "functionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
+    "functionalCoreCommitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
     "repositories": [
       {
         "name": "MiApp.Models",
@@ -442,7 +488,7 @@
       },
       {
         "name": "DocuArchiCore",
-        "commitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
+        "commitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
         "branch": "scrum-246-integracion-da-wf-segura",
         "freshRemoteHeadSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
         "sameAsFreshRemoteHead": false
@@ -455,7 +501,7 @@
     "legacyRowsModified": true,
     "workersActivated": false,
     "publishedManifestUnchanged": true,
-    "readOnlyRemoteAuditAtUtc": "2026-11-18T15:52:11.612898+00:00",
+    "readOnlyRemoteAuditAtUtc": "2026-11-18T22:03:07.865281+00:00",
     "preparedWorktreesClean": true,
     "subsequentOperationalEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/39-Cancelacion-OTP-Heredados.md",
     "manualActivationVerified": true,
@@ -465,38 +511,18 @@
     "workerActivationVerified": true,
     "deploymentScope": "main_working_backend_local_manual_only",
     "immutableDeliveryApprovalPending": true,
-    "previousMetadataCoreCommitSha": "5f740d4f18041f20f62fb42cee419f5b86ff10f5"
-  },
-  "databaseReadiness": {
-    "userRequestedDaAndWfPreparation": true,
-    "daManifestMigrationApplied": true,
-    "daExistingEmailRowsPreserved": true,
-    "wfSchemaModified": false,
-    "wfEmailIntegrationDecisionPending": false,
-    "sourceAcsSenderReconciliationPending": false,
-    "inheritedDaOutboxRequiresDisposition": 0,
-    "consumersActivated": false,
-    "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/36-Email-Centralizado-DA-WF.md",
-    "nativeFixtureChecksPassed": 23,
-    "nativeFixtureChecksFailed": 0,
-    "nativeApiAndFixtureStopped": true,
-    "wfAcceptedAsSource": true,
-    "daSchemaValidated": true,
-    "consumerDeploymentPending": false,
-    "scannerVerifiedForDaProfile": true,
-    "localSingleHostStorageVerified": true,
-    "completedTasks": [
-      "9.10",
-      "10.4"
-    ],
-    "legacyCancellationAuthorized": true,
-    "legacyCancellationVerified": true,
-    "legacyOutboxRowsCancelled": 4,
-    "manualWorkerDeploymentVerified": true,
-    "manualWorkerProfile": "EmailDaManual",
-    "workerCurrentlyRunning": false,
-    "manualProfileCommonAttachmentsEnabled": true,
-    "businessDocumentSourceConnected": false,
-    "workerEvidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/40-Worker-DA-Manual-Verificado.md"
+    "previousMetadataCoreCommitSha": "5f740d4f18041f20f62fb42cee419f5b86ff10f5",
+    "metadataCoreCommitSha": "aeac76cff7f824b12d472301c6bd0ed15a92c4a9",
+    "runtimeFunctionalCoreCommitSha": "5232dc678797c5ba81f3ed455291495f1fabf942",
+    "documentationCoreCommitSha": "7740d721e81920d3fe4dcf90f036fb14849f8d40",
+    "documentationValidation": {
+      "preparedDotnetPassed": 28,
+      "preparedNodePassed": 37,
+      "mainArchitectureDotnetPassed": 10,
+      "sourceBinding": "prepared_satellite_commits",
+      "evidence": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/documentation-delivery/validation.json"
+    },
+    "latestCiAttempt": 3,
+    "ciBlocker": "github_billing_before_steps"
   }
 }

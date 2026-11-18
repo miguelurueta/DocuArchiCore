@@ -32,3 +32,6 @@ Este reintento comprueba disponibilidad de CI para el head remoto anterior; no v
 Habilitar una vía operativa de CI; publicar la composición local definitiva; obtener revisión vigente y resultados sobre sus SHAs reales; ejecutar los gates, integrar PRs y después cerrar Jira/archivar. Las copias filtradas de historial continúan como propuestas locales: no se aplica una reescritura masiva ni se declara saneado el historial remoto por haber revisado una copia.
 
 La evidencia de esta preparación está en `Evidencias/documentation-delivery/validation.json`. La preparación local facilita retomar publicación; no equivale a completar 8.4 ni 8.5.
+
+
+Commit local de documentación validada: `7740d721e81920d3fe4dcf90f036fb14849f8d40`, sobre el runtime previamente preparado `5232dc678797c5ba81f3ed455291495f1fabf942`. Es un commit real local; no está publicado ni aprobado por CI remoto.
