@@ -8,4 +8,4 @@ La [aceptación local](Evidencias/aceptacion-e2e.json) reúne 163 pruebas contro
 
 La validación DOC contrasta 597 símbolos, cuatro diagramas, cuatro casos y siete endpoints del controller compartido; no certifica totalidad de comportamiento. LEG revisa 19 miembros, con cuatro excepciones de nombre por compatibilidad. ERR conserva evidencia ejecutada de sus ocho requisitos. El revisor textual genérico de backend rechazó el prompt frontend; su contrato y alcance se revisaron manualmente sin alterar ese resultado ni inventar instrucciones backend en React.
 
-Aceptación runtime local completada. Revisión global final, publicación/CI, merges, entrega final, archivo y Jira continúan según las tareas y el manifiesto; no declarar el ticket cerrado antes de verificarlos.
+Aceptación runtime local completada. La revisión arquitectónica local está aprobada y ligada al snapshot revisado. Publicación/CI, merges, entrega final, archivo y Jira se verifican en el estado operativo; no declarar el ticket cerrado antes de completarlos.
