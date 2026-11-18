@@ -1,0 +1,1750 @@
+{
+  "source": "Actual VSTest TRX; test data and logs omitted from public receipt",
+  "rawTrxSha256": "bca719070907b2c141751c8325921606d408665144ce09964882475c1b0f003e",
+  "counters": {
+    "total": "286",
+    "executed": "284",
+    "passed": "284",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "reviewedRepositories": {
+    "DocuArchiCore": "8b0e697c837263f0cb423b3671c9ba95f9ab0168",
+    "DocuArchi.Api": "a10254fe6803cae33267521bbd661b9359fcbe0b",
+    "DocuArchiCore.Abstractions": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+    "MiApp.DTOs": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+    "MiApp.Models": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+    "MiApp.Repository": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+    "MiApp.Services": "2eb60193d7578c28ddceb8c57148ca3154d9744c"
+  },
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/EmailRepository.Tests/Run-LocalMySql.ps1 -MySqlBin <local MySQL 8.0.45 bin>",
+  "tests": [
+    {
+      "testId": "66fcaf69-d848-e420-760f-9f00f1cad09e",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers"
+    },
+    {
+      "testId": "633598be-fcf2-5e23-dbe3-5428229a7391",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "8a736f54-dd95-ab7a-f0a0-fdd0a0f6eede",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "PersistedBudgetCannotResetWithFreshDeliveryCount"
+    },
+    {
+      "testId": "afe51579-6547-62cd-8845-4c64297ab78b",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "InvalidHandlerWindowIsRejectedByRegisteredOptionsValidation"
+    },
+    {
+      "testId": "6d4d0d21-d22c-7f86-3afa-3f6ded45776d",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "InvalidPersistedSenderNeverFallsBackToGlobalSender"
+    },
+    {
+      "testId": "44b7341c-b3f1-bc40-63ad-a41efbe14676",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_Post_preserves_failure_cause_contract_and_safe_correlated_logs"
+    },
+    {
+      "testId": "f741bbcd-fa10-79b7-7c52-d4f4b50de6b5",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "AttachmentRowsAndManifestArePassedToAtomicWriteBeforeQueue"
+    },
+    {
+      "testId": "2f9c0d9e-7cd3-5e91-ece2-5bc76ce6f780",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "RejectedContentRemovesOnlyUncommittedCopy"
+    },
+    {
+      "testId": "bbbf7e6a-3376-c3ab-7d20-8d7fa23ba48a",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending"
+    },
+    {
+      "testId": "6ab88b52-f5e6-115b-0f9e-3fe16303583c",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Mermaid_parser_rejects_missing_or_invalid_required_diagrams"
+    },
+    {
+      "testId": "71596b40-c7ae-f147-b5c7-0a5a27d9e65c",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "AcceptedWorkflowSourceDoesNotAuthorizeUnconfiguredSource"
+    },
+    {
+      "testId": "bbf57b26-4a9b-681e-3905-16ae02baef53",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "fced1d44-4c90-316b-6d4e-50472e9b4998",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "DisabledAttachmentsDoNotOpenStorage"
+    },
+    {
+      "testId": "de1c2bd2-f484-8c8b-9512-c163d9293a1c",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers"
+    },
+    {
+      "testId": "c9b4690f-6d59-797b-6497-d038659390b8",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "MissingProviderCredentialsAreNotBypassedByAnInjectedClient"
+    },
+    {
+      "testId": "962eff92-718b-df5e-1f84-92db39539af7",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "RepeatedRegistrationKeepsOneWorkerHealthCheckAndNoDisabledHostedConsumer"
+    },
+    {
+      "testId": "8a48ab67-58ed-2328-1e30-c53c612ba2b1",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending"
+    },
+    {
+      "testId": "78281686-353e-3218-26f0-26ad93a00a45",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_Post_preserves_failure_cause_contract_and_safe_correlated_logs"
+    },
+    {
+      "testId": "dd7edcea-874c-82e4-e9b3-898de6300693",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "7947aa05-c67d-8fa1-d40f-13093b313597",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "066fb069-5ff3-5d59-ebce-478f3ccdc74d",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "3435a082-b20e-273a-d06f-388fffc66a05",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "62acc5ed-1dd1-3cab-2bbf-e6025f0ad44e",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "ExistingKeyIsReservedRegardlessOfState"
+    },
+    {
+      "testId": "15fe2119-c3f5-3b7a-a555-3ea8516e10cc",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "DependencyInjectionSelectsLoggerConstructor"
+    },
+    {
+      "testId": "840f28cd-a14e-f3b5-7415-fee4e47183ae",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "PreparedHandleIsBoundToAuthorizationContext"
+    },
+    {
+      "testId": "00c41315-77c8-21f8-2c6f-afeddc404b38",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "109dec8d-6e20-6eb9-a143-6e534e07cefb",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "EnvironmentAndCommandLineKeepPrecedenceOverPrivateFile"
+    },
+    {
+      "testId": "5923bb16-0278-6e5c-1d64-746736ea4dc9",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Structural_identity_distinguishes_parameter_types_with_same_short_name"
+    },
+    {
+      "testId": "d87e6d0f-5e7b-12d4-ea92-af43f7ea0014",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "EnviarAsync_rechaza_claim_ausente_sin_invocar_service"
+    },
+    {
+      "testId": "ee4be47d-032a-8eef-c88c-4fef34aeecd2",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "MissingPermissionIsSafeAndNeverPersistsOrPublishes"
+    },
+    {
+      "testId": "b2c687b7-4352-023f-650d-7510420d1e8a",
+      "outcome": "Passed",
+      "class": "EmailUncertainOutcomeTests",
+      "method": "ProviderExceptionIsQuarantinedAndRedeliveryDoesNotSendAgain"
+    },
+    {
+      "testId": "181e4b53-9410-3cc9-e6db-6f3fc19058ce",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "ExistingKeyIsReservedRegardlessOfState"
+    },
+    {
+      "testId": "2dd724c2-1c02-1f32-9192-76e4b04ffa43",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "StoredRecipientFormatsAreForwardedToAcsWithoutNetwork"
+    },
+    {
+      "testId": "e59cabd1-6481-2a50-ac28-efa2eff3badf",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ConcurrentCallbacksHaveDifferentScopesAndDisposeThem"
+    },
+    {
+      "testId": "789afffb-2fde-18e0-8019-a32378e63ece",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "SenderErrorsHaveDefinedHttpStatus"
+    },
+    {
+      "testId": "ed7ddccd-5ce1-31b7-cc68-aff28ff96b27",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "StorageErrorsNeverCallProviderAndDifferentiateRetry"
+    },
+    {
+      "testId": "673fb87d-c88a-5ef2-e262-921a68363857",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticIdentitiesDistinguishNamespacesAndActualOverloads"
+    },
+    {
+      "testId": "4fef48fd-f7c2-33b5-9175-d3bc5bde103a",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending"
+    },
+    {
+      "testId": "8ef30ad1-40f2-7f7c-e000-ad99110cb72d",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "EnviarAsync_rechaza_crlf_antes_del_service"
+    },
+    {
+      "testId": "783ef0fe-3aa6-36cd-dafa-e2da0e5c5547",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "RejectedProviderRetriesThenDeadLettersOnlyAfterPersistingFailure"
+    },
+    {
+      "testId": "e56e5358-d84d-5ca1-68c8-40051d2859aa",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "SameKeyWithAnotherVersionReturnsConflictWithoutQueue"
+    },
+    {
+      "testId": "fdb566e5-3801-9805-d059-b361151753bc",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "EnvironmentAndCommandLineKeepPrecedenceOverPrivateFile"
+    },
+    {
+      "testId": "a78706af-8d4b-8378-4abb-97d8bf9db289",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "PreparedHandleIsBoundToAuthorizationContext"
+    },
+    {
+      "testId": "693aa71a-1a04-36e2-3412-a29796f3bcd6",
+      "outcome": "Passed",
+      "class": "EmailAttachmentScannerTests",
+      "method": "UnauthenticatedRemoteDaemonCannotBeConfigured"
+    },
+    {
+      "testId": "e31eda98-e653-9a82-a7ef-5c4468f9b364",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "ac24306d-1267-2583-ea4b-25038e028094",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InvalidKeysNeverReachEngine"
+    },
+    {
+      "testId": "50152077-c424-0f4a-1c2b-ba60ce21df29",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "EmailSourceInventoryAndAllRequiredDiagramsMatchSemanticCode"
+    },
+    {
+      "testId": "0d3f2691-b13c-52f7-b366-5265f41e11ba",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "PreparedHandleIsBoundToAuthorizationContext"
+    },
+    {
+      "testId": "6f806fab-ffa4-1a74-fca0-addfb1e0adb8",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "StateQueryIsReadOnly"
+    },
+    {
+      "testId": "a95fbe4b-4d40-014c-f0da-433eccdf52ce",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "DisabledHealthDoesNotReadRepository"
+    },
+    {
+      "testId": "c133db5a-efd8-e6d5-8e7a-d8dd7c74eb2f",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "PrivateProfileLoadsIntoRealEmailOptionsWithoutChangingActivationFlags"
+    },
+    {
+      "testId": "61af1749-8dfb-d786-78aa-725ab7046e91",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "OnlyUuidRequestIdsAreProjectedAndResponseBodyIsExcluded"
+    },
+    {
+      "testId": "0af6cce4-111a-b79a-58b2-d89fb11047e5",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "feb86b91-4d02-e8a5-bea7-f5fb3e77dcf2",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ShutdownUsesBoundedIndependentTokenAndClearsHealth"
+    },
+    {
+      "testId": "d4aa1a8b-3108-0961-11bb-3d5064b5aa08",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "HealthIsPassiveAndDoesNotLeakRepositoryException"
+    },
+    {
+      "testId": "ffa84804-8042-98a3-997f-5286143aa760",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "CancelledSendDoesNotCallAcs"
+    },
+    {
+      "testId": "2afc0192-5fdb-c30b-8f85-b9f0e2926666",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "CallbackScopeIsDisposedAfterFailureOrCancellation"
+    },
+    {
+      "testId": "797b810d-b835-01d0-ed12-c48857bfff6f",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "DefaultBusinessSourceStillDeniesTheSyntheticRequest"
+    },
+    {
+      "testId": "a29b2db0-b6d4-9e49-c3bd-7ca3b877d8ce",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_controller_exception_is_controlled_without_logging_provider_details"
+    },
+    {
+      "testId": "ad0a537f-e0bd-7c72-b634-97b42850b931",
+      "outcome": "Passed",
+      "class": "RemitentesRepositoryTests",
+      "method": "FiltersCompanyActiveStateAndOptionalAddress"
+    },
+    {
+      "testId": "ef43416e-e2e6-3e05-ffa1-e8a845b0bbef",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Required_diagrams_exist_have_mermaid_and_resolve_code_references"
+    },
+    {
+      "testId": "4c8786ac-2740-6173-b924-0d58a62ec515",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "DangerousNamesFailBeforeReadingSource"
+    },
+    {
+      "testId": "f14fce32-9e3b-961f-4612-1aed87630454",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "InvalidPersistedSenderNeverFallsBackToGlobalSender"
+    },
+    {
+      "testId": "3088d48b-6f29-98af-1fac-c1eb6c331a75",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "CompanyScopesIdempotencyEvenForSharedSenderAndDatabase"
+    },
+    {
+      "testId": "e580f2c1-6c48-a89c-4601-d2c417a38643",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes"
+    },
+    {
+      "testId": "252223c1-fd7c-bb82-0b0e-6e27a5be8d21",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "ConfiguredAliasIsAcceptedCaseInsensitively"
+    },
+    {
+      "testId": "faead212-d0b0-755d-de16-88e4c1ab7eac",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests",
+      "method": "StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol"
+    },
+    {
+      "testId": "9e1ddfad-c2a9-fdd5-87eb-09bec24a15e4",
+      "outcome": "Passed",
+      "class": "EmailUncertainOutcomeTests",
+      "method": "ExpiredReservationDuringSlowProviderCallMustNotRepublishInFlightEmail"
+    },
+    {
+      "testId": "266c9aec-f57c-6948-c31a-abe27d57b234",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Compiler_metadata_rejects_inconsistent_references"
+    },
+    {
+      "testId": "5aa118a1-5d1c-61c6-59f4-944fe15d4915",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "InvalidPrivateProfileFailsWithControlledDiagnostic"
+    },
+    {
+      "testId": "72d21ba3-3b40-29f9-1c1d-a958ba2b533c",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "SettlementFailureNeverCausesASecondSettlement"
+    },
+    {
+      "testId": "05915de9-15a7-f978-4c14-263f126d1e72",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "PreparedHandleIsBoundToAuthorizationContext"
+    },
+    {
+      "testId": "b8570bda-eeae-0173-7121-bfa2c51479e1",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "QueueFailureReturnsPersistedIdentityAndSanitizedError"
+    },
+    {
+      "testId": "e9a7f137-a442-1a45-1b8f-9ab6163947af",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "e819d7fc-8fc0-db0e-32f2-b19658d19439",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "InFlightOrUncertainMessagesAreNotSentAgain"
+    },
+    {
+      "testId": "da5372ad-11bd-b37f-17ec-a9f6c056e4fe",
+      "outcome": "NotExecuted",
+      "class": "EmailRepository.Tests.Scrum244ApiE2eTests",
+      "method": "EnviarCorreo_EndpointReal_PropagaTrazabilidad"
+    },
+    {
+      "testId": "ab0b5022-e159-babc-d224-0da8461b5b29",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "FreshInFlightOutboxIsNotRecoveredBeforeExpiry"
+    },
+    {
+      "testId": "a2079970-9ebe-baad-223b-9046853f6b07",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "AzureReceivesActualAttachmentBytes"
+    },
+    {
+      "testId": "7477c7c9-0d13-30fe-55d5-1642479d0922",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "AcceptedWorkflowSourceUsesConfiguredPersistenceAndSeparateIdempotencyScope"
+    },
+    {
+      "testId": "e86df262-6d08-df39-dc1d-44bb5b98da7a",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "InvalidHttpStatusIsNotPresentedAsAnHttpResponse"
+    },
+    {
+      "testId": "12d4a98b-9a86-56de-e120-4541c2400674",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "ChangedConfigurationDoesNotModifyAlreadyPersistedSender"
+    },
+    {
+      "testId": "56a325c6-30e6-6774-9f69-424a20e2f4a0",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending"
+    },
+    {
+      "testId": "79e59dbe-f4d4-9757-4d98-6a7c368ca30b",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "SuccessfulSendUsesAttachmentContractAndPersistsBeforeAcknowledgment"
+    },
+    {
+      "testId": "f2d8fbb9-5553-f7a9-2719-5d0d57d5c110",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Mermaid_parser_rejects_missing_or_invalid_required_diagrams"
+    },
+    {
+      "testId": "7ecdb92f-6f18-4eec-a1f8-62208e269ab0",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending"
+    },
+    {
+      "testId": "e358526d-0476-0436-8a6a-2b4583f914d1",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "StoredRecipientFormatsAreForwardedToAcsWithoutNetwork"
+    },
+    {
+      "testId": "6a2880ab-1d74-bea7-c43d-a3f4682549a1",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "98213ff5-3f2f-6b3d-cae6-1d882dfbad47",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication"
+    },
+    {
+      "testId": "ad6535d7-9938-b464-2da4-665130daccbc",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "UsesConfiguredSenderAndNameBeforePublish"
+    },
+    {
+      "testId": "f6c3b94a-6e15-058b-f9d1-0ab39703feea",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "ManualRecoveryCannotPublishFromAnotherDatabaseIntoThisQueue"
+    },
+    {
+      "testId": "44440aae-bc49-fc8b-3eac-9e543dc1b9b2",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "FailedClaimPreventsProviderCall"
+    },
+    {
+      "testId": "3579330f-8e4a-a369-c797-371050e92018",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "DangerousNamesFailBeforeReadingSource"
+    },
+    {
+      "testId": "6f116547-9623-d3ad-c1ff-db8210659863",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "e281e47d-102a-a664-a722-8035e522ea32",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "InvalidReferenceIsDeadLetteredWithoutReadingDatabase"
+    },
+    {
+      "testId": "4123dc8c-bd51-81be-300a-b22c802188c5",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "AcsUsesPersistedSenderInsteadOfGlobalConfiguration"
+    },
+    {
+      "testId": "734806ee-0e83-20d1-fe6c-c9f4548a3860",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "07fd5ba3-1328-93c8-3a60-bc38024ea410",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "InFlightOrUncertainMessagesAreNotSentAgain"
+    },
+    {
+      "testId": "63d7b606-feb3-f7a6-4e07-0389445d5cac",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "86739b26-880f-8f8f-8750-8f2ad61d096d",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "CallbackScopeIsDisposedAfterFailureOrCancellation"
+    },
+    {
+      "testId": "cfca91ab-e0e2-4663-d2e2-5655cdc42638",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "ConcurrentLoserRecoversWinnerWithoutPublication"
+    },
+    {
+      "testId": "ea0ce7ac-3517-c2f1-4f53-d340b4bea585",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_real_mysql_failed_result_preserves_numeric_provider_cause"
+    },
+    {
+      "testId": "4445c001-15fa-59f5-6fda-fe976256ab1d",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "FailedPublicationIsMarkedForRetryWithoutLeakingTechnicalMessage"
+    },
+    {
+      "testId": "35073d96-3dd6-2394-e241-b06c59349fee",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "ModuleResolvesServiceAndRepositoryWithoutDuplicateRegistrations"
+    },
+    {
+      "testId": "ad14368f-bd1d-728a-0402-d190e171d80f",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "SizeIsEnforcedWhileCopying"
+    },
+    {
+      "testId": "f090b53e-6e8e-5637-ff46-6cd37e25c684",
+      "outcome": "Passed",
+      "class": "LargeAttachmentFixtureTests",
+      "method": "FourMiBFileIsValidPdfAndOriginalFixtureIsUnchanged"
+    },
+    {
+      "testId": "a7c55320-c79e-530d-530b-5c983e4d2421",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "SelectedDocumentSourceOnlyAcceptsItsExplicitNameAndIdentity"
+    },
+    {
+      "testId": "73a8e021-04cc-cacc-f9ad-451e35bb194e",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Compiler_metadata_rejects_inconsistent_references"
+    },
+    {
+      "testId": "79eb7106-93a1-ed60-b483-052a26b7c4c8",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "0fcf8b84-2285-3391-a282-a87e3adad9c8",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "EnvelopeMismatchNeverSends"
+    },
+    {
+      "testId": "14697ea4-4cff-81a9-f603-0304d2d720c0",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "ImmediateSecondRecoveryMustNotRepublishFreshInFlightOutbox"
+    },
+    {
+      "testId": "e855aef0-5f9d-17db-c309-901b61370240",
+      "outcome": "Passed",
+      "class": "EmailQueueSenderContractTests",
+      "method": "RejectsInvalidEnvelopeBeforePublishing"
+    },
+    {
+      "testId": "193ec76c-841d-6aef-c3c0-92e8bed6f849",
+      "outcome": "Passed",
+      "class": "Scrum246LockLossTests",
+      "method": "LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends"
+    },
+    {
+      "testId": "d4b1d6ef-bd6c-0347-0fad-3180085abc92",
+      "outcome": "Passed",
+      "class": "EmailCentralizedRoutingTests",
+      "method": "AttachmentAuthorizationUsesActualClaimAliasAndCompany"
+    },
+    {
+      "testId": "01b2bafa-bf00-1ceb-83e4-e28712bed4b0",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Repository_diagnostic_is_safe_even_when_serialized_before_the_service"
+    },
+    {
+      "testId": "fa9d309b-c934-29e0-63fb-c57e6ad9f4d0",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "CancellationDisposesScopeAndDoesNotSettle"
+    },
+    {
+      "testId": "61ed56e1-1d5e-2bc3-08f1-f81e0d8d64cc",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InsertDistinguishesConflictFromTechnicalFailure"
+    },
+    {
+      "testId": "9fd03130-ea45-6cd8-889f-babfffe09bde",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "SnapshotSurvivesSourceChangeAndNewStoreInstance"
+    },
+    {
+      "testId": "d6d34b10-accc-656b-6969-8f301c78709f",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "ContextAccessorRequiresTheExactFixtureBusinessOperation"
+    },
+    {
+      "testId": "5a983f25-8f24-2f40-b62f-c35dc3f9c790",
+      "outcome": "Passed",
+      "class": "EmailCentralizedRoutingTests",
+      "method": "InvalidRoutingAllowlistCannotStart"
+    },
+    {
+      "testId": "900d66d6-0a24-1f06-6e4b-54b8148a5c63",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "RecoveryWorkerUsesTheConfiguredDatabaseSnapshot"
+    },
+    {
+      "testId": "96bc64e1-6675-26ae-6afa-3bd4c47a2c95",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers"
+    },
+    {
+      "testId": "42aef0f8-a1da-4afe-4ed9-7a4248f7ef7a",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "HostedConsumerFailuresDoNotLogRawSecrets"
+    },
+    {
+      "testId": "f23a44af-f45b-6059-d667-9f5c2483fd1a",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InvalidKeysNeverReachEngine"
+    },
+    {
+      "testId": "cb6c24df-4128-8b93-c0e5-fd0e0acbed8a",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "InvalidPersistedSenderNeverFallsBackToGlobalSender"
+    },
+    {
+      "testId": "d6ea008c-b7c5-b26d-2f53-6609cf373e40",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "NullEntitiesReturnValidationFailure"
+    },
+    {
+      "testId": "abd5ca6b-4e38-e1a4-f84a-f7ca27502c43",
+      "outcome": "Passed",
+      "class": "IdempotenciaMySqlTests",
+      "method": "UniqueConstraintRejectsConcurrentAndInactiveKeys"
+    },
+    {
+      "testId": "525ec9b6-142e-bc3e-58e5-a139fde95148",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ProviderExceptionOrTimeoutIsQuarantinedWithoutResend"
+    },
+    {
+      "testId": "f147ddba-7ed6-36d2-8142-475745c7cefd",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "8d6d0dcf-9274-dedf-7182-3f30d9b1e9ec",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "f4ef55f6-815f-002a-79f7-07684e51a357",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "RepeatedModuleRegistrationKeepsBothProvidersOnce"
+    },
+    {
+      "testId": "a09dfa7d-e993-3a1a-53b8-a63611c9709e",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "CrossDatabaseSourceIsRejectedUnlessExplicitlyAccepted"
+    },
+    {
+      "testId": "558cf923-bbb7-b33c-abf5-0e5d90db015b",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "UnknownProviderIsPermanentAndNotAnUncertainSend"
+    },
+    {
+      "testId": "500626b4-d80e-9e35-1433-28d105473122",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "AcknowledgmentRequiresConfirmedSentState"
+    },
+    {
+      "testId": "c6867306-ea42-3e79-1133-1c269428c097",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "0fac2563-217e-682e-5de4-83929f8f4c57",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "UnknownExceptionTypeAndAggregateChildrenAreBoundedAndSanitized"
+    },
+    {
+      "testId": "d5c6fa31-3c94-a90a-309c-66d60962b649",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "StoredRecipientFormatsAreForwardedToAcsWithoutNetwork"
+    },
+    {
+      "testId": "0ee4942a-eb68-9dc9-1315-aac1ee5e9c41",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "MissingOptInLeavesOriginalConfigurationUntouched"
+    },
+    {
+      "testId": "605221c8-25b8-4c7f-0754-ef3b4af6d85a",
+      "outcome": "Passed",
+      "class": "PublishedContractTests",
+      "method": "PublishedCompanyCodeIsPreserved"
+    },
+    {
+      "testId": "55aff4d8-8845-f89d-aa0e-7a8c99851810",
+      "outcome": "Passed",
+      "class": "EmailAttachmentScannerTests",
+      "method": "UnauthenticatedRemoteDaemonCannotBeConfigured"
+    },
+    {
+      "testId": "200c8806-a383-dc38-d67a-c67cce938a6b",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "InvalidKeysDoNotReachRepository"
+    },
+    {
+      "testId": "1721cf31-6e12-82de-8a7b-fbe2603a92bf",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "SettlementFailureNeverCausesASecondSettlement"
+    },
+    {
+      "testId": "ff154d2c-8225-ebef-7957-8f4a0bdb5b86",
+      "outcome": "Passed",
+      "class": "DespachoIntegrationContractTests",
+      "method": "RepositoryPassesThreeEntitiesToOneAtomicOperation"
+    },
+    {
+      "testId": "7e3a9b73-890b-c3d8-fb00-04c3613d8e95",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "MissingOrInvalidCompanyDoesNotInvokeService"
+    },
+    {
+      "testId": "edb2128e-d954-a795-1782-564e104aa9f7",
+      "outcome": "Passed",
+      "class": "EmailQueueSenderContractTests",
+      "method": "RejectsInvalidEnvelopeBeforePublishing"
+    },
+    {
+      "testId": "50ff1eea-993a-5d87-e1ff-11e7da0756de",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "ExternalPathsAreRejected"
+    },
+    {
+      "testId": "25923c9e-3256-74d9-545c-efe673abaeac",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "OnlyUuidRequestIdsAreProjectedAndResponseBodyIsExcluded"
+    },
+    {
+      "testId": "1971f3b1-e58b-0e25-ce3c-0d071fa13109",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "LegacyConcurrencyDoesNotEnableRealPrefetch"
+    },
+    {
+      "testId": "26b186c0-5209-6fe1-5e77-1bdfedc8f128",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "a48d7f0e-d4f7-6215-ce5f-6e7de002aba4",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "UsesConfiguredSenderAndNameBeforePublish"
+    },
+    {
+      "testId": "2a2ae954-8ee8-b2ed-6098-66abab43cf84",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "PendingOutboxIsPersistedBeforePublishingWithOriginalIdentifiers"
+    },
+    {
+      "testId": "05e81ed0-e13a-df39-a81d-c189638fe592",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "RejectedProviderRetriesThenDeadLettersOnlyAfterPersistingFailure"
+    },
+    {
+      "testId": "2184312a-09b5-0afd-cf6c-b211a9538ab4",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "WrappedHttpAndDnsFailuresPreserveBothSignals"
+    },
+    {
+      "testId": "b278dad3-c540-2629-123f-0779ad7d25f9",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Compiled_signatures_reject_changed_diagram_calls"
+    },
+    {
+      "testId": "a74aa266-c9f7-14bb-ead7-18071e079a40",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "AlreadySentDeliveryIsAcknowledgedWithoutCallingProvider"
+    },
+    {
+      "testId": "47876c2f-274b-8155-870e-2ebf01f273ae",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "54db0fa0-ee54-6bb7-a248-3816a02d3e86",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "BlockedCertimailIsPermanentAndRecordDeconstructionIsCompatible"
+    },
+    {
+      "testId": "02d6e692-6a4a-b0ee-ad45-6fe6363842ea",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "SenderErrorsHaveDefinedHttpStatus"
+    },
+    {
+      "testId": "d4238594-a2aa-c613-2e53-fa23688fd841",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "InvalidKeysDoNotReachRepository"
+    },
+    {
+      "testId": "51c05393-22a1-30be-72a1-37c214c98540",
+      "outcome": "Passed",
+      "class": "EmailQueueSenderContractTests",
+      "method": "RejectsInvalidEnvelopeBeforePublishing"
+    },
+    {
+      "testId": "cbf73ef5-0159-9736-e176-f8d6e24c40cb",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "9435cf62-5aff-9bce-5f4c-f724b737fea3",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "MainCompatibilityOverloadWithoutCompanyFailsBeforeRepositoryOrQueue"
+    },
+    {
+      "testId": "3b4e59b1-5bda-d540-e2fd-5a54b57a3946",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "IncompleteManifestPersistsFailureWithoutProviderCall"
+    },
+    {
+      "testId": "5e1a3932-a89e-b2d3-9e9b-f8d8a55c467e",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "CrossDatabaseSourceIsRejectedUnlessExplicitlyAccepted"
+    },
+    {
+      "testId": "e623d6ac-5130-1ff9-a0ee-44b25288c85a",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "CancellationAfterPersistenceDoesNotPublish"
+    },
+    {
+      "testId": "110ed134-cc9d-3701-0991-2758c6756634",
+      "outcome": "Passed",
+      "class": "EmailUncertainOutcomeTests",
+      "method": "AcceptedEmailWithFailedSentStateIsNotAcknowledgedOrSentAgain"
+    },
+    {
+      "testId": "1579a484-9802-0dd0-1c7b-a50074182d8f",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Required_diagrams_match_compiled_symbols_and_mermaid_grammar"
+    },
+    {
+      "testId": "c117a358-feb5-38de-625a-2dec413ab57b",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "ReplayUsesOriginalStateWithoutConsultingCatalogOrWriting"
+    },
+    {
+      "testId": "f89b5588-de19-eeb7-f3a7-bcb97ea7e5df",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "EnvelopeMismatchNeverSends"
+    },
+    {
+      "testId": "543e7ee9-dc18-822e-c367-3e5ed17b422c",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "7550c389-66e5-5a91-bab7-26b2782a98d6",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes"
+    },
+    {
+      "testId": "13bfcef1-326f-9e6a-95a8-68c38aa720c6",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests",
+      "method": "StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol"
+    },
+    {
+      "testId": "2a2257b4-d165-b0bb-9447-d5a0deab9e12",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "RoutedSourceStillRequiresSenderForAuthenticatedCompany"
+    },
+    {
+      "testId": "26e86596-0b82-23f0-b0d8-3172708f5336",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "InvalidRecipientRejectsWholeRequestRegardlessOfLegacyPartialOption"
+    },
+    {
+      "testId": "81476595-153c-a583-804b-c818e9d536a1",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ExhaustedRecoveryPersistsFailureAndNeverRepublishes"
+    },
+    {
+      "testId": "6ca823d1-4588-126f-ae0d-deb2389bda40",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "PublishesOnlyAfterAtomicPersistenceWithMatchingIdentity"
+    },
+    {
+      "testId": "5f26c323-03f9-aeb9-61e2-bffe7d8a116f",
+      "outcome": "Passed",
+      "class": "RemitentesRepositoryTests",
+      "method": "CancelledLookupDoesNotReachDatabase"
+    },
+    {
+      "testId": "a2861942-0782-84b1-2f9b-a46258f629be",
+      "outcome": "Passed",
+      "class": "Scrum246LockLossTests",
+      "method": "LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends"
+    },
+    {
+      "testId": "ea15c422-357c-4cff-dcf8-78c30b4cd956",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "MissingCompanyNeverReachesRepository"
+    },
+    {
+      "testId": "74f0fa1c-8854-6b38-7bc9-336195431cba",
+      "outcome": "Passed",
+      "class": "EmailCentralizedRoutingTests",
+      "method": "RepeatedConfigurationBindingDoesNotDuplicateAcceptedSources"
+    },
+    {
+      "testId": "848bd676-e181-69eb-4327-0a4d2a7de7d9",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "InvalidPersistedSenderNeverFallsBackToGlobalSender"
+    },
+    {
+      "testId": "18edd6bc-4678-a1d8-ca49-6066d5c08360",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "InvalidPrivateProfileFailsWithControlledDiagnostic"
+    },
+    {
+      "testId": "aa8cd4cf-423d-91ab-df01-75098f2d46a3",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "IdempotencyIncludesVersionEvenInNonStrictMode"
+    },
+    {
+      "testId": "7a1dd476-d9a8-19fc-039e-28aa78760f29",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "DangerousNamesFailBeforeReadingSource"
+    },
+    {
+      "testId": "aef056ad-94ec-1353-659b-7c46a91870ec",
+      "outcome": "Passed",
+      "class": "WorkerBrokerOwnershipTests",
+      "method": "CleanupRequiresExactOwnedQueueAndMetadata"
+    },
+    {
+      "testId": "34abd46f-1bc1-cb4a-ff69-debbb73a0efa",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "SettlementFailureNeverCausesASecondSettlement"
+    },
+    {
+      "testId": "c2187f19-f93b-a022-05aa-350651a02dc8",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "SenderErrorsHaveDefinedHttpStatus"
+    },
+    {
+      "testId": "19496bb1-b84e-4b8e-2139-8dcec525302c",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InsertNormalizesBoundaryKeyWithoutMutatingEntity"
+    },
+    {
+      "testId": "5573915e-15db-fce5-0775-f534842414a0",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InvalidKeysNeverReachEngine"
+    },
+    {
+      "testId": "f6f6759f-1c1b-ead4-3d2e-d50f89977c0b",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "EnviarAsync_sanitiza_excepcion_tecnica"
+    },
+    {
+      "testId": "a6407e28-2bbe-0dc4-e29b-2dd25533e931",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "e9f84172-2d95-fd80-5099-490f641f1536",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "EnviarAsync_rechaza_request_null"
+    },
+    {
+      "testId": "32210dc5-74f1-8942-929c-c712dec2c3fc",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "f8f969cf-3b73-aebf-3845-2cc3ff601da8",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "61beee84-d34f-82ea-a82b-3f9bae562ec4",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "MissingOrInvalidCompanyDoesNotInvokeService"
+    },
+    {
+      "testId": "b59a8df3-df47-9d8a-853b-ba41ee25a4d1",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "InvalidHttpStatusIsNotPresentedAsAnHttpResponse"
+    },
+    {
+      "testId": "099d11ed-2828-b1d2-212e-fe13494c8d30",
+      "outcome": "Passed",
+      "class": "EmailUncertainOutcomeTests",
+      "method": "TotalDatabaseFailureAfterProviderAcceptanceDoesNotLeadToAutomaticResendOnRecovery"
+    },
+    {
+      "testId": "fa252327-a6c2-9496-0f0d-78fc9afa385d",
+      "outcome": "Passed",
+      "class": "EmailAttachmentScannerTests",
+      "method": "StreamsExactContentAndRequiresCleanResponse"
+    },
+    {
+      "testId": "71246bc3-12c3-f4f8-38f7-ca70ed4bc39e",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "InFlightOrUncertainMessagesAreNotSentAgain"
+    },
+    {
+      "testId": "48a4a0b2-3c29-4cd4-1412-919195a6fe27",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_Post_preserves_failure_cause_contract_and_safe_correlated_logs"
+    },
+    {
+      "testId": "fb05528a-1d30-75e0-b996-4028ca7f6658",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "WorkflowAttachmentsKeepAuthenticatedSourceContextWhilePersistingCentrally"
+    },
+    {
+      "testId": "8be6a08f-5c61-02bd-7d25-442833b4ea00",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "12d66c50-7b02-db7d-a9e6-9ad90bd540c6",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "InvalidRecipientRejectsWholeRequestRegardlessOfLegacyPartialOption"
+    },
+    {
+      "testId": "3bc3d3fb-ca37-1405-7a9e-48a3be1647cc",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "CancellationDuringPublicationPropagatesInsteadOfMarkingRetry"
+    },
+    {
+      "testId": "2519b0c3-ef30-7c18-234e-2cce745f99dc",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "StageMetricsUseOnlyStageAndOutcomeDimensions"
+    },
+    {
+      "testId": "895221cd-90aa-a897-15cb-713f6cc9f10f",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "MissingOrInvalidCompanyDoesNotInvokeService"
+    },
+    {
+      "testId": "ff0095bb-9608-ab43-8180-a3eca77ed98d",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "ReplayPreservesFinalStateWithoutNewWritesOrPublication"
+    },
+    {
+      "testId": "fde81043-8842-d697-19bd-abaa92b3c12c",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "b9a56394-0b3b-26cc-31aa-5a4b5eebecaf",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "EnviarAsync_delega_con_alias_y_request_id"
+    },
+    {
+      "testId": "3da23004-24f9-5e68-9826-6f9efbfd3107",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "FailedQuarantineWriteNeverAcknowledgesOrAuthorizesDlq"
+    },
+    {
+      "testId": "cc949795-12cc-afd4-9e11-3172079f360d",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "PersistedBudgetCannotResetWithFreshDeliveryCount"
+    },
+    {
+      "testId": "b48f43b6-438f-6ff4-3c61-312ffa8b5b45",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests",
+      "method": "WorkerDocumentationMatchesCompiledSignaturesAndMermaid"
+    },
+    {
+      "testId": "90bb3966-4d4f-f335-767c-414212f6ec2a",
+      "outcome": "Passed",
+      "class": "RemitentesRepositoryTests",
+      "method": "FiltersCompanyActiveStateAndOptionalAddress"
+    },
+    {
+      "testId": "f4c4427f-9aa8-62be-7a30-d8bc4a0a3bbf",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "MalformedCcOrBccRejectsTheWholeMessageBeforeCallingAcs"
+    },
+    {
+      "testId": "62aaf3a6-d6b1-4488-9ecf-d5beec446477",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_Post_preserves_failure_cause_contract_and_safe_correlated_logs"
+    },
+    {
+      "testId": "9682f03a-4137-e938-5f63-0f70b2d93b13",
+      "outcome": "Passed",
+      "class": "EmailPrivateConfigurationTests",
+      "method": "InvalidPrivateProfileFailsWithControlledDiagnostic"
+    },
+    {
+      "testId": "096afa58-ad07-0f5f-641e-8c482a1398ef",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "PersistenceFailureNeverPublishes"
+    },
+    {
+      "testId": "78981280-1b90-e22e-6af6-4fb05041cd93",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "MatchingFixtureCanBeScannedAndCancellationIsRespected"
+    },
+    {
+      "testId": "94143d67-9bef-6c56-3e8a-b1a949123b02",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "DeliveryCeilingDoesNotOverrideFailedRequiredStateWrite"
+    },
+    {
+      "testId": "1e96d1f4-a5ef-ecdd-5713-a7cb30a75195",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "BrokenLoggerDoesNotPreventDurableQuarantine"
+    },
+    {
+      "testId": "6189fb5f-6a59-fc63-2ed5-2d9e067df27e",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InsertNormalizesBoundaryKeyWithoutMutatingEntity"
+    },
+    {
+      "testId": "3a492cd1-8320-5797-0f70-6ceb7e740fee",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "MissingOrChangedCopyCannotBeSent"
+    },
+    {
+      "testId": "120ca63d-d7b2-41dd-68a8-85a05994bd87",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "1c54dadb-12cd-8eed-2947-aa30962d2498",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "ConfiguredAliasIsAcceptedCaseInsensitively"
+    },
+    {
+      "testId": "cd452369-87f2-7e92-6620-747cbc1e253f",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "InvalidReferenceIsDeadLetteredWithoutReadingDatabase"
+    },
+    {
+      "testId": "a0a1d5c0-20bd-59b8-781e-9d8310404a08",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ProviderExceptionOrTimeoutIsQuarantinedWithoutResend"
+    },
+    {
+      "testId": "f0036991-9421-e7b9-fbb7-97686c35633d",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "0b4b1c91-bbe4-e427-280f-f23dfc4a3bf1",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailErrorProductionHttpTests",
+      "method": "Production_Post_preserves_failure_cause_contract_and_safe_correlated_logs"
+    },
+    {
+      "testId": "cdd64d6d-c787-aba3-4907-4070ecf6794d",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "InvalidHttpStatusIsNotPresentedAsAnHttpResponse"
+    },
+    {
+      "testId": "e4a9ad9f-d7a5-b2ec-502f-a055fa493a3a",
+      "outcome": "Passed",
+      "class": "EmailUncertainOutcomeTests",
+      "method": "ProviderCancellationLeavesAClaimThatIsQuarantinedInsteadOfAutomaticallyResent"
+    },
+    {
+      "testId": "b509ce92-c9f6-2625-4ee5-ef490874d617",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "8c2a202f-00bd-9c44-4096-b450be6e6f86",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Compiler_metadata_distinguishes_overloads"
+    },
+    {
+      "testId": "46e9d561-31f6-3676-1cb9-bbb0bdcbcac3",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "PreparedHandleIsBoundToAuthorizationContext"
+    },
+    {
+      "testId": "6f585991-f1a6-195c-348b-62cb8c323b8c",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "EnvelopeMismatchNeverSends"
+    },
+    {
+      "testId": "82676a72-8144-935a-6cfd-b631aa7bba92",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "SharedCorrelationDoesNotDeduplicateDifferentMessages"
+    },
+    {
+      "testId": "75ba7ccf-9db2-149c-c311-15f872438c57",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "MissingOrChangedCopyCannotBeSent"
+    },
+    {
+      "testId": "ac6d39b4-55ef-fd27-6254-a9cbd9fd1942",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InvalidKeysNeverReachEngine"
+    },
+    {
+      "testId": "9dfffe66-185a-4bbc-5f87-91d6367c9806",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "66b6322d-e861-5b63-de94-0dc234e9070c",
+      "outcome": "Passed",
+      "class": "EmailQueueSenderContractTests",
+      "method": "V1RoundtripPreservesOutboxPointerWithoutSenderDuplication"
+    },
+    {
+      "testId": "0d292d6b-e86a-4e90-ec51-fb41bfba2f70",
+      "outcome": "Passed",
+      "class": "DespachoIntegrationContractTests",
+      "method": "GeneratedKeyIgnoresGeneratedIdentityAndRecipientOrderButNotPayload"
+    },
+    {
+      "testId": "78b33246-e837-d472-a565-fd6948476448",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "ExhaustionNeedsDurableFailure"
+    },
+    {
+      "testId": "d7f221b5-5d64-4569-f29f-76012abb9cdf",
+      "outcome": "Passed",
+      "class": "IdempotenciaTests",
+      "method": "InsertDistinguishesConflictFromTechnicalFailure"
+    },
+    {
+      "testId": "365c46c8-480b-e6ea-d4fb-fce09bcdfb0e",
+      "outcome": "Passed",
+      "class": "OutboxRecoverySafetyTests",
+      "method": "NoRowsUpdatedMustNotPublishAnUnclaimedOutbox"
+    },
+    {
+      "testId": "59eebb2b-b62f-4e80-d37a-f2db57f7fca0",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "MalformedCcOrBccRejectsTheWholeMessageBeforeCallingAcs"
+    },
+    {
+      "testId": "f6670c0d-1278-70b5-5d95-3441a3eaa1ea",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "1b8f63fe-a1fb-43ad-8012-769403dc65a2",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Compiler_metadata_rejects_inconsistent_references"
+    },
+    {
+      "testId": "5d86a46e-de16-36c1-1def-4a2df375893e",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "ExternalPathsAreRejected"
+    },
+    {
+      "testId": "aec88ae9-3121-94bc-8275-d44bfe45d2ce",
+      "outcome": "Passed",
+      "class": "PublishedContractTests",
+      "method": "PublishedCancellationParameterRemainsOptional"
+    },
+    {
+      "testId": "50167bd9-b435-9fb6-d3a7-626e505af77a",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "f0d39e85-f0a0-37cb-05d3-856da6675ac4",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests",
+      "method": "StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol"
+    },
+    {
+      "testId": "447d4dc8-fb29-85ce-beb1-ac4e65802f54",
+      "outcome": "NotExecuted",
+      "class": "Scrum245LiveDatabaseTests",
+      "method": "VerifyPersistedSenderAndNoDuplicateOutbox"
+    },
+    {
+      "testId": "256e697f-2dbd-6c90-fb8a-b1720ec962f8",
+      "outcome": "Passed",
+      "class": "EmailAttachmentStoreTests",
+      "method": "DeniedPermissionDoesNotCreateCopies"
+    },
+    {
+      "testId": "96b41f05-29ea-9cd3-87eb-25b2e878c2fa",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "CancellationDoesNotWrite"
+    },
+    {
+      "testId": "32bb5e6b-fe00-d20a-ec77-9b72cdd94c05",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "PersistedBudgetCannotResetWithFreshDeliveryCount"
+    },
+    {
+      "testId": "4313920b-3814-372f-84ec-e5439655eea7",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "SenderErrorsNeverPersistOrPublish"
+    },
+    {
+      "testId": "fd69e666-f57e-5866-f661-4916012d1be1",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Required_diagrams_match_compiled_symbols_and_mermaid_grammar"
+    },
+    {
+      "testId": "0ce3466a-bcf9-9349-e24f-f9c0a1b97613",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.ControladorCorreoTests",
+      "method": "SenderErrorsHaveDefinedHttpStatus"
+    },
+    {
+      "testId": "d4c37282-6f41-7a60-a1c8-f461df8d407f",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "SemanticInventoryRejectsDrift"
+    },
+    {
+      "testId": "23906cee-8aa1-4288-6f00-6ae38415432d",
+      "outcome": "Passed",
+      "class": "ServicioCorreoTests",
+      "method": "InvalidKeysDoNotReachRepository"
+    },
+    {
+      "testId": "1c93bae5-73cc-4c25-584d-2d8518e70d88",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "StorageErrorsNeverCallProviderAndDifferentiateRetry"
+    },
+    {
+      "testId": "a6d9202c-13ea-329f-8696-b62b160cc61d",
+      "outcome": "Passed",
+      "class": "WorkerBrokerOwnershipTests",
+      "method": "CleanupRejectsForeignOrUnattemptedMessages"
+    },
+    {
+      "testId": "810ddab4-b6ea-5752-390f-3b0ba8ce6703",
+      "outcome": "Passed",
+      "class": "EmailConsumerSafetyTests",
+      "method": "AcknowledgmentRequiresConfirmedSentState"
+    },
+    {
+      "testId": "06a3fba0-3881-fe22-bfcd-aa8391fd6d52",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Email_models_declare_table_and_key_contracts"
+    },
+    {
+      "testId": "35862192-e676-1a64-294d-5406e0b9ac04",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Compiled_signatures_reject_changed_diagram_calls"
+    },
+    {
+      "testId": "d180d60b-d01e-d991-ec6f-f39dbbaefaf6",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "InvalidContentHasNoSideEffects"
+    },
+    {
+      "testId": "fd6e1f5d-5f1b-a118-84c1-a6ceec27a204",
+      "outcome": "Passed",
+      "class": "EmailAttachmentScannerTests",
+      "method": "StreamsExactContentAndRequiresCleanResponse"
+    },
+    {
+      "testId": "ba914844-e387-31d8-d792-0e229e233dd5",
+      "outcome": "Passed",
+      "class": "DespachoIntegrationContractTests",
+      "method": "EngineRegistersDispatchPublisherAndCompanyRepositoryOnce"
+    },
+    {
+      "testId": "3954aa5f-b6a2-760b-c888-daa8ab056cff",
+      "outcome": "Passed",
+      "class": "ServicioDespachoCorreoTests",
+      "method": "InvalidContentHasNoSideEffects"
+    },
+    {
+      "testId": "208b2717-e465-79cf-998d-00c8437eb5c2",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "EmailQueueMessageV1_serializes_stable_traceability_fields"
+    },
+    {
+      "testId": "cf7c4bd8-39cf-a1d3-413b-b66ae59328d4",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "d799ae0c-f9fe-29cc-c8d0-58533ab800c3",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests",
+      "method": "AdditionalTextSchemeHasCurrentSignaturesAndActualHttpMappings"
+    },
+    {
+      "testId": "8c610370-1873-a8f0-fe47-903a470d576e",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "RequestCanOmitSenderAndCannotSelectCompanyInBody"
+    },
+    {
+      "testId": "2b313908-a50a-9b30-7533-9df4332094b5",
+      "outcome": "Passed",
+      "class": "EmailFinalReviewRegressionTests",
+      "method": "GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender"
+    },
+    {
+      "testId": "8bfe3ee5-7d78-ade7-ece0-32be0b219af9",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.DocumentationDiagramsContractTests",
+      "method": "Compiled_signatures_reject_changed_diagram_calls"
+    },
+    {
+      "testId": "54f5841c-1729-9c52-7c87-533cd3a94017",
+      "outcome": "Passed",
+      "class": "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests",
+      "method": "Compiler_metadata_rejects_inconsistent_references"
+    },
+    {
+      "testId": "adb8d136-e061-35e6-154e-7c02824bb907",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes"
+    },
+    {
+      "testId": "0c56b482-b5d0-ddb5-9deb-932484a5c967",
+      "outcome": "Passed",
+      "class": "Scrum246WorkerHardeningTests",
+      "method": "BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers"
+    },
+    {
+      "testId": "8167ec0f-e8d6-55e2-d5fb-49ca67e144b8",
+      "outcome": "Passed",
+      "class": "TramiteDiasVencimiento.Tests.EmailContractsTests",
+      "method": "Core_email_request_contract_serializes_recipients"
+    },
+    {
+      "testId": "3f73f28f-794e-ae10-2a91-770f4950729b",
+      "outcome": "Passed",
+      "class": "EmailQueueSenderContractTests",
+      "method": "RejectsInvalidEnvelopeBeforePublishing"
+    },
+    {
+      "testId": "f1e17721-485e-2103-d70b-a79f69ecbf9e",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "3e487b9b-5374-6550-617e-d5b45949c27f",
+      "outcome": "Passed",
+      "class": "EmailAttachmentScannerTests",
+      "method": "PdfMimeWithAnotherContentIsRejectedBeforeConnecting"
+    },
+    {
+      "testId": "641df5dc-7e51-bc79-9a3c-a4d5a0bbdd07",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "c8d87e22-402e-5b2f-1971-cf97e0903e15",
+      "outcome": "Passed",
+      "class": "EmailAttachmentWorkerTests",
+      "method": "IncompleteManifestPersistsFailureWithoutProviderCall"
+    },
+    {
+      "testId": "8e10109a-68f0-f8d7-8fe4-6b98f8ed92ca",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "FailedAtomicWriteNeverPublishes"
+    },
+    {
+      "testId": "ac557f12-82f5-876c-39bb-4735984db7dc",
+      "outcome": "Passed",
+      "class": "EmailAttachmentDispatchTests",
+      "method": "ProductionHttpPreservesSanitizedCauseAndCorrelation"
+    },
+    {
+      "testId": "1e113f98-428f-7da3-617c-16283c47b6d4",
+      "outcome": "Passed",
+      "class": "AttachmentTestFixtureAuthorizationTests",
+      "method": "FixtureSourceRejectsEveryOtherOriginOrContext"
+    },
+    {
+      "testId": "f9c4a8d2-1e96-ab73-c457-36ffe6b929cb",
+      "outcome": "Passed",
+      "class": "EmailProviderFailureDiagnosticTests",
+      "method": "CancellationRemainsCancellationAndOnlyLogsControlledMetadata"
+    }
+  ]
+}
