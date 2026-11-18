@@ -1,0 +1,68 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T14:37:20.783329+00:00",
+  "status": "passed",
+  "scope": "relocation_links_standard_and_documentary_consistency_only",
+  "sourceDigest": "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+  "documentFingerprint": "12fbb676a8b112991d5c104588fe92924a8a108b03c556a7fbfc40a8e2f49608",
+  "checks": {
+    "status": "passed",
+    "markdownLinks": 100,
+    "errEvidenceHashes": 24,
+    "historicalEvidencePreserved": 38,
+    "findings": []
+  },
+  "canonicalDiagrams": 4,
+  "requiredUseCases": 4,
+  "documentedSymbols": 79,
+  "apiEndpoints": 1,
+  "formalDocuments": [
+    "01-Resumen.md",
+    "02-Modelo-De-Requerimientos.md",
+    "03-Cambios-Tecnicos.md",
+    "04-Funciones.md",
+    "05-Contratos-Api.md",
+    "06-Documento-Tecnico-Frontend.md",
+    "07-Pruebas.md",
+    "08-Observabilidad.md",
+    "09-Riesgos-Y-Compatibilidad.md",
+    "10-Inventario-Tecnico.md"
+  ],
+  "validationReport": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-documental-local.json",
+    "sha256": "5d5d5e68ebc0d858d5b95a1764f76441955488313a2adfda315d2d55009c3223"
+  },
+  "relocationManifest": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/reubicacion-documental.json",
+    "sha256": "5aa8bcf00bbf817a2fbd5ae7748590705e06f5a1912ba6eaa1ff4bf081a85d98"
+  },
+  "commands": [
+    {
+      "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-documentacion-validacion.json --refresh",
+      "status": "passed"
+    },
+    {
+      "command": "npx.cmd --no-install openspec validate scrum-495-prompt-be-05-api-nueva-de-autocomplete-c --strict",
+      "status": "passed"
+    },
+    {
+      "command": "node --check Tools/e2e-agent/run-scrum495-autocomplete-real.cjs",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "runnerChange": "Only future evidence output directory changed; previous executed runner hash and results are preserved.",
+  "functionalTestsRerun": false,
+  "realE2EStatus": "partial_unchanged",
+  "localDeliveryReceipt": "historical_previous_set_requires_verification_when_flow_continues",
+  "exclusions": [
+    "No production API C# changes",
+    "No React changes",
+    "No database writes",
+    "No CI or workflow execution",
+    "No publication or merge"
+  ]
+}

@@ -1,0 +1,24 @@
+# SCRUM-495 — Autocomplete de radicados
+
+Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organizada por componente y SCRUM según el [estándar de APIs](../../../../Architecture/Core/Skills/backend-architecture-review-skill-draft.md). Implementación y entrega development locales; publicación y aceptación real completa pendientes.
+
+| Documento | Contenido |
+|---|---|
+| [01 — Resumen](01-Resumen.md) | Objetivo, alcance, repositorios y estado comprobado. |
+| [02 — Modelo de requerimientos](02-Modelo-De-Requerimientos.md) | Actores, reglas, casos de uso y aceptación. |
+| [03 — Cambios técnicos](03-Cambios-Tecnicos.md) | Tabla por repositorio, responsabilidades, dependencias y acceso a datos. |
+| [04 — Funciones](04-Funciones.md) | Inventario Roslyn completo con firmas, parámetros, retornos y atributos. |
+| [05 — Contratos API](05-Contratos-Api.md) | HTTP, autenticación, request, respuesta, errores y ejemplos. |
+| [06 — Documento técnico frontend](06-Documento-Tecnico-Frontend.md) | Integración y capturas reales sanitizadas; implementación React separada. |
+| [07 — Pruebas](07-Pruebas.md) | 67 pruebas controladas, 225 regresiones y 18 casos reales con resultado parcial. |
+| [08 — Observabilidad](08-Observabilidad.md) | Correlación, diagnóstico seguro, logs y límites operativos. |
+| [09 — Riesgos y compatibilidad](09-Riesgos-Y-Compatibilidad.md) | Configuración saliente, segundo contexto y rendimiento pendiente. |
+| [10 — Inventario técnico](10-Inventario-Tecnico.md) | Mapa de fuentes, modelos, campos y conjunto revisado. |
+
+Diagramas independientes: [casos de uso](Diagramas/01-Casos-De-Uso.md), [secuencia](Diagramas/02-Secuencia.md), [estados](Diagramas/03-Estados.md) y [clases](Diagramas/04-Clases.md).
+
+Antecedentes: [componente SCRUM-55](../../SCRUM-55-Diagramas.md), [prompt BE-05](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md) y [resolver compartido SCRUM-491](../../../../Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Traspaso-BE02-BE05.md). SCRUM-496 aporta la selección operativa; SCRUM-492/493/494 son antecedentes de compatibilidad, con documentación y evidencias propias. Este ticket no modifica React.
+
+Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md), [traspaso de implementación](Traspaso-Implementacion.md), [convención de nombres](Convencion-Nombres.md), [plan E2E](Plan-E2E.md) y [ajuste saliente pendiente de autorización](Plan-Ajuste-Saliente.md).
+
+La evidencia histórica se conserva con sus hashes y rutas originales. La [trazabilidad de reubicación](Evidencias/reubicacion-documental.json) permite resolver esas rutas; no convierte ejecuciones anteriores en pruebas nuevas. La consistencia documental local se informa separada de la aceptación funcional.

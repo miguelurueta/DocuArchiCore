@@ -1,6 +1,6 @@
 # Contrato efectivo — SCRUM-495
 
-`POST /api/radicacion/radicados/autocomplete`, JSON, autenticación existente. Tipo no significa interna/externa ni Nuevo/Anexo/Relacionado. Referencia completa de nombres/estados: [contrato v1](../AutocompleteRadicadosYDetalleDocumental/Exploracion/02-Contrato-Autocomplete-Radicados.md). Casing/valores se verificaron mediante HTTP controlado Production; capturas reales sanitizadas se enlazarán en 05-Pruebas.md cuando se ejecuten.
+`POST /api/radicacion/radicados/autocomplete`, JSON, autenticación existente. Tipo no significa interna/externa ni Nuevo/Anexo/Relacionado. Referencia completa de nombres/estados: [contrato v1](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/02-Contrato-Autocomplete-Radicados.md). Casing/valores se verificaron mediante HTTP controlado Production; las [capturas reales sanitizadas](Evidencias/muestras-http-sanitizadas.json) y sus límites se explican en [07 — Pruebas](07-Pruebas.md).
 
 Request: idPlantilla entero seguro positivo (ID válido fuera de int→404), texto string trim 2..60, tipo string trim/minúsculas entrante|saliente, limite opcional omitido=10, entero 1..20, null explícito inválido. Rechazos de JSON/tipos se uniforman localmente sin cambiar binding de otras APIs. Nunca se usa tabla/alias/columna del cliente.
 
@@ -23,3 +23,21 @@ Fallo: success=false, data=null, mensaje funcional y errors con Type/Code/Messag
 | 500 | CONSULTA_FALLIDA | Technical / null |
 
 401/403 pertenecen a seguridad existente y pueden tener cuerpo vacío; no se presupone AppResponses ni se les impone ProblemDetails. OpenAPI declara void explícitamente en esos estados. La ausencia/duplicidad/default incoherente no se convierte en vacío exitoso; la selección incompatible no consulta otra plantilla. Detalle GET y alta existentes conservan contratos, casing y estados.
+
+## Consumidor, seguridad y headers
+
+Consumidor previsto: formulario de Radicación mediante su integración frontend separada. Controller `SugerenciasRadicadosController`, acción `ConsultarSugerenciasRadicadosAsync`, body JSON obligatorio, `Content-Type: application/json` y autenticación Bearer existente. Requiere claims `defaulalias` y `usuarioid` positivo. No hay feature flag nuevo ni política adicional por propietario. El cliente no envía alias, tabla ni columnas.
+
+Al entrar en la acción se escriben `Cache-Control: no-store` y `X-Request-Id`; el rechazo previo de binding/autenticación puede no incluirlos. La correlación funcional de las respuestas de esta capacidad está en `meta.RequestId`. Ver [observabilidad](08-Observabilidad.md).
+
+## Ejemplo de request y respuestas
+
+Ejemplo de request para el candidato local de entrada; el frontend debe obtener la plantilla desde su selección, no fijarla:
+
+```json
+{"idPlantilla":67,"texto":"2600","tipo":"entrante","limite":10}
+```
+
+Las respuestas de éxito y error ejecutadas están en [muestras-http-sanitizadas.json](Evidencias/muestras-http-sanitizadas.json). Conservan estructura/casing y metadata; el consecutivo y el contenido documental aparecen omitidos para no publicar datos personales. Su hash de captura enlaza la evidencia original privada. El [documento frontend](06-Documento-Tecnico-Frontend.md) describe el consumo y el detalle existente sin cambiar su contrato.
+
+Compatibilidad: DTO y endpoint nuevos, JSON global conservado y ausencia de cambios en alta/detalle/copia/acciones. Los estados 401/403 siguen perteneciendo a la infraestructura de seguridad y no garantizan el envelope de los demás errores.

@@ -56,3 +56,9 @@ El PASS textual backend acredita únicamente instrucciones. La política de dire
 No se modificó el revisor para evitar hallazgos, no se ejecutaron APIs ni se cambió código de aplicación durante la preparación. Los diagnósticos y pruebas históricas de la exploración conservan resultados y alcance independientes.
 
 La validación anterior comprobó que el checkout React original ya no estaba disponible y dejó 16 referencias históricas externas pendientes de revalidación. Esto se conserva como observación de la exploración, sin redirigir sus fuentes a una copia fechada. Los prompts frontend vigentes usan el workspace React donde se ejecuten; no dependen de esa ruta histórica ni de la existencia de este repositorio.
+
+## Actualización de consumo SCRUM-495 — 2026-11-18
+
+FE-01, FE-02 y FE-05 actualizan el ejemplo de error contra el backend implementado: `meta.Status=error` y `TechnicalCode=LONGITUD_TEXTO_INVALIDA`. Incluyen declaración explícita de aplicabilidad frontend y exigencia de evidencia del contrato/compatibilidad. Conservan instrucciones autocontenidas sin enlaces al coordinador, ni cambios de responsabilidad hacia .NET.
+
+La [revisión de contrato y portabilidad](../../../../../../Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-prompts-frontend.json) registra los hashes actuales y fuentes inspeccionadas; el resumen vigente apunta a ella sólo para esos tres prompts. Las revisiones anteriores conservan validez histórica para sus hashes. Los [textos y resumen previos](../../../../../../Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores) se preservan sin reescribir sus resultados. FE-03/04/06 no se modifican. Esta actualización textual no ejecuta React, APIs, E2E, CI ni workflows y no acredita aceptación runtime.

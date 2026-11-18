@@ -2,7 +2,7 @@
 
 Fecha: 2026-11-18. Estado: plan local listo para implementar; sin aprobación de comportamiento ni publicación remota de este refinamiento.
 
-Se sustituyó el esqueleto genérico por el contrato de Prompt BE-05: endpoint nuevo de sugerencias por consecutivo, contexto documental, configuración operativa y errores completos. La inspección de 25 fuentes y siete checkouts está en `Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. Se conserva el estado inicial de los artefactos en `Evidencias/Inicio` de esa carpeta.
+Se sustituyó el esqueleto genérico por el contrato de Prompt BE-05: endpoint nuevo de sugerencias por consecutivo, contexto documental, configuración operativa y errores completos. La inspección de 25 fuentes y siete checkouts está en `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. Se conserva el estado inicial de los artefactos en `Evidencias/Inicio` de esa carpeta.
 
 El usuario pidió comprobar nombres genéricos antes de continuar. LEG v1 cubre métodos/interfaces/constructores, pero no la nomenclatura de tipos y propiedades por separado; tampoco una regex demuestra que ProcesarDatosAsync describa una responsabilidad. El plan exige revisión semántica LEG por miembro/hash y revisión manual adicional de clases/interfaces/servicios/repositorios/modelos/DTO/propiedades, con manifiesto independiente y nombres de dominio propuestos. No se ha modificado el validador global ni se ordena renombrar código histórico.
 

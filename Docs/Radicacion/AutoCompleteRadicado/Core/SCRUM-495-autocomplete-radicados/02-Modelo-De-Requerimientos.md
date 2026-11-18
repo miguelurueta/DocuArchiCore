@@ -1,4 +1,4 @@
-# Casos de uso — SCRUM-495
+# Modelo de requerimientos — SCRUM-495
 
 El controller declara ApiController/Authorize. Se conserva el mecanismo global JWT y se leen defaulalias/usuarioid con IClaimValidationService. Actor positivo int; no política de propietario nueva. 401/403 pueden tener cuerpo vacío y OpenAPI los declara void explícito. Revisar Program.cs como contexto global, no como API reimplementada.
 
@@ -91,3 +91,30 @@ Firmas:
 POST /api/radicacion/radicados/autocomplete | Auth: Microsoft.AspNetCore.Authorization.AuthorizeAttribute
 
 `ConsultarSugerenciasRadicadosAsync(solicitud: MiApp.DTOs.DTOs.Radicacion.Radicados.Autocomplete.SolicitudSugerenciasRadicadosDto?, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult>`
+
+## Objetivo y actores
+
+Permitir al usuario autenticado buscar un radicado por fragmento de consecutivo y conservar su identidad para seleccionar o abrir el detalle. Actores: usuario de Radicación, consumidor HTTP y soporte con correlación segura. La administración de plantillas existe fuera de este endpoint.
+
+## Precondiciones y postcondiciones
+
+La autenticación usa el mecanismo existente; la lectura exige alias DA y usuario positivo, plantilla seleccionada de la dirección solicitada y configuración operativa coherente. El esquema de la tabla resuelta debe contener las columnas documentales fijas. En éxito se devuelven identidades verificadas sin mutación; en fallo se conserva la causa mediante diagnóstico seguro y no se disfraza como lista vacía.
+
+## Reglas de negocio y validaciones
+
+La única plantilla activa de la dirección debe ser también la predeterminada y coincidir con la selección. El resolver no sustituye una selección inválida. El consecutivo se trata como texto, conserva ceros y se compara mediante contiene literal parametrizado. Las cardinalidades documental y de índice general deben identificar exactamente el mismo documento. `hasMore` procede de leer hasta límite más uno; no es un conteo global.
+
+## Criterios de aceptación
+
+| Caso | Criterio | Comprobación y límite |
+|---|---|---|
+| UC-01 | 200, ocho campos, orden estable, límite/hasMore, null legítimo y cero escrituras. | Controladas aprobadas y flujo entrante real; éxito saliente pendiente. |
+| UC-02 | 400 de campo/contexto, 404 inexistente y 500 de configuración sin cambiar selección. | HTTP controlado y errores reales; saliente local reproduce marca incoherente. |
+| UC-03 | 409 sin identidad parcial; causa conocida/desconocida y 503 sólo acreditado; sanitización Production. | Controladas aprobadas; ambigüedad real y correlación comprobadas. |
+| UC-04 | Seguridad existente, cancelación y liberación sin mutaciones; separación por contexto. | Controladas y snapshots reales aprobados; segundo contexto real pendiente. |
+
+Los identificadores de decisiones/requisitos y tareas se conservan en OpenSpec; la [matriz de aceptación](Evidencias/matriz-aceptacion.json) registra cobertura por evidencia sin convertir pendientes en aprobados.
+
+## Dependencias, restricciones y exclusiones
+
+Depende de resolución compartida SCRUM-491/496, claims existentes, motor DapperCrudEngine y configuración/tabla de cada plantilla. Sólo MySQL tiene evidencia ejecutada. La cancelación se observa entre llamadas; no se garantiza interrumpir SQL heredado ya enviado. No incluye escritura, configuración de plantillas, React, filtros de Consulta Previa ni migración de contratos previos. La [compatibilidad y los riesgos](09-Riesgos-Y-Compatibilidad.md) detallan los límites.

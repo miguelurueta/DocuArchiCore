@@ -87,5 +87,5 @@
 ## Scope and validation
 
 - SCRUM-495: API, DTOs, Models, Repository, Services y coordinación Core. Abstractions sin código; React/Web fuera de implementación.
-- Fuentes/HEAD/hashes: Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json.
+- Fuentes/HEAD/hashes: Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json.
 - Es una inspección de planificación; no acredita compilación, CI, E2E ni comportamiento del endpoint nuevo.

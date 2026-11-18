@@ -6,7 +6,7 @@ Ver la motivación en proposal.md. El cambio generado por OPSXJ contenía un esq
 
 Contexto actual: `openspec/context/multi-repo-context.md`; baseline: `openspec/context/OPSXJ_BACKEND_RULES.md`. Las instrucciones actuales de AGENTS/LEG/ERR/DOC y del usuario prevalecen sobre menciones históricas de DI individual o Docker. No crear motores nuevos ni EF; reutilizar mecanismos existentes, SQL parametrizado y DI modular.
 
-Fuentes y SHA de los siete checkouts: `Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. BE-01/SCRUM-491 y BE-06/SCRUM-496 ya están integrados; no inventar dependencia de PR abierto. Consulta Previa SCRUM-492/493/494 aporta compatibilidad y precedentes, no la implementación de esta búsqueda.
+Fuentes y SHA de los siete checkouts: `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. BE-01/SCRUM-491 y BE-06/SCRUM-496 ya están integrados; no inventar dependencia de PR abierto. Consulta Previa SCRUM-492/493/494 aporta compatibilidad y precedentes, no la implementación de esta búsqueda.
 
 ## Goals / Non-Goals
 
@@ -70,7 +70,7 @@ Aplicar LEG-01..08 a métodos nuevos/modificados, interfaces, privados, construc
 
 ### D-14 — Documentación y gates con evidencia propia
 
-Carpeta Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados enlaza antecedentes 491/492/496 y el contrato BE-05. Entregar resúmenes, cambios, inventario exacto de funciones/propiedades/DTO, pruebas/contrato y traspaso Frontend, cuatro diagramas canónicos DOC, sin firmas inventadas. Validar DOC sólo local; no añadir CI. Antes de publicar, architecture-review.json exige ERR-01..08 con ejecución/código/prueba/resultado/hashes, LEG por miembro y revisión manual de tipos; durante refinamiento permanece pending. Verificar delivery local, CI aplicable, merges por dependencia y restauración PRIVATE en cada ventana PUBLIC ya autorizada; no eludir checks ni limitarse a prompt-review.
+Carpeta Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados enlaza antecedentes 491/492/496 y el contrato BE-05. Entregar resúmenes, cambios, inventario exacto de funciones/propiedades/DTO, pruebas/contrato y traspaso Frontend, cuatro diagramas canónicos DOC, sin firmas inventadas. Validar DOC sólo local; no añadir CI. Antes de publicar, architecture-review.json exige ERR-01..08 con ejecución/código/prueba/resultado/hashes, LEG por miembro y revisión manual de tipos; durante refinamiento permanece pending. Verificar delivery local, CI aplicable, merges por dependencia y restauración PRIVATE en cada ventana PUBLIC ya autorizada; no eludir checks ni limitarse a prompt-review.
 
 ## PR Composition Strategy
 

@@ -25,14 +25,21 @@ Sólo implementation_required abre branch/commit/PR con diff funcional. Los PR s
 
 ## Dependency Resolution
 
-BE-01/SCRUM-491 y BE-06/SCRUM-496 son capacidades ya integradas en los HEAD inspeccionados. No hay dependencia de PR abierto ni cambio de esa entrega; conservar dependencyResolution.entries vacío hasta una selección remota efectiva del flujo, sin inventar SHA de dependencia. La captura actual está en `Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. El grafo de `dependsOn` describe los seis nuevos PR del ticket según ProjectReference actual; no confundir ambas clases de dependencia.
+BE-01/SCRUM-491 y BE-06/SCRUM-496 son capacidades ya integradas en los HEAD inspeccionados. No hay dependencia de PR abierto ni cambio de esa entrega; conservar dependencyResolution.entries vacío hasta una selección remota efectiva del flujo, sin inventar SHA de dependencia. La captura actual está en `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. El grafo de `dependsOn` describe los seis nuevos PR del ticket según ProjectReference actual; no confundir ambas clases de dependencia.
 
 ## Traspasos y evidencia
 
-Incluir expresamente en cada traspaso a repos hermanos `AGENTS.md`, `Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md` (LEG-01..08), `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md` (ERR-01..08) y `Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md` (DOC-01..08), con enlace al coordinador, alcance, rutas de evidencia y commits revisados. No se heredan automáticamente. Leer `Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Traspaso-Implementacion.md` para las obligaciones completas de código y pruebas, revisión por miembro/hash y revisión manual de tipos.
+Incluir expresamente en cada traspaso a repos hermanos `AGENTS.md`, `Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md` (LEG-01..08), `Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md` (ERR-01..08) y `Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md` (DOC-01..08), con enlace al coordinador, alcance, rutas de evidencia y commits revisados. No se heredan automáticamente. Leer `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Traspaso-Implementacion.md` para las obligaciones completas de código y pruebas, revisión por miembro/hash y revisión manual de tipos.
 
 MySQL local sin Docker; React fuera de implementación y sólo prompt/contrato de integración separado. Sin escrituras/fixtures nuevos no autorizados. DOC local no añade CI ni certifica fidelidad de comportamiento. CI funcional requerido continúa aplicando: ventana PUBLIC autorizada durante publicación/merge y restaurar PRIVATE al concluir, sin eludir gates ni afirmar aprobado por límite de cuota.
 
 ## Avance local
 
 Código de cinco repositorios implementado en checkouts aislados; 67 pruebas focales y 225 regresiones registradas. PR satélite, CI, merges, entrega final y cierre pendientes. La E2E real se registra por separado; no se certifica mediante esas pruebas controladas.
+
+
+## Corrección de ubicación y estándar documental
+
+Por instrucción del usuario, la documentación propia de SCRUM-495 se reubica en `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados`. Se corrige numeración, tabla técnica, resumen, requerimientos, pruebas y se agregan observabilidad, riesgos e inventario técnico de navegación. Las evidencias históricas conservan bytes/hashes y rutas de ejecución, resolubles mediante `Evidencias/reubicacion-documental.json`. Se actualizan referencias activas y destino de futuras evidencias del runner. Esta corrección documental no ejecuta otra E2E, no modifica datos/React y no aprueba los dos casos reales pendientes. La entrega development registrada pertenece al conjunto anterior y deberá verificarse nuevamente al continuar el flujo.
+
+Validación posterior a reubicación: DOC local aprobado sin caché, 79 símbolos, cuatro diagramas canónicos, cuatro casos de uso y un endpoint. Se comprobaron 100 enlaces y 24 referencias ERR con hash; 38 evidencias históricas conservadas, incluida copia del reporte DOC previo. OpenSpec estricto y sintaxis del runner aprobados. Reporte vigente: `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-reubicacion-documental.json`. Acredita únicamente consistencia documental, sin renovar E2E ni entrega development.

@@ -30,4 +30,4 @@ Ninguna. Detalle, alta y las acciones existentes conservan sus contratos; su com
 
 Contexto: `openspec/context/multi-repo-context.md`, `openspec/context/OPSXJ_BACKEND_RULES.md` y `sync.md`. Priman AGENTS, las normas LEG/ERR/DOC actuales y las instrucciones del usuario: DI modular, MySQL local sin Docker y React fuera de implementación. No se crean tablas, migraciones, permisos de propietario ni se modifican datos históricos. El refinamiento no acredita implementación ni E2E ejecutada.
 
-Fuente funcional: `Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md` y su contrato/exploración/guía vinculados. Carpeta propia: `Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/`.
+Fuente funcional: `Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md` y su contrato/exploración/guía vinculados. Carpeta propia: `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/`.

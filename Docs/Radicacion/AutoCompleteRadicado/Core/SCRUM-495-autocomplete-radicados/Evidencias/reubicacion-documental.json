@@ -1,0 +1,365 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T14:32:53.964331+00:00",
+  "oldRoot": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados",
+  "newRoot": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados",
+  "renames": {
+    "02-Cambios-Tecnicos.md": "03-Cambios-Tecnicos.md",
+    "05-Pruebas.md": "07-Pruebas.md"
+  },
+  "standard": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+  "policy": "Evidencias ejecutadas conservadas byte a byte. Rutas antiguas embebidas son procedencia historica y se resuelven con este mapa. Solo validacion documental se renueva; no se atribuye una nueva ejecucion funcional.",
+  "updatedActiveReferences": [
+    "Docs/OpenSpec_Contexto_Operativo.md",
+    "openspec/context/multi-repo-context.md",
+    "Tools/e2e-agent/run-scrum495-autocomplete-real.cjs",
+    ".tmp/scrum495-validar-documentacion.py",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/design.md",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/proposal.md",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/refinement.md",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/sync.md",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/architecture-review.json",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/implementation-checkouts.json",
+    "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/local-documentation.json"
+  ],
+  "files": [
+    {
+      "sha256": "63d5e90219b0a23edcc08acbe8018c6d19138167b0f1f17347bb3dc5613574a7",
+      "path": "01-Resumen.md",
+      "destination": "01-Resumen.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "21b665ef8b686a8e04874d80979b3ef578ce03b9b30330cd8b61578d7a84c47b",
+      "path": "02-Cambios-Tecnicos.md",
+      "destination": "03-Cambios-Tecnicos.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "05ad69c2e92d39792cf021509f1e44fa6c2c2fbb0c5dcd2550c6f2b1b1ca26ad",
+      "path": "02-Modelo-De-Requerimientos.md",
+      "destination": "02-Modelo-De-Requerimientos.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "f76e9d5701cf741bc50902278ad023b502d0b0927084ba72e7639cfd8afd75b3",
+      "path": "04-Funciones.md",
+      "destination": "04-Funciones.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "38d43a0a49768b55530569a24e0f90ac2e73da80cff5ed2b18b3a2e8a084c0af",
+      "path": "05-Contratos-Api.md",
+      "destination": "05-Contratos-Api.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "b0e620644db93aaa50688bd2733b393e4cf5a9798102867646aaada6763da768",
+      "path": "05-Pruebas.md",
+      "destination": "07-Pruebas.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "e498fb2137390a6474e408ce24f50bd93fd06f39abc91e5bf6a13013f5050278",
+      "path": "06-Documento-Tecnico-Frontend.md",
+      "destination": "06-Documento-Tecnico-Frontend.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "814ee84a38e2a8dbed1ea062a0a026d894da17c8635cff1139d3938a766296f2",
+      "path": "Convencion-Nombres.md",
+      "destination": "Convencion-Nombres.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "afa4839ef63fb8bda8d3391d05e14b6f312b58363d32ff80cadbd4f1b289edb6",
+      "path": "diagram-contract.json",
+      "destination": "diagram-contract.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "62fb8e0825cc4147ee4b2ce2b476e22784cc2ef6b35a07108bb8ea116316d713",
+      "path": "documentation-local.json",
+      "destination": "documentation-local.json",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "9ba3d508f37b0025d439abd2a9d4cd1bb9fc30d9d887dc2f82616403c222dcab",
+      "path": "Plan-Ajuste-Saliente.md",
+      "destination": "Plan-Ajuste-Saliente.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "269c6f2ce99b45465f86a523e71076b160bfa17801a655416fba9a5c7a01b5dc",
+      "path": "Plan-E2E.md",
+      "destination": "Plan-E2E.md",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "9fbfbb708e33cf0bb163adf2fa4e746d41a35a42a83d6a47892cc8af67278a8a",
+      "path": "README.md",
+      "destination": "README.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "2b961e44d01edaa62aca7c6b74ea482d4fdfe7c17a91f51542fbc9f2fa7b52eb",
+      "path": "Traspaso-Implementacion.md",
+      "destination": "Traspaso-Implementacion.md",
+      "preservedByteForByte": false
+    },
+    {
+      "sha256": "2ba2d70c21d1e3b293494369129a9783aa002be038130af442ffe1ff9da763ca",
+      "path": "Diagramas/01-Casos-De-Uso.md",
+      "destination": "Diagramas/01-Casos-De-Uso.md",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "f10d98ba71c18757bea7592b44c4ca60e2f98bb57375f5ca73c54a241a73b210",
+      "path": "Diagramas/02-Secuencia.md",
+      "destination": "Diagramas/02-Secuencia.md",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "faecfe752aef23a3020c2eba5cb443222e362a5e72a26fc90bb17a786f7d3e24",
+      "path": "Diagramas/03-Estados.md",
+      "destination": "Diagramas/03-Estados.md",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "12d3976cbaef451e99900df55ab4d45c1b8d20406c79115aecc0269902419d4d",
+      "path": "Diagramas/04-Clases.md",
+      "destination": "Diagramas/04-Clases.md",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "1fe6a627b1f31358d73f4f40d1f0a6e5ca15cf49f6b84d11faf3aee2fc7a6f33",
+      "path": "Evidencias/acreditacion-datos-reales.json",
+      "destination": "Evidencias/acreditacion-datos-reales.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "bfba763497388438557d3d387199f1683a04501c9d424d625ed8de253e1f6429",
+      "path": "Evidencias/aislamiento-contexto.json",
+      "destination": "Evidencias/aislamiento-contexto.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "0ef6c40a60716cec5f3cd686627b181e2dc3ee0fbdaef07e68cca62979a639cb",
+      "path": "Evidencias/avance-implementacion.json",
+      "destination": "Evidencias/avance-implementacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "e71be3d95acc72dfa1e75ea41f4ff0b4715ce6b4e9d42b303208dcbbf496dabe",
+      "path": "Evidencias/commits-implementacion.json",
+      "destination": "Evidencias/commits-implementacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "eb49cfca888c5f9a46e90bbc8588bd32e5bc00541746b00c376a13dbe7765368",
+      "path": "Evidencias/compatibilidad-detalle-real.json",
+      "destination": "Evidencias/compatibilidad-detalle-real.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "2e0e6484b3850422f006b9c597285eb535c02740d739e6f5eb92f3d72dc26f11",
+      "path": "Evidencias/composicion-planificacion.json",
+      "destination": "Evidencias/composicion-planificacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "f65ec95d93b57297596e1cd71af1585ebd3637574d333846a27d895d7536c50d",
+      "path": "Evidencias/e2e-real-actual.json",
+      "destination": "Evidencias/e2e-real-actual.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "cf7385aac1ca7a7fa903788d9aa5db011629d873ea8b60ab366d57b961e2134f",
+      "path": "Evidencias/e2e-real-entrante.json",
+      "destination": "Evidencias/e2e-real-entrante.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "d4198bd821a3b5ecff80815446bcdcc7522d876fcd2799df828907bd56df9109",
+      "path": "Evidencias/e2e-real-saliente.json",
+      "destination": "Evidencias/e2e-real-saliente.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "d35016a856e6fa4a89382052994c265b17e7898ac4502ef352c1b6a2b126e92b",
+      "path": "Evidencias/entrega-desarrollo.json",
+      "destination": "Evidencias/entrega-desarrollo.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "c7d2d9dd1ebe268db8b71c59755fe1961f87e60a407459ebb3d3cc079b98e3ea",
+      "path": "Evidencias/fuentes-implementacion.json",
+      "destination": "Evidencias/fuentes-implementacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "0ada1a6153b39cd30534dc9cfdd609775632db4113f9a3ce866f06c912198ba3",
+      "path": "Evidencias/inspeccion-fuentes-planificacion.json",
+      "destination": "Evidencias/inspeccion-fuentes-planificacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "8b0df72e471fd7b7fe01fc6e0928e2f31c0fba14d11eb5116981f483dc27a3cf",
+      "path": "Evidencias/inventario-legibilidad.json",
+      "destination": "Evidencias/inventario-legibilidad.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "33023bc76d65ff9824534f17e4f7a078062e6312696dce569b72835d66fb4f6d",
+      "path": "Evidencias/mapa-tareas-planificacion.json",
+      "destination": "Evidencias/mapa-tareas-planificacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "9fd71155697fcbe26a5ed5200fcb845a57bb35c1d4953760094031f7ce88dd1d",
+      "path": "Evidencias/matriz-aceptacion.json",
+      "destination": "Evidencias/matriz-aceptacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "15b7a620c4fa7bd21da152c0a8741aa9d77e6805a3e5e2451a47449cb274cf9c",
+      "path": "Evidencias/medicion-sql-local.json",
+      "destination": "Evidencias/medicion-sql-local.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "9f8e03d9e6e061d27fcf292871d7da77a4aec784d8c909be4cba6247036eccfa",
+      "path": "Evidencias/muestras-http-sanitizadas.json",
+      "destination": "Evidencias/muestras-http-sanitizadas.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "ba3f8e254377d47082fe0b0fc101dd3953a982799d236f4608650d6f35978f12",
+      "path": "Evidencias/no-escrituras.json",
+      "destination": "Evidencias/no-escrituras.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "e87ccea5752f63461a0c17777f962d3f31a86d959f5bd64747c896c60db43810",
+      "path": "Evidencias/plan-coste-consulta.json",
+      "destination": "Evidencias/plan-coste-consulta.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e",
+      "path": "Evidencias/pruebas-controladas.json",
+      "destination": "Evidencias/pruebas-controladas.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "e4e7a296a3aae9b0f54adc57bcf71c939d43cd1e9a8e059c827ef72b985394f3",
+      "path": "Evidencias/revision-frontera-documental.json",
+      "destination": "Evidencias/revision-frontera-documental.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "43e53a59935ddcaad4494a904a5942b8777d789322856c8c0bc6b00980e25895",
+      "path": "Evidencias/revision-legibilidad.json",
+      "destination": "Evidencias/revision-legibilidad.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "0cff3a8f70f8bae18edd36f677b695ca62d3ad4cafccd35ec843af53c3805f66",
+      "path": "Evidencias/revision-nombres-tipos.json",
+      "destination": "Evidencias/revision-nombres-tipos.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "b1d90419b9ae30b27c45c0e49cf712af8c52350ee8d5d7d497cd9eb16a117134",
+      "path": "Evidencias/validacion-cli-planificacion.json",
+      "destination": "Evidencias/validacion-cli-planificacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "d11e158654e8456fa484f37f9b152336be4f595b8e17b4c10d82385fb2da0e3c",
+      "path": "Evidencias/validacion-documental-local.json",
+      "destination": "Evidencias/validacion-documental-local.json",
+      "preservedByteForByte": false,
+      "historicalCopy": "Evidencias/Historial-Reubicacion/validacion-documental-local-anterior.json",
+      "historicalCopyPreservedByteForByte": true
+    },
+    {
+      "sha256": "8b0df72e471fd7b7fe01fc6e0928e2f31c0fba14d11eb5116981f483dc27a3cf",
+      "path": "Evidencias/validacion-legibilidad.json",
+      "destination": "Evidencias/validacion-legibilidad.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "b41f67dddb9502d4da5430a0baed2a3b90954e40e1a9e117de19205f85f4d0c3",
+      "path": "Evidencias/validacion-planificacion.json",
+      "destination": "Evidencias/validacion-planificacion.json",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "f70940ca05a85b9da1544519125cdb8a87ea3645963f42dc8e2c66156935c768",
+      "path": "Evidencias/Inicio/.openspec.yaml.txt",
+      "destination": "Evidencias/Inicio/.openspec.yaml.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "24eed60ced1d3015e2f36ae787c72b3b23d31dc338064f6c3fb0d54a77428040",
+      "path": "Evidencias/Inicio/design.md.txt",
+      "destination": "Evidencias/Inicio/design.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "a4f94a421509b480308f27c5b5fcf3f5ce5a9dbe07deff1e9f3cf564355827e0",
+      "path": "Evidencias/Inicio/multi-repo-context.md.txt",
+      "destination": "Evidencias/Inicio/multi-repo-context.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "a1c187a99d3ad14524f87523dc50523eab3c094d2e9160a4fc97ab0a672d0579",
+      "path": "Evidencias/Inicio/OpenSpec_Contexto_Operativo.md.txt",
+      "destination": "Evidencias/Inicio/OpenSpec_Contexto_Operativo.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "3e2bff807e5024c5f6e77167b39e3ea7cb73bd2e1bb7ddba51a81b08a09f3890",
+      "path": "Evidencias/Inicio/orchestration-state.json.txt",
+      "destination": "Evidencias/Inicio/orchestration-state.json.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "80c1c464bda74b4b9fc5f4fa4e53f36ab8fc1cab699d56199da30847a6ad1cbe",
+      "path": "Evidencias/Inicio/proposal.md.txt",
+      "destination": "Evidencias/Inicio/proposal.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "c1b2c21c777a9b81e62374ff1b0d5f20a76ce4b631ccfd0eb145d7c44785fd8f",
+      "path": "Evidencias/Inicio/specs__jira-scrum-495__spec.md.txt",
+      "destination": "Evidencias/Inicio/specs__jira-scrum-495__spec.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "1297edb371a6454edac2038562a64a67b64899e9a7c7a529368837264c7f007d",
+      "path": "Evidencias/Inicio/sync.md.txt",
+      "destination": "Evidencias/Inicio/sync.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "0a202e6fa6f825e5e9bebaa2587b593185b4c07bbe32fa4e62a2e45e701e3611",
+      "path": "Evidencias/Inicio/tasks.md.txt",
+      "destination": "Evidencias/Inicio/tasks.md.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "579299f5643a919d8b9527d88b612220448c76827b289438259de448a85e13f9",
+      "path": "Evidencias/Validadores-Planificacion/scrum495-validar-composicion.ps1.txt",
+      "destination": "Evidencias/Validadores-Planificacion/scrum495-validar-composicion.ps1.txt",
+      "preservedByteForByte": true
+    },
+    {
+      "sha256": "85da01a4005e08bf626d3bb4698222885bd3c5343d0da3f3b4abe9dc64562284",
+      "path": "Evidencias/Validadores-Planificacion/scrum495-validar-refinamiento.py.txt",
+      "destination": "Evidencias/Validadores-Planificacion/scrum495-validar-refinamiento.py.txt",
+      "preservedByteForByte": true
+    }
+  ]
+}

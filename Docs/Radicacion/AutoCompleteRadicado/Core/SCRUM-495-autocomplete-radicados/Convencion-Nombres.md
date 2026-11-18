@@ -2,7 +2,7 @@
 
 Estado: propuesta de planificación; estos nombres no acreditan archivos ni símbolos implementados. La implementación puede ajustar un nombre con justificación y actualizar inventario, tareas y evidencia correspondientes.
 
-La norma [LEG-01..08](../../../Core/REGLA-LEGIBILIDAD-METODOS.md) obliga a métodos nuevos o modificados con acción/objeto en español, Async y XML de métodos/interfaces/constructores reales. El validador v1 no acredita nombres de clases/interfaces/modelos/propiedades: la revisión adicional de este ticket es manual, con manifiesto independiente.
+La norma [LEG-01..08](../../../../Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md) obliga a métodos nuevos o modificados con acción/objeto en español, Async y XML de métodos/interfaces/constructores reales. El validador v1 no acredita nombres de clases/interfaces/modelos/propiedades: la revisión adicional de este ticket es manual, con manifiesto independiente.
 
 Evitar nombres vagos como ProcesarDatosAsync, ServicioGenerico, DatosModel, Helper o Manager. Reutilizar componentes existentes por su responsabilidad; no traducir símbolos históricos intactos. Conservar sufijos Service/Repository/Controller/Dto/Attribute por convención local de capas y framework, sin atribuirles semántica de dominio por sí solos.
 

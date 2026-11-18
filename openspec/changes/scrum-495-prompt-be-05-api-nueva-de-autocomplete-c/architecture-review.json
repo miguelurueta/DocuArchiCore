@@ -1,60 +1,182 @@
 {
   "skill": "backend-architecture-review",
   "status": "pending",
-  "reviewedBy": null,
-  "reviewedAtUtc": null,
-  "commitSha": null,
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-18T14:03:38.964875+00:00",
+  "commitSha": "f55e22447a5474e75bec2b92ca95b000b9aed274",
   "requiredE2E": true,
   "findings": [
     {
       "severity": "MAJOR",
-      "code": "IMPLEMENTATION_AND_RUNTIME_PENDING",
-      "message": "Refinamiento completo; código, pruebas y aceptación todavía no ejecutados."
+      "code": "REAL_OUTGOING_CONFIGURATION_PENDING",
+      "message": "E2E real entrante aprobada; caso exitoso saliente requiere autorización para configuración de plantilla 69."
+    },
+    {
+      "severity": "MAJOR",
+      "code": "SECOND_REAL_CONTEXT_PENDING",
+      "message": "Tres perfiles locales representan un único contexto. Se requiere segundo contexto autorizado para aislamiento real."
+    },
+    {
+      "severity": "INFO",
+      "code": "REMOTE_PUBLICATION_PENDING",
+      "message": "Commits y entrega development son locales. PR/CI/merges/final/archive/Jira aún pendientes."
     }
   ],
   "apiErrorReview": {
     "scope": "new_api",
-    "reason": "Nuevo POST /api/radicacion/radicados/autocomplete con contrato/errores propios; preservar contratos anteriores.",
+    "reason": "POST nuevo de autocomplete, contrato/diagnóstico propios; evidencia HTTP Production y compatibilidad preservada. No migra APIs históricas.",
     "requirements": [
       {
         "id": "ERR-01",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "HTTP serializado separa Code, mensaje funcional igual a UserMessage, correlación y diagnóstico. Los once códigos/HTTP/Type/Field y contadores se verificaron; no se decide por message. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-02",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "HTTP contiene Stage/Operation/TechnicalCode/TechnicalDetail seguros. Se conserva el motivo controlado preciso de activa ausente/duplicada/sin marca; causas desconocidas mantienen código técnico nulo. La saliente real confirma el rechazo de marca sin ocultarlo como vacío. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-03",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "Resultado fallido con/sin excepción conserva Cause, cadena y secundarios; fallos de liberación no reemplazan rechazo lógico de esquema/identidad ni causa principal. HTTP añade cobertura de excepción diagnóstica y fallo de logger. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Repository/Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs",
+          "sha256": "a327d1b1935cf7fa7674568d2a6da17fce47adcbd415bb50a8efe1e40813fb32"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosRepositoryTests.cs",
+          "sha256": "877311cc604f4f06222617415505afa57240906601137fa7dfd48a45aed1329d"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-04",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "La proyección no lee Message/ToString/Data del proveedor: obtiene tipos/códigos y descripciones permitidas antes de cualquier reducción. Sensibles al inicio y tras 4000 caracteres no aparecen en HTTP ni logs; no SQL, rutas, stacks, tokens o PII. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-05",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "Logs observados correlacionan requestId con Stage/Operation/errorCode/metaStatus/duración/actor disponible sin contenido documental. La corrida real verifica todos los requestId emitidos por la capacidad en el log seguro del host. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-06",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "Host controlado declara y verifica Production y observa metadata en HTTP; la API completa Production confirma capturas reales con diagnóstico y logs correlacionados. No depende de stdout/Development ni promete Console frontend. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-07",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "Cambio aditivo: nuevo DTO/controller/catálogo y una llamada DI modular; no se modifican contratos/códigos/estados del detalle, alta o acciones. 225 regresiones focales existentes aprobadas y GET de detalle real confirma identidad entrante. La regresión precede al último ajuste exclusivo del nuevo endpoint; no se atribuye a los últimos DLL por igualdad de nombres. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/DocuArchi.Api/Program.cs",
+          "sha256": "4b49036263cd2adb86d7780b9b44694cd7cddde0fbbe025e407690fdcb3243b0"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "e79665cadb0c557b7662187524e0329bfe491b99d0e9f7dd244b07f846a9966b"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter 'FullyQualifiedName~ResolucionDocumentalServiceTests|FullyQualifiedName~ConsultaPreviaResolucion492Tests|FullyQualifiedName~ConsultaPreviaIdentidad492Tests|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests|FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests|FullyQualifiedName~ConsultaPreviaCopiaIdentidadTests|FullyQualifiedName~ConsultaPreviaAccionesIdentidadTests|FullyQualifiedName~ConsultaPreviaRadicadoServiceTests' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-regresiones",
+        "testOutcome": "passed"
       },
       {
         "id": "ERR-08",
-        "status": "pending",
-        "explanation": "Pendiente de implementación y prueba HTTP Production con hashes/commits vigentes; no aprobado por este refinamiento."
+        "status": "passed",
+        "explanation": "67 pruebas focales verifican contrato/propagación/sanitización/correlación/Production, DI y OpenAPI; 225 regresiones complementan compatibilidad. La E2E real registra 18 casos y snapshots sin cambios; se mantiene parcial por saliente/contexto faltantes, sin inventar aceptación completa. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger trx --results-directory .tmp/scrum495-pruebas-cierre",
+        "testOutcome": "passed"
       }
     ]
   },
@@ -201,7 +323,8 @@
   "typeNamingReview": {
     "status": "passed",
     "mode": "manual",
-    "manifest": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+    "manifest": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
     "reason": "Revisión manual de 16 tipos y 30 propiedades Roslyn del alcance, con propósito, justificación y hash de cada fuente; independiente de LEG v1."
-  }
+  },
+  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json"
 }

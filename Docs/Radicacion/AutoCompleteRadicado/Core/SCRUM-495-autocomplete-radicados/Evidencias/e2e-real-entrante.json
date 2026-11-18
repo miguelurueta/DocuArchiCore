@@ -1,0 +1,151 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "passed",
+  "scope": "real_api_database_incoming",
+  "source": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json",
+    "sha256": "f65ec95d93b57297596e1cd71af1585ebd3637574d333846a27d895d7536c50d"
+  },
+  "cases": [
+    {
+      "label": "entrante_fragmento_0",
+      "httpStatus": 200,
+      "durationMs": 210,
+      "requestId": "0HNQ5FFQG1583:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_1",
+      "httpStatus": 409,
+      "durationMs": 53,
+      "requestId": "0HNQ5FFQG1584:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "entrante_fragmento_2",
+      "httpStatus": 200,
+      "durationMs": 53,
+      "requestId": "0HNQ5FFQG1585:00000001",
+      "items": 10,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_fragmento_3",
+      "httpStatus": 200,
+      "durationMs": 23,
+      "requestId": "0HNQ5FFQG1586:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_4",
+      "httpStatus": 200,
+      "durationMs": 23,
+      "requestId": "0HNQ5FFQG1587:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_5",
+      "httpStatus": 200,
+      "durationMs": 20,
+      "requestId": "0HNQ5FFQG1588:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_6",
+      "httpStatus": 200,
+      "durationMs": 21,
+      "requestId": "0HNQ5FFQG1589:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_limite_1",
+      "httpStatus": 200,
+      "durationMs": 23,
+      "requestId": "0HNQ5FFQG158A:00000001",
+      "items": 1,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_limite_20",
+      "httpStatus": 200,
+      "durationMs": 45,
+      "requestId": "0HNQ5FFQG158B:00000001",
+      "items": 20,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_repeticion_0",
+      "httpStatus": 200,
+      "durationMs": 22,
+      "requestId": "0HNQ5FFQG158C:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_repeticion_1",
+      "httpStatus": 200,
+      "durationMs": 17,
+      "requestId": "0HNQ5FFQG158D:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_repeticion_2",
+      "httpStatus": 200,
+      "durationMs": 19,
+      "requestId": "0HNQ5FFQG158E:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_detalle_compatible",
+      "httpStatus": 200,
+      "durationMs": 118
+    }
+  ],
+  "realLogin": true,
+  "syntheticJwt": false,
+  "sourceUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "f55e22447a5474e75bec2b92ca95b000b9aed274",
+      "digest": "81faef6c88b016fe434c5eb5cd6cdd967a1d80e4c558a5f0c079b799b17c6079"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "393927cf4625c7b3fdf14ebe5910a6f89ff706c0",
+      "digest": "27a21abaaef8798c41415e4b5fa32e22c4c045af2840ad068b00bf4c11be773f"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "44f0159f6723423bf70623ed9801f6e27c9d670e",
+      "digest": "135ff6f4422675e6a7f9eb5dd654b4ae6115a7debf1b3737ee53e314740da5d6"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "0ff181c3a6360acc6619f813514fcd38803d1470",
+      "digest": "5fd8b88843fcad02dec764d7878965fd8f62b07cd6c808bfe673afb8185384c4"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "f269a239da51ebbe8afa57e8e7b7f983cf513884",
+      "digest": "c9518b738887dceea7a294133febd0d813d79d3c91d4f8c7ad21f1f336fe9a1d"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338",
+      "digest": "16c22c3de9b97edf7b3e3aebdd194bfbd43682cc53fb823d94d1c5ca8502e273"
+    }
+  ]
+}

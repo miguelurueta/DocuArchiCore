@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'../..'),agent=__dirname,api=path.resolve(root
 const shared=require('./run-scrum485-real.cjs'),delivery=require('../jira-open/local-delivery.cjs');
 const {loadConfig}=require('./src/config'),{createHttpClient}=require('./src/httpClient'),{login}=require('./src/auth');
 const own=path.join(root,'.tmp','scrum495-real-'+Date.now());fs.mkdirSync(own,{recursive:true});
-const evidence=path.join(root,'Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias');
+const evidence=path.join(root,'Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias');
 const report={issueKey:'SCRUM-495',scope:'real_api_database',startedAtUtc:new Date().toISOString(),status:'running',phase:'preflight',realLogin:false,syntheticJwt:false,explicitSqlWritesExecuted:0,documentWritesExecuted:0,cases:[],pending:[]};
 const ci=(o,k)=>o?.[Object.keys(o||{}).find(n=>n.toLowerCase()===k.toLowerCase())];
 const hash=o=>crypto.createHash('sha256').update(Buffer.isBuffer(o)?o:JSON.stringify(o)).digest('hex');
