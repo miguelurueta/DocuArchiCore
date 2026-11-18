@@ -9,7 +9,7 @@ Historical evidence remains in Git and Docs/Email/Despacho/Core/SCRUM-246-worker
 | Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchi.Api/pull/263 | pending | merged |
-| DocuArchiCore | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchiCore/pull/756 | pending | ci_failed |
+| DocuArchiCore | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/DocuArchiCore/pull/756 | pending | merged |
 | DocuArchiCore.Abstractions | yes | traceability_only | Reviewed Email backend delivery; cabinet excluded | pending | n/a | pending | tracked |
 | DocuArchiCore.Web | no | traceability_only | Reviewed Email backend delivery; cabinet excluded | pending | n/a | pending | not_required |
 | MiApp.DTOs | yes | implementation_required | Reviewed Email backend delivery; cabinet excluded | pending | https://github.com/miguelurueta/MiApp.DTOs/pull/205 | pending | merged |

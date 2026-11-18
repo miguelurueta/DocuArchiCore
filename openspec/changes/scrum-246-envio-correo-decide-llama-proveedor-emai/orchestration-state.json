@@ -6,7 +6,7 @@
     "flowRunId":  "faeb3cf533b24f0396fbccba30ccd9dc",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-10-29T22:17:36.5344656Z",
-    "updatedAtUtc":  "2026-11-18T23:29:54.8188184Z",
+    "updatedAtUtc":  "2026-11-18T23:35:15.1590314Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -71,16 +71,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/756",
                                  "number":  756,
-                                 "state":  "ci_failed"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
                                          "runId":  "44420585657",
-                                         "conclusion":  "failed",
+                                         "conclusion":  "success",
                                          "dependencySha":  "DocuArchi.Api=02cce8433e41915e0649b8ffe5260bfa1005a4d0;MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f;MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
                                          "lastCheckedAtUtc":  "2026-11-18T23:29:54.8188184Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Repair or explicitly resolve failed/skipped required GitHub checks.",
+                                         "nextAction":  "",
                                          "automaticPushRevalidation":  {
                                                                            "runId":  44420585657,
                                                                            "headSha":  "40a4c15c485934a18cf55cf7aff2d91be4be8a56",
@@ -126,12 +126,12 @@
                                                                        }
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "13aca46fa0d5fe26eacf6a37b13bd73c4677d28f",
+                                    "mergedAtUtc":  "2026-11-18T23:34:24Z"
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "ci_failed",
+                      "status":  "merged",
                       "localCheckout":  {
                                             "repo":  "DocuArchiCore",
                                             "path":  "C:\\imagenesda\\GestorDocumental\\DocuArchiCore",
