@@ -1,0 +1,194 @@
+{
+  "recordedAtUtc": "2026-11-03T23:33:28.359144+00:00",
+  "status": "implemented_locally_not_activated",
+  "repositories": [
+    {
+      "name": "MiApp.Models",
+      "baselineSha": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "Models/Email/RaEmailOutbox.cs",
+          "sha256": "d55851dd712f60c03828dd138f365c5827066e113e8799b680ae35993eb07266"
+        },
+        {
+          "path": "Models/Email/RaEmailOutboxAdjunto.cs",
+          "sha256": "051d060497d9087fde9e5e1c61464ea76a5ee72d95bb9c28362192cb43ee718f"
+        }
+      ]
+    },
+    {
+      "name": "MiApp.DTOs",
+      "baselineSha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+          "sha256": "1ab700a96b24031d660c5b206613ac5641b1deeb345f83c1524ca3a5f1a484bf"
+        }
+      ]
+    },
+    {
+      "name": "MiApp.Repository",
+      "baselineSha": "1133fe1b1959005ef0b91effaad7826e95618c14",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+          "sha256": "a0e23ae00320951ce2c06102b35fd4c6290926119c561c402f9a94503fe932b7"
+        },
+        {
+          "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+          "sha256": "f96345273c8f4ae84c7845018407947b36c69f7725a9cdd8248bca5f5fea0509"
+        },
+        {
+          "path": "Repositorio/Email/IRepositorioCorreo.cs",
+          "sha256": "7fa4e7ce4f5a75b180e702cf357bb53fb9094a680ae0f2ffcd31cf91b48adcb4"
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+          "sha256": "586da15958e6457ec6c5f90e48a2361ad84e6d8bd52272d04d2576a8e14517dd"
+        }
+      ]
+    },
+    {
+      "name": "MiApp.Services",
+      "baselineSha": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+          "sha256": "c300101ed5a397777a1a46aa147cc2dc1845f7836d048c5a64e613c844c8f2ad"
+        },
+        {
+          "path": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "sha256": "5ae9f88d6581aab9e0e614c60fa446e0a457ed6ae598b1427572754088601f35"
+        },
+        {
+          "path": "Service/Email/Attachments/EmailAttachmentManifest.cs",
+          "sha256": "19f530e1a166bde33b1562e86347c5ffac2a3f7f44793410fa189543987ebc2a"
+        },
+        {
+          "path": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+          "sha256": "d3e68523c45a6c03fc953b3a6c23341840f76b9cf620f901529ddd421b7d93cb"
+        },
+        {
+          "path": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "sha256": "281a138c261f9f4a023b5b1674162d0a6a21c9c4a87e6cfad6b90d773c9735e0"
+        },
+        {
+          "path": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+          "sha256": "8b75ca1e876886709dd23bf1f45b81497f2de51dac3c6dd7814d6be1faf1f594"
+        },
+        {
+          "path": "Service/Email/EmailFailureDiagnostics.cs",
+          "sha256": "dba1fde573fa10e37f5f6667b97bad57e5b8d5a89c2462f2c5ec08bee1cd47cf"
+        },
+        {
+          "path": "Service/Email/IEmailProvider.cs",
+          "sha256": "3ec6cd2a1785f38a897ce04f5a36568df1960e2b9b1fef2526eba18bd59af791"
+        },
+        {
+          "path": "Service/Email/IdempotencyKeyFactory.cs",
+          "sha256": "cb4ecde36975592b7657ae118df39034cf6a41263f1351bae516481a2cbedd48"
+        },
+        {
+          "path": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "sha256": "554831b3a285f7ed29dea11d2729d4839532477e351bd8728f0bd263eb7cbf54"
+        },
+        {
+          "path": "Service/Email/ServicioDespachoCorreo.cs",
+          "sha256": "b66027b20bfbb18c903476bd9e4e60c49e9b361fa8dd8d6e0b29e6c7be7515c3"
+        }
+      ]
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baselineSha": "e4966c48ac128829115641b125c008ce0600d237",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "sha256": "75552f271c22919b9f8c2ee253d84331ded83718a83cb5351d2d7745a6b06dcd"
+        },
+        {
+          "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+          "sha256": "bcb40ae6238a86100b013872f8ceeeede0ea158ba381e0109b1b8623e5fcbdb0"
+        },
+        {
+          "path": "Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+          "sha256": "3d3535579c3b21fc50f0b298a80f65b0e66e70a5bd1f012dfcfd2b00268b270f"
+        }
+      ]
+    },
+    {
+      "name": "DocuArchiCore",
+      "baselineSha": "4fec9fa56b5c08c1fd999cf6b55bb6cc9e680c59",
+      "workingTreeUncommitted": true,
+      "files": [
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Database/001-adjuntos-correo.sql",
+          "sha256": "c1b6795b4cbfad4a4fd4680ca6d9915a074639afae8fa0315b439d37164bc770"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+          "sha256": "f1a57c759c2bd0e99bb37f3d0b65d56513d5fdd194a99b3c10e7300da090e8fb"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentMySqlAssertions.cs",
+          "sha256": "fe964b0402afcc1a51024c47412da5d6c7245b42aeef7ae02e945ddc7c62888b"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentScannerTests.cs",
+          "sha256": "89a17c0276b1cfbe34be0c68fe12f7c9966fbd0e2b2b8461d92e49572ebc50a6"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentStoreTests.cs",
+          "sha256": "83b254f90d117ea394cb2b4640b47fd3b0a19b126d00e7900dcf92eaa3fa0e7a"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/EmailAttachmentWorkerTests.cs",
+          "sha256": "53fe6d953aa4dd2175d9159feb38980b6a54f9360adb3d8497973397814b5e5f"
+        },
+        {
+          "path": "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+          "sha256": "e9fb09e472d10231d8b7e562976f509c07977196e6490ca01c8292fd66309ef0"
+        }
+      ]
+    }
+  ],
+  "testCounters": {
+    "total": "180",
+    "executed": "178",
+    "passed": "178",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "testSummary": {
+    "passed": 178,
+    "failed": 0,
+    "skipped": 2,
+    "total": 180
+  },
+  "mysqlVersion": "8.0.45 isolated disposable local instance",
+  "providerCoverage": "Azure SDK message construction mocked; no remote delivery; Certimail blocked",
+  "activationBlockers": [
+    "Business-specific source selection and explicit send authorization adapters",
+    "Approved content/MIME/malware scanner registration",
+    "Shared durable email-only volume, permissions, backup and operational verification",
+    "Retention, orphan reconciliation and controlled cleanup policy",
+    "Email-only migration on target DB, all consumers upgraded before producers enabled",
+    "Certimail official contract and adapter implementation for that provider"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "771bf7884d629f8c3e40b4934857151e2cb4c603",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-246-envio-correo-decide-llama-proveedor-emai"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "a10254fe6803cae33267521bbd661b9359fcbe0b",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-246-preparacion-validada"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-246-preparacion-validada"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-246-preparacion-validada"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-246-preparacion-validada"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "2eb60193d7578c28ddceb8c57148ca3154d9744c",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-246-preparacion-validada"
+      }
+    }
+  ],
+  "deliveryStage": "draft_integration_only_not_merged_release"
+}

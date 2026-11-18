@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="865ec056-e3da-415e-8144-365f1788b115" name="Melissa Urueta@MELISSAURUETA 2026-11-16 09:49:59" runUser="MelissaUrueta\Melissa Urueta" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-16T09:49:59.6967689-05:00" queuing="2026-11-16T09:49:59.6967693-05:00" start="2026-11-16T09:49:57.5011350-05:00" finish="2026-11-16T09:50:00.2411986-05:00" />
+  <TestSettings name="default" id="13a1b6ce-f703-46ea-bd5e-268904cda176">
+    <Deployment runDeploymentRoot="Melissa_Urueta_MELISSAURUETA_2026-11-16_09_49_59" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5c221072-181c-4b24-897c-3be0832e8d55" testId="ee4be47d-032a-8eef-c88c-4fef34aeecd2" testName="EmailAttachmentDispatchTests.MissingPermissionIsSafeAndNeverPersistsOrPublishes" computerName="MELISSAURUETA" duration="00:00:00.0068317" startTime="2026-11-16T09:49:59.8719310-05:00" endTime="2026-11-16T09:49:59.8719314-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c221072-181c-4b24-897c-3be0832e8d55" />
+    <UnitTestResult executionId="c6de6615-062a-44f7-9a71-fac32a3a1ca2" testId="641df5dc-7e51-bc79-9a3c-a4d5a0bbdd07" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;result-unknown&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0305304" startTime="2026-11-16T09:49:59.8262441-05:00" endTime="2026-11-16T09:49:59.8262444-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6de6615-062a-44f7-9a71-fac32a3a1ca2" />
+    <UnitTestResult executionId="2d352ce6-6b0a-47bb-9500-61870617f635" testId="e31eda98-e653-9a82-a7ef-5c4468f9b364" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 500, code: &quot;EMAIL_SERVICE_ERROR&quot;, scenario: &quot;attachment&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0188422" startTime="2026-11-16T09:49:59.7705452-05:00" endTime="2026-11-16T09:49:59.7705457-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d352ce6-6b0a-47bb-9500-61870617f635" />
+    <UnitTestResult executionId="80d62248-8bc3-47a3-8a79-e999f856d950" testId="7947aa05-c67d-8fa1-d40f-13093b313597" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;result-known&quot;)" computerName="MELISSAURUETA" duration="00:00:00.6756900" startTime="2026-11-16T09:49:59.5965221-05:00" endTime="2026-11-16T09:49:59.5965225-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80d62248-8bc3-47a3-8a79-e999f856d950" />
+    <UnitTestResult executionId="374c4cb2-d667-4751-aae3-3fe05ab290c0" testId="e56e5358-d84d-5ca1-68c8-40051d2859aa" testName="EmailAttachmentDispatchTests.SameKeyWithAnotherVersionReturnsConflictWithoutQueue" computerName="MELISSAURUETA" duration="00:00:00.0051299" startTime="2026-11-16T09:49:59.8771960-05:00" endTime="2026-11-16T09:49:59.8771964-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="374c4cb2-d667-4751-aae3-3fe05ab290c0" />
+    <UnitTestResult executionId="c377484d-f00a-4385-ba3d-50bae718ead7" testId="fde81043-8842-d697-19bd-abaa92b3c12c" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 503, code: &quot;EMAIL_ATTACHMENT_SCANNER_UNAVAILABLE&quot;, scenario: &quot;attachment&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0691758" startTime="2026-11-16T09:49:59.6674356-05:00" endTime="2026-11-16T09:49:59.6674370-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c377484d-f00a-4385-ba3d-50bae718ead7" />
+    <UnitTestResult executionId="1917afea-b77a-494e-8598-df31eac086a1" testId="ac557f12-82f5-876c-39bb-4735984db7dc" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;rollback&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0511353" startTime="2026-11-16T09:49:59.7190198-05:00" endTime="2026-11-16T09:49:59.7190206-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1917afea-b77a-494e-8598-df31eac086a1" />
+    <UnitTestResult executionId="43349f31-8f91-4476-969f-b92115969c4c" testId="8e10109a-68f0-f8d7-8fe4-6b98f8ed92ca" testName="EmailAttachmentDispatchTests.FailedAtomicWriteNeverPublishes" computerName="MELISSAURUETA" duration="00:00:00.3240707" startTime="2026-11-16T09:49:58.9191265-05:00" endTime="2026-11-16T09:49:58.9191652-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43349f31-8f91-4476-969f-b92115969c4c" />
+    <UnitTestResult executionId="1f12dc0c-4b43-4888-b015-d31ae99f140f" testId="f741bbcd-fa10-79b7-7c52-d4f4b50de6b5" testName="EmailAttachmentDispatchTests.AttachmentRowsAndManifestArePassedToAtomicWriteBeforeQueue" computerName="MELISSAURUETA" duration="00:00:00.0320227" startTime="2026-11-16T09:49:59.8592093-05:00" endTime="2026-11-16T09:49:59.8592101-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f12dc0c-4b43-4888-b015-d31ae99f140f" />
+    <UnitTestResult executionId="1626edb9-ca8d-47d4-b195-5e844af0cb56" testId="6a2880ab-1d74-bea7-c43d-a3f4682549a1" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 403, code: &quot;EMAIL_ATTACHMENT_ACCESS_DENIED&quot;, scenario: &quot;attachment&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0241617" startTime="2026-11-16T09:49:59.7952552-05:00" endTime="2026-11-16T09:49:59.7952558-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1626edb9-ca8d-47d4-b195-5e844af0cb56" />
+    <UnitTestResult executionId="576ddff2-f988-4470-8a24-5ca52fad3e34" testId="fced1d44-4c90-316b-6d4e-50472e9b4998" testName="EmailAttachmentDispatchTests.DisabledAttachmentsDoNotOpenStorage" computerName="MELISSAURUETA" duration="00:00:00.0056762" startTime="2026-11-16T09:49:59.8649962-05:00" endTime="2026-11-16T09:49:59.8649967-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="576ddff2-f988-4470-8a24-5ca52fad3e34" />
+    <UnitTestResult executionId="2a24e45f-98c5-4547-bc82-7e6ef677820b" testId="cf7c4bd8-39cf-a1d3-413b-b66ae59328d4" testName="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 500, code: &quot;EMAIL_SERVICE_ERROR&quot;, scenario: &quot;unknown&quot;)" computerName="MELISSAURUETA" duration="00:00:00.0316509" startTime="2026-11-16T09:49:59.7512031-05:00" endTime="2026-11-16T09:49:59.7512044-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a24e45f-98c5-4547-bc82-7e6ef677820b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;result-known&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="7947aa05-c67d-8fa1-d40f-13093b313597">
+      <Execution id="80d62248-8bc3-47a3-8a79-e999f856d950" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 500, code: &quot;EMAIL_SERVICE_ERROR&quot;, scenario: &quot;unknown&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="cf7c4bd8-39cf-a1d3-413b-b66ae59328d4">
+      <Execution id="2a24e45f-98c5-4547-bc82-7e6ef677820b" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;rollback&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="ac557f12-82f5-876c-39bb-4735984db7dc">
+      <Execution id="1917afea-b77a-494e-8598-df31eac086a1" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 503, code: &quot;EMAIL_ATTACHMENT_SCANNER_UNAVAILABLE&quot;, scenario: &quot;attachment&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="fde81043-8842-d697-19bd-abaa92b3c12c">
+      <Execution id="c377484d-f00a-4385-ba3d-50bae718ead7" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.FailedAtomicWriteNeverPublishes" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="8e10109a-68f0-f8d7-8fe4-6b98f8ed92ca">
+      <Execution id="43349f31-8f91-4476-969f-b92115969c4c" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="FailedAtomicWriteNeverPublishes" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.MissingPermissionIsSafeAndNeverPersistsOrPublishes" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="ee4be47d-032a-8eef-c88c-4fef34aeecd2">
+      <Execution id="5c221072-181c-4b24-897c-3be0832e8d55" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="MissingPermissionIsSafeAndNeverPersistsOrPublishes" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.AttachmentRowsAndManifestArePassedToAtomicWriteBeforeQueue" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="f741bbcd-fa10-79b7-7c52-d4f4b50de6b5">
+      <Execution id="1f12dc0c-4b43-4888-b015-d31ae99f140f" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="AttachmentRowsAndManifestArePassedToAtomicWriteBeforeQueue" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 503, code: &quot;EMAIL_REPOSITORY_ERROR&quot;, scenario: &quot;result-unknown&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="641df5dc-7e51-bc79-9a3c-a4d5a0bbdd07">
+      <Execution id="c6de6615-062a-44f7-9a71-fac32a3a1ca2" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 500, code: &quot;EMAIL_SERVICE_ERROR&quot;, scenario: &quot;attachment&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="e31eda98-e653-9a82-a7ef-5c4468f9b364">
+      <Execution id="2d352ce6-6b0a-47bb-9500-61870617f635" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 403, code: &quot;EMAIL_ATTACHMENT_ACCESS_DENIED&quot;, scenario: &quot;attachment&quot;)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="6a2880ab-1d74-bea7-c43d-a3f4682549a1">
+      <Execution id="1626edb9-ca8d-47d4-b195-5e844af0cb56" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="ProductionHttpPreservesSanitizedCauseAndCorrelation" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.SameKeyWithAnotherVersionReturnsConflictWithoutQueue" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="e56e5358-d84d-5ca1-68c8-40051d2859aa">
+      <Execution id="374c4cb2-d667-4751-aae3-3fe05ab290c0" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="SameKeyWithAnotherVersionReturnsConflictWithoutQueue" />
+    </UnitTest>
+    <UnitTest name="EmailAttachmentDispatchTests.DisabledAttachmentsDoNotOpenStorage" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="fced1d44-4c90-316b-6d4e-50472e9b4998">
+      <Execution id="576ddff2-f988-4470-8a24-5ca52fad3e34" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailAttachmentDispatchTests" name="DisabledAttachmentsDoNotOpenStorage" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ee4be47d-032a-8eef-c88c-4fef34aeecd2" executionId="5c221072-181c-4b24-897c-3be0832e8d55" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="641df5dc-7e51-bc79-9a3c-a4d5a0bbdd07" executionId="c6de6615-062a-44f7-9a71-fac32a3a1ca2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e31eda98-e653-9a82-a7ef-5c4468f9b364" executionId="2d352ce6-6b0a-47bb-9500-61870617f635" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7947aa05-c67d-8fa1-d40f-13093b313597" executionId="80d62248-8bc3-47a3-8a79-e999f856d950" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e56e5358-d84d-5ca1-68c8-40051d2859aa" executionId="374c4cb2-d667-4751-aae3-3fe05ab290c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fde81043-8842-d697-19bd-abaa92b3c12c" executionId="c377484d-f00a-4385-ba3d-50bae718ead7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ac557f12-82f5-876c-39bb-4735984db7dc" executionId="1917afea-b77a-494e-8598-df31eac086a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e10109a-68f0-f8d7-8fe4-6b98f8ed92ca" executionId="43349f31-8f91-4476-969f-b92115969c4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f741bbcd-fa10-79b7-7c52-d4f4b50de6b5" executionId="1f12dc0c-4b43-4888-b015-d31ae99f140f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a2880ab-1d74-bea7-c43d-a3f4682549a1" executionId="1626edb9-ca8d-47d4-b195-5e844af0cb56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fced1d44-4c90-316b-6d4e-50472e9b4998" executionId="576ddff2-f988-4470-8a24-5ca52fad3e34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf7c4bd8-39cf-a1d3-413b-b66ae59328d4" executionId="2a24e45f-98c5-4547-bc82-7e6ef677820b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="12" executed="12" passed="12" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:00.16]   Discovering: EmailRepository.Tests&#xD;
+[xUnit.net 00:00:00.30]   Discovered:  EmailRepository.Tests&#xD;
+[xUnit.net 00:00:00.31]   Starting:    EmailRepository.Tests&#xD;
+[xUnit.net 00:00:01.66]   Finished:    EmailRepository.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

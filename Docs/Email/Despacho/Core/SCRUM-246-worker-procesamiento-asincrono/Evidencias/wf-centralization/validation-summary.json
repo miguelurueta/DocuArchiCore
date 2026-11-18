@@ -1,0 +1,96 @@
+{
+  "scope": "local_single_host_DA_destination_WF_authenticated_source",
+  "remoteChanged": false,
+  "emailsSent": 0,
+  "testRunsNotSummed": {
+    "emailRegression": {
+      "total": 260,
+      "executed": 258,
+      "passed": 258,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0,
+      "skippedResults": 2,
+      "trxSha256": "5d3f1f2d260f536abb495b6875dfb2fca0832f92912fbcc7451f9ea60f990cb3"
+    },
+    "focused": {
+      "total": 45,
+      "executed": 45,
+      "passed": 45,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0,
+      "skippedResults": 0,
+      "trxSha256": "3717a8c717e81871370749e9a91eae105dbfac20e53f2d15de5c601d5c37664d"
+    },
+    "documentationCompatibility": {
+      "total": 30,
+      "executed": 30,
+      "passed": 30,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0,
+      "skippedResults": 0,
+      "trxSha256": "b5667c7d2bd83649013be4b387793599d7ac975850545205bc338b6c018c0586"
+    }
+  },
+  "nativeChecks": 26,
+  "legacyOutboxExactlyPreserved": true,
+  "legacyCancellationAuthorized": false,
+  "consumersActivated": false,
+  "architectureApprovalPending": true,
+  "remoteCiApproved": false,
+  "privateProfileUsed": true,
+  "sourceFiles": [
+    {
+      "relativePath": "MiApp.Services/Service/Email/EmailDispatchOptions.cs",
+      "sha256": "46568db9836b4ae1b6c33deb4940edd44b7b63c5658a28d44d3cfdff4760523d"
+    },
+    {
+      "relativePath": "MiApp.Services/Service/Email/ServicioDespachoCorreo.cs",
+      "sha256": "17a7a679b6d21d3edf3aff5134221f93addfd2b336c7814c25abeedab14cfc33"
+    },
+    {
+      "relativePath": "DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+      "sha256": "f576a93da0507d6f2149c655ddb49eac87c5425149ab2df03a62b46cb0062b5e"
+    },
+    {
+      "relativePath": "DocuArchi.Api/Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+      "sha256": "3d3535579c3b21fc50f0b298a80f65b0e66e70a5bd1f012dfcfd2b00268b270f"
+    },
+    {
+      "relativePath": "DocuArchiCore/Tools/email-attachments-ops/NativeEmailApiChecks.cs",
+      "sha256": "6356c45198c7ed14840f41e3010a0406943db36972208af5bb631cb9f6a9c3d4"
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+SCRUM-246 · EMAIL · ESQUEMA TÉCNICO DETALLADO EN TEXTO
+Revisado contra el código de trabajo: 2026-11-18. UTF-8; visualizar con fuente monoespaciada.
+Espacio adicional: Esquemas-Texto. Los nueve archivos de Diagramas no se sustituyen.
+[CODE] = símbolo real; [EXTERNAL] = actor/sistema externo; [CONCEPT] = regla/estado.
+H = HTTP, P = preparación interna, A = asíncrono, R = recuperación, E = salida de error.
+Los destinos de cada rama son saltos explícitos; una salida de error terminal no sigue por la flecha vertical.
+Firmas cortas en cajas; nombres totalmente cualificados y rutas al final.
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H00 | [EXTERNAL] CLIENTE                                                                                   │
+│                                                                                                            │
+│ POST /api/correo/enviar · HTTP/JSON · JWT.                                                                 │
+│ Body: SolicitudEnvioCorreoDto; To/Cc/Bcc: CorreoDestinatarioDto; Adjuntos: referencias opacas.             │
+│ El alias, la empresa y el usuario autorizado no proceden del body.                                         │
+│ RequestSizeLimit(512_000) limita JSON; no equivale al tamaño permitido de un PDF.                          │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H01 | FRONTERA HTTP / FRAMEWORK                                                                            │
+│                                                                                                            │
+│ [ApiController] + [Authorize]. El host registra JWT Bearer.                                                │
+│ Token ausente/no válido → E01: HTTP 401 del framework.                                                     │
+│ Binding/DataAnnotations inválidos → E02: HTTP 400 del framework; puede no ser AppResponses.                │
+│ Límite de petición: rechazo del servidor, posible 413; no es una decisión de MapStatus.                    │
+│ No hay [Authorize(Roles=...)] ni comprobación manager/restringido en este endpoint.                        │
+│ Con autorización y binding válidos → H02.                                                                  │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H02 | [CODE] ControladorCorreo.EnviarAsync                                                                 │
+│                                                                                                            │
+│ (request: SolicitudEnvioCorreoDto?, ct: CancellationToken)                                                 │
+│ → Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>>.                                               │
+│ Dependencias: IServiceDespachoCorreo, IClaimValidationService, ILogger<ControladorCorreo>.                 │
+│ Crea Activity/RequestId; x-request-id informado o identificador propio.                                    │
+│ usuarioid/uid se lee para telemetría: su ausencia no rechaza por sí sola un envío sin adjuntos.            │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H03 | ¿request nulo o contiene CR/LF en los campos inspeccionados?                              │
+│                                                                                                            │
+│ SÍ, request nulo → E03: EMAIL_REQUEST_INVALID, HTTP 400.                                                   │
+│ SÍ, ContainsHeaderInjection(request) → E04: EMAIL_CRLF_INVALID, HTTP 400.                                  │
+│ NO → H04.                                                                                                  │
+│ Campos: CodigoProceso, EntidadNegocio, IdEntidadNegocio, CorrelationId, IdempotencyKey,                    │
+│ FromEmail, Subject, NumeroRadicado y ReferenciaFuncional. Otros controles se revisan en Service.           │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → E03/E04: HTTP 400                            │   │ NO → H04: validar claims                          │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H04 | [CODE] Validación de claims y llamada al servicio                                                    │
+│                                                                                                            │
+│ IClaimValidationService.ValidateClaim<string>("defaulalias"): Success y alias no blanco.                   │
+│ Si falla → E05: EMAIL_ALIAS_REQUIRED, HTTP 401.                                                            │
+│ ValidateClaim<string>("emp"): Success, int.TryParse y empresa > 0.                                         │
+│ Si falla → E06: EMAIL_COMPANY_REQUIRED, HTTP 401.                                                          │
+│ ClaimValidationService obtiene el valor desde ICurrentUserService.GetClaimValue; no decide roles.          │
+│ ct.ThrowIfCancellationRequested(): cancelación se propaga, sin HTTP propio fijo.                           │
+│ service.SolicitarEnvioAsync(request, alias.Trim(), idEmpresa, ct) → H05.                                   │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H05 | [CODE] ServicioDespachoCorreo.SolicitarEnvioAsync                                                    │
+│                                                                                                            │
+│ (solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: CancellationToken)        │
+│ → Task<AppResponses<RespuestaEnvioCorreoDto>>.                                                             │
+│ Empresa <=0 → EMAIL_COMPANY_REQUIRED/400 cuando lo devuelve el servicio, distinto del 401 de H04.          │
+│ EmailDispatchOptions.IsValid()==false → EMAIL_OPTIONS_INVALID/400.                                         │
+│ solicitud nula o Required(defaultDbAlias,120)==false → EMAIL_REQUEST_INVALID/400.                          │
+│ Comprueba cancelación al entrar. La sobrecarga antigua sin empresa delega con 0 y falla.                   │
+│ Excepción inesperada del servicio → ESERVICE: EMAIL_SERVICE_ERROR/500.                                     │
+│ EmailAttachmentException conserva su Code para MapStatus. OperationCanceledException se propaga.           │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H06 | ¿El alias de origen difiere de DefaultDbAlias (OrdinalIgnoreCase)?                        │
+│                                                                                                            │
+│ SÍ → debe estar en AcceptedSourceDbAliases (OrdinalIgnoreCase).                                            │
+│   No admitido → EMAIL_DATABASE_ALIAS_INVALID/400.                                                          │
+│   Admitido → destino de persistencia = DefaultDbAlias. Conservar sourceDbAlias original.                   │
+│ NO → mantener camino directo y alias recibido, conservando compatibilidad previa.                          │
+│ Ambas ramas → H07. No se obtiene el alias de campos enviados por el cliente.                               │
+│ Opciones: DefaultDbAlias requerido <=120; conjunto de orígenes no nulo, <=20, cada uno                     │
+│ no blanco, <=120, solo ASCII alfanumérico/_/-, sin duplicados ignorando mayúsculas.                        │
+│ El perfil local admite WF hacia DA; no se presupone esa configuración en otro servidor.                    │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → origen admitido: H07; si no 400              │   │ NO → H07: camino directo                          │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H07 | [CODE] Validate: referencias y contenido                                                             │
+│                                                                                                            │
+│ Validate(solicitud, out to: List<CorreoDestinatarioDto>, out cc, out bcc, out partial): string?.           │
+│ CodigoProceso requerido <=80; EntidadNegocio e IdEntidadNegocio requeridos <=100.                          │
+│ NumeroRadicado opcional <=80; ReferenciaFuncional <=150; IdempotencyKey <=180;                             │
+│ FromName <=255; CorrelationId <=120; ProveedorEnvio y TipoEnvio <=50. Sin controles.                       │
+│ Falla → EMAIL_REQUEST_INVALID/400.                                                                         │
+│ CorrelationId blanco y GenerateCorrelationIdIfMissing=false → EMAIL_CORRELATION_REQUIRED/400.              │
+│ CorrelationId informado: solo ASCII alfanumérico, -, _, . o :; si no → EMAIL_CORRELATION_INVALID/400.            │
+│ Subject requerido <=MaxSubjectLength; FromEmail informado debe ser dirección válida <=255.                 │
+│ Al menos un cuerpo no blanco, con límites MaxHtmlBodyLength y MaxTextBodyLength.                           │
+│ Falla → EMAIL_CONTENT_INVALID/400.                                                                         │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H08 | [CODE] Validate / CleanRecipients / Address                                                          │
+│                                                                                                            │
+│ To no nulo y no vacío; Cc y Bcc no nulos; suma/cantidades dentro de                                        │
+│ MaxRecipients/MaxCcRecipients/MaxBccRecipients.                                                            │
+│ Cada elemento no nulo, Email válido y Name opcional <=255; controles en Email/Name rechazan.               │
+│ Address: MailAddress.TryCreate, dirección completa coincidente (OrdinalIgnoreCase), host con punto.        │
+│ Normaliza trim/minúsculas; deduplica entre To/Cc/Bcc con OrdinalIgnoreCase.                                │
+│ To efectivo vacío o cualquier dirección descartada → EMAIL_RECIPIENTS_INVALID/400.                         │
+│ No se acepta éxito parcial de destinatarios inválidos aunque exista EnablePartialSuccess.                  │
+│ partial queda falso cuando la validación permite continuar.                                                │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H09 | ¿EnableRecipientExistenceValidation está habilitado?                                      │
+│                                                                                                            │
+│ SÍ → IEmailRecipientExistenceValidator.ValidateAsync(addresses,ct).                                        │
+│   Validador ausente o IsSupported=false → EMAIL_RECIPIENT_VALIDATION_UNAVAILABLE/503.                      │
+│   InvalidAddresses.Count>0 → EMAIL_RECIPIENT_NOT_FOUND/400.                                                │
+│ NO → continuar sin afirmar que el buzón exista realmente.                                                  │
+│ La implementación registrada por defecto es Disabled. Excepción inesperada → ESERVICE/500.                 │
+│ Con validación satisfactoria o deshabilitada → H10.                                                        │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → ValidateAsync: OK H10 / error                │   │ NO → H10: sin comprobar buzón                     │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H10 | [CODE] Repository: ObtenerProcesoAsync y reglas de proceso                                           │
+│                                                                                                            │
+│ ObtenerProcesoAsync(codigoProceso:string, defaultDbAlias:string, cancellationToken=default)                │
+│ → Task<AppResponses<RaEmailProceso?>>. Tabla ra_email_proceso; filtros codigo y estado=1; una fila.        │
+│ !success → EMAIL_REPOSITORY_ERROR/503. Sin fila o Estado!=1 → EMAIL_PROCESS_NOT_FOUND/500.                 │
+│ No se inventa un 404 para ese código: MapStatus actual usa su fallback.                                    │
+│ RequiereRadicado!=0 o proceso documental, sin NumeroRadicado → EMAIL_RADICADO_REQUIRED/400.                │
+│ Documentales: RESPUESTA_CORRESPONDENCIA, RADICACION_ENTRADA, RADICACION_SALIDA, ENVIO_DOCUMENTO_OFICIAL.   │
+│ NOTIFICACION_TAREA_WORKFLOW/ALERTA_VENCIMIENTO exigen EntidadNegocio="workflow_tarea";                     │
+│ si no → EMAIL_WORKFLOW_REQUIRED/400.                                                                       │
+│ LOGIN_OTP/RECUPERACION_CLAVE exigen EntidadNegocio="usuarios"; si no → EMAIL_USER_REQUIRED/400.            │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H11 | [CODE] Repository: proveedor y tipo de envío                                                         │
+│                                                                                                            │
+│ Proveedor = Clean(ProveedorEnvio) o ProveedorEnvioDefecto; tipo = Clean(TipoEnvio) o TipoEnvioDefecto.     │
+│ Solo AZURE_ACS/CERTIMAIL y NORMAL/CERTIFICADO; si no → EMAIL_PROVIDER_INVALID o EMAIL_TYPE_INVALID/400.                │
+│ ObtenerProveedorAsync(codigoProveedor:string,alias:string,ct): Task<AppResponses<RaEmailProveedor?>>.      │
+│ ObtenerTipoEnvioAsync(codigoTipoEnvio:string,alias:string,ct): Task<AppResponses<RaEmailTipoEnvio?>>.      │
+│ Tablas ra_email_proveedor y ra_email_tipo_envio; filtros codigo y estado=1.                                │
+│ !success → EMAIL_REPOSITORY_ERROR/503. Nulo/inactivo → EMAIL_PROVIDER_INVALID o EMAIL_TYPE_INVALID/400.    │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H12 | [CODE] Repository: ObtenerRemitentesEmpresaAsync                                                     │
+│                                                                                                            │
+│ (idEmpresa:int, fromEmail:string?, defaultDbAlias:string, ct:CancellationToken=default)                    │
+│ → Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>.                                                   │
+│ Tabla ra_email_configuracion_empresa; id_empresa=emp, estado=1; from_email=selector.Trim() si informado.   │
+│ Orden id_email_configuracion_empresa ASC; página 1, tamaño 2 para detectar ambigüedad.                     │
+│ !success → EMAIL_REPOSITORY_ERROR/503.                                                                     │
+│ 0 candidatos → EMAIL_SENDER_NOT_CONFIGURED/409.                                                            │
+│ !=1 candidato → EMAIL_SENDER_SELECTION_REQUIRED/400, por regla genérica REQUIRED.                          │
+│ Único: IdEmpresa coincidente, Estado=1, FromEmail válido, NombreRemitente opcional <=150,                  │
+│ selector informado coincidente OrdinalIgnoreCase; si no → EMAIL_SENDER_CONFIGURATION_INVALID/409.          │
+│ FromEmail es selector, no autorización para suplantar. FromName se toma de NombreRemitente de la fila.     │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H13 | [CODE] Construcción de RaEmailOutbox                                                                 │
+│                                                                                                            │
+│ EstadoEnvio=EN_COLA, Estado=1, TipoOperacion=ENVIO; CreatedAt/QueuedAt=UtcNow.                             │
+│ Referencias de negocio, destinatarios JSON, asunto/cuerpos validados; CorrelationId informado o GUID.      │
+│ FromEmail de empresa normalizado; RequiereCertificado = solicitud OR proceso OR tipo CERTIFICADO.          │
+│ Si requiere certificado y proveedor.PermiteCertificado!=1 → EMAIL_PROVIDER_INVALID/400.                    │
+│ Reference(solicitud): usa referencia informada o deriva usuario:/workflow_tarea:/alerta_vencimiento:/      │
+│ radicado:/documento_oficial: o entidad:id según proceso. Longitud derivada >150 → EMAIL_REQUEST_INVALID/400.     │
+│ Seleccionar CERTIMAIL no vuelve operativa su integración externa.                                          │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H14 | ¿Adjuntos es nulo, vacío o contiene referencias?                                          │
+│                                                                                                            │
+│ NULO → EMAIL_ATTACHMENT_INVALID/400.                                                                       │
+│ VACÍO → H17: sin lectura de archivos ni manifiesto.                                                        │
+│ CON REFERENCIAS → H15 y H16; después H17. La preparación previa se describe en P01-P03.                    │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H15 | [CODE] Política y HttpEmailAttachmentContextAccessor.Get                                             │
+│                                                                                                            │
+│ Enabled=true, store/context accessor presentes; si no → EMAIL_ATTACHMENTS_DISABLED/503.                    │
+│ Count<=MaxAttachments; referencias no blancas y distintas Ordinal; si no → EMAIL_ATTACHMENT_INVALID/400.         │
+│ Proveedor !=AZURE_ACS → EMAIL_ATTACHMENT_PROVIDER_UNAVAILABLE/503.                                         │
+│ Get(request:SolicitudEnvioCorreoDto,alias:string,companyId:int): EmailAttachmentContext.                   │
+│ User autenticado; emp entero e igual a companyId; usuarioid/uid entero positivo;                           │
+│ defaulalias.Trim() igual a alias ORIGEN con StringComparison.Ordinal.                                      │
+│ Falla → EMAIL_ATTACHMENT_ACCESS_DENIED/403.                                                                │
+│ Contexto: empresa, usuario, alias origen, proceso, entidad e id de negocio; sin rol ficticio.              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H16 | [CODE] FileEmailAttachmentStore.DescribeAsync y manifiesto                                           │
+│                                                                                                            │
+│ DescribeAsync(reference:string,context:EmailAttachmentContext,ct): Task<PreparedEmailAttachment>.          │
+│ EnsureEnabled/IsValid; contexto positivo/completo; referencia de 32 hex minúsculas.                        │
+│ Resolve exige StorageRoot existente, sin reparse points en directorios ni enlace en archivo.               │
+│ Carga <ref>.json, máximo 16384 bytes; Reference/Context completos y Metadata.ReferenciaArchivo coinciden.  │
+│ Desajuste → ACCESS_DENIED/403; ausente → EMAIL_ATTACHMENT_MISSING/400; JSON inválido → EMAIL_ATTACHMENT_INVALID/400.   │
+│ ReadVerifiedAsync(metadata,ct): Task<EmailAttachmentContent>; compara tamaño y SHA256 del .bin.            │
+│ Falla → EMAIL_ATTACHMENT_INTEGRITY_INVALID/400. No vuelve a analizar con ClamD en esta lectura.                  │
+│ IO inesperado sin conversión específica → ESERVICE/500.                                                    │
+│ Clona Metadata, asigna Orden=1..N; EmailAttachmentManifest.Validate(files,policy,outbox) y Hash(files).    │
+│ Valida cantidad/orden único; SafeName <=255; tamaño 0..MaxFileBytes; MIME permitido; hash de 64 hex;       │
+│ rol PRINCIPAL/ANEXO; CreatedBy no blanco <=50; gabinete y documento ambos o ninguno;                       │
+│ gabinete 1..10 y documento positivo; versión <=100 solo con documento. Falla → EMAIL_ATTACHMENT_INVALID/400.     │
+│ Presupuesto: 64KiB + UTF8(cuerpos/asunto/destinatarios) + base64 con margen y 4096 por archivo;            │
+│ exceso → EMAIL_ATTACHMENT_LIMIT_EXCEEDED/400.                                                              │
+│ Hash ordenado incluye nombre/MIME/tamaño/hash/rol/origen/versión, no la referencia física.                 │
+│ Fija CantidadAdjuntos, HashManifiestoAdjuntos y CreatedBy del Outbox.                                      │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H17 | [CODE] IdempotencyKeyFactory y lectura del original                                                  │
+│                                                                                                            │
+│ sourceKey = Clean(IdempotencyKey) o Crear(outbox,aliasDestino): string.                                    │
+│ El fallback es interno; la API declara el campo required y [Required].                                     │
+│ Si origen enrutado: antepone "source:" + origen.ToUpperInvariant() + NUL al sourceKey.                     │
+│ Clave persistida = "email:empresa:" + idEmpresa + ":" + HEX(SHA256(sourceKey)).                            │
+│ ObtenerEnvioPorIdempotenciaAsync(key,aliasDestino,ct): Task<AppResponses<RaEmailOutbox?>>.                 │
+│ Consulta el original sin descartarlo solo por inactividad; !success → EMAIL_REPOSITORY_ERROR/503.                │
+│ Internamente ObtenerIdempotenciaAsync consulta ra_email_idempotencia por idempotency_key.                  │
+│ Lectura de reserva fallida → IDEMPOTENCY_QUERY_FAILED interno; reserva nula → clave disponible.            │
+│ Reserva sin IdEmailOutbox>0 → IDEMPOTENCY_ORPHAN interno.                                                  │
+│ Con reserva: consulta ra_email_outbox por id_email_outbox, sin filtro de estado activo.                    │
+│ Outbox ausente o MessageId distinto del reservado → IDEMPOTENCY_ORPHAN interno.                            │
+│ Estos errores internos llegan como EMAIL_REPOSITORY_ERROR/503 al fallar la consulta del servicio.          │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H18 | ¿Existe Outbox con la clave de empresa/origen?                                            │
+│                                                                                                            │
+│ SÍ → Replay: EsEquivalente(original,candidate,EnableStrictIdempotency): bool.                              │
+│   Cantidad/huella de adjuntos iguales y contenido canónico igual; estricto incluye nombres/presentación.   │
+│   Equivalente → EOK_REPLAY/200: devuelve original, sin nueva publicación.                                  │
+│   Diferente → EMAIL_IDEMPOTENCY_CONFLICT/409.                                                              │
+│ NO → H19. No se crea otra fila ni se republica un replay equivalente.                                      │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → Replay: HTTP 200 o 409                       │   │ NO → H19: nueva reserva                           │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H19 | [CODE] Reserva y selección de operación Repository                                                   │
+│                                                                                                            │
+│ MessageId GUID nuevo; RaEmailIdempotencia y RaEmailEstado inicial coherentes con Outbox.                   │
+│ Mismos MessageId/CorrelationId, proceso, entidad, id, radicado y referencia; inicial EN_COLA.              │
+│ Sin adjuntos: RegistrarDespachoAtomicoAsync(outbox,reservation,initialState,alias,ct).                     │
+│ Con adjuntos:                                                                                              │
+│ RegistrarDespachoConAdjuntosAtomicoAsync(outbox,reservation,initialState,attachments,alias,ct).            │
+│ Ambos → Task<AppResponses<int>>. El primero delega al segundo con [] dentro de Repository.                 │
+│ No confundir con el servicio legado ServicioCorreo.RegistrarEnvioAsync, que no publica por sí mismo.       │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H20 | [CODE] RepositorioCorreo: validación y filtros / QueryOptions                                        │
+│                                                                                                            │
+│ Valida ct, alias/entidades, DataAnnotations, clave, IDs nuevos y relaciones coherentes.                    │
+│ Adjuntos: Count igual al Outbox, <=100, IDs nuevos en cero, orden positivo/único, anotaciones válidas.     │
+│ Motor debe implementar IDapperCrudDispatchTransactionEngine.                                               │
+│ BuildWrite(table,alias,values,filters): CreateQuery, reglas/valores saneados, alias y parámetros.          │
+│ No toma nombres de tabla del body ni concatena valores del usuario en SQL.                                 │
+│ BuildQuery activa MapColumnAttributes, Filters, Limit, Offset y OrderByFields.                             │
+│ QuerySingleAsync/QueryListAsync usan IDapperCrudEngine.GetAllAsync<T>(options).                            │
+│ Fallo Repository, salvo duplicado recuperable → EMAIL_REPOSITORY_ERROR/503 desde Service;                  │
+│ un EMAIL_REQUEST_INVALID interno del repositorio no se transforma aquí automáticamente en HTTP 400.              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H21 | [CODE] DapperCrudEngine: transacción                                                                 │
+│                                                                                                            │
+│ Sin adjuntos: InsertDispatchAtomicAsync → InsertDispatchWithAttachmentsAtomicAsync con [].                                          │
+│ Con adjuntos: InsertDispatchWithAttachmentsAtomicAsync. Retornan Task<QueryResult<int>>.                   │
+│ Exige mysql, mismo alias, identificadores permitidos, valores parametrizados, tablas InnoDB,               │
+│ índice UNIQUE completo sobre idempotency_key; tablas de adjuntos validadas si corresponden.                │
+│ Una conexión/transacción: INSERT ra_email_outbox y obtiene ID; INSERT ra_email_idempotencia;               │
+│ INSERT ra_email_estado; INSERT ra_email_outbox_adjunto por archivo. Confirma todas o revierte todas.       │
+│ MySQL 1062 durante la reserva → 409 interno → EMAIL_IDEMPOTENCY_DUPLICATE.                                 │
+│ 412 de esquema u otros fallos internos terminan en EMAIL_REPOSITORY_ERROR/503 en el servicio.                    │
+│ Cancelación se propaga. No se agregan endpoints ni lógica de autorización documental al motor.             │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] H22 | ¿Registro success=true y data>0?                                                          │
+│                                                                                                            │
+│ SÍ → asignar IdEmailOutbox y continuar H23.                                                                │
+│ NO, EMAIL_IDEMPOTENCY_DUPLICATE → releer ganador; si success y no nulo, Replay (200 o 409).                │
+│ NO, ganador ausente/lectura fallida/otro error/ID<=0 → EMAIL_REPOSITORY_ERROR/503. No publicar.            │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → H23: publicar                                │   │ NO → ganador: Replay; si no 503                   │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H23 | [CODE] ServicioColaCorreo.PublicarAsync → IMessageBus.PublishAsync<T>                                │
+│                                                                                                            │
+│ PublicarAsync(mensaje:EmailQueueMessageV1,ct:CancellationToken): Task.                                     │
+│ Valida cancelación, mensaje no nulo, IdEmailOutbox>0, MessageId/CorrelationId no blancos.                  │
+│ V1 transporta identidad y referencias; no cuerpos de correo ni bytes de adjuntos.                          │
+│ UseAzureServiceBus=true → AzureServiceBusMessageBus publica JSON con IDs en SDK;                           │
+│ usa ConnectionString y QueueName. FullyQualifiedNamespace no autentica este camino actual.                 │
+│ false → MessageBus en memoria (MessageId único), NoOpConsumidorMensajes y sin hosted workers Azure.        │
+│ La rama en memoria no equivale a entrega externa ni broker durable.                                        │
+│ Excepción → EQUEUE/503 con data persistida, persisted=true, recoveryRequired=true,                         │
+│ publicationOutcome=unknown. No revierte Outbox ni asegura que el broker no recibió el mensaje.             │
+│ Cancelación → ECANCEL, incluso si el registro ya se confirmó.                                              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H24 | [CODE] CAS de publicación                                                                            │
+│                                                                                                            │
+│ Clona Outbox con EstadoEnvio=PUBLICADO, Intento=max(Intento,1), LastAttemptAt=UtcNow.                      │
+│ ActualizarEstadoOutboxCondicionalAsync(snapshot,"EN_COLA",intentoObservado,alias,ct)                       │
+│ → Task<AppResponses<bool>>. Filtros: id_email_outbox, estado=1, estado_envio esperado, intento esperado.   │
+│ Modifica valores de estado permitidos; no huella/cantidad de adjuntos ni historial automático.             │
+│ Campos: estado_envio, intento, provider_message_id, last_attempt_at, sent_at, delivered_at,                │
+│ failed_at, error_code, error_message, updated_at=UtcNow y created_by.                                      │
+│ CAS success/true → publicación registrada. CAS false/!success → solo advertencia, no error HTTP.           │
+│ Excepción del bloque → EQUEUE/503 con datos persistidos y resultado de publicación incierto.               │
+│ En resultados sin excepción, el DTO local conserva EstadoEnvio=ENVIANDO → H25.                             │
+│ La fila puede ser PUBLICADO o haber avanzado por concurrencia: el DTO no es una relectura fresca.          │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H25 | [CODE] Success / Response → Controller → [EXTERNAL] Respuesta                                        │
+│                                                                                                            │
+│ RespuestaEnvioCorreoDto: IdEmailOutbox, MessageId, CorrelationId, CodigoProceso, EntidadNegocio,           │
+│ IdEntidadNegocio, NumeroRadicado, ReferenciaFuncional, ProveedorEnvio, TipoEnvio, EstadoEnvio,             │
+│ FueIdempotente.                                                                                            │
+│ Solicitud nueva: success=true, message="Solicitud publicada.", errors=[], meta.Status=OK;                  │
+│ metadata PartialSuccess=false, idempotent=false, Code=EMAIL_QUEUED.                                        │
+│ Replay: message="Solicitud idempotente recuperada.", FueIdempotente=true, idempotent=true,                 │
+│ Code=EMAIL_IDEMPOTENCY_EXISTS; estado del registro original.                                               │
+│ Controller conserva/crea meta.RequestId y añade metadata.xRequestId al resultado del servicio.             │
+│ success=true → HTTP 200. success=false → MapStatus, ver matriz E.                                          │
+│ La aceptación de solicitud no prueba entrega, apertura ni certificación del correo.                        │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ H26 | SALIDAS TRANSVERSALES / FIN DEL RECORRIDO HTTP                                                       │
+│                                                                                                            │
+│ ECANCEL: OperationCanceledException se propaga; no se inventa una respuesta 499/500 propia.                │
+│ ESERVICE: EMAIL_SERVICE_ERROR/500. ECONTROLLER: EMAIL_CONTROLLER_ERROR/500.                                │
+│ EmailAttachmentException usa su Code y MapStatus.                                                          │
+│ Failure<T> mantiene error controlado, RequestId, etapa/operación y diagnóstico seguro;                     │
+│ no expone excepción cruda, SQL, rutas, credenciales ni contenido documental.                               │
+│ finally registra duración/código/estado y trazas; no añade una autorización por roles.                     │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ P01 | PREPARACIÓN INTERNA PREVIA DE ADJUNTOS · [CODE] FileEmailAttachmentStore                             │
+│                                                                                                            │
+│ No hay endpoint upload en Controllers/Email. Un productor confiable llama                                  │
+│ PrepareAsync(request:EmailAttachmentSourceRequest,context:EmailAttachmentContext,ct): Task<string>.        │
+│ EnsureEnabled/IsValid; contexto positivo/completo; SafeName y MIME en AllowedContentTypes.                 │
+│ IEmailAttachmentSource.OpenAuthorizedAsync(request,context,ct): Task<Stream>.                              │
+│ DI por defecto: DeniedEmailAttachmentSource lanza EMAIL_ATTACHMENT_SOURCE_UNAVAILABLE.                     │
+│ No se inventa apertura del gabinete ni permiso por rol en este adaptador.                                  │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ [DECISIÓN] P02 | ¿La fuente autorizó y abrió el stream?                                                    │
+│                                                                                                            │
+│ NO → propagar excepción antes de crear copia. No es respuesta HTTP de upload: no existe esa ruta.          │
+│ SÍ → ref GUID 32 hex; Resolve de .bin/.json en StorageRoot; crear .bin exclusivo,                          │
+│ copiar con límite MaxFileBytes, calcular SHA256 y hacer flush a disco → P03.                               │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                           ┌───────────────────────────┴──────────────────────────┐
+                           ▼                                                      ▼
+┌───────────────────────────────────────────────────┐   ┌───────────────────────────────────────────────────┐
+│ SÍ → copiar y P03: escanear                       │   │ NO → excepción, sin crear copia                   │
+└───────────────────────────────────────────────────┘   └───────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ P03 | [CODE] Antivirus y metadatos preparados                                                              │
+│                                                                                                            │
+│ ClamAvEmailAttachmentScanner.IsSafeAsync(content:Stream,contentType:string,ct): Task<bool>.                │
+│ Provider=ClamD, IP loopback, puerto/timeout válidos; stream seekable, application/pdf,                     │
+│ longitud>=5 y <=MaxFileBytes, firma %PDF-. Envía chunks por INSTREAM TCP local.                            │
+│ "stream: OK" → true; FOUND → false; red/timeout/respuesta inesperada → SCANNER_UNAVAILABLE.                │
+│ Cancelación del caller se propaga. DeniedEmailAttachmentScanner devuelve false por defecto.                │
+│ No seguro → EMAIL_ATTACHMENT_CONTENT_REJECTED. Sin envío a ACS.                                            │
+│ Seguro → construye RaEmailOutboxAdjunto, valida manifiesto y guarda PreparedEmailAttachment                │
+│ en <ref>.json con contexto y metadatos; retorna ref, sin insertar todavía Outbox.                          │
+│ Error dentro del bloque de preparación: intenta borrar SOLO .bin/.json nuevos propios.                     │
+│ No borra adjuntos persistidos ni implementa purga automática/retención definitiva.                         │
+│ La copia de Email queda separada del gabinete. DB guarda metadatos, no el PDF.                             │
+│ H15-H16 validan la referencia; ReadVerifiedAsync comprueba tamaño/hash, no reanaliza con ClamD.            │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A01 | CONTINUACIÓN ASÍNCRONA · [CODE] Registro y host del Worker                                           │
+│                                                                                                            │
+│ EmailServiceCollectionExtensions.AddEmailDispatchEngine(services,configuration).                           │
+│ UseAzureServiceBus=true registra AzureServiceBusEmailConsumer, EmailDispatchWorkerHostedService            │
+│ y EmailOutboxRecoveryWorker dentro del host API; no microservicio Worker independiente.                    │
+│ EmailDispatchWorkerHostedService.ExecuteAsync(stoppingToken): Task crea scope y consume;                   │
+│ error registra código controlado y espera 10s antes de reiniciar.                                          │
+│ ConsumirAsync(ct): Task arranca processor, marca IsRunning, espera cancelación,                            │
+│ desmarca y StopProcessing con timeout; DisposeAsync libera processor/client.                               │
+│ AutoCompleteMessages=false; concurrencia/prefetch/renovación según opciones.                               │
+│ Alias del consumidor = DefaultDbAlias, no un alias arbitrario del mensaje.                                 │
+│ Esta fase no modifica retrospectivamente el HTTP de H25.                                                   │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A02 | [CODE] AzureServiceBusEmailConsumer.ProcessMessageAsync                                              │
+│                                                                                                            │
+│ (args:ProcessMessageEventArgs): Task; token enlazado al SDK y deadline HandlerTimeoutSeconds.              │
+│ traceparent válido se propaga; si no, mantiene contexto de trazado disponible.                             │
+│ Deserializa EmailQueueMessageV1. JSON inválido/nulo o MessageId/CorrelationId distintos al SDK:            │
+│ ResultadoMensajeCorreo(false,true,"invalid_payload") → A08.                                                │
+│ Sobre válido: scope nuevo, resuelve IProcesadorMensajeCorreo y llama                                       │
+│ ProcesarAsync(message,args.Message.DeliveryCount,aliasDestino,ct) → A03.                                   │
+│ Cancelación real se propaga; otra excepción → (false,false,"consumer_failed") → A08.                       │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A03 | [CODE] ProcesadorMensajeCorreo.ProcesarAsync: lectura y cotejo                                       │
+│                                                                                                            │
+│ (mensaje:EmailQueueMessageV1,entrega:int,alias:string,ct:CancellationToken)                                │
+│ → Task<ResultadoMensajeCorreo>. IdEmailOutbox>0 y <=int.MaxValue;                                          │
+│ MessageId<=80, CorrelationId<=120, ambos no blancos ni controles; si no → invalid_payload (DLQ).           │
+│ ObtenerOutboxPorIdAsync(id:int,alias:string,ct): Task<AppResponses<RaEmailOutbox?>>.                       │
+│ Tabla ra_email_outbox: filtros id_email_outbox y estado=1; una fila en alias de destino.                   │
+│ Excepción/!success → outbox_read_failed; nulo → outbox_not_found;                                          │
+│ EnviarDlq=entrega>=EffectiveMaxDeliveries para estos fallos.                                               │
+│ Outbox.MessageId/CorrelationId/ProveedorEnvio deben coincidir con el sobre;                                │
+│ si no → outbox_envelope_mismatch (DLQ), antes de comprobar ENVIADO.                                        │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A04 | [DECISIÓN] Estado, presupuesto y CAS                                                                 │
+│                                                                                                            │
+│ ENVIADO → (true,false,"already_sent"), sin llamar al proveedor.                                            │
+│ ENVIO_INCIERTO/FALLIDO → (false,true,"manual_review_required").                                            │
+│ ENVIANDO → (false,false,"outbox_in_flight").                                                               │
+│ Fuera de EN_COLA/PUBLICADO/REINTENTO/PUBLICANDO → outbox_state_not_sendable (DLQ).                         │
+│ Intento<0 o >=EffectiveMaxProcessingAttempts o entrega>EffectiveMaxDeliveries:                             │
+│ intenta CAS a FALLIDO, EMAIL_RETRY_BUDGET_EXHAUSTED; DLQ solo si confirma la escritura.                    │
+│ Si permite: ENVIANDO, Intento=anterior+1 y LastAttemptAt=UtcNow; CAS con estado/intento previos.           │
+│ CAS !success/false → outbox_claim_lost, sin proveedor. CAS confirmado → A05.                               │
+│ Excepción no capturada aquí → consumer_failed en A02.                                                      │
+│ Intento también versiona publicación/recuperación: no es conteo exacto de llamadas al proveedor.           │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A05 | [CODE] Adjuntos y resolución de proveedor                                                            │
+│                                                                                                            │
+│ Si CantidadAdjuntos!=0 o HashManifiestoAdjuntos!=null: cantidad 1..100 y hash no nulo;                     │
+│ store/Enabled disponibles; ObtenerAdjuntosAsync(IdEmailOutbox,alias,ct) exitoso/datos no nulos.            │
+│ Misma cantidad, todos pertenecen al Outbox, hash del conjunto igual, Validate válido;                      │
+│ ObtenerAdjuntosAsync filtra ra_email_outbox_adjunto por id_email_outbox, orden ASC,                        │
+│ página 1 y límite 200; el procesador verifica pertenencia y cantidad, no solo ese filtro.                  │
+│ ReadVerifiedAsync en orden. No omite archivos silenciosamente.                                             │
+│ Manifiesto inválido → EMAIL_ATTACHMENT_MANIFEST_INVALID permanente.                                        │
+│ Lectura de repositorio/IO inesperado antes de proveedor → EMAIL_ATTACHMENT_READ_UNAVAILABLE transitorio.   │
+│ EmailAttachmentException conserva Code/Permanent; cancelación se propaga.                                  │
+│ Preparación fallida NO llama al proveedor.                                                                 │
+│ Preparación válida → EmailProviderResolver.Resolve(providerCode:string): IEmailProvider.                   │
+│ Desconocido/fallo de resolver → EMAIL_PROVIDER_UNAVAILABLE permanente.                                     │
+│ Con contenidos exige IEmailAttachmentProvider; si no, fallo permanente por proveedor no disponible.        │
+│ Sin archivos → SendAsync(outbox,ct); con archivos → SendWithAttachmentsAsync(outbox,contents,ct).          │
+│ Ambos retornan Task<EmailProviderResult>.                                                                  │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A06 | [CODE] Proveedores: ACS real / Certimail bloqueado                                                   │
+│                                                                                                            │
+│ AzureCommunicationServicesEmailProvider.SendCoreAsync valida opciones, remitente y JSON/direcciones        │
+│ persistidas To/Cc/Bcc; exige To efectivo. Monta EmailMessage y EmailAttachment con bytes verificados.      │
+│ Usa FromEmail de Outbox, no SenderAddress legado. Cliente nuevo con Retry.MaxRetries=0;                    │
+│ EmailClient.SendAsync(WaitUntil.Started,message,ct) devuelve ID de operación inicial y éxito.              │
+│ No demuestra entrega, apertura ni certificación. Cliente de prueba inyectado conserva sus opciones.        │
+│ SendAsync legacy con manifiesto rechaza para evitar omitir adjuntos;                                       │
+│ SendWithAttachmentsAsync exige contenidos no vacíos, cantidad coincidente y nombres seguros.               │
+│ CertimailEmailProvider.SendAsync retorna Success=false, PermanentFailure=true,                             │
+│ CERTIMAIL_INTEGRATION_BLOCKED; no llama al proveedor externo.                                              │
+│ El procesador proyecta un rechazo normal del proveedor como EMAIL_PROVIDER_REJECTED.                       │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A07 | [DECISIÓN] Resultado del proveedor y persistencia                                                    │
+│                                                                                                            │
+│ Excepción tras invocar proveedor, sin cancelación solicitada: diagnóstico seguro y CAS                     │
+│ ENVIANDO→ENVIO_INCIERTO, EMAIL_PROVIDER_OUTCOME_UNKNOWN.                                                   │
+│ Retorna (false,CAS confirmado,"provider_outcome_unknown"); no reenvío automático.                          │
+│ Cancelación solicitada: registra diagnóstico y propaga; ENVIANDO vencido se trata en R03.                  │
+│ Success=true → CAS ENVIANDO→ENVIADO, ProviderMessageId/SentAt y limpia errores.                            │
+│ CAS confirmado → (true,false,"sent_state_persisted").                                                      │
+│ CAS no confirmado → intenta ENVIO_INCIERTO, EMAIL_SENT_STATE_NOT_CONFIRMED;                                │
+│ retorna (false,false,"sent_state_not_persisted"). Excepción de persistencia → A02.                         │
+│ Success=false o preparación fallida: FALLIDO si permanente/entregas o intentos agotados;                   │
+│ si no, REINTENTO. ErrorCode de preparación o EMAIL_PROVIDER_REJECTED; CAS de estado.                       │
+│ Retorna (false,agotado && CAS confirmado,"provider_rejected"). No confirma escritura fallida.              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ A08 | [CODE] Settlement único del consumidor                                                               │
+│                                                                                                            │
+│ Si !Confirmar && !EnviarDlq && entrega>=EffectiveMaxDeliveries y Codigo en                                 │
+│ outbox_in_flight/outbox_claim_lost/outbox_not_found/outbox_read_failed:                                    │
+│ transforma a (false,true,"delivery_budget_exhausted"). No generaliza a todas las escrituras fallidas.      │
+│ Confirmar=true → SDK CompleteMessageAsync.                                                                 │
+│ Si no y EnviarDlq=true → SDK DeadLetterMessageAsync con Codigo y descripción controlada.                   │
+│ Si no → espera RetryDelaySeconds si >0 y SDK AbandonMessageAsync.                                          │
+│ Settlement fuera del catch; si falla no intenta otro settlement.                                           │
+│ AzureServiceBusMessageBus.AckAsync/NackAsync lanza NotSupportedException y no se usa aquí.                 │
+│ DLQ del broker no equivale a INSERT automático en ra_email_dlq.                                            │
+│ Las políticas remotas del broker siguen siendo externas; no se inventa su MaxDeliveryCount actual.         │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ R01 | RECUPERACIÓN · [CODE] EmailOutboxRecoveryWorker / EmailOutboxRecoveryService                         │
+│                                                                                                            │
+│ ExecuteAsync(ct): Task crea scope por iteración, llama RecuperarAsync y espera intervalo.                  │
+│ RecuperarAsync(defaultDbAlias:string,ct:CancellationToken): Task<int>.                                     │
+│ Alias debe coincidir con configurado; RecoveryStaleAfterSeconds>=60; cancelación se comprueba.             │
+│ ObtenerOutboxPendientePublicacionAsync(pageSize,alias,ct): estado=1 y consultas separadas para             │
+│ EN_COLA/REINTENTO/PUBLICANDO/ENVIANDO, created_at ASC. Combina/limita página.                              │
+│ Lectura fallida/datos nulos → retorna 0. Fila no candidata o reciente según                                │
+│ LastAttemptAt??CreatedAt → saltar. Clona antes de mutar y conserva estado/intento observados.              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ R02 | [DECISIÓN] Presupuesto y reserva de recuperación                                                     │
+│                                                                                                            │
+│ REINTENTO agotado → intentar CAS a FALLIDO y seguir, sin publicar.                                         │
+│ Intento==int.MaxValue → saltar. ENVIANDO vencido → R03.                                                    │
+│ Otros recuperables → PUBLICANDO, versión anterior+1, LastAttemptAt=UtcNow y CAS.                           │
+│ CAS !success/false → saltar; confirmado → R04.                                                             │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ R03 | [CODE] Envío vencido incierto                                                                        │
+│                                                                                                            │
+│ Intenta CAS a ENVIO_INCIERTO con EMAIL_RECOVERY_INFLIGHT_UNCERTAIN.                                        │
+│ Si confirma, registra advertencia. No republica automáticamente en ningún caso.                            │
+│ Requiere conciliación manual; no existe endpoint nuevo para ella. Sigue con otra fila.                     │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ R04 | [CODE] Republicar pendientes recuperables                                                            │
+│                                                                                                            │
+│ IServicioColaCorreo.PublicarAsync(V1 con mismos IDs/referencias,ct).                                       │
+│ Éxito → CAS PUBLICANDO→PUBLICADO; suma 1 a recovered solo si confirma.                                     │
+│ Publicación exitosa sin CAS confirmado → advertencia, no suma.                                             │
+│ Excepción en ese bloque → intenta REINTENTO con EMAIL_QUEUE_RECOVERY_ERROR.                                │
+│ Cancelación real se propaga; el worker termina. Otra excepción de iteración registra error controlado.     │
+│ Retorna publicaciones con estado confirmado, no número de correos entregados.                              │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ R05 | [CODE] EmailWorkerHealthCheck.CheckHealthAsync                                                       │
+│                                                                                                            │
+│ (context:HealthCheckContext,ct:CancellationToken=default): Task<HealthCheckResult>.                        │
+│ Opciones inválidas → Unhealthy; UseAzureServiceBus=false → Healthy/disabled;                               │
+│ no running → Unhealthy. Si running consulta ObtenerProveedorAsync("AZURE_ACS",alias,ct), límite 5s.        │
+│ success → Healthy; error/timeout → Unhealthy; cancelación del caller se propaga.                           │
+│ No envía/consume correos ni comprueba conectividad real de broker/ACS.                                     │
+│ Se registra email-worker, sin endpoint de salud Email nuevo en este módulo.                                │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ M01 | [CODE] MapStatus: matriz HTTP real del resultado fallido del servicio                                │
+│                                                                                                            │
+│ Orden de evaluación, distinto de los rechazos directos del Controller y del framework:                     │
+│ 1. EMAIL_SENDER_NOT_CONFIGURED / EMAIL_SENDER_CONFIGURATION_INVALID → 409.                                 │
+│ 2. Contiene EMAIL_IDEMPOTENCY_CONFLICT → 409.                                                                    │
+│ 3. EMAIL_ATTACHMENT_ACCESS_DENIED → 403.                                                                   │
+│ 4. EMAIL_ATTACHMENTS_DISABLED, ATTACHMENT_PROVIDER/SOURCE/SCANNER/STORAGE_UNAVAILABLE → 503.               │
+│ 5. EMAIL_ATTACHMENT_LIMIT_EXCEEDED / CONTENT_REJECTED / MISSING → 400.                                     │
+│ 6. Contiene QUEUE o REPOSITORY → 503.                                                                      │
+│ 7. EMAIL_RECIPIENT_VALIDATION_UNAVAILABLE → 503.                                                           │
+│ 8. Contiene INVALID o REQUIRED, o EMAIL_RECIPIENT_NOT_FOUND → 400.                                         │
+│ 9. Otro → 500. Por eso EMAIL_PROCESS_NOT_FOUND no es 404 y EMAIL_SENDER_SELECTION_REQUIRED no es 409.                  │
+│ Scanner/fuente pueden estar reconocidos por MapStatus sin ser invocados por DescribeAsync por defecto.     │
+│ La preparación es interna, no un endpoint HTTP de upload. La tabla de códigos completa está al final.      │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SEC01 | [CONCEPT] Regla central de seguridad implementada                                                  │
+│                                                                                                            │
+│ JWT → alias/empresa autenticados → origen admitido → destino configurado.                                  │
+│ FromEmail del cliente es selector; no autoridad para cambiar la empresa del remitente.                     │
+│ La referencia de adjunto identifica; no autoriza usuario/empresa/documento.                                │
+│ Backend coteja contexto, contenido y manifiesto antes de persistir/publicar/enviar.                        │
+│ No hay decisión manager/no manager, área efectiva, TRD/TVD, 404 ficticio ni integración Certimail real.    │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+                                                       │
+                                                       ▼
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ FIN01 | MANTENIMIENTO Y LÍMITES                                                                            │
+│                                                                                                            │
+│ Al finalizar cambios de implementación, revisar este TXT y su contrato contra código real,                 │
+│ actualizar firmas/códigos/condiciones después de revisión y repetir las pruebas documentales.              │
+│ Un hash nuevo no sustituye revisión de comportamiento. La prueba estructural no demuestra exhaustividad    │
+│ conductual.                                                                                                │
+│ No certifica disponibilidad de Azure/ClamD/volumen en otro servidor, CI remoto ni despliegue permanente.   │
+│ ConsultarEstadosAsync es capacidad interna: valida MessageId/alias, consulta historial por                 │
+│ message_id/estado=1,                                                                                       │
+│ retorna Task<AppResponses<IReadOnlyList<RaEmailEstado>>>; errores de repositorio se controlan y            │
+│ cancelación se propaga.                                                                                    │
+│ No se invoca desde POST /api/correo/enviar. Operaciones de DLQ/evidencia tampoco crean por sí solas        │
+│ webhook/reproceso.                                                                                         │
+└──────────────────────────────────────────────────────┬─────────────────────────────────────────────────────┘
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+MATRIZ EXPLÍCITA: SOLO SI EL CODE LLEGA COMO RESULTADO FALLIDO DEL SERVICIO A MapStatus
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+EMAIL_ATTACHMENTS_DISABLED → HTTP 503
+EMAIL_ATTACHMENT_ACCESS_DENIED → HTTP 403
+EMAIL_ATTACHMENT_CONTENT_REJECTED → HTTP 400
+EMAIL_ATTACHMENT_INTEGRITY_INVALID → HTTP 400
+EMAIL_ATTACHMENT_INVALID → HTTP 400
+EMAIL_ATTACHMENT_LIMIT_EXCEEDED → HTTP 400
+EMAIL_ATTACHMENT_MISSING → HTTP 400
+EMAIL_ATTACHMENT_PROVIDER_UNAVAILABLE → HTTP 503
+EMAIL_ATTACHMENT_REFERENCE_INVALID → HTTP 400
+EMAIL_ATTACHMENT_SCANNER_UNAVAILABLE → HTTP 503
+EMAIL_ATTACHMENT_SOURCE_UNAVAILABLE → HTTP 503
+EMAIL_ATTACHMENT_STORAGE_INVALID → HTTP 400
+EMAIL_ATTACHMENT_STORAGE_UNAVAILABLE → HTTP 503
+EMAIL_CONTENT_INVALID → HTTP 400
+EMAIL_CORRELATION_INVALID → HTTP 400
+EMAIL_CORRELATION_REQUIRED → HTTP 400
+EMAIL_DATABASE_ALIAS_INVALID → HTTP 400
+EMAIL_COMPANY_REQUIRED → HTTP 400
+EMAIL_IDEMPOTENCY_CONFLICT → HTTP 409
+EMAIL_OPTIONS_INVALID → HTTP 400
+EMAIL_PROCESS_NOT_FOUND → HTTP 500
+EMAIL_PROVIDER_INVALID → HTTP 400
+EMAIL_QUEUE_PUBLISH_ERROR → HTTP 503
+EMAIL_RADICADO_REQUIRED → HTTP 400
+EMAIL_RECIPIENTS_INVALID → HTTP 400
+EMAIL_RECIPIENT_NOT_FOUND → HTTP 400
+EMAIL_RECIPIENT_VALIDATION_UNAVAILABLE → HTTP 503
+EMAIL_REPOSITORY_ERROR → HTTP 503
+EMAIL_REQUEST_INVALID → HTTP 400
+EMAIL_SENDER_CONFIGURATION_INVALID → HTTP 409
+EMAIL_SENDER_NOT_CONFIGURED → HTTP 409
+EMAIL_SENDER_SELECTION_REQUIRED → HTTP 400
+EMAIL_SERVICE_ERROR → HTTP 500
+EMAIL_TYPE_INVALID → HTTP 400
+EMAIL_USER_REQUIRED → HTTP 400
+EMAIL_WORKFLOW_REQUIRED → HTTP 400
+EMAIL_IDEMPOTENCY_DUPLICATE se resuelve dentro de H22 antes de MapStatus.
+EMAIL_QUEUED y EMAIL_IDEMPOTENCY_EXISTS son metadata de éxito, no error.
+EMAIL_CANCELLED es diagnóstico de cancelación, no una respuesta HTTP fija.
+H04 devuelve directamente 401 para claims; no usa el 400 genérico de MapStatus.
+
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+TRAZABILIDAD [CODE] · FIRMAS COMPLETAS, CLASE PROPIETARIA Y ARCHIVO
+══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+[CODE] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
+Clase: DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo
+Firma: ContainsHeaderInjection(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto): bool
+Identidad: M:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo.ContainsHeaderInjection(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto)
+
+[CODE] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
+Clase: DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo
+Firma: EnviarAsync(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto?, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>>
+Identidad: M:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo.EnviarAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.Threading.CancellationToken)
+
+[CODE] DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs
+Clase: DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo
+Firma: MapStatus(result: MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>): int
+Identidad: M:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo.MapStatus(MiApp.DTOs.DTOs.Utilidades.AppResponses{MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto})
+
+[CODE] DocuArchi.Api/Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs
+Clase: DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor
+Firma: Get(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, alias: string, companyId: int): MiApp.Services.Service.Email.Attachments.EmailAttachmentContext
+Identidad: M:DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor.Get(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32)
+
+[CODE] MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Despacho.cs
+Clase: MiApp.Repository.DataAccess.DapperCrudEngine
+Firma: InsertDispatchAtomicAsync(outbox: MiApp.Repository.DataAccess.QueryOptions, idempotency: MiApp.Repository.DataAccess.QueryOptions, initialState: MiApp.Repository.DataAccess.QueryOptions, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>
+Identidad: M:MiApp.Repository.DataAccess.DapperCrudEngine.InsertDispatchAtomicAsync(MiApp.Repository.DataAccess.QueryOptions,MiApp.Repository.DataAccess.QueryOptions,MiApp.Repository.DataAccess.QueryOptions,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs
+Clase: MiApp.Repository.DataAccess.DapperCrudEngine
+Firma: InsertDispatchWithAttachmentsAtomicAsync(outbox: MiApp.Repository.DataAccess.QueryOptions, idempotency: MiApp.Repository.DataAccess.QueryOptions, initialState: MiApp.Repository.DataAccess.QueryOptions, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Repository.DataAccess.QueryOptions>, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<int>>
+Identidad: M:MiApp.Repository.DataAccess.DapperCrudEngine.InsertDispatchWithAttachmentsAtomicAsync(MiApp.Repository.DataAccess.QueryOptions,MiApp.Repository.DataAccess.QueryOptions,MiApp.Repository.DataAccess.QueryOptions,System.Collections.Generic.IReadOnlyList{MiApp.Repository.DataAccess.QueryOptions},System.Threading.CancellationToken)
+
+
+[CODE] MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.cs
+Clase: MiApp.Repository.DataAccess.DapperCrudEngine
+Firma: GetAllAsync<T>(_Option: MiApp.Repository.DataAccess.QueryOptions): System.Threading.Tasks.Task<MiApp.Repository.DataAccess.QueryResult<T>>
+Identidad: M:MiApp.Repository.DataAccess.DapperCrudEngine.GetAllAsync``1(MiApp.Repository.DataAccess.QueryOptions)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerAdjuntosAsync(System.Int32,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: RegistrarDespachoAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, reservation: MiApp.Models.Models.Email.RaEmailIdempotencia, initialState: MiApp.Models.Models.Email.RaEmailEstado, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<int>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.RegistrarDespachoAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Despacho.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: RegistrarDespachoConAdjuntosAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, reservation: MiApp.Models.Models.Email.RaEmailIdempotencia, initialState: MiApp.Models.Models.Email.RaEmailEstado, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<int>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.RegistrarDespachoConAdjuntosAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailOutboxAdjunto},System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutbox>>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerOutboxPendientePublicacionAsync(System.Int32,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Remitentes.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa>>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerRemitentesEmpresaAsync(System.Int32,System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.Transactions.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerEnvioPorIdempotenciaAsync(System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: BuildQuery(table: string, defaultDbAlias: string, filters: System.Collections.Generic.Dictionary<string, object?>, page: int, pageSize: int, orderBy: System.Collections.Generic.IEnumerable<string>?): MiApp.Repository.DataAccess.QueryOptions
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.BuildQuery(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.String})
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: BuildWrite(table: string, defaultDbAlias: string, values: System.Collections.Generic.Dictionary<string, object?>, filters: System.Collections.Generic.Dictionary<string, object?>?): MiApp.Repository.DataAccess.QueryOptions
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.BuildWrite(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object})
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerOutboxPorIdAsync(System.Int32,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProceso?>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerProcesoAsync(System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProveedor?>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerProveedorAsync(System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Repository/Repositorio/Email/RepositorioCorreo.cs
+Clase: MiApp.Repository.Repositorio.Email.RepositorioCorreo
+Firma: ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailTipoEnvio?>>
+Identidad: M:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ObtenerTipoEnvioAsync(System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs
+Clase: MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner
+Firma: IsSafeAsync(content: System.IO.Stream, contentType: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<bool>
+Identidad: M:MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner.IsSafeAsync(System.IO.Stream,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Attachments/EmailAttachmentManifest.cs
+Clase: MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest
+Firma: Hash(files: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>): string?
+Identidad: M:MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest.Hash(System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailOutboxAdjunto})
+
+[CODE] MiApp.Services/Service/Email/Attachments/EmailAttachmentManifest.cs
+Clase: MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest
+Firma: SafeName(value: string?): bool
+Identidad: M:MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest.SafeName(System.String)
+
+[CODE] MiApp.Services/Service/Email/Attachments/EmailAttachmentManifest.cs
+Clase: MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest
+Firma: Validate(files: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>, options: MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions, outbox: MiApp.Models.Models.Email.RaEmailOutbox? = default): void
+Identidad: M:MiApp.Services.Service.Email.Attachments.EmailAttachmentManifest.Validate(System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailOutboxAdjunto},MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions,MiApp.Models.Models.Email.RaEmailOutbox)
+
+[CODE] MiApp.Services/Service/Email/Attachments/FileEmailAttachmentStore.cs
+Clase: MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore
+Firma: DescribeAsync(reference: string, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.PreparedEmailAttachment>
+Identidad: M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.DescribeAsync(System.String,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Attachments/FileEmailAttachmentStore.cs
+Clase: MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore
+Firma: PrepareAsync(request: MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<string>
+Identidad: M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.PrepareAsync(MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Attachments/FileEmailAttachmentStore.cs
+Clase: MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore
+Firma: ReadVerifiedAsync(metadata: MiApp.Models.Models.Email.RaEmailOutboxAdjunto, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>
+Identidad: M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.ReadVerifiedAsync(MiApp.Models.Models.Email.RaEmailOutboxAdjunto,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Attachments/FileEmailAttachmentStore.cs
+Clase: MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore
+Firma: Resolve(reference: string, extension: string): string
+Identidad: M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.Resolve(System.String,System.String)
+
+[CODE] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: SendAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: SendCoreAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendCoreAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: SendWithAttachmentsAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendWithAttachmentsAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/CertimailEmailProvider.cs
+Clase: MiApp.Services.Service.Email.CertimailEmailProvider
+Firma: SendAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+Identidad: M:MiApp.Services.Service.Email.CertimailEmailProvider.SendAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/CertimailEmailProvider.cs
+Clase: MiApp.Services.Service.Email.EmailProviderResolver
+Firma: Resolve(providerCode: string): MiApp.Services.Service.Email.IEmailProvider
+Identidad: M:MiApp.Services.Service.Email.EmailProviderResolver.Resolve(System.String)
+
+[CODE] MiApp.Services/Service/Email/IdempotencyKeyFactory.cs
+Clase: MiApp.Services.Service.Email.IdempotencyKeyFactory
+Firma: Crear(correo: MiApp.Models.Models.Email.RaEmailOutbox, defaultDbAlias: string): string
+Identidad: M:MiApp.Services.Service.Email.IdempotencyKeyFactory.Crear(MiApp.Models.Models.Email.RaEmailOutbox,System.String)
+
+[CODE] MiApp.Services/Service/Email/IdempotencyKeyFactory.cs
+Clase: MiApp.Services.Service.Email.IdempotencyKeyFactory
+Firma: EsEquivalente(original: MiApp.Models.Models.Email.RaEmailOutbox, candidato: MiApp.Models.Models.Email.RaEmailOutbox, strict: bool): bool
+Identidad: M:MiApp.Services.Service.Email.IdempotencyKeyFactory.EsEquivalente(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailOutbox,System.Boolean)
+
+[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs
+Clase: MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer
+Firma: ConsumirAsync(ct: System.Threading.CancellationToken): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer.ConsumirAsync(System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs
+Clase: MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer
+Firma: DisposeAsync(): System.Threading.Tasks.ValueTask
+Identidad: M:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer.DisposeAsync
+
+[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusEmailConsumer.cs
+Clase: MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer
+Firma: ProcessMessageAsync(args: Azure.Messaging.ServiceBus.ProcessMessageEventArgs): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer.ProcessMessageAsync(Azure.Messaging.ServiceBus.ProcessMessageEventArgs)
+
+[CODE] MiApp.Services/Service/Email/Queue/AzureServiceBusMessageBus.cs
+Clase: MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus
+Firma: PublishAsync<T>(message: T, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus.PublishAsync``1(``0,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/EmailDispatchWorkerHostedService.cs
+Clase: MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService
+Firma: ExecuteAsync(stoppingToken: System.Threading.CancellationToken): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService.ExecuteAsync(System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryService.cs
+Clase: MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService
+Firma: RecuperarAsync(defaultDbAlias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<int>
+Identidad: M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService.RecuperarAsync(System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/EmailOutboxRecoveryWorker.cs
+Clase: MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker
+Firma: ExecuteAsync(ct: System.Threading.CancellationToken): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker.ExecuteAsync(System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/EmailWorkerHealthCheck.cs
+Clase: MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck
+Firma: CheckHealthAsync(context: Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>
+Identidad: M:MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/ProcesadorMensajeCorreo.cs
+Clase: MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo
+Firma: ProcesarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, entrega: int, alias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo>
+Identidad: M:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo.ProcesarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Int32,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/Queue/ServicioColaCorreo.cs
+Clase: MiApp.Services.Service.Email.Queue.ServicioColaCorreo
+Firma: PublicarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task
+Identidad: M:MiApp.Services.Service.Email.Queue.ServicioColaCorreo.PublicarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: ConsultarEstadosAsync(messageId: string, defaultDbAlias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailEstado>>>
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.ConsultarEstadosAsync(System.String,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: Reference(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto): string?
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.Reference(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: Replay(original: MiApp.Models.Models.Email.RaEmailOutbox, candidate: MiApp.Models.Models.Email.RaEmailOutbox, partial: bool, requestId: string): MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.Replay(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailOutbox,System.Boolean,System.String)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: SolicitarEnvioAsync(solicitud: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.SolicitarEnvioAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: SolicitarEnvioAsync(solicitud: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.SolicitarEnvioAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Threading.CancellationToken)
+
+[CODE] MiApp.Services/Service/Email/ServicioDespachoCorreo.cs
+Clase: MiApp.Services.Service.Email.ServicioDespachoCorreo
+Firma: Validate(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, out to: System.Collections.Generic.List<MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto>, out cc: System.Collections.Generic.List<MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto>, out bcc: System.Collections.Generic.List<MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto>, out partial: bool): string?
+Identidad: M:MiApp.Services.Service.Email.ServicioDespachoCorreo.Validate(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.Collections.Generic.List{MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto}@,System.Collections.Generic.List{MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto}@,System.Collections.Generic.List{MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto}@,System.Boolean@)
+
+[CODE AUXILIAR] MiApp.Services/Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs
+MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService
+ValidateClaim<T>(claimName: string): ClaimValidationResult<T>
+Inspección puntual; no se afirma cobertura de toda la autenticación.
+Consultar email-source-inventory.json y 43-Revision-Arquitectura-Email.md para alcance/límites.
+La revisión estructural no demuestra por sí sola exhaustividad de comportamiento.

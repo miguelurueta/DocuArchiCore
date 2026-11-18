@@ -1,0 +1,47 @@
+{
+    "mode":  "dns_resolver_comparison",
+    "emailsSubmitted":  0,
+    "adapters":  [
+                     {
+                         "dnsServerCount":  1,
+                         "usesPublicResolver":  false,
+                         "interfaceIndex":  17
+                     }
+                 ],
+    "broker":  [
+                   {
+                       "nativeCode":  9005,
+                       "exceptionType":  "Win32Exception",
+                       "success":  false,
+                       "resolver":  "default"
+                   },
+                   {
+                       "ipv4Answers":  1,
+                       "success":  true,
+                       "resolver":  "1.1.1.1"
+                   },
+                   {
+                       "ipv4Answers":  1,
+                       "success":  true,
+                       "resolver":  "8.8.8.8"
+                   }
+               ],
+    "acs":  [
+                {
+                    "nativeCode":  9005,
+                    "exceptionType":  "Win32Exception",
+                    "success":  false,
+                    "resolver":  "default"
+                },
+                {
+                    "ipv4Answers":  1,
+                    "success":  true,
+                    "resolver":  "1.1.1.1"
+                },
+                {
+                    "ipv4Answers":  1,
+                    "success":  true,
+                    "resolver":  "8.8.8.8"
+                }
+            ]
+}

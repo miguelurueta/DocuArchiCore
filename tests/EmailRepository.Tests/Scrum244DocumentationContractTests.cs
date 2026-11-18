@@ -39,7 +39,7 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         if (info?.ReadState == NullabilityState.Nullable && !type.IsValueType && !type.IsGenericParameter) name += "?";
         return name;
     }
-    private static string MethodSignature(MethodBase method)
+    internal static string MethodSignature(MethodBase method)
     {
         var name = method is ConstructorInfo ? ".ctor" : method.Name;
         if (method.IsGenericMethod) name += "<" + string.Join(", ", method.GetGenericArguments().Select(t => t.Name)) + ">";
@@ -47,7 +47,7 @@ public sealed class Scrum244DocumentationDiagramsContractTests
         var result = method is MethodInfo m ? TypeName(m.ReturnType, Nullable.Create(m.ReturnParameter)) : "No aplica";
         return name + "(" + string.Join(", ", parameters) + "): " + result;
     }
-    private static string PropertySignature(PropertyInfo p) => p.Name + ": " + TypeName(p.PropertyType, Nullable.Create(p)) +
+    internal static string PropertySignature(PropertyInfo p) => p.Name + ": " + TypeName(p.PropertyType, Nullable.Create(p)) +
         "; " + (p.IsDefined(typeof(RequiredMemberAttribute)) ? "required; " : "") +
         string.Join(", ", p.GetCustomAttributesData().Where(a => a.AttributeType.Namespace == "System.ComponentModel.DataAnnotations").Select(a => a.AttributeType.Name.Replace("Attribute", "") + "(" + string.Join(",", a.ConstructorArguments.Select(x => x.Value)) + ")"));
 

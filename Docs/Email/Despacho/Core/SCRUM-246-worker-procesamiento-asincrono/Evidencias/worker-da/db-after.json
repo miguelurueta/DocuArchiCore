@@ -1,0 +1,47 @@
+{
+  "mode": "read_only",
+  "emailsSent": 0,
+  "historicalOutboxModified": true,
+  "originalOutboxRowsExactlyPreserved": false,
+  "legacyCancellationVerified": true,
+  "originalPayloadAndIdentifiersPreserved": true,
+  "legacyOutbox": [
+    {
+      "outboxId": 1,
+      "process": "LOGIN_OTP",
+      "state": "FALLIDO",
+      "attempt": 0,
+      "providerIdPresent": false
+    },
+    {
+      "outboxId": 2,
+      "process": "LOGIN_OTP",
+      "state": "FALLIDO",
+      "attempt": 0,
+      "providerIdPresent": false
+    },
+    {
+      "outboxId": 3,
+      "process": "LOGIN_OTP",
+      "state": "FALLIDO",
+      "attempt": 0,
+      "providerIdPresent": false
+    },
+    {
+      "outboxId": 4,
+      "process": "LOGIN_OTP",
+      "state": "FALLIDO",
+      "attempt": 1,
+      "providerIdPresent": false
+    }
+  ],
+  "senderMatchesPreviouslyVerifiedAcsSender": true,
+  "dispatchDestination": "DA",
+  "workflowSourceAccepted": true,
+  "brokerEnabled": false,
+  "attachmentsEnabled": false,
+  "legacyDispositionPending": false,
+  "nonterminalOutboxCount": 0,
+  "passed": true,
+  "finishedAtUtc": "2026-11-18T19:44:13.4775962Z"
+}

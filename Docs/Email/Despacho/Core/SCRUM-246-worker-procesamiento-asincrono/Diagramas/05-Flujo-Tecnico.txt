@@ -1,0 +1,28 @@
+# Flujo técnico HTTP y asíncrono
+
+Mapa conceptual; las llamadas con firmas se detallan en las secuencias.
+
+Convención: `[CODE]` símbolo resuelto contra código; `[EXTERNAL]` actor/sistema externo; `[CONCEPT]` estado o regla, nunca método inventado. Las llamadas CODE incluyen tipos totalmente cualificados. Flechas discontinuas son resultados.
+
+[HTTP] external_cliente -> code_controller -> code_service -> code_repo -> concept_db
+[ASYNC] code_service -> code_queue -> external_broker -> code_consumer -> code_processor -> code_acs
+[DECISION] [CONCEPT] DA destino, WF solo como origen autorizado. La cola no transporta binarios.
+[CODE] Preparar adjuntos requiere fuente autorizada y antivirus, copia .bin + .json en volumen Email.
+[EXTERNAL] Broker y ACS son externos. Certimail no está integrado.
+[CONCEPT] ENVIADO es aceptación inicial, ENVIO_INCIERTO no se reenvía automáticamente.
+
+## Trazabilidad
+
+| Repositorio | Ruta relativa | Símbolo CODE | Firma exacta |
+|---|---|---|---|
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | MiApp.Services.Service.Email.ServicioDespachoCorreo |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | MiApp.Repository.Repositorio.Email.RepositorioCorreo |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo> |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProvider | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryService.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService | RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int> |

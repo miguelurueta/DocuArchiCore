@@ -1,0 +1,1847 @@
+{
+  "schemaVersion": 1,
+  "diagrams": [
+    {
+      "file": "01-Casos-De-Uso.md",
+      "kind": "flow",
+      "nodes": [
+        {
+          "id": "external_cliente",
+          "category": "external",
+          "label": "[EXTERNAL] Cliente HTTP autenticado"
+        },
+        {
+          "id": "concept_solicitud",
+          "category": "concept",
+          "label": "[CONCEPT] UC01 Solicitar despacho y UC02 replay/conflicto"
+        },
+        {
+          "id": "concept_contexto",
+          "category": "concept",
+          "label": "[CONCEPT] UC03 Alias y remitente de empresa"
+        },
+        {
+          "id": "concept_adjuntos",
+          "category": "concept",
+          "label": "[CONCEPT] UC04 Preparar y UC05 referenciar adjuntos"
+        },
+        {
+          "id": "concept_worker",
+          "category": "concept",
+          "label": "[CONCEPT] UC06 Consumir y UC07 adjuntar en ACS"
+        },
+        {
+          "id": "concept_fallos",
+          "category": "concept",
+          "label": "[CONCEPT] UC08 reintento / UC09 incertidumbre / UC10 DLQ"
+        },
+        {
+          "id": "concept_recovery",
+          "category": "concept",
+          "label": "[CONCEPT] UC11 Recuperar Outbox"
+        },
+        {
+          "id": "concept_host",
+          "category": "concept",
+          "label": "[CONCEPT] UC12 ciclo de vida / UC13 salud"
+        },
+        {
+          "id": "concept_interno",
+          "category": "concept",
+          "label": "[CONCEPT] UC14 registro legado / UC15 repositorio / UC16 broker local / UC17 Certimail bloqueado"
+        },
+        {
+          "id": "code_service",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.ServicioDespachoCorreo"
+        },
+        {
+          "id": "code_consumer",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+        }
+      ],
+      "calls": [],
+      "references": [
+        {
+          "identity": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "02-Secuencia.md",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "id": "external_broker",
+          "category": "external",
+          "label": "[EXTERNAL] Azure Service Bus y callback SDK"
+        },
+        {
+          "id": "code_consumer",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+        },
+        {
+          "id": "code_processor",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo"
+        },
+        {
+          "id": "code_repo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+        },
+        {
+          "id": "code_store",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore"
+        },
+        {
+          "id": "code_resolver",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "symbol": "T:MiApp.Services.Service.Email.IEmailProviderResolver",
+          "label": "[CODE] MiApp.Services.Service.Email.IEmailProviderResolver"
+        },
+        {
+          "id": "code_provider",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.IEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.IEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.IEmailProvider"
+        },
+        {
+          "id": "code_acs",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider"
+        }
+      ],
+      "calls": [
+        {
+          "from": "external_broker",
+          "to": "code_consumer",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer.ProcessMessageAsync(Azure.Messaging.ServiceBus.ProcessMessageEventArgs)",
+          "line": "external_broker->>code_consumer: ProcessMessageAsync(args: Azure.Messaging.ServiceBus.ProcessMessageEventArgs): System.Threading.Tasks.Task"
+        },
+        {
+          "from": "code_consumer",
+          "to": "code_processor",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo.ProcesarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_consumer->>code_processor: ProcesarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, entrega: int, alias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerOutboxPorIdAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_repo: ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_repo: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerAdjuntosAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_repo: ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>>>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_store",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore.ReadVerifiedAsync(MiApp.Models.Models.Email.RaEmailOutboxAdjunto,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_store: ReadVerifiedAsync(metadata: MiApp.Models.Models.Email.RaEmailOutboxAdjunto, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_provider",
+          "symbol": "M:MiApp.Services.Service.Email.IEmailProvider.SendAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_provider: SendAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_acs",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider.SendWithAttachmentsAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)",
+          "line": "code_processor->>code_acs: SendWithAttachmentsAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>"
+        },
+        {
+          "from": "code_processor",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_processor->>code_repo: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>"
+        }
+      ],
+      "references": [
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer.ProcessMessageAsync(Azure.Messaging.ServiceBus.ProcessMessageEventArgs)",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "ProcessMessageAsync(args: Azure.Messaging.ServiceBus.ProcessMessageEventArgs): System.Threading.Tasks.Task",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo.ProcesarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "ProcesarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, entrega: int, alias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo>",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerOutboxPorIdAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerAdjuntosAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore.ReadVerifiedAsync(MiApp.Models.Models.Email.RaEmailOutboxAdjunto,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "signature": "ReadVerifiedAsync(metadata: MiApp.Models.Models.Email.RaEmailOutboxAdjunto, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.IEmailProvider.SendAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.IEmailProvider",
+          "signature": "SendAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
+          "file": "Service/Email/IEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider.SendWithAttachmentsAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "signature": "SendWithAttachmentsAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.IEmailProviderResolver",
+          "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "signature": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "file": "Service/Email/IEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.IEmailProvider",
+          "owner": "MiApp.Services.Service.Email.IEmailProvider",
+          "signature": "MiApp.Services.Service.Email.IEmailProvider",
+          "file": "Service/Email/IEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "03-Estados.md",
+      "kind": "state",
+      "nodes": [
+        {
+          "id": "concept_EN_COLA",
+          "category": "concept",
+          "label": "[CONCEPT] EN_COLA"
+        },
+        {
+          "id": "concept_PUBLICADO",
+          "category": "concept",
+          "label": "[CONCEPT] PUBLICADO"
+        },
+        {
+          "id": "concept_PUBLICANDO",
+          "category": "concept",
+          "label": "[CONCEPT] PUBLICANDO"
+        },
+        {
+          "id": "concept_ENVIANDO",
+          "category": "concept",
+          "label": "[CONCEPT] ENVIANDO"
+        },
+        {
+          "id": "concept_REINTENTO",
+          "category": "concept",
+          "label": "[CONCEPT] REINTENTO"
+        },
+        {
+          "id": "concept_ENVIADO",
+          "category": "concept",
+          "label": "[CONCEPT] ENVIADO"
+        },
+        {
+          "id": "concept_FALLIDO",
+          "category": "concept",
+          "label": "[CONCEPT] FALLIDO"
+        },
+        {
+          "id": "concept_ENVIO_INCIERTO",
+          "category": "concept",
+          "label": "[CONCEPT] ENVIO_INCIERTO"
+        }
+      ],
+      "calls": [],
+      "references": [
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo.ProcesarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "ProcesarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, entrega: int, alias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo>",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService.RecuperarAsync(System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "signature": "RecuperarAsync(defaultDbAlias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<int>",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "04-Clases.md",
+      "kind": "class",
+      "nodes": [
+        {
+          "id": "code_AzureCommunicationServicesEmailProvider",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider"
+        },
+        {
+          "id": "code_AzureServiceBusEmailConsumer",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+        },
+        {
+          "id": "code_AzureServiceBusMessageBus",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus"
+        },
+        {
+          "id": "code_CertimailEmailProvider",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.CertimailEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.CertimailEmailProvider"
+        },
+        {
+          "id": "code_ClamAvEmailAttachmentScanner",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner"
+        },
+        {
+          "id": "code_ConsumidorMensajesBase",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase"
+        },
+        {
+          "id": "code_CorreoDestinatarioDto",
+          "category": "code",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+          "symbol": "T:MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+          "label": "[CODE] MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto"
+        },
+        {
+          "id": "code_DeniedEmailAttachmentSource",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource"
+        },
+        {
+          "id": "code_EmailAttachmentContent",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.EmailAttachmentContent"
+        },
+        {
+          "id": "code_EmailAttachmentContext",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.EmailAttachmentContext"
+        },
+        {
+          "id": "code_EmailProviderResolver",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.EmailProviderResolver",
+          "symbol": "T:MiApp.Services.Service.Email.EmailProviderResolver",
+          "label": "[CODE] MiApp.Services.Service.Email.EmailProviderResolver"
+        },
+        {
+          "id": "code_EmailQueueMessageV1",
+          "category": "code",
+          "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+          "symbol": "T:MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+          "label": "[CODE] MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1"
+        },
+        {
+          "id": "code_FileEmailAttachmentStore",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore"
+        },
+        {
+          "id": "code_HttpEmailAttachmentContextAccessor",
+          "category": "code",
+          "owner": "DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+          "symbol": "T:DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+          "label": "[CODE] DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor"
+        },
+        {
+          "id": "code_IConsumidorMensajes",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IConsumidorMensajes",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IConsumidorMensajes",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IConsumidorMensajes"
+        },
+        {
+          "id": "code_IEmailAttachmentContextAccessor",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor"
+        },
+        {
+          "id": "code_IEmailAttachmentProvider",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider"
+        },
+        {
+          "id": "code_IEmailAttachmentScanner",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner"
+        },
+        {
+          "id": "code_IEmailAttachmentSource",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource"
+        },
+        {
+          "id": "code_IEmailAttachmentStore",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore"
+        },
+        {
+          "id": "code_IEmailProvider",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.IEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.IEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.IEmailProvider"
+        },
+        {
+          "id": "code_IEmailProviderResolver",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "symbol": "T:MiApp.Services.Service.Email.IEmailProviderResolver",
+          "label": "[CODE] MiApp.Services.Service.Email.IEmailProviderResolver"
+        },
+        {
+          "id": "code_IMessageBus",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IMessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IMessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IMessageBus"
+        },
+        {
+          "id": "code_IProcesadorMensajeCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo"
+        },
+        {
+          "id": "code_IRepositorioCorreo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+        },
+        {
+          "id": "code_IServiceDespachoCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.IServiceDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.IServiceDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.IServiceDespachoCorreo"
+        },
+        {
+          "id": "code_IServicioColaCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IServicioColaCorreo"
+        },
+        {
+          "id": "code_MessageBus",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.MessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.MessageBus"
+        },
+        {
+          "id": "code_ProcesadorMensajeCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo"
+        },
+        {
+          "id": "code_RaEmailOutbox",
+          "category": "code",
+          "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+          "symbol": "T:MiApp.Models.Models.Email.RaEmailOutbox",
+          "label": "[CODE] MiApp.Models.Models.Email.RaEmailOutbox"
+        },
+        {
+          "id": "code_RaEmailOutboxAdjunto",
+          "category": "code",
+          "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+          "symbol": "T:MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+          "label": "[CODE] MiApp.Models.Models.Email.RaEmailOutboxAdjunto"
+        },
+        {
+          "id": "code_RepositorioCorreo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.RepositorioCorreo"
+        },
+        {
+          "id": "code_RespuestaEnvioCorreoDto",
+          "category": "code",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+          "symbol": "T:MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+          "label": "[CODE] MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto"
+        },
+        {
+          "id": "code_ServicioColaCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ServicioColaCorreo"
+        },
+        {
+          "id": "code_ServicioDespachoCorreo",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.ServicioDespachoCorreo"
+        },
+        {
+          "id": "code_SolicitudEnvioCorreoDto",
+          "category": "code",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+          "symbol": "T:MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+          "label": "[CODE] MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto"
+        }
+      ],
+      "calls": [],
+      "references": [
+        {
+          "identity": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "signature": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "file": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.CertimailEmailProvider",
+          "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "signature": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "file": "Service/Email/CertimailEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "signature": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "file": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+          "owner": "MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+          "signature": "MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+          "file": "Service/Email/Queue/ConsumidorMensajesBase.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+          "signature": "MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto",
+          "file": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+          "repo": "MiApp.DTOs"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "owner": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "signature": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+          "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+          "signature": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "signature": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.EmailProviderResolver",
+          "owner": "MiApp.Services.Service.Email.EmailProviderResolver",
+          "signature": "MiApp.Services.Service.Email.EmailProviderResolver",
+          "file": "Service/Email/CertimailEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+          "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+          "signature": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+          "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+          "repo": "MiApp.DTOs"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+          "owner": "DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+          "signature": "DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+          "file": "Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IConsumidorMensajes",
+          "owner": "MiApp.Services.Service.Email.Queue.IConsumidorMensajes",
+          "signature": "MiApp.Services.Service.Email.Queue.IConsumidorMensajes",
+          "file": "Service/Email/Queue/IConsumidorMensajes.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.IEmailProvider",
+          "owner": "MiApp.Services.Service.Email.IEmailProvider",
+          "signature": "MiApp.Services.Service.Email.IEmailProvider",
+          "file": "Service/Email/IEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.IEmailProviderResolver",
+          "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "signature": "MiApp.Services.Service.Email.IEmailProviderResolver",
+          "file": "Service/Email/IEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IMessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.IMessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.IMessageBus",
+          "file": "Service/Email/Queue/IMessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.IServiceDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.IServiceDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.IServiceDespachoCorreo",
+          "file": "Service/Email/IServiceDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.MessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "file": "Service/Email/Queue/MessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Models.Models.Email.RaEmailOutbox",
+          "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+          "signature": "MiApp.Models.Models.Email.RaEmailOutbox",
+          "file": "Models/Email/RaEmailOutbox.cs",
+          "repo": "MiApp.Models"
+        },
+        {
+          "identity": "T:MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+          "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+          "signature": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+          "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+          "repo": "MiApp.Models"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "file": "Repositorio/Email/RepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+          "signature": "MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto",
+          "file": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
+          "repo": "MiApp.DTOs"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+          "file": "Service/Email/Queue/ServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+          "owner": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+          "signature": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+          "file": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+          "repo": "MiApp.DTOs"
+        }
+      ]
+    },
+    {
+      "file": "05-Flujo-Tecnico.txt",
+      "kind": "text",
+      "nodes": [
+        {
+          "id": "external_cliente",
+          "category": "external",
+          "label": "[EXTERNAL] Cliente autenticado"
+        },
+        {
+          "id": "code_controller",
+          "category": "code",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "symbol": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "label": "[CODE] DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo"
+        },
+        {
+          "id": "code_service",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.ServicioDespachoCorreo"
+        },
+        {
+          "id": "code_repo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.RepositorioCorreo"
+        },
+        {
+          "id": "code_queue",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus"
+        },
+        {
+          "id": "external_broker",
+          "category": "external",
+          "label": "[EXTERNAL] Azure Service Bus"
+        },
+        {
+          "id": "code_consumer",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+        },
+        {
+          "id": "code_processor",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo"
+        },
+        {
+          "id": "code_acs",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider"
+        },
+        {
+          "id": "concept_db",
+          "category": "concept",
+          "label": "[CONCEPT] DA Outbox y metadatos"
+        },
+        {
+          "id": "concept_storage",
+          "category": "concept",
+          "label": "[CONCEPT] Volumen independiente de Email"
+        }
+      ],
+      "calls": [],
+      "references": [
+        {
+          "identity": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "signature": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "file": "Repositorio/Email/RepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "file": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "signature": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "06-Secuencia-HTTP.md",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "id": "external_cliente",
+          "category": "external",
+          "label": "[EXTERNAL] Cliente HTTP con JWT"
+        },
+        {
+          "id": "code_controller",
+          "category": "code",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "symbol": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "label": "[CODE] DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo"
+        },
+        {
+          "id": "code_service",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.ServicioDespachoCorreo"
+        },
+        {
+          "id": "code_repo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+        },
+        {
+          "id": "code_context",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor"
+        },
+        {
+          "id": "code_store",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore"
+        },
+        {
+          "id": "code_queue",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IServicioColaCorreo"
+        }
+      ],
+      "calls": [
+        {
+          "from": "external_cliente",
+          "to": "code_controller",
+          "symbol": "M:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo.EnviarAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.Threading.CancellationToken)",
+          "line": "external_cliente->>code_controller: EnviarAsync(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto?, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>>"
+        },
+        {
+          "from": "code_controller",
+          "to": "code_service",
+          "symbol": "M:MiApp.Services.Service.Email.ServicioDespachoCorreo.SolicitarEnvioAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32,System.Threading.CancellationToken)",
+          "line": "code_controller->>code_service: SolicitarEnvioAsync(solicitud: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerProcesoAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProceso?>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerProveedorAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProveedor?>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerTipoEnvioAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailTipoEnvio?>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerRemitentesEmpresaAsync(System.Int32,System.String,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa>>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_context",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor.Get(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32)",
+          "line": "code_service->>code_context: Get(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, alias: string, companyId: int): MiApp.Services.Service.Email.Attachments.EmailAttachmentContext"
+        },
+        {
+          "from": "code_service",
+          "to": "code_store",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore.DescribeAsync(System.String,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "line": "code_service->>code_store: DescribeAsync(reference: string, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.PreparedEmailAttachment>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerEnvioPorIdempotenciaAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.RegistrarDespachoConAdjuntosAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailOutboxAdjunto},System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: RegistrarDespachoConAdjuntosAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, reservation: MiApp.Models.Models.Email.RaEmailIdempotencia, initialState: MiApp.Models.Models.Email.RaEmailEstado, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<int>>"
+        },
+        {
+          "from": "code_service",
+          "to": "code_queue",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.IServicioColaCorreo.PublicarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Threading.CancellationToken)",
+          "line": "code_service->>code_queue: PublicarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task"
+        },
+        {
+          "from": "code_service",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_service->>code_repo: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>"
+        }
+      ],
+      "references": [
+        {
+          "identity": "M:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo.EnviarAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.Threading.CancellationToken)",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "signature": "EnviarAsync(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto?, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.ActionResult<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>>",
+          "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.ServicioDespachoCorreo.SolicitarEnvioAsync(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "SolicitarEnvioAsync(solicitud: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto>>",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerProcesoAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProceso?>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerProveedorAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailProveedor?>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerTipoEnvioAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailTipoEnvio?>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerRemitentesEmpresaAsync(System.Int32,System.String,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa>>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor.Get(MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto,System.String,System.Int32)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "signature": "Get(request: MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto, alias: string, companyId: int): MiApp.Services.Service.Email.Attachments.EmailAttachmentContext",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore.DescribeAsync(System.String,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "signature": "DescribeAsync(reference: string, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.PreparedEmailAttachment>",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerEnvioPorIdempotenciaAsync(System.String,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<MiApp.Models.Models.Email.RaEmailOutbox?>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.RegistrarDespachoConAdjuntosAtomicoAsync(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.Collections.Generic.IReadOnlyList{MiApp.Models.Models.Email.RaEmailOutboxAdjunto},System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, reservation: MiApp.Models.Models.Email.RaEmailIdempotencia, initialState: MiApp.Models.Models.Email.RaEmailEstado, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<int>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.IServicioColaCorreo.PublicarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "signature": "PublicarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task",
+          "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "signature": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "07-Secuencia-Adjuntos.md",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "id": "external_productor",
+          "category": "external",
+          "label": "[EXTERNAL] Productor interno confiable; sin endpoint upload"
+        },
+        {
+          "id": "code_store",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore"
+        },
+        {
+          "id": "code_source",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource"
+        },
+        {
+          "id": "code_scanner",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner"
+        },
+        {
+          "id": "external_fs",
+          "category": "external",
+          "label": "[EXTERNAL] Volumen Email .bin y .json"
+        }
+      ],
+      "calls": [
+        {
+          "from": "external_productor",
+          "to": "code_store",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.PrepareAsync(MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "line": "external_productor->>code_store: PrepareAsync(request: MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<string>"
+        },
+        {
+          "from": "code_store",
+          "to": "code_source",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource.OpenAuthorizedAsync(MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "line": "code_store->>code_source: OpenAuthorizedAsync(request: MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.IO.Stream>"
+        },
+        {
+          "from": "code_store",
+          "to": "code_scanner",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner.IsSafeAsync(System.IO.Stream,System.String,System.Threading.CancellationToken)",
+          "line": "code_store->>code_scanner: IsSafeAsync(content: System.IO.Stream, contentType: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<bool>"
+        },
+        {
+          "from": "external_productor",
+          "to": "code_store",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.DescribeAsync(System.String,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "line": "external_productor->>code_store: DescribeAsync(reference: string, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.PreparedEmailAttachment>"
+        },
+        {
+          "from": "code_store",
+          "to": "code_store",
+          "symbol": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.ReadVerifiedAsync(MiApp.Models.Models.Email.RaEmailOutboxAdjunto,System.Threading.CancellationToken)",
+          "line": "code_store->>code_store: ReadVerifiedAsync(metadata: MiApp.Models.Models.Email.RaEmailOutboxAdjunto, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>"
+        }
+      ],
+      "references": [
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.PrepareAsync(MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "PrepareAsync(request: MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<string>",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource.OpenAuthorizedAsync(MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "signature": "OpenAuthorizedAsync(request: MiApp.Services.Service.Email.Attachments.EmailAttachmentSourceRequest, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.IO.Stream>",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner.IsSafeAsync(System.IO.Stream,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "signature": "IsSafeAsync(content: System.IO.Stream, contentType: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<bool>",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.DescribeAsync(System.String,MiApp.Services.Service.Email.Attachments.EmailAttachmentContext,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "DescribeAsync(reference: string, context: MiApp.Services.Service.Email.Attachments.EmailAttachmentContext, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.PreparedEmailAttachment>",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore.ReadVerifiedAsync(MiApp.Models.Models.Email.RaEmailOutboxAdjunto,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "ReadVerifiedAsync(metadata: MiApp.Models.Models.Email.RaEmailOutboxAdjunto, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "08-Secuencia-Recuperacion.md",
+      "kind": "sequence",
+      "nodes": [
+        {
+          "id": "external_host",
+          "category": "external",
+          "label": "[EXTERNAL] Host y temporizador"
+        },
+        {
+          "id": "code_worker",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker"
+        },
+        {
+          "id": "code_recovery",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService"
+        },
+        {
+          "id": "code_repo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+        },
+        {
+          "id": "code_queue",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.IServicioColaCorreo"
+        }
+      ],
+      "calls": [
+        {
+          "from": "external_host",
+          "to": "code_worker",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker.ExecuteAsync(System.Threading.CancellationToken)",
+          "line": "external_host->>code_worker: ExecuteAsync(ct: System.Threading.CancellationToken): System.Threading.Tasks.Task"
+        },
+        {
+          "from": "code_worker",
+          "to": "code_recovery",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService.RecuperarAsync(System.String,System.Threading.CancellationToken)",
+          "line": "code_worker->>code_recovery: RecuperarAsync(defaultDbAlias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<int>"
+        },
+        {
+          "from": "code_recovery",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerOutboxPendientePublicacionAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_recovery->>code_repo: ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutbox>>>"
+        },
+        {
+          "from": "code_recovery",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_recovery->>code_repo: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>"
+        },
+        {
+          "from": "code_recovery",
+          "to": "code_queue",
+          "symbol": "M:MiApp.Services.Service.Email.Queue.IServicioColaCorreo.PublicarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Threading.CancellationToken)",
+          "line": "code_recovery->>code_queue: PublicarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task"
+        },
+        {
+          "from": "code_recovery",
+          "to": "code_repo",
+          "symbol": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "line": "code_recovery->>code_repo: ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>"
+        }
+      ],
+      "references": [
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker.ExecuteAsync(System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "signature": "ExecuteAsync(ct: System.Threading.CancellationToken): System.Threading.Tasks.Task",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService.RecuperarAsync(System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "signature": "RecuperarAsync(defaultDbAlias: string, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<int>",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ObtenerOutboxPendientePublicacionAsync(System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<System.Collections.Generic.List<MiApp.Models.Models.Email.RaEmailOutbox>>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.ActualizarEstadoOutboxCondicionalAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.String,System.Int32,System.String,System.Threading.CancellationToken)",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "ActualizarEstadoOutboxCondicionalAsync(entity: MiApp.Models.Models.Email.RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<MiApp.DTOs.DTOs.Utilidades.AppResponses<bool>>",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "M:MiApp.Services.Service.Email.Queue.IServicioColaCorreo.PublicarAsync(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Threading.CancellationToken)",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "signature": "PublicarAsync(mensaje: MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task",
+          "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "signature": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "signature": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+          "file": "Repositorio/Email/IRepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
+          "file": "Service/Email/Queue/IServicioColaCorreo.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    },
+    {
+      "file": "09-Componentes.md",
+      "kind": "flow",
+      "nodes": [
+        {
+          "id": "code_di",
+          "category": "code",
+          "owner": "DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+          "symbol": "T:DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+          "label": "[CODE] DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions"
+        },
+        {
+          "id": "code_controller",
+          "category": "code",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "symbol": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "label": "[CODE] DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo"
+        },
+        {
+          "id": "code_service",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.ServicioDespachoCorreo"
+        },
+        {
+          "id": "code_repo",
+          "category": "code",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "symbol": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "label": "[CODE] MiApp.Repository.Repositorio.Email.RepositorioCorreo"
+        },
+        {
+          "id": "code_queue",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus"
+        },
+        {
+          "id": "code_local",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.MessageBus",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.MessageBus"
+        },
+        {
+          "id": "code_consumer",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+        },
+        {
+          "id": "code_worker",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService"
+        },
+        {
+          "id": "code_recovery",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker"
+        },
+        {
+          "id": "code_processor",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "symbol": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "label": "[CODE] MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo"
+        },
+        {
+          "id": "code_acs",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider"
+        },
+        {
+          "id": "code_cert",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "symbol": "T:MiApp.Services.Service.Email.CertimailEmailProvider",
+          "label": "[CODE] MiApp.Services.Service.Email.CertimailEmailProvider"
+        },
+        {
+          "id": "code_store",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore"
+        },
+        {
+          "id": "code_source",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource"
+        },
+        {
+          "id": "code_scanner",
+          "category": "code",
+          "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "symbol": "T:MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "label": "[CODE] MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner"
+        },
+        {
+          "id": "external_sql",
+          "category": "external",
+          "label": "[EXTERNAL] MySQL mediante IDapperCrudEngine"
+        },
+        {
+          "id": "external_broker",
+          "category": "external",
+          "label": "[EXTERNAL] Azure Service Bus"
+        },
+        {
+          "id": "external_acsRemote",
+          "category": "external",
+          "label": "[EXTERNAL] Azure ACS"
+        },
+        {
+          "id": "external_clam",
+          "category": "external",
+          "label": "[EXTERNAL] ClamD local"
+        },
+        {
+          "id": "concept_shared",
+          "category": "concept",
+          "label": "[CONCEPT] Volumen Email separado del gabinete"
+        }
+      ],
+      "calls": [],
+      "references": [
+        {
+          "identity": "T:DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+          "owner": "DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+          "signature": "DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions",
+          "file": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "T:DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "owner": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "signature": "DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo",
+          "file": "Controllers/Email/Despacho/ControladorCorreo.cs",
+          "repo": "DocuArchi.Api"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "owner": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "signature": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+          "file": "Service/Email/ServicioDespachoCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "owner": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "signature": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+          "file": "Repositorio/Email/RepositorioCorreo.cs",
+          "repo": "MiApp.Repository"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+          "file": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.MessageBus",
+          "owner": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "signature": "MiApp.Services.Service.Email.Queue.MessageBus",
+          "file": "Service/Email/Queue/MessageBus.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+          "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+          "signature": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+          "file": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "signature": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+          "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+          "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "signature": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+          "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.CertimailEmailProvider",
+          "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "signature": "MiApp.Services.Service.Email.CertimailEmailProvider",
+          "file": "Service/Email/CertimailEmailProvider.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "signature": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+          "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "owner": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "signature": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+          "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+          "repo": "MiApp.Services"
+        },
+        {
+          "identity": "T:MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "signature": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+          "file": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+          "repo": "MiApp.Services"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+      "to": "MiApp.Services.Service.Email.IServiceDespachoCorreo"
+    },
+    {
+      "from": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "to": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.ServicioColaCorreo",
+      "to": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus",
+      "to": "MiApp.Services.Service.Email.Queue.IMessageBus"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.MessageBus",
+      "to": "MiApp.Services.Service.Email.Queue.IMessageBus"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+      "to": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+      "to": "MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase",
+      "to": "MiApp.Services.Service.Email.Queue.IConsumidorMensajes"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "to": "MiApp.Services.Service.Email.IEmailProvider"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "to": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.CertimailEmailProvider",
+      "to": "MiApp.Services.Service.Email.IEmailProvider"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.EmailProviderResolver",
+      "to": "MiApp.Services.Service.Email.IEmailProviderResolver"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+      "to": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore"
+    },
+    {
+      "from": "DocuArchi.Api.Infrastructure.DependencyInjection.HttpEmailAttachmentContextAccessor",
+      "to": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Attachments.DeniedEmailAttachmentSource",
+      "to": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentSource"
+    },
+    {
+      "from": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+      "to": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentScanner"
+    }
+  ]
+}

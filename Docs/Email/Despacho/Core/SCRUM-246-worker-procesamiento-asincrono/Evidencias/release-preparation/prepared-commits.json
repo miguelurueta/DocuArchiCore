@@ -1,0 +1,81 @@
+{
+  "published": false,
+  "remoteImplementationVerified": false,
+  "functionalCoordinatorCommit": "7983ab3eb038e9f899b03018db337e3d86b1e2d4",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "baseBranch": "main",
+      "baseSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "implementationCommit": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "baseBranch": "main",
+      "baseSha": "2838739c1c157aeee1bc553374308406cbf1190c",
+      "implementationCommit": "0696016bd27684da079e222bcd71c411d64d0665"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "baseBranch": "main",
+      "baseSha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "implementationCommit": "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "baseBranch": "main",
+      "baseSha": "d12d0220b9139942f86d31cd7808ca7ff63031b2",
+      "implementationCommit": "0c5070a364c5dcfcb1b1f8947a011a96ff62848f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "baseBranch": "main",
+      "baseSha": "3b70ef63743511849507620b300676066b0f8674",
+      "implementationCommit": "c09666c1a831725d4463cf20783f9886cdc21784"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "baseBranch": "main",
+      "baseSha": "0ac2f62310b0dfd001cdb90c93591f0c5604a19c",
+      "implementationCommit": "eb971b2058e4fa2ed3ce80fc9a80371162b10e56"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+      "baseBranch": "main",
+      "baseSha": "52f0cd2d0a08eb87e670db94519615dd69a85a00",
+      "implementationCommit": "7983ab3eb038e9f899b03018db337e3d86b1e2d4"
+    }
+  ],
+  "conflictsReviewed": 77,
+  "knownConfiguredSecretsScanPassed": true,
+  "apiBuildErrors": 0,
+  "coreBuildErrors": 0,
+  "coreBuildUsedOwnedTemporaryShortDrive": true,
+  "temporaryDriveRemoved": true,
+  "tests": {
+    "total": 263,
+    "passed": 261,
+    "failed": 0,
+    "skipped": 2
+  },
+  "nodeTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "testSuitesOverlap": true,
+  "compatibilityPreserved": [
+    "EMAIL_COMPANY_REQUIRED",
+    "legacy service overload",
+    "optional cancellation token",
+    "shared Dapper cause/column mappings",
+    "SatelliteRoot",
+    "existing CI checks"
+  ]
+}

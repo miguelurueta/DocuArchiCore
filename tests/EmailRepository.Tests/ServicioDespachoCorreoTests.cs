@@ -75,6 +75,58 @@ public sealed class ServicioDespachoCorreoTests
     }
 
     [Theory]
+    [InlineData("WF")]
+    [InlineData("WFR")]
+    public async Task CrossDatabaseSourceIsRejectedUnlessExplicitlyAccepted(string source)
+    {
+        var result = await Service().SolicitarEnvioAsync(Request(), source, 2, CancellationToken.None);
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<AppError>(), error => error.Code == "EMAIL_DATABASE_ALIAS_INVALID");
+        _repo.VerifyNoOtherCalls();
+        _queue.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task AcceptedWorkflowSourceUsesConfiguredPersistenceAndSeparateIdempotencyScope()
+    {
+        var keys = new List<string>();
+        NewDispatch(outbox => keys.Add(outbox.IdempotencyKey!));
+        _queue.Setup(q => q.PublicarAsync(It.IsAny<EmailQueueMessageV1>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        var service = Service(new EmailDispatchOptions { AcceptedSourceDbAliases = ["WF"] });
+        Assert.True((await service.SolicitarEnvioAsync(Request(), "db", 2, CancellationToken.None)).success);
+        Assert.True((await service.SolicitarEnvioAsync(Request(), "WF", 2, CancellationToken.None)).success);
+        Assert.True((await service.SolicitarEnvioAsync(Request(), "wf", 2, CancellationToken.None)).success);
+        Assert.NotEqual(keys[0], keys[1]);
+        Assert.Equal(keys[1], keys[2]);
+        _repo.Verify(r => r.ObtenerRemitentesEmpresaAsync(2, It.IsAny<string?>(), "db", It.IsAny<CancellationToken>()), Times.Exactly(3));
+        Assert.All(keys, key => Assert.True(key.Length <= 180));
+    }
+
+    [Fact]
+    public async Task AcceptedWorkflowSourceDoesNotAuthorizeUnconfiguredSource()
+    {
+        var result = await Service(new EmailDispatchOptions { AcceptedSourceDbAliases = ["WF"] })
+            .SolicitarEnvioAsync(Request(), "WFR", 2, CancellationToken.None);
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<AppError>(), error => error.Code == "EMAIL_DATABASE_ALIAS_INVALID");
+        _repo.VerifyNoOtherCalls();
+        _queue.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task RoutedSourceStillRequiresSenderForAuthenticatedCompany()
+    {
+        Catalogs();
+        _repo.Setup(r => r.ObtenerRemitentesEmpresaAsync(3, It.IsAny<string?>(), "db", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new AppResponses<List<RaEmailConfiguracionEmpresa>> { success = true, data = [] });
+        var result = await Service(new EmailDispatchOptions { AcceptedSourceDbAliases = ["WF"] })
+            .SolicitarEnvioAsync(Request(), "WF", 3, CancellationToken.None);
+        Assert.False(result.success);
+        Assert.Contains(result.errors!.OfType<AppError>(), error => error.Code == "EMAIL_SENDER_NOT_CONFIGURED");
+        _queue.VerifyNoOtherCalls();
+    }
+
+    [Theory]
     [InlineData("")]
     [InlineData("Injected\r\nBcc: victim@example.com")]
     public async Task InvalidContentHasNoSideEffects(string subject)

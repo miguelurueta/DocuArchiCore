@@ -1,0 +1,43 @@
+{
+  "recordedAtUtc": "2026-11-13T20:25:21.386735+00:00",
+  "status": "local_lock_loss_scenarios_verified_remote_validation_pending",
+  "confirmedTarget": "user_local_computer_for_tests",
+  "focalTests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mysqlRegression": {
+    "passed": 206,
+    "failed": 0,
+    "skipped": 2,
+    "total": 208
+  },
+  "coverage": [
+    "Actual consumer and processor with SDK receiver/client doubles",
+    "Durable ENVIADO before a Complete that fails with MessageLockLost",
+    "Durable ENVIO_INCIERTO before a DeadLetter that fails with MessageLockLost",
+    "Redelivery does not invoke provider again; no second settlement in failed callback"
+  ],
+  "notVerified": [
+    "Real Azure lock expiry or renewal",
+    "Azure connectivity and MaxDeliveryCount",
+    "Real provider delivery",
+    "Operational antivirus and retention"
+  ],
+  "task4_3Complete": false,
+  "files": [
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\tests\\EmailRepository.Tests\\Scrum246LockLossTests.cs",
+      "sha256": "66c7bc119e1d0cdb657bac3ed921dc7e4031ef4271120ae37e6fdec67e8d0c55"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Services\\Service\\Email\\Queue\\AzureServiceBusEmailConsumer.cs",
+      "sha256": "de8e2bdc956cdf1930140fa6f62d0d0b88ba650f31d43d7c6b8b2c55beeb8d63"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\MiApp.Services\\Service\\Email\\Queue\\ProcesadorMensajeCorreo.cs",
+      "sha256": "1ea78f175b647579f0009feae725aff4dd6564429c1f08260ebc34ae6dad8695"
+    }
+  ]
+}

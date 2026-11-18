@@ -1,0 +1,18 @@
+{
+  "EmailDispatch": {
+    "Attachments": {
+      "Enabled": false,
+      "StorageRoot": "",
+      "MaxAttachments": 20,
+      "MaxFileBytes": 5242880,
+      "MaxEncodedMessageBytes": 9437184,
+      "AllowedContentTypes": ["application/pdf"],
+      "Scanner": {
+        "Provider": "Disabled",
+        "Address": "127.0.0.1",
+        "Port": 3310,
+        "TimeoutSeconds": 30
+      }
+    }
+  }
+}
