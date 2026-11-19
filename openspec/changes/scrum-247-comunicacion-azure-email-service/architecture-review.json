@@ -1,8 +1,8 @@
 {
   "skill": "backend-architecture-review",
   "status": "passed",
-  "reviewedAtUtc": "2026-11-19T20:01:19.210687+00:00",
-  "commitSha": "19ec33e57cff2bead47988f2ed1f0d96e7a5eddf",
+  "reviewedAtUtc": "2026-11-19T20:09:15.323041+00:00",
+  "commitSha": "05dbcf91cda5907ce015514d057eea8b17a44d40",
   "scope": "SCRUM-247 compatible ACS provider delta",
   "implementationCommits": {
     "MiApp.Services": "b560574bd75714b9ee4e6d07f5544eb410ac8037",
@@ -140,5 +140,6 @@
   "evidence": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/avance-local.json",
   "published": false,
   "historicalFindingResolution": "Actualizacion autorizada del diagrama de proveedores SCRUM-245; suite completa sin fallos y dos pruebas externas omitidas.",
-  "inventoryReview": "Inventario actual consolidado sin filas obsoletas; nombres CLR genericos preservados. Contratos documentales recompilados: 2/2 correctos."
+  "inventoryReview": "Inventario actual consolidado sin filas obsoletas; nombres CLR genericos preservados. Contratos documentales recompilados: 2/2 correctos.",
+  "publicationReview": "Services #340 y API #266 mergeados con CI success; manifiesto fija siete repositorios y snapshot funcional alcanzable verificado en GitHub. Sin cambios de codigo posteriores a las pruebas locales."
 }
