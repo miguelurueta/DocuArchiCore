@@ -1,0 +1,94 @@
+{
+    "issueKey":  "SCRUM-495",
+    "task":  "8.5",
+    "acceptanceCase":  "BE-02",
+    "status":  "passed",
+    "scope":  "real_api_database_context_switch",
+    "coordinatorSha":  "04ec57462d255620a10d219238fb4ad1d6e12af9",
+    "runtimeEvidence":  {
+                            "path":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-contextos-1795098908077-7c32aa.json",
+                            "sha256":  "d5d84ad237d1e10ff19fe5db83a23a8dcfb2628c496408839690e57868d42906"
+                        },
+    "profile":  {
+                    "path":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/perfil-b-e2e-8.5.json",
+                    "sha256":  "0668b3d973d93082f8c095509e71f19a0f3ac405f8efd52d30fd3776fccc4815"
+                },
+    "cases":  [
+                  {
+                      "etiqueta":  "A_inicial",
+                      "httpStatus":  200,
+                      "requestId":  "0HNQ699AGJKB2:00000001",
+                      "durationMs":  199,
+                      "items":  1,
+                      "oraculoCoincide":  true
+                  },
+                  {
+                      "etiqueta":  "B_actual",
+                      "httpStatus":  200,
+                      "requestId":  "0HNQ699AGJKB4:00000001",
+                      "durationMs":  40,
+                      "items":  1,
+                      "oraculoCoincide":  true
+                  },
+                  {
+                      "etiqueta":  "B_consulta_de_A",
+                      "httpStatus":  200,
+                      "requestId":  "0HNQ699AGJKB5:00000001",
+                      "durationMs":  105,
+                      "items":  1,
+                      "oraculoCoincide":  true
+                  },
+                  {
+                      "etiqueta":  "A_retorno",
+                      "httpStatus":  200,
+                      "requestId":  "0HNQ699AGJKB6:00000001",
+                      "durationMs":  21,
+                      "items":  1,
+                      "oraculoCoincide":  true
+                  },
+                  {
+                      "etiqueta":  "sin_sesion_despues_de_B",
+                      "httpStatus":  401,
+                      "durationMs":  6
+                  }
+              ],
+    "realLogins":  2,
+    "actorSequence":  [
+                          141,
+                          140,
+                          140,
+                          141
+                      ],
+    "contextDifference":  {
+                              "usuarioDiferente":  true,
+                              "aliasDiferente":  false,
+                              "empresaDiferente":  false,
+                              "moduloDiferente":  false
+                          },
+    "sameSourceAndSharedDocumentsAllowed":  true,
+    "newOwnerFilters":  false,
+    "snapshots":  [
+                      {
+                          "beforeSha256":  "1e36580212e646552bccd4cdd07f97a71b863aad00b11419deadab70664bacda",
+                          "afterSha256":  "1e36580212e646552bccd4cdd07f97a71b863aad00b11419deadab70664bacda",
+                          "unchanged":  true,
+                          "queryCount":  9,
+                          "scope":  "Tablas documentales activas, índice, relaciones, consecutivos, catálogo y auto-increments; login fuera de esta acreditación de escritura documental."
+                      }
+                  ],
+    "correlatedActorsVerified":  true,
+    "ownedHostStopped":  true,
+    "ownedPortClosed":  true,
+    "visualBrowserExecuted":  false,
+    "command":  "node Tools/e2e-agent/run-scrum495-contextos-real.cjs --config-b .tmp/scrum495-perfil-b.local.json --live --current-test-db",
+    "finishedAtUtc":  "2026-11-19T14:38:19.293Z",
+    "documentation":  {
+                          "status":  "passed",
+                          "symbols":  79,
+                          "sourceDigest":  "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+                          "fingerprint":  "c3b6db1143017edcd9d00ed9b1a23c03d71191ce743276eac444aaa047fe8cbd",
+                          "path":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-contexto-real-8.5.json",
+                          "sha256":  "1873770b3e9c7225fba29321f55eb0e6793d882e6799f0b2bbf375a07c85a07d",
+                          "command":  "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-contexto-real-doc.json --refresh"
+                      }
+}

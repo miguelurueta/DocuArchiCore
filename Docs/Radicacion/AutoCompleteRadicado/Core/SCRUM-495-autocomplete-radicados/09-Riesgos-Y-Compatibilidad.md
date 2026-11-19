@@ -10,7 +10,6 @@ Se reutilizan el resolver SCRUM-491 y el selector SCRUM-496; no se duplica la re
 
 | Riesgo | Evidencia y consecuencia | Próximo paso |
 |---|---|---|
-| Aislamiento entre contextos reales | Tres perfiles equivalen a un único contexto. El aislamiento SQL está probado de forma controlada, pero falta segunda identidad real. | Proveer otro contexto autorizado y ejecutar la comprobación real. |
 | Ambigüedad histórica entrante | Cuatro consecutivos documentales duplicados y tres duplicidades de índice en el inventario local. Algunas búsquedas responden 409. | Tratar el fallo como identidad inconsistente; no ocultar ni reparar automáticamente. |
 | Coste de contiene literal | EXPLAIN muestra escaneos, filesort y subconsultas dependientes; LIMIT no elimina el coste de búsqueda. | Medir volumen/plan representativo antes de prometer rendimiento de producción. |
 | Cancelación heredada | El token se comprueba entre llamadas; el motor existente no garantiza interrupción del SQL ya enviado. | Mantener este límite explícito; una mejora del motor requiere alcance propio. |
@@ -25,8 +24,12 @@ El endpoint no añade DDL, índices, transacciones de escritura, documentos de p
 
 ## Exclusiones y aceptación
 
-React se integra mediante [su documento técnico](06-Documento-Tecnico-Frontend.md); no se modificó ni se certificó su recorrido visual. No se inicia Docker ni se despliega IIS. El código no incorpora políticas nuevas por propietario ni una migración general de APIs históricas. El resultado de entrada/salida en un contexto está aprobado; la aceptación global y revisión arquitectónica permanecen pendientes del aislamiento con segundo contexto real. Una compilación, prompt-review o validación DOC no reemplaza esa aceptación.
+React se integra mediante [su documento técnico](06-Documento-Tecnico-Frontend.md); no se modificó ni se certificó su recorrido visual. No se inicia Docker ni se despliega IIS. El código no incorpora políticas nuevas por propietario ni una migración general de APIs históricas. Entrada/salida y el cambio de usuario de 8.5 están aprobados según sus fronteras. La revisión global, CI/PR y entrega final mantienen sus verificaciones propias; no se sustituyen por compilación, prompt-review o validación DOC.
 
 ## Riesgo saliente resuelto
 
-El usuario autorizó cambiar sólo la marca de la plantilla 69. La configuración fue validada antes/después, una fila y columna afectadas, entrante y otras filas idénticas. La E2E posterior acredita búsqueda saliente, límite/hasMore y detalle real de la misma identidad; la [evidencia](Evidencias/e2e-saliente-aprobada.json) no sustituye el contexto real adicional pendiente.
+El usuario autorizó cambiar sólo la marca de la plantilla 69. La configuración fue validada antes/después, una fila y columna afectadas, entrante y otras filas idénticas. La E2E posterior acredita búsqueda saliente, límite/hasMore y detalle real de la misma identidad; su [evidencia](Evidencias/e2e-saliente-aprobada.json) se conserva separada de la posterior ejecución de 8.5.
+
+## Cambio de contexto acreditado
+
+Se completó BE-02 con los usuarios existentes 141 y 140, misma empresa/módulo/alias, sin modificar cuentas o permisos. Cinco casos reales, actores correlacionados, oráculos correctos, snapshots iguales y host/puerto cerrados: [resultado](Evidencias/contexto-real-8.5.json). La [matriz](Evidencias/aceptacion-e2e.json) distingue las fronteras backend y contrato de consumidor; no afirma E2E visual React ni entrega final.

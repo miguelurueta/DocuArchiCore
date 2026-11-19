@@ -8,7 +8,7 @@
 | Compatibilidad con detalle | GET actual recupera la misma identidad de entrada y de salida. | [compatibilidad-detalle-entrada-salida.json](Evidencias/compatibilidad-detalle-entrada-salida.json) |
 | Ausencia de escrituras durante la E2E | Snapshots completos iguales; host detenido y puerto cerrado. | [sin-escrituras-entrada-salida.json](Evidencias/sin-escrituras-entrada-salida.json) |
 | Ajuste administrativo previo autorizado | Una fila/columna: plantilla 69, marca 0→1; entrante y demás filas iguales. | [ajuste-autorizado-plantilla-69.json](Evidencias/ajuste-autorizado-plantilla-69.json) |
-| Aislamiento entre contextos reales | Pendiente: los perfiles disponibles representan el mismo contexto. | [aislamiento-contexto.json](Evidencias/aislamiento-contexto.json) |
+| Cambio de usuario o contexto real | Cinco casos aprobados con actores 141/140, misma empresa/módulo/alias, oráculo y logs correlacionados. | [contexto-real-8.5.json](Evidencias/contexto-real-8.5.json) |
 | Reconstrucción local y Swagger del host | Build completo aprobado; Swagger aprobado y host cerrado. Diagnóstico general con advertencias; entrega development verificada en siete repositorios. | [reconstruccion-swagger-20261119.json](Evidencias/reconstruccion-swagger-20261119.json) |
 | E2E inicial histórica | 18 casos, parcial por configuración saliente entonces incoherente y contexto faltante. Conservada sin modificar. | [e2e-real-actual.json](Evidencias/e2e-real-actual.json) |
 
@@ -32,9 +32,9 @@ El ajuste administrativo autorizado ocurrió **antes** del snapshot inicial de e
 
 ## Alcance y pendiente de aceptación
 
-El runner actual está aprobado para entrada/salida en **un contexto real**. La aceptación global de SCRUM-495 permanece **parcial**, porque falta otro contexto autenticado autorizado para comprobar aislamiento entre usuarios/alias. No se inventaron credenciales, JWT o permisos. El recorrido visual React no se ejecutó y corresponde a su integración independiente.
+El runner de entrada/salida está aprobado en su contexto real y la tarea 8.5 añadió un segundo usuario existente, con dos logins y cinco casos aprobados. Se conservaron la misma empresa/módulo/alias y la habilitación existente, sin crear cuentas ni modificar permisos. La evidencia por frontera backend está completa; la revisión global, publicación y entrega final siguen pendientes. El recorrido visual React no se ejecutó y corresponde a su integración independiente.
 
-La [matriz actualizada](Evidencias/matriz-aceptacion-actualizada.json) mantiene ese pendiente. Se completan las tareas de búsqueda saliente y compatibilidad de ambos detalles; no se cierran publicación, merge, archivo ni Jira por el resultado de un único contexto.
+La [matriz actualizada](Evidencias/matriz-aceptacion-actualizada.json) y la [aceptación por frontera](Evidencias/aceptacion-e2e.json) incorporan BE-02 y completan 8.5/8.8. Publicación, merge, archivo y Jira conservan sus verificaciones y tareas propias.
 
 ## Coste y límites
 
@@ -62,4 +62,18 @@ Se construyó `Tools/e2e-agent/run-scrum495-contextos-real.cjs`, con escenario c
 
 Las 18 pruebas nuevas del runner y 6 regresiones del cargador de perfiles se acreditan separadas de las 67 pruebas .NET y de las E2E históricas. El preflight con los perfiles disponibles queda pendiente por equivalencia, sin login ni HTTP. La consulta real de lectura del oráculo verifica candidatos entrante/saliente y snapshots; no representa el recorrido HTTP real de 8.5. Ver [construcción y resultados](Evidencias/construccion-e2e-8.5.json) y [guía reproducible](E2E-8.5-Cambio-Contexto.md).
 
-La tarea 8.5 sigue sin marcar hasta ejecutar el recorrido live con dos perfiles autorizados que cambien realmente usuario o contexto. Antes de ejecutarlo se requiere checkpoint y entrega development vigentes para los nuevos archivos de tooling; el runner comprueba ese recibo. Las evidencias de build/Swagger anteriores conservan sus bytes y fechas, sin afirmar que incluyen el tooling nuevo.
+Al construir el runner, 8.5 permaneció pendiente de ejecutar el recorrido real. Posteriormente se guardó el checkpoint `04ec57462d255620a10d219238fb4ad1d6e12af9`, se renovó y verificó la entrega development de siete repositorios y se ejecutó la prueba descrita a continuación. Las evidencias previas de construcción/build/Swagger conservan sus bytes, fechas y alcance.
+
+## Ejecución real de 8.5 con el perfil B localizado
+
+Se localizó una cuenta activa existente, Gestión 140/radicador 25, y se preparó `.tmp/scrum495-perfil-b.local.json`, ignorado por Git y sin valor de contraseña: referencia `E2E_PASSWORD`. Los flags de UI de los dos usuarios no son idénticos; la prueba mantuvo la habilitación backend existente y no creó permisos ni filtros nuevos. Los dos logins reales y las respuestas de autocomplete aprobaron el perfil.
+
+| Caso real | Actor observado por requestId | HTTP |
+|---|---|---|
+| A inicial | 141 | 200 |
+| B actual | 140 | 200 |
+| Solicitud previa de A bajo B | 140 | 200 |
+| Retorno a A | 141 | 200 |
+| Solicitud final sin bearer | No aplica | 401 |
+
+Cada respuesta autenticada coincidió con el oráculo SQL y tuvo correlación nueva y `no-store`. Los snapshots de nueve lecturas permanecieron iguales; el host propio terminó y el puerto se cerró. Ver [resultado real](Evidencias/contexto-real-8.5.json), [perfil B validado](Evidencias/perfil-b-e2e-8.5.json) y [validación documental posterior](Evidencias/documentacion-contexto-real-8.5.json). No se publican tokens, contraseñas ni contenido documental. Se completan 8.5 y la trazabilidad 8.8: 63/67 tareas. La revisión global y las cuatro tareas terminales siguen pendientes.

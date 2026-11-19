@@ -1,6 +1,6 @@
 # Plan de aceptación — SCRUM-495
 
-Estado: ejecución real de entrada/salida aprobada en un contexto, con 30 casos registrados en [el reporte posterior al ajuste autorizado](Evidencias/e2e-real-entrada-salida.json). La aceptación global sigue parcial por falta del segundo contexto real autorizado para BE-02; la inspección de fuentes y la validación OpenSpec se acreditan por separado.
+Estado: ejecución real de entrada/salida aprobada con 30 casos en [el reporte posterior al ajuste autorizado](Evidencias/e2e-real-entrada-salida.json), y cambio de usuario aprobado con cinco casos en [8.5](Evidencias/contexto-real-8.5.json). BE-02 y la matriz de aceptación por frontera están completos. La revisión global, publicación y entrega final se acreditan por separado.
 
 Frontera real: login vigente → API completa del nuevo endpoint → servicio/repository/resolver compartido → MySQL local existente. Usar host propio en puerto libre y cerrarlo al finalizar; no reemplazar servicios/BD por dobles en la evidencia etiquetada real. Credenciales y tokens permanecen locales; publicar sólo capturas sanitizadas y hashes/commits/comandos reproducibles sin secretos. No arrancar Docker ni editar React.
 
@@ -35,4 +35,4 @@ Cada resultado indica `real_api_database`, `controlled_http`, `consumer_contract
 
 ## Resultado actual después del ajuste autorizado
 
-Se ejecutaron 30 casos reales de entrada/salida en un contexto, aprobados con SQL independiente, ambos detalles, límites/hasMore, literales, errores y snapshots sin escrituras. La plantilla entrante conserva todos sus campos y la saliente cambió sólo la marca autorizada. Ver [reporte](Evidencias/e2e-real-entrada-salida.json) y [matriz actual](Evidencias/matriz-aceptacion-actualizada.json). El aislamiento con segundo contexto real sigue pendiente; no se convierte el resultado del runner en aceptación global completa.
+Se ejecutaron 30 casos reales de entrada/salida en un contexto, aprobados con SQL independiente, ambos detalles, límites/hasMore, literales, errores y snapshots sin escrituras. La plantilla entrante conserva todos sus campos y la saliente cambió sólo la marca autorizada. Posteriormente, 8.5 acreditó el cambio 141→140→141 en la misma empresa/módulo/alias, cinco casos y actor correlacionado por solicitud. Ver [reporte de entrada/salida](Evidencias/e2e-real-entrada-salida.json), [cambio de contexto](Evidencias/contexto-real-8.5.json) y [aceptación por frontera](Evidencias/aceptacion-e2e.json). La revisión global y el cierre permanecen separados de estos resultados.

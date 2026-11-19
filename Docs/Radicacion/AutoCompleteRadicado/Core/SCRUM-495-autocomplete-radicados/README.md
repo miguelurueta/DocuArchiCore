@@ -1,6 +1,6 @@
 # SCRUM-495 — Autocomplete de radicados
 
-Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organizada por componente y SCRUM según el [estándar de APIs](../../../../Architecture/Core/Skills/backend-architecture-review-skill-draft.md). Implementación y entrega development locales; publicación y aceptación real completa pendientes.
+Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organizada por componente y SCRUM según el [estándar de APIs](../../../../Architecture/Core/Skills/backend-architecture-review-skill-draft.md). Implementación, entrega development y aceptación E2E por frontera backend acreditadas; revisión global y publicación pendientes.
 
 | Documento | Contenido |
 |---|---|
@@ -10,7 +10,7 @@ Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organi
 | [04 — Funciones](04-Funciones.md) | Inventario Roslyn completo con firmas, parámetros, retornos y atributos. |
 | [05 — Contratos API](05-Contratos-Api.md) | HTTP, autenticación, request, respuesta, errores y ejemplos. |
 | [06 — Documento técnico frontend](06-Documento-Tecnico-Frontend.md) | Integración y capturas reales sanitizadas; implementación React separada. |
-| [07 — Pruebas](07-Pruebas.md) | 67 pruebas controladas, 225 regresiones y 30 casos reales de entrada/salida aprobados; aislamiento entre contextos pendiente. |
+| [07 — Pruebas](07-Pruebas.md) | 67 pruebas controladas, 225 regresiones, 30 casos reales de entrada/salida y 5 de cambio de usuario aprobados; tooling verificado por separado. |
 | [08 — Observabilidad](08-Observabilidad.md) | Correlación, diagnóstico seguro, logs y límites operativos. |
 | [09 — Riesgos y compatibilidad](09-Riesgos-Y-Compatibilidad.md) | Aislamiento entre contextos, coste y límites; configuración saliente corregida con autorización. |
 | [10 — Inventario técnico](10-Inventario-Tecnico.md) | Mapa de fuentes, modelos, campos y conjunto revisado. |
@@ -23,6 +23,6 @@ Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/scrum-495-prompt-
 
 La evidencia histórica se conserva con sus hashes y rutas originales. La [trazabilidad de reubicación](Evidencias/reubicacion-documental.json) permite resolver esas rutas; no convierte ejecuciones anteriores en pruebas nuevas. La consistencia documental local se informa separada de la aceptación funcional.
 
-La [preparación local de publicación](Preparacion-Publicacion.md) contiene los seis borradores de PR, commits y dependencias revisados. Conserva pendientes la aceptación de aislamiento y la revisión global; no publica los textos ni completa las tareas terminales.
+La [preparación local de publicación](Preparacion-Publicacion.md) conserva los seis borradores y la fotografía de sus dependencias al prepararlos. La aceptación de 8.5 se completó después; antes de publicar se deben renovar los vínculos al conjunto final y completar la revisión global. Las tareas terminales siguen pendientes.
 
-El [E2E de 8.5](E2E-8.5-Cambio-Contexto.md) incorpora el runner A→B→A, configuración y comandos. Permite la misma empresa/fuente y documentos compartidos según la habilitación existente. Su construcción y pruebas controladas se distinguen de la ejecución real pendiente.
+El [E2E de 8.5](E2E-8.5-Cambio-Contexto.md) incorpora el runner A→B→A, configuración y comandos. Permite la misma empresa/fuente y documentos compartidos según la habilitación existente. La ejecución real pasó con el [perfil B existente](Evidencias/perfil-b-e2e-8.5.json); su construcción y pruebas controladas mantienen evidencia separada.

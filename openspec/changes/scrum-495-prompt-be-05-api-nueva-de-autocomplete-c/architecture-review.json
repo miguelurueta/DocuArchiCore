@@ -7,9 +7,9 @@
   "requiredE2E": true,
   "findings": [
     {
-      "severity": "MAJOR",
-      "code": "SECOND_REAL_CONTEXT_PENDING",
-      "message": "Runner de 8.5 A→B→A construido y probado de forma controlada; pendiente ejecución real con perfiles que cambien usuario o contexto autenticado. Misma empresa, alias y documentos están permitidos según la habilitación existente. Los perfiles disponibles equivalentes no completan BE-02."
+      "severity": "INFO",
+      "code": "REAL_CONTEXT_SWITCH_VERIFIED",
+      "message": "Tarea 8.5 aprobada con perfiles reales A/B (actores 141/140), misma empresa/módulo/alias, cinco casos y snapshots iguales; ver Evidencias/contexto-real-8.5.json. La revisión global sigue pendiente de cierre y vínculo al conjunto final."
     },
     {
       "severity": "INFO",
