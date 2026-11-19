@@ -1,8 +1,8 @@
 {
   "skill": "backend-architecture-review",
   "status": "passed",
-  "reviewedAtUtc": "2026-11-19T20:09:15.323041+00:00",
-  "commitSha": "05dbcf91cda5907ce015514d057eea8b17a44d40",
+  "reviewedAtUtc": "2026-11-19T20:43:42.637131+00:00",
+  "commitSha": "49ea89cc79555bf170d1cfeedb9fbfd03a35ba4d",
   "scope": "SCRUM-247 compatible ACS provider delta",
   "implementationCommits": {
     "MiApp.Services": "b560574bd75714b9ee4e6d07f5544eb410ac8037",
@@ -138,8 +138,9 @@
   "e2eDecision": "Inventario local_read_only ejecutado sin cobertura especifica; pruebas de SDK simulado, concurrencia y MySQL desechable. No envio remoto nuevo.",
   "findings": [],
   "evidence": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/avance-local.json",
-  "published": false,
+  "published": true,
   "historicalFindingResolution": "Actualizacion autorizada del diagrama de proveedores SCRUM-245; suite completa sin fallos y dos pruebas externas omitidas.",
   "inventoryReview": "Inventario actual consolidado sin filas obsoletas; nombres CLR genericos preservados. Contratos documentales recompilados: 2/2 correctos.",
-  "publicationReview": "Services #340 y API #266 mergeados con CI success; manifiesto fija siete repositorios y snapshot funcional alcanzable verificado en GitHub. Sin cambios de codigo posteriores a las pruebas locales."
+  "publicationReview": "Services #340 y API #266 mergeados con CI success; manifiesto fija siete repositorios y snapshot funcional alcanzable verificado en GitHub. Sin cambios de codigo posteriores a las pruebas locales.",
+  "closeoutReview": "38 tareas completas; tres PR mergeados y evidencia de CI aprobada, entrega y limites registrados. Solo documentacion y metadatos despues del commit mergeado."
 }
