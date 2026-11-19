@@ -1,286 +1,300 @@
 {
-  "schemaVersion": "1.1",
-  "issueKey": "SCRUM-247",
-  "changeName": "scrum-247-comunicacion-azure-email-service",
-  "phase": "implementation",
-  "flowRunId": "5f229f4f7c35459abe6a48f9a0d85fa6",
-  "topologyTemplate": "none",
-  "createdAtUtc": "2026-11-19T16:53:58.5521467Z",
-  "updatedAtUtc": "2026-11-19T19:45:27.255446+00:00",
-  "repos": [
-    {
-      "name": "DocuArchi.Api",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Confirmed compatible ACS delta",
-      "dependsOn": [
-        "MiApp.Services"
-      ],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "",
-        "conclusion": "passed",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-19T19:34:21.309854+00:00",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "planned",
-      "localImplementationCommit": "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
-    },
-    {
-      "name": "DocuArchiCore",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "orquestador openspec central",
-      "dependsOn": [
-        "MiApp.Services",
-        "DocuArchi.Api"
-      ],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/787",
-        "number": 787,
-        "state": "pr_created"
-      },
-      "validation": {
-        "mode": "full_reconstruct",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": "Publicar composicion revisada y ejecutar CI sobre los commits exactos."
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "todo"
-    },
-    {
-      "name": "DocuArchiCore.Abstractions",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "DocuArchiCore.Web",
-      "impact": "no",
-      "impactType": "no_code_change",
-      "reason": "solo consulta (sin cambios)",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "n/a",
-      "opsArchive": "n/a",
-      "status": "n_a"
-    },
-    {
-      "name": "MiApp.DTOs",
-      "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    },
-    {
-      "name": "MiApp.Services",
-      "impact": "yes",
-      "impactType": "implementation_required",
-      "reason": "Confirmed compatible ACS delta",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "planned"
-      },
-      "validation": {
-        "mode": "repo_build",
-        "runId": "",
-        "conclusion": "passed",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "2026-11-19T19:34:21.309854+00:00",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "planned",
-      "localImplementationCommit": "b560574bd75714b9ee4e6d07f5544eb410ac8037"
-    },
-    {
-      "name": "MiApp.Repository",
-      "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    },
-    {
-      "name": "MiApp.Models",
-      "impact": "yes",
-      "impactType": "traceability_only",
-      "reason": "trazabilidad centralizada sin diff funcional",
-      "dependsOn": [],
-      "branch": "scrum-247-comunicacion-azure-email-service",
-      "pr": {
-        "url": "n/a",
-        "number": null,
-        "state": "not_required"
-      },
-      "validation": {
-        "mode": "not_required",
-        "runId": "",
-        "conclusion": "pending",
-        "dependencySha": "",
-        "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
-      },
-      "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
-      },
-      "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "tracked"
-    }
-  ],
-  "dependencyResolution": {
-    "schemaVersion": "1.0",
-    "resolvedAtUtc": "2026-11-19T16:53:58.4341900Z",
-    "source": "opsxj:orchestrate:new",
-    "entries": []
-  },
-  "localDelivery": {
-    "schemaVersion": "1.0",
-    "policy": "required",
-    "destination": "catalog_primary_checkouts",
-    "development": "pending",
-    "final": "pending"
-  },
-  "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
-    "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
-  },
-  "implementationScope": {
-    "validatedPromptSha256": "2272544e510ad6578c603ceea106b8685019ccd76b1fb0241fea3d3eb615e886",
-    "productionRepos": [
-      "MiApp.Services",
-      "DocuArchi.Api"
-    ],
-    "documentationRoot": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs",
-    "httpContractChanges": false,
-    "databaseChanges": false,
-    "newCiJobs": false
-  }
+    "schemaVersion":  "1.1",
+    "issueKey":  "SCRUM-247",
+    "changeName":  "scrum-247-comunicacion-azure-email-service",
+    "phase":  "publishing",
+    "flowRunId":  "5f229f4f7c35459abe6a48f9a0d85fa6",
+    "topologyTemplate":  "none",
+    "createdAtUtc":  "2026-11-19T16:53:58.5521467Z",
+    "updatedAtUtc":  "2026-11-19T19:48:20.3126401Z",
+    "repos":  [
+                  {
+                      "name":  "DocuArchi.Api",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Confirmed compatible ACS delta",
+                      "dependsOn":  [
+                                        "MiApp.Services"
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "passed",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-19T19:34:21.309854+00:00",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies",
+                      "localImplementationCommit":  "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
+                  },
+                  {
+                      "name":  "DocuArchiCore",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "orquestador openspec central",
+                      "dependsOn":  [
+                                        "MiApp.Services",
+                                        "DocuArchi.Api"
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/787",
+                                 "number":  787,
+                                 "state":  "waiting_dependencies"
+                             },
+                      "validation":  {
+                                         "mode":  "full_reconstruct",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  "Wait for: MiApp.Services: pr_created; DocuArchi.Api: waiting_dependencies"
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "waiting_dependencies"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Abstractions",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "DocuArchiCore.Web",
+                      "impact":  "no",
+                      "impactType":  "no_code_change",
+                      "reason":  "solo consulta (sin cambios)",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "n/a",
+                      "opsArchive":  "n/a",
+                      "status":  "n_a"
+                  },
+                  {
+                      "name":  "MiApp.DTOs",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Services",
+                      "impact":  "yes",
+                      "impactType":  "implementation_required",
+                      "reason":  "Confirmed compatible ACS delta",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "https://github.com/miguelurueta/MiApp.Services/pull/340",
+                                 "number":  340,
+                                 "state":  "pr_created"
+                             },
+                      "validation":  {
+                                         "mode":  "repo_build",
+                                         "runId":  "",
+                                         "conclusion":  "passed",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "2026-11-19T19:34:21.309854+00:00",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "done",
+                      "opsArchive":  "pending",
+                      "status":  "in_review",
+                      "localImplementationCommit":  "b560574bd75714b9ee4e6d07f5544eb410ac8037"
+                  },
+                  {
+                      "name":  "MiApp.Repository",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  },
+                  {
+                      "name":  "MiApp.Models",
+                      "impact":  "yes",
+                      "impactType":  "traceability_only",
+                      "reason":  "trazabilidad centralizada sin diff funcional",
+                      "dependsOn":  [
+
+                                    ],
+                      "branch":  "scrum-247-comunicacion-azure-email-service",
+                      "pr":  {
+                                 "url":  "n/a",
+                                 "number":  null,
+                                 "state":  "not_required"
+                             },
+                      "validation":  {
+                                         "mode":  "not_required",
+                                         "runId":  "",
+                                         "conclusion":  "pending",
+                                         "dependencySha":  "",
+                                         "lastCheckedAtUtc":  "",
+                                         "errorCode":  "",
+                                         "nextAction":  ""
+                                     },
+                      "merge":  {
+                                    "sha":  "",
+                                    "mergedAtUtc":  ""
+                                },
+                      "opsNew":  "pending",
+                      "opsArchive":  "pending",
+                      "status":  "tracked"
+                  }
+              ],
+    "dependencyResolution":  {
+                                 "schemaVersion":  "1.0",
+                                 "resolvedAtUtc":  "2026-11-19T16:53:58.4341900Z",
+                                 "source":  "opsxj:orchestrate:new",
+                                 "entries":  [
+
+                                             ]
+                             },
+    "localDelivery":  {
+                          "schemaVersion":  "1.0",
+                          "policy":  "required",
+                          "destination":  "catalog_primary_checkouts",
+                          "development":  "pending",
+                          "final":  "pending"
+                      },
+    "archive":  {
+                    "state":  "not_started",
+                    "worktreePath":  "",
+                    "branch":  "",
+                    "prUrl":  "",
+                    "prNumber":  "",
+                    "commitSha":  "",
+                    "archiveCommitSha":  "",
+                    "preparedAtUtc":  "",
+                    "remoteVerifiedAtUtc":  ""
+                },
+    "implementationScope":  {
+                                "validatedPromptSha256":  "2272544e510ad6578c603ceea106b8685019ccd76b1fb0241fea3d3eb615e886",
+                                "productionRepos":  [
+                                                        "MiApp.Services",
+                                                        "DocuArchi.Api"
+                                                    ],
+                                "documentationRoot":  "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs",
+                                "httpContractChanges":  false,
+                                "databaseChanges":  false,
+                                "newCiJobs":  false
+                            }
 }
