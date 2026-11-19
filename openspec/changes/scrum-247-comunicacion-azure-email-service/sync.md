@@ -4,8 +4,8 @@
 
 | Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Confirmed compatible ACS delta | done | https://github.com/miguelurueta/DocuArchi.Api/pull/266 | pending | ci_pending |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/787 | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | Confirmed compatible ACS delta | done | https://github.com/miguelurueta/DocuArchi.Api/pull/266 | pending | merged |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/787 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
