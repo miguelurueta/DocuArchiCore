@@ -1,0 +1,45 @@
+{
+    "issueKey":  "SCRUM-495",
+    "recordedAtUtc":  "2026-11-19T13:13:32.875Z",
+    "scope":  "read_only_existing_module_catalog_and_local_aliases",
+    "databaseWrites":  0,
+    "loginAttempts":  0,
+    "credentialsPublished":  false,
+    "status":  "no_alternative_document_context_found",
+    "activeModuleCount":  5,
+    "activeCompanyCount":  1,
+    "localConnectionAliasNames":  [
+                                      "DA",
+                                      "WFR",
+                                      "WF"
+                                  ],
+    "inspectedAliases":  [
+                             {
+                                 "alias":  "WF",
+                                 "activeModules":  1,
+                                 "configuredLocally":  true,
+                                 "hasDocumentTemplateCatalog":  false
+                             },
+                             {
+                                 "alias":  "DA",
+                                 "activeModules":  3,
+                                 "configuredLocally":  true,
+                                 "hasDocumentTemplateCatalog":  true,
+                                 "activeDocumentTemplates":  2
+                             },
+                             {
+                                 "alias":  "WFR",
+                                 "activeModules":  1,
+                                 "configuredLocally":  true,
+                                 "hasDocumentTemplateCatalog":  false
+                             }
+                         ],
+    "alternativeDocumentAliasNames":  [
+
+                                      ],
+    "authorizationClaimed":  false,
+    "limitation":  "El catálogo de módulos no acredita acceso del usuario ni aislamiento HTTP. BE-02 sigue pendiente de un segundo contexto real autorizado.",
+    "command":  "node .tmp/scrum495-inspeccionar-catalogo-contextos.cjs",
+    "catalogAlias":  "DA",
+    "inspectorSha256":  "6b4b07786e82e94f73b80845a3ef983cac4a79eca97dfd59e14de5b20df19036"
+}

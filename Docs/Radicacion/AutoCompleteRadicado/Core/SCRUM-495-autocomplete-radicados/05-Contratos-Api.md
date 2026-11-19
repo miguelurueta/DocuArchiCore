@@ -1,6 +1,6 @@
 # Contrato efectivo — SCRUM-495
 
-`POST /api/radicacion/radicados/autocomplete`, JSON, autenticación existente. Tipo no significa interna/externa ni Nuevo/Anexo/Relacionado. Referencia completa de nombres/estados: [contrato v1](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/02-Contrato-Autocomplete-Radicados.md). Casing/valores se verificaron mediante HTTP controlado Production; las [capturas reales sanitizadas](Evidencias/muestras-http-sanitizadas.json) y sus límites se explican en [07 — Pruebas](07-Pruebas.md).
+`POST /api/radicacion/radicados/autocomplete`, JSON, autenticación existente. Tipo no significa interna/externa ni Nuevo/Anexo/Relacionado. Referencia completa de nombres/estados: [contrato v1](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/02-Contrato-Autocomplete-Radicados.md). Casing/valores se verificaron mediante HTTP controlado Production; las [capturas reales de entrada/salida sanitizadas](Evidencias/muestras-http-entrada-salida-sanitizadas.json) y sus límites se explican en [07 — Pruebas](07-Pruebas.md).
 
 Request: idPlantilla entero seguro positivo (ID válido fuera de int→404), texto string trim 2..60, tipo string trim/minúsculas entrante|saliente, limite opcional omitido=10, entero 1..20, null explícito inválido. Rechazos de JSON/tipos se uniforman localmente sin cambiar binding de otras APIs. Nunca se usa tabla/alias/columna del cliente.
 
@@ -38,6 +38,6 @@ Ejemplo de request para el candidato local de entrada; el frontend debe obtener 
 {"idPlantilla":67,"texto":"2600","tipo":"entrante","limite":10}
 ```
 
-Las respuestas de éxito y error ejecutadas están en [muestras-http-sanitizadas.json](Evidencias/muestras-http-sanitizadas.json). Conservan estructura/casing y metadata; el consecutivo y el contenido documental aparecen omitidos para no publicar datos personales. Su hash de captura enlaza la evidencia original privada. El [documento frontend](06-Documento-Tecnico-Frontend.md) describe el consumo y el detalle existente sin cambiar su contrato.
+Las respuestas nuevas de éxito de entrada/salida están en [muestras-http-entrada-salida-sanitizadas.json](Evidencias/muestras-http-entrada-salida-sanitizadas.json). La [captura histórica de éxito y error](Evidencias/muestras-http-sanitizadas.json) conserva el fallo saliente observado antes del ajuste de configuración autorizado. Conservan estructura/casing y metadata; el consecutivo y el contenido documental aparecen omitidos para no publicar datos personales. Su hash de captura enlaza la evidencia original privada. El [documento frontend](06-Documento-Tecnico-Frontend.md) describe el consumo y el detalle existente sin cambiar su contrato.
 
 Compatibilidad: DTO y endpoint nuevos, JSON global conservado y ausencia de cambios en alta/detalle/copia/acciones. Los estados 401/403 siguen perteneciendo a la infraestructura de seguridad y no garantizan el envelope de los demás errores.

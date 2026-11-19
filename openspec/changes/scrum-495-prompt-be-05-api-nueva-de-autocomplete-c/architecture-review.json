@@ -2,19 +2,14 @@
   "skill": "backend-architecture-review",
   "status": "pending",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-18T14:03:38.964875+00:00",
+  "reviewedAtUtc": "2026-11-18T22:30:52.596984+00:00",
   "commitSha": "f55e22447a5474e75bec2b92ca95b000b9aed274",
   "requiredE2E": true,
   "findings": [
     {
       "severity": "MAJOR",
-      "code": "REAL_OUTGOING_CONFIGURATION_PENDING",
-      "message": "E2E real entrante aprobada; caso exitoso saliente requiere autorización para configuración de plantilla 69."
-    },
-    {
-      "severity": "MAJOR",
       "code": "SECOND_REAL_CONTEXT_PENDING",
-      "message": "Tres perfiles locales representan un único contexto. Se requiere segundo contexto autorizado para aislamiento real."
+      "message": "Runner de 8.5 A→B→A construido y probado de forma controlada; pendiente ejecución real con perfiles que cambien usuario o contexto autenticado. Misma empresa, alias y documentos están permitidos según la habilitación existente. Los perfiles disponibles equivalentes no completan BE-02."
     },
     {
       "severity": "INFO",
@@ -162,7 +157,7 @@
       {
         "id": "ERR-08",
         "status": "passed",
-        "explanation": "67 pruebas focales verifican contrato/propagación/sanitización/correlación/Production, DI y OpenAPI; 225 regresiones complementan compatibilidad. La E2E real registra 18 casos y snapshots sin cambios; se mantiene parcial por saliente/contexto faltantes, sin inventar aceptación completa. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274",
+        "explanation": "67 pruebas focales verifican contrato/propagación/sanitización/correlación/Production, DI y OpenAPI; 225 regresiones complementan compatibilidad. La E2E real registra 18 casos y snapshots sin cambios; se mantiene parcial por saliente/contexto faltantes, sin inventar aceptación completa. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Actualización: nueva corrida real de 30 casos en entrada/salida aprobada; dos detalles y snapshots sin cambios. Pendiente únicamente segundo contexto real para aceptación global; evidencia Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json SHA256 5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1.",
         "code": {
           "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
           "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
@@ -326,5 +321,5 @@
     "manifest": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
     "reason": "Revisión manual de 16 tipos y 30 propiedades Roslyn del alcance, con propósito, justificación y hash de cada fuente; independiente de LEG v1."
   },
-  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json"
+  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json"
 }

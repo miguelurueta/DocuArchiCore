@@ -1,0 +1,32 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T22:32:34.106047+00:00",
+  "scope": "authorized_outgoing_configuration_and_real_api_validation",
+  "status": "passed_for_outgoing_and_incoming_single_context",
+  "globalAcceptance": "partial_second_real_context_pending",
+  "realCases": 30,
+  "documentarySymbols": 79,
+  "documentaryFingerprint": "ee22c4af4218b29b4dffdbe63fb39608a045bc76d582058afa0d2b3561ac2bf5",
+  "evidenceHashesVerified": true,
+  "historicalReportsPreserved": true,
+  "databaseConfigurationMutation": {
+    "rows": 1,
+    "columns": [
+      "util_default_radicado"
+    ],
+    "template": 69,
+    "oldValue": 0,
+    "newValue": 1,
+    "incomingUnchanged": true
+  },
+  "realRunDomainWrites": 0,
+  "currentConfiguration": "configuracion-despues-ajuste.json",
+  "docReport": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-documental-saliente.json",
+    "sha256": "867199da125c6cce649d74c3f694789fd2dbc50a29dd47771b276fb2a49ece67"
+  },
+  "runtimeEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  }
+}

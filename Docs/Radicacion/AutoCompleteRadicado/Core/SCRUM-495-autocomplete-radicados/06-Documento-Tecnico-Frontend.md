@@ -117,7 +117,7 @@ La matriz sugiere textos UI; el contrato ejecutado conserva su `message` funcion
 
 ## 12. Ejemplos end to end
 
-Seleccionar plantilla → escribir fragmento → POST con selección vigente → conservar item completo → GET explícito con su consecutivo/plantilla/tipo. El flujo real entrante fue observado y comparado con SQL; el recorrido visual React sigue sin ejecutar. El éxito HTTP saliente y segundo contexto real permanecen pendientes.
+Seleccionar plantilla → escribir fragmento → POST con selección vigente → conservar item completo → GET explícito con su consecutivo/plantilla/tipo. El flujo real entrante fue observado y comparado con SQL; el recorrido visual React sigue sin ejecutar. El éxito HTTP saliente y su detalle ya están aprobados; permanece pendiente un segundo contexto real autorizado.
 
 Éxito **real sanitizado**, no datos de muestra inventados:
 
@@ -154,7 +154,7 @@ Seleccionar plantilla → escribir fragmento → POST con selección vigente →
 }
 ```
 
-Fallo **real sanitizado** de configuración saliente (HTTP 500):
+Fallo **real sanitizado** de configuración saliente (HTTP 500), capturado antes del ajuste autorizado; no describe el estado actual de la marca:
 
 ```json
 {
@@ -194,7 +194,7 @@ Ejemplo **ilustrativo** de éxito vacío, sin atribuir este requestId a una capt
 {"success":true,"message":"Consulta de radicados realizada.","data":{"items":[],"hasMore":false},"meta":{"Total":0,"Page":1,"PageSize":10,"Status":"ok","RequestId":"ejemplo-ilustrativo","ResponseVersion":"1.0","RetryAfterMs":null,"Metadata":null},"errors":[]}
 ```
 
-Las [muestras publicadas](Evidencias/muestras-http-sanitizadas.json) enlazan la captura privada mediante hash y explican qué campos fueron omitidos. El [reporte real](Evidencias/e2e-real-actual.json) conserva el conjunto ejecutado y sus límites.
+Las [muestras nuevas de éxito entrante/saliente](Evidencias/muestras-http-entrada-salida-sanitizadas.json) y las [capturas históricas](Evidencias/muestras-http-sanitizadas.json) enlazan sus fuentes privadas mediante hash. El [reporte real actual](Evidencias/e2e-real-entrada-salida.json) conserva el conjunto ejecutado y sus límites; el [reporte inicial](Evidencias/e2e-real-actual.json) permanece sin reescritura.
 
 ## 13. Tipos y helper frontend de referencia
 

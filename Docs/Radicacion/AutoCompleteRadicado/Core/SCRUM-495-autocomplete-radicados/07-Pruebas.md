@@ -1,48 +1,65 @@
 # Pruebas — SCRUM-495
 
-| Tipo de comprobación | Resultado registrado | Evidencia |
+| Comprobación | Resultado | Evidencia |
 |---|---|---|
-| HTTP Production, repositorio, composición DI y OpenAPI controlados | 67/67 aprobadas. | [pruebas-controladas.json](Evidencias/pruebas-controladas.json) |
-| Regresión focal resolver/selector/Consulta Previa/copia/acciones | 225/225 aprobadas en ejecución separada. | [Comandos, TRX y hashes](Evidencias/pruebas-controladas.json) |
-| E2E API real con MySQL local y login existente | 18 casos observados; resultado global parcial. | [e2e-real-actual.json](Evidencias/e2e-real-actual.json) |
-| Ausencia de escrituras | Snapshots iguales antes/después; host propio detenido y puerto cerrado. | [no-escrituras.json](Evidencias/no-escrituras.json) |
-| Medición SQL directa y EXPLAIN | Lecturas realizadas; existen escaneos/filesort/subconsultas dependientes. | [medicion-sql-local.json](Evidencias/medicion-sql-local.json), [plan de consulta](Evidencias/plan-coste-consulta.json) |
-| Validación documental local DOC | Se actualiza tras esta reubicación, separada de aceptación funcional. | [validacion-documental-local.json](Evidencias/validacion-documental-local.json) |
+| HTTP Production/repositorio/DI/OpenAPI controlados | 67/67 aprobadas; ejecución histórica sin cambios de fuentes C# posteriores. | [pruebas-controladas.json](Evidencias/pruebas-controladas.json) |
+| Regresión focal de contratos existentes | 225/225 aprobadas en corrida separada, con su propio alcance/TRX. | [Comandos y hashes](Evidencias/pruebas-controladas.json) |
+| E2E API real actual: entrada y salida | 30 casos aprobados con login real, MySQL local y oráculo SQL. Un contexto autorizado. | [e2e-real-entrada-salida.json](Evidencias/e2e-real-entrada-salida.json) |
+| Compatibilidad con detalle | GET actual recupera la misma identidad de entrada y de salida. | [compatibilidad-detalle-entrada-salida.json](Evidencias/compatibilidad-detalle-entrada-salida.json) |
+| Ausencia de escrituras durante la E2E | Snapshots completos iguales; host detenido y puerto cerrado. | [sin-escrituras-entrada-salida.json](Evidencias/sin-escrituras-entrada-salida.json) |
+| Ajuste administrativo previo autorizado | Una fila/columna: plantilla 69, marca 0→1; entrante y demás filas iguales. | [ajuste-autorizado-plantilla-69.json](Evidencias/ajuste-autorizado-plantilla-69.json) |
+| Aislamiento entre contextos reales | Pendiente: los perfiles disponibles representan el mismo contexto. | [aislamiento-contexto.json](Evidencias/aislamiento-contexto.json) |
+| Reconstrucción local y Swagger del host | Build completo aprobado; Swagger aprobado y host cerrado. Diagnóstico general con advertencias; entrega development verificada en siete repositorios. | [reconstruccion-swagger-20261119.json](Evidencias/reconstruccion-swagger-20261119.json) |
+| E2E inicial histórica | 18 casos, parcial por configuración saliente entonces incoherente y contexto faltante. Conservada sin modificar. | [e2e-real-actual.json](Evidencias/e2e-real-actual.json) |
 
-## Pruebas controladas
+## Pruebas controladas y regresión
 
-`SugerenciasRadicadosHttpProductionTests`, `SugerenciasRadicadosRepositoryTests` y `SugerenciasRadicadosComposicionTests` verifican serialización HTTP en Production con controller/servicio/DI reales y dependencias controladas. Cubren binding, tipos, rangos/null, selección/contexto, fecha civil, límite/hasMore, once códigos, causa conocida/desconocida/nula, liberación/log secundarios y sanitización con datos sensibles después de 4000 caracteres. Se generó OpenAPI y se resolvió DI; no fueron comprobaciones sólo textuales.
+`SugerenciasRadicadosHttpProductionTests`, `SugerenciasRadicadosRepositoryTests` y `SugerenciasRadicadosComposicionTests` verificaron serialización HTTP Production con controller/servicio/DI reales y dependencias controladas. Cubren binding/tipos/rangos/null, selección/contexto, fecha civil, página/hasMore, once códigos, causas conocidas/desconocidas/nulas, liberación/log secundario y sanitización con sensibles después de 4000 caracteres. Se generó OpenAPI y se resolvió DI. Repositorio comprueba SQL parametrizado, aislamiento, orden/límite+1, esquema, referencias, cancelación y ausencia de escrituras.
 
-Repositorio verifica SQL parametrizado, aislamiento tabla/plantilla, orden/límite, referencias cruzadas, esquema, cancelación y ausencia de llamadas de escritura. Las 225 regresiones corresponden a la corrida indicada por su TRX; no se atribuyen a DLL posteriores. Una ejecución anterior fallida de OpenAPI se conserva como histórica, sin presentarla como aprobada.
+Las 225 regresiones verifican resolución/selector/Consulta Previa/copia/acciones existentes. Se conservan los comandos efectivamente ejecutados, TRX, hashes y fuentes en [pruebas-controladas.json](Evidencias/pruebas-controladas.json); no se atribuye esa corrida a DLL posteriores sólo por compartir nombres. Esta configuración administrativa y la nueva E2E no modificaron las fuentes C# revisadas ni son una repetición de esos tests. El fallo anterior de anotaciones OpenAPI sigue siendo histórico, sin presentarlo como aprobado.
 
-Comandos de la ejecución registrada, con el `SatelliteRoot` local completo y los hashes de TRX/fuentes, en `pruebas-controladas.json`:
-
-```powershell
-dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=<raiz-local-del-grafo> -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger trx --results-directory .tmp/scrum495-pruebas-cierre
-```
-
-El marcador de raíz anterior explica cómo reproducir el comando; el comando efectivamente ejecutado está íntegro en la evidencia. Para regresiones se conserva allí también el filtro completo, `--no-build --no-restore` y el directorio de resultados correspondiente.
-
-## E2E real ejecutada
+## Ejecución real actual y oráculo
 
 ```powershell
 node Tools/e2e-agent/run-scrum495-autocomplete-real.cjs --live --current-test-db
 ```
 
-Se ejecutó después de verificar entrega development, con host Production propio, autenticación real, datos existentes y oráculo SQL independiente. No utiliza JWT sintético. Entrantes: búsqueda exacta y por fragmentos, límites 1/20 y hasMore, caracteres literales, resultado vacío, repetición, rechazo 409 de ambigüedad y GET de detalle sobre la misma identidad. Se observaron además 401/400/404 y error 500 de configuración saliente. Ver [entrantes](Evidencias/e2e-real-entrante.json), [compatibilidad de detalle](Evidencias/compatibilidad-detalle-real.json), [saliente](Evidencias/e2e-real-saliente.json) y [muestras HTTP sanitizadas](Evidencias/muestras-http-sanitizadas.json).
+Ejecutado tras entrega development verificada sobre los siete repositorios; host Production propio y autenticación real, sin JWT inventado ni mocks de producción. Se comparan items completos con un oráculo SQL independiente sobre la tabla documental y su índice. Se ejecutaron ambas direcciones: fragmentos exacto/inicio/medio/final, caracteres literales, vacío, límites 1/20 con hasMore, tres repeticiones y GET de detalle de la misma PK/plantilla/consecutivo. La ambigüedad histórica entrante devuelve 409 esperado, sin ocultar documentos. Se verificaron además 401, 400 de ID/tipo cruzado y 404 de plantilla ausente.
 
-El resultado global sigue siendo **parcial**. La plantilla saliente 69 tiene marca predeterminada 0: falta autorizar el [ajuste acotado](Plan-Ajuste-Saliente.md) y repetir el caso exitoso HTTP. Los tres perfiles locales disponibles corresponden a un solo contexto: falta un segundo contexto real autorizado para [aislamiento](Evidencias/aislamiento-contexto.json). No se modificaron configuración, documentos, relaciones ni consecutivos para forzar resultados. No hay E2E visual React ejecutada por este ticket.
+Entrantes: 13 casos. Salientes: 13 casos. Seguridad/validación adicional: 4 casos. Correlación de logs aprobada. Snapshots completos de documentos, índice, relaciones, configuración/consecutivos y auto-increments coinciden antes/después de la E2E. Host propio detenido y puerto cerrado.
 
-## Coste y alcance de las medidas
+El ajuste administrativo autorizado ocurrió **antes** del snapshot inicial de esta E2E: cambió sólo `util_default_radicado` de 0 a 1 en la plantilla 69 mediante transacción, una fila afectada, sin cambios en la entrante 67 ni en las otras filas de configuración. La API y el runner siguen siendo de lectura; el [diario separado](Evidencias/ajuste-autorizado-plantilla-69.json) evita atribuir ese cambio a la búsqueda. La [trazabilidad](Evidencias/ajuste-saliente-trazabilidad.json) conserva autorización, fuentes ejecutadas y hashes.
 
-Datos locales: 948 entradas y 436 salidas; cuatro consecutivos entrantes duplicados y tres duplicidades del índice. Búsquedas HTTP entrantes entre 17 y 210 ms; detalle 118 ms. SQL directo, cuatro lecturas por plantilla: entrada entre 0,20 y 22,62 ms; salida entre 0,35 y 4,52 ms. El cronómetro SQL incluye ejecución/lectura y excluye arranque de PowerShell. El tiempo de los helpers originales no es latencia pura del query.
+## Alcance y pendiente de aceptación
 
-EXPLAIN usa SQL capturado del repositorio/motor y reproducido en el MySQL local; la equivalencia de mayúsculas/minúsculas de tablas corresponde a ese entorno. No se ejecutó DDL. Esta medida no sustituye el éxito HTTP saliente ni demuestra capacidad a volumen de producción.
+El runner actual está aprobado para entrada/salida en **un contexto real**. La aceptación global de SCRUM-495 permanece **parcial**, porque falta otro contexto autenticado autorizado para comprobar aislamiento entre usuarios/alias. No se inventaron credenciales, JWT o permisos. El recorrido visual React no se ejecutó y corresponde a su integración independiente.
 
-## Evidencia y conservación
+La [matriz actualizada](Evidencias/matriz-aceptacion-actualizada.json) mantiene ese pendiente. Se completan las tareas de búsqueda saliente y compatibilidad de ambos detalles; no se cierran publicación, merge, archivo ni Jira por el resultado de un único contexto.
 
-Los reportes publicados conservan fuentes, commits y hashes de sus ejecuciones. Las respuestas originales privadas permanecen bajo `.tmp/scrum495-real-1795010230097/http-private.json`; no se publican nombres, asuntos ni credenciales. Los inventarios y la validación DOC sólo comprueban consistencia estructural/documental, no fidelidad funcional completa.
+## Coste y límites
 
-La [reubicación documental](Evidencias/reubicacion-documental.json) conserva las evidencias ejecutadas byte a byte, con las rutas que tenían al generarse. El runner se actualiza únicamente para escribir futuras evidencias en esta carpeta; esta corrección no se atribuye como nueva E2E ni cambia la fecha/huella del runner ejecutado previamente. El recibo de entrega development es histórico y no se renueva por mover documentación.
+La corrida actual incluye EXPLAIN en ambas direcciones: ver `cost` del [reporte real](Evidencias/e2e-real-entrada-salida.json). El cronómetro de esos helpers incluye arranque de PowerShell; no es latencia pura de query. Los escaneos/filesort y subconsultas dependientes impiden inferir bajo coste por LIMIT. La [medición SQL directa histórica](Evidencias/medicion-sql-local.json) excluye ese arranque y conserva sus cuatro lecturas por plantilla, volumen y fechas. No se ejecutó DDL ni se promete escalabilidad de producción u otros proveedores.
 
-La [matriz de aceptación](Evidencias/matriz-aceptacion.json) y el [plan E2E](Plan-E2E.md) mantienen separados los casos aprobados y los pendientes. La reubicación no ejecuta CI ni workflows.
+## Evidencia y reproducción
+
+Las [muestras actuales sanitizadas](Evidencias/muestras-http-entrada-salida-sanitizadas.json) muestran éxitos de ambas direcciones, preservando estructura/casing y omitiendo consecutivo/contenido. Las respuestas completas nuevas están privadas en `.tmp/scrum495-real-1795040802993/http-private.json`; la evidencia inicial permanece en `.tmp/scrum495-real-1795010230097/`. Sus hashes no se reescriben como ejecuciones recientes.
+
+La [revisión documental posterior al ajuste](Evidencias/validacion-documental-saliente.json) registra el nuevo contraste estructural. Los reportes DOC anteriores se conservan sin reemplazar sus huellas. DOC no certifica por sí sola fidelidad funcional ni los casos de contexto pendientes. No se ejecutaron CI ni workflows por esta validación local.
+
+## Continuación local del 19 de noviembre de 2026
+
+Se repitieron las 67 pruebas focales con compilación del conjunto aislado: 67 aprobadas, cero fallos y cero omisiones. La verificación LEG pasó sin hallazgos; se contrastaron los 24 hashes de código/prueba/resultado ERR y se conservaron las 38 evidencias históricas de reubicación. La nueva validación DOC sin caché y sus comandos se registran en [la evidencia de continuidad](Evidencias/continuidad-20261119.json), separada de las corridas anteriores.
+
+La lectura actual de configuración confirma ambas plantillas 67/69 activas y con marca operativa. El inventario vuelve a observar tres perfiles con un único cuerpo de autenticación y sujeto; no se ejecutó otra E2E real ni se completó BE-02. Se corrigieron el estado inicial de [Plan-E2E](Plan-E2E.md) y la fila BE-17 de la matriz para enlazar la corrida real de entrada/salida ya registrada. BE-17 conserva la distinción entre tabla compartida controlada y tablas reales; la aceptación global sigue parcial.
+
+Posteriormente se ejecutó la reconstrucción nativa del workspace primario: build de la solución completa aprobado, sin errores y usando los assets de dependencias existentes. El diagnóstico general terminó con advertencias de higiene/guard/doctor, registradas por separado. Swagger se validó en el host real con SCRUM-495 explícito, reutilizando ese diagnóstico; el host se cerró y se comprobó el puerto libre. La entrega development volvió a verificarse, con los mismos commits y huellas de fuentes en los siete repositorios antes y después. Ver [resultado y comandos](Evidencias/reconstruccion-swagger-20261119.json) y [validación documental posterior](Evidencias/documentacion-reconstruccion-20261119.json).
+
+Se registraron por el comando nativo `dotnet_build/full_reconstruct` y `api_run/swagger_validate` para el HEAD coordinador revisado; el estado de orquestación ya reconoce la evidencia requerida. Esto acredita reconstrucción local de desarrollo y arranque/lectura de Swagger, sin sustituir CI ni entrega final sobre ramas integradas. El inventario ampliado revisó `config.local.json` y `config.scrum402.local.json`: seis perfiles configurados, todos de la misma cuenta/empresa/módulo. BE-02 y las tareas 8.5/8.8 siguen pendientes; no se ejecutó otra E2E real ni se confirmó la revisión global o el cierre del flujo.
+
+## Runner de cambio de usuario o contexto: tarea 8.5
+
+Se construyó `Tools/e2e-agent/run-scrum495-contextos-real.cjs`, con escenario compartido en `src/scrum495CambioContexto.js` y dos archivos de pruebas controladas. Ejecuta A→B→consulta de A bajo B→A y una consulta final sin bearer; compara con oráculo SQL, correlaciona el actor de cada evento, verifica snapshots y cierra el host propio. Conserva la habilitación existente: permite misma empresa, alias y documentos entre usuarios cuando corresponden. La precisión sustituye la interpretación previa de que era obligatoria otra empresa.
+
+Las 18 pruebas nuevas del runner y 6 regresiones del cargador de perfiles se acreditan separadas de las 67 pruebas .NET y de las E2E históricas. El preflight con los perfiles disponibles queda pendiente por equivalencia, sin login ni HTTP. La consulta real de lectura del oráculo verifica candidatos entrante/saliente y snapshots; no representa el recorrido HTTP real de 8.5. Ver [construcción y resultados](Evidencias/construccion-e2e-8.5.json) y [guía reproducible](E2E-8.5-Cambio-Contexto.md).
+
+La tarea 8.5 sigue sin marcar hasta ejecutar el recorrido live con dos perfiles autorizados que cambien realmente usuario o contexto. Antes de ejecutarlo se requiere checkpoint y entrega development vigentes para los nuevos archivos de tooling; el runner comprueba ese recibo. Las evidencias de build/Swagger anteriores conservan sus bytes y fechas, sin afirmar que incluyen el tooling nuevo.

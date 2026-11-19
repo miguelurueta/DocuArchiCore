@@ -1,0 +1,33 @@
+{
+  "issueKey": "SCRUM-495",
+  "scope": "oracle_real_read_only_without_http_or_login",
+  "startedAtUtc": "2026-11-19T13:48:48.830Z",
+  "realLogins": 0,
+  "liveHttpExecuted": false,
+  "databaseWritesExecuted": 0,
+  "cases": [
+    {
+      "tipo": "entrante",
+      "httpExpected": 200,
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "tipo": "saliente",
+      "httpExpected": 200,
+      "items": 1,
+      "hasMore": false
+    }
+  ],
+  "phase": "snapshot",
+  "snapshot": {
+    "beforeSha256": "3592b6f1da96cceb7867d30d6bf086aa5ba0a60d1a972744c4a8e9bacfe5014b",
+    "afterSha256": "3592b6f1da96cceb7867d30d6bf086aa5ba0a60d1a972744c4a8e9bacfe5014b",
+    "unchanged": true,
+    "queryCount": 9,
+    "scope": "Tablas documentales activas, índice, relaciones, consecutivos, catálogo y auto-increments; login fuera de esta acreditación de escritura documental."
+  },
+  "status": "passed",
+  "finishedAtUtc": "2026-11-19T13:51:05.139Z",
+  "runnerSha256": "f5094fe8d24f5b32737d91e3872c872a1c6ec82471dbe1ab76681255fd3111f1"
+}

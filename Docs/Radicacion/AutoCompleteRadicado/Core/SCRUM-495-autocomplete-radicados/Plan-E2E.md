@@ -1,6 +1,6 @@
 # Plan de aceptación — SCRUM-495
 
-Estado: no ejecutado. La inspección de fuentes y la validación OpenSpec son planificación, no E2E.
+Estado: ejecución real de entrada/salida aprobada en un contexto, con 30 casos registrados en [el reporte posterior al ajuste autorizado](Evidencias/e2e-real-entrada-salida.json). La aceptación global sigue parcial por falta del segundo contexto real autorizado para BE-02; la inspección de fuentes y la validación OpenSpec se acreditan por separado.
 
 Frontera real: login vigente → API completa del nuevo endpoint → servicio/repository/resolver compartido → MySQL local existente. Usar host propio en puerto libre y cerrarlo al finalizar; no reemplazar servicios/BD por dobles en la evidencia etiquetada real. Credenciales y tokens permanecen locales; publicar sólo capturas sanitizadas y hashes/commits/comandos reproducibles sin secretos. No arrancar Docker ni editar React.
 
@@ -9,7 +9,7 @@ Primero inventariar runners `Tools/e2e-agent/run-scrum492-consulta-previa-real.c
 | Prueba de exploración | Verificación | Frontera y evidencia exigida |
 |---|---|---|
 | BE-01 | Usuario con habilitación equivalente a Consulta Previa | HTTP autenticado real; sin política nueva |
-| BE-02 | Contextos distintos no comparten fuente | Dos contextos autorizados reales; controlado sólo suplementario |
+| BE-02 | Cambio de usuario o contexto sin reutilizar la sesión anterior | Login real A→B→A, fuente/oráculo y actor correlacionado; misma empresa, alias y documentos permitidos según la habilitación existente. Ver [runner de 8.5](E2E-8.5-Cambio-Contexto.md). Controlado sólo suplementario. |
 | BE-03 | Texto vacío/espacios/1 y máximo 60 | HTTP real y binding Production controlado |
 | BE-04 | Límites 1/20, rechazo 0/21/null/fracción | HTTP y comparación de cantidad con oráculo |
 | BE-05 | Coincide inicio/medio/final | Datos reales cuando existan y casos controlados identificados |
@@ -32,3 +32,7 @@ Errores: causas conocidas/desconocidas y resultado fallido sin excepción, secun
 Rendimiento: medir EXPLAIN y tiempos repetidos de contiene de dos caracteres con cardinalidad/índices/proveedor y volumen representativos; documentar criterio y resultado observado antes de aceptar. LIMIT sólo acota salida. No agregar índices/DDL por este plan ni afirmar soporte ejecutado sobre proveedores no probados.
 
 Cada resultado indica `real_api_database`, `controlled_http`, `consumer_contract` o `visual_browser`, estado, caso, comando, hashes/HEAD, alcance y motivo de omisión. Una muestra real no cubre por sí sola todos los escenarios controlados; un caso controlado no se presenta como real. La E2E visual React está fuera de implementación; si el puente no está integrado, registrar su pendiente externo sin afirmar PASS de navegador. Cualquier requisito obligatorio sin evidencia o con datos faltantes permanece pendiente hasta resolución explícita.
+
+## Resultado actual después del ajuste autorizado
+
+Se ejecutaron 30 casos reales de entrada/salida en un contexto, aprobados con SQL independiente, ambos detalles, límites/hasMore, literales, errores y snapshots sin escrituras. La plantilla entrante conserva todos sus campos y la saliente cambió sólo la marca autorizada. Ver [reporte](Evidencias/e2e-real-entrada-salida.json) y [matriz actual](Evidencias/matriz-aceptacion-actualizada.json). El aislamiento con segundo contexto real sigue pendiente; no se convierte el resultado del runner en aceptación global completa.

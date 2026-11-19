@@ -48,3 +48,7 @@ El modelo interno agrega cardinalidades documental/de índice y referencias conc
 | DocuArchiCore | f55e22447a5474e75bec2b92ca95b000b9aed274 |
 
 Son commits del conjunto ejecutado antes de esta reorganización documental. Los hashes por fuente, prueba y TRX están en [pruebas-controladas.json](Evidencias/pruebas-controladas.json); los de los archivos trasladados se conservan en [reubicacion-documental.json](Evidencias/reubicacion-documental.json). Las rutas históricas se resuelven mediante ese mapa y no implican nueva ejecución. La revisión arquitectónica global permanece pendiente de completar la cobertura real.
+
+## Configuración y ejecución actuales
+
+El checkpoint coordinador e4936f6 incorpora la organización documental y prompts FE actualizados, sin cambios de fuentes C# del conjunto revisado. Con autorización posterior del usuario, la marca de plantilla 69 pasó de 0 a 1 y la de 67 permaneció 1; [diario](Evidencias/ajuste-autorizado-plantilla-69.json). El [reporte nuevo de entrada/salida](Evidencias/e2e-real-entrada-salida.json) identifica los siete SHA/huellas del conjunto realmente ejecutado, con ambos detalles y oráculo SQL, sin reemplazar las evidencias del inventario inicial.

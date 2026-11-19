@@ -10,15 +10,19 @@ Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organi
 | [04 — Funciones](04-Funciones.md) | Inventario Roslyn completo con firmas, parámetros, retornos y atributos. |
 | [05 — Contratos API](05-Contratos-Api.md) | HTTP, autenticación, request, respuesta, errores y ejemplos. |
 | [06 — Documento técnico frontend](06-Documento-Tecnico-Frontend.md) | Integración y capturas reales sanitizadas; implementación React separada. |
-| [07 — Pruebas](07-Pruebas.md) | 67 pruebas controladas, 225 regresiones y 18 casos reales con resultado parcial. |
+| [07 — Pruebas](07-Pruebas.md) | 67 pruebas controladas, 225 regresiones y 30 casos reales de entrada/salida aprobados; aislamiento entre contextos pendiente. |
 | [08 — Observabilidad](08-Observabilidad.md) | Correlación, diagnóstico seguro, logs y límites operativos. |
-| [09 — Riesgos y compatibilidad](09-Riesgos-Y-Compatibilidad.md) | Configuración saliente, segundo contexto y rendimiento pendiente. |
+| [09 — Riesgos y compatibilidad](09-Riesgos-Y-Compatibilidad.md) | Aislamiento entre contextos, coste y límites; configuración saliente corregida con autorización. |
 | [10 — Inventario técnico](10-Inventario-Tecnico.md) | Mapa de fuentes, modelos, campos y conjunto revisado. |
 
 Diagramas independientes: [casos de uso](Diagramas/01-Casos-De-Uso.md), [secuencia](Diagramas/02-Secuencia.md), [estados](Diagramas/03-Estados.md) y [clases](Diagramas/04-Clases.md).
 
 Antecedentes: [componente SCRUM-55](../../SCRUM-55-Diagramas.md), [prompt BE-05](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md) y [resolver compartido SCRUM-491](../../../../Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Traspaso-BE02-BE05.md). SCRUM-496 aporta la selección operativa; SCRUM-492/493/494 son antecedentes de compatibilidad, con documentación y evidencias propias. Este ticket no modifica React.
 
-Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md), [traspaso de implementación](Traspaso-Implementacion.md), [convención de nombres](Convencion-Nombres.md), [plan E2E](Plan-E2E.md) y [ajuste saliente pendiente de autorización](Plan-Ajuste-Saliente.md).
+Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md), [traspaso de implementación](Traspaso-Implementacion.md), [convención de nombres](Convencion-Nombres.md), [plan E2E](Plan-E2E.md) y [ajuste saliente autorizado y ejecutado](Plan-Ajuste-Saliente.md).
 
 La evidencia histórica se conserva con sus hashes y rutas originales. La [trazabilidad de reubicación](Evidencias/reubicacion-documental.json) permite resolver esas rutas; no convierte ejecuciones anteriores en pruebas nuevas. La consistencia documental local se informa separada de la aceptación funcional.
+
+La [preparación local de publicación](Preparacion-Publicacion.md) contiene los seis borradores de PR, commits y dependencias revisados. Conserva pendientes la aceptación de aislamiento y la revisión global; no publica los textos ni completa las tareas terminales.
+
+El [E2E de 8.5](E2E-8.5-Cambio-Contexto.md) incorpora el runner A→B→A, configuración y comandos. Permite la misma empresa/fuente y documentos compartidos según la habilitación existente. Su construcción y pruebas controladas se distinguen de la ejecución real pendiente.

@@ -62,6 +62,8 @@ HTTP serializado Production cubre binding, todos los errores, causas conocidas/d
 
 ### D-12 — E2E real y coste antes de aceptar
 
+Precisación de BE-02 para la tarea 8.5: la exploración pide cambiar de usuario o contexto autenticado y comprobar la fuente correcta sin reutilizar datos de otra sesión. No exige otra empresa ni datos distintos para usuarios con igual habilitación. El runner propio ejecuta A→B→consulta de A bajo B→A, contrasta cada respuesta con SQL de su fuente y verifica el actor de los eventos correlacionados. Mantiene la misma habilitación de Consulta Previa, sin filtros de propietario nuevos. Perfiles equivalentes no acreditan un cambio real; renovar únicamente el token del mismo contexto tampoco completa el caso.
+
 Inventariar runners Tools/e2e-agent y ejecutar recorrido nuevo login real→API completa→MySQL local con oráculo SQL independiente de implementación. Primero buscar candidatos existentes entrante/saliente; no heredar fixtures ni autorizaciones de SCRUM-494. Falta de datos no equivale a PASS: documentar hueco y requerir autorización delimitada para cualquier seed. Separar evidencia controlada, E2E real API/BD y eventual E2E visual; React sólo inspección sin cambios. Repetir lecturas y contrastar documentos/relaciones/contadores sin DML/DDL. Medir EXPLAIN/tiempos de contiene dos caracteres con datos representativos; LIMIT no demuestra coste bajo. No DDL ni índices especulativos.
 
 ### D-13 — Nombres de dominio y revisión semántica

@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "repositories": [
+    {
+      "name": "MiApp.DTOs",
+      "baseSha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "head": "44f0159f6723423bf70623ed9801f6e27c9d670e"
+    },
+    {
+      "name": "MiApp.Models",
+      "baseSha": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+      "head": "0ff181c3a6360acc6619f813514fcd38803d1470"
+    },
+    {
+      "name": "MiApp.Repository",
+      "baseSha": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+      "head": "f269a239da51ebbe8afa57e8e7b7f983cf513884"
+    },
+    {
+      "name": "MiApp.Services",
+      "baseSha": "611480a0606506c9b33188ed65490e3d095a5611",
+      "head": "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "baseSha": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+      "head": "393927cf4625c7b3fdf14ebe5910a6f89ff706c0"
+    }
+  ],
+  "members": [
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.BusquedaRadicadosRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+      "sourceHash": "3d08151e9b572205f1ff7e92e8e49d882bb2c77be6f1d314d37db205f87be73a",
+      "nombre": "BusquedaRadicadosRepository",
+      "line": 19
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+      "sourceHash": "70a7ae19d6a8e8cadc5f2ae0302dcda49d623f535d2168ed95f458122578c86e",
+      "nombre": "ConsultarCoincidenciasRadicadosAsync",
+      "line": 28
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.DelimitarTablaRadicados`0(:string,:string)",
+      "sourceHash": "63ea5a644dd2f0a84b8a13e9dce484eca1ccfcb241c5daeffb50cbe2d21f4fe2",
+      "nombre": "DelimitarTablaRadicados",
+      "line": 114
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConstruirPatronLiteralConsecutivo`0(:string)",
+      "sourceHash": "654a9f8aa4ad6cb81d6e6de7f6284dd65d6ab2e2d3d0531da067019b99912e1a",
+      "nombre": "ConstruirPatronLiteralConsecutivo",
+      "line": 120
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarLoteDocumentalAsync`1(:QueryOptions,:IDbConnection,:DatabaseOperationDiagnostics,:CancellationToken)",
+      "sourceHash": "862cbf38fe768858ffa303c2845f1feb0c381b0673accd984f0df590af9830f0",
+      "nombre": "ConsultarLoteDocumentalAsync",
+      "line": 130
+    },
+    {
+      "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/IBusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.IBusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+      "sourceHash": "1ddbee4b9da37d22ab9ee9ad027674e727125b9caee07aca6c6786b3915ee69f",
+      "nombre": "ConsultarCoincidenciasRadicadosAsync",
+      "line": 14
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BusquedaRadicadosService.ctor(:IResolucionDocumentoRadicacionService,:IBusquedaRadicadosRepository,:ErroresSugerenciasRadicados,:ILogger<BusquedaRadicadosService>)",
+      "sourceHash": "4df3b41cd9a150f25f32e861edc7ef2dc10196ff674e80507cbcebe98e685820",
+      "nombre": "BusquedaRadicadosService",
+      "line": 30
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+      "sourceHash": "30774d01503f3e9c0bb0c6e923d28ba80c8586f5338e6f1e9b613a2b9f2bebf6",
+      "nombre": "BuscarSugerenciasRadicadosAsync",
+      "line": 41
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.ValidarSolicitudSugerenciasRadicados`0(:SolicitudSugerenciasRadicadosDto?)",
+      "sourceHash": "0b34a99d040b509c05f847f6d980efa0d4c1844bf4b300ad64649d04faa96822",
+      "nombre": "ValidarSolicitudSugerenciasRadicados",
+      "line": 126
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.NormalizarContextoDocumental`0(:string?)",
+      "sourceHash": "720cc7739a6ae50fa0f017560508c61febc0a26bf795de2341d53152262f1400",
+      "nombre": "NormalizarContextoDocumental",
+      "line": 139
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.CatalogoErroresSugerenciasRadicados.ConsultarDescriptorErrorSugerencias`0(:string)",
+      "sourceHash": "a41d3a56f6d554fc2ba20cdf27be1ec2511e569d0852fa73b126b9c31e4ff6ee",
+      "nombre": "ConsultarDescriptorErrorSugerencias",
+      "line": 11
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ErroresSugerenciasRadicados.ctor(:ILogger<ErroresSugerenciasRadicados>)",
+      "sourceHash": "a4258c9c6fb1813530c34da9082a500bb9b550a1b1660619ac6cf52f52dcbb84",
+      "nombre": "ErroresSugerenciasRadicados",
+      "line": 21
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.CrearErrorSugerenciasRadicados`0(:string,:string?,:DatabaseOperationDiagnostics?,:string?,:int?,:long)",
+      "sourceHash": "bb1a9a2a0b67ef40ad7ad1e9b542d76169185cd38ae088ec205a6ea14fc7048f",
+      "nombre": "CrearErrorSugerenciasRadicados",
+      "line": 31
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ProyectarCausaTecnicaSugerencias`0(:Exception?)",
+      "sourceHash": "34987fdef84af6af8cdab4f6e9f8fe317d87eef76f98ab12194db5fc2c7ce8bb",
+      "nombre": "ProyectarCausaTecnicaSugerencias",
+      "line": 83
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ConsultarEstadoHttpSugerencias`0(:AppResponses<ResultadoSugerenciasRadicadosDto>)",
+      "sourceHash": "8ad9355b2a57b77815aa177f8b2b4c14156463f214728c7961c3d4d1e46e6a7b",
+      "nombre": "ConsultarEstadoHttpSugerencias",
+      "line": 105
+    },
+    {
+      "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/IBusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.IBusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+      "sourceHash": "1b567595eee8b9453bb225a566fdef24157a85147c2f84d8da18beb08de4d142",
+      "nombre": "BuscarSugerenciasRadicadosAsync",
+      "line": 15
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.SugerenciasRadicadosController.ctor(:IBusquedaRadicadosService,:IClaimValidationService,:ErroresSugerenciasRadicados)",
+      "sourceHash": "7c9fdc601276d307805c8c5879d4fb3066548ded8c75e08825e92d51c7329fb8",
+      "nombre": "SugerenciasRadicadosController",
+      "line": 25
+    },
+    {
+      "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.ConsultarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:CancellationToken)",
+      "sourceHash": "8c7e76b654cf9bd20ead0b5cded5d1293b6d04d6c024ea933e007c2ff5b3e013",
+      "nombre": "ConsultarSugerenciasRadicadosAsync",
+      "line": 32
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.BusquedaRadicadosServiceCollectionExtensions.AddBusquedaRadicados`0(this:IServiceCollection,:IConfiguration)",
+      "sourceHash": "b1327f355e21c320822fca4d0157c1d8341c2104f93ba0f8112aa815d80c6382",
+      "nombre": "AddBusquedaRadicados",
+      "line": 13
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.ValidacionSolicitudSugerenciasRadicadosAttribute.ctor()",
+      "sourceHash": "bd8c5d87c1f44fa458f6b8a742bc9d0bdabf79fdd41150dcffee1be1d51bff49",
+      "nombre": "ValidacionSolicitudSugerenciasRadicadosAttribute",
+      "line": 11
+    },
+    {
+      "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.OnActionExecuting`0(:ActionExecutingContext)",
+      "sourceHash": "592f3f7ccabf3fda1f05df605f84f88bdb013bca55b214984eafa3d6736d747d",
+      "nombre": "OnActionExecuting",
+      "line": 15
+    }
+  ],
+  "exclusions": [],
+  "findings": []
+}

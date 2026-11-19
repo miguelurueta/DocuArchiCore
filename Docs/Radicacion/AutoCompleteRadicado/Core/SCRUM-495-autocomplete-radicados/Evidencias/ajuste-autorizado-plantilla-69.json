@@ -1,0 +1,47 @@
+{
+    "issueKey":  "SCRUM-495",
+    "recordedAtUtc":  "2026-11-18T22:25:53.4176257Z",
+    "scope":  "authorized_local_template_69_default_flag_only",
+    "authorizedBy":  "Usuario: autorizado",
+    "status":  "passed",
+    "committed":  true,
+    "rowsAffected":  1,
+    "documentWritesExecuted":  0,
+    "incomingUnchanged":  true,
+    "otherTemplateRowsUnchanged":  true,
+    "before":  {
+                   "outgoing":  {
+                                    "idPlantilla":  69,
+                                    "direction":  "RADICACION SALIENTE",
+                                    "table":  "RAD_GESTIONSALIENTE",
+                                    "active":  1,
+                                    "defaultFlag":  0,
+                                    "rowSha256":  "748b04c2d8b1082b63722695daba1843e7d838de870d76ff995307a3c6d4a9bf"
+                                },
+                   "incoming":  {
+                                    "idPlantilla":  67,
+                                    "active":  1,
+                                    "defaultFlag":  1,
+                                    "rowSha256":  "176946e34fcb41515a42b3b3e465a90245cb54550ec245860b18ffbae87e4577"
+                                },
+                   "otherTemplatesSha256":  "54c8e179710084ee49c763385c0ab7a59cb366a203af836286f47923aa27c76b"
+               },
+    "after":  {
+                  "outgoing":  {
+                                   "idPlantilla":  69,
+                                   "active":  1,
+                                   "defaultFlag":  1,
+                                   "rowSha256":  "1c2941a32766b5035eafcf7e6e2e55305a4edaa9a2a74ed9bb00214c2469ae66"
+                               },
+                  "incoming":  {
+                                   "idPlantilla":  67,
+                                   "active":  1,
+                                   "defaultFlag":  1,
+                                   "rowSha256":  "176946e34fcb41515a42b3b3e465a90245cb54550ec245860b18ffbae87e4577"
+                               }
+              },
+    "changedColumns":  [
+                           "util_default_radicado"
+                       ],
+    "finishedAtUtc":  "2026-11-18T22:26:04.1510881Z"
+}

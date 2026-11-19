@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-11-19T12:59:43Z",
+    "updatedAtUtc":  "2026-11-19T12:59:43Z",
+    "issueKey":  "SCRUM-495",
+    "changeName":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+    "commitSha":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+    "source":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/reconstruccion-swagger-20261119.json",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/continuidad-20261119.json",
+                       "generatedAtUtc":  "2026-11-19T12:32:29Z",
+                       "commitSha":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/reconstruccion-swagger-20261119.json",
+                       "generatedAtUtc":  "2026-11-19T12:59:42Z",
+                       "commitSha":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/reconstruccion-swagger-20261119.json",
+                       "generatedAtUtc":  "2026-11-19T12:59:43Z",
+                       "commitSha":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb"
+                   }
+               ]
+}

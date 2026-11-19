@@ -108,12 +108,12 @@ La única plantilla activa de la dirección debe ser también la predeterminada 
 
 | Caso | Criterio | Comprobación y límite |
 |---|---|---|
-| UC-01 | 200, ocho campos, orden estable, límite/hasMore, null legítimo y cero escrituras. | Controladas aprobadas y flujo entrante real; éxito saliente pendiente. |
-| UC-02 | 400 de campo/contexto, 404 inexistente y 500 de configuración sin cambiar selección. | HTTP controlado y errores reales; saliente local reproduce marca incoherente. |
+| UC-01 | 200, ocho campos, orden estable, límite/hasMore, null legítimo y cero escrituras. | Controladas y flujos reales entrante/saliente aprobados; ver evidencia de ambas direcciones. |
+| UC-02 | 400 de campo/contexto, 404 inexistente y 500 de configuración sin cambiar selección. | HTTP controlado y errores reales; el rechazo saliente por marca incoherente quedó registrado antes del ajuste autorizado. |
 | UC-03 | 409 sin identidad parcial; causa conocida/desconocida y 503 sólo acreditado; sanitización Production. | Controladas aprobadas; ambigüedad real y correlación comprobadas. |
 | UC-04 | Seguridad existente, cancelación y liberación sin mutaciones; separación por contexto. | Controladas y snapshots reales aprobados; segundo contexto real pendiente. |
 
-Los identificadores de decisiones/requisitos y tareas se conservan en OpenSpec; la [matriz de aceptación](Evidencias/matriz-aceptacion.json) registra cobertura por evidencia sin convertir pendientes en aprobados.
+Los identificadores de decisiones/requisitos y tareas se conservan en OpenSpec; la [matriz de aceptación actualizada](Evidencias/matriz-aceptacion-actualizada.json) registra cobertura por evidencia sin convertir pendientes en aprobados.
 
 ## Dependencias, restricciones y exclusiones
 

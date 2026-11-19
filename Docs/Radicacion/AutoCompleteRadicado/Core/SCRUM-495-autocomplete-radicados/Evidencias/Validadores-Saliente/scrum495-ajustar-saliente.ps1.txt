@@ -1,0 +1,66 @@
+param([Parameter(Mandatory=$true)][string]$ReportPath,[switch]$AutorizarPlantilla69)
+$ErrorActionPreference='Stop'
+$connection=$null;$transaction=$null;$phase='preflight';$reason='UNEXPECTED_FAILURE'
+$report=[ordered]@{issueKey='SCRUM-495';recordedAtUtc=[DateTime]::UtcNow.ToString('o');scope='authorized_local_template_69_default_flag_only';authorizedBy='Usuario: autorizado';status='pending';committed=$false;rowsAffected=0;documentWritesExecuted=0;incomingUnchanged=$false;otherTemplateRowsUnchanged=$false}
+$encoding=New-Object Text.UTF8Encoding($false)
+function Guardar-Reporte {$serialized=$report | ConvertTo-Json -Depth 25;[IO.File]::WriteAllText($ReportPath,$serialized,$encoding)}
+function Exigir([bool]$Condition,[string]$Code){if(-not $Condition){$script:reason=$Code;throw $Code}}
+function Leer-Filas([string]$Sql,[hashtable]$Parameters=@{}){
+ $command=$connection.CreateCommand();$command.CommandText=$Sql;$command.CommandTimeout=60
+ if($null -ne $transaction){$command.Transaction=$transaction}
+ foreach($key in $Parameters.Keys){[void]$command.Parameters.AddWithValue('@'+$key,$Parameters[$key])}
+ $reader=$null
+ try{$reader=$command.ExecuteReader();$rows=New-Object 'Collections.Generic.List[object]'
+  while($reader.Read()){$row=[ordered]@{};for($i=0;$i -lt $reader.FieldCount;$i++){$row[$reader.GetName($i)]=if($reader.IsDBNull($i)){$null}else{$reader.GetValue($i)}};$rows.Add([pscustomobject]$row)}
+  return ,($rows.ToArray())
+ }finally{if($null -ne $reader){$reader.Dispose()};$command.Dispose()}
+}
+function Hash-Objeto($Value){$json=ConvertTo-Json -InputObject $Value -Depth 50 -Compress;$algorithm=[Security.Cryptography.SHA256]::Create();try{return ([BitConverter]::ToString($algorithm.ComputeHash([Text.Encoding]::UTF8.GetBytes($json)))).Replace('-','').ToLowerInvariant()}finally{$algorithm.Dispose()}}
+try{
+ Exigir $AutorizarPlantilla69.IsPresent 'EXPLICIT_AUTHORIZATION_REQUIRED'
+ Exigir (-not (Test-Path -LiteralPath $ReportPath)) 'EXISTING_REPORT_MUST_NOT_BE_OVERWRITTEN'
+ $dll=Join-Path $env:USERPROFILE '.nuget/packages/mysql.data/6.9.12/lib/net45/MySql.Data.dll'
+ [void][Reflection.Assembly]::LoadFrom($dll)
+ $builder=New-Object MySql.Data.MySqlClient.MySqlConnectionStringBuilder($env:SCRUM495_MYSQL_CONNECTION_STRING)
+ Exigir (@('localhost','127.0.0.1') -contains $builder.Server.ToLowerInvariant()) 'LOCAL_DATABASE_REQUIRED'
+ Exigir (-not [string]::IsNullOrWhiteSpace($builder.Database)) 'DATABASE_REQUIRED'
+ $connection=New-Object MySql.Data.MySqlClient.MySqlConnection($builder.ConnectionString);$connection.Open()
+ $engine=Leer-Filas 'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=@table' @{table='system_plantilla_radicado'}
+ Exigir ($engine.Count -eq 1 -and [string]$engine[0].ENGINE -eq 'InnoDB') 'TRANSACTIONAL_TABLE_REQUIRED'
+ $triggers=Leer-Filas "SELECT COUNT(*) AS TriggerCount FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND EVENT_OBJECT_TABLE=@table AND EVENT_MANIPULATION='UPDATE'" @{table='system_plantilla_radicado'}
+ Exigir ([int]$triggers[0].TriggerCount -eq 0) 'UPDATE_TRIGGERS_REQUIRE_REVIEW'
+ $phase='lock_and_validate';$transaction=$connection.BeginTransaction([Data.IsolationLevel]::Serializable)
+ $before=Leer-Filas 'SELECT * FROM system_plantilla_radicado ORDER BY id_Plantilla FOR UPDATE'
+ $outgoing=@($before | Where-Object {$_.Estado_Plantilla -eq 1 -and ([string]$_.Tipo_Plantilla).Trim().ToUpperInvariant() -eq 'RADICACION SALIENTE'})
+ $incoming=@($before | Where-Object {$_.Estado_Plantilla -eq 1 -and ([string]$_.Tipo_Plantilla).Trim().ToUpperInvariant() -eq 'RADICACION ENTRANTE'})
+ Exigir ($outgoing.Count -eq 1 -and [int]$outgoing[0].id_Plantilla -eq 69) 'OUTGOING_SELECTION_CHANGED'
+ Exigir ([int]$outgoing[0].util_default_radicado -eq 0) 'OUTGOING_FLAG_CHANGED'
+ Exigir (([string]$outgoing[0].Nombre_Plantilla_Radicado).Trim() -ceq 'RAD_GESTIONSALIENTE') 'OUTGOING_TABLE_CHANGED'
+ Exigir ($incoming.Count -eq 1 -and [int]$incoming[0].id_Plantilla -eq 67 -and [int]$incoming[0].util_default_radicado -eq 1) 'INCOMING_CONFIGURATION_CHANGED'
+ $incomingBefore=Hash-Objeto $incoming[0];$othersBefore=Hash-Objeto @($before | Where-Object {[int]$_.id_Plantilla -ne 69})
+ $report.before=[ordered]@{outgoing=[ordered]@{idPlantilla=69;direction='RADICACION SALIENTE';table='RAD_GESTIONSALIENTE';active=1;defaultFlag=0;rowSha256=(Hash-Objeto $outgoing[0])};incoming=[ordered]@{idPlantilla=67;active=1;defaultFlag=1;rowSha256=$incomingBefore};otherTemplatesSha256=$othersBefore}
+ Guardar-Reporte
+ $phase='update';$command=$connection.CreateCommand();$command.Transaction=$transaction;$command.CommandTimeout=60
+ $command.CommandText='UPDATE system_plantilla_radicado SET util_default_radicado=@newFlag WHERE id_Plantilla=@id AND Estado_Plantilla=@active AND UPPER(TRIM(Tipo_Plantilla))=@direction AND Nombre_Plantilla_Radicado=@table AND util_default_radicado=@oldFlag'
+ foreach($pair in @{newFlag=1;id=69;active=1;direction='RADICACION SALIENTE';table='RAD_GESTIONSALIENTE';oldFlag=0}.GetEnumerator()){[void]$command.Parameters.AddWithValue('@'+$pair.Key,$pair.Value)}
+ try{$report.rowsAffected=$command.ExecuteNonQuery()}finally{$command.Dispose()}
+ Exigir ($report.rowsAffected -eq 1) 'EXACTLY_ONE_ROW_REQUIRED'
+ $phase='validate_postimage';$after=Leer-Filas 'SELECT * FROM system_plantilla_radicado ORDER BY id_Plantilla'
+ $outgoingAfter=@($after | Where-Object {[int]$_.id_Plantilla -eq 69})
+ Exigir ($outgoingAfter.Count -eq 1 -and [int]$outgoingAfter[0].util_default_radicado -eq 1) 'POSTIMAGE_FLAG_INVALID'
+ $delta=@();foreach($property in $outgoing[0].PSObject.Properties){if((Hash-Objeto $property.Value) -cne (Hash-Objeto $outgoingAfter[0].PSObject.Properties[$property.Name].Value)){$delta+=$property.Name}}
+ Exigir ($delta.Count -eq 1 -and $delta[0] -ceq 'util_default_radicado') 'UNAUTHORIZED_COLUMN_CHANGE'
+ $incomingAfter=@($after | Where-Object {[int]$_.id_Plantilla -eq 67})
+ $report.incomingUnchanged=(Hash-Objeto $incomingAfter[0]) -ceq $incomingBefore
+ $report.otherTemplateRowsUnchanged=(Hash-Objeto @($after | Where-Object {[int]$_.id_Plantilla -ne 69})) -ceq $othersBefore
+ Exigir ($report.incomingUnchanged -and $report.otherTemplateRowsUnchanged) 'OTHER_CONFIGURATION_CHANGED'
+ $report.after=[ordered]@{outgoing=[ordered]@{idPlantilla=69;active=1;defaultFlag=1;rowSha256=(Hash-Objeto $outgoingAfter[0])};incoming=[ordered]@{idPlantilla=67;active=1;defaultFlag=1;rowSha256=(Hash-Objeto $incomingAfter[0])}}
+ $report.changedColumns=$delta;$report.status='validated_before_commit';Guardar-Reporte
+ $phase='commit';$transaction.Commit();$report.committed=$true;$report.status='passed';$report.finishedAtUtc=[DateTime]::UtcNow.ToString('o');Guardar-Reporte
+}catch{
+ if($null -ne $transaction -and -not $report.committed){try{$transaction.Rollback();$report.rolledBack=$true}catch{$report.rollbackFailed=$true}}
+ $report.status='failed';$report.phase=$phase;$report.errorCode=$reason
+ if($null -ne $report.before -or -not (Test-Path -LiteralPath $ReportPath)){Guardar-Reporte}
+ Write-Output 'SCRUM495_CONFIGURATION_ADJUSTMENT_FAILED';exit 1
+}finally{if($null -ne $transaction){$transaction.Dispose()};if($null -ne $connection){$connection.Dispose()}}
+Write-Output 'SCRUM495_CONFIGURATION_ADJUSTMENT_PASSED rows=1 incomingUnchanged=true otherTemplatesUnchanged=true'
