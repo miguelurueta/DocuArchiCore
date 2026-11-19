@@ -6,7 +6,7 @@
     "flowRunId":  "5f229f4f7c35459abe6a48f9a0d85fa6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-19T16:53:58.5521467Z",
-    "updatedAtUtc":  "2026-11-19T19:52:54.2330465Z",
+    "updatedAtUtc":  "2026-11-19T19:55:16.5273461Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -20,7 +20,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchi.Api/pull/266",
                                  "number":  266,
-                                 "state":  "pr_created"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -28,8 +28,8 @@
                                          "conclusion":  "passed",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-11-19T19:34:21.309854+00:00",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Services: pr_created"
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -37,7 +37,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review",
+                      "status":  "blocked",
                       "localImplementationCommit":  "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
                   },
                   {
@@ -62,7 +62,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: DocuArchi.Api: pr_created"
+                                         "nextAction":  "Wait for: DocuArchi.Api: blocked"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -186,11 +186,11 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-11-19T19:52:45.8165404Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "70004eeb1f24926c9d9d3788bbc70f9e5258df5a",
-                                    "mergedAtUtc":  "2026-11-19T19:52:48.5899103Z"
+                                    "mergedAtUtc":  "2026-11-19T19:52:47Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
