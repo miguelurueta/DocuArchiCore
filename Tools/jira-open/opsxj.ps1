@@ -1377,7 +1377,8 @@ function Test-ValidationEvidenceCommitCurrent {
     param(
         [string]$RepoRoot,
         [string]$EvidenceCommitSha,
-        [string]$CurrentHeadSha
+        [string]$CurrentHeadSha,
+        [string]$ChangeName = ""
     )
 
     if ([string]::IsNullOrWhiteSpace($EvidenceCommitSha)) { return $false }
@@ -1390,9 +1391,20 @@ function Test-ValidationEvidenceCommitCurrent {
     $changedPaths = @($changed -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
     if ($changedPaths.Count -eq 0) { return $true }
 
+    # Publish/review reconciles these same-change records after validation.
+    # Implementation, contracts, tasks and documentation must still invalidate it.
+    $coordinatorMetadata = @()
+    if (-not [string]::IsNullOrWhiteSpace($ChangeName) -and $ChangeName -match '^[a-z0-9][a-z0-9-]*$') {
+        $coordinatorMetadata = @(
+            "openspec/changes/$ChangeName/architecture-review.json",
+            "openspec/changes/$ChangeName/orchestration-state.json",
+            "openspec/changes/$ChangeName/sync.md"
+        )
+    }
     foreach ($path in $changedPaths) {
         if ($path -ne "Tools/jira-open/.opsxj/reports/validation-evidence.json" -and
-            $path -notmatch "^openspec/changes/(archive/[^/]+/)?[^/]+/validation-evidence\.json$") {
+            $path -notmatch "^openspec/changes/(archive/[^/]+/)?[^/]+/validation-evidence\.json$" -and
+            $path -notin $coordinatorMetadata) {
             return $false
         }
     }
@@ -1539,7 +1551,7 @@ function Get-ValidationEvidenceStatus {
             }
             $changeLocation = Resolve-OpenSpecChangeLocation -RepoRoot $RepoRoot -ChangeName $ChangeName
             $evidenceIsArchived = [string]$changeLocation.lifecycle -eq "archived"
-            if (([string]$item.type) -in @("dotnet_build", "api_run") -and -not $evidenceIsArchived -and -not (Test-ValidationEvidenceCommitCurrent -RepoRoot $RepoRoot -EvidenceCommitSha $candidateCommit -CurrentHeadSha $headSha)) {
+            if (([string]$item.type) -in @("dotnet_build", "api_run") -and -not $evidenceIsArchived -and -not (Test-ValidationEvidenceCommitCurrent -RepoRoot $RepoRoot -EvidenceCommitSha $candidateCommit -CurrentHeadSha $headSha -ChangeName $ChangeName)) {
                 [void]$stale.Add(("{0} commitSha {1} does not match HEAD {2}" -f [string]$item.label, $candidateCommit, $headSha))
                 continue
             }
@@ -6721,7 +6733,8 @@ function Test-ArchitectureReviewCoordinatorMetadataCommits {
     $allowedPaths = @(
         ("openspec/changes/{0}/architecture-review.json" -f $ChangeName),
         ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName),
-        ("openspec/changes/{0}/sync.md" -f $ChangeName)
+        ("openspec/changes/{0}/sync.md" -f $ChangeName),
+        ("openspec/changes/{0}/validation-evidence.json" -f $ChangeName)
     )
     $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
     return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
