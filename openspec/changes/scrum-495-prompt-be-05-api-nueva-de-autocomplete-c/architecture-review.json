@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-19T15:40:10.108112+00:00",
-  "commitSha": "2f7e33d56cf4222082638241a0228e84472bed7b",
+  "reviewedAtUtc": "2026-11-19T17:57:11.198984+00:00",
+  "commitSha": "45a8605cb9731af5d738fe7e9bc7ad62e3d8cf11",
   "requiredE2E": true,
   "findings": [
     {
@@ -324,7 +324,7 @@
   "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
   "generalReview": {
     "decision": "passed_for_declared_backend_scope",
-    "coordinatorReviewedCommit": "2f7e33d56cf4222082638241a0228e84472bed7b",
+    "coordinatorReviewedCommit": "45a8605cb9731af5d738fe7e9bc7ad62e3d8cf11",
     "inspectedCode": [
       "DocuArchi.Api/Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
       "DocuArchi.Api/Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
@@ -374,6 +374,11 @@
       "Coste contiene literal: plan local con escaneos/filesort, sin promesa de rendimiento a escala de producción.",
       "Motor heredado no interrumpe necesariamente SQL en curso; token se observa entre llamadas.",
       "Sólo MySQL se ejecutó. React visual, CI remoto, integración y entrega final se verifican en sus propias etapas."
-    ]
+    ],
+    "toolingContinuation": {
+      "path": "Docs/Architecture/Core/SCRUM-495-continuidad-validacion-orquestacion/verificacion.json",
+      "sha256": "0924dfbb21e0a2a8359bc6e96f51eab4816fc7b8d452c57d86a6f05c2b36a5ef",
+      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git y ambas regresiones aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
+    }
   }
 }
