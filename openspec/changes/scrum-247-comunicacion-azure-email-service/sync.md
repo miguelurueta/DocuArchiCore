@@ -4,7 +4,7 @@
 
 | Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | Confirmed compatible ACS delta | done | https://github.com/miguelurueta/DocuArchi.Api/pull/266 | pending | blocked |
+| DocuArchi.Api | yes | implementation_required | Confirmed compatible ACS delta | done | https://github.com/miguelurueta/DocuArchi.Api/pull/266 | pending | ci_pending |
 | DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/787 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
