@@ -13,7 +13,7 @@
     {
       "repo": "DocuArchi.Api",
       "file": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
-      "sha256": "103f631a5b65610bd3f4e6377b5b8e24daa5a663d2cb3c89a7a08951779c5511"
+      "sha256": "c2ac6e8ce4bb8ae0f7864828d6f73592955418e22aa47188bc72d273d836d51c"
     },
     {
       "repo": "DocuArchi.Api",
@@ -263,7 +263,7 @@
     {
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
-      "sha256": "0000651636e522a29d663cf39d9709e170f4507e6eab47072a03dde69bdee54f"
+      "sha256": "ce00665e7a6bd926fc4826e36fb1f9a82d0ef5fdc085a552eee32e2db6b8d43f"
     },
     {
       "repo": "MiApp.Services",
@@ -304,6 +304,16 @@
       "repo": "MiApp.Services",
       "file": "Service/Email/IdempotencyKeyFactory.cs",
       "sha256": "48a334d9113adf79cf888b86e4063953ef8bdd0aa0ae60db0950fb9ec86f0d1f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "sha256": "582ba57cdae6edbc35af3f0ca80eff077f0cde1fea9cd17444e1b671b422e973"
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs",
+      "sha256": "765042a3ab3ae89187b270aa8b7dc206071b684297faff52c9d1663a51f81455"
     },
     {
       "repo": "MiApp.Services",
@@ -607,7 +617,7 @@
       "dependencies": [],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Conserva la composicion publica del motor Email y registra sus adaptadores y salud pasiva. Coleccion de servicios donde se conservan registros previos compatibles. Configuracion central del motor, broker y proveedor ACS. La misma coleccion con los servicios del modulo registrados."
     },
     {
       "repo": "DocuArchi.Api",
@@ -13157,6 +13167,21 @@
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "field",
+      "name": "ActivitySource",
+      "signature": "ActivitySource: System.Diagnostics.ActivitySource",
+      "identity": "F:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.ActivitySource",
+      "parameters": "No aplica",
+      "returns": "System.Diagnostics.ActivitySource",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Declaración implementada; consultar el archivo fuente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "field",
       "name": "clientOverride",
       "signature": "clientOverride: Azure.Communication.Email.EmailClient?",
       "identity": "F:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.clientOverride",
@@ -13177,6 +13202,21 @@
       "identity": "F:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.logger",
       "parameters": "No aplica",
       "returns": "Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Declaración implementada; consultar el archivo fuente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "field",
+      "name": "mapper",
+      "signature": "mapper: MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "identity": "F:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.mapper",
+      "parameters": "No aplica",
+      "returns": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
       "dependencies": [],
       "attributes": [],
       "required": false,
@@ -13214,33 +13254,68 @@
       ],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Conserva el constructor publicado para consumidores que inyectan opcionalmente un cliente SDK. Credenciales y limites locales del proveedor. Destino de diagnosticos controlados, sin excepciones ni contenido crudos. Cliente opcional para pruebas o composicion compatible; no evita validar opciones."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, logger: Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>, client: Azure.Communication.Email.EmailClient? = default, mapper: MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper? = default): No aplica",
+      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.#ctor(Microsoft.Extensions.Options.IOptions{MiApp.Services.Service.Email.EmailAcsOptions},Microsoft.Extensions.Logging.ILogger{MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider},Azure.Communication.Email.EmailClient,MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper)",
+      "parameters": "options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, logger: Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>, client: Azure.Communication.Email.EmailClient? = default, mapper: MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper? = default",
+      "returns": "No aplica",
+      "dependencies": [
+        "Azure.Communication.Email.EmailClient?",
+        "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper?",
+        "Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>",
+        "Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>"
+      ],
+      "attributes": [],
+      "required": false,
+      "description": "Permite inyectar el mapper sin retirar el constructor original ni capturar contexto HTTP. Opciones del adaptador vinculadas a EmailDispatch:AzureAcs. Registro estructurado con valores controlados. Cliente SDK opcional; la ausencia crea un cliente sin retries de transporte. Mapper testeable; la ausencia utiliza la implementacion compatible del modulo."
     },
     {
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "CreateClient",
-      "signature": "CreateClient(options: MiApp.Services.Service.Email.EmailAcsOptions): Azure.Communication.Email.EmailClient",
-      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.CreateClient(MiApp.Services.Service.Email.EmailAcsOptions)",
+      "name": "CrearClienteSinReintentos",
+      "signature": "CrearClienteSinReintentos(options: MiApp.Services.Service.Email.EmailAcsOptions): Azure.Communication.Email.EmailClient",
+      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.CrearClienteSinReintentos(MiApp.Services.Service.Email.EmailAcsOptions)",
       "parameters": "options: MiApp.Services.Service.Email.EmailAcsOptions",
       "returns": "Azure.Communication.Email.EmailClient",
       "dependencies": [],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Crea el cliente ACS sin retries para preservar el control de intentos de la Outbox. Credenciales privadas; sus valores nunca se incorporan a diagnosticos. Cliente SDK configurado con cero reintentos de transporte."
     },
     {
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "IsAddress",
-      "signature": "IsAddress(value: string?, maximumLength: int): bool",
-      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.IsAddress(System.String,System.Int32)",
-      "parameters": "value: string?, maximumLength: int",
-      "returns": "bool",
+      "name": "EnviarCorreoPreparadoAsync",
+      "signature": "EnviarCorreoPreparadoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
+      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)",
+      "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken",
+      "returns": "System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Valida y envia una sola vez; conserva la excepcion remota para que el Worker gestione la incertidumbre. Datos persistidos del mensaje, proveedor y remitente autorizado. Copias verificadas que se incorporan al mensaje ACS. Cancelacion original, vinculada al timeout local sin sustituirla. Aceptacion de operacion o fallo local comprobado; no acredita entrega al destinatario."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "function",
+      "name": "RechazarAntesDelEnvio",
+      "signature": "RechazarAntesDelEnvio(code: string): MiApp.Services.Service.Email.EmailProviderResult",
+      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.RechazarAntesDelEnvio(System.String)@M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)",
+      "parameters": "code: string",
+      "returns": "MiApp.Services.Service.Email.EmailProviderResult",
       "dependencies": [],
       "attributes": [],
       "required": false,
@@ -13259,22 +13334,7 @@
       "dependencies": [],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
-    },
-    {
-      "repo": "MiApp.Services",
-      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
-      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
-      "kind": "method",
-      "name": "SendCoreAsync",
-      "signature": "SendCoreAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
-      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendCoreAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)",
-      "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken",
-      "returns": "System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
-      "dependencies": [],
-      "attributes": [],
-      "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Conserva IEmailProvider.SendAsync para correo sin adjuntos y rechaza la perdida silenciosa de archivos. Instantanea persistida y autorizada del correo. Cancelacion del llamador, propagada al presupuesto de envio. Aceptacion con identificador de operacion o rechazo local permanente; las excepciones remotas se propagan."
     },
     {
       "repo": "MiApp.Services",
@@ -13289,22 +13349,7 @@
       "dependencies": [],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
-    },
-    {
-      "repo": "MiApp.Services",
-      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
-      "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
-      "kind": "method",
-      "name": "TryParseRecipients",
-      "signature": "TryParseRecipients(json: string?, out addresses: System.Collections.Generic.List<Azure.Communication.Email.EmailAddress>): bool",
-      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.TryParseRecipients(System.String,System.Collections.Generic.List{Azure.Communication.Email.EmailAddress}@)",
-      "parameters": "json: string?, out addresses: System.Collections.Generic.List<Azure.Communication.Email.EmailAddress>",
-      "returns": "bool",
-      "dependencies": [],
-      "attributes": [],
-      "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Conserva el contrato de adjuntos y envia todas las copias verificadas recibidas del Worker. Instantanea cuyo conteo de adjuntos debe coincidir con las copias recibidas. Copias autorizadas con nombres seguros; no se sustituyen por enlaces. Cancelacion solicitada por el llamador. Resultado del envio o rechazo local permanente ante conteo o nombre invalido."
     },
     {
       "repo": "MiApp.Services",
@@ -13319,7 +13364,22 @@
       "dependencies": [],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Conserva el contrato de presencia de credenciales sin afirmar dominio autorizado ni conectividad ACS. Verdadero si existe cadena de conexion o el par endpoint/clave; no valida la respuesta remota."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "method",
+      "name": "ValidarLimitesLocales",
+      "signature": "ValidarLimitesLocales(): bool",
+      "identity": "M:MiApp.Services.Service.Email.EmailAcsOptions.ValidarLimitesLocales",
+      "parameters": "",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Comprueba el presupuesto local y los limites de contenido antes de construir o enviar mensajes. Verdadero si timeout y limites son positivos y el asunto respeta el campo persistente de 500 caracteres."
     },
     {
       "repo": "MiApp.Services",
@@ -13386,11 +13446,56 @@
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "owner": "MiApp.Services.Service.Email.EmailAcsOptions",
       "kind": "property",
+      "name": "MaxBodyLength",
+      "signature": "MaxBodyLength: int",
+      "identity": "P:MiApp.Services.Service.Email.EmailAcsOptions.MaxBodyLength",
+      "parameters": "No aplica",
+      "returns": "int",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Declaración implementada; consultar el archivo fuente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "MaxSubjectLength",
+      "signature": "MaxSubjectLength: int",
+      "identity": "P:MiApp.Services.Service.Email.EmailAcsOptions.MaxSubjectLength",
+      "parameters": "No aplica",
+      "returns": "int",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Declaración implementada; consultar el archivo fuente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
       "name": "SenderAddress",
       "signature": "SenderAddress: string?",
       "identity": "P:MiApp.Services.Service.Email.EmailAcsOptions.SenderAddress",
       "parameters": "No aplica",
       "returns": "string?",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Declaración implementada; consultar el archivo fuente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "owner": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "TimeoutSeconds",
+      "signature": "TimeoutSeconds: int",
+      "identity": "P:MiApp.Services.Service.Email.EmailAcsOptions.TimeoutSeconds",
+      "parameters": "No aplica",
+      "returns": "int",
       "dependencies": [],
       "attributes": [],
       "required": false,
@@ -13413,7 +13518,7 @@
       ],
       "attributes": [],
       "required": false,
-      "description": "Declaración implementada; consultar el archivo fuente."
+      "description": "Envia instantaneas autorizadas a ACS sin controlar estados, broker ni reintentos del Worker."
     },
     {
       "repo": "MiApp.Services",
@@ -14335,6 +14440,165 @@
       "attributes": [],
       "required": false,
       "description": "Huella determinista del contenido validado; no incluye IDs generados, timestamps ni secretos en logs."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarLeerDestinatarios",
+      "signature": "IntentarLeerDestinatarios(json: string?, out addresses: System.Collections.Generic.List<Azure.Communication.Email.EmailAddress>): bool",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.IntentarLeerDestinatarios(System.String,System.Collections.Generic.List{Azure.Communication.Email.EmailAddress}@)",
+      "parameters": "json: string?, out addresses: System.Collections.Generic.List<Azure.Communication.Email.EmailAddress>",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Lee los formatos JSON historicos de destinatarios sin aceptar parcialmente listas invalidas. Arreglo JSON de cadenas u objetos con propiedad Email o email; vacio significa sin destinatarios. Lista completa valida; el llamador debe descartarla si se devuelve falso. Falso si el JSON o cualquiera de sus direcciones es invalido."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?): bool",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.IntentarPrepararMensaje(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage@,System.String@)",
+      "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Rechaza entradas persistidas invalidas antes de construir un mensaje ACS. Despacho persistido, sin permitir correo certificado mediante ACS. Contenido verificado recibido del Worker, nunca rutas enviadas por el cliente. Limites locales positivos y configurados del adaptador. Mensaje valido con todos los adjuntos; nulo ante rechazo. Codigo de rechazo controlado; nulo cuando la preparacion es correcta. Indica si se puede invocar el proveedor con el mensaje preparado."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarDireccion",
+      "signature": "ValidarDireccion(value: string?, maximumLength: int): bool",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.ValidarDireccion(System.String,System.Int32)",
+      "parameters": "value: string?, maximumLength: int",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Comprueba una direccion simple sin aceptar nombres de presentacion ni controles. Direccion completa que se pretende enviar al SDK. Limite del campo persistente o del destinatario. Verdadero cuando la direccion coincide exactamente con su interpretacion de correo."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarIdentificador",
+      "signature": "ValidarIdentificador(value: string?, maximumLength: int): bool",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.ValidarIdentificador(System.String,System.Int32)",
+      "parameters": "value: string?, maximumLength: int",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Valida presencia, longitud y ausencia de controles en un identificador persistido. Identificador del mensaje o de correlacion. Longitud permitida por el contrato persistente correspondiente. Verdadero cuando el identificador puede conservarse como trazabilidad."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?): bool",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper.IntentarPrepararMensaje(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage@,System.String@)",
+      "parameters": "outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?",
+      "returns": "bool",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Valida el contexto persistido y construye el mensaje sin realizar operaciones de red. Instantanea confiable del despacho, con remitente seleccionado para la empresa. Copias verificadas que ya autorizo el motor de adjuntos. Limites locales de asunto y de cada cuerpo, expresados en caracteres .NET. Mensaje preparado cuando todas las validaciones resultan satisfactorias. Codigo funcional controlado cuando no puede prepararse el mensaje. Verdadero si el mensaje esta preparado; falso si se rechazo antes de enviar."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "class",
+      "name": "AzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "identity": "T:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "parameters": "No aplica",
+      "returns": "No aplica",
+      "dependencies": [
+        "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+        "object"
+      ],
+      "attributes": [],
+      "required": false,
+      "description": "Mapea correo normal a ACS conservando remitente, destinatarios, cuerpos y bytes de los adjuntos."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "interface",
+      "name": "IAzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "identity": "T:MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "parameters": "No aplica",
+      "returns": "No aplica",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Prepara contenido ACS exclusivamente desde el Outbox y adjuntos previamente autorizados."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, broker: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.Queue.EmailQueueOptions>): No aplica",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck.#ctor(Microsoft.Extensions.Options.IOptions{MiApp.Services.Service.Email.EmailAcsOptions},Microsoft.Extensions.Options.IOptions{MiApp.Services.Service.Email.Queue.EmailQueueOptions})",
+      "parameters": "options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, broker: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.Queue.EmailQueueOptions>",
+      "returns": "No aplica",
+      "dependencies": [
+        "Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>",
+        "Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.Queue.EmailQueueOptions>"
+      ],
+      "attributes": [],
+      "required": false,
+      "description": "Expone configuracion local de ACS sin enviar correo ni afirmar conectividad remota. Credenciales y limites locales del adaptador; sus valores no se exponen. Permite distinguir el motor deshabilitado de un fallo de configuracion activo."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck",
+      "kind": "method",
+      "name": "CheckHealthAsync",
+      "signature": "CheckHealthAsync(context: Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>",
+      "identity": "M:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext,System.Threading.CancellationToken)",
+      "parameters": "context: Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext, ct: System.Threading.CancellationToken = default",
+      "returns": "System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>",
+      "dependencies": [],
+      "attributes": [],
+      "required": false,
+      "description": "Conserva el nombre IHealthCheck y comprueba presencia de opciones sin operaciones de red. Contexto del framework de health checks. Cancelacion solicitada por el llamador. Healthy deshabilitado, Unhealthy configuracion invalida, o Degraded porque ACS remoto no se comprobo."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs",
+      "owner": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck",
+      "kind": "class",
+      "name": "AzureCommunicationHealthCheck",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck",
+      "identity": "T:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck",
+      "parameters": "No aplica",
+      "returns": "No aplica",
+      "dependencies": [
+        "Microsoft.Extensions.Diagnostics.HealthChecks.IHealthCheck",
+        "object"
+      ],
+      "attributes": [],
+      "required": false,
+      "description": "Expone configuracion local de ACS sin enviar correo ni afirmar conectividad remota. Credenciales y limites locales del adaptador; sus valores no se exponen. Permite distinguir el motor deshabilitado de un fallo de configuracion activo."
     },
     {
       "repo": "MiApp.Services",

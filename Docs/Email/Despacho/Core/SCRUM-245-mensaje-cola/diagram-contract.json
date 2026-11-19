@@ -379,6 +379,18 @@
       "file": "Service/Email/EmailFailureDiagnostics.cs",
       "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
       "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
     }
   ],
   "symbols": [
@@ -861,6 +873,16 @@
       "name": "DefaultDbAlias",
       "signature": "DefaultDbAlias: string; ",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::DefaultDbAlias:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailDispatchOptions|AcceptedSourceDbAliases",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailDispatchOptions.cs",
+      "type": "MiApp.Services.Service.Email.EmailDispatchOptions",
+      "kind": "property",
+      "name": "AcceptedSourceDbAliases",
+      "signature": "AcceptedSourceDbAliases: HashSet<string>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::AcceptedSourceDbAliases:System.Collections.Generic.HashSet`1<System.String>"
     },
     {
       "id": "MiApp.Services.Service.Email.EmailDispatchOptions|FromEmail",
@@ -5643,44 +5665,24 @@
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::SendWithAttachmentsAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
     },
     {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|SendCoreAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "SendCoreAsync",
-      "signature": "SendCoreAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::SendCoreAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
+      "name": "EnviarCorreoPreparadoAsync",
+      "signature": "EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::EnviarCorreoPreparadoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
     },
     {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CreateClient(options: EmailAcsOptions): EmailClient",
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "CreateClient",
-      "signature": "CreateClient(options: EmailAcsOptions): EmailClient",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::CreateClient`0(MiApp.Services.Service.Email.EmailAcsOptions):Azure.Communication.Email.EmailClient"
-    },
-    {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|IsAddress(value: string?, maximumLength: int): bool",
-      "repo": "MiApp.Services",
-      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
-      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
-      "kind": "method",
-      "name": "IsAddress",
-      "signature": "IsAddress(value: string?, maximumLength: int): bool",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::IsAddress`0(System.String,System.Int32):System.Boolean"
-    },
-    {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
-      "repo": "MiApp.Services",
-      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
-      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
-      "kind": "method",
-      "name": "TryParseRecipients",
-      "signature": "TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::TryParseRecipients`0(System.String,System.Collections.Generic.List`1<Azure.Communication.Email.EmailAddress>&):System.Boolean"
+      "name": "CrearClienteSinReintentos",
+      "signature": "CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::CrearClienteSinReintentos`0(MiApp.Services.Service.Email.EmailAcsOptions):Azure.Communication.Email.EmailClient"
     },
     {
       "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|.ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default): No aplica",
@@ -5693,6 +5695,16 @@
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailAcsOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>,Azure.Communication.Email.EmailClient):constructor"
     },
     {
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|.ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailAcsOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>,Azure.Communication.Email.EmailClient,MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper):constructor"
+    },
+    {
       "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|ProviderCode",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
@@ -5701,6 +5713,16 @@
       "name": "ProviderCode",
       "signature": "ProviderCode: string; ",
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::ProviderCode:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): EmailProviderResult",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "function",
+      "name": "RechazarAntesDelEnvio",
+      "signature": "EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): EmailProviderResult",
+      "structuralIdentity": null
     },
     {
       "id": "MiApp.Services.Service.Email.EmailAcsOptions",
@@ -5721,6 +5743,16 @@
       "name": "IsValid",
       "signature": "IsValid(): bool",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::IsValid`0():System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|ValidarLimitesLocales(): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "method",
+      "name": "ValidarLimitesLocales",
+      "signature": "ValidarLimitesLocales(): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::ValidarLimitesLocales`0():System.Boolean"
     },
     {
       "id": "MiApp.Services.Service.Email.EmailAcsOptions|.ctor(): No aplica",
@@ -5771,6 +5803,36 @@
       "name": "AccessKey",
       "signature": "AccessKey: string?; ",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::AccessKey:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|TimeoutSeconds",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "TimeoutSeconds",
+      "signature": "TimeoutSeconds: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::TimeoutSeconds:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|MaxBodyLength",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "MaxBodyLength",
+      "signature": "MaxBodyLength: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::MaxBodyLength:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|MaxSubjectLength",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "MaxSubjectLength",
+      "signature": "MaxSubjectLength: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::MaxSubjectLength:System.Int32"
     },
     {
       "id": "MiApp.Services.Service.Email.CertimailEmailProvider",
@@ -6703,14 +6765,84 @@
       "structuralIdentity": "MiApp.Services.Service.Email.EmailFailureDiagnostics::Classify`0(System.Exception):System.ValueTuple`2<System.String,System.String>"
     },
     {
-      "id": "MiApp.Services.Service.Email.EmailDispatchOptions|AcceptedSourceDbAliases",
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
       "repo": "MiApp.Services",
-      "file": "Service/Email/EmailDispatchOptions.cs",
-      "type": "MiApp.Services.Service.Email.EmailDispatchOptions",
-      "kind": "property",
-      "name": "AcceptedSourceDbAliases",
-      "signature": "AcceptedSourceDbAliases: HashSet<string>; ",
-      "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::AcceptedSourceDbAliases:System.Collections.Generic.HashSet`1<System.String>"
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "type",
+      "name": "AzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::IntentarPrepararMensaje`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage&,System.String&):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|ValidarIdentificador(value: string?, maximumLength: int): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarIdentificador",
+      "signature": "ValidarIdentificador(value: string?, maximumLength: int): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::ValidarIdentificador`0(System.String,System.Int32):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|ValidarDireccion(value: string?, maximumLength: int): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarDireccion",
+      "signature": "ValidarDireccion(value: string?, maximumLength: int): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::ValidarDireccion`0(System.String,System.Int32):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarLeerDestinatarios(json: string?, out addresses: List<EmailAddress>): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarLeerDestinatarios",
+      "signature": "IntentarLeerDestinatarios(json: string?, out addresses: List<EmailAddress>): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::IntentarLeerDestinatarios`0(System.String,System.Collections.Generic.List`1<Azure.Communication.Email.EmailAddress>&):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|.ctor(): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::.ctor`0():constructor"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "type",
+      "name": "IAzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper::IntentarPrepararMensaje`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage&,System.String&):System.Boolean"
     }
   ],
   "diagrams": [
@@ -7811,6 +7943,12 @@
           "id": "external_ACS",
           "label": "Azure Communication Services SDK [external]",
           "category": "external"
+        },
+        {
+          "id": "code_AzureCommunicationEmailMapper",
+          "category": "code",
+          "label": "AzureCommunicationEmailMapper [code]",
+          "symbol": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper"
         }
       ],
       "calls": [
@@ -7830,24 +7968,29 @@
           "line": "code_AzureCommunicationServicesEmailProvider->>code_EmailAcsOptions: IsValid(): bool"
         },
         {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|IsAddress(value: string?, maximumLength: int): bool",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: IsAddress(value: string?, maximumLength: int): bool"
-        },
-        {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool"
-        },
-        {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CreateClient(options: EmailAcsOptions): EmailClient",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: CreateClient(options: EmailAcsOptions): EmailClient"
-        },
-        {
           "owner": "code_CertimailEmailProvider",
           "symbol": "MiApp.Services.Service.Email.CertimailEmailProvider|SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>",
           "line": "code_ProcesadorMensajeCorreo->>code_CertimailEmailProvider: SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.EmailAcsOptions|ValidarLimitesLocales(): bool",
+          "owner": "code_EmailAcsOptions",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_EmailAcsOptions: ValidarLimitesLocales(): bool"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+          "owner": "code_AzureCommunicationServicesEmailProvider",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+          "owner": "code_AzureCommunicationEmailMapper",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationEmailMapper: IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
+          "owner": "code_AzureCommunicationServicesEmailProvider",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient"
         }
       ],
       "textSymbols": []

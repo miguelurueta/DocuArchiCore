@@ -1,0 +1,241 @@
+SCRUM-247: RECORRIDO DEL CORREO Y DETALLE DEL ADAPTADOR ACS
+=========================================================
+Convencion: [code] codigo real; [external] actor fuera del alcance fuente;
+[concept] decision/estado del flujo. No hay una rama por rol en este adaptador.
+Las firmas completas del delta estan en 07-Inventario-Tecnico.md y en
+diagram-contract.json. La secuencia Mermaid usa tipos de parametros y retornos.
+
+El recorrido HTTP/persistencia previo no cambia. Para todas sus decisiones,
+consultas, campos, filtros, firmas y salidas se mantiene como referencia unica:
+../SCRUM-246-worker-procesamiento-asincrono/Esquemas-Texto/
+01-Flujo-Tecnico-Email-Completo.txt
+No se duplica aqui ese inventario integral ni se redefine su contrato HTTP.
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ Cliente [external]                                                     │
+│ POST /api/correo/enviar                                                 │
+│ SolicitudEnvioCorreoDto JSON; autenticacion [Authorize].                 │
+│ La peticion solicita despacho; no espera la entrega remota de ACS.       │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ ControladorCorreo.EnviarAsync [code, previo sin cambios]                 │
+│ SolicitudEnvioCorreoDto? request, CancellationToken ct                   │
+│ Retorno: Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>>       │
+│ Valida request, CR/LF, claims defaulalias y emp positivo.                 │
+│ Obtiene usuarioid/uid para trazabilidad; no confia en empresa del JSON.  │
+│ Llama IServiceDespachoCorreo.SolicitarEnvioAsync.                        │
+│ Respuestas 200/400/401/403/409/500/503 segun MapStatus y framework.       │
+│ Cancelacion se propaga; errores inesperados se sanitizan con requestId. │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ ServicioDespachoCorreo.SolicitarEnvioAsync [code, previo sin cambios]     │
+│ solicitud, defaultDbAlias, idEmpresa, ct                                │
+│ Valida configuracion, alias, contenido, catalogos, proceso y requisitos.│
+│ Selecciona remitente de la empresa; no lo toma de un global de ACS.      │
+│ Adjuntos: contexto autorizado, limites y copias preparadas verificadas. │
+│ Idempotencia: replay valido o conflicto; reserva y persiste despacho.    │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ RepositorioCorreo / IRepositorioCorreo [code, previo sin cambios]        │
+│ ObtenerProcesoAsync / ObtenerProveedorAsync / ObtenerTipoEnvioAsync     │
+│ ObtenerRemitentesEmpresaAsync / ObtenerEnvioPorIdempotenciaAsync         │
+│ RegistrarDespachoAtomicoAsync o RegistrarDespachoConAdjuntosAtomicoAsync │
+│ Parametros efectivos incluyen alias, empresa/contexto e idempotencia.   │
+│ Persistencia via motor Dapper: Outbox, reserva, estados y metadatos.     │
+│ Campos/SQL/filtros exactos: inventario integral y esquema previo citado.│
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Respuesta HTTP [concept] y procesamiento asincrono                      │
+│ Publicacion/respuesta conservan comportamiento existente.               │
+│ 200 confirma solicitud procesada; no acredita llegada del correo.       │
+│ AzureServiceBusMessageBus → AzureServiceBusEmailConsumer → Worker.      │
+│ ProcesadorMensajeCorreo.ProcesarAsync vuelve a leer Outbox/contexto;    │
+│ valida estados, intentos, adjuntos, provider y exclusiones de seguridad. │
+│ IEmailProviderResolver.Resolve(outbox.ProveedorEnvio) selecciona ACS.     │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ AzureCommunicationServicesEmailProvider [code, delta SCRUM-247]         │
+│ SendAsync(RaEmailOutbox outbox, CancellationToken ct)                    │
+│ o SendWithAttachmentsAsync(RaEmailOutbox outbox,                         │
+│ IReadOnlyList<EmailAttachmentContent> attachments, CancellationToken ct)│
+│ Retorno de ambas: Task<EmailProviderResult>.                            │
+│ Null: ArgumentNullException. Cancelacion previa: propaga sin SDK.       │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+                 ┌────────────────────────────────────────┐
+                 │ ¿Se usa la ruta con adjuntos? [concept] │
+                 └──────────────┬──────────────┬───────────┘
+                              NO             SI
+                               ▼              ▼
+          ┌────────────────────────┐ ┌──────────────────────────────────┐
+          │ CantidadAdjuntos=0 y   │ │ Count>0, coincide con Outbox y  │
+          │ hash manifiesto null? │ │ todos los nombres son seguros? │
+          └────────────┬───────────┘ └────────────────┬─────────────────┘
+                NO → EMAIL_ATTACHMENT_REQUIRED       │
+                NO en ruta con → EMAIL_ATTACHMENT_INVALID
+                Ambos rechazos son permanentes, antes de cualquier SDK.
+                               │ SI             │ SI
+                               └──────────┬─────┘
+                                          ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ EnviarCorreoPreparadoAsync(outbox, attachments, ct) [code]               │
+│ 1. Activity W3C fallback si falta contexto; span MiApp.Email.Azure.      │
+│ 2. EmailAcsOptions.IsValid(): presencia ConnectionString o Endpoint/Key. │
+│    NO → EMAIL_PROVIDER_CONFIGURATION_MISSING permanente.                │
+│ 3. ValidarLimitesLocales(): timeout 1..300; cuerpo>0; asunto 1..500.      │
+│    NO → EMAIL_PROVIDER_CONFIGURATION_INVALID permanente.                │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ AzureCommunicationEmailMapper.IntentarPrepararMensaje [code]            │
+│ outbox, attachments, options, out EmailMessage?, out string? → bool     │
+│ Valida en este orden:                                                  │
+│ • AZURE_ACS, NORMAL y RequiereCertificado=0.                             │
+│   NO → EMAIL_PROVIDER_TYPE_UNSUPPORTED.                                 │
+│ • MessageId 1..80, CorrelationId 1..120, sin controles.                   │
+│   NO → EMAIL_PROVIDER_TRACE_INVALID.                                    │
+│ • FromEmail simple valido, trim, <=255, sin controles originales.        │
+│   NO → EMAIL_PROVIDER_SENDER_INVALID.                                   │
+│ • JSON To/Cc/Bcc valido: cadenas u objetos Email/email; direccion <=320. │
+│   Un elemento invalido rechaza todo: EMAIL_PROVIDER_RECIPIENTS_INVALID. │
+│ • To no vacio: NO → EMAIL_RECIPIENTS_EMPTY.                              │
+│ • Subject presente, sin controles, <=MaxSubjectLength.                  │
+│   HTML o texto presente; cada uno <=MaxBodyLength, sin sumar cuerpos.    │
+│   NO → EMAIL_PROVIDER_CONTENT_INVALID.                                  │
+│ Resultado valido: EmailMessage usa FromEmail persistido, To/Cc/Bcc,      │
+│ Subject, Html/PlainText y todos los nombres/MIME/bytes autorizados.       │
+│ No lee gabinete, no resuelve usuario, no escanea ni consulta tablas.     │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 │ true
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ CrearClienteSinReintentos(EmailAcsOptions) → EmailClient [code]          │
+│ Usa cliente inyectado cuando existe; si no, ConnectionString tiene      │
+│ prioridad sobre Endpoint + AzureKeyCredential. MaxRetries=0 al crearlo.  │
+│ ArgumentException/FormatException durante construccion: rechazo local   │
+│ EMAIL_PROVIDER_CONFIGURATION_INVALID; ninguna llamada remota iniciada. │
+└────────────────────────────────┬───────────────────────────────────────┘
+                                 ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ SDK ACS [external]                                                     │
+│ CancellationTokenSource.CreateLinkedTokenSource(ct)                     │
+│ CancelAfter(TimeoutSeconds); una llamada EmailClient.SendAsync          │
+│ con WaitUntil.Started, EmailMessage y token vinculado.                  │
+└──────────────────┬────────────────────────────────┬────────────────────┘
+                   │ operacion                      │ excepcion
+                   ▼                                ▼
+       ┌─────────────────────────────┐  ┌────────────────────────────────┐
+       │ ¿Id presente, <=150 y sin  │  │ Bare throw: mismo tipo y HTTP.│
+       │ controles? [concept]       │  │ 400/401/403/429/503 conservados│
+       └──────────┬───────────┬──────┘  │ Timeout/cancelacion no afirman │
+                 SI           NO        │ que Azure no acepto el correo.│
+                  ▼            │        └───────────────┬────────────────┘
+       ┌────────────────────┐  │                        │
+       │ EmailProviderResult│  └→ InvalidOperationException
+       │ Success=true, Id.  │     EMAIL_PROVIDER_OPERATION_ID_INVALID
+       │ Aceptacion solamente│                         │
+       └──────────┬─────────┘                           ▼
+                  │                   ┌────────────────────────────────┐
+                  │                   │ Worker existente: incertidumbre│
+                  │                   │ ENVIO_INCIERTO y evita reenvio │
+                  │                   │ automatico inseguro.           │
+                  │                   └────────────────────────────────┘
+                  ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ finally [code]: registra metadatos controlados, no excepcion cruda.      │
+│ requestId W3C, usuarioId positivo si disponible, MessageId/CorrelationId│
+│ validados, ProviderOperationId validado, stage/operation, duracion,       │
+│ errorCode y metaStatus. El span conserva tipo seguro y estado HTTP.     │
+│ No se devuelven errores ACS al cliente HTTP original ya terminado.      │
+└────────────────────────────────────────────────────────────────────────┘
+
+SALUD Y COMPOSICION (RUTA PARALELA, SIN ENVIO)
+AddEmailDispatchEngine(IServiceCollection, IConfiguration) conserva motor;
+TryAddSingleton<IAzureCommunicationEmailMapper, AzureCommunicationEmailMapper>.
+AzureCommunicationHealthCheck scoped; azure-email se agrega una sola vez.
+CheckHealthAsync(HealthCheckContext, CancellationToken) devuelve
+Task<HealthCheckResult>:
+  broker deshabilitado → Healthy;
+  activo + credenciales ausentes/limites invalidos → Unhealthy;
+  activo + opciones presentes → Degraded (Azure remoto NO comprobado).
+No existe un endpoint HTTP nuevo ni chequeo por envio de correo de prueba.
+
+LIMITE: este texto explica el delta y su posicion en el recorrido existente.
+Las reglas previas detalladas, SQL, tablas y todos los errores HTTP se conservan
+en el esquema integral citado; el inventario estructural no prueba por si solo
+fidelidad completa del comportamiento o cobertura total de casos de uso.
+
+CATALOGO ESTRUCTURAL DEL DELTA
+
+[code] DocuArchi.Api/Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs
+Clase: DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions
+Firma: AddEmailDispatchEngine(services: Microsoft.Extensions.DependencyInjection.IServiceCollection, configuration: Microsoft.Extensions.Configuration.IConfiguration): Microsoft.Extensions.DependencyInjection.IServiceCollection
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: .ctor(options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, logger: Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>, client: Azure.Communication.Email.EmailClient? = null, mapper: MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper? = null): No aplica
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: .ctor(options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, logger: Microsoft.Extensions.Logging.ILogger<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>, client: Azure.Communication.Email.EmailClient? = null): No aplica
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: CrearClienteSinReintentos(options: MiApp.Services.Service.Email.EmailAcsOptions): Azure.Communication.Email.EmailClient
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: EnviarCorreoPreparadoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: SendAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: SendWithAttachmentsAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.EmailAcsOptions
+Firma: IsValid(): bool
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.EmailAcsOptions
+Firma: ValidarLimitesLocales(): bool
+
+[code] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
+Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
+Firma: EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): MiApp.Services.Service.Email.EmailProviderResult
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper
+Firma: IntentarLeerDestinatarios(json: string?, out addresses: System.Collections.Generic.List<Azure.Communication.Email.EmailAddress>): bool
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper
+Firma: IntentarPrepararMensaje(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?): bool
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper
+Firma: ValidarDireccion(value: string?, maximumLength: int): bool
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper
+Firma: ValidarIdentificador(value: string?, maximumLength: int): bool
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper
+Firma: IntentarPrepararMensaje(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, options: MiApp.Services.Service.Email.EmailAcsOptions, out message: Azure.Communication.Email.EmailMessage?, out errorCode: string?): bool
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck
+Firma: .ctor(options: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.EmailAcsOptions>, broker: Microsoft.Extensions.Options.IOptions<MiApp.Services.Service.Email.Queue.EmailQueueOptions>): No aplica
+
+[code] MiApp.Services/Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs
+Clase: MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck
+Firma: CheckHealthAsync(context: Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext, ct: System.Threading.CancellationToken = default): System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>

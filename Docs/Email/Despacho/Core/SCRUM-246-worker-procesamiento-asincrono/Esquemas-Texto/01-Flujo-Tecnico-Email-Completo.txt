@@ -522,7 +522,7 @@ Firmas cortas en cajas; nombres totalmente cualificados y rutas al final.
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ A06 | [CODE] Proveedores: ACS real / Certimail bloqueado                                                   │
 │                                                                                                            │
-│ AzureCommunicationServicesEmailProvider.SendCoreAsync valida opciones, remitente y JSON/direcciones        │
+│ AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync valida opciones, remitente y JSON/direcciones        │
 │ persistidas To/Cc/Bcc; exige To efectivo. Monta EmailMessage y EmailAttachment con bytes verificados.      │
 │ Usa FromEmail de Outbox, no SenderAddress legado. Cliente nuevo con Retry.MaxRetries=0;                    │
 │ EmailClient.SendAsync(WaitUntil.Started,message,ct) devuelve ID de operación inicial y éxito.              │
@@ -865,8 +865,8 @@ Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvide
 
 [CODE] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
 Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider
-Firma: SendCoreAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
-Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendCoreAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)
+Firma: EnviarCorreoPreparadoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>
+Identidad: M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)
 
 [CODE] MiApp.Services/Service/Email/AzureCommunicationServicesEmailProvider.cs
 Clase: MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider

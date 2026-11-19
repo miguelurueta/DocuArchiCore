@@ -95,7 +95,7 @@ public sealed class EmailAttachmentWorkerTests
             .Callback<WaitUntil, EmailMessage, CancellationToken>((_, message, _) => sent = message).ReturnsAsync(operation.Object);
         var azure = new AzureCommunicationServicesEmailProvider(Options.Create(new EmailAcsOptions { ConnectionString = "configured" }),
             NullLogger<AzureCommunicationServicesEmailProvider>.Instance, client.Object);
-        var outbox = new RaEmailOutbox { FromEmail = "sender@example.com", ToEmails = "[\"user@example.com\"]",
+        var outbox = new RaEmailOutbox { MessageId = "attachment-send", CorrelationId = "attachment-send", FromEmail = "sender@example.com", ToEmails = "[\"user@example.com\"]",
             Subject = "Respuesta", TextBody = "Body", CantidadAdjuntos = 1 };
         Assert.True((await azure.SendWithAttachmentsAsync(outbox, [new("Respuesta.pdf", "application/pdf", [1, 2, 3])], default)).Success);
         var actual = Assert.Single(sent!.Attachments);

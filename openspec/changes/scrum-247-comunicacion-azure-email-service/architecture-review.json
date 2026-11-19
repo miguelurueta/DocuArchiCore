@@ -1,0 +1,145 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-19T20:09:15.323041+00:00",
+  "commitSha": "05dbcf91cda5907ce015514d057eea8b17a44d40",
+  "scope": "SCRUM-247 compatible ACS provider delta",
+  "implementationCommits": {
+    "MiApp.Services": "b560574bd75714b9ee4e6d07f5544eb410ac8037",
+    "DocuArchi.Api": "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "No nuevo endpoint ni modificacion del contrato HTTP o su manejo de errores; cambio interno ACS y composicion DI. Se conservan excepciones y diagnostico Worker."
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex: contraste directo de fuentes y pruebas locales SCRUM-247",
+    "reviewedAtUtc": "2026-11-19T19:17:01.943927+00:00",
+    "members": [
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.AzureCommunicationServicesEmailProvider.ctor(:IOptions<EmailAcsOptions>,:ILogger<AzureCommunicationServicesEmailProvider>,:EmailClient?)",
+        "sourceHash": "ec516bac80a40e0466db2919ca11a19e62c6127d9553c7f7e69a5cabda38ccbd",
+        "status": "passed",
+        "explanation": "Constructores conservan sobrecarga publicada y permiten mapper opcional; validan opciones/logger y usan mapper por defecto sin capturar contexto HTTP."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.AzureCommunicationServicesEmailProvider.ctor(:IOptions<EmailAcsOptions>,:ILogger<AzureCommunicationServicesEmailProvider>,:EmailClient?,:IAzureCommunicationEmailMapper?)",
+        "sourceHash": "7e378cd817752b148e1775d20a5882fbb21702fce7d81ac56d2d991e948738e7",
+        "status": "passed",
+        "explanation": "Constructores conservan sobrecarga publicada y permiten mapper opcional; validan opciones/logger y usan mapper por defecto sin capturar contexto HTTP."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendAsync`0(:RaEmailOutbox,:CancellationToken)",
+        "sourceHash": "1ee8ba40de8e2011abddc5e95b24b31e5c16704f5a10ae867d57c8331fa44645",
+        "status": "passed",
+        "explanation": "Conserva IEmailProvider; valida cancelacion y manifiesto antes de delegar, evitando descartar adjuntos. XML describe rechazo local y propagacion remota.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Conserva IEmailProvider; valida cancelacion y manifiesto antes de delegar, evitando descartar adjuntos. XML describe rechazo local y propagacion remota."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendWithAttachmentsAsync`0(:RaEmailOutbox,:IReadOnlyList<EmailAttachmentContent>,:CancellationToken)",
+        "sourceHash": "8b1d2897fe6dfe7e82ccb37069dc4d22061c2d38246d9c34c93323f6a5175d45",
+        "status": "passed",
+        "explanation": "Conserva IEmailAttachmentProvider; exige conteo positivo coincidente y nombre seguro antes de delegar. No obtiene rutas ni omite bytes.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Conserva IEmailAttachmentProvider; exige conteo positivo coincidente y nombre seguro antes de delegar. No obtiene rutas ni omite bytes."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync`0(:RaEmailOutbox,:IReadOnlyList<EmailAttachmentContent>,:CancellationToken)",
+        "sourceHash": "14f8526761dec88ecce8a234ee1931a8454be98c563e4c46915c864c1528790e",
+        "status": "passed",
+        "explanation": "Valida opciones y mensaje antes del SDK; vincula cancelacion/timeout, invoca una vez, valida operation.Id y relanza con throw para preservar tipo/HTTP. Finally registra solo metadatos controlados."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.CrearClienteSinReintentos`0(:EmailAcsOptions)",
+        "sourceHash": "1ef259b3503957cb5641d046c294cc29c0025294d9ac67fb99b5baf0ffc03e68",
+        "status": "passed",
+        "explanation": "Selecciona cadena de conexion o endpoint/clave y fija MaxRetries=0; no registra credenciales ni altera politicas del Worker."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.EmailAcsOptions.IsValid`0()",
+        "sourceHash": "68db515f2f77727e30ed99eb853ff869ad381303adaf1f2fda5a3e7abc001f48",
+        "status": "passed",
+        "explanation": "Conserva contrato publico: solo presencia de credenciales, sin prometer sintaxis valida o conectividad. XML y nombre historico justificados.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Conserva contrato publico: solo presencia de credenciales, sin prometer sintaxis valida o conectividad. XML y nombre historico justificados."
+        }
+      },
+      {
+        "id": "MiApp.Services:Service/Email/AzureCommunicationServicesEmailProvider.cs:MiApp.Services.Service.Email.EmailAcsOptions.ValidarLimitesLocales`0()",
+        "sourceHash": "a4a43a4ba7367913b4a0b0883122dd56cd2ef3d2f91b8fd7d4e00670b1ecaba0",
+        "status": "passed",
+        "explanation": "Comprueba timeout 1..300, cuerpo positivo y asunto 1..500 sin combinar longitudes HTML/texto."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs:MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper.IntentarPrepararMensaje`0(:RaEmailOutbox,:IReadOnlyList<EmailAttachmentContent>,:EmailAcsOptions,out:EmailMessage?,out:string?)",
+        "sourceHash": "c4bb8e12c76ecf5f63a8e42fac4dc2a12bd22191e034e64fa3bc451b6bedb2c6",
+        "status": "passed",
+        "explanation": "Interfaz e implementacion conservan firma bool con salidas message/errorCode; rechaza certificado/proveedor, traza, remitente, destinatarios completos y contenido antes de mapear bytes autorizados."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.IntentarPrepararMensaje`0(:RaEmailOutbox,:IReadOnlyList<EmailAttachmentContent>,:EmailAcsOptions,out:EmailMessage?,out:string?)",
+        "sourceHash": "cc5d6be1056931dbb9af3a1fe5e51daed4189a9578f68c0789bfba97f5cdba01",
+        "status": "passed",
+        "explanation": "Interfaz e implementacion conservan firma bool con salidas message/errorCode; rechaza certificado/proveedor, traza, remitente, destinatarios completos y contenido antes de mapear bytes autorizados."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.ValidarIdentificador`0(:string?,:int)",
+        "sourceHash": "904b1c03a99a50a496e0b1ee1f06988c17d921e88c468ba57b6daf8c4cacf4f3",
+        "status": "passed",
+        "explanation": "Nombre y XML describen identificador presente, acotado y sin caracteres de control; no afirma autorizacion de negocio."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.ValidarDireccion`0(:string?,:int)",
+        "sourceHash": "ab0661755d3ede66888910cff87ab4423a5301a2673eb6c4009b9bbb5aa79791",
+        "status": "passed",
+        "explanation": "Comprueba longitud, controles y coincidencia de direccion simple mediante MailAddress; no valida existencia remota del buzon."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper.IntentarLeerDestinatarios`0(:string?,out:List<EmailAddress>)",
+        "sourceHash": "4013593705a49893c39d24b54045a9ee62f90329a90b379dd88d0db3a709a369",
+        "status": "passed",
+        "explanation": "Lee arreglos historicos de cadenas/Email/email; no acepta parcialmente JSON ni direcciones invalidas; la lista solo se utiliza si retorna true."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck.primary(:IOptions<EmailAcsOptions>,:IOptions<EmailQueueOptions>)",
+        "sourceHash": "e63ab86e7d1fdc294d55d723959afcbc8dfcbbd53370fb9dd1935471bb1d268d",
+        "status": "passed",
+        "explanation": "Constructor primario expresa opciones locales y broker, sin clientes SDK ni repositorio; XML documenta ambos parametros."
+      },
+      {
+        "id": "MiApp.Services:Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs:MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationHealthCheck.CheckHealthAsync`0(:HealthCheckContext,:CancellationToken)",
+        "sourceHash": "344457c604ae182786d0ceb7d156268020c59f07eacb9b6557ec86d164b367cd",
+        "status": "passed",
+        "explanation": "Contrato IHealthCheck: cancelacion propagada, Healthy deshabilitado, Unhealthy opciones invalidas, Degraded con opciones presentes; sin red ni entrega ficticia.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Contrato IHealthCheck: cancelacion propagada, Healthy deshabilitado, Unhealthy opciones invalidas, Degraded con opciones presentes; sin red ni entrega ficticia."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions.AddEmailDispatchEngine`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "9c851fdeca639cd815d03a436aafeb1e8acc7c23dd6bcc5389467ba889d8579f",
+        "status": "passed",
+        "explanation": "Conserva extension publica y registros previos, agrega mapper TryAddSingleton y health scoped con guarda idempotente; no mueve composicion a Program.cs.",
+        "nameException": {
+          "kind": "compatibility",
+          "reason": "Conserva extension publica y registros previos, agrega mapper TryAddSingleton y health scoped con guarda idempotente; no mueve composicion a Program.cs."
+        }
+      }
+    ]
+  },
+  "requiredE2E": false,
+  "e2eDecision": "Inventario local_read_only ejecutado sin cobertura especifica; pruebas de SDK simulado, concurrencia y MySQL desechable. No envio remoto nuevo.",
+  "findings": [],
+  "evidence": "Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/Evidencias/avance-local.json",
+  "published": false,
+  "historicalFindingResolution": "Actualizacion autorizada del diagrama de proveedores SCRUM-245; suite completa sin fallos y dos pruebas externas omitidas.",
+  "inventoryReview": "Inventario actual consolidado sin filas obsoletas; nombres CLR genericos preservados. Contratos documentales recompilados: 2/2 correctos.",
+  "publicationReview": "Services #340 y API #266 mergeados con CI success; manifiesto fija siete repositorios y snapshot funcional alcanzable verificado en GitHub. Sin cambios de codigo posteriores a las pruebas locales."
+}

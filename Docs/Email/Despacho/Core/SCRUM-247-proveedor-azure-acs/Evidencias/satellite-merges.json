@@ -1,0 +1,44 @@
+{
+  "issue": "SCRUM-247",
+  "recordedAtUtc": "2026-11-19T20:07:40.508113+00:00",
+  "satellites": {
+    "MiApp.Services": {
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/340",
+      "headSha": "b560574bd75714b9ee4e6d07f5544eb410ac8037",
+      "mergeSha": "70004eeb1f24926c9d9d3788bbc70f9e5258df5a",
+      "mergedAtUtc": "2026-11-19T19:52:47Z",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/44601876857/job/135835423025"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/MiApp.Services/actions/runs/44601876857/job/135835146826"
+        }
+      ]
+    },
+    "DocuArchi.Api": {
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/266",
+      "headSha": "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b",
+      "mergeSha": "4bda047f6f59d810d1ca9d7930f66a948101721a",
+      "mergedAtUtc": "2026-11-19T20:07:03Z",
+      "checks": [
+        {
+          "name": "Multi Repo Backend Build",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/44602893537/job/135844354531"
+        },
+        {
+          "name": "Detect Build-Relevant Changes",
+          "conclusion": "success",
+          "url": "https://github.com/miguelurueta/DocuArchi.Api/actions/runs/44602893537/job/135844280521"
+        }
+      ]
+    }
+  },
+  "functionalSnapshot": "3ddab7a3dabb0fff64417e565059f93809589960",
+  "manifestSourcesVerifiedWithGitHub": true
+}
