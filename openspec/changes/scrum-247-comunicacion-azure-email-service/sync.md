@@ -1,54 +1,18 @@
-# Repo Impact Plan Template
-
-Use this template at the start of each Jira ticket (`SCRUM-247`) to decide exactly where to run `opsxj:new` and `opsxj:archive`.
-
-## Ticket
-
-- Jira key: `SCRUM-247`
-- Summary: `COMUNICACION-AZURE-EMAIL-SERVICE`
-- Coordinator change: `openspec/changes/scrum-247-comunicacion-azure-email-service/`
+# SCRUM-247 confirmed coordination
 
 ## Impact Matrix
 
-| Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
+| Repo | Impact | Impact Type | Reason | opsx:new | PR | opsx:archive | Status |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | n/a | pending | todo |
-| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Services | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
-| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | pending | n/a | pending | tracked |
+| DocuArchi.Api | yes | implementation_required | Confirmed compatible ACS delta | done | n/a | pending | planned |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | done | https://github.com/miguelurueta/DocuArchiCore/pull/787 | pending | todo |
+| DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | done | n/a | pending | n_a |
+| DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | done | n/a | pending | n_a |
+| MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
+| MiApp.Services | yes | implementation_required | Confirmed compatible ACS delta | done | n/a | pending | planned |
+| MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
+| MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
 
-## Operating Rule
+## Cross-repository handoff
 
-Run `opsxj:new SCRUM-247` only in rows with `Impacta? = yes`.
-Only repos marked `implementation_required` should open branch/commit/PR.
-Repos marked `traceability_only` stay in `sync.md` without opening empty PRs.
-Rows with `Impacta? = no` must stay as `n/a` to make scope explicit.
-
-## Typical API Change Pattern
-
-- `DocuArchi.Api`: usually yes
-- `MiApp.Services`: usually yes
-- `MiApp.Repository`: usually yes
-- `MiApp.DTOs`: usually yes
-- `MiApp.Models`: optional (only if model changes)
-- `DocuArchiCore` / `DocuArchiCore.Web`: only if coordinator or UI is in scope
-
-
-## Legibilidad en traspasos
-
-- Incluir AGENTS.md y Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) en cada traspaso a repos hermanos; no se heredan automaticamente. Exigir nombres descriptivos en espanol, XML util, validacion del codigo y codeReadabilityReview vigente por miembro.
-
-- Para documentacion aplicar Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08); el coordinador valida localmente las fuentes del alcance al cierre, sin tareas nuevas en CI.
-
-## Dependency Resolution
-
-Schema version: 1.0
-Source: opsxj:orchestrate:new
-
-| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
+Services and API changes apply coordinator AGENTS.md, Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08) and Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md (DOC-01..08). See design.md for exact routes, compatibility and ERR applicability. No application code was changed during discovery.

@@ -238,8 +238,8 @@
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "signature": "SendCoreAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
-      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.SendCoreAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)"
+      "signature": "EnviarCorreoPreparadoAsync(outbox: MiApp.Models.Models.Email.RaEmailOutbox, attachments: System.Collections.Generic.IReadOnlyList<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>, ct: System.Threading.CancellationToken): System.Threading.Tasks.Task<MiApp.Services.Service.Email.EmailProviderResult>",
+      "identity": "M:MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider.EnviarCorreoPreparadoAsync(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList{MiApp.Services.Service.Email.Attachments.EmailAttachmentContent},System.Threading.CancellationToken)"
     },
     {
       "repo": "MiApp.Services",

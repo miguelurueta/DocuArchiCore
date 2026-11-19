@@ -1,0 +1,59 @@
+{
+  "issueKey": "SCRUM-247",
+  "recordedAtUtc": "2026-11-19T19:45:27.251078+00:00",
+  "implementationCommits": {
+    "MiApp.Services": "b560574bd75714b9ee4e6d07f5544eb410ac8037",
+    "DocuArchi.Api": "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
+  },
+  "build": {
+    "errors": 0,
+    "warnings": 570,
+    "command": "dotnet build R:\\DocuArchiCore\\DocuArchiCore.sln --configuration Release --no-restore -p:UseSharedCompilation=false"
+  },
+  "focalTests": {
+    "passed": 68,
+    "failed": 0,
+    "exportOnlyNotCounted": 2
+  },
+  "documentationMutationTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "documentationToolRegression": {
+    "passed": 37,
+    "failed": 0
+  },
+  "readability": {
+    "members": 16,
+    "findings": []
+  },
+  "mysqlRegression": {
+    "passed": 311,
+    "skipped": 2,
+    "failed": 0,
+    "externalTestsNotExecuted": [
+      "EnviarCorreo_EndpointReal_PropagaTrazabilidad",
+      "VerifyPersistedSenderAndNoDuplicateOutbox"
+    ]
+  },
+  "previous246DiagramsPreserved": {
+    "01-Casos-De-Uso.md": "4e073c7b9481ca1be7251ca6ae7a0adeeed51314085b77764ee5c79ce666a5b6",
+    "02-Secuencia.md": "113fd7951bae2307c872eafd7cda42a2f63cf38430d20117769fa1d61a7b8181",
+    "03-Estados.md": "5753da8a66e43ff8e18515bc0e2fb26ebfdc74c76445a530d23e6094422786c5",
+    "04-Clases.md": "5062c17afaa5408a07f7fcadd9b15b779d7b21f45ad27037b8164dc30ca80f87",
+    "05-Flujo-Tecnico.txt": "e1a32f63a2dbab26acc4ed3a09c4e4df6208f6beb598590518ef802835bf74fa",
+    "06-Secuencia-HTTP.md": "947454ecdb71238753d6500813cda2b6967a2c8b25c216681ca9f43233b2ea0d",
+    "07-Secuencia-Adjuntos.md": "ff6e3ecc396cb66c3fa3a07ad16450de6a8e207eed978abc71db0e7e0aa54bd1",
+    "08-Secuencia-Recuperacion.md": "422d96c741656469b96185af4aa48b423cbaf5060cb3fbc05f2855c9ce98ecdc",
+    "09-Componentes.md": "ead67077ae34f333d209f22ceb89f5877c2eb84650095c51c80ab4d750f5eccb"
+  },
+  "externalEmailSent": false,
+  "published": false,
+  "fullSuitePassed": true,
+  "limitations": [
+    "No certifica ACS remoto, dominio autorizado ni entrega real de esta version.",
+    "Validacion estructural no acredita comportamiento completo ni cobertura total del backend."
+  ],
+  "externalTestsSkipped": 2,
+  "historicalDiagramFix": "SCRUM-245/Diagramas/07-Proveedores.md actualizado con autorizacion expresa; 645 simbolos compilados."
+}

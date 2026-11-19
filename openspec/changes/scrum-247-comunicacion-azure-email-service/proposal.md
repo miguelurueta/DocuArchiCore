@@ -1,25 +1,22 @@
 ## Why
-
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+SCRUM-246 ya entrega AzureCommunicationServicesEmailProvider y protecciones contra reenvios inciertos. SCRUM-247 consolida ese proveedor: la validacion de contenido persistido, separacion del mapper, timeout acotado, telemetria especifica y salud pasiva necesitan un delta verificable.
 
 ## What Changes
-
-- Crear artefactos base del cambio a partir del issue SCRUM-247.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Reutilizar IEmailProvider, IEmailAttachmentProvider, EmailProviderResult y EmailAcsOptions.
+- Extraer AzureCommunicationEmailMapper con interfaz y validacion antes de invocar ACS.
+- Incorporar limites locales compatibles, timeout vinculado y telemetria sin informacion sensible.
+- Incorporar AzureCommunicationHealthCheck pasivo y composicion modular.
+- Mantener cuarentena de resultados desconocidos, remitente persistido y adjuntos existentes.
+- Pruebas y documentacion propia de SCRUM-247, con validacion documental solo local.
 
 ## Capabilities
-
 ### New Capabilities
-- jira-scrum-247: Inicio de cambio OpenSpec originado en Jira issue SCRUM-247.
-
+- jira-scrum-247: endurecimiento compatible del adaptador ACS existente.
 ### Modified Capabilities
-- None.
+- None. Los contratos anteriores se preservan.
 
 ## Impact
-
-- Jira issue: https://contasoftcompany.atlassian.net/browse/SCRUM-247
-- OpenSpec change path: openspec/changes/scrum-247-comunicacion-azure-email-service/
-- Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
-- Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
-- Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+Jira: https://contasoftcompany.atlassian.net/browse/SCRUM-247
+Implementacion: MiApp.Services, DocuArchi.Api y DocuArchiCore.
+MiApp.Repository, MiApp.Models, MiApp.DTOs y Abstractions son contexto/dependencias sin delta funcional. Sin frontend, nuevos endpoints, DDL, Certimail, webhooks ni activacion de consumidores.
+Normas: openspec/context/OPSXJ_BACKEND_RULES.md y AGENTS.md; LEG-01..08, DOC-01..08 y aplicabilidad ERR-01..08 documentadas en design.md.

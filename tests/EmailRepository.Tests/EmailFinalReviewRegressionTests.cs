@@ -15,7 +15,7 @@ using Xunit;
 public sealed class EmailFinalReviewRegressionTests
 {
     private static RaEmailOutbox Outbox(string sender = "company-selected@example.invalid") => new() {
-        MessageId = "sender-regression", FromEmail = sender, ToEmails = "[{\"Email\":\"recipient@example.invalid\"}]",
+        MessageId = "sender-regression", CorrelationId = "sender-regression", FromEmail = sender, ToEmails = "[{\"Email\":\"recipient@example.invalid\"}]",
         Subject = "Synthetic adapter test", TextBody = "No network" };
 
     private static (AzureCommunicationServicesEmailProvider Provider, Mock<EmailClient> Client, List<EmailMessage> Sent) Adapter(string? globalSender = "global@example.invalid", bool credentials = true)

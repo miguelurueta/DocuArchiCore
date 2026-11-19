@@ -740,3 +740,655 @@ Inventario vigente: 632 simbolos. Filas nuevas de adjuntos y Worker; contratos p
 | MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | AcceptedSourceDbAliases: HashSet<string>;  |
 
 WF se admite solo por configuración explícita; persiste en el destino común y conserva empresa y contexto de adjuntos originales.
+
+## Referencias de composicion actual SCRUM-247
+
+El delta ACS y sus nuevas validaciones se documentan en [SCRUM-247](../SCRUM-247-proveedor-azure-acs/00-Alcance.md). Este anexo actualiza referencias compartidas; no modifica los diagramas historicos.
+
+| Repositorio | Ruta | Clase | Tipo | Firma |
+|---|---|---|---|---|
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | type | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | method | EnviarAsync(request: SolicitudEnvioCorreoDto?, ct: CancellationToken): Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>> |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | method | ContainsHeaderInjection(request: SolicitudEnvioCorreoDto): bool |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | method | ContainsCrLf(value: string?): bool |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | method | MapStatus(result: AppResponses<RespuestaEnvioCorreoDto>): int |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | method | Error(code: string, userMessage: string, requestId: string, field: string? = default, cause: Exception? = default): AppResponses<RespuestaEnvioCorreoDto> |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | constructor | .ctor(service: IServiceDespachoCorreo, claimValidation: IClaimValidationService, logger: ILogger<ControladorCorreo>): No aplica |
+| DocuArchi.Api | Controllers/Email/Despacho/ControladorCorreo.cs | DocuArchi.Api.Controllers.Email.Despacho.ControladorCorreo | function | EnviarAsync.Reject(code: string, message: string, field: string?): AppResponses<RespuestaEnvioCorreoDto> |
+| DocuArchi.Api | Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions | type | DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions |
+| DocuArchi.Api | Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions | method | AddEmailDispatchEngine(services: IServiceCollection, configuration: IConfiguration): IServiceCollection |
+| DocuArchi.Api | Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions | method | AddEmailDispatchRepositories(services: IServiceCollection): IServiceCollection |
+| DocuArchi.Api | Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs | DocuArchi.Api.Infrastructure.DependencyInjection.EmailServiceCollectionExtensions | method | AddEmailDispatchService(services: IServiceCollection, configuration: IConfiguration): IServiceCollection |
+| MiApp.Services | Service/Email/IServiceDespachoCorreo.cs | MiApp.Services.Service.Email.IServiceDespachoCorreo | type | MiApp.Services.Service.Email.IServiceDespachoCorreo |
+| MiApp.Services | Service/Email/IServiceDespachoCorreo.cs | MiApp.Services.Service.Email.IServiceDespachoCorreo | method | SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, cancellationToken: CancellationToken): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/IServiceDespachoCorreo.cs | MiApp.Services.Service.Email.IServiceDespachoCorreo | method | SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/IServiceDespachoCorreo.cs | MiApp.Services.Service.Email.IServiceDespachoCorreo | method | ConsultarEstadosAsync(messageId: string, defaultDbAlias: string, ct: CancellationToken): Task<AppResponses<IReadOnlyList<RaEmailEstado>>> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | type | MiApp.Services.Service.Email.ServicioDespachoCorreo |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, cancellationToken: CancellationToken): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | SolicitarEnvioAsync(solicitud: SolicitudEnvioCorreoDto, defaultDbAlias: string, idEmpresa: int, ct: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | ConsultarEstadosAsync(messageId: string, defaultDbAlias: string, ct: CancellationToken): Task<AppResponses<IReadOnlyList<RaEmailEstado>>> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Validate(request: SolicitudEnvioCorreoDto, out to: List<CorreoDestinatarioDto>, out cc: List<CorreoDestinatarioDto>, out bcc: List<CorreoDestinatarioDto>, out partial: bool): string? |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Replay(original: RaEmailOutbox, candidate: RaEmailOutbox, partial: bool, requestId: string): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Reference(request: SolicitudEnvioCorreoDto): string? |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Clean(value: string?): string? |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Control(value: string?): bool |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Required(value: string?, limit: int): bool |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Optional(value: string?, limit: int): bool |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Address(value: string?): bool |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Response(entity: RaEmailOutbox, replay: bool): RespuestaEnvioCorreoDto |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Success(entity: RaEmailOutbox, replay: bool, partial: bool, requestId: string): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | method | Failure<T>(code: string, requestId: string, stage: string = default, operation: string = default, cause: Exception? = default, upstreamErrors: Object[] = default): AppResponses<T> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | constructor | .ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | constructor | .ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator? = default): No aplica |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | function | SolicitarEnvioAsync.Fail(error: string, upstreamErrors: object[]?, cause: Exception?): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioDespachoCorreo.cs | MiApp.Services.Service.Email.ServicioDespachoCorreo | function | Validate.CleanRecipients(source: IReadOnlyList<CorreoDestinatarioDto>, destination: List<CorreoDestinatarioDto>): bool |
+| MiApp.Services | Service/Email/IIdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IIdempotencyKeyFactory | type | MiApp.Services.Service.Email.IIdempotencyKeyFactory |
+| MiApp.Services | Service/Email/IIdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IIdempotencyKeyFactory | method | Crear(correo: RaEmailOutbox, defaultDbAlias: string): string |
+| MiApp.Services | Service/Email/IIdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IIdempotencyKeyFactory | method | EsEquivalente(original: RaEmailOutbox, candidato: RaEmailOutbox, strict: bool): bool |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | type | MiApp.Services.Service.Email.IdempotencyKeyFactory |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | method | Crear(correo: RaEmailOutbox, defaultDbAlias: string): string |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | method | EsEquivalente(original: RaEmailOutbox, candidato: RaEmailOutbox, strict: bool): bool |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | method | Canonical(value: RaEmailOutbox, strict: bool): string |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | method | Recipients(json: string?, strict: bool): string[] |
+| MiApp.Services | Service/Email/IdempotencyKeyFactory.cs | MiApp.Services.Service.Email.IdempotencyKeyFactory | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | type | MiApp.Services.Service.Email.EmailDispatchOptions |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | method | IsValid(): bool |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | DefaultDbAlias: string;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | AcceptedSourceDbAliases: HashSet<string>;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | FromEmail: string;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxRecipients: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxCcRecipients: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxBccRecipients: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxSubjectLength: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxHtmlBodyLength: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | MaxTextBodyLength: int;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | GenerateCorrelationIdIfMissing: bool;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | EnablePartialSuccess: bool;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | EnableRecipientExistenceValidation: bool;  |
+| MiApp.Services | Service/Email/EmailDispatchOptions.cs | MiApp.Services.Service.Email.EmailDispatchOptions | property | EnableStrictIdempotency: bool;  |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.IEmailRecipientExistenceValidator | type | MiApp.Services.Service.Email.IEmailRecipientExistenceValidator |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.IEmailRecipientExistenceValidator | method | ValidateAsync(emailAddresses: IReadOnlyCollection<string>, cancellationToken: CancellationToken): Task<EmailRecipientExistenceResult> |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.DisabledEmailRecipientExistenceValidator | type | MiApp.Services.Service.Email.DisabledEmailRecipientExistenceValidator |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.DisabledEmailRecipientExistenceValidator | method | ValidateAsync(emailAddresses: IReadOnlyCollection<string>, cancellationToken: CancellationToken): Task<EmailRecipientExistenceResult> |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.DisabledEmailRecipientExistenceValidator | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/Queue/IServicioColaCorreo.cs | MiApp.Services.Service.Email.Queue.IServicioColaCorreo | type | MiApp.Services.Service.Email.Queue.IServicioColaCorreo |
+| MiApp.Services | Service/Email/Queue/IServicioColaCorreo.cs | MiApp.Services.Service.Email.Queue.IServicioColaCorreo | method | PublicarAsync(mensaje: EmailQueueMessageV1, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/ServicioColaCorreo.cs | MiApp.Services.Service.Email.Queue.ServicioColaCorreo | type | MiApp.Services.Service.Email.Queue.ServicioColaCorreo |
+| MiApp.Services | Service/Email/Queue/ServicioColaCorreo.cs | MiApp.Services.Service.Email.Queue.ServicioColaCorreo | method | PublicarAsync(mensaje: EmailQueueMessageV1, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/ServicioColaCorreo.cs | MiApp.Services.Service.Email.Queue.ServicioColaCorreo | constructor | .ctor(messageBus: IMessageBus, logger: ILogger<ServicioColaCorreo>): No aplica |
+| MiApp.Services | Service/Email/Queue/IMessageBus.cs | MiApp.Services.Service.Email.Queue.IMessageBus | type | MiApp.Services.Service.Email.Queue.IMessageBus |
+| MiApp.Services | Service/Email/Queue/IMessageBus.cs | MiApp.Services.Service.Email.Queue.IMessageBus | method | PublishAsync<T>(message: T, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/IMessageBus.cs | MiApp.Services.Service.Email.Queue.IMessageBus | method | AckAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/IMessageBus.cs | MiApp.Services.Service.Email.Queue.IMessageBus | method | NackAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/MessageBus.cs | MiApp.Services.Service.Email.Queue.MessageBus | type | MiApp.Services.Service.Email.Queue.MessageBus |
+| MiApp.Services | Service/Email/Queue/MessageBus.cs | MiApp.Services.Service.Email.Queue.MessageBus | method | PublishAsync<T>(message: T, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/MessageBus.cs | MiApp.Services.Service.Email.Queue.MessageBus | method | AckAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/MessageBus.cs | MiApp.Services.Service.Email.Queue.MessageBus | method | NackAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/MessageBus.cs | MiApp.Services.Service.Email.Queue.MessageBus | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | type | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | method | PublishAsync<T>(message: T, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | method | AckAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | method | NackAsync(messageId: string, ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | method | DisposeAsync(): ValueTask |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | method | CreateClient(options: EmailQueueOptions): ServiceBusClient |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusMessageBus.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusMessageBus | constructor | .ctor(options: IOptions<EmailQueueOptions>, logger: ILogger<AzureServiceBusMessageBus>): No aplica |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService | type | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.IClaimValidationService | method | ValidateClaim<T>(claimName: string): ClaimValidationResult<T> |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationService | type | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationService |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationService | method | ValidateClaim<T>(claimName: string): ClaimValidationResult<T> |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationService | constructor | .ctor(currentUserService: ICurrentUserService): No aplica |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | type | MiApp.Repository.Repositorio.Email.IRepositorioCorreo |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarEnvioAtomicoAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProceso?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProveedor?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailTipoEnvio?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEstadoCatalogoAsync(codigoEstado: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailEstadoCatalogo?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ExisteIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailIdempotencia?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarIdempotenciaAsync(entity: RaEmailIdempotencia, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarEstadoAsync(entity: RaEmailEstado, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ActualizarEstadoOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarDlqAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerDlqPorIdAsync(idEmailDlq: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailDlq?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ListarDlqPendientesAsync(codigoProceso: string?, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | MarcarDlqReprocesadoAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | RegistrarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ActualizarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ActualizarEstadoOutboxCondicionalAsync(entity: RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorCorrelationIdAsync(correlationId: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerOutboxPorReferenciaFuncionalAsync(referenciaFuncional: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEstadosPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEstadosPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEstadosPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEvidenciasPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerEvidenciasPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>> |
+| MiApp.Repository | Repositorio/Email/IRepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.IRepositorioCorreo | method | ObtenerDlqPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | type | MiApp.Repository.Repositorio.Email.RepositorioCorreo |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProceso?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProveedor?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailTipoEnvio?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEstadoCatalogoAsync(codigoEstado: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailEstadoCatalogo?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ExisteIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailIdempotencia?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarIdempotenciaAsync(entity: RaEmailIdempotencia, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarEstadoAsync(entity: RaEmailEstado, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ActualizarEstadoOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarDlqAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerDlqPorIdAsync(idEmailDlq: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailDlq?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ListarDlqPendientesAsync(codigoProceso: string?, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | MarcarDlqReprocesadoAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ActualizarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorCorrelationIdAsync(correlationId: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPorReferenciaFuncionalAsync(referenciaFuncional: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEstadosPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEstadosPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEstadosPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEvidenciasPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEvidenciasPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerDlqPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | QuerySingleAsync<T>(method: string, table: string, defaultDbAlias: string, filters: Dictionary<string, Object?>, cancellationToken: CancellationToken): Task<AppResponses<T>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | QueryListAsync<T>(method: string, table: string, defaultDbAlias: string, filters: Dictionary<string, Object?>, page: int, pageSize: int, cancellationToken: CancellationToken, orderBy: IEnumerable<string>?): Task<AppResponses<List<T>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | InsertAsync<T>(method: string, table: string, defaultDbAlias: string, entity: T, values: Dictionary<string, Object?>, keyName: string, cancellationToken: CancellationToken): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | UpdateAsync(method: string, table: string, defaultDbAlias: string, filters: Dictionary<string, Object?>, values: Dictionary<string, Object?>, cancellationToken: CancellationToken): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | BuildQuery(table: string, defaultDbAlias: string, filters: Dictionary<string, Object?>, page: int, pageSize: int, orderBy: IEnumerable<string>?): QueryOptions |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | BuildWrite(table: string, defaultDbAlias: string, values: Dictionary<string, Object?>, filters: Dictionary<string, Object?>?): QueryOptions |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | BuildOrderBy(orderBy: IEnumerable<string>?): List<OrderByField> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | CreateCampoParameterRegla(column: string): CampoParameterRegla |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | SanitizeValues(values: Dictionary<string, Object?>): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ValidateQuery(method: string, defaultDbAlias: string, filters: Dictionary<string, Object?>, cancellationToken: CancellationToken): Nullable<ValueTuple<string, string>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ValidateEntity<T>(method: string, defaultDbAlias: string, entity: T, values: Dictionary<string, Object?>, cancellationToken: CancellationToken): Nullable<ValueTuple<string, string>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ValidateIdempotencyKey(key: string?): Nullable<ValueTuple<string, string>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ValidatePage(page: int, pageSize: int): Nullable<ValueTuple<string, string>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | StartActivity(method: string, table: string, defaultDbAlias: string, traceValues: IEnumerable<KeyValuePair<string, Object?>>): Activity? |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | BuildMeta<T>(result: QueryResult<T>, method: string, durationMs: Double): AppMeta |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | BuildMeta(method: string, durationMs: Double, status: string): AppMeta |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | Success<T>(method: string, data: T, message: string, meta: AppMeta? = default): AppResponses<T> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | Failure<T>(code: string, message: string, data: T = default, meta: AppMeta? = default, errors: Object[] = default): AppResponses<T> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | EngineFailure<T>(method: string, message: string, meta: AppMeta, data: T = default, cause: Exception? = default, engineCode: Nullable<int> = default): AppResponses<T> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ExceptionFailure<T>(method: string, exception: Exception, started: long, data: T = default): AppResponses<T> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | SanitizeMessage(message: string?): string |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | GetCreatedBy(values: Dictionary<string, Object?>): string |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | OutboxValues(entity: RaEmailOutbox): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | OutboxStatusValues(entity: RaEmailOutbox): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | IdempotenciaValues(entity: RaEmailIdempotencia): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | EstadoValues(entity: RaEmailEstado): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | DlqValues(entity: RaEmailDlq): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | DlqReprocesadoValues(entity: RaEmailDlq): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | EvidenciaValues(entity: RaEmailEvidenciaCertificada): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | EvidenciaUpdateValues(entity: RaEmailEvidenciaCertificada): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Despacho.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Despacho.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Despacho.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Despacho.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ActualizarEstadoOutboxCondicionalAsync(entity: RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Remitentes.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Transactions.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | RegistrarEnvioAtomicoAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.Transactions.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | method | ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreo.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreo | constructor | .ctor(dapperCrudEngine: IDapperCrudEngine, logger: ILogger<RepositorioCorreo>): No aplica |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | type | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | Adjuntos: IReadOnlyList<string>;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | CodigoProceso: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | EntidadNegocio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | IdEntidadNegocio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | NumeroRadicado: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | ReferenciaFuncional: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | CorrelationId: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | IdempotencyKey: string; required; Required(), MaxLength(180) |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | FromEmail: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | FromName: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | To: IReadOnlyList<CorreoDestinatarioDto>; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | Cc: IReadOnlyList<CorreoDestinatarioDto>;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | Bcc: IReadOnlyList<CorreoDestinatarioDto>;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | Subject: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | HtmlBody: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | TextBody: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | ProveedorEnvio: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | TipoEnvio: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/SolicitudEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto | property | RequiereCertificado: bool;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | type | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | IdEmailOutbox: long;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | MessageId: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | CorrelationId: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | CodigoProceso: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | EntidadNegocio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | IdEntidadNegocio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | NumeroRadicado: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | ReferenciaFuncional: string?;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | ProveedorEnvio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | TipoEnvio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | EstadoEnvio: string; required;  |
+| MiApp.DTOs | DTOs/Email/Core/RespuestaEnvioCorreoDto.cs | MiApp.DTOs.DTOs.Email.Core.RespuestaEnvioCorreoDto | property | FueIdempotente: bool;  |
+| MiApp.DTOs | DTOs/Email/Core/CorreoDestinatarioDto.cs | MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto | type | MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto |
+| MiApp.DTOs | DTOs/Email/Core/CorreoDestinatarioDto.cs | MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Email/Core/CorreoDestinatarioDto.cs | MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto | property | Email: string; required; Required(), EmailAddress(), MaxLength(255) |
+| MiApp.DTOs | DTOs/Email/Core/CorreoDestinatarioDto.cs | MiApp.DTOs.DTOs.Email.Core.CorreoDestinatarioDto | property | Name: string?; MaxLength(255) |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | type | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | IdEmailOutbox: long;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | MessageId: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | CorrelationId: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | CodigoProceso: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | EntidadNegocio: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | IdEntidadNegocio: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | NumeroRadicado: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | ReferenciaFuncional: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | ProveedorEnvio: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | TipoEnvio: string;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | RequiereCertificado: int;  |
+| MiApp.DTOs | DTOs/Email/Queue/EmailQueueMessageV1.cs | MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1 | property | CreatedAtUtc: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | type | MiApp.Models.Models.Email.RaEmailOutbox |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CantidadAdjuntos: int;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | HashManifiestoAdjuntos: string?; MaxLength(64) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | IdEmailOutbox: int; Key() |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | IdEmailProceso: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CodigoProceso: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | EntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | IdEntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | NumeroRadicado: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ReferenciaFuncional: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | MessageId: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CorrelationId: string; Required(), MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | IdempotencyKey: string?; MaxLength(180) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ProveedorEnvio: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | TipoEnvio: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | RequiereCertificado: int;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | FromEmail: string; Required(), MaxLength(255) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | FromName: string?; MaxLength(255) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ToEmails: string; Required() |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CcEmails: string?;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | BccEmails: string?;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | Subject: string; Required(), MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | HtmlBody: string?;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | TextBody: string?;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | EstadoEnvio: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | Intento: int;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ProviderMessageId: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | QueuedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | LastAttemptAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | SentAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | DeliveredAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | FailedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ErrorCode: string?; MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | ErrorMessage: string?;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | IdEmailOutboxOrigen: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | MessageIdOrigen: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | TipoOperacion: string; Required(), MaxLength(30) |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailOutbox.cs | MiApp.Models.Models.Email.RaEmailOutbox | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | type | MiApp.Models.Models.Email.RaEmailIdempotencia |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | IdEmailIdempotencia: int; Key() |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | IdEmailOutbox: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | IdempotencyKey: string; Required(), MaxLength(180) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | MessageId: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | CorrelationId: string; Required(), MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | CodigoProceso: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | EntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | IdEntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | NumeroRadicado: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | ReferenciaFuncional: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailIdempotencia.cs | MiApp.Models.Models.Email.RaEmailIdempotencia | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | type | MiApp.Models.Models.Email.RaEmailEstado |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | IdEmailEstado: int; Key() |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | IdEmailOutbox: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | MessageId: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | CorrelationId: string; Required(), MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | CodigoProceso: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | EntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | IdEntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | NumeroRadicado: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | ReferenciaFuncional: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | EstadoEnvio: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | ProveedorEnvio: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | TipoEnvio: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | ProviderMessageId: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | Intento: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | ErrorCode: string?; MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | ErrorMessage: string?;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | Observacion: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEstado.cs | MiApp.Models.Models.Email.RaEmailEstado | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | type | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | IdEmailConfiguracionEmpresa: int; Key() |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | IdEmpresa: int;  |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | FromEmail: string; Required(), MaxLength(255) |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | NombreRemitente: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | FechaCreacion: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | FechaActualizacion: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailConfiguracionEmpresa.cs | MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa | property | CreadoPor: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | type | MiApp.Models.Models.Email.RaEmailProceso |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | IdEmailProceso: int; Key() |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | Codigo: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | DescripcionProceso: string; Required(), MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | DetalleProceso: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | ProveedorEnvioDefecto: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | TipoEnvioDefecto: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | RequiereCertificado: int;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | RequiereRadicado: int;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | ReferenciaPrincipal: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | EntidadNegocioSugerida: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | Orden: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailProceso.cs | MiApp.Models.Models.Email.RaEmailProceso | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | type | MiApp.Models.Models.Email.RaEmailProveedor |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | IdEmailProveedor: int; Key() |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | Codigo: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | DescripcionProveedor: string; Required(), MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | DetalleProveedor: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | PermiteCertificado: int;  |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | Orden: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailProveedor.cs | MiApp.Models.Models.Email.RaEmailProveedor | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | type | MiApp.Models.Models.Email.RaEmailTipoEnvio |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | IdEmailTipoEnvio: int; Key() |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | Codigo: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | DescripcionTipoEnvio: string; Required(), MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | DetalleTipoEnvio: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | Orden: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailTipoEnvio.cs | MiApp.Models.Models.Email.RaEmailTipoEnvio | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | type | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | property | success: bool;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | property | message: string;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | property | data: T;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | property | meta: AppMeta?;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppResponses`1 | property | errors: Object[];  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | type | MiApp.DTOs.DTOs.Utilidades.AppMeta |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | Total: int;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | Page: int;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | PageSize: int;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | Status: string?;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | RequestId: string?;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | ResponseVersion: string?;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | RetryAfterMs: Nullable<int>;  |
+| MiApp.DTOs | DTOs/Utilidades/AppResponses.cs | MiApp.DTOs.DTOs.Utilidades.AppMeta | property | Metadata: Dictionary<string, Object?>?;  |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | type | MiApp.DTOs.DTOs.Errors.AppError |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | constructor | .ctor(): No aplica |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | property | Type: string;  |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | property | Code: string?;  |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | property | Message: string;  |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | property | UserMessage: string?;  |
+| MiApp.DTOs | DTOs/Errors/AppError.cs | MiApp.DTOs.DTOs.Errors.AppError | property | Field: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 | type | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 | property | Success: bool;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 | property | ClaimValue: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/ClaimValidationService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ClaimValidationResult`1 | property | Response: AppResponses<T>?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | type | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | method | ResolveLoginOrThrow(): string |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | method | ResolveUsuarioIdOrThrow(): int |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | method | ResolveAliasOrThrow(): string |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | method | HasPermission(v: string): bool |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | method | GetClaimValue(claimType: string): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | UserId: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | Permisos: List<string>;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | uid: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | UserIdInt: int;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | Login: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | UsuarioIdInt: int;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | Alias: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.ICurrentUserService | property | Nombre: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | type | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | HasPermission(permission: string): bool |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | ResolveLoginOrThrow(): string |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | ResolveUsuarioIdOrThrow(): int |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | ResolveAliasOrThrow(): string |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | GetClaimValue(claimType: string): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | ResolveUsuarioIdOrDefault(): int |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | GetFirstClaimValue(claimTypes: string[]): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | ResolveLegacyLogin(): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | NormalizeLogin(value: string?): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | method | NormalizeText(value: string?): string? |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | constructor | .ctor(accessor: IHttpContextAccessor): No aplica |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | Login: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | Alias: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | Nombre: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | uid: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | UserIdInt: int;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | UsuarioIdInt: int;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | UserId: string?;  |
+| MiApp.Services | Service/Seguridad/Autorizacion/CurrentClaim/CurrentUserService.cs | MiApp.Services.Service.Seguridad.Autorizacion.CurrentClaim.CurrentUserService | property | Permisos: List<string>;  |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.EmailRecipientExistenceResult | type | MiApp.Services.Service.Email.EmailRecipientExistenceResult |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.EmailRecipientExistenceResult | constructor | .ctor(IsSupported: bool, InvalidAddresses: IReadOnlySet<string>): No aplica |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.EmailRecipientExistenceResult | property | IsSupported: bool;  |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.EmailRecipientExistenceResult | property | InvalidAddresses: IReadOnlySet<string>;  |
+| MiApp.Services | Service/Email/IEmailRecipientExistenceValidator.cs | MiApp.Services.Service.Email.EmailRecipientExistenceResult | property | Unsupported: EmailRecipientExistenceResult;  |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | type | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | method | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | method | ProcessMessageAsync(args: ProcessMessageEventArgs): Task |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | method | DisposeAsync(): ValueTask |
+| MiApp.Services | Service/Email/Queue/AzureServiceBusEmailConsumer.cs | MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer | constructor | .ctor(options: IOptions<EmailQueueOptions>, scopeFactory: IServiceScopeFactory, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>, clientOverride: ServiceBusClient? = default, status: EmailWorkerStatus? = default): No aplica |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | type | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | method | RecordProviderFailure(error: Exception, outboxId: int): EmailProviderFailureDiagnostic |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | method | ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo> |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | constructor | .ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | constructor | .ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>): No aplica |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo | constructor | .ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?, logger: ILogger<ProcesadorMensajeCorreo>): No aplica |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo | type | MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo | method | ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo> |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo | type | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo | constructor | .ctor(Confirmar: bool, EnviarDlq: bool, Codigo: string): No aplica |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo | property | Confirmar: bool;  |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo | property | EnviarDlq: bool;  |
+| MiApp.Services | Service/Email/Queue/ProcesadorMensajeCorreo.cs | MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo | property | Codigo: string;  |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryService.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService | type | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryService.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService | method | RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int> |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryService.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService | constructor | .ctor(repository: IRepositorioCorreo, queue: IServicioColaCorreo, options: IOptions<EmailQueueOptions>, logger: ILogger<EmailOutboxRecoveryService>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryWorker.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker | type | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryWorker.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker | method | ExecuteAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/EmailOutboxRecoveryWorker.cs | MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker | constructor | .ctor(scopeFactory: IServiceScopeFactory, options: IOptions<EmailQueueOptions>, logger: ILogger<EmailOutboxRecoveryWorker>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica |
+| MiApp.Services | Service/Email/Queue/EmailDispatchWorkerHostedService.cs | MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService | type | MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService |
+| MiApp.Services | Service/Email/Queue/EmailDispatchWorkerHostedService.cs | MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService | method | ExecuteAsync(stoppingToken: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/EmailDispatchWorkerHostedService.cs | MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService | constructor | .ctor(scopeFactory: IServiceScopeFactory, logger: ILogger<EmailDispatchWorkerHostedService>): No aplica |
+| MiApp.Services | Service/Email/Queue/ConsumidorMensajesBase.cs | MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase | type | MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase |
+| MiApp.Services | Service/Email/Queue/ConsumidorMensajesBase.cs | MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase | method | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/ConsumidorMensajesBase.cs | MiApp.Services.Service.Email.Queue.ConsumidorMensajesBase | constructor | .ctor(logger: ILogger): No aplica |
+| MiApp.Services | Service/Email/Queue/NoOpConsumidorMensajes.cs | MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes | type | MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes |
+| MiApp.Services | Service/Email/Queue/NoOpConsumidorMensajes.cs | MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes | method | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/NoOpConsumidorMensajes.cs | MiApp.Services.Service.Email.Queue.NoOpConsumidorMensajes | constructor | .ctor(logger: ILogger<NoOpConsumidorMensajes>): No aplica |
+| MiApp.Services | Service/Email/Queue/IConsumidorMensajes.cs | MiApp.Services.Service.Email.Queue.IConsumidorMensajes | type | MiApp.Services.Service.Email.Queue.IConsumidorMensajes |
+| MiApp.Services | Service/Email/Queue/IConsumidorMensajes.cs | MiApp.Services.Service.Email.Queue.IConsumidorMensajes | method | ConsumirAsync(ct: CancellationToken): Task |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | type | MiApp.Services.Service.Email.Queue.EmailQueueOptions |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | method | IsValid(): bool |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | LogicalQueueName: string;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | QueueName: string;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | DeadLetterQueueName: string;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | MaxRetries: Nullable<int>;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | RetryDelaySeconds: Nullable<int>;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | PrefetchCount: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | MaxConcurrentCalls: Nullable<int>;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | BrokerPrefetchCount: Nullable<int>;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | MaxProcessingAttempts: Nullable<int>;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | HandlerTimeoutSeconds: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | MaxAutoLockRenewalSeconds: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | ShutdownTimeoutSeconds: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | EffectiveMaxDeliveries: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | EffectiveMaxProcessingAttempts: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | EffectiveMaxConcurrentCalls: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | EffectivePrefetchCount: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | RecoveryIntervalSeconds: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | RecoveryStaleAfterSeconds: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | RecoveryPageSize: int;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | UseAzureServiceBus: bool;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | ConnectionString: string?;  |
+| MiApp.Services | Service/Email/Queue/EmailQueueOptions.cs | MiApp.Services.Service.Email.Queue.EmailQueueOptions | property | FullyQualifiedNamespace: string?;  |
+| MiApp.Services | Service/Email/Queue/QueueHealthCheck.cs | MiApp.Services.Service.Email.Queue.QueueHealthCheck | type | MiApp.Services.Service.Email.Queue.QueueHealthCheck |
+| MiApp.Services | Service/Email/Queue/QueueHealthCheck.cs | MiApp.Services.Service.Email.Queue.QueueHealthCheck | method | CheckHealthAsync(context: HealthCheckContext, ct: CancellationToken = default): Task<HealthCheckResult> |
+| MiApp.Services | Service/Email/Queue/QueueHealthCheck.cs | MiApp.Services.Service.Email.Queue.QueueHealthCheck | constructor | .ctor(bus: IMessageBus, options: IOptions<EmailQueueOptions>): No aplica |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProvider | type | MiApp.Services.Service.Email.IEmailProvider |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProvider | method | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProvider | property | ProviderCode: string;  |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProviderResolver | type | MiApp.Services.Service.Email.IEmailProviderResolver |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.IEmailProviderResolver | method | Resolve(providerCode: string): IEmailProvider |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | type | MiApp.Services.Service.Email.EmailProviderResult |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | constructor | .ctor(Success: bool, ProviderMessageId: string? = default, ErrorCode: string? = default, ErrorMessage: string? = default): No aplica |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | property | Success: bool;  |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | property | ProviderMessageId: string?;  |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | property | ErrorCode: string?;  |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | property | ErrorMessage: string?;  |
+| MiApp.Services | Service/Email/IEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResult | property | PermanentFailure: bool;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | type | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | constructor | .ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default): No aplica |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | constructor | .ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | property | ProviderCode: string;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | function | EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): EmailProviderResult |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | type | MiApp.Services.Service.Email.EmailAcsOptions |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | method | IsValid(): bool |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | method | ValidarLimitesLocales(): bool |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | Endpoint: string?;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | ConnectionString: string?;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | SenderAddress: string?;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | AccessKey: string?;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | TimeoutSeconds: int;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | MaxBodyLength: int;  |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.EmailAcsOptions | property | MaxSubjectLength: int;  |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | type | MiApp.Services.Service.Email.CertimailEmailProvider |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | method | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | property | ProviderCode: string;  |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResolver | type | MiApp.Services.Service.Email.EmailProviderResolver |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResolver | method | Resolve(providerCode: string): IEmailProvider |
+| MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.EmailProviderResolver | constructor | .ctor(providers: IEnumerable<IEmailProvider>): No aplica |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.IServicioCorreo | type | MiApp.Services.Service.Email.IServicioCorreo |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.IServicioCorreo | method | RegistrarEnvioAsync(request: SolicitudEnvioCorreoDto, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | type | MiApp.Services.Service.Email.ServicioCorreo |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | method | RegistrarEnvioAsync(request: SolicitudEnvioCorreoDto, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RespuestaEnvioCorreoDto>> |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | method | ValidEmail(email: string?): bool |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | method | Success(original: RaEmailOutbox, replay: bool): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | method | Propagate<T>(failure: AppResponses<T>): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | method | Fail(code: string, message: string): AppResponses<RespuestaEnvioCorreoDto> |
+| MiApp.Services | Service/Email/ServicioCorreo.cs | MiApp.Services.Service.Email.ServicioCorreo | constructor | .ctor(repository: IRepositorioCorreo): No aplica |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreoHealthCheck.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck | type | MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreoHealthCheck.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck | method | CheckAsync(defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>> |
+| MiApp.Repository | Repositorio/Email/RepositorioCorreoHealthCheck.cs | MiApp.Repository.Repositorio.Email.RepositorioCorreoHealthCheck | constructor | .ctor(repositorioCorreo: IRepositorioCorreo): No aplica |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | type | MiApp.Models.Models.Email.RaEmailEstadoCatalogo |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | IdEmailEstadoCatalogo: int; Key() |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | Codigo: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | DescripcionEstado: string; Required(), MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | DetalleEstado: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | EsEstadoFinal: int;  |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | Orden: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEstadoCatalogo.cs | MiApp.Models.Models.Email.RaEmailEstadoCatalogo | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | type | MiApp.Models.Models.Email.RaEmailDlq |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | IdEmailDlq: int; Key() |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | IdEmailOutbox: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | MessageId: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | CorrelationId: string; Required(), MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | CodigoProceso: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | EntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | IdEntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | NumeroRadicado: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ReferenciaFuncional: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ProveedorEnvio: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | TipoEnvio: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | Payload: string; Required() |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | Intento: int;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ErrorCode: string?; MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ErrorMessage: string?;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | FallidoAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | Reprocesado: int;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ReprocesadoAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | ReprocesadoBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | CreatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailDlq.cs | MiApp.Models.Models.Email.RaEmailDlq | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | type | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | constructor | .ctor(): No aplica |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | IdEmailEvidenciaCertificada: int; Key() |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | IdEmailOutbox: Nullable<int>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | MessageId: string; Required(), MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | CorrelationId: string; Required(), MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | CodigoProceso: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | EntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | IdEntidadNegocio: string?; MaxLength(100) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | NumeroRadicado: string?; MaxLength(80) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | ReferenciaFuncional: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | CertimailMessageId: string?; MaxLength(150) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | DestinatarioOriginal: string; Required(), MaxLength(255) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | DestinatarioCertificado: string; Required(), MaxLength(300) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | RutaAcusePdf: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | RutaCadenaCustodiaXml: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | HashAcusePdf: string?; MaxLength(128) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | HashCadenaCustodiaXml: string?; MaxLength(128) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | FechaEnvio: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | FechaEntrega: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | FechaApertura: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | FechaEstampadoLegal: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | EstadoTrazaSmtp: string?; MaxLength(120) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | EstadoEvidencia: string; Required(), MaxLength(50) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | Observacion: string?; MaxLength(500) |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | Estado: int;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | CreatedAt: DateTime;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | UpdatedAt: Nullable<DateTime>;  |
+| MiApp.Models | Models/Email/RaEmailEvidenciaCertificada.cs | MiApp.Models.Models.Email.RaEmailEvidenciaCertificada | property | CreatedBy: string?; MaxLength(50) |
+| MiApp.Repository | Repositorio/Email/EmailRepositoryDiagnostic.cs | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic | type | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic |
+| MiApp.Repository | Repositorio/Email/EmailRepositoryDiagnostic.cs | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic | constructor | .ctor(): No aplica |
+| MiApp.Repository | Repositorio/Email/EmailRepositoryDiagnostic.cs | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic | property | Cause: Exception?;  |
+| MiApp.Repository | Repositorio/Email/EmailRepositoryDiagnostic.cs | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic | property | Operation: string;  |
+| MiApp.Repository | Repositorio/Email/EmailRepositoryDiagnostic.cs | MiApp.Repository.Repositorio.Email.EmailRepositoryDiagnostic | property | EngineCode: Nullable<int>;  |
+| MiApp.Services | Service/Email/EmailFailureDiagnostics.cs | MiApp.Services.Service.Email.EmailFailureDiagnostics | type | MiApp.Services.Service.Email.EmailFailureDiagnostics |
+| MiApp.Services | Service/Email/EmailFailureDiagnostics.cs | MiApp.Services.Service.Email.EmailFailureDiagnostics | method | CreateMetadata(stage: string, operation: string, cause: Exception? = default, upstreamErrors: Object[] = default): Dictionary<string, Object?> |
+| MiApp.Services | Service/Email/EmailFailureDiagnostics.cs | MiApp.Services.Service.Email.EmailFailureDiagnostics | method | Classify(cause: Exception?): ValueTuple<string?, string> |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | type | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | method | IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | method | ValidarIdentificador(value: string?, maximumLength: int): bool |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | method | ValidarDireccion(value: string?, maximumLength: int): bool |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | method | IntentarLeerDestinatarios(json: string?, out addresses: List<EmailAddress>): bool |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper | constructor | .ctor(): No aplica |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper | type | MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper |
+| MiApp.Services | Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs | MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper | method | IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool |

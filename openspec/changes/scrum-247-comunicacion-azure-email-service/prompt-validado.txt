@@ -1,0 +1,285 @@
+﻿PROMPT ARQUITECTONICO — SCRUMCORE-EMAIL-07
+Consolidar el proveedor Azure Communication Services Email existente
+Referencia de archivo: PROMPT247_7. Confirmar su correspondencia con Jira antes de publicar.
+
+ROL ESPERADO
+Arquitecto de software senior backend .NET 10 / C#, ASP.NET Core, Azure ACS,
+seguridad, contratos compatibles, procesamiento asincrono, resiliencia y pruebas.
+
+OBJETIVO
+Completar y endurecer el adaptador ACS para correos normales, reutilizando la
+implementacion existente de Email. Inspeccionar primero codigo, contratos,
+dependencias, configuracion privada y pruebas; implementar solo el delta faltante.
+No reconstruir el motor entregado en SCRUM-246 ni crear otro flujo de envio.
+Este documento contiene requisitos futuros, no certifica que ya esten implementados.
+
+CONTEXTO EXISTENTE Y TRAZABILIDAD
+Se verificaron en los repositorios locales estos componentes y contratos:
+
+Repositorio MiApp.Services, rutas relativas a su raiz:
+- Service/Email/AzureCommunicationServicesEmailProvider.cs:
+  AzureCommunicationServicesEmailProvider : IEmailProvider, IEmailAttachmentProvider.
+  Incluye actualmente la clase EmailAcsOptions.
+- Service/Email/IEmailProvider.cs:
+  IEmailProvider.ProviderCode : string.
+  IEmailProvider.SendAsync(RaEmailOutbox outbox, CancellationToken ct)
+    : Task<EmailProviderResult>.
+  EmailProviderResult(bool Success, string? ProviderMessageId = null,
+    string? ErrorCode = null, string? ErrorMessage = null),
+    con propiedad bool PermanentFailure { get; init; }.
+  IEmailProviderResolver.Resolve(string providerCode) : IEmailProvider.
+- Service/Email/Attachments/EmailAttachmentContracts.cs:
+  IEmailAttachmentProvider.SendWithAttachmentsAsync(RaEmailOutbox outbox,
+    IReadOnlyList<EmailAttachmentContent> attachments, CancellationToken ct)
+    : Task<EmailProviderResult>.
+- Service/Email/Queue/ProcesadorMensajeCorreo.cs:
+  ProcesadorMensajeCorreo.ProcesarAsync(EmailQueueMessageV1 mensaje,
+    int entrega, string alias, CancellationToken ct) : Task<ResultadoMensajeCorreo>.
+- Service/Email/Queue/EmailProviderFailureDiagnostic.cs:
+  EmailProviderFailureDiagnostic.FromException(Exception error)
+    : EmailProviderFailureDiagnostic.
+- Service/Email/Queue/EmailWorkerHealthCheck.cs: check existente del Worker;
+  no acredita conectividad ACS y no debe presentarse como si la comprobara.
+
+Repositorio MiApp.Repository:
+- Repositorio/Email/IRepositorioCorreo.cs:
+  ObtenerOutboxPorMessageIdAsync(string messageId, string defaultDbAlias,
+    CancellationToken cancellationToken = default)
+    : Task<AppResponses<RaEmailOutbox?>>.
+  El procesador actual utiliza ObtenerOutboxPorIdAsync(int idEmailOutbox,
+    string defaultDbAlias, CancellationToken cancellationToken = default),
+    con el mismo tipo de retorno. Preservar la lectura y los controles existentes.
+
+Repositorio DocuArchi.Api:
+- Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs:
+  AddEmailDispatchEngine(IServiceCollection services, IConfiguration configuration)
+    : IServiceCollection.
+- Controllers/Email/Despacho/ControladorCorreo.cs: frontera HTTP existente.
+
+Repositorio MiApp.Models: Models/Email/RaEmailOutbox.cs.
+Repositorio MiApp.DTOs: DTOs/Email/Queue/EmailQueueMessageV1.cs.
+Repositorio DocuArchiCore: solucion, pruebas, tooling y documentacion.
+Revalidar estas rutas y firmas al iniciar; registrar cualquier diferencia entre
+el codigo local de trabajo y los commits efectivamente publicados de SCRUM-246.
+
+Correspondencias del borrador anterior, sin crear duplicados por el nombre:
+RemitenteCorreoAzure -> AzureCommunicationServicesEmailProvider.
+IRemitenteCorreo -> IEmailProvider.
+ResultadoEnvioCorreo -> EmailProviderResult.
+IProveedorCorreoFactory -> IEmailProviderResolver / EmailProviderResolver.
+TrabajadorCorreo -> ProcesadorMensajeCorreo y los hosted services existentes.
+AzureCommunicationOptions -> evaluar primero EmailAcsOptions y su configuracion.
+AzureCommunicationEmailMapper y AzureCommunicationHealthCheck son propuestas;
+comprobar si hacen falta antes de introducirlas. No declararlas ya existentes.
+
+ALCANCE FUNCIONAL
+Proveedor AZURE_ACS, tipo NORMAL. Preservar los procesos configurados existentes,
+incluidos LOGIN_OTP, RECUPERACION_CLAVE, NOTIFICACION_TAREA_WORKFLOW,
+ALERTA_VENCIMIENTO y RADICACION_ENTRADA cuando sus catalogos los habiliten.
+Estos nombres no autorizan crear catalogos, enviar mensajes ni activar consumidores.
+Correo certificado, evidencias juridicas, Certimail, Event Grid y webhooks quedan
+fuera de esta implementacion; documentar su limite sin crear stubs adicionales.
+
+RESTRICCIONES CRITICAS
+1. Preservar EmailQueueMessageV1, firmas publicas, contratos publicados, errores
+   funcionales, comportamiento sin adjuntos y compatibilidad con adjuntos existentes.
+2. El Worker obtiene el Outbox, valida identidad/contexto, controla concurrencia,
+   estados, recuperacion y settlement. El proveedor recibe RaEmailOutbox y realiza
+   el mapeo/envio; no volver a consultar Outbox ni inyectar IRepositorioCorreo en
+   el proveedor si no existe una necesidad demostrada. No introducir SQL directo,
+   Dapper, HttpContext, Claims, acceso al broker, DLQ o escritura de estados en ACS.
+3. Cualquier cambio necesario de repositorio permanece en MiApp.Repository:
+   reutilizar IRepositorioCorreo, IDapperCrudEngine / DapperCrudEngine y QueryOptions;
+   consultas parametrizadas, sin concatenacion SQL y sin introducir otro ORM.
+4. AZURE_ACS nunca sustituye a Certimail para correo certificado. No cambiar el
+   selector de proveedor ni admitir que el cuerpo HTTP elija aliases o empresa.
+5. Preservar centralizacion DA/WF, autorizacion por contexto y controles de adjuntos.
+   No modificar gabinete, antivirus, retencion ni habilitar adaptadores de negocio.
+   Mantener RetainAllDuringTests y las cancelaciones OTP auditadas de SCRUM-246.
+6. Los repositorios son hermanos del coordinador. No crear MiApp.Services dentro
+   de DocuArchiCore ni reorganizar clases publicas solo para ajustar nomenclatura.
+7. Inspeccionar versiones del SDK y sus contratos reales. No asumir soporte remoto
+   ni idempotencia del proveedor por el simple hecho de disponer de MessageId.
+
+CONFIGURACION Y REMITENTE
+Reutilizar EmailDispatch:AzureAcs y la carga privada central existentes. Inspeccionar
+EmailAcsOptions.ConnectionString, Endpoint, AccessKey y SenderAddress. Preservar
+compatibilidad; no crear una seccion AzureCommunicationServices paralela por defecto.
+Los secretos pertenecen al archivo privado central, variables de entorno o Key Vault;
+no escribir credenciales en codigo, configuracion versionada, ejemplos ni reportes.
+El remitente proviene del Outbox validado y autorizado en el despacho de la empresa.
+SenderAddress global no debe sustituirlo ni ampliar autorizaciones. Comprobar que
+el recurso ACS corresponde al dominio conectado y al remitente autorizado; la
+validacion local de opciones no prueba esa configuracion remota.
+TimeoutSeconds=30, MaxBodyLength=500000 y MaxSubjectLength=500 son valores propuestos
+del borrador, no limites certificados de Azure ni opciones ya implementadas.
+Verificar restricciones del SDK/recurso y compatibilidad antes de adoptarlos;
+documentar unidad de medida, valores efectivos y pruebas de limites.
+
+FLUJO TECNICO DEL PROVEEDOR
+1. Recibir Outbox confiable del procesador, con CancellationToken del llamador.
+2. Validar configuracion, remitente autorizado, destinatarios To/Cc/Bcc, contenido,
+   caracteres de control, Subject y limites efectivos. No admitir To vacio ni
+   Subject vacio, ni simultaneamente HtmlBody y TextBody vacios.
+3. Reutilizar o extraer un mapper testeable hacia EmailMessage: remitente persistido,
+   To/Cc/Bcc, Subject, HtmlBody/TextBody y adjuntos autorizados cuando correspondan.
+   No construir contenido a partir de QueueMessage ni obtener documentos arbitrarios.
+4. Preservar SendAsync y SendWithAttachmentsAsync. Una llamada legacy no puede
+   omitir silenciosamente adjuntos persistidos. Mantener validacion de manifiesto,
+   hash/tamano y nombres seguros en las capas que actualmente son responsables.
+5. Invocar el SDK respetando CancellationToken y el presupuesto efectivo de tiempo.
+   El codigo actual usa EmailClient.SendAsync(WaitUntil.Started, message, ct).
+6. Conservar operation.Id como identificador que retorna el proveedor y documentar
+   su significado. Aceptacion/inicio de operacion no demuestra entrega al destinatario.
+7. Retornar EmailProviderResult para resultados conocidos y preservar la informacion
+   necesaria para que el Worker distinga rechazo confirmado y resultado incierto.
+
+SEMANTICA DISTRIBUIDA, ERRORES Y CANCELACION
+Asumir entrega at-least-once del broker, concurrencia, redelivery y ACK perdido.
+MessageId y CorrelationId deben conservarse; no prometen envio exactly-once en ACS.
+Tras aceptacion o posible aceptacion, un fallo de red, timeout, cancelacion o fallo
+de persistencia no autoriza reenviar automaticamente el correo.
+Preservar ENVIO_INCIERTO, exclusion persistente y comportamiento de SCRUM-246.
+Clasificar errores conocidos usando estado HTTP/tipo de excepcion y respuesta
+documentada: 400/remitente/destinatario/configuracion/autenticacion pueden ser
+rechazos permanentes si la evidencia lo acredita. 429/503/5xx y fallos de transporte
+requieren distinguir rechazo confirmado de resultado desconocido; no convertir
+todo timeout en ErrorTransitorio ni en un resultado booleano que active reenvios.
+Conservar el diagnostico sanitizado de causa y HTTP mediante los componentes
+existentes. No ocultar excepciones desconocidas como un rechazo confirmado.
+Propagar ct en toda operacion asincrona. No usar .Wait(), .Result ni sustituirlo
+por CancellationToken.None. Un timeout puede usar token vinculado, acotado y
+liberado; distinguirlo de la cancelacion solicitada por el llamador.
+Preservar OperationCanceledException segun el contrato del procesador; no consumir
+la cancelacion como si fuera un fallo ordinario reintentable.
+
+RESILIENCIA Y CONCURRENCIA
+El proveedor existente configura EmailClientOptions.Retry.MaxRetries = 0 para
+que la Outbox controle los intentos. Preservarlo salvo evidencia de seguridad
+de duplicados y cambio expresamente justificado. No agregar retries Polly,
+exponential backoff, circuit breaker o rate limiter activos en paralelo al Worker.
+Documentar puntos de extension futuros, Retry-After cuando aplique, presupuesto
+de intentos y limites. No presentar Retry Ready como una politica ya implementada.
+Cliente SDK reutilizable segun el lifetime existente y garantias verificadas;
+sin estado compartido mutable por correo ni servicios scoped capturados por singletons.
+
+HEALTH CHECK Y OBSERVABILIDAD
+Evaluar AzureCommunicationHealthCheck solo si aporta una comprobacion necesaria;
+mantenerlo separado de EmailWorkerHealthCheck. No enviar correos, consumir mensajes,
+crear Outbox ni modificar estados para comprobar salud. No inferir conectividad
+ACS a partir de EmailClient construido. Cualquier comprobacion remota debe tener
+una operacion soportada verificada, timeout y cancelacion; si falta, informar
+explicitamente que la conectividad no fue comprobada.
+Consolidar ActivitySource MiApp.Email.Azure y operacion AzureEmailProvider.Send
+cuando se implementen, reutilizando las convenciones actuales. Propagar MessageId,
+CorrelationId y contexto distribuido sin inventar una integracion webhook.
+Registrar requestId, usuarioId cuando exista contexto confiable, stage, operation,
+durationMs, errorCode, metaStatus y ProviderMessageId cuando este disponible.
+Un Worker sin usuario autenticado no debe inventar usuarioId ni depender de HttpContext.
+Aplicar Sanitizacion por lista permitida, limites y mensajes controlados.
+Prohibido registrar tokens, passwords, connection strings, AccessKey,
+contenido documental, SQL sensible, HTML/body, destinatarios completos y datos personales.
+No exponer ex.Message crudo, stack traces, rutas o respuestas SDK sin sanitizar.
+
+COMPOSICION DI Y FRONTERA HTTP
+Convencion: DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs.
+Program.cs conserva solo la llamada de alto nivel de la convencion
+builder.Services.Add<Modulo>(builder.Configuration).
+Para Email reutilizar EmailServiceCollectionExtensions.AddEmailDispatchEngine;
+inspeccionar su llamada real y no insertar registros individuales en Program.cs.
+Preservar la resolucion AZURE_ACS, los registros existentes y el lifetime correcto.
+
+Este ticket no requiere crear endpoints ni desarrollar frontend. La frontera
+existente se documenta como dependencia y se prueba por regresion cuando aplique.
+Convencion de controladores: DocuArchi.Api/Controllers/<Dominio>/<Componente>/.
+Ruta existente: DocuArchi.Api/Controllers/Email/Despacho/ControladorCorreo.cs.
+Preservar [ApiController], [Authorize], AppResponses<T> y delegar a service/use case;
+no acceso directo a repositorios desde Controller y no SQL en la frontera HTTP.
+Documentar Swagger/OpenAPI, DTOs y codigos HTTP reales del endpoint existente;
+la respuesta del proveedor no es una respuesta HTTP del Controller.
+Si el delta cambia errores de una API, aplicar la norma ERR-01 a ERR-08 del proyecto:
+Code funcional, UserMessage y requestId, causa preservada, Sanitizacion, contrato
+serializado y pruebas en Production. Reutilizar ErrorCatalog, ErrorDescriptor y
+ErrorResponseFactory existentes cuando correspondan; justificar compatibilidad
+antes de introducir una abstraccion nueva. Su mencion no obliga a migrar APIs
+ajenas al alcance ni acredita que esas clases ya existan para Email.
+
+PRUEBAS OBLIGATORIAS
+- Inventariar primero pruebas existentes y registrar exploracion E2E mediante
+  e2e:inventory en Tools/e2e-agent/; reutilizar infraestructura y CI actuales.
+- Build de proyectos impactados y solucion/composicion de entrega con dependencias
+  verificadas. Ejecutar pruebas unitarias y focales de contratos/DI/mapper/proveedor.
+- Opciones invalidas, remitente vacio/no autorizado, To vacio, JSON o direcciones
+  invalidos, Cc/Bcc, CRLF, Subject/body vacios y limites efectivos de contenido.
+- Conversion Outbox -> EmailMessage, contenido HTML/texto, adjuntos presentes y
+  flujo sin adjuntos; asegurar que no se pierdan ni se sustituyan por URLs.
+- Aceptacion ACS con operation.Id, rechazos permanentes, 429, 503, timeout, fallo
+  de transporte, resultado desconocido y cancelacion del llamador.
+- Verificar ausencia de retries de transporte y que un resultado incierto no
+  provoque reenvio automatico. Preservar regresion Worker, resolver e idempotencia.
+- Comprobar observabilidad y diagnostico sin secretos mediante aserciones reales;
+  respuesta serializada en Production si se modifica la frontera HTTP.
+- Health checks sin envios ni efectos persistentes; deshabilitado y no comprobado
+  no deben presentarse como conectividad confirmada.
+- Integracion ACS / E2E externa solo en entorno autorizado, remitente verificado,
+  destinatario de prueba, configuracion privada y sin consumir correos antiguos.
+  No enviar correos por ejecutar este prompt-review. Durante implementacion,
+  preparar prueba concreta antes de solicitar cualquier autorizacion adicional.
+- Distinguir aprobadas, fallidas, omitidas y no ejecutadas; documentar comando,
+  entorno, SHA y resultados. No declarar PASS externo por un mock o una compilacion.
+
+DOCUMENTACION TECNICA
+Ubicar documentacion existente y actualizar documentacion existente, conservando
+estructura y diagramas previos. Consultar primero el contexto de SCRUM-246.
+Convencion: Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+Con subcomponente: Docs/<Dominio>/<Componente>/<Subcomponente>/Core/SCRUM-000-resumen-del-asunto/.
+Ruta propuesta en DocuArchiCore para este encargo, tras confirmar el identificador:
+Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/.
+No crear documentos sueltos en la raiz de Docs ni duplicar documentacion historica.
+Entregar o actualizar, segun corresponda:
+- 01-Resumen.md y 02-Cambios-Tecnicos.md.
+- 04-Funciones.md: funciones, parametros, tipos, retorno, errores y dependencias.
+- 05-Pruebas.md: comandos, resultados y bloqueos reales.
+- 05-Contratos-Api.md y 06-Documento-Tecnico-Frontend.md: dependencia HTTP existente,
+  sus limites e impactos reales; indicar No aplica donde no haya cambio y conservar
+  que el alcance no incluye implementar frontend.
+- Inventario tecnico con repositorio, archivo relativo, clases/interfaces y
+  metodos exactos, sobrecargas, propiedades DTO, obligatoriedad y validaciones.
+- Diagramas/01-Casos-De-Uso.md, Diagramas/02-Secuencia.md,
+  Diagramas/03-Estados.md y Diagramas/04-Clases.md, reutilizando los existentes.
+  Secuencias con participantes reales, parametros/tipos, retornos, decisiones,
+  errores y vinculos al codigo. Separar simbolos de codigo, actores externos y
+  conceptos mediante convencion explicita.
+- Espacio separado Esquemas-Texto/ para flujo con cajas, flechas y decisiones:
+  cliente -> Controller -> Service -> Repository -> respuesta, y continuacion
+  asincrona Outbox -> cola -> Worker -> proveedor. No inventar bifurcaciones por rol,
+  endpoints o codigos HTTP; conservar los diagramas originales existentes.
+- Extender pruebas documentales ya disponibles con inventario de diagramas
+  requeridos, sintaxis y resolucion estructural/compilada de propietarios, firmas,
+  parametros y retornos. Integrarlas en CI y ejecutar el comando correspondiente.
+  Aclarar que esa validacion no demuestra toda la fidelidad del comportamiento.
+
+CRITERIOS DE ACEPTACION
+1. Delta identificado contra codigo y pruebas existentes; nombres reales y rutas
+   verificadas. Sin proveedores, contratos, opciones ni registros DI duplicados.
+2. AZURE_ACS conserva tipo NORMAL, remitente persistido autorizado, destinatarios,
+   cuerpos, trazabilidad y compatibilidad con adjuntos y llamadas legacy.
+3. Cancelacion, resultados inciertos, clasificacion y diagnostico no degradan las
+   protecciones del Worker contra envios duplicados. Ninguna excepcion cruda llega
+   al frontend; ningun secreto o contenido sensible llega a logs.
+4. Health check describe exactamente lo comprobado y no envia correos de prueba.
+5. DI modular, contratos publicos preservados y cero acceso a persistencia dentro
+   del proveedor. No activar retry/breaker/rate limiting nuevos por inferencia.
+6. Build, unitarias, focales y regresion pertinentes ejecutados; evidencia externa
+   diferenciada. Bloqueos y decisiones pendientes explicitados sin certificar PASS.
+7. Documentacion, diagramas, esquema tecnico e inventario coherentes con el codigo
+   finalmente implementado; validacion automatica estructural incorporada al CI.
+8. No cambiar gabinete, retencion, Certimail ni activar consumidores/correos antiguos.
+   Sin deuda critica nueva; justificar riesgos y compatibilidad encontrados.
+
+ENTREGABLE FINAL
+Resumen del delta y de los archivos modificados por repositorio; clases y metodos
+reales; decisiones de compatibilidad; pruebas con comandos/resultados; documentacion
+y diagramas finales; riesgos, bloqueos y componentes pendientes de verificar.
+El PASS de prompt-review acredita requisitos textuales. No sustituye revision de
+implementacion, compilacion, pruebas, revision arquitectonica ni aprobacion de CI.

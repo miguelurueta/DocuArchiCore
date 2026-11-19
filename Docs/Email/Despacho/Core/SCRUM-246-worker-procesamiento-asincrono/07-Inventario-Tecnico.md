@@ -1,6 +1,6 @@
-# Inventario técnico compilado — Worker y contratos compartidos
+# Inventario tecnico compilado: Worker y contratos compartidos
 
-Subconjunto hist?rico del Worker; inventario integral actual: [07-Inventario-Email-Completo.md](07-Inventario-Email-Completo.md). Generado desde los ensamblados del proyecto principal. Incluye interfaces, implementaciones y DTO/modelos inspeccionados. Los tipos y firmas conservan nulabilidad, opcionalidad y sobrecargas; las propiedades incluyen validaciones declaradas. No acredita comportamiento por sí solo.
+Inventario de la composicion actual. El delta ACS de SCRUM-247 se documenta en [su carpeta propia](../SCRUM-247-proveedor-azure-acs/00-Alcance.md). No modifica los nueve diagramas historicos.
 
 | Repositorio | Archivo | Propietario | Tipo | Firma |
 |---|---|---|---|---|
@@ -90,11 +90,10 @@ Subconjunto hist?rico del Worker; inventario integral actual: [07-Inventario-Ema
 | MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | type | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider |
 | MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
 | MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult> |
-| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | SendCoreAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult> |
-| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | CreateClient(options: EmailAcsOptions): EmailClient |
-| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | IsAddress(value: string?, maximumLength: int): bool |
-| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult> |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | method | CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient |
 | MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | constructor | .ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default): No aplica |
+| MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | constructor | .ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica |
 | MiApp.Services | Service/Email/AzureCommunicationServicesEmailProvider.cs | MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider | property | ProviderCode: string;  |
 | MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | type | MiApp.Services.Service.Email.CertimailEmailProvider |
 | MiApp.Services | Service/Email/CertimailEmailProvider.cs | MiApp.Services.Service.Email.CertimailEmailProvider | method | SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult> |
