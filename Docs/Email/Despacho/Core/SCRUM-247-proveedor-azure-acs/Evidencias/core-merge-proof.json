@@ -1,0 +1,21 @@
+{
+  "issue": "SCRUM-247",
+  "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/787",
+  "headSha": "455638092806160cd19944bf7d9b029d833d719e",
+  "mergeSha": "8f1369b71d4cd40811e725d4e3c3cce21f5f3de4",
+  "mergedAtUtc": "2026-11-19T20:35:17Z",
+  "ciRunId": 44608395696,
+  "ciAttempt": 2,
+  "ciConclusion": "success",
+  "requiredGateVerified": true,
+  "normalProtectedMerge": true,
+  "coordinationOnlySinceFunctionalCi": [
+    "openspec/changes/scrum-247-comunicacion-azure-email-service/orchestration-state.json",
+    "openspec/changes/scrum-247-comunicacion-azure-email-service/sync.md"
+  ],
+  "optionalSkippedJobs": [
+    "Validate immutable unit"
+  ],
+  "recordedAtUtc": "2026-11-19T20:35:18.825222+00:00",
+  "orchestratorLimitation": "Conservative skipped-job summary rejects an optional job despite successful immutable gate; standard merge verifies the actual aggregate gate and exact SHA."
+}

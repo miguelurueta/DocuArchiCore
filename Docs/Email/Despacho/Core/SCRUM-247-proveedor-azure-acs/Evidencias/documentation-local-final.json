@@ -1,0 +1,905 @@
+{
+  "status": "passed",
+  "reviewedAtUtc": "2026-11-19T20:40:25.399Z",
+  "fingerprint": "3d3dce1e38d7f24dab8f01ab047d6015ba2ccd78d165a3d726b76a9ec3afe3ee",
+  "sourceDigest": "79c46e61dec35034b8bd52a70f1e3fd202a2a355e88f1bc18c88169525fe2fd4",
+  "cached": false,
+  "command": "npm.cmd --prefix Tools/jira-open run opsxj:docs-validate-local -- -ConfigPath C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\documentation-local.json",
+  "currentHeads": [
+    {
+      "repo": "MiApp.Services",
+      "root": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services",
+      "head": "b560574bd75714b9ee4e6d07f5544eb410ac8037"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api",
+      "head": "ccef7e0bd4b0927dd3a35dfaacb99942cc226b3b"
+    }
+  ],
+  "scope": [
+    {
+      "repo": "MiApp.Services",
+      "root": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services",
+      "sources": [
+        "Service/Email/Attachments/EmailAttachmentContracts.cs",
+        "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+        "Service/Email/IEmailProvider.cs",
+        "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+        "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs"
+      ],
+      "contextSources": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api",
+      "sources": [
+        "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs"
+      ],
+      "contextSources": []
+    }
+  ],
+  "exclusions": [],
+  "symbols": 97,
+  "diagrams": 5,
+  "useCases": 4,
+  "findings": [],
+  "pending": [],
+  "hashes": [
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\AutoMapper.dll",
+      "sha256": "9e95d0f45c175ef972ab3a8bebc5be0115b780ca8fe86f6ce9f789edba9011df"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Azure.Communication.Email.dll",
+      "sha256": "2b13c8f4db02579ed78d432d785222d0c2127a5f4342a9ff462ca215dc377346"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Azure.Core.Amqp.dll",
+      "sha256": "d53d832629b76fcae7f0e0352788c43c79e13480247dba11e37961b60e52c142"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Azure.Core.dll",
+      "sha256": "d0773e2ebfc5dd9f478f82aff0f77f18f446268f22b95dc8201525dcd959d743"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Azure.Identity.dll",
+      "sha256": "af18f20be25b2895c912f3ba0a9f2901a82dda823edcad76e6a19eac9886a40f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Azure.Messaging.ServiceBus.dll",
+      "sha256": "f07a2a15b7a1276970e512e9486de8a2ea8b551833669b40f9c0117544191e5b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\BouncyCastle.Cryptography.dll",
+      "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\ClosedXML.dll",
+      "sha256": "ee486cd320cd25de70e9c210b437f4038fb6bf6efef411fd118f99d5c9a14806"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\ClosedXML.Parser.dll",
+      "sha256": "d63c63b69ee1eef7dcba04084b36564bf2d3fc7897c63365d4aea1659d3980f8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Dapper.dll",
+      "sha256": "784d15ba9fc95cdf049c927416486b15eb4ffca707195ef1ab32413b7f22f97c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\DocuArchi.Api.dll",
+      "sha256": "092e035333f1289f850b240a06f945e28ad9d31643069d59f739bf193c8826b3"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\DocuArchiCore.Abstractions.dll",
+      "sha256": "a7877d70c081232bd79247d5c06340e1f7237438f18616675f2b5010083ae81e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\DocumentFormat.OpenXml.dll",
+      "sha256": "5a0c237a7467dde85bce402d124b7a07777531607837eb59ee62a9a79905ff43"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\DocumentFormat.OpenXml.Framework.dll",
+      "sha256": "ddae1f34e78971a731193e459c3aed54314f93a54d51c2457e12ccc169bf5663"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\EntityFramework.dll",
+      "sha256": "22256671cc545f3f3cf3009d262fb40c4cd04571b8014ca883690f81f2ac9f35"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\EntityFramework.SqlServer.dll",
+      "sha256": "30ab1c4beb4cde48ceec73b8e6b16b0b2b300acfb20283d7028cd1a3074f2ce8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\ExcelNumberFormat.dll",
+      "sha256": "d7c45b8e4e1027831e2fc8cdf941faf51d28a66feacfcaaa737da73262e7b507"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Google.Protobuf.dll",
+      "sha256": "0580313cc4b0c4c37c455b04bcb17d1d23960aeb119b2e0a90f2516bbe040203"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.barcodes.dll",
+      "sha256": "c3246798a88abbea2bfcb57c1559edd846afbdd662b77413aad96cc269a57ac7"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.bouncy-castle-adapter.dll",
+      "sha256": "f510ef7e51b04b5c0e3f0c72545d9edcfca47388e872c8166e8b21f744275187"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.bouncy-castle-connector.dll",
+      "sha256": "efcade392f4a296a89e60ea5eec03ab56a4f8575ac74289893c20da308d1b515"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.commons.dll",
+      "sha256": "daff1fa7d853d537a6149611f8fbc7bc4fbb39f5dcf4d7e523aa89dd8e9ba443"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.forms.dll",
+      "sha256": "c2f1093ff9503aa86eddab037b3842a34a7df7e85d49d8578f65fd25fcf1052f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.io.dll",
+      "sha256": "1296a2af010e25c1954858ecc8ff0d012f891990d7bb6423e1fc9ff382d44f31"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.kernel.dll",
+      "sha256": "25a1cb189deba5af13980374b70654822ead023f635bd561cb98812462c0a509"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.layout.dll",
+      "sha256": "3550db7fe0d2bd505d7c42f3e34c90d0ecf4d46f0e1caaf70beda8dd2e5599a2"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.pdfa.dll",
+      "sha256": "56f2c56d8646a739d1a59c5432633778751ff3ae02a28c6c6864be299a2addf1"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.pdfua.dll",
+      "sha256": "40487fec2637c5fb771606e7a5ced087addcf7f44fc522c50f49108367c5f82b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.sign.dll",
+      "sha256": "9c510247a9043e364f5824989ffc132eba098be221a88b028a1009dfde19d2af"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.styledxmlparser.dll",
+      "sha256": "7571bce9d3283ba7b57dac382868a8034fec78eb2d25f4b7ed74b821afb40ce3"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\itext.svg.dll",
+      "sha256": "fc0cd8731bf97982fc2dcaed4f7dc4279b8de0aceadfaff119f82d0ac3fcb583"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\K4os.Compression.LZ4.dll",
+      "sha256": "e282aadc2353b864fe95cd5fb525a1a093d99a30a5bf2530b7ab831d56179816"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\K4os.Compression.LZ4.Streams.dll",
+      "sha256": "b146cf3c769000cd5e4458cfed5da3c0e838b7b2da6dbe6dad458cd5a0e3ce41"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\K4os.Hash.xxHash.dll",
+      "sha256": "19d73fa58c1f6c12c61f30eaad91881bd06f50caf4b462b061bc1b45d0a577cd"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\MiApp.DTOs.dll",
+      "sha256": "04add1b0f5e7e5b1d22bca53210c2962215752299c2c1fd36fc0df26a9c776cd"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\MiApp.Models.dll",
+      "sha256": "7bc1de08a3ea090a996e2cc42c327cd2d2131045610e8eb27affa18de2961118"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\MiApp.Repository.dll",
+      "sha256": "55d2e50614d96dcb95f6981ef2ea8106e9c11579555af24ab99afb8717f0be5f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\MiApp.Services.dll",
+      "sha256": "0d673650c6039e13607dc98a6de74ddc917affb3f3c36f7ed8231dbd5df4c886"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.AspNetCore.Authentication.JwtBearer.dll",
+      "sha256": "898ffc6174d79544d120771f569c671a15bc8178f7973bc9e1c5039be5fe5a43"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Azure.Amqp.dll",
+      "sha256": "eb58a9058b6cde95081608e1921967cc704d6e411745436b20c68caa37389980"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "94805b8f147e2ace9fd058f5be82aa06dbcb92b8d6f5284dc2cc870905f0a870"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Bcl.Cryptography.dll",
+      "sha256": "009a27b8e3093fdd2960bba63e4acd48eab05c4f8f8a6d9fe8c24b4657f44c4f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Data.SqlClient.dll",
+      "sha256": "9a803503419ec4a6ad71d41698a2e98cdf038fc9bdf29a29f4c828a7c71b2fb8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.DotNet.PlatformAbstractions.dll",
+      "sha256": "37ee80029f7ab134202cd6291e995d904dabe639ccf1ff2fa95076d7f878ced7"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha256": "d6c5e46c7c43834235abbbcb9767756f8e210f0fcc4b92137c57a2aa83b81b2e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Caching.Memory.dll",
+      "sha256": "50df53585dac029895a6d50a32212424aafbae87b9cc20ac0af5338677492983"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Binder.dll",
+      "sha256": "26064491ae0cfb2dad631e672f6307a1a6659faeab3275b16b3f2b029841389e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.CommandLine.dll",
+      "sha256": "df0e50837bac953ea298507e4e251b64130abaee8a7d2b045810cb66c56aaeef"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.dll",
+      "sha256": "b8fb3cee77f703ab623826f5585a9acecfbbd186b98e1912353784b0aa994fb6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+      "sha256": "f44e7a938bb4417e29925aa15dc121ac714157384819bc22e75f7af2e2779230"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.FileExtensions.dll",
+      "sha256": "07b4726e83356d65ddc922ea4cf10da10b90dc8c074b845483786e840b47c17d"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Ini.dll",
+      "sha256": "2bc0d603201d4ede980d15a4d817233f7fa7edc6109b2f8448203d0a0b4c5d3e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Json.dll",
+      "sha256": "49b6f5405bd45624edd3dd1286e82ccf7265eb5ed3befaa38902194395eff743"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.KeyPerFile.dll",
+      "sha256": "1ac08e16c3fa84c1e3f9328eb2b150ce3bb93e17be423bfb89f10511623e5694"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.UserSecrets.dll",
+      "sha256": "c41b46a33b97ecb715d9294763e335e65f277bd5217ff3a1222633313fc4e2d1"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Xml.dll",
+      "sha256": "8ffe68c3bb20c06ea4fc4ff329662398e7c0222dd47a4c550d2d4329dde9e64c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "6424c0b19a1cef1977db79eee164dcaeb3cba6abdaa583d6f5ff6413f7f7244a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "3b46ab8821557fbcabc90b307ad4e2d462fcfe66def0aaeeb478206cef79babc"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha256": "d99f6143691e8a409b4857bd65829189465c71ad7ef5dff0e63a36c9f8fae002"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.dll",
+      "sha256": "f2da53517fbd33cf08738dc8a439a3ba662b394fd8328d73107da635bc446f30"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+      "sha256": "3df995e75029f967a5fc9b30523c0655fc70682495a2cb08e15a7aaaaee5a6af"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+      "sha256": "1277a4a2879f8b7537f25e986fb6806c6cc074c07dbcbe98dacd0c02280478c6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Features.dll",
+      "sha256": "9a37af53f48d4cbcafd3de646c60cdc5d142a95b49de1f82aade1a919c4aecff"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha256": "f39acfb26fe3c3c977283e5efda4f0406418d58f446cfc0d4b1a843777a10651"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Composite.dll",
+      "sha256": "121741c7d06cfb30476e5b35c51e253cc52a5a8eb8df491b966b952abdf8cd57"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Embedded.dll",
+      "sha256": "e38f74e6126b082fa2f245bf80e9d6c64e682db9e51ab612d09e20b855f18b0f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Physical.dll",
+      "sha256": "79d43cd4ac4df4c45bb6d3af3cfa5d4c9218008430122af685cb3877e8737208"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.FileSystemGlobbing.dll",
+      "sha256": "8bfc34ee24e50eff81e18e6880bc55bc20c9efad1a2ee73bad2dc433c70f5e8a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Hosting.dll",
+      "sha256": "22eb6edfc401db5d4ec30783474a913b7c39de13a76a6607128980c50b6cd521"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Http.dll",
+      "sha256": "2cd8cf43d2b12b0c167e35fc6218945537f484899607279af8de23147755b695"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Identity.Core.dll",
+      "sha256": "86028b37a48d38cf87df6fa92768764a4e972f895f17dfeec4096222287bca88"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Identity.Stores.dll",
+      "sha256": "49315ad7f19d094cd53ede89877f18e7debc35237b9894afc039bd33c47617be"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Localization.Abstractions.dll",
+      "sha256": "5d5e96ef35d1fa9da098ce574eb6af3b1ea7e83dddee0a729322746be1e2b90b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Localization.dll",
+      "sha256": "25822ccfe462e514879dbc62d7025a78efe4e28ac39c017bcb07902bb3830e49"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Configuration.dll",
+      "sha256": "c4df0fd6bce42c6293a8fc59c16d21a98e64f90a2f13523cc3b82cfd42ef968c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Console.dll",
+      "sha256": "f2a8843474f346cd3d076d352345a6372f199ca11fdb863bdbb246c87bcc9068"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Debug.dll",
+      "sha256": "4a261451703385f107746d051041270f46b2fd4272b5b1bc3e98b01677660658"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.dll",
+      "sha256": "afd93f320e217561e674f8c6d44ce1f0846d6ae2f26c0263f6b662476d4b570c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.EventLog.dll",
+      "sha256": "21fa039f689683993894c73c35a1611ed64d46bdcaffae86d8273e0c7a30a0a8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.EventSource.dll",
+      "sha256": "5372914940d40ebb0e05dffc31011901be5a961fddf7e3d6bee4a3a7f6bd285f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.TraceSource.dll",
+      "sha256": "258f9eb2f7e0c7fc21d6a3f8ee87d78d109e1984476eb1f2b4f215f6c4a83ece"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.ObjectPool.dll",
+      "sha256": "e02787c8fb6a7d9dd4e302c4d7f25f5a5c887c3b65f2d356098d473547c5df82"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+      "sha256": "1bcd901dbe6c5a148f42f6e1865a8bce598d24e87bd38f62e5a6108454d9a541"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.DataAnnotations.dll",
+      "sha256": "6235cae954e81e89f87352be1c9455e0d818e0327a4c19e7b56f3eae43e60e61"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Primitives.dll",
+      "sha256": "5b40af41b1b354f88e64e5b04619f70aaefe693ff377ac0bb9bc7f70c4018cc1"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.Validation.dll",
+      "sha256": "96952ba9f4618bbe6998e0fe76c6dd28d24b835fecb83c579c2c42e648a1048e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Extensions.WebEncoders.dll",
+      "sha256": "461ba0dde4de891204588ba5e4ed9174a499366dc93e8a78a04f74d45290b4c2"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Identity.Client.dll",
+      "sha256": "f9bc295d0011112fe4d7d8a728a27a38627739df6cd144c8402b5dae03bf40af"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Identity.Client.Extensions.Msal.dll",
+      "sha256": "c870717a01751953d40376e1e662127626951871c592235dca806db23ca724e7"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.Abstractions.dll",
+      "sha256": "24e97b54b6b5c234a124a336757e3116617ac6c30b655cdae74517dc2ecb5746"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.JsonWebTokens.dll",
+      "sha256": "7761c80de8e9cb0f01d74ffcddd3fc620e1cc92bddc6f7fcacc342acfb0077d2"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.Logging.dll",
+      "sha256": "3fe5d858fe4a698281cad38a9535b535ed626a874d060a6763c085544b1089ee"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.Protocols.dll",
+      "sha256": "7c8702a7f6c019d962faf4b8af2da751dc32af9b6be998688e774394fb5f8730"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll",
+      "sha256": "d1f7dbbb71cbf69f5242a74e43b632610ff5dca913f164d1dcf53b2f6e0046ac"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.IdentityModel.Tokens.dll",
+      "sha256": "da667d128077d2ae0141a562e73871db157639747fbfa30d0ebdb693adce718a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.OpenApi.dll",
+      "sha256": "a5bcc5a295e96f554e8dddba17026675f5ba3ac86cfadbc0d99f7cc008cb4a20"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.SqlServer.Server.dll",
+      "sha256": "a9dca1b42bc875f966b78b2c0880e62b838f0ed6567166d7f1f07ae4b76ec4bf"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Microsoft.Win32.SystemEvents.dll",
+      "sha256": "588de47daa52143496be1bca95181ec9e463d5fc06848cac7099e76e08b1b3b4"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\MySql.Data.dll",
+      "sha256": "a7b0535f75f1230d9e755f5915a33b3cfa3418687c468850385bce8fe7013016"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Newtonsoft.Json.dll",
+      "sha256": "a28c251dfe36d881e9e2462e171441b8b0ec156fe3f452602c9149b1b9efe05b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Npgsql.dll",
+      "sha256": "9d8db086e9eda5ff20c4a7f83fa3eae7689198f57277ff9ceea1ee3526f5fcf8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\QuestPDF.dll",
+      "sha256": "0bd54cbf80d918ebb72eec489b0c85511232bf24abf8fba63dd92106af1daebe"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\RBush.dll",
+      "sha256": "bec6872c8b012c7940d1e13ce4b2b8287dfa7eadf330339016f52935f39c3302"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\SixLabors.Fonts.dll",
+      "sha256": "e1e2f107e7c78fb859f1b23383107a125acd8b3a7470140850daa6f6f6c45d9f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Swashbuckle.AspNetCore.Swagger.dll",
+      "sha256": "a36df7b896c491dc382ae52468173a8050790b7207c98ec7d0f1bf5df6a54f77"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Swashbuckle.AspNetCore.SwaggerGen.dll",
+      "sha256": "a425d555c4c1ff7a3eb4c387d5c2a34bb83ac5990b493aa982b14e6d263646b6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\Swashbuckle.AspNetCore.SwaggerUI.dll",
+      "sha256": "785eb561bfab83ab4e9529b98de0b51e617d88154e610203185efa6a2788dded"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.ClientModel.dll",
+      "sha256": "b198eb70311e99edc2afabc101faff3228fb8be6af38386bd14b1d5a1d6ffae9"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.CodeDom.dll",
+      "sha256": "bfb75074ac26c7632bbe9ffc1063ceca9a56aae86ac4913481d6bba88c4c4a34"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Configuration.ConfigurationManager.dll",
+      "sha256": "08b618461d62fe65451bdac4dbc25f8ac8ab16a914a687f2dbe3923bf0e8b3e7"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Data.SqlClient.dll",
+      "sha256": "eb4c01207fb5882cbb29d285c8be55134b91d347d4221d522638d383e046c06a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Drawing.Common.dll",
+      "sha256": "0f192a22e54de0db67e20702735d4c219c825848dac0951007e5015e20370452"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.IdentityModel.Tokens.Jwt.dll",
+      "sha256": "83218e29958e265b4eebce62cda6d69d41e7bf1898b7fa21ed52102675f6dfe3"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.IO.Packaging.dll",
+      "sha256": "12ddc8bff279fad856551a74894dc52b80fa437d5d2b32722e70ae6899217b7c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Memory.Data.dll",
+      "sha256": "5864e9b77732b6210689e529e5bdaec8016f96c2e26f81f9800eaa23156907b6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Private.Windows.Core.dll",
+      "sha256": "d9bd95281d15cc1121adda0abf80d1624a4568c2fc0985d391e42a610d72e324"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Private.Windows.GdiPlus.dll",
+      "sha256": "396743274f0e981573d176cccbbcfd0e84bc2abe51958689e385fefb5d03a6ba"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Security.Cryptography.ProtectedData.dll",
+      "sha256": "02321322ec85e0a68f28ad33e549213b1dbf3de0e66c3f7803f9ae32c0d00ffd"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Security.Permissions.dll",
+      "sha256": "ec27c1eea2ddd18929b07fc6094dd374ce38bc25d110a21dcc77b6373346f4ea"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\System.Windows.Extensions.dll",
+      "sha256": "878f568d394cbba6e52404891a24e462c2e5bcfe9f33e0f3c1f30de8ca6d8348"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\bin\\Release\\net10.0\\ZstdSharp.dll",
+      "sha256": "213733a14b58ec1e0e19be2831fecf0299e8c6391b25413828b78e615106b669"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchi.Api\\Infrastructure\\DependencyInjection\\EmailServiceCollectionExtensions.cs",
+      "sha256": "c2ac6e8ce4bb8ae0f7864828d6f73592955418e22aa47188bc72d273d836d51c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\00-Alcance.md",
+      "sha256": "358baf6a4fbfcfc456979b8228eb36c5c5227d32582f95aa857db2b358ff4d5d"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\01-Resumen.md",
+      "sha256": "99568eb9207229a47b20e516f1b26b826fb2d607d1f7feaaedfcebb3b8d90f1a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\02-Cambios-Tecnicos.md",
+      "sha256": "ce86f292306f1a8143a042af12371777b04473aadae111a0fd54ff28d85ba6ef"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\03-Funciones.md",
+      "sha256": "e1477c4d531f96e65e4d97aaf3ccea4cb22aeb53dfba33f6eb004dcca75ee821"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\04-Contratos.md",
+      "sha256": "80ce573339df169d39bc288b2772e777fd37a3be08d3ff698b817a78717a0c05"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\05-Pruebas.md",
+      "sha256": "70e869d659e4bd14ef7a3f5571e0c6fa9131a7064a1a941f15cd38c37541786f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\06-Observabilidad.md",
+      "sha256": "4d4d238afbe4845f9618c0778e0ae3cbf2c33a369b7932de01aa869202b692f8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\07-Inventario-Tecnico.md",
+      "sha256": "a889db142482020c0518e9ed279f0e800dc1f61690443fad57d56f29f99faa1b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\09-Casos-De-Uso.md",
+      "sha256": "fcd208710e63f496bab06c723b2bf75e018ce9421d648e853f64cca46f4099a8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\10-Pruebas.md",
+      "sha256": "16cbdab154e72480b604ee7e7feabb7e23082063561e625c15a9745475c2e253"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\11-Publicacion-Y-Cierre.md",
+      "sha256": "4633ecf24d2a0214cac450d6ed2244771ad67132564b41535e2a961c5b4f39ec"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\diagram-contract.json",
+      "sha256": "b1a505273908a6a9ccde1d119ce2fce88a36702b4611ef1d9f634fd2a77fc0f2"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\Diagramas\\01-Casos-De-Uso.md",
+      "sha256": "24ed0182f482cc38fa7c8fe4c174b4f12f88836e232f8766ef71d1e8a1a85450"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\Diagramas\\02-Secuencia.md",
+      "sha256": "8567aeb009e1e8391a2f84a30ef7ec2acd007554809db4fe65e967a76c6dd10c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\Diagramas\\03-Estados.md",
+      "sha256": "e2906a44c408529514778f9f08bbc1d35a203c1446a8d81e1cd675676624249f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\Diagramas\\04-Clases.md",
+      "sha256": "7e1ebcfc21aea74474c8ad3dbfef580aa605d4cd7558478ee9c9227d64692e54"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\documentation-local.json",
+      "sha256": "88708baeb788df678a27f8bf8398760cafad29141ee3047633f186a54c6b8c16"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Docs\\Email\\Despacho\\Core\\SCRUM-247-proveedor-azure-acs\\Esquema-Flujo-Tecnico.txt",
+      "sha256": "51fcb5a6aaeeeaa0be9ddbf5874694030861656e569cf2a69e4f9157004a30ab"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Tools\\documentation-tests\\package-lock.json",
+      "sha256": "6ade9409f478e205c5bad4160aa4f61f3a899beed735bb6e9802aff98c3fdbeb"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\Program.cs",
+      "sha256": "628e549471d942050cf2aa2bb377d7d030402dc8b3eb738b90e9cdd55eeb8033"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Tools\\documentation-tests\\source-contract\\SourceContract.csproj",
+      "sha256": "4d52b2a235579f54f77c874c956442782f1cd16ba08aba77a5f752b76d5c37ab"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Tools\\documentation-tests\\validate-diagrams.mjs",
+      "sha256": "750746f3603ee64e92f09af797d7f2e0bb62971fd6efdb81a1b15d2223676762"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\DocuArchiCore\\Tools\\documentation-tests\\validate-local.mjs",
+      "sha256": "9d4792b6e1d1f98463e1f963e0d2a5b35b4579bb085f95060cf5d18d61b3e445"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Azure.Communication.Email.dll",
+      "sha256": "2b13c8f4db02579ed78d432d785222d0c2127a5f4342a9ff462ca215dc377346"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Azure.Core.Amqp.dll",
+      "sha256": "d53d832629b76fcae7f0e0352788c43c79e13480247dba11e37961b60e52c142"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Azure.Core.dll",
+      "sha256": "d0773e2ebfc5dd9f478f82aff0f77f18f446268f22b95dc8201525dcd959d743"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Azure.Identity.dll",
+      "sha256": "af18f20be25b2895c912f3ba0a9f2901a82dda823edcad76e6a19eac9886a40f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Azure.Messaging.ServiceBus.dll",
+      "sha256": "f07a2a15b7a1276970e512e9486de8a2ea8b551833669b40f9c0117544191e5b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\DocuArchiCore.Abstractions.dll",
+      "sha256": "a7877d70c081232bd79247d5c06340e1f7237438f18616675f2b5010083ae81e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\MiApp.DTOs.dll",
+      "sha256": "04add1b0f5e7e5b1d22bca53210c2962215752299c2c1fd36fc0df26a9c776cd"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\MiApp.Models.dll",
+      "sha256": "7bc1de08a3ea090a996e2cc42c327cd2d2131045610e8eb27affa18de2961118"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\MiApp.Repository.dll",
+      "sha256": "55d2e50614d96dcb95f6981ef2ea8106e9c11579555af24ab99afb8717f0be5f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\MiApp.Services.dll",
+      "sha256": "0d673650c6039e13607dc98a6de74ddc917affb3f3c36f7ed8231dbd5df4c886"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\.local\\documentation-247\\Microsoft.Extensions.DependencyModel.dll",
+      "sha256": "3b46ab8821557fbcabc90b307ad4e2d462fcfe66def0aaeeb478206cef79babc"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha256": "d6c5e46c7c43834235abbbcb9767756f8e210f0fcc4b92137c57a2aa83b81b2e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Caching.Memory.dll",
+      "sha256": "50df53585dac029895a6d50a32212424aafbae87b9cc20ac0af5338677492983"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha256": "63a89b1becd68c2f5051df9c042b46bdf41fba72393bb1ef29b52b701b155c31"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Binder.dll",
+      "sha256": "26064491ae0cfb2dad631e672f6307a1a6659faeab3275b16b3f2b029841389e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.CommandLine.dll",
+      "sha256": "df0e50837bac953ea298507e4e251b64130abaee8a7d2b045810cb66c56aaeef"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.dll",
+      "sha256": "b8fb3cee77f703ab623826f5585a9acecfbbd186b98e1912353784b0aa994fb6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.EnvironmentVariables.dll",
+      "sha256": "f44e7a938bb4417e29925aa15dc121ac714157384819bc22e75f7af2e2779230"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.FileExtensions.dll",
+      "sha256": "07b4726e83356d65ddc922ea4cf10da10b90dc8c074b845483786e840b47c17d"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Ini.dll",
+      "sha256": "2bc0d603201d4ede980d15a4d817233f7fa7edc6109b2f8448203d0a0b4c5d3e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Json.dll",
+      "sha256": "49b6f5405bd45624edd3dd1286e82ccf7265eb5ed3befaa38902194395eff743"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.KeyPerFile.dll",
+      "sha256": "1ac08e16c3fa84c1e3f9328eb2b150ce3bb93e17be423bfb89f10511623e5694"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.UserSecrets.dll",
+      "sha256": "c41b46a33b97ecb715d9294763e335e65f277bd5217ff3a1222633313fc4e2d1"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Configuration.Xml.dll",
+      "sha256": "8ffe68c3bb20c06ea4fc4ff329662398e7c0222dd47a4c550d2d4329dde9e64c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "0e2feec8beaa131967d1f0d70684500183227d1ef58c617b8fadb793c3387e93"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.DependencyInjection.dll",
+      "sha256": "6424c0b19a1cef1977db79eee164dcaeb3cba6abdaa583d6f5ff6413f7f7244a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha256": "d99f6143691e8a409b4857bd65829189465c71ad7ef5dff0e63a36c9f8fae002"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.dll",
+      "sha256": "f2da53517fbd33cf08738dc8a439a3ba662b394fd8328d73107da635bc446f30"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll",
+      "sha256": "3df995e75029f967a5fc9b30523c0655fc70682495a2cb08e15a7aaaaee5a6af"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Diagnostics.HealthChecks.dll",
+      "sha256": "1277a4a2879f8b7537f25e986fb6806c6cc074c07dbcbe98dacd0c02280478c6"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Features.dll",
+      "sha256": "9a37af53f48d4cbcafd3de646c60cdc5d142a95b49de1f82aade1a919c4aecff"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha256": "f39acfb26fe3c3c977283e5efda4f0406418d58f446cfc0d4b1a843777a10651"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Composite.dll",
+      "sha256": "121741c7d06cfb30476e5b35c51e253cc52a5a8eb8df491b966b952abdf8cd57"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Embedded.dll",
+      "sha256": "e38f74e6126b082fa2f245bf80e9d6c64e682db9e51ab612d09e20b855f18b0f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.FileProviders.Physical.dll",
+      "sha256": "79d43cd4ac4df4c45bb6d3af3cfa5d4c9218008430122af685cb3877e8737208"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.FileSystemGlobbing.dll",
+      "sha256": "8bfc34ee24e50eff81e18e6880bc55bc20c9efad1a2ee73bad2dc433c70f5e8a"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha256": "95f5e2e5ab0a8fc6c4fd35f1db331b7aa2852ab2cc7ca148be72320289bfedda"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Hosting.dll",
+      "sha256": "22eb6edfc401db5d4ec30783474a913b7c39de13a76a6607128980c50b6cd521"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Http.dll",
+      "sha256": "2cd8cf43d2b12b0c167e35fc6218945537f484899607279af8de23147755b695"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Identity.Core.dll",
+      "sha256": "86028b37a48d38cf87df6fa92768764a4e972f895f17dfeec4096222287bca88"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Identity.Stores.dll",
+      "sha256": "49315ad7f19d094cd53ede89877f18e7debc35237b9894afc039bd33c47617be"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Localization.Abstractions.dll",
+      "sha256": "5d5e96ef35d1fa9da098ce574eb6af3b1ea7e83dddee0a729322746be1e2b90b"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Localization.dll",
+      "sha256": "25822ccfe462e514879dbc62d7025a78efe4e28ac39c017bcb07902bb3830e49"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "90c41d68d297e54c4def3cfd38eb620513a744ab01131840ea3e2634cf973be3"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Configuration.dll",
+      "sha256": "c4df0fd6bce42c6293a8fc59c16d21a98e64f90a2f13523cc3b82cfd42ef968c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Console.dll",
+      "sha256": "f2a8843474f346cd3d076d352345a6372f199ca11fdb863bdbb246c87bcc9068"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.Debug.dll",
+      "sha256": "4a261451703385f107746d051041270f46b2fd4272b5b1bc3e98b01677660658"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.dll",
+      "sha256": "afd93f320e217561e674f8c6d44ce1f0846d6ae2f26c0263f6b662476d4b570c"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.EventLog.dll",
+      "sha256": "21fa039f689683993894c73c35a1611ed64d46bdcaffae86d8273e0c7a30a0a8"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.EventSource.dll",
+      "sha256": "5372914940d40ebb0e05dffc31011901be5a961fddf7e3d6bee4a3a7f6bd285f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Logging.TraceSource.dll",
+      "sha256": "258f9eb2f7e0c7fc21d6a3f8ee87d78d109e1984476eb1f2b4f215f6c4a83ece"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.ObjectPool.dll",
+      "sha256": "e02787c8fb6a7d9dd4e302c4d7f25f5a5c887c3b65f2d356098d473547c5df82"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.ConfigurationExtensions.dll",
+      "sha256": "1bcd901dbe6c5a148f42f6e1865a8bce598d24e87bd38f62e5a6108454d9a541"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.DataAnnotations.dll",
+      "sha256": "6235cae954e81e89f87352be1c9455e0d818e0327a4c19e7b56f3eae43e60e61"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Options.dll",
+      "sha256": "02a3cad0e05023f129c0717ba99d171ac524bf5f7c955863e17e3f7441107567"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Primitives.dll",
+      "sha256": "5b40af41b1b354f88e64e5b04619f70aaefe693ff377ac0bb9bc7f70c4018cc1"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.Validation.dll",
+      "sha256": "96952ba9f4618bbe6998e0fe76c6dd28d24b835fecb83c579c2c42e648a1048e"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\bin\\Release\\net10.0\\Microsoft.Extensions.WebEncoders.dll",
+      "sha256": "461ba0dde4de891204588ba5e4ed9174a499366dc93e8a78a04f74d45290b4c2"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\Attachments\\EmailAttachmentContracts.cs",
+      "sha256": "5ae9f88d6581aab9e0e614c60fa446e0a457ed6ae598b1427572754088601f35"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\AzureCommunicationServicesEmailProvider.cs",
+      "sha256": "ce00665e7a6bd926fc4826e36fb1f9a82d0ef5fdc085a552eee32e2db6b8d43f"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\IEmailProvider.cs",
+      "sha256": "5ed63e14b901cd5418d330c24c2d04d70ed2ce2173d572b902bab31de77a1d54"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\Providers\\Azure\\AzureCommunicationEmailMapper.cs",
+      "sha256": "582ba57cdae6edbc35af3f0ca80eff077f0cde1fea9cd17444e1b671b422e973"
+    },
+    {
+      "path": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\p\\76e3ba77829d\\MiApp.Services\\Service\\Email\\Providers\\Azure\\AzureCommunicationHealthCheck.cs",
+      "sha256": "765042a3ab3ae89187b270aa8b7dc206071b684297faff52c9d1663a51f81455"
+    }
+  ],
+  "limits": [
+    "Correspondencia estructural del alcance explícito; no prueba fidelidad completa del comportamiento ni totalidad de casos de uso."
+  ]
+}

@@ -57,8 +57,8 @@
 
 ## 8. Publicacion
 
-- [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
-- [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+- [x] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
+- [x] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
 
 ## Discovery decisions
 1.3, 4.1, 4.2, 4.3, 4.5 y 4.7: No aplica al delta: sin tablas, Controllers, DTOs, modelos, repositorios ni cambios HTTP. No se exige un modelo o DDL ficticio para marcar estas decisiones. Implementacion limitada a Services y DI de API; contratos existentes reutilizados. Los hallazgos nuevos y la evidencia se registran en la carpeta propia de SCRUM-247.
@@ -72,3 +72,7 @@
 ## Cierre de validacion
 
 El usuario autorizo completar las cinco tareas pendientes, incluida la correccion del unico diagrama de proveedores SCRUM-245. Regresion final: 311 correctas, 2 pruebas externas omitidas, 0 fallos; las menciones anteriores al bloqueo corresponden al avance historico y quedan resueltas. Inventario SCRUM-245 actualizado: 645 simbolos. Los nueve diagramas SCRUM-246 mantienen sus hashes. Revision final por commit y validacion DOC/LEG se registran antes de publish.
+
+## Entrega final SCRUM-247
+
+38/38 tareas completadas. Services #340, API #266 y Core #787 mergeados con controles aprobados. La entrega tecnica, evidencias y limitaciones se registran en Docs/Email/Despacho/Core/SCRUM-247-proveedor-azure-acs/11-Publicacion-Y-Cierre.md. La clasificacion conservadora de jobs omitidos del orquestador se resolvio mediante merge normal protegido, verificando gate y SHA exactos; no se alteraron checks o workflows para forzar aprobacion.
