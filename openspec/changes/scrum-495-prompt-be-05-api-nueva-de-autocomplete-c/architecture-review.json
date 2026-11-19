@@ -1,20 +1,20 @@
 {
   "skill": "backend-architecture-review",
-  "status": "pending",
+  "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-18T22:30:52.596984+00:00",
-  "commitSha": "f55e22447a5474e75bec2b92ca95b000b9aed274",
+  "reviewedAtUtc": "2026-11-19T15:40:10.108112+00:00",
+  "commitSha": "2f7e33d56cf4222082638241a0228e84472bed7b",
   "requiredE2E": true,
   "findings": [
     {
       "severity": "INFO",
-      "code": "REAL_CONTEXT_SWITCH_VERIFIED",
-      "message": "Tarea 8.5 aprobada con perfiles reales A/B (actores 141/140), misma empresa/módulo/alias, cinco casos y snapshots iguales; ver Evidencias/contexto-real-8.5.json. La revisión global sigue pendiente de cierre y vínculo al conjunto final."
+      "code": "DECLARED_RUNTIME_LIMITS",
+      "message": "Coste a escala, cancelación interna del motor y portabilidad a otros proveedores conservan los límites documentados; no bloquean la capacidad MySQL de este alcance."
     },
     {
       "severity": "INFO",
-      "code": "REMOTE_PUBLICATION_PENDING",
-      "message": "Commits y entrega development son locales. PR/CI/merges/final/archive/Jira aún pendientes."
+      "code": "REMOTE_DELIVERY_PENDING",
+      "message": "Esta revisión aprueba el alcance backend inspeccionado. Publicación, CI, merges, entrega final, archivo y cierre Jira requieren evidencia de sus etapas."
     }
   ],
   "apiErrorReview": {
@@ -321,5 +321,59 @@
     "manifest": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
     "reason": "Revisión manual de 16 tipos y 30 propiedades Roslyn del alcance, con propósito, justificación y hash de cada fuente; independiente de LEG v1."
   },
-  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json"
+  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
+  "generalReview": {
+    "decision": "passed_for_declared_backend_scope",
+    "coordinatorReviewedCommit": "2f7e33d56cf4222082638241a0228e84472bed7b",
+    "inspectedCode": [
+      "DocuArchi.Api/Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
+      "DocuArchi.Api/Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
+      "DocuArchi.Api/Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs",
+      "MiApp.DTOs/DTOs/Radicacion/Radicados/Autocomplete/SolicitudSugerenciasRadicadosDto.cs",
+      "MiApp.Services/Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs",
+      "MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+      "MiApp.Repository/Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs"
+    ],
+    "observations": [
+      "Controller autenticado delega al servicio y toma alias/actor de claims; filtro de binding local y JSON estricto no cambian otras acciones ni serialización global.",
+      "Servicio reutiliza resolver 491/496, compara selección/dirección y no sustituye plantilla. No añade filtros por propietario ni políticas nuevas de relación.",
+      "Repository utiliza IDapperCrudEngine/QueryOptions, identificadores internos validados y valores parametrizados; plantilla precede límite y orden. Lecturas por lote sin N+1 de red ni transacción de escritura.",
+      "Errores usan catálogo nuevo, proyección de tipos/códigos controlados y correlación. Se inspeccionaron aserciones HTTP Production sobre causas conocidas/desconocidas/nulas, fallos secundarios y logger, datos sensibles tardíos y compatibilidad.",
+      "Las 67 pruebas focales y 225 regresiones registradas conservan hashes vigentes; no se modificaron sus fuentes ni el código productivo desde esas ejecuciones.",
+      "E2E real de entrada/salida: 30 casos y detalle de identidad. Cambio de usuario: cinco casos con actores 141/140 y oráculo por fuente, misma empresa/módulo/alias permitidos; snapshots iguales y recursos cerrados.",
+      "LEG verificado de nuevo contra miembros/hash; revisión manual de tipos diferenciada. DOC local pasó con 79 símbolos y cuatro diagramas, sin acreditar fidelidad completa ni E2E visual.",
+      "DI modular: Program sólo invoca la extensión del componente; capas conservan responsabilidades y contratos existentes."
+    ],
+    "evidence": [
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+        "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/continuidad-20261119.json",
+        "sha256": "848281e90a0da2ca0da555708965130cb2de45fbb62216a997a0f9abd01b87b8"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+        "sha256": "0cff3a8f70f8bae18edd36f677b695ca62d3ad4cafccd35ec843af53c3805f66"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-cierre-flujo.json",
+        "sha256": "d199b001b8e9f0425a3e702e3cd45bcc47ece126382fd98f7c96ce71595a1d35"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json",
+        "sha256": "637ca46d55a372843fba6ab1a134ed7f3dccc61171957df15febc0b5cd29c17c"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
+        "sha256": "a94849ee84a2783f46d815aa372ddec6d5a33665e9eac7e121bea1b29a518987"
+      }
+    ],
+    "limits": [
+      "Coste contiene literal: plan local con escaneos/filesort, sin promesa de rendimiento a escala de producción.",
+      "Motor heredado no interrumpe necesariamente SQL en curso; token se observa entre llamadas.",
+      "Sólo MySQL se ejecutó. React visual, CI remoto, integración y entrega final se verifican en sus propias etapas."
+    ]
+  }
 }
