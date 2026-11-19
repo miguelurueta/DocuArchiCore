@@ -9,7 +9,7 @@
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | done | n/a | pending | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | done | n/a | pending | n_a |
 | MiApp.DTOs | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
-| MiApp.Services | yes | implementation_required | Confirmed compatible ACS delta | done | n/a | pending | planned |
+| MiApp.Services | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.Services/pull/340 | pending | in_review |
 | MiApp.Repository | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
 | MiApp.Models | yes | traceability_only | trazabilidad centralizada sin diff funcional | done | n/a | pending | tracked |
 
