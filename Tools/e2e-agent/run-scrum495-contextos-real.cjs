@@ -10,7 +10,7 @@ const { parseArgs } = require('node:util');
 const { createHttpClient } = require('./src/httpClient');
 const { loadConfig, configForAuthProfile } = require('./src/config');
 const { login } = require('./src/auth');
-const { configString } = require('./run-scrum485-real.cjs');
+const configuracionHost = require('./src/scrum495ConfiguracionHost');
 const prueba = require('./src/scrum495CambioContexto');
 
 const root = path.resolve(__dirname, '../..');
@@ -42,23 +42,12 @@ function leerSql(connection, statements) {
 }
 
 function leerConfiguracionHost() {
-  const connections = {}, jwt = {};
-  for (const name of ['appsettings.json', 'appsettings.Development.json']) {
-    const file = path.join(api, name);
-    if (!fs.existsSync(file)) continue;
-    const content = fs.readFileSync(file, 'utf8');
-    for (const match of content.matchAll(/"(MySqlConnection_([A-Za-z0-9_]+))"\s*:/g)) {
-      connections[match[2].toUpperCase()] = configString(content, match[1]) || connections[match[2].toUpperCase()];
-    }
-    const section = content.match(/"Jwt"\s*:\s*\{([^}]+)\}/);
-    if (section) for (const key of ['Key', 'Issuer', 'Audience']) jwt[key] = configString(section[1], key) || jwt[key];
-  }
-  return { connections, jwt };
+  return configuracionHost.leerConfiguracionHost({ apiRoot: api });
 }
 
 function conexionLocal(connections, alias) {
   const connection = connections[alias];
-  prueba.exigir(connection && /(?:^|;)\s*(?:server|host|data source)\s*=\s*(localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connection), 'CONEXION_LOCAL_DEL_CONTEXTO_REQUERIDA', true);
+  prueba.exigir(configuracionHost.esConexionLocal(connection), 'CONEXION_LOCAL_DEL_CONTEXTO_REQUERIDA', true);
   return connection;
 }
 

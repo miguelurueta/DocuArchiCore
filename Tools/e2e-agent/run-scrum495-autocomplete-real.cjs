@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),net=require('node:net');
 const {once}=require('node:events');
 const root=path.resolve(__dirname,'../..'),agent=__dirname,api=path.resolve(root,'../DocuArchi.Api');
-const shared=require('./run-scrum485-real.cjs'),delivery=require('../jira-open/local-delivery.cjs');
+const delivery=require('../jira-open/local-delivery.cjs'),configuracionHost=require('./src/scrum495ConfiguracionHost');
 const {loadConfig}=require('./src/config'),{createHttpClient}=require('./src/httpClient'),{login}=require('./src/auth');
 const own=path.join(root,'.tmp','scrum495-real-'+Date.now());fs.mkdirSync(own,{recursive:true});
 const evidence=path.join(root,'Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias');
@@ -38,12 +38,9 @@ function planCost(id){
 async function main(){
  check('EXPLICIT_LOCAL_LIVE',process.argv.includes('--live')&&process.argv.includes('--current-test-db'));
  checkpoint=delivery.apiCheck(root,'SCRUM-495',path.join(api,'DocuArchi.Api.csproj'));check('CHECKPOINT',checkpoint.state==='verified');report.runtimeUnit=checkpoint.repos;
- let connections={},jwt={};for(const file of ['appsettings.json','appsettings.Development.json']){
-  const text=fs.readFileSync(path.join(api,file),'utf8');for(const a of ['DA','WF'])connections[a]=shared.configString(text,'MySqlConnection_'+a)||connections[a];
-  const section=text.match(/"Jwt"\s*:\s*\{([^}]+)\}/);if(section)for(const k of ['Key','Issuer','Audience'])jwt[k]=shared.configString(section[1],k)||jwt[k];
- }
- connection=connections.DA;check('LOCAL_DATABASE',connection&&/(?:^|;)\s*(?:server|host|data source)\s*=\s*(localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connection));
- check('LOCAL_AUTH_DATABASE',connections.WF&&/(?:^|;)\s*(?:server|host|data source)\s*=\s*(localhost|127\.0\.0\.1)(?:\s*;|\s*$)/i.test(connections.WF));
+ const {connections,jwt}=configuracionHost.leerConfiguracionHost({apiRoot:api});
+ connection=connections.DA;check('LOCAL_DATABASE',configuracionHost.esConexionLocal(connection));
+ check('LOCAL_AUTH_DATABASE',configuracionHost.esConexionLocal(connections.WF));
  const dll=path.join(process.env.USERPROFILE,'.nuget/packages/mysql.data/6.9.12/lib/net45/MySql.Data.dll');if(fs.existsSync(dll))process.env.SCRUM307_MYSQL_DATA_DLL=dll;
  report.phase='sql_before';save();
  const [templates]=readOnly(["SELECT id_Plantilla, Nombre_Plantilla_Radicado, Tipo_Plantilla, Estado_Plantilla, util_default_radicado FROM system_plantilla_radicado WHERE Estado_Plantilla=1 AND UPPER(TRIM(Tipo_Plantilla)) IN ('RADICACION ENTRANTE','RADICACION SALIENTE') ORDER BY id_Plantilla"]);

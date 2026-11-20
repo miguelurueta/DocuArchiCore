@@ -1,0 +1,52 @@
+{
+  "issueKey": "SCRUM-495",
+  "scope": "real_api_database",
+  "startedAtUtc": "2026-11-20T02:22:45.514Z",
+  "status": "failed",
+  "phase": "preflight",
+  "realLogin": false,
+  "syntheticJwt": false,
+  "explicitSqlWritesExecuted": 0,
+  "documentWritesExecuted": 0,
+  "cases": [],
+  "pending": [],
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "74feb0ce99138c1044a435403f0a0d0c3fa72044",
+      "digest": "c48d19ef075533c9ba63f0050a1d405558039d17b245c7edd2bb0522a392e7af"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "digest": "c7c668075a2296f0d2612772b118288109a6d52e3ef28358ab9246e8de89fd5c"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+      "digest": "7f6c14a6fdd4c01b0f1581992970242544c49ce4e6a7e20dc5d255f9db687f69"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "digest": "c837093e1d6329eb7c7f99bab37589972a00f3d77fe33eef9a5702886e05f169"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "digest": "14d986eea54ed3ee988a45c1588c37250881df2ba87c25138533de97cf0c40cf"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "digest": "d06f0a96f98cf3fee942299f4f9bf73f6f35ce899a699a626512b08011547c7d"
+    }
+  ],
+  "errorCode": "CHECK_LOCAL_DATABASE",
+  "ownedHostStopped": true
+}
