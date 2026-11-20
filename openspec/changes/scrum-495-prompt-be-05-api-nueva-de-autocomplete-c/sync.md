@@ -14,7 +14,7 @@
 | DocuArchiCore | yes | implementation_required | especificación, pruebas, evidencia, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/785 | pending | todo |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambio de contrato compartido | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | UI fuera de implementación autorizada | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | request/data/item nuevos con JSON camelCase explícito | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/206 | pending | in_review |
 | MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | pending | n/a | pending | todo |
 | MiApp.Repository | yes | implementation_required | consulta propia por plantilla y proyección documental acreditada | pending | n/a | pending | todo |
 | MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | pending | n/a | pending | todo |
