@@ -1,0 +1,116 @@
+{
+  "issueKey": "SCRUM-495",
+  "task": "8.5",
+  "acceptanceCase": "BE-02",
+  "scope": "real_api_database",
+  "status": "passed",
+  "startedAtUtc": "2026-11-20T02:45:59.510Z",
+  "realLogins": 2,
+  "syntheticJwt": false,
+  "cases": [
+    {
+      "etiqueta": "A_inicial",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CO:00000001",
+      "durationMs": 151,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "B_actual",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CQ:00000001",
+      "durationMs": 20,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "B_consulta_de_A",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CR:00000001",
+      "durationMs": 21,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "A_retorno",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CS:00000001",
+      "durationMs": 22,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "sin_sesion_despues_de_B",
+      "httpStatus": 401,
+      "durationMs": 4
+    }
+  ],
+  "databaseWritesExecuted": 0,
+  "liveHttpExecuted": true,
+  "browserE2EExecuted": false,
+  "productionCodeModified": false,
+  "filtrosDePropietarioAgregados": false,
+  "preflightReady": true,
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "b7f53b80578c92faa77459a63941a93c6f0c2d1f",
+      "digest": "767eaf9e385d669cff0186102178e56d0ee67d05c048df295c244ffc53ec0ea9"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "digest": "c7c668075a2296f0d2612772b118288109a6d52e3ef28358ab9246e8de89fd5c"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+      "digest": "7f6c14a6fdd4c01b0f1581992970242544c49ce4e6a7e20dc5d255f9db687f69"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "digest": "c837093e1d6329eb7c7f99bab37589972a00f3d77fe33eef9a5702886e05f169"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "digest": "14d986eea54ed3ee988a45c1588c37250881df2ba87c25138533de97cf0c40cf"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "digest": "d06f0a96f98cf3fee942299f4f9bf73f6f35ce899a699a626512b08011547c7d"
+    }
+  ],
+  "contextDifference": {
+    "usuarioDiferente": true,
+    "aliasDiferente": false,
+    "empresaDiferente": false,
+    "moduloDiferente": false
+  },
+  "sameSourceAllowed": true,
+  "sameAlias": true,
+  "sameResultsBetweenUsersAllowed": true,
+  "correlatedActorsVerified": true,
+  "snapshots": [
+    {
+      "beforeSha256": "5af455d537f73ecd15826c83b405bf53b2e1e1e6a666d282ba500ecb997e008d",
+      "afterSha256": "5af455d537f73ecd15826c83b405bf53b2e1e1e6a666d282ba500ecb997e008d",
+      "unchanged": true,
+      "queryCount": 9,
+      "scope": "Tablas documentales activas, índice, relaciones, consecutivos, catálogo y auto-increments; login fuera de esta acreditación de escritura documental."
+    }
+  ],
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "finishedAtUtc": "2026-11-20T02:48:54.047Z",
+  "runnerSha256": "1f1ea5220d08bb5efb73caf9f3f9075d68c96df03cad96038e78c1d303798d5c",
+  "scenarioSha256": "2d0c349bb480e110b0285c8e22f2a954e4e6a9b0fa4be0cac663059bc38f6b19"
+}

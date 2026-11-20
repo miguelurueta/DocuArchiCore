@@ -77,3 +77,9 @@ Se localizó una cuenta activa existente, Gestión 140/radicador 25, y se prepar
 | Solicitud final sin bearer | No aplica | 401 |
 
 Cada respuesta autenticada coincidió con el oráculo SQL y tuvo correlación nueva y `no-store`. Los snapshots de nueve lecturas permanecieron iguales; el host propio terminó y el puerto se cerró. Ver [resultado real](Evidencias/contexto-real-8.5.json), [perfil B validado](Evidencias/perfil-b-e2e-8.5.json) y [validación documental posterior](Evidencias/documentacion-contexto-real-8.5.json). No se publican tokens, contraseñas ni contenido documental. Se completan 8.5 y la trazabilidad 8.8: 63/67 tareas. La revisión global y las cuatro tareas terminales siguen pendientes.
+
+## Revalidación después de integrar main
+
+Las bases actuales se integraron sin conflictos y sin cambiar los archivos propios del autocomplete. El conjunto renovado aprobó 67 pruebas focales, 225 regresiones, DOC de 79 símbolos, LEG, reconstrucción completa, Swagger y 35 casos reales (30 de entrada/salida y cinco de cambio de usuario). Los snapshots documentales permanecieron iguales y los hosts propios se cerraron. El broker de correo se desactivó solo para estos hosts de prueba.
+
+Las fuentes y resultados actuales constan en [la actualización de bases](Evidencias/actualizacion-bases-main.json) y [la revalidación real](Evidencias/revalidacion-bases-runtime.json). Los resultados anteriores y sus hashes se conservan con sus unidades originales; esta revalidación no certifica CI ni entrega final.

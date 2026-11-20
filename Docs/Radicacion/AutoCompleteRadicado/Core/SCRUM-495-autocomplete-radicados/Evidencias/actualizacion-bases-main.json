@@ -1,7 +1,7 @@
 {
   "issueKey": "SCRUM-495",
   "recordedAtUtc": "2026-11-20T01:18:31.782563+00:00",
-  "status": "bases_merged_own_component_unchanged_revalidation_in_progress",
+  "status": "local_runtime_revalidated_remote_integration_pending",
   "failedCi": {
     "repo": "MiApp.DTOs",
     "pr": 206,
@@ -142,9 +142,8 @@
   "newEmailImplementationAuthored": false,
   "Abstractions": "main idéntico al d3208150e16bdebeeddbbb50b018fedd77f0fd65 existente",
   "verificationPending": [
-    "entrega completa y Swagger",
-    "35 casos reales E2E",
-    "CI remoto sobre nuevos HEAD"
+    "CI remoto de cada HEAD y merges por dependencia",
+    "entrega final, archivo y cierre Jira"
   ],
   "verificationCompleted": {
     "controlledTests": {
@@ -155,6 +154,10 @@
       "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-bases-actuales.json",
       "sha256": "2eba67a998aadfdb0703b4a8d7f4c85e0df38c2a84f9b4768db1ad685a2bbb93"
     },
-    "leg": "Verificado de nuevo, sin hallazgos; fuentes y miembros propios sin cambios."
+    "leg": "Verificado de nuevo, sin hallazgos; fuentes y miembros propios sin cambios.",
+    "realRuntime": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json",
+      "sha256": "55b4719980a2a2ba61444b6482ebc14e3239d8d00a5014e25ea28998c7898bbc"
+    }
   }
 }

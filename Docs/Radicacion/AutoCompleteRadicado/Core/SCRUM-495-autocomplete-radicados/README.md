@@ -26,3 +26,9 @@ La evidencia histórica se conserva con sus hashes y rutas originales. La [traza
 La [preparación local de publicación](Preparacion-Publicacion.md) conserva los seis borradores y la fotografía de sus dependencias al prepararlos. La aceptación de 8.5 se completó después; antes de publicar se deben renovar los vínculos al conjunto final y completar la revisión global. Las tareas terminales siguen pendientes.
 
 El [E2E de 8.5](E2E-8.5-Cambio-Contexto.md) incorpora el runner A→B→A, configuración y comandos. Permite la misma empresa/fuente y documentos compartidos según la habilitación existente. La ejecución real pasó con el [perfil B existente](Evidencias/perfil-b-e2e-8.5.json); su construcción y pruebas controladas mantienen evidencia separada.
+
+## Revalidación después de integrar main
+
+Las bases actuales se integraron sin conflictos y sin cambiar los archivos propios del autocomplete. El conjunto renovado aprobó 67 pruebas focales, 225 regresiones, DOC de 79 símbolos, LEG, reconstrucción completa, Swagger y 35 casos reales (30 de entrada/salida y cinco de cambio de usuario). Los snapshots documentales permanecieron iguales y los hosts propios se cerraron. El broker de correo se desactivó solo para estos hosts de prueba.
+
+Las fuentes y resultados actuales constan en [la actualización de bases](Evidencias/actualizacion-bases-main.json) y [la revalidación real](Evidencias/revalidacion-bases-runtime.json). Los resultados anteriores y sus hashes se conservan con sus unidades originales; esta revalidación no certifica CI ni entrega final.
