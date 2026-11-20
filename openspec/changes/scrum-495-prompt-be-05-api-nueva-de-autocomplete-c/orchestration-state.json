@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T00:55:01.4059984Z",
+    "updatedAtUtc":  "2026-11-20T02:57:48.6032805Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -32,7 +32,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -67,7 +67,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -151,24 +151,24 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.DTOs/pull/206",
                                  "number":  206,
-                                 "state":  "pr_created"
+                                 "state":  "merged"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
+                                         "runId":  "44658207339",
+                                         "conclusion":  "success",
                                          "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "lastCheckedAtUtc":  "2026-11-20T02:57:38.5319266Z",
                                          "errorCode":  "",
-                                         "nextAction":  ""
+                                         "nextAction":  "PR is ready to merge."
                                      },
                       "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
+                                    "sha":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                                    "mergedAtUtc":  "2026-11-20T02:57:41.2547848Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "merged"
                   },
                   {
                       "name":  "MiApp.Services",
@@ -193,7 +193,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -225,7 +225,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created; MiApp.Models: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -245,9 +245,9 @@
                                     ],
                       "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
                       "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "waiting_dependencies"
+                                 "url":  "https://github.com/miguelurueta/MiApp.Models/pull/147",
+                                 "number":  147,
+                                 "state":  "pr_created"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -262,9 +262,9 @@
                                     "sha":  "",
                                     "mergedAtUtc":  ""
                                 },
-                      "opsNew":  "pending",
+                      "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "waiting_dependencies"
+                      "status":  "in_review"
                   }
               ],
     "dependencyResolution":  {
