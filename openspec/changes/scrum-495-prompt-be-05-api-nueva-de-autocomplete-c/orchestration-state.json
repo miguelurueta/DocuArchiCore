@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T03:32:47.6796994Z",
+    "updatedAtUtc":  "2026-11-20T03:34:14.9693058Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -216,16 +216,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Repository/pull/230",
                                  "number":  230,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "44668456838",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "dependencySha":  "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f",
+                                         "lastCheckedAtUtc":  "2026-11-20T03:34:14.9618961Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: blocked"
+                                         "nextAction":  "Existing initial CI verified after every dependency merge; await actual GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -233,7 +233,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Models",
