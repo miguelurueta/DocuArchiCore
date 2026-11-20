@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T02:57:48.6032805Z",
+    "updatedAtUtc":  "2026-11-20T03:06:52.0967004Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -32,7 +32,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: blocked; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -67,7 +67,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: blocked; MiApp.Repository: waiting_dependencies; MiApp.Services: waiting_dependencies; DocuArchi.Api: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -160,11 +160,11 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "2026-11-20T02:57:38.5319266Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
-                                    "mergedAtUtc":  "2026-11-20T02:57:41.2547848Z"
+                                    "mergedAtUtc":  "2026-11-20T02:57:39Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
@@ -193,7 +193,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created; MiApp.Repository: waiting_dependencies"
+                                         "nextAction":  "Wait for: MiApp.Models: blocked; MiApp.Repository: waiting_dependencies"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -225,7 +225,7 @@
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Models: pr_created"
+                                         "nextAction":  "Wait for: MiApp.Models: blocked"
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -247,7 +247,7 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/147",
                                  "number":  147,
-                                 "state":  "pr_created"
+                                 "state":  "blocked"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
@@ -255,8 +255,8 @@
                                          "conclusion":  "pending",
                                          "dependencySha":  "",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.DTOs: pr_created"
+                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
+                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -264,7 +264,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "blocked"
                   }
               ],
     "dependencyResolution":  {

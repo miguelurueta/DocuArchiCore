@@ -17,7 +17,7 @@
 | MiApp.DTOs | yes | implementation_required | request/data/item nuevos con JSON camelCase explícito | done | https://github.com/miguelurueta/MiApp.DTOs/pull/206 | pending | merged |
 | MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | pending | n/a | pending | waiting_dependencies |
 | MiApp.Repository | yes | implementation_required | consulta propia por plantilla y proyección documental acreditada | pending | n/a | pending | waiting_dependencies |
-| MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | done | https://github.com/miguelurueta/MiApp.Models/pull/147 | pending | in_review |
+| MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | done | https://github.com/miguelurueta/MiApp.Models/pull/147 | pending | blocked |
 
 ## Operating Rule
 
