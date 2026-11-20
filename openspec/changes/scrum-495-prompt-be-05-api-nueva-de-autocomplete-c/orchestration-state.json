@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T04:08:09.8286510Z",
+    "updatedAtUtc":  "2026-11-20T04:08:53.4004432Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -58,16 +58,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/785",
                                  "number":  785,
-                                 "state":  "blocked"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
+                                         "runId":  "44672377799",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "dependencySha":  "DocuArchi.Api=c51c35f1150f73f97d57d55f43302f8b52701392;MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f;MiApp.Services=a34517ad3b5513878ddd06713b5a597e8de62465",
+                                         "lastCheckedAtUtc":  "2026-11-20T04:08:53.3936442Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Existing initial CI verified after every dependency merge; await actual GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -75,7 +75,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
