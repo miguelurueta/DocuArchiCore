@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T03:42:19.8438097Z",
+    "updatedAtUtc":  "2026-11-20T03:43:00.6321318Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -184,16 +184,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Services/pull/341",
                                  "number":  341,
-                                 "state":  "pr_created"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "44669517076",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
+                                         "dependencySha":  "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+                                         "lastCheckedAtUtc":  "2026-11-20T03:43:00.6218162Z",
                                          "errorCode":  "",
-                                         "nextAction":  "Wait for: MiApp.Repository: pr_created"
+                                         "nextAction":  "Existing initial CI verified after every dependency merge; await actual GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -201,7 +201,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "in_review"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "MiApp.Repository",
