@@ -10,22 +10,18 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint autenticado, binding local, DI modular y OpenAPI | pending | n/a | pending | todo |
-| DocuArchiCore | yes | implementation_required | especificación, pruebas, evidencia, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/785 | pending | todo |
+| DocuArchi.Api | yes | implementation_required | endpoint autenticado, binding local, DI modular y OpenAPI | pending | n/a | pending | waiting_dependencies |
+| DocuArchiCore | yes | implementation_required | especificación, pruebas, evidencia, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/785 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambio de contrato compartido | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | UI fuera de implementación autorizada | n/a | n/a | n/a | n_a |
-| MiApp.DTOs | yes | implementation_required | implementacion publicada desde diff real | done | https://github.com/miguelurueta/MiApp.DTOs/pull/206 | pending | in_review |
-| MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | pending | n/a | pending | todo |
-| MiApp.Repository | yes | implementation_required | consulta propia por plantilla y proyección documental acreditada | pending | n/a | pending | todo |
-| MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | pending | n/a | pending | todo |
+| MiApp.DTOs | yes | implementation_required | request/data/item nuevos con JSON camelCase explícito | done | https://github.com/miguelurueta/MiApp.DTOs/pull/206 | pending | in_review |
+| MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | pending | n/a | pending | waiting_dependencies |
+| MiApp.Repository | yes | implementation_required | consulta propia por plantilla y proyección documental acreditada | pending | n/a | pending | waiting_dependencies |
+| MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | pending | n/a | pending | waiting_dependencies |
 
 ## Operating Rule
 
 Sólo implementation_required abre branch/commit/PR con diff funcional. Los PR satélite siguen planned; este refinamiento no los ha creado ni modificado sus checkouts. Core conserva PR #785 ya abierto. Abstractions/Web sin PR vacío. Local delivery development/final y validación runtime siguen pending.
-
-## Dependency Resolution
-
-BE-01/SCRUM-491 y BE-06/SCRUM-496 son capacidades ya integradas en los HEAD inspeccionados. No hay dependencia de PR abierto ni cambio de esa entrega; conservar dependencyResolution.entries vacío hasta una selección remota efectiva del flujo, sin inventar SHA de dependencia. La captura actual está en `Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json`. El grafo de `dependsOn` describe los seis nuevos PR del ticket según ProjectReference actual; no confundir ambas clases de dependencia.
 
 ## Traspasos y evidencia
 
@@ -95,3 +91,12 @@ Se completan 8.5 y 8.8 con la matriz BE/FE por frontera y `Evidencias/aceptacion
 ## Continuación del flujo tras aceptación de 8.5
 
 El usuario solicita continuar el flujo. Se prepara el checkpoint final de aceptación y se actualizan los seis textos de PR, conservando los anteriores como evidencia histórica. Se reabre la revisión global de fuentes, contratos HTTP/errores, legibilidad y documentación; los controles de reconstrucción/Swagger deben renovarse para el checkpoint actual antes de publicar. No se marca publicada ninguna fila por esta preparación.
+
+## Dependency Resolution
+
+Schema version: 1.0
+Source: opsxj:orchestrate:new
+
+| Repo | Purpose | Selection | Remote | SHA | PR | State | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| none | n/a | n/a | n/a | n/a | n/a | n/a | No declared dependencies |
