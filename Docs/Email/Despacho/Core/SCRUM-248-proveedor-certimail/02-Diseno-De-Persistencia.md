@@ -4,11 +4,11 @@ Fecha: 2026-11-20. Estado: diseno concreto propuesto; sin migraciones ni codigo 
 
 ## 1. Alcance de la verificacion
 
-La conexion DA del perfil privado configurado para docuarchi rechazo autenticacion: MySQL 1045. No se alteraron credenciales, usuarios ni permisos. Por tanto, el DDL de DA sigue pendiente y no se acredita la tarea 1.5 completa.
+El primer intento de DA con mysql.exe 8.0.45 devolvio 1045. Al reproducir el metodo anterior con MySql.Data 9.5.0 y el mismo perfil privado, la conexion a DA/docuarchi funciono. Se verifico metadata y DDL de MySQL 5.1.37-community sin modificar credenciales, usuarios, permisos o tablas. La conclusion inicial sobre necesitar otro perfil queda corregida; ver 03-Trazabilidad-De-Acceso-DA.md y Evidencias/20261120-esquema-DA.json.
 
 Se consulto la instancia real local de pruebas email_s246_local, iniciando su directorio de datos existente, sin inicializar ni sembrar tablas. Consultas limitadas a SHOW, information_schema y conteos agregados; no se devolvieron destinatarios, cuerpos, remitentes ni identificadores de mensajes. La instancia iniciada para esta revision se detuvo al terminar. No se inicio API, Worker ni transporte externo.
 
-Resultado local: MySQL 8.0.45, InnoDB, tablas utf8mb3_general_ci, aislamiento REPEATABLE-READ. Se observaron 7 Outbox y 0 evidencias. El resultado de cero grupos duplicados con evidencia vacia no demuestra idempotencia ni concurrencia. Estos datos no acreditan equivalencia con DA, otro ambiente o versiones anteriores de MySQL.
+Resultado local: MySQL 8.0.45, InnoDB, tablas utf8mb3_general_ci, aislamiento REPEATABLE-READ, 7 Outbox y 0 evidencias. Resultado DA: MySQL 5.1.37-community, InnoDB, tablas utf8_general_ci, REPEATABLE-READ, 4 Outbox y 0 evidencias. Las claves, nulabilidad y falta de unicidad por destinatario descritas abajo se contrastaron tambien con DA. Cero duplicados con evidencia vacia no demuestra idempotencia ni concurrencia. La version y collation observadas en DA condicionan la futura migracion; no aplicar supuestos exclusivos de MySQL 8.
 
 Evidencia: Evidencias/20261120-esquema-local.json. La configuracion de conexion y diagnosticos de autenticacion permanecen privados.
 
@@ -92,10 +92,10 @@ Un fallo total de base puede impedir guardar el diagnostico de incertidumbre; EN
 
 ## 8. Migracion y comprobacion pendientes
 
-1. Restablecer acceso de solo lectura a DA o recibir su DDL vigente verificado. Comparar diferencias con esta instancia local; no asumir MySQL 8 para DA.
+1. Acceso de solo lectura y contraste DA completados con MySql.Data 9.5.0; evidencia viva de MySQL 5.1.37-community conservada. Revalidar el esquema objetivo inmediatamente antes de preparar/aplicar una migracion; no asumir MySQL 8 para DA.
 2. Confirmar contexto de empresa de filas reales, escritores existentes, semantica de roles/normalizacion e identificadores del contrato Certimail.
 3. Aprobar columnas/indice definitivos y rutas/interfaces; preparar preflight, migracion compatible, rollback y plan para filas historicas sin datos inventados. No eliminar reservas de envios aceptados/inciertos al revertir; mantener Certimail deshabilitado.
 4. Implementar y probar con dos procesos reales: mismo Outbox/mismo destinatario, varios destinatarios, alias/empresa distintos, conflicto de contenido, filas inactivas, rollback a mitad del conjunto y perdida de commit antes/despues de aceptacion simulada.
 5. Verificar que ningun fallo de evidencia produce una segunda llamada al proveedor. Comprobar replay canonico estable y limite de identificadores; no usar mocks como prueba de unicidad SQL.
 
-Referencias normativas: openspec/context/OPSXJ_BACKEND_RULES.md y Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md. LEG/DOC/ERR se aplicaran al delta implementado con su evidencia real. Esta revision no crea nuevos modelos, funciones de produccion, endpoints o migraciones; no cambia la clasificacion de satelites ni aprueba su publicacion. Certimail sigue bloqueado por contrato y verificacion DA pendientes.
+Referencias normativas: openspec/context/OPSXJ_BACKEND_RULES.md y Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md. LEG/DOC/ERR se aplicaran al delta implementado con su evidencia real. Esta revision no crea nuevos modelos, funciones de produccion, endpoints o migraciones; no cambia la clasificacion de satelites ni aprueba su publicacion. Certimail sigue bloqueado por contrato y por implementacion/validacion de las garantias de persistencia pendientes.

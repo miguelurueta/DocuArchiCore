@@ -5,10 +5,10 @@
 - [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
 
 - [ ] 1.4 Obtener contrato oficial verificable del servicio Certimail contratado: transporte, autenticacion/TLS, sufijo, limites, identificadores y resultados. BLOQUEA transporte.
-- [ ] 1.5 Contrastar DDL real, indices, motor/collation y aislamiento de Outbox/evidencia; definir reserva atomica por operacion/destinatario. BLOQUEA persistencia definitiva.
+- [x] 1.5 Contrastar DDL real, indices, motor/collation y aislamiento de Outbox/evidencia; definir reserva atomica por operacion/destinatario. Diseno documentado; implementacion y pruebas de garantia siguen en 4 y 6.
 - [ ] 1.6 Antes de modificar satelites, actualizar consistentemente plan de impacto y orchestration-state.json y preparar ramas de implementacion; traceability_only no autoriza cambios.
 
-Revision parcial de 1.5 (2026-11-20): metadata viva de email_local verificada; DA/docuarchi rechazo autenticacion 1045. Diseno transaccional y precondiciones en Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/02-Diseno-De-Persistencia.md. La tarea sigue abierta hasta contrastar DA y confirmar las decisiones dependientes del contrato. No se ejecutaron migraciones ni pruebas de concurrencia nuevas.
+Revision de 1.5 (2026-11-20): metadata viva de email_local y DA/docuarchi verificada. El primer 1045 procedia del camino mysql.exe; repetir el acceso anterior con MySql.Data 9.5.0 funciono con el mismo perfil privado. DA es MySQL 5.1.37-community/InnoDB/utf8_general_ci/REPEATABLE-READ. Evidencia y trazabilidad en Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/03-Trazabilidad-De-Acceso-DA.md; diseno en 02-Diseno-De-Persistencia.md. Se completa inspeccion/diseno base, no se acredita implementacion ni concurrencia. Contrato, identidad/roles y migracion definitiva siguen condicionados a 1.4 y a implementacion/validacion posterior. No se ejecutaron migraciones.
 
 ## 2. Validacion Arquitectonica Inicial
 

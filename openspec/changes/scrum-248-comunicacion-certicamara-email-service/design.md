@@ -35,7 +35,7 @@ Inspeccion y commits en refinement.md. Se confirma proceso backend asincrono; no
 
 ### Verificacion y despliegue
 
-Revision de persistencia del 2026-11-20: ver Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/02-Diseno-De-Persistencia.md y Evidencias/20261120-esquema-local.json. Se inspecciono metadata viva de la instancia local existente (MySQL 8.0.45), no solo schema.sql. DA/docuarchi rechazo autenticacion (1045), por lo que su esquema sigue sin contrastar y la tarea 1.5 permanece abierta.
+Revision de persistencia del 2026-11-20: ver Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/02-Diseno-De-Persistencia.md, 03-Trazabilidad-De-Acceso-DA.md y evidencias locales/DA. Se inspeccionaron instancias vivas, no solo schema.sql. El primer intento DA con mysql.exe devolvio 1045; repetir el metodo anterior con MySql.Data 9.5.0 y el mismo perfil verifico acceso y DDL de DA/docuarchi (MySQL 5.1.37-community). La inspeccion y diseno base de 1.5 quedan completos, sin acreditar implementacion o concurrencia; contrato e identidad contractual siguen pendientes.
 
 El diseno propone reutilizar Outbox y ampliar la evidencia existente con identidad versionada por destinatario y unicidad por padre/identidad; clave, rol, compatibilidad y migracion definitivos quedan condicionados a contrato y DDL DA. La preparacion atomica une reclamacion y conjunto de evidencias, sustituyendo para Certimail la reclamacion aislada; la aceptacion y resultado local se guardan con estado/intento esperado en otra transaccion. No se mantienen locks durante transporte ni se reenvia para corregir evidencia. Se explicitan contexto de empresa, escritores legados y colisiones/filas nulas como precondiciones. No se implementaron migraciones ni funciones de produccion.
 

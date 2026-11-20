@@ -1,6 +1,6 @@
 {
   "scope": "planning_progress_only",
-  "completedTasks": 11,
+  "completedTasks": 12,
   "totalTasks": 41,
   "solutionBuild": {
     "exitCode": 0,
@@ -17,7 +17,7 @@
   "certimailEmailSent": false,
   "pending": [
     "Official contracted Certimail integration specification",
-    "Actual Outbox/evidence database DDL"
+    "Approval/implementation of recipient identity and compatible migration; concurrency validation"
   ],
   "recoveryReview": {
     "preservedFiles": 561,
@@ -25,5 +25,13 @@
     "separateRecoverySourceFiles": 6,
     "remainingPreservedFiles": 140
   },
-  "rawLogsAndCredentialsIncluded": false
+  "rawLogsAndCredentialsIncluded": false,
+  "DAInspection": {
+    "verified": true,
+    "connector": "MySql.Data 9.5.0",
+    "serverVersion": "5.1.37-community",
+    "schemaModified": false,
+    "newCredentialsRequired": false,
+    "evidence": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/Evidencias/20261120-esquema-DA.json"
+  }
 }
