@@ -6,7 +6,7 @@
     "flowRunId":  "2d38894436914957bcd4281edb5d3df6",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-18T11:43:08.4010351Z",
-    "updatedAtUtc":  "2026-11-20T03:20:48.2528468Z",
+    "updatedAtUtc":  "2026-11-20T03:25:02.7941793Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -247,16 +247,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/MiApp.Models/pull/147",
                                  "number":  147,
-                                 "state":  "blocked"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "repo_build",
-                                         "runId":  "",
+                                         "runId":  "44664427586",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "dependencySha":  "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                                         "lastCheckedAtUtc":  "2026-11-20T03:25:02.7752677Z",
+                                         "errorCode":  "",
+                                         "nextAction":  "Real CI rerun requested through authenticated CLI; await actual GitHub checks."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -264,7 +264,7 @@
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "ci_pending"
                   }
               ],
     "dependencyResolution":  {
