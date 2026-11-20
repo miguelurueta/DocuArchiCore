@@ -13,7 +13,8 @@ function leerConfiguracionHost({ apiRoot, env = process.env, readFile = fs.readF
       if (!exists(file)) continue;
       const content = readFile(file, 'utf8');
       for (const match of content.matchAll(/"(MySqlConnection_([A-Za-z0-9_]+))"\s*:/g)) {
-        connections[match[2].toUpperCase()] = configString(content, match[1]) || connections[match[2].toUpperCase()];
+        const value = configString(content, match[1]) || connections[match[2].toUpperCase()];
+        if (value !== undefined) connections[match[2].toUpperCase()] = value;
       }
       const section = content.match(/"Jwt"\s*:\s*\{([^}]+)\}/);
       if (section) for (const key of ['Key', 'Issuer', 'Audience']) jwt[key] = configString(section[1], key) || jwt[key];

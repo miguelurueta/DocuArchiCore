@@ -44,6 +44,13 @@ test('valor vacío explícito no cae silenciosamente en una conexión anterior',
   const result = leerConfiguracionHost(escenario({ [privatePath]: JSON.stringify({ ConnectionStrings: { MySqlConnection_DA: local } }) }, { SCRUM495_HOST_CONFIG_FILE: privatePath, ConnectionStrings__MySqlConnection_DA: '' }));
   assert.equal(result.connections.DA, ''); assert.equal(esConexionLocal(result.connections.DA), false);
 });
+test('alias heredado vacío no se trata como conexión configurada', () => {
+  const result = leerConfiguracionHost(escenario({
+    [path.join(apiRoot, 'appsettings.json')]: JSON.stringify({ ConnectionStrings: { MySqlConnection_DA: local, MySqlConnection_WFR: '' } })
+  }));
+  assert.equal(result.connections.DA, local);
+  assert.equal(Object.hasOwn(result.connections, 'WFR'), false);
+});
 test('solo admite servidores loopback explícitos', () => {
   for (const value of [local, 'Host=127.0.0.1;Port=3306;', 'Data Source=LOCALHOST;']) assert.equal(esConexionLocal(value), true);
   for (const value of ['', undefined, 'Server=remote;', 'Server=localhost.example;', 'Database=localhost;']) assert.equal(esConexionLocal(value), false);
