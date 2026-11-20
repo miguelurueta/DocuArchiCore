@@ -35,6 +35,10 @@ Inspeccion y commits en refinement.md. Se confirma proceso backend asincrono; no
 
 ### Verificacion y despliegue
 
+Revision de persistencia del 2026-11-20: ver Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/02-Diseno-De-Persistencia.md y Evidencias/20261120-esquema-local.json. Se inspecciono metadata viva de la instancia local existente (MySQL 8.0.45), no solo schema.sql. DA/docuarchi rechazo autenticacion (1045), por lo que su esquema sigue sin contrastar y la tarea 1.5 permanece abierta.
+
+El diseno propone reutilizar Outbox y ampliar la evidencia existente con identidad versionada por destinatario y unicidad por padre/identidad; clave, rol, compatibilidad y migracion definitivos quedan condicionados a contrato y DDL DA. La preparacion atomica une reclamacion y conjunto de evidencias, sustituyendo para Certimail la reclamacion aislada; la aceptacion y resultado local se guardan con estado/intento esperado en otra transaccion. No se mantienen locks durante transporte ni se reenvia para corregir evidencia. Se explicitan contexto de empresa, escritores legados y colisiones/filas nulas como precondiciones. No se implementaron migraciones ni funciones de produccion.
+
 Regresion inicial focal: 80 pruebas aprobadas; no acredita integracion externa ni build de solucion completa. Inventario E2E sin cobertura especifica Certimail. Tras resolver contrato/DDL: pruebas unitarias de mapper/transporte, MySQL desechable con dos procesos, fallos posteriores a aceptacion y regresion ACS/Worker/adjuntos. Prueba externa solo con remitente/destinatarios autorizados y credenciales privadas. No se modifican catalogos ni se activa transporte en esta fase. Rollback posterior: deshabilitar Certimail conservando reservas y estados inciertos, sin reiniciar mensajes para reenviarlos.
 
 ### Preguntas pendientes

@@ -36,6 +36,18 @@ El sistema MUST preparar evidencia inicial por destinatario mediante repositorio
 - **WHEN** dos procesos compiten por la misma operacion/destinatario
 - **THEN** la reserva y restricciones contrastadas impiden duplicados locales y transporte concurrente indebido, con evidencia MySQL desechable de conflictos y rollback
 
+#### Scenario: Falla una evidencia del conjunto durante preparacion
+- **WHEN** se reclama el Outbox y falla la preparacion de uno de sus destinatarios dentro de la transaccion local
+- **THEN** se revierte el conjunto completo junto con la reclamacion y no se invoca transporte sin commit confirmado
+
+#### Scenario: Padre o contexto de empresa no verificables
+- **WHEN** la evidencia no puede vincularse al Outbox y contexto persistido confiable del alias autorizado
+- **THEN** el flujo certificado se bloquea antes del transporte, sin deducir empresa de remitente, CorrelationId o datos libres de cola
+
+#### Scenario: Esquema objetivo sin verificar
+- **WHEN** solo se inspecciono una instancia de pruebas y no se verifico el esquema del alias objetivo
+- **THEN** esa evidencia no acredita migracion, unicidad concurrente ni habilitacion del transporte en el alias objetivo
+
 #### Scenario: Persistencia falla despues de aceptacion
 - **WHEN** el proveedor acepta y falla la escritura local
 - **THEN** se aplica recuperacion documentada sin reenviar para reparar evidencia ni inventar un CertimailMessageId

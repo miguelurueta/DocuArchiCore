@@ -8,6 +8,8 @@
 - [ ] 1.5 Contrastar DDL real, indices, motor/collation y aislamiento de Outbox/evidencia; definir reserva atomica por operacion/destinatario. BLOQUEA persistencia definitiva.
 - [ ] 1.6 Antes de modificar satelites, actualizar consistentemente plan de impacto y orchestration-state.json y preparar ramas de implementacion; traceability_only no autoriza cambios.
 
+Revision parcial de 1.5 (2026-11-20): metadata viva de email_local verificada; DA/docuarchi rechazo autenticacion 1045. Diseno transaccional y precondiciones en Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/02-Diseno-De-Persistencia.md. La tarea sigue abierta hasta contrastar DA y confirmar las decisiones dependientes del contrato. No se ejecutaron migraciones ni pruebas de concurrencia nuevas.
+
 ## 2. Validacion Arquitectonica Inicial
 
 - [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
