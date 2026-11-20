@@ -1,5 +1,7 @@
 # SCRUM-495 — Autocomplete de radicados
 
+SCRUM-495 está cerrado: seis PR integrados, archivo [#789](https://github.com/miguelurueta/DocuArchiCore/pull/789) verificado en `origin/main`, entrega final de siete repositorios con compilación aprobada y Jira **Finalizado**. Las 67 tareas están completas y los seis repositorios quedaron PRIVATE. Véase [la evidencia de cierre](Evidencias/cierre-flujo.json).
+
 Documentación técnica de `POST /api/radicacion/radicados/autocomplete`, organizada por componente y SCRUM según el [estándar de APIs](../../../../Architecture/Core/Skills/backend-architecture-review-skill-draft.md). Implementación, entrega development y aceptación E2E por frontera backend acreditadas; revisión global y publicación pendientes.
 
 | Documento | Contenido |
@@ -19,7 +21,7 @@ Diagramas independientes: [casos de uso](Diagramas/01-Casos-De-Uso.md), [secuenc
 
 Antecedentes: [componente SCRUM-55](../../SCRUM-55-Diagramas.md), [prompt BE-05](../../../../Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md) y [resolver compartido SCRUM-491](../../../../Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Traspaso-BE02-BE05.md). SCRUM-496 aporta la selección operativa; SCRUM-492/493/494 son antecedentes de compatibilidad, con documentación y evidencias propias. Este ticket no modifica React.
 
-Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md), [traspaso de implementación](Traspaso-Implementacion.md), [convención de nombres](Convencion-Nombres.md), [plan E2E](Plan-E2E.md) y [ajuste saliente autorizado y ejecutado](Plan-Ajuste-Saliente.md).
+Seguimiento: [tareas OpenSpec](../../../../../openspec/changes/archive/2026-11-19-scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md), [traspaso de implementación](Traspaso-Implementacion.md), [convención de nombres](Convencion-Nombres.md), [plan E2E](Plan-E2E.md) y [ajuste saliente autorizado y ejecutado](Plan-Ajuste-Saliente.md).
 
 La evidencia histórica se conserva con sus hashes y rutas originales. La [trazabilidad de reubicación](Evidencias/reubicacion-documental.json) permite resolver esas rutas; no convierte ejecuciones anteriores en pruebas nuevas. La consistencia documental local se informa separada de la aceptación funcional.
 
@@ -35,4 +37,4 @@ Las fuentes y resultados actuales constan en [la actualización de bases](Eviden
 
 ## Integración de satélites y manifiesto de CI
 
-Los cinco PR satélite se integraron por dependencia con CI satisfactorio: DTOs, Models, Repository, Services y API. [Las ejecuciones y asociaciones reales](Evidencias/integracion-satelites.json) conservan los estados observados y commits de merge. [El manifiesto](../../../../../openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/build-manifest.json) fija los siete repositorios del conjunto. [La comparación por árbol](Evidencias/manifiesto-integracion.json) acredita que los satélites integrados conservan las fuentes validadas localmente. El CI del coordinador, su merge, la entrega final, el archivo y Jira mantienen sus propios controles pendientes al registrar esta evidencia.
+Los cinco PR satélite se integraron por dependencia con CI satisfactorio: DTOs, Models, Repository, Services y API. [Las ejecuciones y asociaciones reales](Evidencias/integracion-satelites.json) conservan los estados observados y commits de merge. [El manifiesto](../../../../../openspec/changes/archive/2026-11-19-scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/build-manifest.json) fija los siete repositorios del conjunto. [La comparación por árbol](Evidencias/manifiesto-integracion.json) acredita que los satélites integrados conservan las fuentes validadas localmente. El CI del coordinador, su merge, la entrega final, el archivo y Jira mantienen sus propios controles pendientes al registrar esta evidencia.
