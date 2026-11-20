@@ -1,0 +1,21 @@
+﻿{
+    "status":  "pass",
+    "promptPath":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\tipologia04.md",
+    "skillSource":  "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+    "reviewedAtUtc":  "2026-11-20T05:38:53.4989959Z",
+    "summary":  {
+                    "blockers":  0,
+                    "major":  0,
+                    "minor":  0,
+                    "info":  1
+                },
+    "findings":  [
+                     {
+                         "severity":  "INFO",
+                         "code":  "MANUAL_REVIEW_RECOMMENDED",
+                         "message":  "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.",
+                         "expected":  "Revision humana del prompt.",
+                         "evidence":  ""
+                     }
+                 ]
+}
