@@ -268,6 +268,42 @@
     "entries": []
   },
   "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "verified"
+  },
+  "archive": {
+    "branch": "archive/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+    "archiveCommitSha": "1428844bebee6a37556d5d50590a14a5d4e0bbe1",
+    "commitSha": "1428844bebee6a37556d5d50590a14a5d4e0bbe1",
+    "state": "completed",
+    "prNumber": 789,
+    "remoteVerifiedAtUtc": "2026-11-20T04:39:16.5963265Z",
+    "prUrl": "https://github.com/miguelurueta/DocuArchiCore/pull/789",
+    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-495",
+    "preparedAtUtc": "2026-11-20T04:36:31.5741427Z",
+    "mergedAtUtc": "2026-11-20T04:37:21Z",
+    "localReconciliation": {
+      "state": "completed",
+      "actions": [
+        "archive_worktree_removed",
+        "archive_metadata_removed",
+        "coordinator_delivery_verified"
+      ],
+      "pending": []
+    }
+  },
+  "jira": {
+    "state": "Finalizado",
+    "verifiedBy": "native archive finalization after remote and local delivery verification"
+  },
+  "closureEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/cierre-flujo.json",
+    "sha256": "e050da38f92a87c9c652a684b1f94aae4166808eec4664d4e09d4c2ba6e1d586"
+  },
+  "localDeliveryEvidence": {
     "state": "verified",
     "stage": "final",
     "build": {
@@ -313,34 +349,5 @@
     ],
     "capturedBeforeDocumentationClosure": true,
     "capturedAtUtc": "2026-11-20T04:40:10.979Z"
-  },
-  "archive": {
-    "branch": "archive/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-    "archiveCommitSha": "1428844bebee6a37556d5d50590a14a5d4e0bbe1",
-    "commitSha": "1428844bebee6a37556d5d50590a14a5d4e0bbe1",
-    "state": "completed",
-    "prNumber": 789,
-    "remoteVerifiedAtUtc": "2026-11-20T04:39:16.5963265Z",
-    "prUrl": "https://github.com/miguelurueta/DocuArchiCore/pull/789",
-    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-495",
-    "preparedAtUtc": "2026-11-20T04:36:31.5741427Z",
-    "mergedAtUtc": "2026-11-20T04:37:21Z",
-    "localReconciliation": {
-      "state": "completed",
-      "actions": [
-        "archive_worktree_removed",
-        "archive_metadata_removed",
-        "coordinator_delivery_verified"
-      ],
-      "pending": []
-    }
-  },
-  "jira": {
-    "state": "Finalizado",
-    "verifiedBy": "native archive finalization after remote and local delivery verification"
-  },
-  "closureEvidence": {
-    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/cierre-flujo.json",
-    "sha256": "e050da38f92a87c9c652a684b1f94aae4166808eec4664d4e09d4c2ba6e1d586"
   }
 }
