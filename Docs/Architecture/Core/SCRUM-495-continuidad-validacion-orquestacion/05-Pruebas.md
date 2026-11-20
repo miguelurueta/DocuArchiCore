@@ -6,4 +6,4 @@
 
 Las rutas/hashes y comandos constan en [verificacion.json](verificacion.json). No se presenta el fallo previo del fixture como regresión causada por la corrección; se reprodujo sin cambios y se corrigió su preparación. La suite completa y CI remoto conservan sus verificaciones posteriores; aquí solo se acreditan los controles ejecutados.
 
-La recuperaci?n de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.
+La recuperación de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.

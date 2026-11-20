@@ -6,4 +6,4 @@ La revisión admite el registro versionado de validación del mismo cambio. Camb
 
 No cambian argumentos obligatorios del CLI, esquema de reportes ni contrato HTTP. El nuevo parámetro interno ChangeName es opcional para conservar consumidores previos.
 
-La recuperaci?n de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.
+La recuperación de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.

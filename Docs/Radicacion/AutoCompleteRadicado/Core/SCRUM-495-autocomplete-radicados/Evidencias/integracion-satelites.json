@@ -1,0 +1,162 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-20T03:59:53.002235+00:00",
+  "satellitesMerged": 5,
+  "coordinatorIntegrationPending": true,
+  "repos": [
+    {
+      "repo": "DocuArchi.Api",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/267",
+        "number": 267,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44670114521",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f;MiApp.Services=a34517ad3b5513878ddd06713b5a597e8de62465",
+        "lastCheckedAtUtc": "2026-11-20T03:56:54.2538024Z",
+        "errorCode": "",
+        "nextAction": "PR is ready to merge."
+      },
+      "merge": {
+        "sha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+        "mergedAtUtc": "2026-11-20T03:56:57.2745339Z"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/206",
+        "number": 206,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44658207339",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-20T02:57:38.5319266Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+        "mergedAtUtc": "2026-11-20T02:57:39Z"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/341",
+        "number": 341,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44669517076",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+        "lastCheckedAtUtc": "2026-11-20T03:47:36.2297833Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+        "mergedAtUtc": "2026-11-20T03:47:37Z"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/230",
+        "number": 230,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44668456838",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f",
+        "lastCheckedAtUtc": "2026-11-20T03:42:09.2887344Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+        "mergedAtUtc": "2026-11-20T03:42:10Z"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/147",
+        "number": 147,
+        "state": "merged"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44664427586",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+        "lastCheckedAtUtc": "2026-11-20T03:32:37.8147607Z",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+        "mergedAtUtc": "2026-11-20T03:32:38Z"
+      }
+    }
+  ],
+  "ciBindings": [
+    {
+      "repo": "MiApp.Models",
+      "runId": "44664427586",
+      "head": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "attempt": 2,
+      "observedStatus": "queued",
+      "dependencyFingerprint": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "validationConclusion": "pending",
+      "manualRecovery": "Native instruction: trigger required validation manually; no checks bypassed",
+      "recordedAtUtc": "2026-11-20T03:25:02.8072651Z"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "runId": "44668456838",
+      "head": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "attempt": 1,
+      "observedStatus": "in_progress",
+      "dependencyFingerprint": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f",
+      "validationConclusion": "pending",
+      "manualRecovery": "Actual initial CI run created after every recorded dependency merge; current head/event/attempt verified, checks pending",
+      "runCreatedAtUtc": "2026-11-20T03:32:47Z",
+      "recordedAtUtc": "2026-11-20T03:34:14.9830133Z"
+    },
+    {
+      "repo": "MiApp.Services",
+      "runId": "44669517076",
+      "head": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "attempt": 1,
+      "observedStatus": "in_progress",
+      "dependencyFingerprint": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+      "validationConclusion": "pending",
+      "manualRecovery": "Actual initial CI run created after every recorded dependency merge; current head/event/attempt verified, checks pending",
+      "runCreatedAtUtc": "2026-11-20T03:42:20Z",
+      "recordedAtUtc": "2026-11-20T03:43:00.6422976Z"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "runId": "44670114521",
+      "head": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "attempt": 1,
+      "observedStatus": "in_progress",
+      "dependencyFingerprint": "MiApp.DTOs=7db250c3b093b08c340d863a7a2db25ac60ec5f1;MiApp.Models=ede0679275325b07ac94b05639323bfd1fb7166f;MiApp.Repository=c67b7f15dbaaea4d948a38465c511a97ad83aa4f;MiApp.Services=a34517ad3b5513878ddd06713b5a597e8de62465",
+      "validationConclusion": "pending",
+      "manualRecovery": "Actual initial CI run created after every recorded dependency merge; current head/event/attempt verified, checks pending",
+      "runCreatedAtUtc": "2026-11-20T03:47:46Z",
+      "recordedAtUtc": "2026-11-20T03:49:15.1783699Z"
+    }
+  ]
+}

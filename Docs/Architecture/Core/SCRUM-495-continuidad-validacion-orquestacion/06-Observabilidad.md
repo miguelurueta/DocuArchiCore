@@ -6,4 +6,4 @@ La lista permitida es cerrada y solo incorpora metadatos del cambio activo. Esto
 
 Para revertir, retirar la excepción y el parámetro interno y volver a su semántica anterior; no hay migración ni escrituras de base de datos.
 
-La recuperaci?n de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.
+La recuperación de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.
