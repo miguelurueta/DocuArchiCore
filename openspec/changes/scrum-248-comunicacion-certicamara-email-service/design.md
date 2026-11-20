@@ -20,6 +20,27 @@
 
 ## Approach
 
+### Diseno refinado al iniciar implementacion
+
+Inspeccion y commits en refinement.md. Se confirma proceso backend asincrono; no nueva API. Mantener las rutas y contratos existentes indicados alli. No se han seleccionado un protocolo, un SDK ni una clave unica basandose en supuestos.
+
+- CertimailEmailProvider seguira cerrado hasta disponer de fuente/version oficial del transporte, autenticacion/TLS, sufijo, limites e identificadores.
+- Mapper y wrapper careceran de acceso a repositorios, claims, HttpContext y cola. El procesador/servicio con contexto persistido orquestara evidencia mediante repositorio.
+- Reserva y actualizacion local por operacion/destinatario/empresa requieren DDL contrastado, indices y transaccion adecuados. No usar consulta previa seguida de insercion como garantia concurrente ni deduplicar todo por MessageId.
+- Timeout/cancelacion vinculados y sin retries automaticos de envio. Distinguir rechazo seguro de resultado incierto segun contrato. Fallo local tras aceptacion exige proteccion contra reenvio y conciliacion manual; no hay transaccion distribuida.
+- Conservar el remitente autorizado y la seleccion CERTIMAIL/CERTIFICADO/RequiereCertificado; validar JSON, To/Cc/Bcc, CRLF, normalizacion, cuerpos y limites antes del transporte; rechazar adjuntos no soportados.
+- PENDIENTE/ENVIADO significan preparacion/aceptacion segun evidencia real; fechas legales, PDF/XML e identificadores desconocidos permanecen sin inventar.
+- Salud pasiva y configuracion local no acreditan conectividad. DI se mantiene en AddEmailDispatchEngine, con un unico CERTIMAIL y lifetimes compatibles.
+- apiErrorReview.scope=not_applicable mientras no cambien endpoints/errores HTTP. Diagnostico del Worker siempre sanitizado; aplicar LEG-01..08 a metodos afectados y DOC-01..08 al cierre.
+
+### Verificacion y despliegue
+
+Regresion inicial focal: 80 pruebas aprobadas; no acredita integracion externa ni build de solucion completa. Inventario E2E sin cobertura especifica Certimail. Tras resolver contrato/DDL: pruebas unitarias de mapper/transporte, MySQL desechable con dos procesos, fallos posteriores a aceptacion y regresion ACS/Worker/adjuntos. Prueba externa solo con remitente/destinatarios autorizados y credenciales privadas. No se modifican catalogos ni se activa transporte en esta fase. Rollback posterior: deshabilitar Certimail conservando reservas y estados inciertos, sin reiniciar mensajes para reenviarlos.
+
+### Preguntas pendientes
+
+Contrato oficial del servicio contratado; sufijo certificado (.rcs2.biz sin confirmar); identificadores y aceptacion parcial; DDL real/motor/collation y clave de reserva; procedimiento de conciliacion manual. Estas dependencias bloquean la implementacion del transporte y la persistencia definitiva, no son criterios aprobados.
+
 - Convertir requerimientos del issue en deltas OpenSpec claros y testeables.
 - Aplicar restricciones de repositorio, arquitectura y pruebas de OPSXJ_BACKEND_RULES.
 - Aplicar el estandar backend-architecture-review antes de implementar y antes de publish.

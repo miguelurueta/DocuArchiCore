@@ -1,17 +1,19 @@
 ## Why
 
-Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reducir trabajo manual y mantener consistencia.
+Integrar correo certificado mediante Certimail en el motor Email publicado en SCRUM-246/247. El proveedor reservado sigue bloqueado y los CRUD de evidencia existentes no acreditan transporte ni idempotencia concurrente.
 
 ## What Changes
 
-- Crear artefactos base del cambio a partir del issue SCRUM-248.
-- Usar summary y description de Jira como contexto inicial de propuesta.
-- Dejar el cambio listo para refinamiento en design.md, tasks.md y specs/.
+- Reutilizar CertimailEmailProvider, IEmailProvider, EmailProviderResult, EmailProviderResolver y ProcesadorMensajeCorreo, conservando sus contratos.
+- Integrar transporte desacoplado y evidencia inicial por destinatario solo tras verificar contrato oficial y esquema real.
+- Conservar remitente autorizado persistido, aislamiento por empresa/alias y proteccion contra reenvios ante resultados inciertos.
+- Mantener ACS y adjuntos existentes. Excluir frontend, nuevos endpoints, otro Worker/cola, adjuntos Certimail, webhooks, polling y consolidacion automatica PDF/XML.
+- Registrar requisitos pendientes sin asumir .rcs2.biz, entrega unica ni evidencia juridica final.
 
 ## Capabilities
 
 ### New Capabilities
-- jira-scrum-248: Inicio de cambio OpenSpec originado en Jira issue SCRUM-248.
+- jira-scrum-248: Envio certificado condicionado a contrato verificado, reserva/evidencia inicial y recuperacion segura sobre el motor existente.
 
 ### Modified Capabilities
 - None.
@@ -23,3 +25,12 @@ Se requiere acelerar la creacion de cambios OpenSpec basados en Jira para reduci
 - Backend rules reference: openspec/context/OPSXJ_BACKEND_RULES.md
 - Legibilidad de metodos: Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md (LEG-01..08).
 - Backend architecture review standard: Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md
+- Multi-repo context: openspec/context/multi-repo-context.md; diagnostico y HEAD locales en refinement.md.
+- DocuArchiCore: coordinacion, pruebas y documentacion del delta.
+- MiApp.Services: proveedor/transporte y orquestacion existentes; implementacion pendiente de contrato.
+- MiApp.Repository: reserva y evidencia; diseno pendiente de DDL real.
+- DocuArchi.Api: extension DI existente si aplica; sin endpoints nuevos.
+- MiApp.Models: conservar modelos; cambios solo si el esquema contrastado lo exige.
+- MiApp.DTOs: consulta y compatibilidad; sin cambios de contrato previstos.
+
+La matriz automatica actual conserva satelites como traceability_only. Confirmar y persistir impacto de implementacion antes de modificar/publicar fuentes satelite. Esta fase solo modifica artefactos del coordinador: No code changes in executor repositories.

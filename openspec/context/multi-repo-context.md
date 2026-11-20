@@ -1,3 +1,36 @@
+## Workspace principal reconciliado SCRUM-248
+
+Ubicacion activa: carpeta principal DocuArchiCore y repositorios hermanos. Las instantaneas inferiores de copias aisladas son historicas.
+
+| Repositorio | HEAD principal |
+|---|---|
+| DocuArchiCore | 95642552baad21d9d769aad19568a8635cf8e432 |
+| MiApp.Services | a34517ad3b5513878ddd06713b5a597e8de62465 |
+| MiApp.Repository | c67b7f15dbaaea4d948a38465c511a97ad83aa4f |
+| MiApp.Models | ede0679275325b07ac94b05639323bfd1fb7166f |
+| MiApp.DTOs | 7db250c3b093b08c340d863a7a2db25ac60ec5f1 |
+| DocuArchi.Api | c51c35f1150f73f97d57d55f43302f8b52701392 |
+| DocuArchiCore.Abstractions | d3208150e16bdebeeddbbb50b018fedd77f0fd65 |
+
+Detalle: openspec/changes/scrum-248-comunicacion-certicamara-email-service/workspace-reconciliation.md.
+
+## SCRUM-248 implementation discovery snapshot
+
+Generated UTC: 2026-11-20T15:18:30.0234179Z
+Local isolated composition; no new remote synchronization claimed.
+
+| Repository | Local HEAD |
+|---|---|
+| DocuArchiCore | 95642552baad21d9d769aad19568a8635cf8e432 |
+| MiApp.Services | 70004eeb1f24926c9d9d3788bbc70f9e5258df5a |
+| MiApp.Repository | 363fa02822a0175834afcb2ffc904e9adc51cf26 |
+| MiApp.Models | 673f1303713e4e5af1d7863bd018ae65d64b4110 |
+| MiApp.DTOs | 832aa42183e3f6f966ce532f516fd372bf1e7ab8 |
+| DocuArchi.Api | 4bda047f6f59d810d1ca9d7930f66a948101721a |
+
+Responsibilities, inspected paths and external blockers: openspec/changes/scrum-248-comunicacion-certicamara-email-service/refinement.md.
+Existing inventory below is preserved.
+
 # Multi-Repo Context
 
 - Generated: 2026-11-18T12:01:43.515068+00:00

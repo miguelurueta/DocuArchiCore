@@ -1,22 +1,26 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-248 y confirmar alcance.
-- [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
+- [x] 1.1 Revisar el issue Jira SCRUM-248 y confirmar alcance.
+- [x] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
 - [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
+
+- [ ] 1.4 Obtener contrato oficial verificable del servicio Certimail contratado: transporte, autenticacion/TLS, sufijo, limites, identificadores y resultados. BLOQUEA transporte.
+- [ ] 1.5 Contrastar DDL real, indices, motor/collation y aislamiento de Outbox/evidencia; definir reserva atomica por operacion/destinatario. BLOQUEA persistencia definitiva.
+- [ ] 1.6 Antes de modificar satelites, actualizar consistentemente plan de impacto y orchestration-state.json y preparar ramas de implementacion; traceability_only no autoriza cambios.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
-- [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
-- [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- [x] 2.2 Confirmar repos impactados y responsabilidad por repo.
+- [x] 2.3 Confirmar rutas destino antes de crear archivos.
+- [x] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
+- [x] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
 
 ## 3. Especificacion
 
-- [ ] 3.1 Completar specs/jira-scrum-248/spec.md con requisitos finales.
-- [ ] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
-- [ ] 3.3 Verificar escenarios testables por requisito.
+- [x] 3.1 Completar specs/jira-scrum-248/spec.md con requisitos finales.
+- [x] 3.2 Incluir referencia explicita a openspec/context/OPSXJ_BACKEND_RULES.md.
+- [x] 3.3 Verificar escenarios testables por requisito.
 
 ## 4. Implementacion Por Repo
 
@@ -43,7 +47,7 @@
 - [ ] 6.2 Ejecutar tests unitarios/focales.
 - [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
 - [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
 
 ## 7. Revision Arquitectonica Antes De Publish
@@ -59,3 +63,6 @@
 
 - [ ] 8.1 Ejecutar opsxj:orchestrate:publish solo con revision arquitectonica aprobada y vigente. <!-- opsxj:post-publish -->
 - [ ] 8.2 Entregar archivos modificados, pruebas ejecutadas, documentacion actualizada y riesgos residuales. <!-- opsxj:post-publish -->
+## Evidencia inicial
+
+Discovery y escenarios: refinement.md. Las rutas confirmadas son las existentes; rutas nuevas se definen tras contrato. Progreso documental no acredita implementacion. Resultados de base: implementation-start.json y TestResults/scrum248-baseline/scrum248-baseline.trx. Tareas 4..8 permanecen pendientes; build/test de base no son validacion final del delta.
