@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-20T02:53:35.609578+00:00",
-  "commitSha": "7990bd1c58ccbb21c64abc821a3b0c2ab69118ba",
+  "reviewedAtUtc": "2026-11-20T03:16:56.349977+00:00",
+  "commitSha": "974f044955633f40dc9d58effd2d00739aa2e6f8",
   "requiredE2E": true,
   "findings": [
     {
@@ -360,7 +360,7 @@
   "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
   "generalReview": {
     "decision": "passed_for_declared_backend_scope",
-    "coordinatorReviewedCommit": "7990bd1c58ccbb21c64abc821a3b0c2ab69118ba",
+    "coordinatorReviewedCommit": "974f044955633f40dc9d58effd2d00739aa2e6f8",
     "inspectedCode": [
       "DocuArchi.Api/Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
       "DocuArchi.Api/Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
@@ -413,8 +413,8 @@
     ],
     "toolingContinuation": {
       "path": "Docs/Architecture/Core/SCRUM-495-continuidad-validacion-orquestacion/verificacion.json",
-      "sha256": "0924dfbb21e0a2a8359bc6e96f51eab4816fc7b8d452c57d86a6f05c2b36a5ef",
-      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git y ambas regresiones aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
+      "sha256": "e06dff08475b7843252eee4d21994e05defa8bf2100865910c394d38689c1196",
+      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git, 18 casos de checks inmutables/fallback y regresiones de publicaci?n, archivo, revisi?n y validaci?n aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
     },
     "baselineRefresh": {
       "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/actualizacion-bases-main.json",
