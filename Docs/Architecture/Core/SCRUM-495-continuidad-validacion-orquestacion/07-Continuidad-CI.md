@@ -9,3 +9,7 @@ El workflow actual del coordinador incluye el control `Immutable validation gate
 La ejecución inicial del coordinador 44664444069 eligió un manifiesto histórico al faltar el propio de SCRUM-495. La compilación documental detectó fuentes Email ausentes en aquel conjunto. El manifiesto propio fija ahora los siete commits; el CI del coordinador debe validar ese conjunto antes de su merge.
 
 Las 18 aserciones nuevas y las regresiones de metadatos, publicación, archivo, revisión y evidencia se registran en [verificacion.json](verificacion.json). La evidencia anterior queda en [verificacion-metadatos-inicial.json](verificacion-metadatos-inicial.json). La captura PowerShell de stderr mostraba NativeCommandError por avisos Git; se verificó explícitamente el código 0 del proceso hijo. El fixture de publicación se conserva sin cambios.
+
+## Resultado final
+
+La unidad inmutable y las pruebas de herramientas del coordinador pasaron. GitHub impidió iniciar el gate y el resumen del primer intento por facturación/límite de minutos privados. Se reintentaron solo los jobs fallidos durante una ventana PUBLIC mantenida hasta el final; el intento 2 pasó y el repositorio volvió a PRIVATE. El CI del archivo reutilizó la atestación aprobada. La entrega local final y Jira se confirmaron antes de completar las tareas terminales. [Evidencia](../../../Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/cierre-flujo.json).

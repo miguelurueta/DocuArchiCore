@@ -1,0 +1,173 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "completed",
+  "recordedAtUtc": "2026-11-20T04:45:58.498866+00:00",
+  "implementationPrs": [
+    {
+      "repo": "DocuArchi.Api",
+      "pr": "https://github.com/miguelurueta/DocuArchi.Api/pull/267",
+      "mergeSha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "pr": "https://github.com/miguelurueta/DocuArchiCore/pull/785",
+      "mergeSha": "3faf0cda19996904f2f27449c746b9c276cb827e",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "pr": "https://github.com/miguelurueta/MiApp.DTOs/pull/206",
+      "mergeSha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "MiApp.Services",
+      "pr": "https://github.com/miguelurueta/MiApp.Services/pull/341",
+      "mergeSha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "pr": "https://github.com/miguelurueta/MiApp.Repository/pull/230",
+      "mergeSha": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+      "ciConclusion": "success"
+    },
+    {
+      "repo": "MiApp.Models",
+      "pr": "https://github.com/miguelurueta/MiApp.Models/pull/147",
+      "mergeSha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "ciConclusion": "success"
+    }
+  ],
+  "coordinatorPr": {
+    "number": 785,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/785",
+    "headSha": "620b801adb71680ad96c10cf0ed2f4fbedf0bbb4",
+    "mergeSha": "3faf0cda19996904f2f27449c746b9c276cb827e",
+    "mergedAtUtc": "2026-11-20T04:30:31Z",
+    "merged": true
+  },
+  "archivePr": {
+    "number": 789,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/pull/789",
+    "headSha": "1428844bebee6a37556d5d50590a14a5d4e0bbe1",
+    "mergeSha": "766691bbf0f0327eb8b2f880f13cd27fafade3d3",
+    "mergedAtUtc": "2026-11-20T04:37:21Z",
+    "merged": true
+  },
+  "archiveCi": [
+    {
+      "id": 44675571922,
+      "name": "Multi Repo Backend Build",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "archivePath": "openspec/changes/archive/2026-11-19-scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+  "specPath": "openspec/specs/jira-scrum-495/spec.md",
+  "requirementsSynced": 14,
+  "tasksCompleted": 67,
+  "tasksPending": 0,
+  "jira": {
+    "state": "Finalizado",
+    "verifiedBy": "native archive finalization after remote and local delivery verification"
+  },
+  "localDelivery": {
+    "state": "verified",
+    "stage": "final",
+    "build": {
+      "command": "dotnet build DocuArchiCore.sln --configuration Debug -property:SatelliteRoot=..",
+      "exitCode": 0
+    },
+    "repos": [
+      {
+        "name": "DocuArchiCore",
+        "sha": "766691bbf0f0327eb8b2f880f13cd27fafade3d3",
+        "digest": "724bd5f0a3f2465b55acb2ee8d0a5165c8e8b15a49127e8da565cf388becb224"
+      },
+      {
+        "name": "DocuArchi.Api",
+        "sha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+        "digest": "c7c668075a2296f0d2612772b118288109a6d52e3ef28358ab9246e8de89fd5c"
+      },
+      {
+        "name": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+        "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+      },
+      {
+        "name": "MiApp.DTOs",
+        "sha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+        "digest": "7f6c14a6fdd4c01b0f1581992970242544c49ce4e6a7e20dc5d255f9db687f69"
+      },
+      {
+        "name": "MiApp.Models",
+        "sha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+        "digest": "c837093e1d6329eb7c7f99bab37589972a00f3d77fe33eef9a5702886e05f169"
+      },
+      {
+        "name": "MiApp.Repository",
+        "sha": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+        "digest": "14d986eea54ed3ee988a45c1588c37250881df2ba87c25138533de97cf0c40cf"
+      },
+      {
+        "name": "MiApp.Services",
+        "sha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+        "digest": "d06f0a96f98cf3fee942299f4f9bf73f6f35ce899a699a626512b08011547c7d"
+      }
+    ],
+    "capturedBeforeDocumentationClosure": true,
+    "capturedAtUtc": "2026-11-20T04:40:10.979Z"
+  },
+  "privacy": [
+    {
+      "repo": "DocuArchiCore",
+      "visibility": "private"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "visibility": "private"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "visibility": "private"
+    },
+    {
+      "repo": "MiApp.Models",
+      "visibility": "private"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "visibility": "private"
+    },
+    {
+      "repo": "MiApp.Services",
+      "visibility": "private"
+    }
+  ],
+  "immutableGateRecovery": {
+    "issueKey": "SCRUM-495",
+    "repo": "miguelurueta/DocuArchiCore",
+    "runId": "44672377799",
+    "headSha": "620b801adb71680ad96c10cf0ed2f4fbedf0bbb4",
+    "attempt": 2,
+    "status": "completed",
+    "conclusion": "success",
+    "recovery": "Rerun failed jobs only after provider startup billing rejection; successful heavy validation preserved",
+    "recordedAtUtc": "2026-11-20T04:28:21.9353355Z"
+  },
+  "validatedFunctionalSha": "e8544d6e6584fd1022be652ad67c92f98a6826db",
+  "manifest": {
+    "path": "openspec/changes/archive/2026-11-19-scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/build-manifest.json",
+    "sha256": "e8b2ddadb8f238bdb27db22b1c925364484a9c13185723e5f5b41ee559325942"
+  },
+  "nativeEvidence": {
+    "path": ".tmp/scrum495-archivo-20261120-043715.log",
+    "sha256": "b9d1ce8de6208e25c45c45180d764d396c77622d8049676a62873eeb53d041fc"
+  },
+  "controlledTests": 292,
+  "realCases": 35,
+  "contextSwitchCases": 5,
+  "scope": "Operational closure only; production code and contracts unchanged; final delivery is renewed after this documentation PR merges."
+}
