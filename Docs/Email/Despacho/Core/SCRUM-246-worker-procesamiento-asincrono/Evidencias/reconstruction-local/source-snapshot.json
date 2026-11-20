@@ -1,0 +1,3045 @@
+{
+  "runId": "f3c7e3f00c7e4ad6958c957fa3c06fd8",
+  "kind": "local_head_archives_with_scoped_email_overlay",
+  "remoteReleaseVerified": false,
+  "privateEmailProfileCopied": false,
+  "repositories": [
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "baselineHead": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "baselineArchiveSha256": "7817622ce98ad91437aad56b30d9408699a279e7421f6e4975bb45003a7e647b"
+    },
+    {
+      "repo": "MiApp.Models",
+      "baselineHead": "94ed72d52aa14eb6c6dc14716365aac1cd62be75",
+      "baselineArchiveSha256": "10f45cf6816db86a046b7da49f20dbb443cf5ba165952f4e826d6295402d442d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "baselineHead": "5b51f0acbd7cb525389828523c6a4c231b60e9ac",
+      "baselineArchiveSha256": "72e9a6ff8e93ff03242b3bb13ca5e27dc7b2156abe961400a0114c47ca615bb1"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "baselineHead": "496ea91962cbe629c120d041d9d2a4d7dce17266",
+      "baselineArchiveSha256": "1b886cbddb2d27ea650f4556e4b1f28569150ad0709ef0cc3a49abcc20b5848a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "baselineHead": "bc98950867998efef44a154c6de5595f5ce24bc6",
+      "baselineArchiveSha256": "701d5b028f6ca78714459fb7298fe163892abeb858fdfa5b25d0254635717e2c"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "baselineHead": "42441993d8b61d10247dcd931e74092076520647",
+      "baselineArchiveSha256": "3bee22703fd9f9031c3e84c53f7050a774f56bf751a93b2c2ff3fdb11b20de1c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "baselineHead": "06b329b66b90508682cbb760443b1f75446759a7",
+      "baselineArchiveSha256": "067b90b5fce677b7a4149ae9a2ac9ede06a8cf6fe249fb3a7ad749e47fd09229"
+    }
+  ],
+  "files": [
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "path": "DocuArchiCore.Abstractions.csproj",
+      "sha256": "f57f9434dd25ad23ecf0c4101e17a43993415daa6bfbc10c3a1fdd8678f86c10"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "MiApp.Models.csproj",
+      "sha256": "5dc3493f1d3c3c8e25fa7e5682e29edb29654b7a549430d3b05feaa9543aba9f"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "packages.lock.json",
+      "sha256": "4a8d914cfb2908dc34117fc33d4c26e7e5b8d93479b5e0194f9e427aee4d9b7a"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailConfiguracionEmpresa.cs",
+      "sha256": "ef84e41be05678d0d649b9373424f871a1172c7f2717e94f7d219bfda16b0bde"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailDlq.cs",
+      "sha256": "c2690478ad4380aa9d0ce4ef46beb9f9163cf3a41b931d8333196e9131cd0d89"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailEstado.cs",
+      "sha256": "c0c3c19ff3db99d853923e13308d84d19c74d2c6199c0bc907f88dfac5b574fa"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailEstadoCatalogo.cs",
+      "sha256": "a41726757165bd0480d2e8b91bbdfa5a4519184db73e74fdad77efa5ce2d7d63"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailEvidenciaCertificada.cs",
+      "sha256": "e4095c85e7d19ff4683530ba8d8d3d487606ff05ca04fc04b4a4bc855716d168"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailIdempotencia.cs",
+      "sha256": "03e77d31bb361cfbe5bb5199046d19a200145f2eefadfd69203375991b1d3736"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailOutbox.cs",
+      "sha256": "2a238148c5a47aa8158e487a55280b9015c3d74b2643ef7ec6ef2646db92d496"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailOutboxAdjunto.cs",
+      "sha256": "051d060497d9087fde9e5e1c61464ea76a5ee72d95bb9c28362192cb43ee718f"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailProceso.cs",
+      "sha256": "fcfaf28f073652b4c0a49848de98d6dbde5f4dbe56c51d2c01d2ecda26e5502d"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailProveedor.cs",
+      "sha256": "0ec8e65904184a48c15fbc1b7df9b2ab57fef23dd14dea398db9adfcfae93110"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailTipoEnvio.cs",
+      "sha256": "8fb12816ee89072d31fa286bea3f6ab21914ea3724f60856f09c36bf5f751d96"
+    },
+    {
+      "repo": "MiApp.Models",
+      "path": "Models/Email/RaEmailWebhookEvento.cs",
+      "sha256": "dd3154f6edabcbb39cd4b2d615657af2d40135d171a45eb4a04bba6d1aba0810"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "MiApp.DTOs.csproj",
+      "sha256": "36cf3e82fd937a2a1b4d64bfc4e71d8084b2dc1845df2d49edb5bf6a9f621a78"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/CorreoDestinatarioDto.cs",
+      "sha256": "67134b8954f7267606af873c7b3e1be509a02b8af19e6fc5ae3efa487dccbc3d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/RespuestaEnvioCorreoDto.cs",
+      "sha256": "3dcad50f130d69c4aaba14d251094534a36ca240402064903789409ba48c983d"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "sha256": "6a354da40029c8e7226e757879ef2fe1b764ea1ec3aa5a6744bbd7ecad07352a"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Core/TrazabilidadCorreoReferenciaDto.cs",
+      "sha256": "91e066b48e7553f83ef62d233484981401f9a1b238f6f7b51ceec94509a09256"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Dlq/ConsultaDlqCorreoDto.cs",
+      "sha256": "38ca479a06063785133f60a94bf865095feb8522fc2779f87be6cd10c01ed8a5"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Dlq/RespuestaReprocesoDlqCorreoDto.cs",
+      "sha256": "41c0d11192d170abdda9149f8e07bd6089d24cb2392a95e61f64ac6a15e98b90"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Dlq/ResultadoConsultaDlqCorreoDto.cs",
+      "sha256": "6883a242c8301151e86cb0b63ca7d2bae7ad8361602fdf60f73cd62ae7e316d3"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Dlq/SolicitudReprocesoDlqCorreoDto.cs",
+      "sha256": "f11e17bc47c3c79f65cac44e0718f8d114d16509e3fac9a64beac2671a17d839"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Evidencia/CertimailEvidenceDto.cs",
+      "sha256": "16b67856ab7ec4a4d38eee41623adfa566296166580bc2818e54092ffd0ba53f"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Evidencia/EstadoEvidenciaCorreoDto.cs",
+      "sha256": "97cf52dd0b701429e16af2f4ee9795b4315326b6c19903d4d48f70c1caf1d024"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Evidencia/ResultadoEvidenciaCorreoDto.cs",
+      "sha256": "159418f545cfd1fa70a70dc547a6ce250227f6446b1a959c6fab8f58e937d33b"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+      "sha256": "149f7887c5d0b8dc3d28b5f100c384a0dd9e49e0c0585721010477fa3a9bf14b"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Webhook/AzureEventGridEmailDataDto.cs",
+      "sha256": "72a208dae77b4bad1676ada7555335d4afb1d2e5427abe72749a661be2cbcefa"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Webhook/AzureEventGridEmailEventDto.cs",
+      "sha256": "a9e38b383fb1a54e891d2e4bf6444f87544938b3cad46072944fd0b4d0f9bb61"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Webhook/CertimailEvidenceDto.cs",
+      "sha256": "6b6fda7a03c27243608084c385583d39b91244e1aab17e8998248c74575801d6"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Webhook/CertimailWebhookEventDto.cs",
+      "sha256": "b37497b01d1ef6e06b4156755ecc6f322a6b4466f1c52f9e77a771c32d41d015"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "path": "DTOs/Email/Webhook/ResultadoWebhookCorreoDto.cs",
+      "sha256": "c16bce369a241e511cc49d664b2f93fbc4e0c08cec15ad8ad488dca7ef2a7800"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "MiApp.Repository.csproj",
+      "sha256": "ede37c84644a2855a0453bdddc54bda858195208ad10152618756edcdce61aa0"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "packages.lock.json",
+      "sha256": "e04917d246d323bba5d232eef482f4df72e659f2089db1a26ea85a421fe547f7"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Directory.Build.props",
+      "sha256": "e5adca3f2ec2f649b0fbd3fb92812e95231ff28a955f22da152faa73746c4a35"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/EmailRepositoryDiagnostic.cs",
+      "sha256": "1fcc33bc24ab3eee60907bc35bb1d869b3f1cbfdc2c83bed772cba6a968b63ee"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/IRepositorioCorreo.cs",
+      "sha256": "3450afa1c2bbe029ee802cc0bd89d0121d7488c5ba41f43ef5ed0697685b7a5f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.cs",
+      "sha256": "2510bf37cb7269287b2257337e36ce414df90e6061c07f5933d97652c11b177b"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "sha256": "ce66b80fc38f46ffd8ee268ac6b2e656b6f33f094a386305e7fa1bf124097b9f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
+      "sha256": "c543d565f62a3553103b47357ccf0f44e3ec61fb2fbc6ace8e2b0620b54f13fe"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.Remitentes.cs",
+      "sha256": "d9471ea059d9af72273f0062ecd75bff0b6654038fcbd2c9014e500f2a97399d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreo.Transactions.cs",
+      "sha256": "bbc6620153763e3de4da43e5b923f0cf8aa6a641c179ed7b343d1400f977a353"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/Email/RepositorioCorreoHealthCheck.cs",
+      "sha256": "4adaaef1db1d59847f6dca8c6fb9e33c2b9d1e48757e92c659bb74056a763405"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.cs",
+      "sha256": "3fc3c74b57503aa38b49be96239ae46c88138c2abca35ed0c568c8804278828c"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+      "sha256": "3d33be5f6fac1bdbfa0da007076adca2793e239fab7d1afe09e939cb7cd0eed1"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+      "sha256": "e49ec12e6887ac8f6273c839f9f4e4c5d64e360127ee596152a86aec71af5d0d"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+      "sha256": "2499b1aa22fdb7919ee253b0dd0dee94b2f28862c35ccb410113453b2841e513"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "path": "Repositorio/DataAccess/DatabaseOperationDiagnostics.cs",
+      "sha256": "47dc890133d42bf5379132bdd752af85a2b830145b220b435dba6e54b23eb0bf"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "MiApp.Services.csproj",
+      "sha256": "458dd133ebf6d7455280ade645af441028711d65cc10b1c85086b8e17651ce4a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "packages.lock.json",
+      "sha256": "ab2c0ba426dee23ed56d7db8d0d570c45353e6228fe151bd07eb8f3035292d1d"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Directory.Build.props",
+      "sha256": "e5adca3f2ec2f649b0fbd3fb92812e95231ff28a955f22da152faa73746c4a35"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "sha256": "ecf776a531e1af87d858c641dfc88a3cf7778251aa24116180cacc5afe813a79"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/CertimailEmailProvider.cs",
+      "sha256": "1714605138824fd48f9cb2105f4201c5524795f454a0290cc32f623a0ae9c5bb"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/EmailDispatchOptions.cs",
+      "sha256": "6b0595a728853b0ecb29b9b6b83cad568142af854f1378d3237413be20df4399"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/EmailFailureDiagnostics.cs",
+      "sha256": "dba1fde573fa10e37f5f6667b97bad57e5b8d5a89c2462f2c5ec08bee1cd47cf"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IdempotencyKeyFactory.cs",
+      "sha256": "48a334d9113adf79cf888b86e4063953ef8bdd0aa0ae60db0950fb9ec86f0d1f"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IEmailProvider.cs",
+      "sha256": "5ed63e14b901cd5418d330c24c2d04d70ed2ce2173d572b902bab31de77a1d54"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IEmailRecipientExistenceValidator.cs",
+      "sha256": "37692dc1a8617826cb7a5e81669646ffe3ed43cfe12881b589e5865d80c5a816"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IIdempotencyKeyFactory.cs",
+      "sha256": "7ebafe5debb6011ee42bbeba9ae6ca9edb3b37a14e3305d6a0dd2bf74ca035b7"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/IServiceDespachoCorreo.cs",
+      "sha256": "ffde66267926087b5c7130187454a4fe6625da6af91fbeec276f71987a05a2e6"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/ServicioCorreo.cs",
+      "sha256": "1dbed82a7cb3e6ec6d698afea04e70b3db4823df528c8d64ee484d0ef11e653e"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/ServicioDespachoCorreo.cs",
+      "sha256": "41362fe17ef7b0b61a75aad3a70ebd612e4a89926069e8bc759e3b1d88657d03"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+      "sha256": "c300101ed5a397777a1a46aa147cc2dc1845f7836d048c5a64e613c844c8f2ad"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+      "sha256": "5ae9f88d6581aab9e0e614c60fa446e0a457ed6ae598b1427572754088601f35"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentManifest.cs",
+      "sha256": "19f530e1a166bde33b1562e86347c5ffac2a3f7f44793410fa189543987ebc2a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+      "sha256": "d3e68523c45a6c03fc953b3a6c23341840f76b9cf620f901529ddd421b7d93cb"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+      "sha256": "281a138c261f9f4a023b5b1674162d0a6a21c9c4a87e6cfad6b90d773c9735e0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+      "sha256": "de8e2bdc956cdf1930140fa6f62d0d0b88ba650f31d43d7c6b8b2c55beeb8d63"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/AzureServiceBusMessageBus.cs",
+      "sha256": "c6556a98a81266d8ab147005f758867cb7eb15cb9d8de130b1b1229818d02b94"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/ConsumidorMensajesBase.cs",
+      "sha256": "c728c6b2caffc5d1be6132ddd1eed57db130375bcec5b55ff6a716b0f39c207a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+      "sha256": "783c429ab51998c6ca8c89e17c4dc0ef05c81c9dac6f2900464aa10212f462fc"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+      "sha256": "8c2b18034b7c33ef70ce090b3da478bfae1718d70ac716772676566ec7a2ce79"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+      "sha256": "9e8ff68223e8337091f5ad26d7f727e984f13320fcfb80e8f0afb93c1142d33a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+      "sha256": "5d0dfe37f87c7d4ab03a49e8c4435a62d629734a82c00f07124dae812ba64490"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailQueueOptions.cs",
+      "sha256": "e9463e1f3bc0c4d8efbdccff623e8ab5e2a2b3e6a1a8d8cb4707eec93fdb08a0"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+      "sha256": "5636ab4fdea2cc6462fa822408d6357e00ef3b8ca087a2916afa6dfd2623bf43"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/EmailWorkerTelemetry.cs",
+      "sha256": "badb12524fd7db49ed27cf703896c84b58749b5bb3f3d361c03de883a9c8a68d"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/IConsumidorMensajes.cs",
+      "sha256": "3d28ce3b586cacbeb9d2e3c39b19e7833b70cbc0c63640e6b70bb8f28c93dea2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/IMessageBus.cs",
+      "sha256": "9afc5553bb5ffded9c1dddda4939cb70028a31cbb5615ee8e2cf9d64b74f92d8"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/IServicioColaCorreo.cs",
+      "sha256": "160de69f51fcad2acff58e95d1e982e5cc30795f232e27330d06c47f57f4d342"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/MessageBus.cs",
+      "sha256": "f5a09d6d50acd625b3c9f3f0d0d6a228f7c729befca9b04e3af7496671e25035"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/NoOpConsumidorMensajes.cs",
+      "sha256": "064f856915783c776dfacb764d44646b0d369dee03620ba91bb0987b9509dfc2"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "sha256": "608c6b71f2da9b5e77e00db962080d2c8f09f7e2f9dee87bd159b17923a65e8d"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/QueueHealthCheck.cs",
+      "sha256": "f25b7dab17fad2d1976366544e251355fa16037378b86fb1f82575f665499d6a"
+    },
+    {
+      "repo": "MiApp.Services",
+      "path": "Service/Email/Queue/ServicioColaCorreo.cs",
+      "sha256": "235a41d27aabecd7780966130506fa9da3831339d40ed4c63e22689c773284a8"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "DocuArchi.Api.csproj",
+      "sha256": "df34c10262db0780dd49e23f5830543d0dce0089a43cdfeeb47acfa15b971b00"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "packages.lock.json",
+      "sha256": "ffa97b758b8b2a916d1122271a4ae1e9edb67a867b192793253275b3335e55f6"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Directory.Build.props",
+      "sha256": "e5adca3f2ec2f649b0fbd3fb92812e95231ff28a955f22da152faa73746c4a35"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Controllers/Email/Despacho/ControladorCorreo.cs",
+      "sha256": "30478696e1c7c4be53dec60e44403223e04f3d5ee0cc787547ce1f40faf656a7"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+      "sha256": "f576a93da0507d6f2149c655ddb49eac87c5425149ab2df03a62b46cb0062b5e"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/EmailConfigurationExtensions.cs",
+      "sha256": "99b5bf8e587610692c3598a6e12f38d90bb661859c64f41bbbb051d36a77828a"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+      "sha256": "3d3535579c3b21fc50f0b298a80f65b0e66e70a5bd1f012dfcfd2b00268b270f"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "path": "Program.cs",
+      "sha256": "c73a308fc994f2aa3e295c8c81c5e6ec4511047b7b524acdc8532bc61cdb2fa3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "DocuArchiCore.csproj",
+      "sha256": "80a2bdba5a1a6ec9e9029b95bc3c2db6139c3ba45f766388154639877d5a7692"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "packages.lock.json",
+      "sha256": "f18c68b17fbec7be19729a7e72084fbe36a121ac57e23a6f1604e3eb8f403d84"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "global.json",
+      "sha256": "fa37ba52b1ace203d6c52a01d12bd83a19c4e9e513d4ff38280fd5e83a9415c2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Directory.Build.props",
+      "sha256": "e5adca3f2ec2f649b0fbd3fb92812e95231ff28a955f22da152faa73746c4a35"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "NuGet.config",
+      "sha256": "d34cf83d7302b57a2486047ea09ccc43da495a73364170757f6b39f4637bd422"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "DocuArchiCore.csproj",
+      "sha256": "80a2bdba5a1a6ec9e9029b95bc3c2db6139c3ba45f766388154639877d5a7692"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/AttachmentTestFixtureAuthorizationTests.cs",
+      "sha256": "d713f9e4c0a52a4b8a5fae796d8a1d2b3c5f1288f182f2ee89998e5769a114cf"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/ControladorCorreoTests.cs",
+      "sha256": "68873e2dfa23b5b6f8dd904d77208c84f3b0b94687862f0445ee912df1b2baf4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/DespachoIntegrationContractTests.cs",
+      "sha256": "bdbad45bc4d9bf0a96d8e85486ed0e0872582a8818f43e672a5962ec0649e6ff"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/DocumentationDiagramsContractTests.cs",
+      "sha256": "f6ae644552b32054f35269c5049e50a974b01ee5b3c4b9794903aeb97e4f6c0f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentDispatchTests.cs",
+      "sha256": "5bf68edd4f25b6ab6da1be55f0a12e5de3618602f5485f018ac7a5abfc64b921"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentMySqlAssertions.cs",
+      "sha256": "fe964b0402afcc1a51024c47412da5d6c7245b42aeef7ae02e945ddc7c62888b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentScannerTests.cs",
+      "sha256": "89a17c0276b1cfbe34be0c68fe12f7c9966fbd0e2b2b8461d92e49572ebc50a6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentStoreTests.cs",
+      "sha256": "83b254f90d117ea394cb2b4640b47fd3b0a19b126d00e7900dcf92eaa3fa0e7a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailAttachmentWorkerTests.cs",
+      "sha256": "53fe6d953aa4dd2175d9159feb38980b6a54f9360adb3d8497973397814b5e5f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailConsumerSafetyTests.cs",
+      "sha256": "804bef3af17668395ab0ce8bc50a0c7d694ea5470736283ee9905d0c2facfbf8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailFinalReviewRegressionTests.cs",
+      "sha256": "704902867fa86fb982b9cdefc40819625de803560d24542991184268e60a9e40"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailPrivateConfigurationTests.cs",
+      "sha256": "f13d28bf2ceac8b891897f7bdade1d304dd13c0f2fcc7fb1c4d3ee7b00477f75"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailProviderFailureDiagnosticTests.cs",
+      "sha256": "59d7ecc6feeba4ddcb5707f8a0094123268576f498c2e981944976f98f84657b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailQueueSenderContractTests.cs",
+      "sha256": "f95bbb0e3100299e857e7e4d2093f222461c619b6573700071f23ff203a8f68c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+      "sha256": "a12f26fd764f10da124367b7bc46571515d6d84a6feb5a88d24d522f4ee35efd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/EmailUncertainOutcomeTests.cs",
+      "sha256": "3d1131b37ba34198306ffe8477541c3677fa05e162cb37d5f7fc794742703dff"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/IdempotenciaMySqlTests.cs",
+      "sha256": "31436d5860eb08e89fa5d071047f2e4be3bf2fb2d9bfccf34c7413d6703ecf8a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/IdempotenciaTests.cs",
+      "sha256": "381e6dd89a2ca6bc11a96fcc19acebfaf9cd60089c083024f1feb3d1c2b47dc4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/OutboxRecoverySafetyTests.cs",
+      "sha256": "fa5303c1b81a2c8bfdd4b1e094003d666494714fdc82be30c4d8ffa072ec737a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/packages.lock.json",
+      "sha256": "ceca11b18908b478ec6afa3f2655a125ab954c472bdd639d9342178559a9659f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/RemitentesRepositoryTests.cs",
+      "sha256": "d5496783c4a86a807c3e898a563d46b51d2dd3d607e30456e894b264a494ed41"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Run-LocalMySql.ps1",
+      "sha256": "12a1bfff22db81f46c1b055a069227dd7863140ed4af290f245659a73f5131a8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum244ApiE2eTests.cs",
+      "sha256": "d95509957fe4e159c6785b3cf2a079dbb0ba633b30c8235300234c0f2676beb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum244DocumentationContractTests.cs",
+      "sha256": "b90fe0367706918633fc09786aedfea5c0441d8fca8401fd7c8258ee23e7f92f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum245LiveDatabaseTests.cs",
+      "sha256": "94b824ad2b23b423f7b5dc7a9c39cb29b5544590c893fab5772b7eeafad6bfb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246DocumentationContractTests.cs",
+      "sha256": "a3776dcda40e3073cd1055dfa5d259f63b893665ba414190faf3d92f44c21b5f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246LockLossTests.cs",
+      "sha256": "66c7bc119e1d0cdb657bac3ed921dc7e4031ef4271120ae37e6fdec67e8d0c55"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246MySqlAssertions.cs",
+      "sha256": "d3f5b5fba8bdf6b70b0b50f411f88fdbcd6d86b37981ca1f1b2b9edb1724f90b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Scrum246WorkerHardeningTests.cs",
+      "sha256": "26acb9e82a5d058f950fa284ac1bfc72d2361c6dccc4a1b46f61a0c98337aaa5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/ServicioCorreoTests.cs",
+      "sha256": "92768779ee7ea9a4f5dccb8c576d1ae46cf766b4a90ce6ed9bc689b7fd62975e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/ServicioDespachoCorreoTests.cs",
+      "sha256": "aa82bc445f13d9983a1ff54b5e0f39535bfc50549b364997bf5169cf23f1bd65"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/WorkerBrokerOwnershipTests.cs",
+      "sha256": "766e30545ab1863ad1c9a93a0fa121bbeb3442d61ac524ff37e474bd91aa54f8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Database/empresa-fixture.sql",
+      "sha256": "a0ff0a9c4d495395eb09fd21c6ff21f32dfdb190eabfc654b6536b0495c60230"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Database/schema.sql",
+      "sha256": "24c543a26c687c3d6c4f1500fc24b8ff2721fa3c0beb344865c40ccdfc7af70a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/EmailRepository.Tests/Database/seed.sql",
+      "sha256": "2a8953ffe7c60f5fc215eb343ddb9a77e2aecaecfd5b12c74be1dd7439356ad9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "tests/TramiteDiasVencimiento.Tests/EmailContractsTests.cs",
+      "sha256": "abcd1975592777f6df2f11715aa2bfcc5afbb65ee99cb2fd8cef5ca41ad26707"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/01-Resumen.md",
+      "sha256": "f3576ee5a3a6f1286fc5476a9818f4348e52b10a392a9473faba1314ef92ff16"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/02-Cambios-Tecnicos.md",
+      "sha256": "5dcea022c93f365df2aef1f2fcc24a5a1e09e3717d5f211f2cf4395cfbb61041"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/04-Funciones.md",
+      "sha256": "6463c25eeb71d698fee59f430e0d9bb76cf89ce667305cbdb1929bb6d9a3f0a8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/05-Contratos-Api.md",
+      "sha256": "7ca8b89d9c3c7e3a82958856636bec2687f44f1c573faed581aab759c5070fb3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/05-Pruebas.md",
+      "sha256": "207ad13ddd42f96f0fb410402478ef7c9e9a1569fe420d4df5cd969e2a07336a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/06-Documento-Tecnico-Frontend.md",
+      "sha256": "a4ffc48c515f620b745cb23918cb0bd352a7635a2086ee8e1bde30b8383ed88a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/07-Inventario-Tecnico.md",
+      "sha256": "97b449ff24e17aee4a00c6e63d1752ee8ba3afcd4e7c1ceefb09105d71f7e639"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/08-Observabilidad.md",
+      "sha256": "39ef8a19292907818d7bdcbf9176aa2dc994be8b32664f56d731cfbf282d2605"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/09-Riesgos-Y-Compatibilidad.md",
+      "sha256": "afb848476f4d49ab93fdc187648224fd1c3d014937de5082ef68fc5589c85fd9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/10-Revision-Arquitectonica.md",
+      "sha256": "1e73fac282f7011c36b7018e0e057c743560099492458c969e9e8dda2c3ac4da"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/METADATA.md",
+      "sha256": "708ae0c1b4f4ce1fbc06a4274e180a88cc19c9ce1a19a26146f6e1581e58c1bb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/01-Resumen.md",
+      "sha256": "41187b9dd468206450a5da760c081dbb35ed72da482ae3e3a1cc175a00c9cb83"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/02-Cambios-Tecnicos.md",
+      "sha256": "dbc9697afb0bdfd0acd3655e78ebf107f5df55cc0e0700cb130d84456171161c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/02-Modelo-De-Requerimientos.md",
+      "sha256": "0ab25bb60b1a501fc8a0b481c2197f2aa2d6195fa9d360915d4b1d831d64465c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/03-Cambios-Tecnicos.md",
+      "sha256": "cc6661e23dd26f524dc49e11d45a46bd106687d1c9dc4f69ee4c88121db4b83b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/03-Funciones.md",
+      "sha256": "e78cd99bb6b2cd2b5abf1e11e96a8f66b957b98ef86b0a36445c512907747b69"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/04-Contratos.md",
+      "sha256": "d630d2e972cd949f8e3746a1ed86ad310331de40578d605df679b22cb840b3cb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/04-Funciones.md",
+      "sha256": "217339a5c7718ac96a52ae35a0f584f1afdf7517a73752003b3104e0757d7ead"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/05-Contratos-Api.md",
+      "sha256": "759b5fc48da0bbb3930dc2aa2239c3431bb53b6f2395f95b3dd687aaf3266922"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/05-Pruebas.md",
+      "sha256": "e3c5da5287461aa47c14e34e34cd5769ba8808a2ac96a290ef8da52884bc194a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/06-Documento-Tecnico-Frontend.md",
+      "sha256": "5f74bbf831647191fe3118265c52962dee9fb3cd971895f0b8a6e5cfb965023c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/06-Observabilidad.md",
+      "sha256": "3a821dc332533cac98aa3b2b9b25fd2544f65c41099446cda79c8d81ea7f0691"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Inventario-Tecnico.md",
+      "sha256": "ce632af4f668c1510341596afac706e647f1869b2a2a5aa80afab31be8cb832a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Pruebas.md",
+      "sha256": "62043c8fc2a1c046423dd8135c00cba56603d816bd333d5856f35e0eefe33f7d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/07-Riesgos.md",
+      "sha256": "c0cbf839a2171e2e2fc4b7b36a8da5419629307dc133d2c763aeb1b1ad5ce7f9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/08-Observabilidad.md",
+      "sha256": "ea0835e8ac68c78f487657d2fb9d4035144fd3dea08af8627a0a491bc4b52ea8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/09-Riesgos-Y-Compatibilidad.md",
+      "sha256": "13342cf92176aa68706fdbecfa8b3df8500f46e85e5b08dbbcd9f71044cd7e46"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/diagram-contract.json",
+      "sha256": "425b22536161422ee2ef619ccd1fc111994f7371b1b366ed4159ff8c1d602a31"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/METADATA.md",
+      "sha256": "698fea125c07b18f12ef18e3bf1425cee3debca25e80ee1d20357189a68c8f97"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/review-scope.json",
+      "sha256": "12768c49d2eef2164cb3a74fb88c8cc6ac64cca37d49800137fc845185eb6849"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/00-Requerimientos.md",
+      "sha256": "7e88216ed2ee30d71928cecfd64e83e5f0a178cce64dc938754acdbb0d23728b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/01-Resumen.md",
+      "sha256": "ae3cf38824d0bb00531e47e64f922766c5b4b839456233af2ad68b5d92646940"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/02-Cambios-Tecnicos.md",
+      "sha256": "a045516ca1d6e3f46ea73f2348ee570ef2d03302c6f3bb51aec5fff251a081bb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/03-Arquitectura.md",
+      "sha256": "ca99270c7cc20da4265ec3603cf35352aab2280f3a8e4a21e2d3dbfb9fa37640"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/04-Implementacion.md",
+      "sha256": "10a4912f87d9e1e48caa619803d055b0749bcb251e39477a44804ed584990871"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Contratos-Api.md",
+      "sha256": "ff98affcd37f042122e8d89370c50418201e543fd6f5226255d23eabd201c901"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Pruebas.md",
+      "sha256": "359dc03555af3f1b66dfeeccded6505725c99287dfe55a7136a0521324170f38"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/06-Documento-Tecnico-Frontend.md",
+      "sha256": "e31173aba21e8d1f9aea85923681cf98476e58901db26c1700b60b3a952d23f1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/06-Observabilidad.md",
+      "sha256": "f3d2ad100a14c9c80a2d52437cc7a848fa45a86518344ffaa65c4f8f78ec89af"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Inventario-Tecnico.md",
+      "sha256": "bce8b4936718718a37575f45d70047bfbe77dbb56e597ea91025dcd94126aab2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Metadata.md",
+      "sha256": "0d1a317db119ad06f86143f91bf63467ab2a1e8058391c5adb3c6e040c643fd2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/08-Azure-Integracion.md",
+      "sha256": "1074c3b8d4e94be5a2a514fd5dc93d32364d3e14beefdc2a421728819461e6ec"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/09-Alcance-y-Casos-De-Uso.md",
+      "sha256": "402159b853a29b8ded4ae9f6fc6808e32c7ad8285c331ea70c270493775bd837"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/10-Revision-Final-2026-10-28.md",
+      "sha256": "617f82535de975065ce3a8aabaf15c04056ad208e140b3258e909ba7878b68a5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/11-Validacion-Documental.md",
+      "sha256": "31aa9f52b9256d30615c6477a9cc860feb5a04887ba295db1eb8994c79627d5b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+      "sha256": "3961787b83f9df5cc0012d57a03ffa8699376eb5212140e615e5dee99f46af99"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/review-scope.json",
+      "sha256": "a6e0105ae605fe424b7d2bb69336c655f2b11a2830a5d2437fa86488cf950ab3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/01-Adjuntos.md",
+      "sha256": "a2d12bd594add9b5643154a22a1f985ec51528283319b5d5410b9ef027ece5a3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/01-Resumen.md",
+      "sha256": "16bb79c4e0b0dbcc68aad7b4716b55c9ef24c43950bd0378c282efcf03d7bccd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/02-Cambios-Tecnicos.md",
+      "sha256": "9acf2d039f9aac8d28b76f8583de0571d61037accceb6d3f713c233bad4d0870"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/02-Contratos-Adjuntos.md",
+      "sha256": "1185b887e79b45a09dfa06b447e6e79847d69d8645257e83a0ed8d8bbfee10de"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/04-Funciones.md",
+      "sha256": "d5b16b90249c00db1c92d8454cee93babe4d7d1812dfcccb111164cab9b7ab1e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/05-Contratos-Api.md",
+      "sha256": "8ddb15413682c96015c1f45ddc2d09b6a42a8e16e81494042e36944e2c8e7587"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/05-Pruebas.md",
+      "sha256": "dcc8fc53c3a8446315feed11781c71c2697720276fd9dec5799a4f21e84f9e68"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/06-Documento-Tecnico-Frontend.md",
+      "sha256": "241a29d8deefc7f956ddeca2d01be4888105d44a4aab2396731e85cbec6878c3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/06-Habilitacion-Real.md",
+      "sha256": "07797b02c07da10e4f2b2b03ec9a69f3788ea3601649faf91be1d3305988876b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Inventario-Tecnico.md",
+      "sha256": "019b409f5f83771728434d3de09347797a54cd44c6ca0f62e35028c5b5a6f0ba"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/07-Pruebas-Entorno-DA.md",
+      "sha256": "762774278ddebd484afaf2d4a14096be89622bb811fdba080dc46f296066f3f8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/08-Integracion-Proyecto-Principal.md",
+      "sha256": "98ae9ffb5bc96a8bb6eb5eb353d3eebc25e425ecfa5225b06a146b716e64169d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/09-Endurecimiento-Worker.md",
+      "sha256": "9a54cd3bfde8107275764e25a7e4be590a41b0e8e5bf21d9c6759fcfbbcefbe9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/10-Continuacion-Local-Lock.md",
+      "sha256": "097295ac50b4105bb794a1fa1c1d9c484c8e443d6a5fb3fa1c0340084903dba4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/11-Configuracion-Local.md",
+      "sha256": "1b4473b7ee34880019748497514444198df0148cc04f4e94ff9203fa2e3e76fd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/12-Configuracion-Privada-IIS.md",
+      "sha256": "47703c98fc91ad700fedb9642e59963470753041991808576d44d1a46c1f97b1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/13-Validacion-Azure-Local.md",
+      "sha256": "5bbdd9c5bb866290da30a5d266d0cfa35223a4b6ff8a8c872c4726f95e8ffcf5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/14-Prueba-Real-Sin-Adjuntos.md",
+      "sha256": "1c2de7d6cd1640f85f9050d6780524789204310009eb03cb0f699f87da1cd7f2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/15-Diagnostico-Envio-Incierto.md",
+      "sha256": "6c64663c6f9bd2b9d4f023b6cd484f7a8aaee6601d945f3f1302b63e64d78e75"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/16-Diagnostico-Controlado-Proveedor.md",
+      "sha256": "7e83ce36543b3f146f5c4d4afb9197320ea64af7f9c5c977855ca35f9b91b4a1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/17-Resolucion-ACS.md",
+      "sha256": "8716f467c2b34945a2c4e41cabe87382424cee2a37e43e99e501be2fd3899896"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/18-Configuracion-Adjuntos-Local.md",
+      "sha256": "073916be2ec9475503d4b06c9cfdaabaa28f5ae5365db777b5c27764f4c36a8e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/19-Conservacion-Adjuntos.md",
+      "sha256": "2f16ae52d977070ef2e96ceada82d68dd3697595218fe01afe429c6fc18c9295"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/20-Worker-Azure-Aislado.md",
+      "sha256": "da6f2b29bdf2a9a79ac47dc47c3a81203c702186066f5ed0095cbff3e9e2ccd6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/21-Revision-Local-Final.md",
+      "sha256": "508f29b833ef84459273d4b0723185b5447c1ad6f38148a16fb4933fc44ac85d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/attachments.example.json",
+      "sha256": "86dfb956bc5261fe93a84f4321b796d3ba093f6179f321816ca7ea5040c4ede9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-diagrams.json",
+      "sha256": "a369a4c4c3f88c42b8b23d81a30027c3b320ca99e2c8213141acbb12d3bbfdd6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/worker-symbols.json",
+      "sha256": "47b154ee0752f16d914b397f0bd15ec8135bd615129dc92984a0641f7dccb85f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Database/001-adjuntos-correo.sql",
+      "sha256": "c1b6795b4cbfad4a4fd4680ca6d9915a074639afae8fa0315b439d37164bc770"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "d185b520a20da91ffbaff547cd70822cb0063edc75853dbdda48cbb7efde8608"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/02-Secuencia.md",
+      "sha256": "705063a476ca58f0f8a19b02931ba984a876c4cecedee5d19633fd948b870b93"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/03-Estados.md",
+      "sha256": "24f6fa5089b17dcd832f0d193075cf8b52dec57849fcf00e05e03824a392cc52"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/04-Clases.md",
+      "sha256": "193454a4eb7e3248b996a7c6e9a13dce518a4392434b275ce24fdd2b572ae28f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/05-Flujo-Tecnico.txt",
+      "sha256": "2498be2c13969986ecadf3fa6774fbe2790fbf14a56683dcc14e373b57cdeb7d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/email-mysql-final.trx",
+      "sha256": "6bff407c353f031df6936e8709b2c13cdda75cd872791665c6f7e2eff63f0d77"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/implementation-manifest.json",
+      "sha256": "e51e5e85663ff5bf7f35646efa03fa3642ee040f75b41a91df91ed645d621479"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/native-da-latest.json",
+      "sha256": "4f8fcaf7ddb7ce376f315e03a78ae42a94d45154e6147936ead1b8a0d14ef634"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/preflight-local.json",
+      "sha256": "a3f3f1ea29b31b5ac4c429fd15af7f3d7a4e6da87ab98131e10608f2f0957ed1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-preparation.json",
+      "sha256": "f7595a281f1a635f4cd4cb72bfb55b73b2a76f98a6bf72295bdb43991204e603"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-reentry-blocked.json",
+      "sha256": "e44bb2c3ab6e59c20bfc18d95c07b7bc4c24a49079bd9da969bc6c31d29eaff8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-corrected-result.json",
+      "sha256": "e5fac8a5d0d0415cbc18006de3987ce130bfe53e6baf09722b0cf6b6fb30a142"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-diagnostic-result.json",
+      "sha256": "a95044c3a3a7d7fa4aad266a491e8de966d560f61e5f50cedcfe0a8266d8b2eb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-management-inspection-before-correction.json",
+      "sha256": "548a8dc5f191851ad06e761535c21825ed7fdf92adcb06cd49b0546ebf280a60"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-resolution-safety-check.json",
+      "sha256": "165d8e0ca38fc32349f7bcde88c5e3b92b2e24747b5da232481846891a06b561"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-rest-diagnostic-result.json",
+      "sha256": "6b0c5a6f812c633043ae0f441ba5300fc880ec2ac93bdff61434d9ef15e3271a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/acs-sender-correction-result.json",
+      "sha256": "7cf4e0a5b72103880bcabda4d04bc4d9be1017c4a698365fb754ff5d2bf051b6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/azure-dns-fix-result.json",
+      "sha256": "c907405569f626783f2cfbeb974ba6403d8028146d27ebc3625986b5ab2ea6d6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/azure-network-after-dns-fix.json",
+      "sha256": "e99d64bbad82a5b67af5e5c93def223dfaff6c0c8306bdb1ad0ad0a590550b16"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/dns-resolver-comparison.json",
+      "sha256": "3d21b71c6f88eee5da2c1ad6f06af89e40ad968d2723deeb725500eddac23f83"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/mailbox-receipt-confirmation.json",
+      "sha256": "4348c4e8a1c8af16dc0b9d09150b08342c2f229cf84f00a49256d28680227ae1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/acs-resolution/manifest.json",
+      "sha256": "2494b3badb719439f0f2436d892309551de5d017c28f65022dde4989edb286a9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-inspection.json",
+      "sha256": "4ea366eceff5c879487440571a1a7ba601dcaba569a63aefbdd664fabe7c381f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-preparation.json",
+      "sha256": "6a34a9b3c12dae1279b081dc7a4d73cf07289f85148e2143e58604c859223395"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-reentry-blocked.json",
+      "sha256": "8c98bf04087f10f2a4d7062fddc1ff34a0a3558dfd0f71d4ee55c6e950aef21a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/acs-attachment-result.json",
+      "sha256": "f430a5bca7ee128b72534b1125c225cc38e2ef5392fbe5d73ec672fa400e4ce4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-configuration-safety.json",
+      "sha256": "d12a08ab4bbf1321a59633b648b99f30abbcfe98d6852cc2faeed8574306e894"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-local-configuration.trx",
+      "sha256": "21f931318e2b35ef25602a0680e7c9f9cc86fedad4ca0b6fd612df8a3ebc51c7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-receipt-confirmation.json",
+      "sha256": "10ceff69c1db99ba8f458a78358d29938d34d115bce2604d42bb6594e2fdcad5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/attachment-scanner-update.json",
+      "sha256": "5ea54507d1b31c9bbb182ad9f60e7883d5e86adac06ee9d5f760b037336a58c2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/manifest.json",
+      "sha256": "c021caf736d08605b802dd5bbc9674c24745d3fa27f1291aabcbd2f7e93b80c9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/attachment-local/Prueba-Adjuntos-DocuArchi.pdf",
+      "sha256": "1e50608b9e72a42e28a224a5ca435032204220741dcd25123e26e38c41f7606e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-network-check.json",
+      "sha256": "02a0c6b8bec483af002ed1c13946d1536471aa5c500651bc1c4b4426caa821c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-redirect-check.json",
+      "sha256": "5edebcf1eece3371f481dc961cca9f3ddb686e9cde88bd9d9c66c51846fda11f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/acs-unsigned-operation-check.json",
+      "sha256": "80c88145b85afa398218581e49d5a2cdc598b03d9b0e20895e23214f428d394a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/azure-readonly-preflight.json",
+      "sha256": "c1b142feafc6c27dcc87636a32c651f4cdda72567cd81c2eb0385e11da0a61c1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/azure-local-preflight/azure-stage-db-check.json",
+      "sha256": "f97d6188a3f4771fc5aa4299a8439991180e9f7bd4e84f2fc67d4822242f8061"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/api-build.log",
+      "sha256": "93ac5020051915d3f61367d33e0c83c89bed9e0382868be7c3a0074aae66c641"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/attachment-http.log",
+      "sha256": "d86257b9ccc1c44a27b31e105553ef2e711e62c831cda2e56870a4408d0f2ed4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/e2e-inventory.json",
+      "sha256": "3758d610385edbbdc046e95029e51b00ef0d9bde4bdc27ba6f09132cf8a6bbbe"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/email-mysql.trx",
+      "sha256": "5c134f1d84b9218e1e68b4cd37d6472d6dd17551d94fddbf1429ba76fd51635e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/final-local-review/manifest.json",
+      "sha256": "435c0b12196e1db05c42b96d86231c77466d0e65ad61d112df1e5187a2029cc1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/api-build.log",
+      "sha256": "ffec9333572e8048f2fb9b5b0ab5fd5112b8c82717bef3c728378d4e0ab1e2ec"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/core-build.log",
+      "sha256": "74c3501687fcfedaa96334907912f910ad8483cc7a89a375c2d66871fcec7254"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/email-mysql.trx",
+      "sha256": "30a1fbeb746d6da5939e6af6a0e31af71593280ffffcf262b6382f1920c2a10a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/integration-manifest.json",
+      "sha256": "5bf3b792c7329db885b3f2aab9a9abdf12c37f274d38a6c229abf4872dd6b6ee"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/integracion-proyecto-principal/mysql-result.log",
+      "sha256": "f9b3428e910bbd34bafc1adf584e8f11eed32cdbeaa9581b1016ea46dad69eb8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/clamav-installation.json",
+      "sha256": "e570bf51d1a2e287b05e5032680216e7908cdad59719644cd6e24241eae3034a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/manifest.json",
+      "sha256": "240b358e83ffd6cb792de572dddd7b3329b401f50f5682a4d6e5042c646e0aae"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/preflight.json",
+      "sha256": "f53b4364385fc7a9d5385e47f99b949802e6ac475e4f469a7ade68d2c9a89158"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/local-configuration/scanner-regression.trx",
+      "sha256": "91a1b26dd8024d1cc076753ef1feeab4745fdb75938142a411681811a345bb44"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/email-mysql.trx",
+      "sha256": "f314636b52646ec439565a3db89a8b7085df29ffc88a2852c26af0ec6481e371"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/lock-loss.trx",
+      "sha256": "233601781fe90bf14a7844d401c466033260ca38289f790114fa3bce31029168"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/manifest.json",
+      "sha256": "37cfe2c7bd04b9a0b2ef868ae76a3a0228977ddcf3b9b638dcaafef3d602b5bd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/scrum246-resume-mysql.log",
+      "sha256": "14f3e438ccf00423874b3820245b95527528a666edddc712771fdfba660bdb49"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/lock-loss-local/scrum246-resume-test.log",
+      "sha256": "b1f36e31ebb0a83db630a7f2843cfe7bdb654dacce699266ac5f28eb1888057f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/private-configuration/configuration-separation-check.json",
+      "sha256": "f0c09d76b564daea2473137c3403cf818a4af4ef6c0ef79dcaa0e5399799debe"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/private-configuration/private-configuration.trx",
+      "sha256": "c6635d512408fecdd7267b438d95cd3ce4e254fb089dc1192868ff90969f440b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/provider-diagnostic/manifest.json",
+      "sha256": "e674f26fd39dd3d7efa39e75e8d4ca6d5cfa86af57791a556b8d1b821c8d5009"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/provider-diagnostic/provider-diagnostic-final.trx",
+      "sha256": "6398db9e32bc576facc44324c3d1d73b7193b68700f9e0129f432cc114df6408"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-inspection.json",
+      "sha256": "580b3d44f5f7fafbaf61278da5348e805762c6b74aa2bc1fac30b6bc04781abb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-preparation.json",
+      "sha256": "2880c381ed8c635696e75712f98d91ea86e3c0c43f80f96e2a3162d67eccba6f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-reentry-blocked.json",
+      "sha256": "1402c1d9d8732b452da0c35651e1175d60525e94be43810f4b756048a7d0a1d7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/real-email-local/real-send-result.json",
+      "sha256": "a8a5dd5e4336b768eef90e6a8a705cf1680c825b2f88da0b14928e1449898eda"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/retention-local/approved-policy.json",
+      "sha256": "793ac12e2d6026e45327a1ee1ffb1d2aa8365e9726bd3c2b9b2c1dba7edc7a18"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/retention-local/inspection.json",
+      "sha256": "9fc960e3150872874fd016913bc99e1d4903c008bf69bc66c588396dfd3e835b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/acs-authenticated-read-diagnostic.json",
+      "sha256": "635e04726f88efbae3976d0420c07a6d9d1a530d0e1d2469fa42da6304863af8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/acs-authentication-diagnostic.json",
+      "sha256": "b87f4255f742b5eaa77617711db3c47ecb278cee08326e9fd96784f180c8ea26"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/local-send-offline-diagnostic.json",
+      "sha256": "66eb9264a2d28acd355f8bf1607056bafec60124b852449f3b81be9fdc032bd7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/real-send-inspection.json",
+      "sha256": "e89495fae22e684b8f78f12b77eb7e807933bf7970e262ab28c51300846cfb1d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/send-failure-diagnostic/sender-dns-detailed.json",
+      "sha256": "d64355efb219a86c248c4311bc413c69a5a8e3ff0d6d17ff74e7e37061eea178"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/azure-isolated-result.json",
+      "sha256": "62c243ed7ccf33cfcbd7d46d5733d9db6309a1a2d669d82ee46e32812890d678"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/earlier-timeout-result.json",
+      "sha256": "48bf6202ac7b7081e267b830043f0f3b138abd927540d9d5ef45e6adef4fdd3b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-broker-real/verification.json",
+      "sha256": "55039d07a638e2d7c5e725ff476aa8505b122a5461fb5503364d6a4c01937cf8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/api-build.log",
+      "sha256": "ee0770ef55509e0a1a17795e588da65b7ac3fb4eded1b8028ca6d2778e6918d8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/core-build.log",
+      "sha256": "f111da4fe793daa4e19a9d2f75427774c52e22cc758ae4a970d3c2f13ab360f6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/e2e-inventory.log",
+      "sha256": "1c4992534891b8372b50aa123d1f5065d97fe8fde621cc424566eea93984e9fd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/email-mysql.trx",
+      "sha256": "43562fa4c6e1cd129fc9eb74e76fa501f5b420762dc9171c51f4e9c60bb9af99"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/manifest.json",
+      "sha256": "6ef380a817f16367e539b0d2d790ae70c6728ab13d8a62de260bc4413ec67789"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/mysql-final.log",
+      "sha256": "e058b63c5bf86d7ca00fe418dcc82c2d4d91e76cbb95c2099385b58b185a875e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/node-final.log",
+      "sha256": "0dc6ede269175707d023f5fb86c8ff49ad27740296c236a247b823f8ca402e14"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/probe-build.log",
+      "sha256": "b21d11a6dad3b43950eb270e1681456e9b27ca22ef99684d5461c6cfae4fec7b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Evidencias/worker-hardening/worker-documentation.trx",
+      "sha256": "e6c71227d4943b89af1fb7b6d58794c8c402022207c19fde0952fce9f4737d67"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "b2dea3a3cf2bf4a608b6aa1476df5fbc00a77c5910de2845bc9c99f8f9598a5c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/02-Secuencia.md",
+      "sha256": "e166718f9e85736da194e3426f56240cbcb64e6df5008b0488573ed90de58361"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/03-Estados.md",
+      "sha256": "d9ca96d032b7789826a275b759e6f92185c32e9cd40a8c41962446ff0ad5647e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/04-Clases.md",
+      "sha256": "3e8a5132876cdbb1898bca6d63ca47982ee7256082d6b84c56855f3957d6c74b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.md",
+      "sha256": "760406ed365421977459945a61707fd26a316e271fcee849099f2dd1317215a6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/05-Flujo-Tecnico-Completo.txt",
+      "sha256": "f63ce9c1d731d065f987cd9e88c02b7577f4ec9c4f79b26f72aea538e6537282"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/06-Recuperacion.md",
+      "sha256": "48358deb80a87a1ec11a79b2a0f5d02ee1351cb9b670c91a176c2d17e699e527"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/07-Proveedores.md",
+      "sha256": "fd35f65ca52fb058b54b4ee5a2ab363e5be4f97271f4bb80c49fee1e46ddf7cc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Diagramas/08-Configuracion.md",
+      "sha256": "26e18e22c3b81b0fd59dbc22157312ca84a22d79f0f1dcbc04b6bc2d61cfaadc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-auth-readonly-audit-2026-10-27.json",
+      "sha256": "d493ccac053d8958885b0d78581e7ae16e52300b1737e3a6780671bdbc62d1bd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-auth-targeted-redacted-2026-10-27.json",
+      "sha256": "d1d0b6621b1b2459dbd98524e3bf5d74ade2b45f9f8b751f131b5e76c31fcdd5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-consumer-2026-10-27.json",
+      "sha256": "f2fc21744b0d1ee330c4ac412eb4bd12861c95ad7bfc9eb0a4585223b9bf25b0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-lifecycle-2026-10-27.json",
+      "sha256": "00053663d96f1e16e7e376a81e9ba8130065e9cbb1844df2ebae5682eee9d3f0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-probe-2026-10-27.json",
+      "sha256": "a6ca2c3bcf9aa643d493b1fb25c94aabeb191e16a1960f977887df48ea3dad4d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-recovery-2026-10-27.json",
+      "sha256": "2c0aa7896592de3d7897b817bb7b3a3c0c97820ce59523799cc63b5e9313bb12"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-azure-recovery-failed-cursor-2026-10-27.json",
+      "sha256": "8c3429be2ae2608ec0470d58c3497b1163ec1f16721c32732bfa240a53ac66d8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-documentation-2026-10-28.trx",
+      "sha256": "88d84cc854cc7ad1ac98a7db8ca8db427eb42e76c8dc7218f3fcbc5c2deb486f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-documentation-node-2026-10-28.log",
+      "sha256": "55e3c1d26cc4cf0bf172ab8ca98d56e35c0ab025f2a93af62bc07bb91dedfcf2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-documentation-review-2026-10-28.json",
+      "sha256": "79dedf57713b1069268703fb44b4f6f36652325dc6d25456466f5ff60fc40185"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-gates-before-2026-10-28.trx",
+      "sha256": "72b1642fd47951ff541182b7d2a4d8935307ed5bd6aa6e5dadfd00a841dab02d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-gates-fixed-2026-10-28.trx",
+      "sha256": "a5d3fc6a8b5a01bbf099571c7b48679605bdf8e0153ea1e1f037c24c51857bc2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-mysql-2026-10-28.trx",
+      "sha256": "7b9f6f5ea1ff236c1f707f878cf3c6a56ce2b37ec31ff3e80ac5198e4b32bd6d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-final-recovery-local-2026-10-28.json",
+      "sha256": "41235a1e4e6aea7a186d26b56a43161293a53ef674f7ef08b8c62aa4e1c2e73d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-from-email.trx",
+      "sha256": "dc2aa25715cb11d50cc41eec492a3187a7e8983df0cd551bc5e8e928423928fb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-database-2026-10-27.json",
+      "sha256": "97d99d9b485ebdfddc1fa9b25d1568e1d786b892c481b9ddbf682e1d3e34d87a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-database-2026-10-27.trx",
+      "sha256": "98ff8d9607176155785b27a87bd9eae40bf26fe53ea1da9eb77d97c9f94e053f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-http-live-2026-10-27.json",
+      "sha256": "9ef94246bafe358df0990bcf0d54eafb319eb16b513117170bca99bf3781a563"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-outbox-rollout-audit-2026-10-27.json",
+      "sha256": "ab20c6a4cf332968dc2ee8f1189b81f726926380ad7d4a0d30700c204321f963"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-prepublish-mysql-2026-10-27.trx",
+      "sha256": "348acf368e686b8aa5917901dd1073e27ef980061cf763c8ec46d1e7a6f79250"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-recovery-local-2026-10-27.json",
+      "sha256": "4ae77ec5d1b89da2c13c09b4c3a11d5568144bbb8eff4df6b11d732fc64e4a48"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-recovery-safety-2026-10-27.trx",
+      "sha256": "1e02d1c197813c603a5764cf308f0ba7f3e22395e4885b96aca944cfc1e3d2ea"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-safety-corrected-mysql-2026-10-27.trx",
+      "sha256": "1264be6455ddd91e9bb7c8d196c65ec83999b75534dd31fd78d8cf94e220c61f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-2026-10-28.json",
+      "sha256": "b7a12f1e15cf036f73ae064187b21dffb384850a1188abb24da90a8c234628f3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-2026-10-28.trx",
+      "sha256": "3570542d76c0efd9aff96f6eb5eb29f87d0b9fe2003614c336cf350c154341f4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-technical-flow-node-2026-10-28.log",
+      "sha256": "fdead47c64d16b00b43bd7e3bda5f9ae1269eb67a04576aaf8bd2cb366de7db4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-uncertain-before-2026-10-27.trx",
+      "sha256": "6460dbba85484cef5bc6e2380baddaaace45f131275230b8fd51f6222678891b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/Evidencias/scrum245-uncertain-final-mysql-2026-10-27.trx",
+      "sha256": "5eea6ba762e9d3e01e6ab6b4512a6316325499de70d44cfb14dfb86a27697ea9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "80981665c09928a0e32646e82cc139f6ce999b5038f87bed8526b1fe46d53863"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/02-Secuencia.md",
+      "sha256": "5d840bc44db90e85381f192bf489570ce613f9ac701b980bf8577baac76754fe"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/03-Estados.md",
+      "sha256": "30d71e5d3eb39a40d1f0b31e1bb6a4d5bf556ea99e58bf5816eff1ecc90c2bd5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/04-Clases.md",
+      "sha256": "6e9b5d0cb89576f62b1bfae78ee2ca2b5e8fe59ef01c8fb34be5371b25c25b02"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/05-Flujo-Tecnico-Completo.md",
+      "sha256": "3f3354aba38d8ac308688006eb96ea43384a597e195905b4d5c4ad7756261a2b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/06-Flujo-Series-Instrumento.md",
+      "sha256": "6d9963d3d8ac4f253858303ad8dc798d9f890dafb3d25de6ca09ef2a75cd130d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/07-Flujo-Tecnico-ASCII.txt",
+      "sha256": "d14b5c4445a940c29e7849135cb1d660aac6c7cb0c9735d2ae313ed5a59a9edb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Evidencias/revision-local-2026-10-21.json",
+      "sha256": "ef8e00d424501614ca8258d73fa208df3670f02717a58b6a463ef509d1961401"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "1fe925f0a3c477d627be9fcac87dbd0a2fc32426104bb75b8b83ef4af268816e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/02-Secuencia.md",
+      "sha256": "e1d7c9efa646f145b06bfd59b785d3c58513dd0e83809df7bc6374a9a78ee7a5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/03-Estados.md",
+      "sha256": "50daea6c739ee6788bfaf2ba8cf038469b8084b9fc55d9d525d7a07247ddda3f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Diagramas/04-Clases.md",
+      "sha256": "ed0b7e7f94c06e561bd1d643abbd356f5cddfa950d390c5a8e3b673eeb42960d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/email-mysql.trx",
+      "sha256": "77c47c732e30b1715faefce2ca52ed4f7944aab94f7914864cb7276bf0adcac5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Docs/Email/Despacho/Core/SCRUM-242-servicio-despacho-correo/Evidencias/scrum242.trx",
+      "sha256": "28542dd5674b105f8006c527f343d4efd8cf7bc34942e721e92b5ef168ff275a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/.gitignore",
+      "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/generate-contract.py",
+      "sha256": "f99acdf9c93aa32d74848dd5380b1b30d80b7b2be7017b944a7f91c915dca76e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/package-lock.json",
+      "sha256": "383257779c0f866d3b54c18532e0afe6ab874cddcf78c949343183277b5e6d48"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/package.json",
+      "sha256": "bbec8e4ceffb18d065d657c87dd64f08e03f2db85e12a214f850a22ba52ec121"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/record-attachment-implementation.py",
+      "sha256": "060e01c34be1ad87eed61ca899e00b8fc578cd5e3e80d42c91aef6f1d8b291f5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/test-reconstructed-workspace.ps1",
+      "sha256": "5a900d1306adb4e7980594e1678052563b4284223d4b85928f168445cda305fb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/update-email-attachment-inventories.py",
+      "sha256": "6d86b1a13a5c0d894a6ab72a34efe1867c70f71f26ac56a1b9f6a40a28a7a07d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-attachment-diagrams.mjs",
+      "sha256": "0045806aee17ee29dedb06d19098e95891e0a65e351d377e38e44d4383bea3a5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-diagrams.mjs",
+      "sha256": "92fe2920333cc41baa0a0add90a89c2aa520920098115874c04d905f1ff23970"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-diagrams.test.mjs",
+      "sha256": "76ebb968c0341b69d8989c76c8a671a650f5d55584c8788dc7e0b076c7f244b1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-worker-diagrams.mjs",
+      "sha256": "b4421ed5aacab135312b891e6b6214e77c0336d185784f6b36156f2c78132f28"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/documentation-tests/validate-worker-diagrams.test.mjs",
+      "sha256": "ea135e54dfdc4d4f2d4c9eaa1bde644909b6b7b41e13d327373b4c437d30ebaf"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AcsManagementInspection.cs",
+      "sha256": "9fb9aac51e6b00c7ed96f2fb22bcdcf075c4c9236599e78bd730f36181662011"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTestFixture.cs",
+      "sha256": "890f8d88db8d23334c77d334761f525bab193c6027b54550af250a49480cc24e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTrialInspection.cs",
+      "sha256": "c94f1b59eb57c080ee7e4e2de033a9c436c5cd6c250f1eb4d15fab4ab92f966b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AttachmentTrialSupport.cs",
+      "sha256": "383f4bc22c5c867e65b0034a3aa360d12f98d1d3eae675f89175acbaa33ca000"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AzureEmailPreflight.cs",
+      "sha256": "b97c53b1b35016bf63aa8fc7846530c91d8eff7367d9245266b4254340f79bc2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/AzureNetworkDiagnostic.cs",
+      "sha256": "9c6002dd05cb6893e9720a862dd24e0670580fad9a40632496eeb4011c680d6c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/CorrectAcsLocalSender.cs",
+      "sha256": "e04142d1260be8de2bab2c9110f34933eb1800cf1a914ade4c6453a7a613d681"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/EmailAttachmentOps.csproj",
+      "sha256": "d7dd2348e184586f53ba286e049e5b41cce127e0aed17fd8d778eb3a650677d4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalEmailFailureDiagnostic.cs",
+      "sha256": "53ac1287b7366f5ea77184737a596558b13ef5467d410b1b6bd2074d00ad1387"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalEmailScannerChecks.cs",
+      "sha256": "11f36a37ca890cb9cf2b101984e363b90f8037a69221a8a248cd384c5f673e2e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/LocalRealEmailTest.cs",
+      "sha256": "c85bea09629352244796233e91f7824cc4438fe3d5b660bcdfee344e6ff5941f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/NativeEmailApiChecks.cs",
+      "sha256": "cd69f2924bf4cca184cac5a592a6e4b58280bfda8c3ae11b1b4b03caebdc7567"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/NativeEmailAttachmentChecks.cs",
+      "sha256": "11dd5b38fb807ff9d2c74725a38815fb82eb59ae81fbe2717d8c660c8f0d40a1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/packages.lock.json",
+      "sha256": "9e6399c57d77808be11b352b71b0263d4375cd80570af4e96d24e3610dec380c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Program.cs",
+      "sha256": "095308d6eeb491550af5570006f6d696e2581826a54f333e9559dbe7f2c62c0e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/README.md",
+      "sha256": "8e204545602e059790cfbeaea88a5de1fea30e11c0d13d2a7c75b77569ce2c73"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/reconstruct-local-email.py",
+      "sha256": "9491925970025243ae1a13238c38a3351d00190af0b2865d9ff15759c8c82a44"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Scrum246WorkerBrokerChecks.cs",
+      "sha256": "5fa03dba3914708e05aacb7c8a24011641bab65a0d3104e275df0a5038bc2d17"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Set-LocalAzureDns.ps1",
+      "sha256": "155a7b71ed6dcda74b53f578d25cfd2e6c4f67fc1b61cbe99d957e11981289ca"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Start-LocalEmailDependencies.ps1",
+      "sha256": "353294d2cdae7c2f85b42dbaf17f0cf4532c09a54f290e025819002d48b0a9f9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/email-attachments-ops/Stop-LocalEmailDependencies.ps1",
+      "sha256": "780526636c5e033a9e6260c2ec1a854831ee3064de2097d26d03eb58d7a35810"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/.gitignore",
+      "sha256": "ad16faf27665887fa871b94e64430b0905869b4b3920ba35be3028b5ec7e5f5b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/config.local.example.json",
+      "sha256": "a9f93a7dc192b5294e458ae3a59cbf08ee9d0e7e1f47c0777de29fa787012ec5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/package-lock.json",
+      "sha256": "5c00b61a102a3c7917308458a411668c6619a9b3d043e577164a89813d0b6562"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "0b054a0472386c74d8f1cf8dd8a000c420aac6aa585be61e316a203d9856f776"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/README.md",
+      "sha256": "d62550019d8061f52a14c8b6d5a832689c87c23b35d37c95bb0ec4362fc8cfae"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum244-e2e.ps1",
+      "sha256": "e8e3be5273f3543bfa5f4e0e02baf04d826d61eb7f193d3c4f65933b83a74f2c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum245-azure-probe.ps1",
+      "sha256": "3e4d1c7a850353e9ae662dcccf40e4500b491810605ae3c519dc19a490783a12"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/run-scrum245-recovery-e2e.ps1",
+      "sha256": "1d393dde2a4b2551207bf43c571afa3d6968976fcb045ad70e369fb759f15450"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/AuthenticationAudit.cs",
+      "sha256": "21463fd471a242bf8437c4bc74c65b13894c80869c9d6737f2e6a8b3bb3822b5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/AzureServiceBusProbe.csproj",
+      "sha256": "c39c7e65658456c394ce98e57b8938b0e75a8ade67a7d58b9244f63932db8113"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/BrokerLifecycleProbe.cs",
+      "sha256": "fa642f2be717c790ba536db0032804061c6801f77b30c0ac16809aed2ee662f9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/MySqlAzureRecoveryProbe.cs",
+      "sha256": "60658fd392b4a5aaef77c258919b3f67494acca6be72bbca50f4965aec5ba415"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/packages.lock.json",
+      "sha256": "b6b9dae9351b19dc1ba615ef8cf87d8db2c34efa3edcbd693db6ab27f5578a1e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/ProductionConsumerProbe.cs",
+      "sha256": "a1e6990aaa5c2d59ec8a776e05c06327f29220921f41a07e6e6b20fe000ba7a4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/azure-servicebus-probe/Program.cs",
+      "sha256": "01a4016827f1fec25de7dffd02ae978d6725d0767ba170e3997c2f03926fd7b7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/docs/ALMACENAMIENTO_DOCUMENTAL.md",
+      "sha256": "9f7156705821fbb87cd907eff19375b8df35f5beb51f79c56a3efb125d0a088c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/docs/CONFIGURACION.md",
+      "sha256": "6e65a67ac1c53a909f27dc3924da6fcadd1504df190ce232df7a691361e66f88"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/docs/LOAD_TESTING.md",
+      "sha256": "e2d98ef9a71463e8a1d0449242707bfaa78467f31e117038337e4aac6dafaf9a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/docs/SCRUM-293-E2E-MANUAL.md",
+      "sha256": "99864fc10dffbfc70e1e18744f57a26eb74ac997fff64cddf681fe7c1eb36416"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/docs/SCRUM-368-E2E-no-ejecutado.md",
+      "sha256": "ff6f79f292f9ad401edbbf63e8e69a75eb68fa2e9789221d79dde2d5964e5615"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/delete-documento-contabil-15576-16150.inputs.json",
+      "sha256": "ae6124434c7a8b69a9101e16cf24a69c9b9d91a5ccdcc15b64445966c3e770d1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/gestion-respuesta-anexo-correspo-2600466700021.inputs.json",
+      "sha256": "46c2d763a99f15ebd5eae09b0eccb50068f1e51f2d87c82e5d7273869753df08"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-already-removed.inputs.json",
+      "sha256": "0b55960d37d30af63f055b02ef41705e481611aef696e98efeba4fc7d13267ea"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-docuarchi-alias.inputs.json",
+      "sha256": "8813f99a8e8e94c095de0c6f26ec3f8f6e5a52fe7b3fdce7a546aa5b88f68182"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-docuarchi-eliminar-registro.inputs.json",
+      "sha256": "900cc8a0c0d57a4b933c4a8ae5351646e8618f2006fd85c51193f2f4ac016521"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-docuarchi-master.inputs.json",
+      "sha256": "d0a1cf9ca377036f98f85020f483265672c6883c6b5c1876f00f5c30759fb49c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-docuarchi-no-gabinete-permission.inputs.json",
+      "sha256": "5216adeeb5530dbc06a192a855e3c2ff55c9bf703fbe2804fbd4539ad2f5dc54"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-docuarchi-no-idusuario.inputs.json",
+      "sha256": "419bc0522c573ebed4d60b976fbe7cf16190ea72e484767480b31f84dc234c03"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-expediente-blocked-firma.inputs.json",
+      "sha256": "b1dd6d08decdbbf864b417e4d710bbdc46da0634e0e70e187e3163e6dd029feb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-expediente-blocked-master.inputs.json",
+      "sha256": "9bfe8f0c8b0a24eedb1e957ee48f15a5b25b25e54afbb974eace8ace6ab67125"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-not-found.inputs.json",
+      "sha256": "d3767e460ec4f84d5debed95f139d8a19b0d543788c4030a88733ee491a5cbeb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-override-radicado-inventory-produccion.inputs.json",
+      "sha256": "53e4285e524dd292e9c35076eb1eb0815355173f48bd1bdd1c35fd38df14f062"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-document.inputs.json",
+      "sha256": "fe929e19523fa6db6df709899f2f26565741c1ff37470b868e062ec1c89569da"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-override-signed-versions.inputs.json",
+      "sha256": "e1ff5ed8c658d75d7fdb65c71f25212fe6b31531cb2aca90510efd110ef81191"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-override-workflow-never-override.inputs.json",
+      "sha256": "d06017dee3ea981f8480db225b2969ff2adbbabe8ec3ed247a9b149dc27b51cc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-produccion-alias.inputs.json",
+      "sha256": "ac0cd5c9cb88e90ecae158cdfb94b391ccf663fdb7b5f38f97ca489a6401b337"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-production-radicado-active.inputs.json",
+      "sha256": "cc32e327131c49a55dcbb2a92a90ffa4623c8b379d6de48f1480c48c730b298a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-radicado-inventory-allow.inputs.json",
+      "sha256": "88d9ed6df2f1cc0e27df6e5f792635b642283d86f9011b71ae215ca295be47bc"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-radicado-inventory-deny.inputs.json",
+      "sha256": "190858c16740885c1af605bacc0c52621c3cbe6c8346bca5f543aed06a8909f6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-radicado-inventory-docuarchi-deny.inputs.json",
+      "sha256": "c34d931122273c08b9fa116184fc6c3b9e1cd17cc0e45a6a6b7b0a57b2779415"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-shared-active.inputs.json",
+      "sha256": "217958dc1ec744691e842cf3145c7259ebf83f53ba00b536d8ce934cbe93e096"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-document-allow.inputs.json",
+      "sha256": "ca02a27cdcd8bcb58ddeb3ba0964e4245539d78687d15ea61c643159aa6537ec"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-document-deny.inputs.json",
+      "sha256": "dc1a8d63bc9a57b58813436896cbdca2a82c7f30d58d607074c3896f8eab6f81"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-document-master-deny.inputs.json",
+      "sha256": "822d1c90e5ecd0828dc02b2b9b2b4f45c1f582592098357a67b76c4b17393d78"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-versions-allow.inputs.json",
+      "sha256": "4af64c82f750f4f58903672c72f503c5ebad6a70d2c183e9f40f496c351b2643"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-versions-deny.inputs.json",
+      "sha256": "af2d787d6b4f6522d876d5f721fa9b84d95b3d329f02d3da9df30ce17f7a1be4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-signed-versions-master-deny.inputs.json",
+      "sha256": "0c3c023049ab28b9f0246238bdef2e6e36ac7497eb9821f57c445bcda3f66d67"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-snapshot-inconsistent.inputs.json",
+      "sha256": "354ff4866b8c082af4044195dae97a0ce8578090e80593b50499df27150c9b3f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-source-invalid-radicacion.inputs.json",
+      "sha256": "7a1288dfe8085482e7ea248c111e7542bf54860acc44e053fd2595e7f1d55856"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-workflow-blocked-docuarchi.inputs.json",
+      "sha256": "0be450c7d72be31d833c69fa7e8d278e828c5603a2808b7ea12a12147a2c47d2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-workflow-blocked-produccion.inputs.json",
+      "sha256": "7f5e45c4f0776a1253654dc38665bedc0079e1e1986b01fb4fff449ccc66fab8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-workflow-owner-allow.inputs.json",
+      "sha256": "1c0b3c081664fc309564c3912e5059af0bc50580f79431bf6257ab7ba1b51695"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-215-delete-workflow-owner-deny.inputs.json",
+      "sha256": "991e42392da74bac7b7b03a6db80b5da4d212a91ed18bf2a24f27db334e4f32b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-almacenamiento-contabil-delete-audit-seed.inputs.json",
+      "sha256": "3b48bbd8f0fb716383a616ca50ec41e1f0252606bb392757ba72c8316e63030b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-almacenamiento-contabil-trd-delete-audit-seed.inputs.json",
+      "sha256": "568e4d4e653d0dad09bb522f7a5857af1f966e31f3f8ec758e1704136cdade1b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-almacenamiento-contabil-workflow-686.inputs.json",
+      "sha256": "bf4a0ad19f2dff2769b178ddf5f52f09553d57b3f24765a45d53b0561bc85c2e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-almacenamiento-contabil.inputs.json",
+      "sha256": "cbd1c1b95dd6d304c83e116cd6a4c3919b9603f18a554116eb148e279e6de6d2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-almacenamiento-workflow.inputs.json",
+      "sha256": "59267bed919517cde08e46421f593868586397b3e92fb1240c464913d1f10d4e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-15991-produccion.inputs.json",
+      "sha256": "beffc64db9f158fbe4b169cbc324908d2ff9bf5aeb355b310ebdf3f55912aada"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-da-consulta-libre.inputs.json",
+      "sha256": "ea695039647bb15f245f305cfa1a65952b8c321dfbe406cb408f8c2c50f00057"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-docuarchi.inputs.json",
+      "sha256": "a607f2e8460fd5c921b5c233db103abd06d676f70e6659335d174ce585f25be4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-produccion-alias.inputs.json",
+      "sha256": "a8781404aae9b8f9ee8281785800706a50938da939badfc181ef7253d574da98"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-produccion.inputs.json",
+      "sha256": "05772825ed78cbfe1f3b29a09b13179d55aabe0d9d80a88c32ce03f17f3384de"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-radicacion.inputs.json",
+      "sha256": "28b09a33a85c44ea0334ce3092cc07a6960688cd307865015a59ede3808604aa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-wf-alias.inputs.json",
+      "sha256": "f3e5cefa025c01fa2fdf697ffd880c9c88c83fcafa2390dad9d366c73579bc46"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16164-workflow.inputs.json",
+      "sha256": "c6947e7c1a7b02f81324993d278048c61f296fded72dd4cb855ee5d764ede0ee"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16166-produccion.inputs.json",
+      "sha256": "1fe3e770e1d9c57d38435d37ede1c5891a83fd6a8d83ba17e32e0366c2006fd9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16167-docuarchi.inputs.json",
+      "sha256": "325103e38db1d0a3b2ba502cd3eaabbe01687a53fb975faacb1d8b49be1bbf72"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16167-produccion.inputs.json",
+      "sha256": "a6ef200db533b0147ebc28736e5254f10d0fb25e29cb464d2450b290933abe3b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16167-radicacion.inputs.json",
+      "sha256": "a9b892d439e3631ca68e8ed25ffbb1e39a3423a9c94e0b2f69c39d2137c58c71"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16168-produccion.inputs.json",
+      "sha256": "32f911f5d8587c2bac9e35268f694ac07c75f79a35560e5aafa74140947b358d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-16169-produccion.inputs.json",
+      "sha256": "0fb57eaa5e9c77f097e04165f655544c5f191c5b98c3c16e2938f6e36676381b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-docuarchi-alias.inputs.json",
+      "sha256": "c6d5c64630bbc956fbb74d3ba1e8f00048c317e0a5e7ca2197f489c3bc2e7090"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-produccion-alias.inputs.json",
+      "sha256": "cf442183c96c35649c23dd40e964c609c33967adbc466ca652ac5a659e00bf69"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-radicacion-invalid.inputs.json",
+      "sha256": "a71a3cf01fb91bd40e350f0598fb70fd3a0b390b04f2bc8ace6f35d2c8cb7c88"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-workflow-alias.inputs.json",
+      "sha256": "f6d373b642660b9294e58983191462a0eb6fa35b2a7701838cfd04b6620cecd8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-243-delete-workflow-relation-safety.inputs.json",
+      "sha256": "761f93f71eb018940de86a3a06c7a950294de72eadf8cf258d6eff81bc7a6e30"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-250-almacenamiento-anexo-sin-trd-exp-unidad.inputs.json",
+      "sha256": "3ebbb7923e4cc37f0419658fe7cee1134b587eb6951c9a2a08efdc31d75279f7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-250-almacenamiento-sin-trd-exp-unidad-sin-anexo.inputs.json",
+      "sha256": "674c661b02f29cee61dcd3a33222d7a7a92169afca9460af65a0eb7b720f7a74"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-250-almacenamiento-trd-expediente-anexo.inputs.json",
+      "sha256": "8487f17dde41480c772946eacb2a01515048b32de8d1f45921c36a3382b0508e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-251-delete-anexo-respuesta-workflow-9926.inputs.json",
+      "sha256": "0310913b0e4cec03ee46b431a8b15a2db98e82e6e6e970d235ae938bd5d67a7a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-251-delete-anexo-respuesta-workflow-9931.inputs.json",
+      "sha256": "fd0274c508a8af20611b147b82af693b73094fd33acd321e8a3b8a49f906ddf1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-267-storage-cabinet-index-seed-invalid-payload.inputs.json",
+      "sha256": "48b9578b8d29b73239f03a2de3f3c8145a868304cd466a62199fe2e14eac7cb4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-267-storage-cabinet-index-seed-invalid-provider.inputs.json",
+      "sha256": "e2eaf4823f360351d21c4ca9865ab14a4c54d13b53db3b9715efb6022fe023aa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-267-storage-with-cabinet-index-seed-radicacion-shape.inputs.json",
+      "sha256": "1f64a3d33bccc78a6dc3467f6af4cd19f1a72571d6556bce6e6991098e412134"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-267-storage-without-cabinet-index-seed.inputs.json",
+      "sha256": "9e574cc95a846f679ae51830dcd670ea9fb9518595a8bc887478eada2d684830"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-282-storage-radicacion-provider-correspo.inputs.json",
+      "sha256": "8a7bd9b7653754a780f1b0a593a48e15707737937072ab49930d9da434cddb5f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-282-storage-radicacion-provider-radicado-only.inputs.json",
+      "sha256": "a89cce2e00afc7fd5833fd7d2f729aa3af105b4279c1aad365767444cc285ab3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-282-storage-radicacion-provider-specific-external.inputs.json",
+      "sha256": "96eb86f6e9c82eeb05d02ea59ec0d96ed64b557cdea12b3bbaa05747df890e9a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/scrum-286-firma-temporal-workflow.inputs.json",
+      "sha256": "92f7ff75ba9c16fec5b83dfa80c9c7faacc2db5e90319f8e18a7cb7807b175c6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/scenarios/scrum-364-context-read-only.scenario.json",
+      "sha256": "e23be95fb270aa5688ad900643deef085082f408ca5a52a54069d8347da9f6aa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/auth.js",
+      "sha256": "f685cbff5b0211cabf1263213e85d9d103bce16d7af96c3ecb557c2c691d7ccd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/businessRules.js",
+      "sha256": "f685e79ffc06b35b6ce9d25dc92b8bd0b21baf5bb01f40b1371742ccc5e0273b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/circuitBreaker.js",
+      "sha256": "c064b3afcae4663963f2a7af7cd036307002603de7b1ce18d391cd2f6323db4c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/cli.js",
+      "sha256": "c89d66abecfb61c9099883d99d3d623a8349f0d7a40842ecca68c430f2f95fe0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/concurrencyRunner.js",
+      "sha256": "2b80b009b130adbc8f71841084c4a75f0d6c260b38a5639424a190665733bcc9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/config.js",
+      "sha256": "05b5c9915d7ab957184ad4f78231899415b5764c110fb3f19ac822893eb72332"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/contractValidator.js",
+      "sha256": "364cc6396309edcfb8747f5e03c66582fd7513e41424a7c423ff9858cb8ad32c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/dependencyClassifier.js",
+      "sha256": "6b7e167f2f5ac73e63798e9da80fbb242e4a0943e3e0c48a95b0dfc1c36c1034"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/e2eInventory.js",
+      "sha256": "2c843b98ada754148f0146ee506a84201406c9332fd6510951b06a31a139f498"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/endpointFilter.js",
+      "sha256": "5f966f81c6edf1ee8eeda7de569aa150a1da4216b611baa76d24c5a84eba5102"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/fixtureManager.js",
+      "sha256": "99899a41da3e1ea2375820457283c9f4b0ef77d4b76178a74b7b3c4c5ad1f544"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowAutoMapper.js",
+      "sha256": "739c026d8ca66f7f56eaf4d5fa0c7ee5cd57ea01a0e7f66fd7ba415217647506"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowConfigurator.js",
+      "sha256": "912d5cbbffb32e7f3d058765c835f970078bc0ebd8899cc1ade7f79526e3cc70"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowInputFile.js",
+      "sha256": "77c3f3e30116dd29687ee95a435281d3a54606aacbd47dd68acbdd3179b8201e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowPlanner.js",
+      "sha256": "f02e7436762fa1bdb6e34050e65e6d45831106c6a7ce2e8780160ad3e11d8dda"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowRegistry.js",
+      "sha256": "95e1fc455daf8e0c2e7adf5c17601a6b1e35fd69b277fe3b092f366d8ae694cf"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/flowRunner.js",
+      "sha256": "4b0faf5b86d31dc6becb1791c16f46493bf1cb8b77d2ab1d0a82ff1de8b98e05"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/httpClient.js",
+      "sha256": "4828e57c267e1a635d48031f8efb1f90ed49a2de2119a82ab3a5be64cb730db6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/inputValidator.js",
+      "sha256": "b41cffecd68afb02107988b82e83f7d5a4a45481dd6074584d6c7ba13378f608"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loadGuards.js",
+      "sha256": "91ffc97e47a5ae263e464cb7f0c698c57a3cf50668924f1f7de1b161364e97d9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loadMetrics.js",
+      "sha256": "907486c85d56355d275ed4fe2f3051ed4e720a2487ca8a557a482f86182576e9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loadReporter.js",
+      "sha256": "0f141d481ec1c2db23fa17f52115879e6e8b10891f2b7ed3acd0b0c043a72bcb"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loadRunner.js",
+      "sha256": "fd8d880ccf6d667e203ad6dbf6d0e4a6480233e324dcb62ee392786efa48ee4d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loadScheduler.js",
+      "sha256": "6c957e39e59b93faa82c084c72b162f00392ac5a832551c9303dd160e1cb1255"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/loginDiagnostic.js",
+      "sha256": "03a0d7315aaacc80b893866385a22636118aa8df4376593c835cbb41596e3745"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/masking.js",
+      "sha256": "11780098c9d16edf42b39c5eb6d447a2c444ee7690cdc092051e1b1196bd1184"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/mysqlQuery.ps1",
+      "sha256": "ecba69e0443f872a2a06eabfbeefb067eb8926cf0ef6d45e064020d7f8455bd5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/negativeRunner.js",
+      "sha256": "e1b5bd72782e23658bc700e6b66a50a18d1e0762042cc07cdb8ba6fa3ba00ce4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/openapi.js",
+      "sha256": "a8ca4e563f802dd399ea6234254f4051d5726e4dfd8ed93fa2bc1fc541c34fa7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/openApiCache.js",
+      "sha256": "63e21547851d50fd587743d03248698099eea2b5a97f51f25f907320369fa83a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/payloadFactory.js",
+      "sha256": "1d3c8e001d88a445ed646d2e4a43d1e68964b5b5d9ebf275bfe87d9ae6346f60"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/probeRunner.js",
+      "sha256": "56bbe34df0d53aa08971d68e7fb2f270e03451e78792a37326ed17e24034de19"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/rateLimiter.js",
+      "sha256": "931abeeeb71991652a5fffb8fa823ced50ab4f2e65b00469911370836da459c4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/reporter.js",
+      "sha256": "de6521b9927520992c1d6af71b196ee592d422e42c30cd487b5198e232cedc85"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/scenarioLoadRunner.js",
+      "sha256": "a1161115e84f53c5af22525e30a65e54f8d56e34104ce125c3807e33dd93706c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/scenarioRunner.js",
+      "sha256": "5d1d3c7325589c10b1aa7478ff6a4c9aaedcf57fbda06db2c5b7c7fda408a5f5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/scenarioSchema.js",
+      "sha256": "2f89ad3b482b685c0dd4f0761a27c02e5015094c0b0d9d46f47dad99169262ab"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/schemaValidator.js",
+      "sha256": "2b121257b97bd265c4dc71d216f447b14fe6dd342f576dc09623261a5f161b95"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/src/utils.js",
+      "sha256": "16af3ac9c2f5342369efb291c167137132ad6a9ba19a7076c4a1e06056908963"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/businessRules.test.js",
+      "sha256": "cabd0e6c2eef50beabb35733adebf3402d4a243c1ddafb218703d51afd0c29b7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/circuitBreaker.test.js",
+      "sha256": "d1a1d57addeb89e38e0b72f19f1b14d6aea14624c93af357c6d766f31f02591a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/concurrencyRunner.test.js",
+      "sha256": "b08bb8cfbbd63aa4fdbbbe21010125ddda95395aca178110cd98a4b0099cc462"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/config.test.js",
+      "sha256": "a14d63034fca4e6fd7c854fd98878c8e972357717f542af849e9a8b425e617b5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/configuracionUpload.live.e2e.test.js",
+      "sha256": "99e135ea48d8b3a7a77a8ce92cfce71ad38b11209406c54ec00f3bf5d8621319"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoAcciones.live.e2e.test.js",
+      "sha256": "78ae0cb4d6a2392f4d4a91056dc5c0efcb66b051bc0fd351279132950eb081b6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoCopiarDatos.live.e2e.test.js",
+      "sha256": "5b9992c28fd6cb4fa6d51f7ae1ebb3e40fa8cbb07594da7465582a1f10f01c49"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoDetalle.live.e2e.test.js",
+      "sha256": "98637982001da29f32b70ec360dca6ae668d273e432a054eac784e913769f80b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoEstructura.live.e2e.test.js",
+      "sha256": "9012a147e427bf196395df90de02c9dd2be51667be15644f94cc8bc09c63f68b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/consultaPreviaRadicadoQuery.live.e2e.test.js",
+      "sha256": "38eea894617368de9e3d373d7b9c6777069edeb180764bbf25c3d5e702712044"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/contractValidator.test.js",
+      "sha256": "376d1f905ae6a89a1e523df10d4de80a35717713d55b0e18a71a943903bdf0c4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/dependencyClassifier.test.js",
+      "sha256": "e4c186e10d557da3e500d234ce6c457a695d9ba989394a127eeea8d65ef40ef3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/e2eInventory.test.js",
+      "sha256": "73b51a98742a303a349d76653016aa50125b5cb21e727df4420c2b4e97694362"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/endpointFilter.test.js",
+      "sha256": "8eda80f4806ee17c7229958f67584232f6e0b99ac3c883122d24b68ad49935ca"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/fixtureManager.test.js",
+      "sha256": "bb5cf7fac4fad77173045856e410f5a5ed8f0582b8878aa8d741dba4d2bf4cc7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/flowAutoMapper.test.js",
+      "sha256": "a9eb5ea97aba5dd4e50bfa3efece7cff70dce9c3445ccdf1fd69b4457db6ca24"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/flowConfigurator.test.js",
+      "sha256": "95ac8ef2b9981305d19c2a32b5ff65afca319a1db9090ba5072ff6a5a5cb8ab5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/flowInputFile.test.js",
+      "sha256": "098cf50553d7af764eb280889414cb48419b6fe1fc62a7997cda6ee4c4671af5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/flowPlanner.test.js",
+      "sha256": "505ca1950b3749bdaf97b5b887efc96b6064936cd34e66e72b3cd8ae6920446a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/flowRunner.test.js",
+      "sha256": "8658a8b07546fd8413d517a45ee8c295651fc5ec1bb7a2d36a0e423a0fa72fae"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/gestionRespuestaAnexoCorrespo.live.e2e.test.js",
+      "sha256": "45e621f407447373f6bcd01fd7c53df6be73453b97ca259d1edd95f08b4d7401"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/load.test.js",
+      "sha256": "0b824699b703a6a5a5fc22d45d79d17edaea680217c2c1c542ddbaa722c64154"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/loginDiagnostic.test.js",
+      "sha256": "ab9b6eb2ed484608cfa709d574c57befb3fd46c27ca4bfe6db2a996a80a5abab"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/masking.test.js",
+      "sha256": "15c50f5848ff828ba944aad75d02084da824a82028ee87f1e6d9b99f59645f03"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/negativeRunner.test.js",
+      "sha256": "4e5776a2988ca600ab85a571fca2a8c54cfc8fd788b9f939fa1301df365b9904"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/openApiCache.test.js",
+      "sha256": "46e43e7d0e78971cc4e68c322844ed4ce8ce52083eaa517676a839f67f42fb66"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/payloadFactory.test.js",
+      "sha256": "86dfb762f0a4bad5e05f90619558b6113e7fce79792632845acbbbba2cd482cf"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/probeRunner.test.js",
+      "sha256": "5416659ba75a35ab150be6a2816dd3ba2ebb49f48bbd8a8c34c3392648ad1447"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/rateLimiter.test.js",
+      "sha256": "7f9f8bbadf98ba254a7fd55827dafdc28f5dd911d04b36f3578fb0d265cbef7e"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/reporter.test.js",
+      "sha256": "60b6376b9a34384b449f7029986a6229a96a67e6d7a1cbce7ca7535852405e2a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scenarioRunner.test.js",
+      "sha256": "c0d3357797b09a52a97cdd7f4ac2dacc310b7651ebb01c74a87f4aacdb7c6bcd"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scenarioSchema.test.js",
+      "sha256": "559caf6fe6599009a0085b520d01bc71cdd974cc0586f4625243eec7c369ed68"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/schemaValidator.test.js",
+      "sha256": "2b43de0c8be19d1831d6d9b120fddb343d5103c1cffe78f9430a7977bc374f55"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum000EmsaNombreJuridicoDuplicidad.live.e2e.test.js",
+      "sha256": "007cf5f73c0f526096298704784d27836e7b9c700f4af82f81b2fbf92d6d395b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum000TercerosHomonimiaEmpresarial.live.e2e.test.js",
+      "sha256": "71d5e83eae8b269c758301d4408d7b239e0563b365f3059de1e60e63d5ae7300"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum244CorreoDispatch.live.e2e.test.js",
+      "sha256": "a7b4e198272b1244d739b593fae189287247b1406bb1f7b7db743a95e92a11aa"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum286FirmaTemporalWorkflow.e2e.test.js",
+      "sha256": "e0bc0068ec8ea891a5c42e860d1cf97d2f7a8a44674e431db8e00b2ee1bb8310"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum293ContextHistoryFullPipeline.live.e2e.test.js",
+      "sha256": "f99dcd89ffd246901471f5aac00f10c0901d8e88e41796023d61b22d47bfbcd3"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.e2e.test.js",
+      "sha256": "dcc265a84c51119e334b2d33a7c8e93f4c69058e1616960cfd246e1bcdc5f20c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum293ContextHistoryIndexacion.live.e2e.test.js",
+      "sha256": "a3ecdb3259c802a62b648ffac8d05ae571849f43ad761294be05c18089429a23"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.e2e.test.js",
+      "sha256": "ae99a4a61ea9968140835f122c4913b6a45d2fefd2a2a40df60e1cbaf3307eb7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum294ContextHistoryToolCalling.live.e2e.test.js",
+      "sha256": "559f676263cbe6e5706d648d2a57e0529810052b43856734e3cde8b4c51eefe6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum300OcrConfiguration.e2e.test.js",
+      "sha256": "be443628e03c1dbba609b68f9a9b2cb891357b0998fa1a724fb785135890b1a7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum303TipologiasDocumentales.live.e2e.test.js",
+      "sha256": "16ad1a66f57587815ad2ff1b6da8029d0d7271eeefb4e63791284085dd19dd03"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum305OcrArtifacts.e2e.test.js",
+      "sha256": "31bf3161a3c2144ada2be5d1c952cea973a4699b50865cf13c0d4b17468f032a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum306OcrWorker.e2e.test.js",
+      "sha256": "95514288877484c020a315254cf3b0b7557856544d878eac7cb7bc814ef104b1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum307DocumentProcessingOcr.e2e.test.js",
+      "sha256": "3c46f44038ada6995a6ea8d8db70e2412949b2467653f61f64f5c069839baab7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum308DocumentProcessingOcrTextRead.e2e.test.js",
+      "sha256": "e1297f7ae5028803b422c52bc92546902158f8778bb0e935a6db765de1a5714b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum313OfficeWorker.live.e2e.test.js",
+      "sha256": "724401b50a55f56a54c54a14d4c62db2041803033214416c8eb4e5d61e219d1d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum314OfficeDocumentProcessing.live.e2e.test.js",
+      "sha256": "933bca73b05bbd42761833956e057706b51a9430d50aef615feca1a0c8eca16f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum318PendientesRadicacion.live.e2e.test.js",
+      "sha256": "79835f3f6de755b58a2c6da9f0c157f312e3b73ecafde078ce35688f1bb41a20"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum319EstadoActivoRadicacion.live.e2e.test.js",
+      "sha256": "12b42cddaa1340d97b457233233f7199dfc92a4f420ba82e734c4ca8f95d41c0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum320ContadorPendientesRadicacion.live.e2e.test.js",
+      "sha256": "ff708d366a3f1308338a03fde0f007e7367b4120b8f685d22699186a9cc461a7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum321EnviarPendienteRadicacion.live.e2e.test.js",
+      "sha256": "7d3ab88afd5424c1ed5ae8c9eaa0965f5ae7f237df5d79dbcafb2cbfbc452c02"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum322TomarPendienteRadicacion.live.e2e.test.js",
+      "sha256": "b72af0b52d595a428f1dc7bda5b22ea113b5f17dbe1acc6301454a50b1ef6be1"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum323ContextHistoryDocumentProcessing.live.e2e.test.js",
+      "sha256": "c1bc3c2f60d46349a54d5291fa698b11c57e78fbae9ad15aa56644c31efd38f2"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum324ContextHistoryDocumentProcessingPersistence.live.e2e.test.js",
+      "sha256": "c3d5f86aa48f8772c76a119071f1681fd00f79ca4911127e96369c89bb807ece"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum325ContextHistoryDocumentProcessingCloseout.live.e2e.test.js",
+      "sha256": "b56d1b478a4d7bef84d5ddf08b7e7083a7e21489eeb1acd4772c9bb07c6375c8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum325ContextHistoryIndexacionAdminApis.live.e2e.test.js",
+      "sha256": "fb8eff6ff79cb19a121dba56142cc6188f0733f7b049ca16069a1f5ce9540b0a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum326ModuloRegistroRadicacion.live.e2e.test.js",
+      "sha256": "6ec69521c78342ef6a593303c852522dbbcacbd2bfff5638ee7c673dc8d3445b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum327RotuloRadicacionPdf.live.e2e.test.js",
+      "sha256": "965544640015bef66a1fe15dc5fb748b1c43ab5ad6128af3e24ee3078cda2f93"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum329TipoModuloEnvioRadicacion.live.e2e.test.js",
+      "sha256": "3b5a010a4f44d007e781e81232a27564487b7833dffdf834fd617a21f7dccc55"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum332TercerosFormulario.live.e2e.test.js",
+      "sha256": "65a8f16d34ee2e76c65d6fd3b230ad1195ea74bdc1e0473dba23e14784f517da"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum333CrearTercero.live.e2e.test.js",
+      "sha256": "67f1d5363ae93fde0d2be333e31469d148e3da9ebb91148abde6a1b7d1b3e270"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum334EditarTercero.live.e2e.test.js",
+      "sha256": "3daf7e8d0aa6bf0b799de152e8350683df5b87326e3d703c5818c84048f687b7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum335EliminarTercero.live.e2e.test.js",
+      "sha256": "b41f05d2e9162a73e7254cc18cda0e5811495e21704e4a0b9e7aaf22bbf88651"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum336TercerosAutocomplete.live.e2e.test.js",
+      "sha256": "4f8276ee448ee09e78cef73191f1590ee94b122bbfbf88f41fae34d038b29f36"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum340FechaLimiteFechaBase.live.e2e.test.js",
+      "sha256": "6435bee7d0119554c89f0db7925adad1d6f32fc6a058ea3623e0badc2d283bd6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum341ValidacionDinamicaRadicacion.live.e2e.test.js",
+      "sha256": "1423dad376c16d80ecfb89b3db9372d3c89d4833ea93ca4bb077b0f376d2a6a5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum342ValidacionDinamicaRadicacionContract.live.e2e.test.js",
+      "sha256": "2819ab3dae89226a0e78781d5893a4ad8c042b1242795eb84f0ad7c3533af206"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum345PlantillaDefaultRadicacion.live.e2e.test.js",
+      "sha256": "635b9d619e5a7caa211e363391f638b459d41cc8f894070dc339acab3ed2d00a"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum347TercerosUbicacion.live.e2e.test.js",
+      "sha256": "678013656f655f97c16a25cf2492a46ff6065fccdacde0cde1a9b1e919cd8aff"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum349TercerosObligatorioOculto.live.e2e.test.js",
+      "sha256": "da85b76f700ef7ec265ec6e3eafe0f71e4d3f45934f509a5ade245c55851611b"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum356TercerosFormularioMetadata.live.e2e.test.js",
+      "sha256": "73930ee1e6ea1dbc265337a1413c85b62b1272015f2a0a9ebd4e424ee4782154"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum357TercerosDuplicidadReglas.live.e2e.test.js",
+      "sha256": "00ce8e0a88bfb52b8492c5110524b1f506b5c0129181e923262810254767aed4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum358BloqueoEliminarTerceroRadicado.live.e2e.test.js",
+      "sha256": "5cc30e6667f02ff35eb9a2673b76f0345146c9fc7d79b4c761b15dc4b3a6d90c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum360EdicionParcialReglas.live.e2e.test.js",
+      "sha256": "dbe9e818c7ceb490a94e850333451e370660bc90d9a89925b499257437c487f7"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum360EmsaPayload.live.e2e.test.js",
+      "sha256": "fd6c2dea0007757b18ff2414db76d5717c9f5ea4226d62a219cbeda3b4f7794c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum362RbacClaims.live.e2e.test.js",
+      "sha256": "6114f7c95324c90fae11789d515f15b8b2ccd336fadd4e0ad6af632355d45564"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum364RbacContextHistory.live.e2e.test.js",
+      "sha256": "e0e204242141e3b78f95fe0fd061b684ef83cc4b59c327f0931cfabc509fabb9"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum365EstadoActivoRutaWorkflow.live.e2e.test.js",
+      "sha256": "ff2e81848f997d181c0f9d4355aa80305aadef12726ddb0b9e7504be95fa58c5"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+      "sha256": "b8a1351da8ea818b8a1bb9c21745ef5bbea1436324364cf41b165300bbb28c6d"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum393TipologiasObligatorias.live.e2e.test.js",
+      "sha256": "dafa515890fedf77706cb3a4cc18730f918f6078dd48f9d9d8c35fa481ed470f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/scrum394ExpedientesSeleccion.live.e2e.test.js",
+      "sha256": "8c2630276097e3b5f3202228c4ee2c4d2afc93546b6fb85cc720b382c9d45a51"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/test/tipologiasContextoResolver.live.e2e.test.js",
+      "sha256": "17940a90775a7de59ffbe6e74509334c6016bc205922b8a7913399529d4bebc4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/files/big.pdf",
+      "sha256": "0e3674ee29435d168225104ffeae4045a3db4c644d0731fc00f4344c3f868e6f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/files/ocr-sample.png",
+      "sha256": "c09bfe6dba958931f6b13b9bc58cd27c206f314a138efdb86a7cc9c9be98b7f0"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/files/small.pdf",
+      "sha256": "16eef7e6bb5d83119424fc3fc468d07872c4e763d504038e24dbe002b3474467"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": "Tools/e2e-agent/fixtures/files/small.txt",
+      "sha256": "8d0fe38e25b3415d9dc35c2e6ca0ea23f95254f523322827ca23c727868791e8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": ".github/workflows/multirepo-backend-build.yml",
+      "sha256": "0b9f347c6f54f8626378a0eae2e4e8f9aacd92c3722a4bef800dff62602ef1f6"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "path": ".github/workflows/reusable-multirepo-backend-build.yml",
+      "sha256": "3f7239ff45e1c48197696e8ca11f70e44c723719915c84a9b4853c338b544907"
+    }
+  ]
+}

@@ -1,0 +1,1044 @@
+﻿{
+    "initialRegression":  {
+                              "total":  245,
+                              "passed":  241,
+                              "failed":  1,
+                              "skipped":  3,
+                              "failure":  "SCRUM-245 shared processor symbols missing from documentation inventory",
+                              "allResults":  [
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.AcsUsesPersistedSenderInsteadOfGlobalConfiguration",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"user\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.InvalidKeysDoNotReachRepository(key: null)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.DependencyInjectionSelectsLoggerConstructor",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.CancellationDuringPublicationPropagatesInsteadOfMarkingRetry",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.MalformedCcOrBccRejectsTheWholeMessageBeforeCallingAcs(cc: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.OnlyUuidRequestIdsAreProjectedAndResponseBodyIsExcluded(requestId: \"CANARY_PASSWORD_BODY_SQL_PRIVATE_PATH\", accepted: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.ExternalPathsAreRejected(reference: \"../../secret\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.EnviarAsync_sanitiza_excepcion_tecnica",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.InvalidHttpStatusIsNotPresentedAsAnHttpResponse(status: -1)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.EnvelopeMismatchNeverSends(field: \"correlation\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.InvalidPrivateProfileFailsWithControlledDiagnostic(defect: \"invalid-json\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.InvalidHttpStatusIsNotPresentedAsAnHttpResponse(status: 0)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.MissingOrInvalidCompanyDoesNotInvokeService(company: null)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.MatchingFixtureCanBeScannedAndCancellationIsRespected",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.RepeatedModuleRegistrationKeepsBothProvidersOnce",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes(success: True, throws: False, code: \"outbox_not_found\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.SenderErrorsHaveDefinedHttpStatus(code: \"EMAIL_SENDER_CONFIGURATION_INVALID\", status: 409)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending(status: 429)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.InvalidPrivateProfileFailsWithControlledDiagnostic(defect: \"relative\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: \"sender@example.invalid\\r\\nInjected: yes\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"failure\", expected: \"EMAIL_REPOSITORY_ERROR\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.UsesConfiguredSenderAndNameBeforePublish(from: \"sender@example.com\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailQueueSenderContractTests.V1RoundtripPreservesOutboxPointerWithoutSenderDuplication",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.CancellationRemainsCancellationAndOnlyLogsControlledMetadata",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"invalid-address\", expected: \"EMAIL_SENDER_CONFIGURATION_INVALID\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.InvalidKeysDoNotReachRepository(key: \" \")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"missing\", expected: \"EMAIL_SENDER_NOT_CONFIGURED\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailUncertainOutcomeTests.AcceptedEmailWithFailedSentStateIsNotAcknowledgedOrSentAgain",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244ApiE2eTests.EnviarCorreo_EndpointReal_PropagaTrazabilidad",
+                                                     "outcome":  "NotExecuted"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"other-company\", expected: \"EMAIL_SENDER_CONFIGURATION_INVALID\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Compiler_metadata_rejects_inconsistent_references(mutation: \"missing\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 503, code: \"EMAIL_ATTACHMENT_SCANNER_UNAVAILABLE\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.PreparedHandleIsBoundToAuthorizationContext(changed: \"business\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.InvalidHttpStatusIsNotPresentedAsAnHttpResponse(status: 600)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.FailedPublicationIsMarkedForRetryWithoutLeakingTechnicalMessage",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Compiler_metadata_rejects_inconsistent_references(mutation: \"parameter\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "RemitentesRepositoryTests.FiltersCompanyActiveStateAndOptionalAddress(sender: null)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.WrappedHttpAndDnsFailuresPreserveBothSignals",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.ExternalPathsAreRejected(reference: \"https://internal/secret\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.EnvironmentAndCommandLineKeepPrecedenceOverPrivateFile(commandLine: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "DespachoIntegrationContractTests.EngineRegistersDispatchPublisherAndCompanyRepositoryOnce",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.InFlightOrUncertainMessagesAreNotSentAgain(state: \"ENVIANDO\", dlq: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.DangerousNamesFailBeforeReadingSource(name: \"x\\r\\nBcc:bad.pdf\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"ambiguous\", expected: \"EMAIL_SENDER_SELECTION_REQUIRED\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.StorageErrorsNeverCallProviderAndDifferentiateRetry(permanent: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.BrokenLoggerDoesNotPreventDurableQuarantine",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.SameKeyWithAnotherVersionReturnsConflictWithoutQueue",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.StoredRecipientFormatsAreForwardedToAcsWithoutNetwork(json: \"[{\\\"email\\\":\\\"recipient@example.invalid\\\"}]\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.RepeatedRegistrationKeepsOneWorkerHealthCheckAndNoDisabledHostedConsumer",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.RecoveryWorkerUsesTheConfiguredDatabaseSnapshot",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.DefaultBusinessSourceStillDeniesTheSyntheticRequest",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests.WorkerDocumentationMatchesCompiledSignaturesAndMermaid",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"file\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers(broker: True, dispatch: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.StoredRecipientFormatsAreForwardedToAcsWithoutNetwork(json: \"[\\\"recipient@example.invalid\\\"]\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.SizeIsEnforcedWhileCopying",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailProveedor), expectedTable: \"ra_email_proveedor\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: True, status: 500, code: \"EMAIL_SERVICE_ERROR\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.MissingOrChangedCopyCannotBeSent(delete: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "DespachoIntegrationContractTests.RepositoryPassesThreeEntitiesToOneAtomicOperation",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentScannerTests.StreamsExactContentAndRequiresCleanResponse(reply: \"stream: Eicar-Test-Signature FOUND\\0\", expected: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.ExistingKeyIsReservedRegardlessOfState(state: 0)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests.StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol(defect: \"missing\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.DangerousNamesFailBeforeReadingSource(name: \"C:\\\\secret.pdf\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.BlockedCertimailIsPermanentAndRecordDeconstructionIsCompatible",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.InvalidRecipientRejectsWholeRequestRegardlessOfLegacyPartialOption(legacyPartialOption: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.RejectedProviderRetriesThenDeadLettersOnlyAfterPersistingFailure(delivery: 2, dlq: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"inactive\", expected: \"EMAIL_SENDER_CONFIGURATION_INVALID\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.UnknownExceptionTypeAndAggregateChildrenAreBoundedAndSanitized",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailUncertainOutcomeTests.ExpiredReservationDuringSlowProviderCallMustNotRepublishInFlightEmail",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.AcknowledgmentRequiresConfirmedSentState(persisted: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Compiler_metadata_rejects_inconsistent_references(mutation: \"owner\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes(success: False, throws: False, code: \"outbox_read_failed\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.DocumentationDiagramsContractTests.Required_diagrams_exist_have_mermaid_and_resolve_code_references",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.PersistedBudgetCannotResetWithFreshDeliveryCount(max: 0)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailDlq), expectedTable: \"ra_email_dlq\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailUncertainOutcomeTests.ProviderExceptionIsQuarantinedAndRedeliveryDoesNotSendAgain",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ProviderExceptionOrTimeoutIsQuarantinedWithoutResend(timeout: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum245LiveDatabaseTests.VerifyPersistedSenderAndNoDuplicateOutbox",
+                                                     "outcome":  "NotExecuted"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.ConfiguredAliasIsAcceptedCaseInsensitively(configured: \"WF\", requested: \"wf\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-245-mensaje-cola\")",
+                                                     "outcome":  "Failed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.IncompleteManifestPersistsFailureWithoutProviderCall(defect: \"missing\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: \"sender@example.invalid\\r\\n\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.RequestCanOmitSenderAndCannotSelectCompanyInBody",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"injection\", expected: \"EMAIL_SENDER_CONFIGURATION_INVALID\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InvalidKeysNeverReachEngine(key: \"long\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailQueueSenderContractTests.RejectsInvalidEnvelopeBeforePublishing(id: 1, message: \"\", correlation: \"correlation\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"business\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.DeniedPermissionDoesNotCreateCopies",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailEstadoCatalogo), expectedTable: \"ra_email_estado_catalogo\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.UnsupportedDatabaseIsRejectedBeforeAnyPersistenceOrPublication",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailConfiguracionEmpresa), expectedTable: \"ra_email_configuracion_empresa\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests.StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol(defect: \"owner\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Core_email_request_contract_serializes_recipients",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.FailedAtomicWriteNeverPublishes",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"document\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "WorkerBrokerOwnershipTests.CleanupRequiresExactOwnedQueueAndMetadata",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.FreshInFlightOutboxIsNotRecoveredBeforeExpiry",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.StoredRecipientFormatsAreForwardedToAcsWithoutNetwork(json: \"[{\\\"Email\\\":\\\"recipient@example.invalid\\\"}]\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.ReplayUsesOriginalStateWithoutConsultingCatalogOrWriting",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.MissingProviderCredentialsAreNotBypassedByAnInjectedClient",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.PersistenceFailureNeverPublishes",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.InvalidReferenceIsDeadLetteredWithoutReadingDatabase(id: 2147483648)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.ConfiguredAliasIsAcceptedCaseInsensitively(configured: \"DA\", requested: \"da\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.PreparedHandleIsBoundToAuthorizationContext(changed: \"user\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailQueueSenderContractTests.RejectsInvalidEnvelopeBeforePublishing(id: -1, message: \"message\", correlation: \"correlation\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailUncertainOutcomeTests.TotalDatabaseFailureAfterProviderAcceptanceDoesNotLeadToAutomaticResendOnRecovery",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.SharedCorrelationDoesNotDeduplicateDifferentMessages",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.EnvelopeMismatchNeverSends(field: \"message\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.EnvelopeMismatchNeverSends(field: \"provider\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailOutbox), expectedTable: \"ra_email_outbox\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.PreparedHandleIsBoundToAuthorizationContext(changed: \"company\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.NullEntitiesReturnValidationFailure",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InvalidKeysNeverReachEngine(key: null)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.UsesConfiguredSenderAndNameBeforePublish(from: null)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailEvidenciaCertificada), expectedTable: \"ra_email_evidencia_certificada\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.PrivateProfileLoadsIntoRealEmailOptionsWithoutChangingActivationFlags",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.InvalidContentHasNoSideEffects(subject: \"Injected\\r\\nBcc: victim@example.com\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.GlobalSenderOptionIsNotRequiredWhenSnapshotHasAnAuthorizedSender",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.DisabledHealthDoesNotReadRepository",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.CompanyScopesIdempotencyEvenForSharedSenderAndDatabase",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.CancellationAfterPersistenceDoesNotPublish",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers(broker: False, dispatch: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ProviderExceptionOrTimeoutIsQuarantinedWithoutResend(timeout: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.EnvironmentAndCommandLineKeepPrecedenceOverPrivateFile(commandLine: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"source\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers(broker: False, dispatch: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.InFlightOrUncertainMessagesAreNotSentAgain(state: \"ENVIO_INCIERTO\", dlq: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentScannerTests.PdfMimeWithAnotherContentIsRejectedBeforeConnecting",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.MissingOrInvalidCompanyDoesNotInvokeService(company: \"invalid\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.StageMetricsUseOnlyStageAndOutcomeDimensions",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.PersistedBudgetCannotResetWithFreshDeliveryCount(max: 1)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.AlreadySentDeliveryIsAcknowledgedWithoutCallingProvider",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.NoRowsUpdatedMustNotPublishAnUnclaimedOutbox",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.FailedQuarantineWriteNeverAcknowledgesOrAuthorizesDlq",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.FailedClaimPreventsProviderCall",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ExhaustionNeedsDurableFailure",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.AcknowledgmentRequiresConfirmedSentState(persisted: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "RemitentesRepositoryTests.CancelledLookupDoesNotReachDatabase",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"alias\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.SettlementFailureNeverCausesASecondSettlement(action: \"deadletter\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.EnviarAsync_delega_con_alias_y_request_id",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.ModuleResolvesServiceAndRepositoryWithoutDuplicateRegistrations",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.PublishesOnlyAfterAtomicPersistenceWithMatchingIdentity",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailQueueSenderContractTests.RejectsInvalidEnvelopeBeforePublishing(id: 1, message: \"message\", correlation: \"\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.InvalidReferenceIsDeadLetteredWithoutReadingDatabase(id: 0)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.QueueFailureReturnsPersistedIdentityAndSanitizedError",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.StorageErrorsNeverCallProviderAndDifferentiateRetry(permanent: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.CallbackScopeIsDisposedAfterFailureOrCancellation(cancelled: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentScannerTests.UnauthenticatedRemoteDaemonCannotBeConfigured(address: \"192.0.2.1\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.ReplayPreservesFinalStateWithoutNewWritesOrPublication",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "DespachoIntegrationContractTests.GeneratedKeyIgnoresGeneratedIdentityAndRecipientOrderButNotPayload",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.DangerousNamesFailBeforeReadingSource(name: \"../secret.pdf\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "RemitentesRepositoryTests.FiltersCompanyActiveStateAndOptionalAddress(sender: \"sender@example.com\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailProceso), expectedTable: \"ra_email_proceso\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.ContextAccessorRequiresTheExactFixtureBusinessOperation",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: \"\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-244-controlador-correo\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.EnviarAsync_rechaza_request_null",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.OnlyUuidRequestIdsAreProjectedAndResponseBodyIsExcluded(requestId: \"8d7cb684-c761-4e87-8635-ef14506c4a65\", accepted: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InvalidKeysNeverReachEngine(key: \"\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.HealthIsPassiveAndDoesNotLeakRepositoryException",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.RejectedContentRemovesOnlyUncommittedCopy",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.LegacyConcurrencyDoesNotEnableRealPrefetch",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentScannerTests.UnauthenticatedRemoteDaemonCannotBeConfigured(address: \"clamd.untrusted.example\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ConcurrentCallbacksHaveDifferentScopesAndDisposeThem",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.CancelledSendDoesNotCallAcs",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.DisabledAttachmentsDoNotOpenStorage",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.PreparedHandleIsBoundToAuthorizationContext(changed: \"process\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailIdempotencia), expectedTable: \"ra_email_idempotencia\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.AttachmentRowsAndManifestArePassedToAtomicWriteBeforeQueue",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.ManualRecoveryCannotPublishFromAnotherDatabaseIntoThisQueue",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.EnviarAsync_rechaza_crlf_antes_del_service",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentScannerTests.StreamsExactContentAndRequiresCleanResponse(reply: \"stream: OK\\0\", expected: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.DeliveryCeilingDoesNotOverrideFailedRequiredStateWrite",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.InvalidContentHasNoSideEffects(subject: \"\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ShutdownUsesBoundedIndependentTokenAndClearsHealth",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailTipoEnvio), expectedTable: \"ra_email_tipo_envio\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests.StructuralValidationRejectsWrongSignatureOwnerOrMissingSymbol(defect: \"signature\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.InvalidKeysDoNotReachRepository(key: \"long\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.ExhaustedRecoveryPersistsFailureAndNeverRepublishes",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"mime\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending(status: 500)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"cabinet\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.CancellationDisposesScopeAndDoesNotSettle",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Structural_identity_distinguishes_parameter_types_with_same_short_name",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InvalidKeysNeverReachEngine(key: \" \\t \")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.SenderErrorsHaveDefinedHttpStatus(code: \"EMAIL_SENDER_NOT_CONFIGURED\", status: 409)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.MissingAndUnavailableOutboxHaveDistinctBoundedOutcomes(success: False, throws: True, code: \"outbox_read_failed\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.SenderErrorsHaveDefinedHttpStatus(code: \"EMAIL_SENDER_SELECTION_REQUIRED\", status: 400)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.SenderErrorsHaveDefinedHttpStatus(code: \"EMAIL_REPOSITORY_ERROR\", status: 503)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.InvalidRecipientRejectsWholeRequestRegardlessOfLegacyPartialOption(legacyPartialOption: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending(status: 403)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.InvalidHandlerWindowIsRejectedByRegisteredOptionsValidation",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.ExistingKeyIsReservedRegardlessOfState(state: 1)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.PersistedBudgetCannotResetWithFreshDeliveryCount(max: 3)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending(status: 400)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.IdempotencyIncludesVersionEvenInNonStrictMode",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.MissingOrInvalidCompanyDoesNotInvokeService(company: \"0\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InsertNormalizesBoundaryKeyWithoutMutatingEntity(outbox: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.InvalidPersistedSenderNeverFallsBackToGlobalSender(sender: \"invalid-address\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailFinalReviewRegressionTests.MalformedCcOrBccRejectsTheWholeMessageBeforeCallingAcs(cc: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaMySqlTests.UniqueConstraintRejectsConcurrentAndInactiveKeys",
+                                                     "outcome":  "NotExecuted"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.Email_models_declare_table_and_key_contracts(modelType: typeof(MiApp.Models.Models.Email.RaEmailEstado), expectedTable: \"ra_email_estado\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.SnapshotSurvivesSourceChangeAndNewStoreInstance",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.ChangedConfigurationDoesNotModifyAlreadyPersistedSender",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.SuccessfulSendUsesAttachmentContractAndPersistsBeforeAcknowledgment",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.InvalidPrivateProfileFailsWithControlledDiagnostic(defect: \"absent\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "WorkerBrokerOwnershipTests.CleanupRejectsForeignOrUnattemptedMessages",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Compiler_metadata_rejects_inconsistent_references(mutation: \"return\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InsertNormalizesBoundaryKeyWithoutMutatingEntity(outbox: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioCorreoTests.CancellationDoesNotWrite",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.UnknownProviderIsPermanentAndNotAnUncertainSend",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.AzureReceivesActualAttachmentBytes",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InsertDistinguishesConflictFromTechnicalFailure(code: 409, expected: \"EMAIL_IDEMPOTENCY_DUPLICATE\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Compiler_metadata_distinguishes_overloads",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.PreparedHandleIsBoundToAuthorizationContext(changed: \"database\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailUncertainOutcomeTests.ProviderCancellationLeavesAClaimThatIsQuarantinedInsteadOfAutomaticallyResent",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.SettlementFailureNeverCausesASecondSettlement(action: \"complete\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.CallbackScopeIsDisposedAfterFailureOrCancellation(cancelled: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.SettlementFailureNeverCausesASecondSettlement(action: \"retry\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentStoreTests.MissingOrChangedCopyCannotBeSent(delete: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailQueueSenderContractTests.RejectsInvalidEnvelopeBeforePublishing(id: 0, message: \"message\", correlation: \"correlation\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.RejectedProviderRetriesThenDeadLettersOnlyAfterPersistingFailure(delivery: 1, dlq: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.ImmediateSecondRecoveryMustNotRepublishFreshInFlightOutbox",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "OutboxRecoverySafetyTests.PendingOutboxIsPersistedBeforePublishingWithOriginalIdentifiers",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "AttachmentTestFixtureAuthorizationTests.FixtureSourceRejectsEveryOtherOriginOrContext(mismatch: \"company\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.SenderErrorsNeverPersistOrPublish(scenario: \"other-address\", expected: \"EMAIL_SENDER_CONFIGURATION_INVALID\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.BrokerAndDispatchFlagsDoNotDuplicateHostedConsumers(broker: True, dispatch: False)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentWorkerTests.IncompleteManifestPersistsFailureWithoutProviderCall(defect: \"changed\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailRepository.Tests.ControladorCorreoTests.EnviarAsync_rechaza_claim_ausente_sin_invocar_service",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.MissingPermissionIsSafeAndNeverPersistsOrPublishes",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "Scrum246WorkerHardeningTests.HostedConsumerFailuresDoNotLogRawSecrets",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "TramiteDiasVencimiento.Tests.EmailContractsTests.EmailQueueMessageV1_serializes_stable_traceability_fields",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.MissingCompanyNeverReachesRepository",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.StateQueryIsReadOnly",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailPrivateConfigurationTests.MissingOptInLeavesOriginalConfigurationUntouched",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailAttachmentDispatchTests.ProductionHttpPreservesSanitizedCauseAndCorrelation(timeout: False, status: 403, code: \"EMAIL_ATTACHMENT_ACCESS_DENIED\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "IdempotenciaTests.InsertDistinguishesConflictFromTechnicalFailure(code: 500, expected: \"EMAIL_REPOSITORY_ENGINE_FAILURE\")",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "ServicioDespachoCorreoTests.ConcurrentLoserRecoversWinnerWithoutPublication",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailConsumerSafetyTests.InFlightOrUncertainMessagesAreNotSentAgain(state: \"CANCELADO\", dlq: True)",
+                                                     "outcome":  "Passed"
+                                                 },
+                                                 {
+                                                     "name":  "EmailProviderFailureDiagnosticTests.AzureStatusIsPersistedAndLoggedWithoutChangingQuarantineOrResending(status: 401)",
+                                                     "outcome":  "Passed"
+                                                 }
+                                             ]
+                          },
+    "correctedFocusedRegression":  {
+                                       "total":  4,
+                                       "passed":  4,
+                                       "failed":  0,
+                                       "skipped":  0,
+                                       "results":  [
+                                                       {
+                                                           "name":  "WorkerBrokerOwnershipTests.CleanupRequiresExactOwnedQueueAndMetadata",
+                                                           "outcome":  "Passed"
+                                                       },
+                                                       {
+                                                           "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-245-mensaje-cola\")",
+                                                           "outcome":  "Passed"
+                                                       },
+                                                       {
+                                                           "name":  "WorkerBrokerOwnershipTests.CleanupRejectsForeignOrUnattemptedMessages",
+                                                           "outcome":  "Passed"
+                                                       },
+                                                       {
+                                                           "name":  "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-244-controlador-correo\")",
+                                                           "outcome":  "Passed"
+                                                       }
+                                                   ]
+                                   },
+    "resultsAreOverlapping":  true,
+    "omittedTestsNotCountedAsPassed":  true,
+    "openspecStrictPassed":  true,
+    "hashes":  [
+                   {
+                       "path":  "Tools/email-attachments-ops/Scrum246WorkerBrokerChecks.cs",
+                       "sha256":  "5fa03dba3914708e05aacb7c8a24011641bab65a0d3104e275df0a5038bc2d17"
+                   },
+                   {
+                       "path":  "Tools/email-attachments-ops/Program.cs",
+                       "sha256":  "095308d6eeb491550af5570006f6d696e2581826a54f333e9559dbe7f2c62c0e"
+                   },
+                   {
+                       "path":  "Tests/EmailRepository.Tests/WorkerBrokerOwnershipTests.cs",
+                       "sha256":  "766e30545ab1863ad1c9a93a0fa121bbeb3442d61ac524ff37e474bd91aa54f8"
+                   },
+                   {
+                       "path":  "Tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+                       "sha256":  "a12f26fd764f10da124367b7bc46571515d6d84a6feb5a88d24d522f4ee35efd"
+                   },
+                   {
+                       "path":  "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/diagram-contract.json",
+                       "sha256":  "3961787b83f9df5cc0012d57a03ffa8699376eb5212140e615e5dee99f46af99"
+                   },
+                   {
+                       "path":  "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Inventario-Tecnico.md",
+                       "sha256":  "bce8b4936718718a37575f45d70047bfbe77dbb56e597ea91025dcd94126aab2"
+                   }
+               ]
+}

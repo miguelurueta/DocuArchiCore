@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "functionalSha": "2e47280236091387108a0033bb4f203011f51e4f",
+  "workspace": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\w\\s246-remote",
+  "shortDriveRemoved": true,
+  "steps": [
+    {
+      "name": "restore-solution-locked",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:06:16.9962979Z",
+      "finishedAtUtc": "2026-11-17T00:06:20.4268098Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\restore-solution-locked.log"
+    },
+    {
+      "name": "build-solution-release",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:06:20.5060258Z",
+      "finishedAtUtc": "2026-11-17T00:06:26.3662449Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\build-solution-release.log"
+    },
+    {
+      "name": "restore-email-tests",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:06:26.3662449Z",
+      "finishedAtUtc": "2026-11-17T00:06:28.0495383Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\restore-email-tests.log"
+    },
+    {
+      "name": "npm-documentation-install",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:02:55.9470599Z",
+      "finishedAtUtc": "2026-11-17T00:03:10.3908019Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\npm-documentation-install.log"
+    },
+    {
+      "name": "mysql-email-regression",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:03:10.4247708Z",
+      "finishedAtUtc": "2026-11-17T00:03:40.2694906Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\mysql-email-regression.log"
+    },
+    {
+      "name": "restore-attachment-tools",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:03:40.2694906Z",
+      "finishedAtUtc": "2026-11-17T00:03:43.0941017Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\restore-attachment-tools.log"
+    },
+    {
+      "name": "build-attachment-tools",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:03:43.0978779Z",
+      "finishedAtUtc": "2026-11-17T00:03:46.7851390Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\build-attachment-tools.log"
+    },
+    {
+      "name": "restore-documentation-tests",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:03:46.7851390Z",
+      "finishedAtUtc": "2026-11-17T00:03:51.2796316Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\restore-documentation-tests.log"
+    },
+    {
+      "name": "compiled-documentation-tests",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:13:38.4167728Z",
+      "finishedAtUtc": "2026-11-17T00:13:58.3945005Z",
+      "shortDriveRemoved": true,
+      "shortOutputDirectoryUsed": true,
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\compiled-documentation-tests.log"
+    },
+    {
+      "name": "node-documentation-tests",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:06:28.0698379Z",
+      "finishedAtUtc": "2026-11-17T00:07:16.7420034Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\node-documentation-tests.log"
+    },
+    {
+      "name": "openspec-strict",
+      "exitCode": 0,
+      "startedAtUtc": "2026-11-17T00:07:16.7579641Z",
+      "finishedAtUtc": "2026-11-17T00:07:20.9038966Z",
+      "log": "C:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.local\\email-tests\\logs\\remote-rebuild\\openspec-strict.log"
+    }
+  ],
+  "noLiveEmailSent": true,
+  "codeRegressionSnapshotBeforeLockSync": "af94f77db479905f84bb70a59ee94bb36301dbf7",
+  "stepRecordNormalization": "Flattened Windows PowerShell JSON array wrappers; compiled docs use explicit direct invocation receipt and TRX."
+}

@@ -1,0 +1,47 @@
+{
+    "recordedAtUtc":  "2026-11-15T15:12:22.0879197Z",
+    "scope":  "local_acs_configuration_resolution",
+    "outboxId":  3,
+    "outboxState":  "ENVIADO",
+    "providerOperationId":  "98940071-6b24-463d-8b61-29402d43b85c",
+    "providerOperationStatus":  "Succeeded",
+    "workerStopped":  true,
+    "mailboxReceiptVerified":  true,
+    "httpApiExercised":  false,
+    "realProvider":  true,
+    "attachmentsTested":  false,
+    "historicalOutboxesReplayed":  false,
+    "azureResourceWrites":  0,
+    "ownedDnsRuleCount":  2,
+    "generalAdapterDnsChanged":  false,
+    "credentialsChanged":  false,
+    "toolsBuildErrors":  0,
+    "toolsBuildExistingWarnings":  5,
+    "sourceHashes":  [
+                         {
+                             "path":  "Tools/email-attachments-ops/Program.cs",
+                             "sha256":  "22194b53511f5f467c6939b7fd008e4a8a233cc36f3c8bd4940e811228eb6f87"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/LocalRealEmailTest.cs",
+                             "sha256":  "511dbece6bba556c588408ba845a0ad7684180fb29bf92643fddbeeccb86c9b2"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/AcsManagementInspection.cs",
+                             "sha256":  "9fb9aac51e6b00c7ed96f2fb22bcdcf075c4c9236599e78bd730f36181662011"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/AzureNetworkDiagnostic.cs",
+                             "sha256":  "9c6002dd05cb6893e9720a862dd24e0670580fad9a40632496eeb4011c680d6c"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/CorrectAcsLocalSender.cs",
+                             "sha256":  "e04142d1260be8de2bab2c9110f34933eb1800cf1a914ade4c6453a7a613d681"
+                         },
+                         {
+                             "path":  "Tools/email-attachments-ops/Set-LocalAzureDns.ps1",
+                             "sha256":  "155a7b71ed6dcda74b53f578d25cfd2e6c4f67fc1b61cbe99d957e11981289ca"
+                         }
+                     ],
+    "mailboxReceiptEvidence":  "mailbox-receipt-confirmation.json"
+}

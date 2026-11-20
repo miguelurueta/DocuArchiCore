@@ -1,0 +1,1682 @@
+[
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+    "kind": "method",
+    "signature": "ConsumirAsync(ct: CancellationToken): Task"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+    "kind": "method",
+    "signature": "ProcessMessageAsync(args: ProcessMessageEventArgs): Task"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+    "kind": "method",
+    "signature": "DisposeAsync(): ValueTask"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+    "kind": "constructor",
+    "signature": ".ctor(options: IOptions<EmailQueueOptions>, scopeFactory: IServiceScopeFactory, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>, clientOverride: ServiceBusClient? = default, status: EmailWorkerStatus? = default): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerTelemetry",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerTelemetry.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailWorkerTelemetry"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerTelemetry",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerTelemetry.cs",
+    "kind": "method",
+    "signature": "MeasureAsync<T>(stage: string, action: Func<Task<T>>): Task<T>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "method",
+    "signature": "RecordProviderFailure(error: Exception, outboxId: int): EmailProviderFailureDiagnostic"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "method",
+    "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "constructor",
+    "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "constructor",
+    "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "constructor",
+    "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?, logger: ILogger<ProcesadorMensajeCorreo>): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "method",
+    "signature": "FromException(error: Exception): EmailProviderFailureDiagnostic"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "method",
+    "signature": "TypeCode(error: Exception): string"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "constructor",
+    "signature": ".ctor(Stage: string, ExceptionType: string, CauseType: string, HttpStatus: Nullable<int>, SocketCode: string?, TransportCode: string?, RequestId: string?): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "constructor",
+    "signature": ".ctor(original: EmailProviderFailureDiagnostic): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "EqualityContract: Type; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "Stage: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "ExceptionType: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "CauseType: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "HttpStatus: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "SocketCode: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "TransportCode: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+    "kind": "property",
+    "signature": "RequestId: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+    "kind": "method",
+    "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailQueueOptions"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "method",
+    "signature": "IsValid(): bool"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "LogicalQueueName: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "QueueName: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "DeadLetterQueueName: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "MaxRetries: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "RetryDelaySeconds: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "PrefetchCount: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "MaxConcurrentCalls: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "BrokerPrefetchCount: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "MaxProcessingAttempts: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "HandlerTimeoutSeconds: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "MaxAutoLockRenewalSeconds: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "ShutdownTimeoutSeconds: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "EffectiveMaxDeliveries: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "EffectiveMaxProcessingAttempts: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "EffectiveMaxConcurrentCalls: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "EffectivePrefetchCount: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "RecoveryIntervalSeconds: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "RecoveryStaleAfterSeconds: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "RecoveryPageSize: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "UseAzureServiceBus: bool; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "ConnectionString: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailQueueOptions.cs",
+    "kind": "property",
+    "signature": "FullyQualifiedNamespace: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+    "kind": "method",
+    "signature": "ExecuteAsync(stoppingToken: CancellationToken): Task"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailDispatchWorkerHostedService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+    "kind": "constructor",
+    "signature": ".ctor(scopeFactory: IServiceScopeFactory, logger: ILogger<EmailDispatchWorkerHostedService>): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+    "kind": "method",
+    "signature": "RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+    "kind": "constructor",
+    "signature": ".ctor(repository: IRepositorioCorreo, queue: IServicioColaCorreo, options: IOptions<EmailQueueOptions>, logger: ILogger<EmailOutboxRecoveryService>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+    "kind": "method",
+    "signature": "ExecuteAsync(ct: CancellationToken): Task"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryWorker",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+    "kind": "constructor",
+    "signature": ".ctor(scopeFactory: IServiceScopeFactory, options: IOptions<EmailQueueOptions>, logger: ILogger<EmailOutboxRecoveryWorker>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "method",
+    "signature": "CheckHealthAsync(context: HealthCheckContext, ct: CancellationToken = default): Task<HealthCheckResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerHealthCheck",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "constructor",
+    "signature": ".ctor(repository: IRepositorioCorreo, options: IOptions<EmailQueueOptions>, dispatch: IOptions<EmailDispatchOptions>, status: EmailWorkerStatus): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerStatus",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Queue.EmailWorkerStatus"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerStatus",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "method",
+    "signature": "SetRunning(value: bool): void"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerStatus",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Queue.EmailWorkerStatus",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+    "kind": "property",
+    "signature": "IsRunning: bool; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.IEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.IEmailProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.IEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "method",
+    "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.IEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "ProviderCode: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.EmailProviderResult"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(Success: bool, ProviderMessageId: string? = default, ErrorCode: string? = default, ErrorMessage: string? = default): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(original: EmailProviderResult): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "EqualityContract: Type; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "Success: bool; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "ProviderMessageId: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "ErrorCode: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "ErrorMessage: string?; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResult",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "property",
+    "signature": "PermanentFailure: bool; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.IEmailProviderResolver"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/IEmailProvider.cs",
+    "kind": "method",
+    "signature": "Resolve(providerCode: string): IEmailProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "method",
+    "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "method",
+    "signature": "SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "method",
+    "signature": "EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "method",
+    "signature": "CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+    "kind": "property",
+    "signature": "ProviderCode: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.CertimailEmailProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "method",
+    "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.CertimailEmailProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "property",
+    "signature": "ProviderCode: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResolver",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.EmailProviderResolver"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResolver",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "method",
+    "signature": "Resolve(providerCode: string): IEmailProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.EmailProviderResolver",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/CertimailEmailProvider.cs",
+    "kind": "constructor",
+    "signature": ".ctor(providers: IEnumerable<IEmailProvider>): No aplica"
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "type",
+    "signature": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1"
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "IdEmailOutbox: long; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "MessageId: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "CorrelationId: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "CodigoProceso: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "EntidadNegocio: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "IdEntidadNegocio: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "NumeroRadicado: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "ReferenciaFuncional: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "ProveedorEnvio: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "TipoEnvio: string; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "RequiereCertificado: int; "
+  },
+  {
+    "owner": "MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1",
+    "repo": "MiApp.DTOs",
+    "file": "DTOs/Email/Queue/EmailQueueMessageV1.cs",
+    "kind": "property",
+    "signature": "CreatedAtUtc: DateTime; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "type",
+    "signature": "MiApp.Models.Models.Email.RaEmailOutbox"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CantidadAdjuntos: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "HashManifiestoAdjuntos: string?; MaxLength(64)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "IdEmailOutbox: int; Key()"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "IdEmailProceso: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CodigoProceso: string?; MaxLength(80)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "EntidadNegocio: string?; MaxLength(100)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "IdEntidadNegocio: string?; MaxLength(100)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "NumeroRadicado: string?; MaxLength(80)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ReferenciaFuncional: string?; MaxLength(150)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "MessageId: string; Required(), MaxLength(80)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CorrelationId: string; Required(), MaxLength(120)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "IdempotencyKey: string?; MaxLength(180)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ProveedorEnvio: string; Required(), MaxLength(50)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "TipoEnvio: string; Required(), MaxLength(50)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "RequiereCertificado: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "FromEmail: string; Required(), MaxLength(255)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "FromName: string?; MaxLength(255)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ToEmails: string; Required()"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CcEmails: string?; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "BccEmails: string?; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "Subject: string; Required(), MaxLength(500)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "HtmlBody: string?; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "TextBody: string?; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "EstadoEnvio: string; Required(), MaxLength(50)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "Intento: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ProviderMessageId: string?; MaxLength(150)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "QueuedAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "LastAttemptAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "SentAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "DeliveredAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "FailedAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ErrorCode: string?; MaxLength(120)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "ErrorMessage: string?; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "IdEmailOutboxOrigen: Nullable<int>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "MessageIdOrigen: string?; MaxLength(80)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "TipoOperacion: string; Required(), MaxLength(30)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "Estado: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CreatedAt: DateTime; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "UpdatedAt: Nullable<DateTime>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutbox",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutbox.cs",
+    "kind": "property",
+    "signature": "CreatedBy: string?; MaxLength(50)"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "type",
+    "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarDespachoAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarEnvioAtomicoAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEnvioPorIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerProcesoAsync(codigoProceso: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProceso?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerProveedorAsync(codigoProveedor: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailProveedor?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerTipoEnvioAsync(codigoTipoEnvio: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailTipoEnvio?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEstadoCatalogoAsync(codigoEstado: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailEstadoCatalogo?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ExisteIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerIdempotenciaAsync(idempotencyKey: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailIdempotencia?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarIdempotenciaAsync(entity: RaEmailIdempotencia, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarEstadoAsync(entity: RaEmailEstado, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ActualizarEstadoOutboxAsync(entity: RaEmailOutbox, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarDlqAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerDlqPorIdAsync(idEmailDlq: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailDlq?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ListarDlqPendientesAsync(codigoProceso: string?, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "MarcarDlqReprocesadoAsync(entity: RaEmailDlq, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "RegistrarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<int>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ActualizarEvidenciaCertificadaAsync(entity: RaEmailEvidenciaCertificada, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorIdAsync(idEmailOutbox: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<RaEmailOutbox?>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ActualizarEstadoOutboxCondicionalAsync(entity: RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPendientePublicacionAsync(pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorCorrelationIdAsync(correlationId: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerOutboxPorReferenciaFuncionalAsync(referenciaFuncional: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailOutbox>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEstadosPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEstadosPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEstadosPorEntidadAsync(codigoProceso: string, entidadNegocio: string, idEntidadNegocio: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEstado>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEvidenciasPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerEvidenciasPorMessageIdAsync(messageId: string, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailEvidenciaCertificada>>>"
+  },
+  {
+    "owner": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+    "repo": "MiApp.Repository",
+    "file": "Repositorio/Email/IRepositorioCorreo.cs",
+    "kind": "method",
+    "signature": "ObtenerDlqPorRadicadoAsync(numeroRadicado: string, page: int, pageSize: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<List<RaEmailDlq>>>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "PrepareAsync(request: EmailAttachmentSourceRequest, context: EmailAttachmentContext, ct: CancellationToken): Task<string>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "DescribeAsync(reference: string, context: EmailAttachmentContext, ct: CancellationToken): Task<PreparedEmailAttachment>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "ReadVerifiedAsync(metadata: RaEmailOutboxAdjunto, ct: CancellationToken): Task<EmailAttachmentContent>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "Resolve(reference: string, extension: string): string"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "EnsureEnabled(): void"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "method",
+    "signature": "ValidateContext(context: EmailAttachmentContext): void"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.FileEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+    "kind": "constructor",
+    "signature": ".ctor(settings: IOptions<EmailAttachmentOptions>, source: IEmailAttachmentSource, scanner: IEmailAttachmentScanner): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "method",
+    "signature": "PrepareAsync(request: EmailAttachmentSourceRequest, context: EmailAttachmentContext, ct: CancellationToken): Task<string>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "method",
+    "signature": "DescribeAsync(reference: string, context: EmailAttachmentContext, ct: CancellationToken): Task<PreparedEmailAttachment>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "method",
+    "signature": "ReadVerifiedAsync(metadata: RaEmailOutboxAdjunto, ct: CancellationToken): Task<EmailAttachmentContent>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.IEmailAttachmentProvider",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "method",
+    "signature": "SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "constructor",
+    "signature": ".ctor(FileName: string, ContentType: string, Bytes: Byte[]): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "constructor",
+    "signature": ".ctor(original: EmailAttachmentContent): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "property",
+    "signature": "EqualityContract: Type; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "property",
+    "signature": "FileName: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "property",
+    "signature": "ContentType: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentContent",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentContracts.cs",
+    "kind": "property",
+    "signature": "Bytes: Byte[]; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "method",
+    "signature": "IsValid(): bool"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "Enabled: bool; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "StorageRoot: string; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "MaxAttachments: int; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "MaxFileBytes: long; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "MaxEncodedMessageBytes: long; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/EmailAttachmentOptions.cs",
+    "kind": "property",
+    "signature": "AllowedContentTypes: string[]; "
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+    "kind": "type",
+    "signature": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+    "kind": "method",
+    "signature": "IsSafeAsync(content: Stream, contentType: string, ct: CancellationToken): Task<bool>"
+  },
+  {
+    "owner": "MiApp.Services.Service.Email.Attachments.ClamAvEmailAttachmentScanner",
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+    "kind": "constructor",
+    "signature": ".ctor(settings: IOptions<EmailAttachmentScannerOptions>, attachmentSettings: IOptions<EmailAttachmentOptions>): No aplica"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "type",
+    "signature": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "constructor",
+    "signature": ".ctor(): No aplica"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "IdEmailOutboxAdjunto: long; Key()"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "IdEmailOutbox: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "ReferenciaArchivo: string; Required(), MaxLength(1024)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "NombreArchivo: string; Required(), MaxLength(255)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "TipoContenido: string; Required(), MaxLength(255)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "TamanoBytes: long; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "HashSha256: string; Required(), StringLength(64)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "Orden: int; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "RolAdjunto: string; Required(), MaxLength(20)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "NombreGabineteOrigen: string?; MaxLength(10)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "IdDocumentoOrigen: Nullable<long>; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "VersionOrigen: string?; MaxLength(100)"
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "CreatedAt: DateTime; "
+  },
+  {
+    "owner": "MiApp.Models.Models.Email.RaEmailOutboxAdjunto",
+    "repo": "MiApp.Models",
+    "file": "Models/Email/RaEmailOutboxAdjunto.cs",
+    "kind": "property",
+    "signature": "CreatedBy: string; Required(), MaxLength(50)"
+  }
+]

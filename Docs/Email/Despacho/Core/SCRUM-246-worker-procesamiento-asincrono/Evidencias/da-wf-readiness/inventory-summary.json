@@ -1,0 +1,196 @@
+{
+  "configuredDispatchAlias": "DA",
+  "databases": [
+    {
+      "alias": "DA",
+      "database": "docuarchi",
+      "serverVersion": "5.1.37-community",
+      "connectionVerified": true,
+      "emailTables": [
+        {
+          "TABLE_NAME": "ra_email_configuracion_empresa",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_dlq",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_estado",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_estado_catalogo",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_evidencia_certificada",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_idempotencia",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_outbox",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_outbox_adjunto",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_proceso",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_proveedor",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_tipo_envio",
+          "ENGINE": "InnoDB"
+        },
+        {
+          "TABLE_NAME": "ra_email_webhook_evento",
+          "ENGINE": "InnoDB"
+        }
+      ],
+      "emailRowCounts": {
+        "ra_email_configuracion_empresa": 1,
+        "ra_email_dlq": 0,
+        "ra_email_estado": 4,
+        "ra_email_estado_catalogo": 10,
+        "ra_email_evidencia_certificada": 0,
+        "ra_email_idempotencia": 4,
+        "ra_email_outbox": 4,
+        "ra_email_outbox_adjunto": 0,
+        "ra_email_proceso": 8,
+        "ra_email_proveedor": 2,
+        "ra_email_tipo_envio": 2,
+        "ra_email_webhook_evento": 0
+      },
+      "baseTableCount": 490,
+      "outboxStates": [
+        {
+          "estado_envio": "EN_COLA",
+          "row_count": 3
+        },
+        {
+          "estado_envio": "PUBLICADO",
+          "row_count": 1
+        }
+      ],
+      "providers": [
+        {
+          "codigo": "AZURE_ACS",
+          "estado": 1
+        },
+        {
+          "codigo": "CERTIMAIL",
+          "estado": 1
+        }
+      ],
+      "sendTypes": [
+        {
+          "codigo": "CERTIFICADO",
+          "estado": 1
+        },
+        {
+          "codigo": "NORMAL",
+          "estado": 1
+        }
+      ],
+      "processes": [
+        {
+          "codigo": "ALERTA_VENCIMIENTO",
+          "proveedor_envio_defecto": "AZURE_ACS",
+          "tipo_envio_defecto": "NORMAL",
+          "estado": 1
+        },
+        {
+          "codigo": "ENVIO_DOCUMENTO_OFICIAL",
+          "proveedor_envio_defecto": "CERTIMAIL",
+          "tipo_envio_defecto": "CERTIFICADO",
+          "estado": 1
+        },
+        {
+          "codigo": "LOGIN_OTP",
+          "proveedor_envio_defecto": "AZURE_ACS",
+          "tipo_envio_defecto": "NORMAL",
+          "estado": 1
+        },
+        {
+          "codigo": "NOTIFICACION_TAREA_WORKFLOW",
+          "proveedor_envio_defecto": "AZURE_ACS",
+          "tipo_envio_defecto": "NORMAL",
+          "estado": 1
+        },
+        {
+          "codigo": "RADICACION_ENTRADA",
+          "proveedor_envio_defecto": "AZURE_ACS",
+          "tipo_envio_defecto": "NORMAL",
+          "estado": 1
+        },
+        {
+          "codigo": "RADICACION_SALIDA",
+          "proveedor_envio_defecto": "CERTIMAIL",
+          "tipo_envio_defecto": "CERTIFICADO",
+          "estado": 1
+        },
+        {
+          "codigo": "RECUPERACION_CLAVE",
+          "proveedor_envio_defecto": "AZURE_ACS",
+          "tipo_envio_defecto": "NORMAL",
+          "estado": 1
+        },
+        {
+          "codigo": "RESPUESTA_CORRESPONDENCIA",
+          "proveedor_envio_defecto": "CERTIMAIL",
+          "tipo_envio_defecto": "CERTIFICADO",
+          "estado": 1
+        }
+      ],
+      "senderConfiguration": [
+        {
+          "id_empresa": 2,
+          "estado": 1,
+          "row_count": 1,
+          "empty_sender_count": 0
+        }
+      ],
+      "sendersMatchingPreviouslyVerifiedAcsSender": 0,
+      "moduleAliases": [
+        {
+          "defaultDbAlias": "DA",
+          "module_count": 4
+        },
+        {
+          "defaultDbAlias": "WF",
+          "module_count": 1
+        },
+        {
+          "defaultDbAlias": "WFR",
+          "module_count": 1
+        }
+      ],
+      "companyCount": 1,
+      "nonEmailSchemaSha256": "06a485f9bfecc20f66236189eb86b9652fe3f43b920ccd51d1d13990267385c4",
+      "nonEmailSchemaPreserved": true
+    },
+    {
+      "alias": "WF",
+      "database": "workflowtconta",
+      "serverVersion": "5.1.37-community",
+      "connectionVerified": true,
+      "emailTables": [],
+      "emailRowCounts": {},
+      "baseTableCount": 63,
+      "nonEmailSchemaSha256": "ccf8f5e141a73352225ede64a7587e9a7a932124c409fea91fe474ec03b5e28b",
+      "nonEmailSchemaPreserved": true
+    }
+  ],
+  "emailsSent": 0,
+  "wfReadyForEmail": false,
+  "daFullyActivated": false
+}

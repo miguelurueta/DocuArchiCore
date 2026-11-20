@@ -1,0 +1,114 @@
+{
+    "mode":  "read_only",
+    "configurationFilesRead":  1,
+    "databaseEngine":  "mysql",
+    "connectionAliases":  [
+                              "MySqlConnection_email_local"
+                          ],
+    "attachmentsEnabled":  false,
+    "storageConfigured":  true,
+    "storageExists":  true,
+    "storageOutsideKnownTemporaryUploadAndWebRoots":  true,
+    "sharedStorageAndBackupVerified":  false,
+    "scannerProvider":  "ClamD",
+    "scannerConfigurationValid":  true,
+    "scannerActualScanVerified":  false,
+    "brokerEnabled":  false,
+    "brokerCredentialsPresent":  true,
+    "azureEmailCredentialsPresent":  true,
+    "allConsumersUpdatedVerified":  false,
+    "businessSourceAdaptersVerified":  false,
+    "retentionDays":  null,
+    "automaticCleanupEnabled":  false,
+    "readyToActivate":  false,
+    "databaseAliasChecked":  "email_local",
+    "mysqlVersion":  "8.0.45",
+    "mysqlCheckConstraintsSupported":  true,
+    "emailSchemaColumns":  [
+                               {
+                                   "Table":  "ra_email_outbox",
+                                   "Column":  "id_email_outbox",
+                                   "Type":  "int unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox",
+                                   "Column":  "cantidad_adjuntos",
+                                   "Type":  "int unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox",
+                                   "Column":  "hash_manifiesto_adjuntos",
+                                   "Type":  "char(64)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "id_email_outbox_adjunto",
+                                   "Type":  "bigint unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "id_email_outbox",
+                                   "Type":  "int unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "referencia_archivo",
+                                   "Type":  "varchar(1024)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "nombre_archivo",
+                                   "Type":  "varchar(255)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "tipo_contenido",
+                                   "Type":  "varchar(255)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "tamano_bytes",
+                                   "Type":  "bigint unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "hash_sha256",
+                                   "Type":  "char(64)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "orden",
+                                   "Type":  "int unsigned"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "rol_adjunto",
+                                   "Type":  "varchar(20)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "nombre_gabinete_origen",
+                                   "Type":  "varchar(10)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "id_documento_origen",
+                                   "Type":  "bigint"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "version_origen",
+                                   "Type":  "varchar(100)"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "created_at",
+                                   "Type":  "timestamp"
+                               },
+                               {
+                                   "Table":  "ra_email_outbox_adjunto",
+                                   "Column":  "created_by",
+                                   "Type":  "varchar(50)"
+                               }
+                           ]
+}

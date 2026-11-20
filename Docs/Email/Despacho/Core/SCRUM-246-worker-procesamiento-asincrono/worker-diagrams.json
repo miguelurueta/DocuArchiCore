@@ -1,0 +1,112 @@
+[
+  {
+    "file": "01-Casos-De-Uso.md",
+    "references": [
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+        "signature": "ConsumirAsync(ct: CancellationToken): Task",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.IEmailProvider",
+        "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+        "signature": "RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>",
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "file": "02-Secuencia.md",
+    "references": [
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.IEmailProvider",
+        "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>",
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "file": "03-Estados.md",
+    "references": [
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+        "signature": "RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>",
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "file": "04-Clases.md",
+    "references": [
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+        "signature": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+        "kind": "type"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+        "signature": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
+        "kind": "type"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "signature": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "kind": "type"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.IEmailProvider",
+        "signature": "MiApp.Services.Service.Email.IEmailProvider",
+        "kind": "type"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.IEmailProviderResolver",
+        "signature": "MiApp.Services.Service.Email.IEmailProviderResolver",
+        "kind": "type"
+      }
+    ]
+  },
+  {
+    "file": "05-Flujo-Tecnico.txt",
+    "references": [
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
+        "signature": "ConsumirAsync(ct: CancellationToken): Task",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+        "signature": "ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.IEmailProvider",
+        "signature": "SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>",
+        "kind": "method"
+      },
+      {
+        "owner": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
+        "signature": "RecuperarAsync(defaultDbAlias: string, ct: CancellationToken): Task<int>",
+        "kind": "method"
+      }
+    ]
+  }
+]

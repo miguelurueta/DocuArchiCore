@@ -62,6 +62,8 @@ public sealed class IdempotenciaMySqlTests
         }).Build();
         RepositorioCorreo Repository() => new(new DapperCrudEngine(new DbConnectionFactoryImpl(config, "email")),
             NullLogger<RepositorioCorreo>.Instance);
+        await EmailAttachmentMySqlAssertions.VerifyAsync(connection, Repository());
+        await Scrum246MySqlAssertions.VerifyAsync(Repository);
         var inactive = await Repository().ExisteIdempotenciaAsync(" inactive-key ", "email");
         Assert.True(inactive.success);
         Assert.True(inactive.data);

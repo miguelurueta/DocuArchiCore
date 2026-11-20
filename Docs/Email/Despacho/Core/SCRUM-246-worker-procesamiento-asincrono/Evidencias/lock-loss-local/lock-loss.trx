@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="90e07dcf-f34e-4c73-b17c-c72b1e3ae51a" name="Melissa Urueta@MELISSAURUETA 2026-11-13 15:23:10" runUser="MelissaUrueta\Melissa Urueta" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-13T15:23:10.1080937-05:00" queuing="2026-11-13T15:23:10.1080944-05:00" start="2026-11-13T15:23:06.5349910-05:00" finish="2026-11-13T15:23:10.1272109-05:00" />
+  <TestSettings name="default" id="bbf7785f-c869-4198-ba80-f549c9059ae5">
+    <Deployment runDeploymentRoot="Melissa_Urueta_MELISSAURUETA_2026-11-13_15_23_10" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="75b60aa7-0322-488c-b6c0-5f9fc0456422" testId="feb86b91-4d02-e8a5-bea7-f5fb3e77dcf2" testName="Scrum246WorkerHardeningTests.ShutdownUsesBoundedIndependentTokenAndClearsHealth" computerName="MELISSAURUETA" duration="00:00:00.6159257" startTime="2026-11-13T15:23:09.8989556-05:00" endTime="2026-11-13T15:23:09.8989832-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75b60aa7-0322-488c-b6c0-5f9fc0456422" />
+    <UnitTestResult executionId="0d36f6d3-ccc6-41ce-8d35-df56f08fe38e" testId="b2c687b7-4352-023f-650d-7510420d1e8a" testName="EmailUncertainOutcomeTests.ProviderExceptionIsQuarantinedAndRedeliveryDoesNotSendAgain" computerName="MELISSAURUETA" duration="00:00:00.0132736" startTime="2026-11-13T15:23:09.9733557-05:00" endTime="2026-11-13T15:23:09.9733558-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d36f6d3-ccc6-41ce-8d35-df56f08fe38e" />
+    <UnitTestResult executionId="682bdeed-efe4-4ddc-a772-6a6f1267b730" testId="099d11ed-2828-b1d2-212e-fe13494c8d30" testName="EmailUncertainOutcomeTests.TotalDatabaseFailureAfterProviderAcceptanceDoesNotLeadToAutomaticResendOnRecovery" computerName="MELISSAURUETA" duration="00:00:00.0019862" startTime="2026-11-13T15:23:09.9806525-05:00" endTime="2026-11-13T15:23:09.9806527-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="682bdeed-efe4-4ddc-a772-6a6f1267b730" />
+    <UnitTestResult executionId="8becb6e0-1986-477d-9777-9a826983c6d9" testId="a2861942-0782-84b1-2f9b-a46258f629be" testName="Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: False)" computerName="MELISSAURUETA" duration="00:00:00.0117432" startTime="2026-11-13T15:23:09.9742481-05:00" endTime="2026-11-13T15:23:09.9742482-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8becb6e0-1986-477d-9777-9a826983c6d9" />
+    <UnitTestResult executionId="49d92112-57ff-4a4b-913d-edb6e2065197" testId="e4a9ad9f-d7a5-b2ec-502f-a055fa493a3a" testName="EmailUncertainOutcomeTests.ProviderCancellationLeavesAClaimThatIsQuarantinedInsteadOfAutomaticallyResent" computerName="MELISSAURUETA" duration="00:00:00.6840611" startTime="2026-11-13T15:23:09.9598278-05:00" endTime="2026-11-13T15:23:09.9598280-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49d92112-57ff-4a4b-913d-edb6e2065197" />
+    <UnitTestResult executionId="3b5331a8-59a9-40fe-a6f8-170c0fdb003e" testId="fa9d309b-c934-29e0-63fb-c57e6ad9f4d0" testName="Scrum246WorkerHardeningTests.CancellationDisposesScopeAndDoesNotSettle" computerName="MELISSAURUETA" duration="00:00:00.0550968" startTime="2026-11-13T15:23:09.9557362-05:00" endTime="2026-11-13T15:23:09.9557376-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b5331a8-59a9-40fe-a6f8-170c0fdb003e" />
+    <UnitTestResult executionId="a315fd7e-fe0f-4c4a-8529-4fb42ec53cd1" testId="193ec76c-841d-6aef-c3c0-92e8bed6f849" testName="Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: True)" computerName="MELISSAURUETA" duration="00:00:00.6836189" startTime="2026-11-13T15:23:09.9624980-05:00" endTime="2026-11-13T15:23:09.9624980-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a315fd7e-fe0f-4c4a-8529-4fb42ec53cd1" />
+    <UnitTestResult executionId="e192a8ef-1a27-42e0-ae06-72c9ba867f91" testId="110ed134-cc9d-3701-0991-2758c6756634" testName="EmailUncertainOutcomeTests.AcceptedEmailWithFailedSentStateIsNotAcknowledgedOrSentAgain" computerName="MELISSAURUETA" duration="00:00:00.0052002" startTime="2026-11-13T15:23:09.9786012-05:00" endTime="2026-11-13T15:23:09.9786013-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e192a8ef-1a27-42e0-ae06-72c9ba867f91" />
+    <UnitTestResult executionId="85ec391c-d9a6-4b71-802d-51a4e61226d7" testId="9e1ddfad-c2a9-fdd5-87eb-09bec24a15e4" testName="EmailUncertainOutcomeTests.ExpiredReservationDuringSlowProviderCallMustNotRepublishInFlightEmail" computerName="MELISSAURUETA" duration="00:00:00.0046103" startTime="2026-11-13T15:23:09.9860279-05:00" endTime="2026-11-13T15:23:09.9860280-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85ec391c-d9a6-4b71-802d-51a4e61226d7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Scrum246WorkerHardeningTests.CancellationDisposesScopeAndDoesNotSettle" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="fa9d309b-c934-29e0-63fb-c57e6ad9f4d0">
+      <Execution id="3b5331a8-59a9-40fe-a6f8-170c0fdb003e" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Scrum246WorkerHardeningTests" name="CancellationDisposesScopeAndDoesNotSettle" />
+    </UnitTest>
+    <UnitTest name="EmailUncertainOutcomeTests.ProviderExceptionIsQuarantinedAndRedeliveryDoesNotSendAgain" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="b2c687b7-4352-023f-650d-7510420d1e8a">
+      <Execution id="0d36f6d3-ccc6-41ce-8d35-df56f08fe38e" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailUncertainOutcomeTests" name="ProviderExceptionIsQuarantinedAndRedeliveryDoesNotSendAgain" />
+    </UnitTest>
+    <UnitTest name="EmailUncertainOutcomeTests.ProviderCancellationLeavesAClaimThatIsQuarantinedInsteadOfAutomaticallyResent" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="e4a9ad9f-d7a5-b2ec-502f-a055fa493a3a">
+      <Execution id="49d92112-57ff-4a4b-913d-edb6e2065197" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailUncertainOutcomeTests" name="ProviderCancellationLeavesAClaimThatIsQuarantinedInsteadOfAutomaticallyResent" />
+    </UnitTest>
+    <UnitTest name="Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: False)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="a2861942-0782-84b1-2f9b-a46258f629be">
+      <Execution id="8becb6e0-1986-477d-9777-9a826983c6d9" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Scrum246LockLossTests" name="LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends" />
+    </UnitTest>
+    <UnitTest name="EmailUncertainOutcomeTests.ExpiredReservationDuringSlowProviderCallMustNotRepublishInFlightEmail" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="9e1ddfad-c2a9-fdd5-87eb-09bec24a15e4">
+      <Execution id="85ec391c-d9a6-4b71-802d-51a4e61226d7" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailUncertainOutcomeTests" name="ExpiredReservationDuringSlowProviderCallMustNotRepublishInFlightEmail" />
+    </UnitTest>
+    <UnitTest name="EmailUncertainOutcomeTests.AcceptedEmailWithFailedSentStateIsNotAcknowledgedOrSentAgain" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="110ed134-cc9d-3701-0991-2758c6756634">
+      <Execution id="e192a8ef-1a27-42e0-ae06-72c9ba867f91" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailUncertainOutcomeTests" name="AcceptedEmailWithFailedSentStateIsNotAcknowledgedOrSentAgain" />
+    </UnitTest>
+    <UnitTest name="Scrum246WorkerHardeningTests.ShutdownUsesBoundedIndependentTokenAndClearsHealth" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="feb86b91-4d02-e8a5-bea7-f5fb3e77dcf2">
+      <Execution id="75b60aa7-0322-488c-b6c0-5f9fc0456422" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Scrum246WorkerHardeningTests" name="ShutdownUsesBoundedIndependentTokenAndClearsHealth" />
+    </UnitTest>
+    <UnitTest name="Scrum246LockLossTests.LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends(accepted: True)" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="193ec76c-841d-6aef-c3c0-92e8bed6f849">
+      <Execution id="a315fd7e-fe0f-4c4a-8529-4fb42ec53cd1" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Scrum246LockLossTests" name="LostSettlementLockPreservesDurableOutcomeAndRedeliveryNeverResends" />
+    </UnitTest>
+    <UnitTest name="EmailUncertainOutcomeTests.TotalDatabaseFailureAfterProviderAcceptanceDoesNotLeadToAutomaticResendOnRecovery" storage="c:\imagenesda\gestordocumental\docuarchicore\tests\emailrepository.tests\bin\debug\net10.0\emailrepository.tests.dll" id="099d11ed-2828-b1d2-212e-fe13494c8d30">
+      <Execution id="682bdeed-efe4-4ddc-a772-6a6f1267b730" />
+      <TestMethod codeBase="C:\imagenesda\GestorDocumental\DocuArchiCore\tests\EmailRepository.Tests\bin\Debug\net10.0\EmailRepository.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EmailUncertainOutcomeTests" name="TotalDatabaseFailureAfterProviderAcceptanceDoesNotLeadToAutomaticResendOnRecovery" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="feb86b91-4d02-e8a5-bea7-f5fb3e77dcf2" executionId="75b60aa7-0322-488c-b6c0-5f9fc0456422" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2c687b7-4352-023f-650d-7510420d1e8a" executionId="0d36f6d3-ccc6-41ce-8d35-df56f08fe38e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="099d11ed-2828-b1d2-212e-fe13494c8d30" executionId="682bdeed-efe4-4ddc-a772-6a6f1267b730" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2861942-0782-84b1-2f9b-a46258f629be" executionId="8becb6e0-1986-477d-9777-9a826983c6d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4a9ad9f-d7a5-b2ec-502f-a055fa493a3a" executionId="49d92112-57ff-4a4b-913d-edb6e2065197" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa9d309b-c934-29e0-63fb-c57e6ad9f4d0" executionId="3b5331a8-59a9-40fe-a6f8-170c0fdb003e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="193ec76c-841d-6aef-c3c0-92e8bed6f849" executionId="a315fd7e-fe0f-4c4a-8529-4fb42ec53cd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="110ed134-cc9d-3701-0991-2758c6756634" executionId="e192a8ef-1a27-42e0-ae06-72c9ba867f91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e1ddfad-c2a9-fdd5-87eb-09bec24a15e4" executionId="85ec391c-d9a6-4b71-802d-51a4e61226d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados sin formato de lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos los resultados cargados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.51]   Discovering: EmailRepository.Tests&#xD;
+[xUnit.net 00:00:01.65]   Discovered:  EmailRepository.Tests&#xD;
+[xUnit.net 00:00:01.66]   Starting:    EmailRepository.Tests&#xD;
+[xUnit.net 00:00:02.42]   Finished:    EmailRepository.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

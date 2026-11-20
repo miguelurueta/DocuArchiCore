@@ -376,5 +376,17 @@
     "file": "Service/Email/EmailFailureDiagnostics.cs",
     "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
     "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+    "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+    "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
+  },
+  {
+    "repo": "MiApp.Services",
+    "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+    "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+    "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
   }
 ]

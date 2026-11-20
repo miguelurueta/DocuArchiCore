@@ -1,0 +1,25 @@
+"""Render the reviewed inventory after EMAIL_DOCS_EXPORT. Does not certify behavior or modify application code."""
+from pathlib import Path
+import json,collections,re
+root=Path(__file__).resolve().parents[2];docs=root/'Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono'
+inv=json.loads((root/'.tmp/email-source-inventory.json').read_text(encoding='utf-8-sig'));(docs/'email-source-inventory.json').write_bytes((json.dumps(inv,ensure_ascii=False,indent=2)+'\n').encode())
+symbols=inv['symbols']
+def sym(owner,name=None,nparams=None):
+ rows=[s for s in symbols if s['owner'].endswith('.'+owner) and (s['kind'] in ['class','interface'] if name is None else s['name']==name) and (nparams is None or s['parameters'].count(': ')==nparams)]
+ unique={r['identity']:r for r in rows};assert len(unique)==1,(owner,name,len(unique));return next(iter(unique.values()))
+def write(file,text): (docs/file).write_bytes((text.strip()+'\n').encode())
+def esc(s):return s.replace('|','&#124;').replace('\n',' ')
+counts=collections.Counter(s['kind'] for s in symbols)
+lines=['# Inventario completo del módulo Email revisado','',f"Se analizaron {len(inv['sources'])} archivos y {len(symbols)} declaraciones. Alcance, límites y convenciones: [43-Revision-Arquitectura-Email.md](43-Revision-Arquitectura-Email.md). Fuente estructural: `email-source-inventory.json`; comprobación semántica Roslyn en cada ejecución de pruebas. Tipos totalmente cualificados distinguen espacios de nombres y sobrecargas. Los métodos privados y funciones locales se incluyen; lambdas, accesores automáticos y miembros sintetizados sin declaración no se cuentan como APIs adicionales.",'','`required` y `[Required]` se reflejan por separado en la columna de validaciones. Nulabilidad no equivale por sí sola a validación HTTP. Los valores por defecto de parámetros se representan como `= default` (opcionalidad); no se publican valores de configuración ni credenciales.','', '## Endpoints','', '| Verbo HTTP | Ruta completa | Repositorio y archivo | Clase y método | Autorización | Entrada | Salida |','|---|---|---|---|---|---|---|', '| POST | `/api/correo/enviar` | DocuArchi.Api: `Controllers/Email/Despacho/ControladorCorreo.cs` | `ControladorCorreo.EnviarAsync` | `[Authorize]`; claims `defaulalias` y `emp` validados; `usuarioid`/`uid` para adjuntos | `SolicitudEnvioCorreoDto?`, JSON; CancellationToken de la petición | `Task<ActionResult<AppResponses<RespuestaEnvioCorreoDto>>>`; 200/400/401/403/409/500/503 declarados; autenticación/model binding pueden responder antes de entrar al método |','', 'No hay otros endpoints Email en `Controllers/Email`. No se encontraron endpoints de preparación/upload, webhook, consulta de evidencia o reproceso de DLQ en ese directorio. Los DTOs y repositorios correspondientes no equivalen a endpoints implementados.','', '## Declaraciones y relaciones','', '| Tipo | Ruta del archivo | Clase o interfaz | Nombre exacto | Parámetros y tipos | Retorno | Descripción | Relaciones o dependencias |','|---|---|---|---|---|---|---|---|']
+for s in symbols:
+ desc=s['description']
+ if desc=='Declaración implementada; consultar el archivo fuente.':
+  desc={'property':'Propiedad declarada del contrato/modelo; restricciones en la tabla de propiedades.','field':'Campo de implementación; no constituye un endpoint.','constructor':'Construcción e inyección de dependencias declaradas.','interface':'Contrato; implementaciones verificadas en relaciones y código.','function':'Función local; su identidad incluye el método contenedor.','method':'Operación declarada; flujo funcional en 04-Funciones.md.','class':'Tipo declarado; disponibilidad no implica activación operativa.'}.get(s['kind'],desc)
+ relations='; '.join(s['dependencies']) or 'No aplica'
+ lines.append('| '+' | '.join(map(esc,[s['kind'],s['repo']+': '+s['file'],s['owner'],s['name'],s['parameters'],s['returns'],desc+' Identidad: `'+s['identity']+'`',relations]))+' |')
+lines+=['','## Propiedades: DTOs, modelos, opciones y resultados','', '| Repositorio y ruta | Clase o DTO | Propiedad | Tipo y nulabilidad | Obligatoriedad declarada | Validaciones y mapeo declarados |','|---|---|---|---|---|---|']
+for s in symbols:
+ if s['kind']=='property':lines.append('| '+' | '.join(map(esc,[s['repo']+': '+s['file'],s['owner'],s['name'],s['returns'],'required o Required' if s['required'] else 'Sin required/Required; ver nulabilidad y reglas de negocio','; '.join(s['attributes']) or 'No aplica; puede haber validación de negocio']))+' |')
+lines+=['','Las reglas de negocio adicionales de la solicitud (límites configurables, formato de correo, listas, alias, remitente y adjuntos) se detallan en 05-Contratos-Api.md. Las anotaciones se extraen del símbolo compilado por Roslyn; no se supone que todas se ejecuten en todas las rutas.','', '## Archivos examinados','', '| Repositorio | Ruta relativa |','|---|---|']
+lines += ['| '+s['repo']+' | '+s['file']+' |' for s in inv['sources']]
+write('07-Inventario-Email-Completo.md','\n'.join(lines))

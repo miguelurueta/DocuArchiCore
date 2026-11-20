@@ -148,7 +148,12 @@ function validarSimbolos(input, actual) {
   for (const file of required) afirmar(contract.diagrams.some(x => x.file === file), `DOC_DIAGRAM_REQUIRED: ${file}: falta en contrato aunque se haya eliminado archivo y entrada`);
   for (const item of contract.diagrams) {
     resolverRuta(docs, item.file);
-    afirmar(['sequence', 'class', 'flowchart'].includes(item.kind), `DOC_DIAGRAM_FORMAT: ${item.file}: formato no soportado; declarar Mermaid sequence/class/flowchart`);
+    afirmar(['sequence', 'class', 'flowchart', 'text'].includes(item.kind), `DOC_DIAGRAM_FORMAT: ${item.file}: formato no soportado; declarar Mermaid sequence/class/flowchart o text con referencias explicitas`);
+    if (item.kind === 'text') {
+      afirmar(Array.isArray(item.textSymbols) && item.textSymbols.length, `DOC_TEXT_SYMBOLS: ${item.file}: faltan referencias estructurales explicitas`);
+      for (const id of item.textSymbols) afirmar(found.has(id), `DOC_TEXT_SYMBOL: ${item.file}: ${id}: simbolo inexistente`);
+      afirmar(Array.isArray(item.textMarkers) && item.textMarkers.length, `DOC_TEXT_MARKERS: ${item.file}: faltan marcadores requeridos`);
+    }
     afirmar(Array.isArray(item.nodes) && item.nodes.length, `DOC_DIAGRAM_NODES: ${item.file}: faltan nodos explícitos`);
     unico(item.nodes, 'id', item.file);
     for (const node of item.nodes) {
@@ -162,7 +167,7 @@ function validarSimbolos(input, actual) {
   for (const relation of contract.relations ?? []) {
     const from = actual.find(x => x.kind === 'type' && (x.type === relation.from || x.id === relation.from));
     const to = actual.find(x => x.kind === 'type' && (x.type === relation.to || x.id === relation.to));
-    afirmar(from && to && (relation.kind === 'implements' ? from.interfaces.includes(to.type) : relation.kind === 'base' ? from.baseType === to.type : relation.kind === 'constructor' && from.dependencies.includes(to.type)),
+    afirmar(from && to && (relation.kind === 'implements' ? from.interfaces.includes(to.type) : relation.kind === 'base' ? from.baseType === to.type : relation.kind === 'constructor' && from.dependencies.some(dependency => dependency === to.type || dependency === to.type + '?')),
       `DOC_RELATION: ${relation.from} -> ${relation.to}: ${relation.kind} sin respaldo semántico`);
   }
   return contract;

@@ -1,0 +1,44 @@
+{
+  "runId": 43987157185,
+  "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43987157185",
+  "runAttempt": 3,
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "Detect immutable validation plan",
+      "status": "completed",
+      "conclusion": "failure",
+      "stepCount": 0
+    },
+    {
+      "name": "CI flow summary",
+      "status": "completed",
+      "conclusion": "failure",
+      "stepCount": 0
+    },
+    {
+      "name": "Validate immutable unit",
+      "status": "completed",
+      "conclusion": "skipped",
+      "stepCount": 0
+    },
+    {
+      "name": "Validate submitted documentation without heavy build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "stepCount": 0
+    },
+    {
+      "name": "Immutable validation gate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "stepCount": 0
+    }
+  ],
+  "failureMessages": [
+    "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+  ],
+  "checkedAtUtc": "2026-11-18T22:07:19.119921+00:00"
+}

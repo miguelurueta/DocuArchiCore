@@ -1,0 +1,263 @@
+{
+  "issueKey": "SCRUM-246",
+  "implementationPublication": "merged",
+  "recordedAtUtc": "2026-11-18T23:38:04.3356034Z",
+  "repositories": [
+    {
+      "name": "DocuArchi.Api",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchi.Api/pull/263",
+        "number": 263,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "02cce8433e41915e0649b8ffe5260bfa1005a4d0",
+        "mergedAtUtc": "2026-11-18T23:24:59Z"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413469785",
+        "conclusion": "success",
+        "dependencySha": "MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+        "lastCheckedAtUtc": "2026-11-18T23:24:57.1737941Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "name": "DocuArchiCore",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/756",
+        "number": 756,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "13aca46fa0d5fe26eacf6a37b13bd73c4677d28f",
+        "mergedAtUtc": "2026-11-18T23:34:24Z"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "44420585657",
+        "conclusion": "success",
+        "dependencySha": "DocuArchi.Api=02cce8433e41915e0649b8ffe5260bfa1005a4d0;MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f;MiApp.Services=e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+        "lastCheckedAtUtc": "2026-11-18T23:29:54.8188184Z",
+        "errorCode": "",
+        "nextAction": "",
+        "automaticPushRevalidation": {
+          "runId": 44420585657,
+          "headSha": "40a4c15c485934a18cf55cf7aff2d91be4be8a56",
+          "createdAtUtc": "2026-11-18T23:25:12Z",
+          "dependencyMerges": [
+            {
+              "name": "DocuArchi.Api",
+              "merge": {
+                "sha": "02cce8433e41915e0649b8ffe5260bfa1005a4d0",
+                "mergedAtUtc": "2026-11-18T23:24:59.7040023Z"
+              }
+            },
+            {
+              "name": "MiApp.DTOs",
+              "merge": {
+                "sha": "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+                "mergedAtUtc": "2026-11-18T23:04:44Z"
+              }
+            },
+            {
+              "name": "MiApp.Services",
+              "merge": {
+                "sha": "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+                "mergedAtUtc": "2026-11-18T23:20:22Z"
+              }
+            },
+            {
+              "name": "MiApp.Repository",
+              "merge": {
+                "sha": "2fddae54bc57599fb1bd140330d825df548f201f",
+                "mergedAtUtc": "2026-11-18T23:12:36Z"
+              }
+            },
+            {
+              "name": "MiApp.Models",
+              "merge": {
+                "sha": "67bd181880fcd6bb373d590d72907d28a9a38bac",
+                "mergedAtUtc": "2026-11-18T23:04:47Z"
+              }
+            }
+          ],
+          "rerunAttemptRejectedWhilePreviousRunActive": true
+        }
+      }
+    },
+    {
+      "name": "MiApp.DTOs",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.DTOs/pull/205",
+        "number": 205,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+        "mergedAtUtc": "2026-11-18T23:04:44Z"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "43977695910",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-18T23:04:42.0579240Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "name": "MiApp.Services",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Services/pull/337",
+        "number": 337,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "e6f77d4972b8c23120ca8988b0f555ae7adf505b",
+        "mergedAtUtc": "2026-11-18T23:20:22Z"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413455930",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac;MiApp.Repository=2fddae54bc57599fb1bd140330d825df548f201f",
+        "lastCheckedAtUtc": "2026-11-18T23:20:20.5498498Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "name": "MiApp.Repository",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/227",
+        "number": 227,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "2fddae54bc57599fb1bd140330d825df548f201f",
+        "mergedAtUtc": "2026-11-18T23:12:36Z"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413441077",
+        "conclusion": "success",
+        "dependencySha": "MiApp.DTOs=410c232fc4b94e7b28655554e220a6aa59cdd91d;MiApp.Models=67bd181880fcd6bb373d590d72907d28a9a38bac",
+        "lastCheckedAtUtc": "2026-11-18T23:12:34.2666582Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    },
+    {
+      "name": "MiApp.Models",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Models/pull/144",
+        "number": 144,
+        "state": "merged"
+      },
+      "merge": {
+        "sha": "67bd181880fcd6bb373d590d72907d28a9a38bac",
+        "mergedAtUtc": "2026-11-18T23:04:47Z"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "44413338500",
+        "conclusion": "success",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "2026-11-18T23:04:45.4637471Z",
+        "errorCode": "",
+        "nextAction": ""
+      }
+    }
+  ],
+  "localRegression": {
+    "externalSkipped": 2,
+    "failed": 0,
+    "passed": 284
+  },
+  "remoteDocumentation": {
+    "nodePassed": 37,
+    "failed": 0,
+    "compiledPassed": 28
+  },
+  "releaseSolutionBuildErrors": 0,
+  "swaggerValidated": true,
+  "originalDiagramsPreserved": 9,
+  "retention": "RetainAllDuringTests; no automatic deletion",
+  "deferred": [
+    "Authorized business document adapters",
+    "Definitive attachment retention policy",
+    "Official Certimail integration"
+  ],
+  "archiveAndJira": "Pending remote archive verification",
+  "attestation": {
+    "schemaVersion": 2,
+    "origin": "remote",
+    "validationUnitId": "sha256:8ce25908325b78b86166e1f5415343acde6f571e032a893ec495807c8b468c34",
+    "functionalSha": "771bf7884d629f8c3e40b4934857151e2cb4c603",
+    "manifestDigest": "sha256:db5b53bf76704db450fbf7bbc77892538dfe3f214e03694fc69613ff851bb017",
+    "profiles": [
+      "backend",
+      "docs"
+    ],
+    "requiredChecks": [
+      "backend-build",
+      "docs-structure"
+    ],
+    "checkResults": [
+      {
+        "name": "backend-build",
+        "conclusion": "success",
+        "applicable": true
+      },
+      {
+        "name": "docs-structure",
+        "conclusion": "success",
+        "applicable": true
+      }
+    ],
+    "runId": "44417578908",
+    "conclusion": "success",
+    "snapshotHeadSha": "6149907fd8fef6c656a2a1baa6748a13ef48d244",
+    "materializedHeads": [
+      {
+        "repo": "DocuArchiCore",
+        "sha": "771bf7884d629f8c3e40b4934857151e2cb4c603"
+      },
+      {
+        "repo": "DocuArchi.Api",
+        "sha": "a10254fe6803cae33267521bbd661b9359fcbe0b"
+      },
+      {
+        "repo": "DocuArchiCore.Abstractions",
+        "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "sha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8"
+      },
+      {
+        "repo": "MiApp.Models",
+        "sha": "673f1303713e4e5af1d7863bd018ae65d64b4110"
+      },
+      {
+        "repo": "MiApp.Repository",
+        "sha": "363fa02822a0175834afcb2ffc904e9adc51cf26"
+      },
+      {
+        "repo": "MiApp.Services",
+        "sha": "2eb60193d7578c28ddceb8c57148ca3154d9744c"
+      }
+    ],
+    "commands": [
+      "opsxj:ci:validate",
+      "workspace:reconstruct when backend profile applies",
+      "profile checks selected by validation plan"
+    ]
+  },
+  "currentArchiveValidationPlan": "archive-validation-plan.json",
+  "historicalValidationPlan": "validation-plan.json is preserved byte-for-byte from the original active change so archive detection keeps its rename; it is historical evidence, not the current plan."
+}

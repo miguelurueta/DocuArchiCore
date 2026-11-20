@@ -97,7 +97,6 @@ classDiagram
     code_ProcesadorMensajeCorreo --> code_IEmailProviderResolver
     code_EmailOutboxRecoveryService --> code_IRepositorioCorreo
     code_EmailOutboxRecoveryService --> code_IServicioColaCorreo
-    code_AzureServiceBusEmailConsumer --> code_IProcesadorMensajeCorreo
     code_ServicioCorreo --> code_IRepositorioCorreo
     code_RepositorioCorreoHealthCheck --> code_IRepositorioCorreo
     code_QueueHealthCheck --> code_IMessageBus

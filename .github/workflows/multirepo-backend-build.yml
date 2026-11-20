@@ -109,7 +109,7 @@ jobs:
             manifest_path="$(find openspec/changes/archive -path '*/build-manifest.json' -print | sort | tail -n 1 || true)"
           fi
           documentation_changed=false
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]] || grep -Eq '^(Docs/Email/Despacho/Core/SCRUM-24[245]-|Tools/documentation-tests/|tests/EmailRepository.Tests/|.github/workflows/(multirepo-backend-build|reusable-multirepo-backend-build)\.yml)' "$changed_files_path"; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]] || grep -Eq '^(Docs/Email/Despacho/Core/SCRUM-24[2456]-|Tools/documentation-tests/|tests/EmailRepository.Tests/|.github/workflows/(multirepo-backend-build|reusable-multirepo-backend-build)\.yml)' "$changed_files_path"; then
             documentation_changed=true
           fi
           printf 'documentation_changed=%s\n' "$documentation_changed" >> "$GITHUB_OUTPUT"
@@ -263,7 +263,7 @@ jobs:
       MULTIREPO_READ_TOKEN: ${{ secrets.MULTIREPO_READ_TOKEN }}
 
   documentation-contracts:
-    name: Validate submitted documentation without heavy build
+    name: Validate submitted Email diagrams and semantic source references
     needs: detect-plan
     if: needs.detect-plan.outputs.documentation_changed == 'true' && needs.detect-plan.outputs.requires_heavy_validation != 'true'
     runs-on: windows-latest

@@ -379,6 +379,18 @@
       "file": "Service/Email/EmailFailureDiagnostics.cs",
       "type": "MiApp.Services.Service.Email.EmailFailureDiagnostics",
       "review": "ERR-01..08: causa interna JsonIgnore y proyeccion allowlist, sin mensajes de proveedor en respuesta/logs."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
+    },
+    {
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "review": "Referencia actualizada por SCRUM-247; validacion local previa al SDK."
     }
   ],
   "symbols": [
@@ -693,6 +705,16 @@
       "structuralIdentity": "MiApp.Services.Service.Email.ServicioDespachoCorreo::Failure`1(System.String,System.String,System.String,System.String,System.Exception,System.Object[]):MiApp.DTOs.DTOs.Utilidades.AppResponses`1<!!0>"
     },
     {
+      "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|.ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/ServicioDespachoCorreo.cs",
+      "type": "MiApp.Services.Service.Email.ServicioDespachoCorreo",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator?, attachmentStore: IEmailAttachmentStore?, attachmentContext: IEmailAttachmentContextAccessor?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.ServicioDespachoCorreo::.ctor`0(MiApp.Repository.Repositorio.Email.IRepositorioCorreo,MiApp.Services.Service.Email.Queue.IServicioColaCorreo,MiApp.Services.Service.Email.IIdempotencyKeyFactory,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailDispatchOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.ServicioDespachoCorreo>,MiApp.Services.Service.Email.IEmailRecipientExistenceValidator,MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore,MiApp.Services.Service.Email.Attachments.IEmailAttachmentContextAccessor,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions>):constructor"
+    },
+    {
       "id": "MiApp.Services.Service.Email.ServicioDespachoCorreo|.ctor(repositorio: IRepositorioCorreo, cola: IServicioColaCorreo, idempotencyFactory: IIdempotencyKeyFactory, options: IOptions<EmailDispatchOptions>, logger: ILogger<ServicioDespachoCorreo>, recipientExistenceValidator: IEmailRecipientExistenceValidator? = default): No aplica",
       "repo": "MiApp.Services",
       "file": "Service/Email/ServicioDespachoCorreo.cs",
@@ -851,6 +873,16 @@
       "name": "DefaultDbAlias",
       "signature": "DefaultDbAlias: string; ",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::DefaultDbAlias:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailDispatchOptions|AcceptedSourceDbAliases",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/EmailDispatchOptions.cs",
+      "type": "MiApp.Services.Service.Email.EmailDispatchOptions",
+      "kind": "property",
+      "name": "AcceptedSourceDbAliases",
+      "signature": "AcceptedSourceDbAliases: HashSet<string>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailDispatchOptions::AcceptedSourceDbAliases:System.Collections.Generic.HashSet`1<System.String>"
     },
     {
       "id": "MiApp.Services.Service.Email.EmailDispatchOptions|FromEmail",
@@ -1281,6 +1313,26 @@
       "name": "IRepositorioCorreo",
       "signature": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
       "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/IRepositorioCorreo.cs",
+      "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+      "kind": "method",
+      "name": "ObtenerAdjuntosAsync",
+      "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "structuralIdentity": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo::ObtenerAdjuntosAsync`0(System.Int32,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Collections.Generic.List`1<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>>>"
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/IRepositorioCorreo.cs",
+      "type": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo",
+      "kind": "method",
+      "name": "RegistrarDespachoConAdjuntosAtomicoAsync",
+      "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "structuralIdentity": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo::RegistrarDespachoConAdjuntosAtomicoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.Collections.Generic.IReadOnlyList`1<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Int32>>"
     },
     {
       "id": "MiApp.Repository.Repositorio.Email.IRepositorioCorreo|ObtenerRemitentesEmpresaAsync(idEmpresa: int, fromEmail: string?, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailConfiguracionEmpresa>>>",
@@ -2223,6 +2275,36 @@
       "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::RegistrarDespachoAtomicoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Int32>>"
     },
     {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "RegistrarDespachoConAdjuntosAtomicoAsync",
+      "signature": "RegistrarDespachoConAdjuntosAtomicoAsync(outbox: RaEmailOutbox, reservation: RaEmailIdempotencia, initialState: RaEmailEstado, attachments: IReadOnlyList<RaEmailOutboxAdjunto>, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<int>>",
+      "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::RegistrarDespachoConAdjuntosAtomicoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,MiApp.Models.Models.Email.RaEmailIdempotencia,MiApp.Models.Models.Email.RaEmailEstado,System.Collections.Generic.IReadOnlyList`1<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Int32>>"
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "ObtenerAdjuntosAsync",
+      "signature": "ObtenerAdjuntosAsync(idEmailOutbox: int, defaultDbAlias: string, ct: CancellationToken = default): Task<AppResponses<List<RaEmailOutboxAdjunto>>>",
+      "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::ObtenerAdjuntosAsync`0(System.Int32,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.DTOs.DTOs.Utilidades.AppResponses`1<System.Collections.Generic.List`1<MiApp.Models.Models.Email.RaEmailOutboxAdjunto>>>"
+    },
+    {
+      "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?>",
+      "repo": "MiApp.Repository",
+      "file": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+      "type": "MiApp.Repository.Repositorio.Email.RepositorioCorreo",
+      "kind": "method",
+      "name": "AttachmentValues",
+      "signature": "AttachmentValues(a: RaEmailOutboxAdjunto): Dictionary<string, Object?>",
+      "structuralIdentity": "MiApp.Repository.Repositorio.Email.RepositorioCorreo::AttachmentValues`0(MiApp.Models.Models.Email.RaEmailOutboxAdjunto):System.Collections.Generic.Dictionary`2<System.String,System.Object>"
+    },
+    {
       "id": "MiApp.Repository.Repositorio.Email.RepositorioCorreo|ActualizarEstadoOutboxCondicionalAsync(entity: RaEmailOutbox, estadoEsperado: string, intentoEsperado: int, defaultDbAlias: string, cancellationToken: CancellationToken = default): Task<AppResponses<bool>>",
       "repo": "MiApp.Repository",
       "file": "Repositorio/Email/RepositorioCorreo.OutboxRecovery.cs",
@@ -2301,6 +2383,16 @@
       "name": ".ctor",
       "signature": ".ctor(): No aplica",
       "structuralIdentity": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto::.ctor`0():constructor"
+    },
+    {
+      "id": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto|Adjuntos",
+      "repo": "MiApp.DTOs",
+      "file": "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs",
+      "type": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto",
+      "kind": "property",
+      "name": "Adjuntos",
+      "signature": "Adjuntos: IReadOnlyList<string>; ",
+      "structuralIdentity": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto::Adjuntos:System.Collections.Generic.IReadOnlyList`1<System.String>"
     },
     {
       "id": "MiApp.DTOs.DTOs.Email.Core.SolicitudEnvioCorreoDto|CodigoProceso",
@@ -2821,6 +2913,26 @@
       "name": ".ctor",
       "signature": ".ctor(): No aplica",
       "structuralIdentity": "MiApp.Models.Models.Email.RaEmailOutbox::.ctor`0():constructor"
+    },
+    {
+      "id": "MiApp.Models.Models.Email.RaEmailOutbox|CantidadAdjuntos",
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailOutbox.cs",
+      "type": "MiApp.Models.Models.Email.RaEmailOutbox",
+      "kind": "property",
+      "name": "CantidadAdjuntos",
+      "signature": "CantidadAdjuntos: int; ",
+      "structuralIdentity": "MiApp.Models.Models.Email.RaEmailOutbox::CantidadAdjuntos:System.Int32"
+    },
+    {
+      "id": "MiApp.Models.Models.Email.RaEmailOutbox|HashManifiestoAdjuntos",
+      "repo": "MiApp.Models",
+      "file": "Models/Email/RaEmailOutbox.cs",
+      "type": "MiApp.Models.Models.Email.RaEmailOutbox",
+      "kind": "property",
+      "name": "HashManifiestoAdjuntos",
+      "signature": "HashManifiestoAdjuntos: string?; MaxLength(64)",
+      "structuralIdentity": "MiApp.Models.Models.Email.RaEmailOutbox::HashManifiestoAdjuntos:System.String"
     },
     {
       "id": "MiApp.Models.Models.Email.RaEmailOutbox|IdEmailOutbox",
@@ -4813,14 +4925,14 @@
       "structuralIdentity": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer::DisposeAsync`0():System.Threading.Tasks.ValueTask"
     },
     {
-      "id": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer|.ctor(options: IOptions<EmailQueueOptions>, handler: IProcesadorMensajeCorreo, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica",
+      "id": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer|.ctor(options: IOptions<EmailQueueOptions>, scopeFactory: IServiceScopeFactory, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>, clientOverride: ServiceBusClient? = default, status: EmailWorkerStatus? = default): No aplica",
       "repo": "MiApp.Services",
       "file": "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
       "type": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
       "kind": "constructor",
       "name": ".ctor",
-      "signature": ".ctor(options: IOptions<EmailQueueOptions>, handler: IProcesadorMensajeCorreo, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>): No aplica",
-      "structuralIdentity": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Queue.EmailQueueOptions>,MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer>,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailDispatchOptions>):constructor"
+      "signature": ".ctor(options: IOptions<EmailQueueOptions>, scopeFactory: IServiceScopeFactory, logger: ILogger<AzureServiceBusEmailConsumer>, dispatchOptions: IOptions<EmailDispatchOptions>, clientOverride: ServiceBusClient? = default, status: EmailWorkerStatus? = default): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Queue.EmailQueueOptions>,Microsoft.Extensions.DependencyInjection.IServiceScopeFactory,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer>,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailDispatchOptions>,Azure.Messaging.ServiceBus.ServiceBusClient,MiApp.Services.Service.Email.Queue.EmailWorkerStatus):constructor"
     },
     {
       "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
@@ -4833,6 +4945,16 @@
       "structuralIdentity": null
     },
     {
+      "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo|RecordProviderFailure(error: Exception, outboxId: int): EmailProviderFailureDiagnostic",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "type": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+      "kind": "method",
+      "name": "RecordProviderFailure",
+      "signature": "RecordProviderFailure(error: Exception, outboxId: int): EmailProviderFailureDiagnostic",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo::RecordProviderFailure`0(System.Exception,System.Int32):MiApp.Services.Service.Email.Queue.EmailProviderFailureDiagnostic"
+    },
+    {
       "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo|ProcesarAsync(mensaje: EmailQueueMessageV1, entrega: int, alias: string, ct: CancellationToken): Task<ResultadoMensajeCorreo>",
       "repo": "MiApp.Services",
       "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
@@ -4843,6 +4965,16 @@
       "structuralIdentity": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo::ProcesarAsync`0(MiApp.DTOs.DTOs.Email.Queue.EmailQueueMessageV1,System.Int32,System.String,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.Queue.ResultadoMensajeCorreo>"
     },
     {
+      "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo|.ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "type": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo::.ctor`0(MiApp.Repository.Repositorio.Email.IRepositorioCorreo,MiApp.Services.Service.Email.IEmailProviderResolver,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Queue.EmailQueueOptions>,MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions>):constructor"
+    },
+    {
       "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo|.ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>): No aplica",
       "repo": "MiApp.Services",
       "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
@@ -4851,6 +4983,16 @@
       "name": ".ctor",
       "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>): No aplica",
       "structuralIdentity": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo::.ctor`0(MiApp.Repository.Repositorio.Email.IRepositorioCorreo,MiApp.Services.Service.Email.IEmailProviderResolver,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Queue.EmailQueueOptions>):constructor"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo|.ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?, logger: ILogger<ProcesadorMensajeCorreo>): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+      "type": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(repository: IRepositorioCorreo, providers: IEmailProviderResolver, options: IOptions<EmailQueueOptions>, attachmentStore: IEmailAttachmentStore?, attachmentOptions: IOptions<EmailAttachmentOptions>?, logger: ILogger<ProcesadorMensajeCorreo>): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo::.ctor`0(MiApp.Repository.Repositorio.Email.IRepositorioCorreo,MiApp.Services.Service.Email.IEmailProviderResolver,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Queue.EmailQueueOptions>,MiApp.Services.Service.Email.Attachments.IEmailAttachmentStore,Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.Queue.ProcesadorMensajeCorreo>):constructor"
     },
     {
       "id": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
@@ -5183,6 +5325,106 @@
       "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::PrefetchCount:System.Int32"
     },
     {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|MaxConcurrentCalls",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "MaxConcurrentCalls",
+      "signature": "MaxConcurrentCalls: Nullable<int>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::MaxConcurrentCalls:System.Nullable`1<System.Int32>"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|BrokerPrefetchCount",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "BrokerPrefetchCount",
+      "signature": "BrokerPrefetchCount: Nullable<int>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::BrokerPrefetchCount:System.Nullable`1<System.Int32>"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|MaxProcessingAttempts",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "MaxProcessingAttempts",
+      "signature": "MaxProcessingAttempts: Nullable<int>; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::MaxProcessingAttempts:System.Nullable`1<System.Int32>"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|HandlerTimeoutSeconds",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "HandlerTimeoutSeconds",
+      "signature": "HandlerTimeoutSeconds: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::HandlerTimeoutSeconds:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|MaxAutoLockRenewalSeconds",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "MaxAutoLockRenewalSeconds",
+      "signature": "MaxAutoLockRenewalSeconds: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::MaxAutoLockRenewalSeconds:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|ShutdownTimeoutSeconds",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "ShutdownTimeoutSeconds",
+      "signature": "ShutdownTimeoutSeconds: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::ShutdownTimeoutSeconds:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|EffectiveMaxDeliveries",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "EffectiveMaxDeliveries",
+      "signature": "EffectiveMaxDeliveries: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::EffectiveMaxDeliveries:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|EffectiveMaxProcessingAttempts",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "EffectiveMaxProcessingAttempts",
+      "signature": "EffectiveMaxProcessingAttempts: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::EffectiveMaxProcessingAttempts:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|EffectiveMaxConcurrentCalls",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "EffectiveMaxConcurrentCalls",
+      "signature": "EffectiveMaxConcurrentCalls: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::EffectiveMaxConcurrentCalls:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|EffectivePrefetchCount",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Queue/EmailQueueOptions.cs",
+      "type": "MiApp.Services.Service.Email.Queue.EmailQueueOptions",
+      "kind": "property",
+      "name": "EffectivePrefetchCount",
+      "signature": "EffectivePrefetchCount: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.Queue.EmailQueueOptions::EffectivePrefetchCount:System.Int32"
+    },
+    {
       "id": "MiApp.Services.Service.Email.Queue.EmailQueueOptions|RecoveryIntervalSeconds",
       "repo": "MiApp.Services",
       "file": "Service/Email/Queue/EmailQueueOptions.cs",
@@ -5383,6 +5625,16 @@
       "structuralIdentity": "MiApp.Services.Service.Email.EmailProviderResult::ErrorMessage:System.String"
     },
     {
+      "id": "MiApp.Services.Service.Email.EmailProviderResult|PermanentFailure",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/IEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailProviderResult",
+      "kind": "property",
+      "name": "PermanentFailure",
+      "signature": "PermanentFailure: bool; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailProviderResult::PermanentFailure:System.Boolean"
+    },
+    {
       "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
@@ -5403,34 +5655,34 @@
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::SendAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
     },
     {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CreateClient(options: EmailAcsOptions): EmailClient",
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "CreateClient",
-      "signature": "CreateClient(options: EmailAcsOptions): EmailClient",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::CreateClient`0(MiApp.Services.Service.Email.EmailAcsOptions):Azure.Communication.Email.EmailClient"
+      "name": "SendWithAttachmentsAsync",
+      "signature": "SendWithAttachmentsAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::SendWithAttachmentsAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
     },
     {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|IsAddress(value: string?, maximumLength: int): bool",
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "IsAddress",
-      "signature": "IsAddress(value: string?, maximumLength: int): bool",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::IsAddress`0(System.String,System.Int32):System.Boolean"
+      "name": "EnviarCorreoPreparadoAsync",
+      "signature": "EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::EnviarCorreoPreparadoAsync`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,System.Threading.CancellationToken):System.Threading.Tasks.Task`1<MiApp.Services.Service.Email.EmailProviderResult>"
     },
     {
-      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
       "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
       "kind": "method",
-      "name": "TryParseRecipients",
-      "signature": "TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
-      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::TryParseRecipients`0(System.String,System.Collections.Generic.List`1<Azure.Communication.Email.EmailAddress>&):System.Boolean"
+      "name": "CrearClienteSinReintentos",
+      "signature": "CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::CrearClienteSinReintentos`0(MiApp.Services.Service.Email.EmailAcsOptions):Azure.Communication.Email.EmailClient"
     },
     {
       "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|.ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default): No aplica",
@@ -5443,6 +5695,16 @@
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailAcsOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>,Azure.Communication.Email.EmailClient):constructor"
     },
     {
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|.ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(options: IOptions<EmailAcsOptions>, logger: ILogger<AzureCommunicationServicesEmailProvider>, client: EmailClient? = default, mapper: IAzureCommunicationEmailMapper? = default): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::.ctor`0(Microsoft.Extensions.Options.IOptions`1<MiApp.Services.Service.Email.EmailAcsOptions>,Microsoft.Extensions.Logging.ILogger`1<MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider>,Azure.Communication.Email.EmailClient,MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper):constructor"
+    },
+    {
       "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|ProviderCode",
       "repo": "MiApp.Services",
       "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
@@ -5451,6 +5713,16 @@
       "name": "ProviderCode",
       "signature": "ProviderCode: string; ",
       "structuralIdentity": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider::ProviderCode:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): EmailProviderResult",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider",
+      "kind": "function",
+      "name": "RechazarAntesDelEnvio",
+      "signature": "EnviarCorreoPreparadoAsync.RechazarAntesDelEnvio(code: string): EmailProviderResult",
+      "structuralIdentity": null
     },
     {
       "id": "MiApp.Services.Service.Email.EmailAcsOptions",
@@ -5471,6 +5743,16 @@
       "name": "IsValid",
       "signature": "IsValid(): bool",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::IsValid`0():System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|ValidarLimitesLocales(): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "method",
+      "name": "ValidarLimitesLocales",
+      "signature": "ValidarLimitesLocales(): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::ValidarLimitesLocales`0():System.Boolean"
     },
     {
       "id": "MiApp.Services.Service.Email.EmailAcsOptions|.ctor(): No aplica",
@@ -5521,6 +5803,36 @@
       "name": "AccessKey",
       "signature": "AccessKey: string?; ",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::AccessKey:System.String"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|TimeoutSeconds",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "TimeoutSeconds",
+      "signature": "TimeoutSeconds: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::TimeoutSeconds:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|MaxBodyLength",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "MaxBodyLength",
+      "signature": "MaxBodyLength: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::MaxBodyLength:System.Int32"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.EmailAcsOptions|MaxSubjectLength",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+      "type": "MiApp.Services.Service.Email.EmailAcsOptions",
+      "kind": "property",
+      "name": "MaxSubjectLength",
+      "signature": "MaxSubjectLength: int; ",
+      "structuralIdentity": "MiApp.Services.Service.Email.EmailAcsOptions::MaxSubjectLength:System.Int32"
     },
     {
       "id": "MiApp.Services.Service.Email.CertimailEmailProvider",
@@ -6451,6 +6763,86 @@
       "name": "Classify",
       "signature": "Classify(cause: Exception?): ValueTuple<string?, string>",
       "structuralIdentity": "MiApp.Services.Service.Email.EmailFailureDiagnostics::Classify`0(System.Exception):System.ValueTuple`2<System.String,System.String>"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "type",
+      "name": "AzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::IntentarPrepararMensaje`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage&,System.String&):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|ValidarIdentificador(value: string?, maximumLength: int): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarIdentificador",
+      "signature": "ValidarIdentificador(value: string?, maximumLength: int): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::ValidarIdentificador`0(System.String,System.Int32):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|ValidarDireccion(value: string?, maximumLength: int): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "ValidarDireccion",
+      "signature": "ValidarDireccion(value: string?, maximumLength: int): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::ValidarDireccion`0(System.String,System.Int32):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarLeerDestinatarios(json: string?, out addresses: List<EmailAddress>): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarLeerDestinatarios",
+      "signature": "IntentarLeerDestinatarios(json: string?, out addresses: List<EmailAddress>): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::IntentarLeerDestinatarios`0(System.String,System.Collections.Generic.List`1<Azure.Communication.Email.EmailAddress>&):System.Boolean"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|.ctor(): No aplica",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper",
+      "kind": "constructor",
+      "name": ".ctor",
+      "signature": ".ctor(): No aplica",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper::.ctor`0():constructor"
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "type",
+      "name": "IAzureCommunicationEmailMapper",
+      "signature": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "structuralIdentity": null
+    },
+    {
+      "id": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "repo": "MiApp.Services",
+      "file": "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+      "type": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper",
+      "kind": "method",
+      "name": "IntentarPrepararMensaje",
+      "signature": "IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+      "structuralIdentity": "MiApp.Services.Service.Email.Providers.Azure.IAzureCommunicationEmailMapper::IntentarPrepararMensaje`0(MiApp.Models.Models.Email.RaEmailOutbox,System.Collections.Generic.IReadOnlyList`1<MiApp.Services.Service.Email.Attachments.EmailAttachmentContent>,MiApp.Services.Service.Email.EmailAcsOptions,Azure.Communication.Email.EmailMessage&,System.String&):System.Boolean"
     }
   ],
   "diagrams": [
@@ -7340,11 +7732,6 @@
           "kind": "constructor"
         },
         {
-          "from": "code_AzureServiceBusEmailConsumer",
-          "to": "code_IProcesadorMensajeCorreo",
-          "kind": "constructor"
-        },
-        {
           "from": "code_ServicioCorreo",
           "to": "code_IRepositorioCorreo",
           "kind": "constructor"
@@ -7556,6 +7943,12 @@
           "id": "external_ACS",
           "label": "Azure Communication Services SDK [external]",
           "category": "external"
+        },
+        {
+          "id": "code_AzureCommunicationEmailMapper",
+          "category": "code",
+          "label": "AzureCommunicationEmailMapper [code]",
+          "symbol": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper"
         }
       ],
       "calls": [
@@ -7575,24 +7968,29 @@
           "line": "code_AzureCommunicationServicesEmailProvider->>code_EmailAcsOptions: IsValid(): bool"
         },
         {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|IsAddress(value: string?, maximumLength: int): bool",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: IsAddress(value: string?, maximumLength: int): bool"
-        },
-        {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: TryParseRecipients(json: string?, out addresses: List<EmailAddress>): bool"
-        },
-        {
-          "owner": "code_AzureCommunicationServicesEmailProvider",
-          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CreateClient(options: EmailAcsOptions): EmailClient",
-          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: CreateClient(options: EmailAcsOptions): EmailClient"
-        },
-        {
           "owner": "code_CertimailEmailProvider",
           "symbol": "MiApp.Services.Service.Email.CertimailEmailProvider|SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>",
           "line": "code_ProcesadorMensajeCorreo->>code_CertimailEmailProvider: SendAsync(outbox: RaEmailOutbox, ct: CancellationToken): Task<EmailProviderResult>"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.EmailAcsOptions|ValidarLimitesLocales(): bool",
+          "owner": "code_EmailAcsOptions",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_EmailAcsOptions: ValidarLimitesLocales(): bool"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>",
+          "owner": "code_AzureCommunicationServicesEmailProvider",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: EnviarCorreoPreparadoAsync(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, ct: CancellationToken): Task<EmailProviderResult>"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.Providers.Azure.AzureCommunicationEmailMapper|IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool",
+          "owner": "code_AzureCommunicationEmailMapper",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationEmailMapper: IntentarPrepararMensaje(outbox: RaEmailOutbox, attachments: IReadOnlyList<EmailAttachmentContent>, options: EmailAcsOptions, out message: EmailMessage, out errorCode: string): bool"
+        },
+        {
+          "symbol": "MiApp.Services.Service.Email.AzureCommunicationServicesEmailProvider|CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient",
+          "owner": "code_AzureCommunicationServicesEmailProvider",
+          "line": "code_AzureCommunicationServicesEmailProvider->>code_AzureCommunicationServicesEmailProvider: CrearClienteSinReintentos(options: EmailAcsOptions): EmailClient"
         }
       ],
       "textSymbols": []
@@ -7928,11 +8326,6 @@
     {
       "from": "MiApp.Services.Service.Email.Queue.EmailOutboxRecoveryService",
       "to": "MiApp.Services.Service.Email.Queue.IServicioColaCorreo",
-      "kind": "constructor"
-    },
-    {
-      "from": "MiApp.Services.Service.Email.Queue.AzureServiceBusEmailConsumer",
-      "to": "MiApp.Services.Service.Email.Queue.IProcesadorMensajeCorreo",
       "kind": "constructor"
     },
     {

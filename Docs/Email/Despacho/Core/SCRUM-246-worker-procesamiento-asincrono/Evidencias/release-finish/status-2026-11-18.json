@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-18",
+  "tasks": {
+    "complete": 61,
+    "total": 63,
+    "pending": [
+      "8.4",
+      "8.5"
+    ]
+  },
+  "ci": {
+    "headSha": "6d9a9d347c4badfc6e5e2ac27ffac634098ead0c",
+    "runId": 43987157185,
+    "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/43987157185",
+    "runAttempt": 2,
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Detect immutable validation plan",
+        "status": "completed",
+        "conclusion": "failure",
+        "stepCount": 0
+      },
+      {
+        "name": "CI flow summary",
+        "status": "completed",
+        "conclusion": "failure",
+        "stepCount": 0
+      },
+      {
+        "name": "Immutable validation gate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "stepCount": 0
+      },
+      {
+        "name": "Validate immutable unit",
+        "status": "completed",
+        "conclusion": "skipped",
+        "stepCount": 0
+      },
+      {
+        "name": "Validate submitted documentation without heavy build",
+        "status": "completed",
+        "conclusion": "skipped",
+        "stepCount": 0
+      }
+    ],
+    "failureMessages": [
+      "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+      "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+    ]
+  },
+  "knownCurrentCredentialsHistoryScan": {
+    "variantsChecked": 32,
+    "matches": 0,
+    "repositories": [
+      {
+        "repo": "DocuArchi.Api",
+        "blobsScanned": 751,
+        "bytesScanned": 56240660
+      },
+      {
+        "repo": "MiApp.Models",
+        "blobsScanned": 467,
+        "bytesScanned": 1198173
+      },
+      {
+        "repo": "MiApp.DTOs",
+        "blobsScanned": 358,
+        "bytesScanned": 1280846
+      },
+      {
+        "repo": "DocuArchiCore",
+        "blobsScanned": 17994,
+        "bytesScanned": 213960657
+      },
+      {
+        "repo": "MiApp.Repository",
+        "blobsScanned": 660,
+        "bytesScanned": 8475336
+      },
+      {
+        "repo": "MiApp.Services",
+        "blobsScanned": 1496,
+        "bytesScanned": 16143162
+      }
+    ],
+    "scope": "all_original_mirror_history_blobs_known_current_credentials",
+    "completedAtUtc": "2026-11-18T20:29:29.030673+00:00"
+  },
+  "historicalReview": {
+    "repositories": {
+      "DocuArchiCore": {
+        "verified_existing_git_commit_id": 93,
+        "structured_evidence_hash_or_operation_id": 93,
+        "explicit_synthetic_or_placeholder_control": 9,
+        "reviewed_synthetic_diagnostic_canary": 57,
+        "symbolic_variable_or_member_expression": 39,
+        "requires_manual_review": 40,
+        "reviewed_patch_copy_of_diagnostic_canary": 8,
+        "verified_existing_document_filename": 15,
+        "verified_powershell_function_invocation": 9,
+        "reviewed_reuse_of_diagnostic_canary": 13,
+        "reviewed_json_escaped_diagnostic_canary": 2,
+        "comparison_or_lambda_operator_capture": 1,
+        "verified_powershell_conditional_expression": 14,
+        "verified_csharp_default_value": 1,
+        "reviewed_documented_iis_placeholder": 2
+      },
+      "MiApp.Services": {
+        "reviewed_synthetic_diagnostic_canary": 1,
+        "verified_csharp_member_assignment": 1,
+        "symbolic_variable_or_member_expression": 5
+      }
+    },
+    "remainingManualReview": 40,
+    "rawValuesExported": false,
+    "scannerRulesChanged": false,
+    "publicExposureApproved": false,
+    "remoteChanged": false
+  },
+  "remoteRefsChanged": false,
+  "visibilityChanged": false,
+  "merged": false,
+  "architectureApproved": false
+}
