@@ -2,8 +2,8 @@
   "skill": "backend-architecture-review",
   "status": "passed",
   "reviewedBy": "Codex",
-  "reviewedAtUtc": "2026-11-20T03:16:56.349977+00:00",
-  "commitSha": "974f044955633f40dc9d58effd2d00739aa2e6f8",
+  "reviewedAtUtc": "2026-11-20T04:01:34.389785+00:00",
+  "commitSha": "52f544919e2ce8a0cd3b5b0b1e548f78ef07e873",
   "requiredE2E": true,
   "findings": [
     {
@@ -360,7 +360,7 @@
   "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
   "generalReview": {
     "decision": "passed_for_declared_backend_scope",
-    "coordinatorReviewedCommit": "974f044955633f40dc9d58effd2d00739aa2e6f8",
+    "coordinatorReviewedCommit": "52f544919e2ce8a0cd3b5b0b1e548f78ef07e873",
     "inspectedCode": [
       "DocuArchi.Api/Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
       "DocuArchi.Api/Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
@@ -394,8 +394,8 @@
         "sha256": "0cff3a8f70f8bae18edd36f677b695ca62d3ad4cafccd35ec843af53c3805f66"
       },
       {
-        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-bases-final.json",
-        "sha256": "004bea5e87ed9eadfaa7c8121f8435c71b82023935be1e54ade534b3645dc856"
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-manifiesto.json",
+        "sha256": "b70c7fc6cecc71db9a60bb955d4d7bceb311bfdbcb9a696ef46676453a1e6d02"
       },
       {
         "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json",
@@ -413,8 +413,8 @@
     ],
     "toolingContinuation": {
       "path": "Docs/Architecture/Core/SCRUM-495-continuidad-validacion-orquestacion/verificacion.json",
-      "sha256": "e06dff08475b7843252eee4d21994e05defa8bf2100865910c394d38689c1196",
-      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git, 18 casos de checks inmutables/fallback y regresiones de publicaci?n, archivo, revisi?n y validaci?n aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
+      "sha256": "1217616bbe696d33c8d7b1a45ea9dc2b9d68c58ddc2ac87ff1c7290e9ae30f8f",
+      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git, 18 casos de checks inmutables/fallback y regresiones de publicación, archivo, revisión y validación aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
     },
     "baselineRefresh": {
       "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/actualizacion-bases-main.json",
