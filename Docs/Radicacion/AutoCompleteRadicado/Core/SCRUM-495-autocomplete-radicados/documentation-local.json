@@ -924,7 +924,12 @@
         "Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs",
         "Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs"
       ],
-      "exclude": [],
+      "exclude": [
+        {
+          "path": "Program.cs",
+          "reason": "El diff añade únicamente la llamada top-level AddBusquedaRadicados(builder.Configuration). No crea ni modifica métodos en Program.cs; el registro modular se documenta e inventaría en BusquedaRadicadosServiceCollectionExtensions y se prueba por DI/host. Program.cs permanece en context: sus bytes se analizan y hashean como composición, sin inventariar todo el bootstrap histórico."
+        }
+      ],
       "context": [
         "Program.cs"
       ],
