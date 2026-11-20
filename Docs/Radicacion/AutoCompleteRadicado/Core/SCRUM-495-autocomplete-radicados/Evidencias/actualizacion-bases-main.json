@@ -1,0 +1,160 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-20T01:18:31.782563+00:00",
+  "status": "bases_merged_own_component_unchanged_revalidation_in_progress",
+  "failedCi": {
+    "repo": "MiApp.DTOs",
+    "pr": 206,
+    "runId": 44649062913,
+    "url": "https://github.com/miguelurueta/MiApp.DTOs/actions/runs/44649062913",
+    "cause": "CS1061: Services de main requiere SolicitudEnvioCorreoDto.Adjuntos; rama DTO estaba sobre base anterior."
+  },
+  "repositories": [
+    {
+      "repo": "MiApp.DTOs",
+      "previousBase": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "previousHead": "44f0159f6723423bf70623ed9801f6e27c9d670e",
+      "currentBase": "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+      "currentHead": "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+      "inheritedPaths": [
+        "DTOs/Email/Core/SolicitudEnvioCorreoDto.cs"
+      ],
+      "ownComponentFilesUnchanged": true,
+      "currentPrDiff": [
+        "DTOs/Radicacion/Radicados/Autocomplete/ResultadoSugerenciasRadicadosDto.cs",
+        "DTOs/Radicacion/Radicados/Autocomplete/SolicitudSugerenciasRadicadosDto.cs",
+        "DTOs/Radicacion/Radicados/Autocomplete/SugerenciaRadicadoDto.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Models",
+      "previousBase": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+      "previousHead": "0ff181c3a6360acc6619f813514fcd38803d1470",
+      "currentBase": "67bd181880fcd6bb373d590d72907d28a9a38bac",
+      "currentHead": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "inheritedPaths": [
+        "Models/Email/RaEmailOutbox.cs",
+        "Models/Email/RaEmailOutboxAdjunto.cs"
+      ],
+      "ownComponentFilesUnchanged": true,
+      "currentPrDiff": [
+        "Models/Radicacion/Radicados/Autocomplete/CriteriosBusquedaRadicados.cs",
+        "Models/Radicacion/Radicados/Autocomplete/ResultadoBusquedaRadicados.cs",
+        "Models/Radicacion/Radicados/Autocomplete/SugerenciaDocumentalRadicado.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Repository",
+      "previousBase": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+      "previousHead": "f269a239da51ebbe8afa57e8e7b7f983cf513884",
+      "currentBase": "2fddae54bc57599fb1bd140330d825df548f201f",
+      "currentHead": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "inheritedPaths": [
+        "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.Dispatch.cs",
+        "Repositorio/DataAccess/DapperCrudEngine.cs",
+        "Repositorio/Email/IRepositorioCorreo.cs",
+        "Repositorio/Email/RepositorioCorreo.Despacho.cs"
+      ],
+      "ownComponentFilesUnchanged": true,
+      "currentPrDiff": [
+        "Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs",
+        "Repositorio/Radicador/Radicados/Autocomplete/IBusquedaRadicadosRepository.cs"
+      ]
+    },
+    {
+      "repo": "MiApp.Services",
+      "previousBase": "611480a0606506c9b33188ed65490e3d095a5611",
+      "previousHead": "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338",
+      "currentBase": "70004eeb1f24926c9d9d3788bbc70f9e5258df5a",
+      "currentHead": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "inheritedPaths": [
+        "Service/Email/Attachments/ClamAvEmailAttachmentScanner.cs",
+        "Service/Email/Attachments/EmailAttachmentContracts.cs",
+        "Service/Email/Attachments/EmailAttachmentManifest.cs",
+        "Service/Email/Attachments/EmailAttachmentOptions.cs",
+        "Service/Email/Attachments/FileEmailAttachmentStore.cs",
+        "Service/Email/AzureCommunicationServicesEmailProvider.cs",
+        "Service/Email/CertimailEmailProvider.cs",
+        "Service/Email/EmailDispatchOptions.cs",
+        "Service/Email/EmailFailureDiagnostics.cs",
+        "Service/Email/IEmailProvider.cs",
+        "Service/Email/IdempotencyKeyFactory.cs",
+        "Service/Email/Providers/Azure/AzureCommunicationEmailMapper.cs",
+        "Service/Email/Providers/Azure/AzureCommunicationHealthCheck.cs",
+        "Service/Email/Queue/AzureServiceBusEmailConsumer.cs",
+        "Service/Email/Queue/EmailDispatchWorkerHostedService.cs",
+        "Service/Email/Queue/EmailOutboxRecoveryService.cs",
+        "Service/Email/Queue/EmailOutboxRecoveryWorker.cs",
+        "Service/Email/Queue/EmailProviderFailureDiagnostic.cs",
+        "Service/Email/Queue/EmailQueueOptions.cs",
+        "Service/Email/Queue/EmailWorkerHealthCheck.cs",
+        "Service/Email/Queue/EmailWorkerTelemetry.cs",
+        "Service/Email/Queue/ProcesadorMensajeCorreo.cs",
+        "Service/Email/Queue/QueueHealthCheck.cs",
+        "Service/Email/ServicioDespachoCorreo.cs"
+      ],
+      "ownComponentFilesUnchanged": true,
+      "currentPrDiff": [
+        "Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs",
+        "Service/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs",
+        "Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+        "Service/Radicacion/Radicados/Autocomplete/IBusquedaRadicadosService.cs"
+      ]
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "previousBase": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+      "previousHead": "393927cf4625c7b3fdf14ebe5910a6f89ff706c0",
+      "currentBase": "4bda047f6f59d810d1ca9d7930f66a948101721a",
+      "currentHead": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "inheritedPaths": [
+        ".gitignore",
+        "Controllers/Email/Despacho/ControladorCorreo.cs",
+        "Infrastructure/DependencyInjection/EmailConfigurationExtensions.cs",
+        "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+        "Infrastructure/DependencyInjection/HttpEmailAttachmentContextAccessor.cs",
+        "Program.cs",
+        "appsettings.Development.json",
+        "appsettings.json",
+        "web.config"
+      ],
+      "ownComponentFilesUnchanged": true,
+      "currentPrDiff": [
+        "Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
+        "Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs",
+        "Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
+        "Program.cs"
+      ]
+    }
+  ],
+  "core": {
+    "repo": "DocuArchiCore",
+    "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+    "before": "353a6b608abfebb795b394b75b3ca87ed42e01b0",
+    "head": "685df0986f99f0f558a369e961f769df56388deb",
+    "main": "2cedf94a0b819c2394247bb1662ec595e848aa85",
+    "mergeBase": "2cedf94a0b819c2394247bb1662ec595e848aa85",
+    "inheritedPaths": [],
+    "step": "merge"
+  },
+  "conflicts": 0,
+  "newEmailImplementationAuthored": false,
+  "Abstractions": "main idéntico al d3208150e16bdebeeddbbb50b018fedd77f0fd65 existente",
+  "verificationPending": [
+    "entrega completa y Swagger",
+    "35 casos reales E2E",
+    "CI remoto sobre nuevos HEAD"
+  ],
+  "verificationCompleted": {
+    "controlledTests": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+      "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+    },
+    "documentation": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-bases-actuales.json",
+      "sha256": "2eba67a998aadfdb0703b4a8d7f4c85e0df38c2a84f9b4768db1ad685a2bbb93"
+    },
+    "leg": "Verificado de nuevo, sin hallazgos; fuentes y miembros propios sin cambios."
+  }
+}

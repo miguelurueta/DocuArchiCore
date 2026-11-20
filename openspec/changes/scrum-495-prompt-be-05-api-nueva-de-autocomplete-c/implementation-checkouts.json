@@ -1,54 +1,89 @@
 {
-    "issueKey":  "SCRUM-495",
-    "recordedAtUtc":  "2026-11-18T12:34:06.7588878Z",
-    "checkouts":  [
-                      {
-                          "repo":  "MiApp.DTOs",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.DTOs",
-                          "baseSha":  "e954ae77480ea308e302566c3bd25538b05ec545",
-                          "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-                          "primaryChangesPreserved":  true,
-                          "headSha":  "44f0159f6723423bf70623ed9801f6e27c9d670e"
-                      },
-                      {
-                          "repo":  "MiApp.Models",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Models",
-                          "baseSha":  "d654f0686def2662c614d72cdbed4b17fa208bd4",
-                          "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-                          "primaryChangesPreserved":  true,
-                          "headSha":  "0ff181c3a6360acc6619f813514fcd38803d1470"
-                      },
-                      {
-                          "repo":  "MiApp.Repository",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Repository",
-                          "baseSha":  "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
-                          "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-                          "primaryChangesPreserved":  true,
-                          "headSha":  "f269a239da51ebbe8afa57e8e7b7f983cf513884"
-                      },
-                      {
-                          "repo":  "MiApp.Services",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Services",
-                          "baseSha":  "611480a0606506c9b33188ed65490e3d095a5611",
-                          "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-                          "primaryChangesPreserved":  true,
-                          "headSha":  "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338"
-                      },
-                      {
-                          "repo":  "DocuArchi.Api",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\DocuArchi.Api",
-                          "baseSha":  "eee6e0e1835ee16d7a363ba2b61223920b234d37",
-                          "branch":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
-                          "primaryChangesPreserved":  true,
-                          "headSha":  "393927cf4625c7b3fdf14ebe5910a6f89ff706c0"
-                      },
-                      {
-                          "repo":  "DocuArchiCore.Abstractions",
-                          "root":  "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\DocuArchiCore.Abstractions",
-                          "baseSha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                          "branch":  "detached_no_code_change",
-                          "primaryChangesPreserved":  true
-                      }
-                  ],
-    "policyHandoff":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Traspaso-Implementacion.md"
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-20T01:18:31.782563+00:00",
+  "checkouts": [
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.DTOs",
+      "baseSha": "410c232fc4b94e7b28655554e220a6aa59cdd91d",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "primaryChangesPreserved": true,
+      "headSha": "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+      "previousSnapshots": [
+        {
+          "baseSha": "e954ae77480ea308e302566c3bd25538b05ec545",
+          "headSha": "44f0159f6723423bf70623ed9801f6e27c9d670e"
+        }
+      ],
+      "baseRefreshReason": "Integrar main vigente: CI completo usó Services con Adjuntos y DTO de la base anterior; sin modificar archivos propios del componente."
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Models",
+      "baseSha": "67bd181880fcd6bb373d590d72907d28a9a38bac",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "primaryChangesPreserved": true,
+      "headSha": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "previousSnapshots": [
+        {
+          "baseSha": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+          "headSha": "0ff181c3a6360acc6619f813514fcd38803d1470"
+        }
+      ],
+      "baseRefreshReason": "Integrar main vigente: CI completo usó Services con Adjuntos y DTO de la base anterior; sin modificar archivos propios del componente."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Repository",
+      "baseSha": "2fddae54bc57599fb1bd140330d825df548f201f",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "primaryChangesPreserved": true,
+      "headSha": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "previousSnapshots": [
+        {
+          "baseSha": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+          "headSha": "f269a239da51ebbe8afa57e8e7b7f983cf513884"
+        }
+      ],
+      "baseRefreshReason": "Integrar main vigente: CI completo usó Services con Adjuntos y DTO de la base anterior; sin modificar archivos propios del componente."
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\MiApp.Services",
+      "baseSha": "70004eeb1f24926c9d9d3788bbc70f9e5258df5a",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "primaryChangesPreserved": true,
+      "headSha": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "previousSnapshots": [
+        {
+          "baseSha": "611480a0606506c9b33188ed65490e3d095a5611",
+          "headSha": "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338"
+        }
+      ],
+      "baseRefreshReason": "Integrar main vigente: CI completo usó Services con Adjuntos y DTO de la base anterior; sin modificar archivos propios del componente."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\DocuArchi.Api",
+      "baseSha": "4bda047f6f59d810d1ca9d7930f66a948101721a",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "primaryChangesPreserved": true,
+      "headSha": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "previousSnapshots": [
+        {
+          "baseSha": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+          "headSha": "393927cf4625c7b3fdf14ebe5910a6f89ff706c0"
+        }
+      ],
+      "baseRefreshReason": "Integrar main vigente: CI completo usó Services con Adjuntos y DTO de la base anterior; sin modificar archivos propios del componente."
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo\\DocuArchiCore.Abstractions",
+      "baseSha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "detached_no_code_change",
+      "primaryChangesPreserved": true
+    }
+  ],
+  "policyHandoff": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Traspaso-Implementacion.md"
 }

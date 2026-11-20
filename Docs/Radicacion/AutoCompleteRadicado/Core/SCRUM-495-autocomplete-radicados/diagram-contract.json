@@ -2034,9 +2034,9 @@
   ],
   "review": {
     "reviewedBy": "Codex",
-    "reviewedAtUtc": "2026-11-18T13:50:09.464703+00:00",
-    "sourceDigest": "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
-    "explanation": "Código nuevo contrastado con contrato v1 y fuentes físicas acreditadas; métodos/constructores/DTO/propiedades y configuración global revisados. Las pruebas controladas verifican serialización/errores/causa y las regresiones conservan contratos previos. La E2E real se registra por separado y permanece pendiente donde falta ejecución/configuración. Esta revisión DOC acredita correspondencia estructural del alcance, no fidelidad total ni prueba visual.",
+    "reviewedAtUtc": "2026-11-20T01:18:31.803579+00:00",
+    "sourceDigest": "7ff4429c370f02dee5f05a37b39cbffeb691b27fbe6ac23dcd43b90842f7eb15",
+    "explanation": "Revisión del componente frente a los main integrados: 79 símbolos propios sin cambios de archivos/firma. Program conserva como único delta propio AddBusquedaRadicados; se inspeccionó el contexto heredado AddPrivateEmailConfiguration, que mantiene precedencia de variables/CLI. Se conservan cuatro diagramas y casos del componente, sin atribuir al inventario del autocomplete la validación de correo. Los fallos de CI y la revalidación del conjunto se registran por separado.",
     "pending": []
   }
 }
