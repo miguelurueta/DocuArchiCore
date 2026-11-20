@@ -10,12 +10,12 @@
 
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
-| DocuArchi.Api | yes | implementation_required | endpoint autenticado, binding local, DI modular y OpenAPI | pending | n/a | pending | waiting_dependencies |
+| DocuArchi.Api | yes | implementation_required | endpoint autenticado, binding local, DI modular y OpenAPI | done | https://github.com/miguelurueta/DocuArchi.Api/pull/267 | pending | in_review |
 | DocuArchiCore | yes | implementation_required | especificación, pruebas, evidencia, documentación y coordinación | done | https://github.com/miguelurueta/DocuArchiCore/pull/785 | pending | waiting_dependencies |
 | DocuArchiCore.Abstractions | no | no_code_change | sin cambio de contrato compartido | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | UI fuera de implementación autorizada | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | request/data/item nuevos con JSON camelCase explícito | done | https://github.com/miguelurueta/MiApp.DTOs/pull/206 | pending | merged |
-| MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | done | https://github.com/miguelurueta/MiApp.Services/pull/341 | pending | in_review |
+| MiApp.Services | yes | implementation_required | caso de uso y errores propios de autocomplete | done | https://github.com/miguelurueta/MiApp.Services/pull/341 | pending | merged |
 | MiApp.Repository | yes | implementation_required | consulta propia por plantilla y proyección documental acreditada | done | https://github.com/miguelurueta/MiApp.Repository/pull/230 | pending | merged |
 | MiApp.Models | yes | implementation_required | criterios y resultados internos de búsqueda documental | done | https://github.com/miguelurueta/MiApp.Models/pull/147 | pending | merged |
 
