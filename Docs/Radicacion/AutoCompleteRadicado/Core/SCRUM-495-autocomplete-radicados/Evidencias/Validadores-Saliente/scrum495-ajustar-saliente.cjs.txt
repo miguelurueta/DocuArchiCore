@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=process.cwd(),shared=require(path.join(root,'Tools/e2e-agent/run-scrum485-real.cjs'));
+let connection;
+for(const file of ['appsettings.json','appsettings.Development.json']){
+ const candidate=path.resolve(root,'../DocuArchi.Api',file);
+ if(fs.existsSync(candidate))connection=shared.configString(fs.readFileSync(candidate,'utf8'),'MySqlConnection_DA')||connection;
+}
+if(!connection)throw Error('LOCAL_CONNECTION_REQUIRED');
+const report=path.join(root,'Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/ajuste-autorizado-plantilla-69.json');
+const result=cp.spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'.tmp/scrum495-ajustar-saliente.ps1'),'-ReportPath',report,'-AutorizarPlantilla69'],{encoding:'utf8',windowsHide:true,timeout:180000,env:{...process.env,SCRUM495_MYSQL_CONNECTION_STRING:connection}});
+if(result.status!==0){console.log(JSON.stringify({status:'failed',evidence:path.relative(root,report)}));process.exitCode=1;}
+else{const data=JSON.parse(fs.readFileSync(report,'utf8'));console.log(JSON.stringify({status:data.status,committed:data.committed,rowsAffected:data.rowsAffected,incomingUnchanged:data.incomingUnchanged,otherTemplateRowsUnchanged:data.otherTemplateRowsUnchanged,evidence:path.relative(root,report)}));}

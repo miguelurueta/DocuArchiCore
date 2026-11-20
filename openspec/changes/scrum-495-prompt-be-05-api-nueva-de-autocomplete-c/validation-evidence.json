@@ -1,0 +1,37 @@
+{
+    "schemaVersion":  1,
+    "createdAtUtc":  "2026-10-15T13:03:20Z",
+    "generatedAtUtc":  "2026-11-20T04:03:47Z",
+    "updatedAtUtc":  "2026-11-20T04:03:47Z",
+    "issueKey":  "SCRUM-495",
+    "changeName":  "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+    "commitSha":  "d8c59930de19cf81b480f891bbc4e97154908880",
+    "source":  ".tmp/scrum495-validacion-alcance-final.json",
+    "result":  "PASS",
+    "checks":  [
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "repo_build",
+                       "status":  "PASS",
+                       "source":  ".tmp/scrum495-validacion-alcance-final.json",
+                       "generatedAtUtc":  "2026-11-20T04:03:43Z",
+                       "commitSha":  "d8c59930de19cf81b480f891bbc4e97154908880"
+                   },
+                   {
+                       "type":  "dotnet_build",
+                       "scope":  "full_reconstruct",
+                       "status":  "PASS",
+                       "source":  ".tmp/scrum495-validacion-alcance-final.json",
+                       "generatedAtUtc":  "2026-11-20T04:03:45Z",
+                       "commitSha":  "d8c59930de19cf81b480f891bbc4e97154908880"
+                   },
+                   {
+                       "type":  "api_run",
+                       "scope":  "swagger_validate",
+                       "status":  "PASS",
+                       "source":  ".tmp/scrum495-validacion-alcance-final.json",
+                       "generatedAtUtc":  "2026-11-20T04:03:47Z",
+                       "commitSha":  "d8c59930de19cf81b480f891bbc4e97154908880"
+                   }
+               ]
+}

@@ -1,0 +1,114 @@
+{
+  "issueKey": "SCRUM-495",
+  "task": "8.5",
+  "acceptanceCase": "BE-02",
+  "recordedAtUtc": "2026-11-19T13:52:50.259844+00:00",
+  "status": "runner_built_live_acceptance_pending",
+  "coordinatorHead": "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+  "productionCSharpModified": false,
+  "ownerFiltersAdded": false,
+  "sameCompanyAliasAndDocumentsAllowed": true,
+  "controlledRunnerTests": {
+    "status": "passed",
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "result": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-runner-8.5.junit.xml",
+      "sha256": "f071b109656f23f0c43546d9775dc3bad96d17f7ebeeff6254c98837766e019d"
+    },
+    "scope": "controlled_http_sql_runner_not_real_api_database",
+    "command": "node --test --test-reporter=junit --test-reporter-destination=.tmp/scrum495-contextos-tests.xml Tools/e2e-agent/test/scrum495CambioContexto.test.js Tools/e2e-agent/test/scrum495OraculoContexto.test.js"
+  },
+  "profileConfigRegression": {
+    "status": "passed",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "result": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-perfiles-8.5.junit.xml",
+      "sha256": "18eebcc3cd464828632e571c079537f84c9d045b8e56eb3cd8568fa8bdaacd56"
+    },
+    "command": "node --test --test-reporter=junit --test-reporter-destination=.tmp/scrum495-contextos-config.xml Tools/e2e-agent/test/config.test.js"
+  },
+  "realOracleOnly": {
+    "status": "passed",
+    "scope": "oracle_real_read_only_without_http_or_login",
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/oraculo-real-e2e-8.5.json",
+      "sha256": "07433ac94a365b413f0a1c0de13754f825a2863364e23cc32056299ea94a0205"
+    },
+    "caseCount": 2,
+    "snapshotUnchanged": true,
+    "liveHttpExecuted": false,
+    "command": "node .tmp/scrum495-verificar-oraculo-contextos.cjs"
+  },
+  "preflight": {
+    "status": "pending",
+    "errorCode": "PERFILES_CONFIGURADOS_EQUIVALENTES",
+    "processExitCode": 2,
+    "realLogins": 0,
+    "liveHttpExecuted": false,
+    "command": "node Tools/e2e-agent/run-scrum495-contextos-real.cjs --profile-b instrumentosManager",
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-contextos-1795096370123-483369.json",
+      "sha256": "3ef80aa6076bf666bfd300f4b0d79a5953aeb23a04dc840e5a1c4416c8c812df"
+    }
+  },
+  "liveAcceptance": {
+    "status": "pending",
+    "reason": "Faltan dos perfiles autorizados que cambien usuario o contexto efectivo. Dos perfiles equivalentes no completan BE-02.",
+    "taskMarkedComplete": false,
+    "requiresCurrentDevelopmentDeliveryForNewTooling": true
+  },
+  "mysqlCompatibility": {
+    "observedServerVersion": "5.1.37-community",
+    "oracleHexLiteralCharset": "utf8",
+    "reason": "El servidor local no admite utf8mb4; se validó el oráculo por lectura real con la conversión compatible."
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 79,
+    "fingerprint": "e3c756358828c384b97be389f66a2af86b18af75476c4d6afdb4bb7e1b97c6b6",
+    "sourceDigest": "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-e2e-8.5.json",
+      "sha256": "a8c512e014a18fbe5c86a5cbd468c4f9a5ad06403a4873241d40b8fd4b24b1e9"
+    },
+    "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-e2e85-doc.json --refresh"
+  },
+  "sourceFiles": [
+    {
+      "path": "Tools/e2e-agent/run-scrum495-contextos-real.cjs",
+      "sha256": "f5094fe8d24f5b32737d91e3872c872a1c6ec82471dbe1ab76681255fd3111f1"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum495CambioContexto.js",
+      "sha256": "5c579495647be31b79c236b2d2137abb380774667173abbba2e5419eadaa116b"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum495CambioContexto.test.js",
+      "sha256": "8b45c4172544e1e824f1642ea0aac09935b3c41af2b06d75dd1b98a989fe030e"
+    },
+    {
+      "path": "Tools/e2e-agent/test/scrum495OraculoContexto.test.js",
+      "sha256": "9f4f19935a0aeb693c28f2fb92351e54179e4b5681cdd136e9c7b1db5aae2382"
+    },
+    {
+      "path": "Tools/e2e-agent/package.json",
+      "sha256": "26bbfec5bc1a50e9ff11f579a371901855323955b4c762b18ae5c58863108394"
+    }
+  ],
+  "matrix": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/matriz-aceptacion-actualizada.json",
+    "sha256": "75739c602a4864b30c5405a9d8011b4585bbc53ff7ad7a870a2c395485b93d14"
+  },
+  "integrity": {
+    "status": "passed",
+    "markdownLinks": 138,
+    "errEvidenceHashes": 24,
+    "historicalEvidencePreserved": 38,
+    "findings": []
+  },
+  "remoteWritesExecuted": false
+}

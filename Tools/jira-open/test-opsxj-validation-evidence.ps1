@@ -111,6 +111,24 @@ $PlanRows
 $SyncRows
 "@
     Set-Content -Path (Join-Path $changeRoot "sync.md") -Value $sync -NoNewline
+
+    # Publish authorizes impact against persisted state, including in evidence fixtures.
+    $stateRepos = @($SyncRows -split "`r?`n" | ForEach-Object {
+        $cells = @($_.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
+        if ($cells.Count -ge 8) {
+            [ordered]@{
+                name = $cells[0]; impact = $cells[1]; impactType = $cells[2]; dependsOn = @(); branch = $ChangeName
+                pr = @{ url = $cells[5]; state = 'pr_created' }; status = $cells[7]
+                validation = @{ mode = 'full_reconstruct'; conclusion = 'pending' }; merge = @{ sha = ''; mergedAtUtc = '' }
+            }
+        }
+    })
+    $state = [ordered]@{
+        schemaVersion = '1.1'; issueKey = $IssueKey; changeName = $ChangeName; phase = 'implementing'; repos = $stateRepos
+        updatedAtUtc = [DateTime]::UtcNow.ToString('o'); archive = @{ state = 'not_started'; prUrl = ''; commitSha = '' }
+        dependencyResolution = @{ schemaVersion = '1.0'; resolvedAtUtc = ''; source = 'evidence_test_fixture'; entries = @() }
+    }
+    Set-Content -Path (Join-Path $changeRoot 'orchestration-state.json') -Value ($state | ConvertTo-Json -Depth 6) -NoNewline
 }
 
 function Commit-All {

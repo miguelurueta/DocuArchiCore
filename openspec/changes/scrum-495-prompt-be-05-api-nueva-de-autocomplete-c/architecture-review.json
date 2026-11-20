@@ -1,0 +1,429 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "reviewedBy": "Codex",
+  "reviewedAtUtc": "2026-11-20T04:01:34.389785+00:00",
+  "commitSha": "52f544919e2ce8a0cd3b5b0b1e548f78ef07e873",
+  "requiredE2E": true,
+  "findings": [
+    {
+      "severity": "INFO",
+      "code": "DECLARED_RUNTIME_LIMITS",
+      "message": "Coste a escala, cancelación interna del motor y portabilidad a otros proveedores conservan los límites documentados; no bloquean la capacidad MySQL de este alcance."
+    },
+    {
+      "severity": "INFO",
+      "code": "REMOTE_DELIVERY_PENDING",
+      "message": "Esta revisión aprueba el alcance backend inspeccionado. Publicación, CI, merges, entrega final, archivo y cierre Jira requieren evidencia de sus etapas."
+    }
+  ],
+  "apiErrorReview": {
+    "scope": "new_api",
+    "reason": "POST nuevo de autocomplete, contrato/diagnóstico propios; evidencia HTTP Production y compatibilidad preservada. No migra APIs históricas.",
+    "requirements": [
+      {
+        "id": "ERR-01",
+        "status": "passed",
+        "explanation": "HTTP serializado separa Code, mensaje funcional igual a UserMessage, correlación y diagnóstico. Los once códigos/HTTP/Type/Field y contadores se verificaron; no se decide por message. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-02",
+        "status": "passed",
+        "explanation": "HTTP contiene Stage/Operation/TechnicalCode/TechnicalDetail seguros. Se conserva el motivo controlado preciso de activa ausente/duplicada/sin marca; causas desconocidas mantienen código técnico nulo. La saliente real confirma el rechazo de marca sin ocultarlo como vacío. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-03",
+        "status": "passed",
+        "explanation": "Resultado fallido con/sin excepción conserva Cause, cadena y secundarios; fallos de liberación no reemplazan rechazo lógico de esquema/identidad ni causa principal. HTTP añade cobertura de excepción diagnóstica y fallo de logger. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Repository/Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs",
+          "sha256": "a327d1b1935cf7fa7674568d2a6da17fce47adcbd415bb50a8efe1e40813fb32"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosRepositoryTests.cs",
+          "sha256": "877311cc604f4f06222617415505afa57240906601137fa7dfd48a45aed1329d"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-04",
+        "status": "passed",
+        "explanation": "La proyección no lee Message/ToString/Data del proveedor: obtiene tipos/códigos y descripciones permitidas antes de cualquier reducción. Sensibles al inicio y tras 4000 caracteres no aparecen en HTTP ni logs; no SQL, rutas, stacks, tokens o PII. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-05",
+        "status": "passed",
+        "explanation": "Logs observados correlacionan requestId con Stage/Operation/errorCode/metaStatus/duración/actor disponible sin contenido documental. La corrida real verifica todos los requestId emitidos por la capacidad en el log seguro del host. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-06",
+        "status": "passed",
+        "explanation": "Host controlado declara y verifica Production y observa metadata en HTTP; la API completa Production confirma capturas reales con diagnóstico y logs correlacionados. No depende de stdout/Development ni promete Console frontend. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      },
+      {
+        "id": "ERR-07",
+        "status": "passed",
+        "explanation": "Cambio aditivo: nuevo DTO/controller/catálogo y una llamada DI modular; no se modifican contratos/códigos/estados del detalle, alta o acciones. 225 regresiones focales existentes aprobadas y GET de detalle real confirma identidad entrante. La regresión precede al último ajuste exclusivo del nuevo endpoint; no se atribuye a los últimos DLL por igualdad de nombres. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json. Se inspeccionó el único cambio heredado de Program: AddPrivateEmailConfiguration mantiene precedencia de variables/CLI y no altera la política JSON ni las rutas del componente.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/DocuArchi.Api/Program.cs",
+          "sha256": "87587c6460d034c949426bfd0beb538a82edfe862fa3cc819d741f1a7d8ab1b5"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/PlantillaPredeterminadaDireccionErrorHostingTests.cs",
+          "sha256": "e79665cadb0c557b7662187524e0329bfe491b99d0e9f7dd244b07f846a9966b"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        },
+        "historicalCode": {
+          "path": ".tmp/scrum495-grafo/DocuArchi.Api/Program.cs",
+          "sha256": "4b49036263cd2adb86d7780b9b44694cd7cddde0fbbe025e407690fdcb3243b0"
+        }
+      },
+      {
+        "id": "ERR-08",
+        "status": "passed",
+        "explanation": "67 pruebas focales verifican contrato/propagación/sanitización/correlación/Production, DI y OpenAPI; 225 regresiones complementan compatibilidad. La E2E real registra 18 casos y snapshots sin cambios; se mantiene parcial por saliente/contexto faltantes, sin inventar aceptación completa. Commits locales inspeccionados: MiApp.DTOs 44f0159f6723423bf70623ed9801f6e27c9d670e; MiApp.Models 0ff181c3a6360acc6619f813514fcd38803d1470; MiApp.Repository f269a239da51ebbe8afa57e8e7b7f983cf513884; MiApp.Services 918a740dcca9dfb2cad5ad14de2c9b08f7d5a338; DocuArchi.Api 393927cf4625c7b3fdf14ebe5910a6f89ff706c0; Core f55e22447a5474e75bec2b92ca95b000b9aed274 Actualización: nueva corrida real de 30 casos en entrada/salida aprobada; dos detalles y snapshots sin cambios. Pendiente únicamente segundo contexto real para aceptación global; evidencia Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json SHA256 5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1. Reejecución sobre bases main integradas: 67 pruebas focales y 225 regresiones aprobadas, con código/pruebas propios idénticos; resultado actual en pruebas-controladas-bases.json.",
+        "code": {
+          "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+          "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+        },
+        "test": {
+          "path": "tests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+          "sha256": "4450bb55e92db32f9a6991c6504b973b77eebe580eb2526fd1b6d1750d93fa8f"
+        },
+        "result": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        "testCommand": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+        "testOutcome": "passed",
+        "historicalResult": {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+          "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e"
+        }
+      }
+    ]
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex",
+    "reviewedAtUtc": "2026-11-18T13:50:11.890813+00:00",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.BusquedaRadicadosRepository.ctor(:IDapperCrudEngine,:IDbConnectionFactory)",
+        "sourceHash": "3d08151e9b572205f1ff7e92e8e49d882bb2c77be6f1d314d37db205f87be73a",
+        "status": "passed",
+        "explanation": "Constructor de BusquedaRadicadosRepository: Implementación de lectura metadata/documentos con motor y fábrica existentes, acotada por plantilla.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "70a7ae19d6a8e8cadc5f2ae0302dcda49d623f535d2168ed95f458122578c86e",
+        "status": "passed",
+        "explanation": "Lee metadata y lote de límite más uno sobre la tabla/plantilla acreditada. Contrasta unicidad documental y referencias concordantes; usa conexión propia con motor existente sin BEGIN ni auditoría sensible. Conserva primaria/secundarias y observa cancelación entre lecturas. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.DelimitarTablaRadicados`0(:string,:string)",
+        "sourceHash": "63ea5a644dd2f0a84b8a13e9dce484eca1ccfcb241c5daeffb50cbe2d21f4fe2",
+        "status": "passed",
+        "explanation": "Delimita el nombre de tabla ya validado para el proveedor reconocido; nunca acepta un identificador del request. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConstruirPatronLiteralConsecutivo`0(:string)",
+        "sourceHash": "654a9f8aa4ad6cb81d6e6de7f6284dd65d6ab2e2d3d0531da067019b99912e1a",
+        "status": "passed",
+        "explanation": "Escapa ! antes de %, _, [ y agrega contiene. El patrón es parámetro, no texto SQL concatenado del cliente. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.BusquedaRadicadosRepository.ConsultarLoteDocumentalAsync`1(:QueryOptions,:IDbConnection,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "862cbf38fe768858ffa303c2845f1feb0c381b0673accd984f0df590af9830f0",
+        "status": "passed",
+        "explanation": "Reutiliza GetAllBeginTransAsync con conexión propia y transacción nula/bloqueo falso. Conserva Cause incluso si el resultado fallido no contiene excepción; no libera recursos desde el motor. Cancelación antes/después del motor heredado. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Radicador/Radicados/Autocomplete/IBusquedaRadicadosRepository.cs:MiApp.Repository.Repositorio.Radicador.Radicados.Autocomplete.IBusquedaRadicadosRepository.ConsultarCoincidenciasRadicadosAsync`0(:CriteriosBusquedaRadicados,:string,:DatabaseOperationDiagnostics,:CancellationToken)",
+        "sourceHash": "1ddbee4b9da37d22ab9ee9ad027674e727125b9caee07aca6c6786b3915ee69f",
+        "status": "passed",
+        "explanation": "Lee metadata y lote de límite más uno sobre la tabla/plantilla acreditada. Contrasta unicidad documental y referencias concordantes; usa conexión propia con motor existente sin BEGIN ni auditoría sensible. Conserva primaria/secundarias y observa cancelación entre lecturas. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BusquedaRadicadosService.ctor(:IResolucionDocumentoRadicacionService,:IBusquedaRadicadosRepository,:ErroresSugerenciasRadicados,:ILogger<BusquedaRadicadosService>)",
+        "sourceHash": "4df3b41cd9a150f25f32e861edc7ef2dc10196ff674e80507cbcebe98e685820",
+        "status": "passed",
+        "explanation": "Constructor de BusquedaRadicadosService: Orquestación de validación, resolución compartida, lectura y proyección v1.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+        "sourceHash": "30774d01503f3e9c0bb0c6e923d28ba80c8586f5338e6f1e9b613a2b9f2bebf6",
+        "status": "passed",
+        "explanation": "Valida request/contexto, resuelve tabla explícita y única activa/default por dirección sin sustituir selección. Consulta lote y proyecta identidad/contexto/fecha civil/hasMore y meta v1. Preserva diagnóstico y propaga cancelación. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.ValidarSolicitudSugerenciasRadicados`0(:SolicitudSugerenciasRadicadosDto?)",
+        "sourceHash": "0b34a99d040b509c05f847f6d980efa0d4c1844bf4b300ad64649d04faa96822",
+        "status": "passed",
+        "explanation": "Valida ID seguro, texto normalizado 2..60, dirección admitida y límite omitido 10 o explícito 1..20; no consulta documentos. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.BusquedaRadicadosService.NormalizarContextoDocumental`0(:string?)",
+        "sourceHash": "720cc7739a6ae50fa0f017560508c61febc0a26bf795de2341d53152262f1400",
+        "status": "passed",
+        "explanation": "Convierte sólo ausencia/blancos a null y conserva íntegro el contenido documental no vacío, sin truncado. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.CatalogoErroresSugerenciasRadicados.ConsultarDescriptorErrorSugerencias`0(:string)",
+        "sourceHash": "a41d3a56f6d554fc2ba20cdf27be1ec2511e569d0852fa73b126b9c31e4ff6ee",
+        "status": "passed",
+        "explanation": "Catálogo exclusivo de once códigos del autocomplete, con estado/Type/Field/mensaje funcional; conserva catálogos de APIs existentes. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ErroresSugerenciasRadicados.ctor(:ILogger<ErroresSugerenciasRadicados>)",
+        "sourceHash": "a4258c9c6fb1813530c34da9082a500bb9b550a1b1660619ac6cf52f52dcbb84",
+        "status": "passed",
+        "explanation": "Constructor de ErroresSugerenciasRadicados: Fábrica de errores y proyección controlada de diagnóstico/correlación.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.CrearErrorSugerenciasRadicados`0(:string,:string?,:DatabaseOperationDiagnostics?,:string?,:int?,:long)",
+        "sourceHash": "bb1a9a2a0b67ef40ad7ad1e9b542d76169185cd38ae088ec205a6ea14fc7048f",
+        "status": "passed",
+        "explanation": "Construye AppResponses de error con mensaje funcional, data nulo, AppError y metadata controlada. No copia Message/ToString del proveedor; registra evento seguro y preserva fallo secundario del logger. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ProyectarCausaTecnicaSugerencias`0(:Exception?)",
+        "sourceHash": "34987fdef84af6af8cdab4f6e9f8fe317d87eef76f98ab12194db5fc2c7ce8bb",
+        "status": "passed",
+        "explanation": "Inspecciona tipos/códigos numéricos de hasta ocho causas, sin leer mensajes sensibles. Indisponibilidad sólo para conexión/socket o códigos confirmados; timeout no demuestra dependencia caída. Causa sin clasificación mantiene código nulo. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.Errors.ErroresSugerenciasRadicados.ConsultarEstadoHttpSugerencias`0(:AppResponses<ResultadoSugerenciasRadicadosDto>)",
+        "sourceHash": "8ad9355b2a57b77815aa177f8b2b4c14156463f214728c7961c3d4d1e46e6a7b",
+        "status": "passed",
+        "explanation": "Resuelve estado desde success o código del AppError propio. No decide por message ni interpreta texto técnico. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "MiApp.Services:Service/Radicacion/Radicados/Autocomplete/IBusquedaRadicadosService.cs:MiApp.Services.Service.Radicacion.Radicados.Autocomplete.IBusquedaRadicadosService.BuscarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:string,:int,:string?,:CancellationToken)",
+        "sourceHash": "1b567595eee8b9453bb225a566fdef24157a85147c2f84d8da18beb08de4d142",
+        "status": "passed",
+        "explanation": "Valida request/contexto, resuelve tabla explícita y única activa/default por dirección sin sustituir selección. Consulta lote y proyecta identidad/contexto/fecha civil/hasMore y meta v1. Preserva diagnóstico y propaga cancelación. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.SugerenciasRadicadosController.ctor(:IBusquedaRadicadosService,:IClaimValidationService,:ErroresSugerenciasRadicados)",
+        "sourceHash": "7c9fdc601276d307805c8c5879d4fb3066548ded8c75e08825e92d51c7329fb8",
+        "status": "passed",
+        "explanation": "Constructor de SugerenciasRadicadosController: Frontera HTTP autenticada de la nueva búsqueda, sin SQL.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs:DocuArchi.Api.Controllers.Radicacion.Radicados.Autocomplete.SugerenciasRadicadosController.ConsultarSugerenciasRadicadosAsync`0(:SolicitudSugerenciasRadicadosDto?,:CancellationToken)",
+        "sourceHash": "8c7e76b654cf9bd20ead0b5cded5d1293b6d04d6c024ea933e007c2ff5b3e013",
+        "status": "passed",
+        "explanation": "POST autenticado que valida claims existentes y delega al caso de uso, sin SQL ni repositorio directo. Publica correlación/no-store y estado del catálogo; conserva cancelación y errores seguros previos al servicio. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs:DocuArchi.Api.Infrastructure.DependencyInjection.BusquedaRadicadosServiceCollectionExtensions.AddBusquedaRadicados`0(this:IServiceCollection,:IConfiguration)",
+        "sourceHash": "b1327f355e21c320822fca4d0157c1d8341c2104f93ba0f8112aa815d80c6382",
+        "status": "passed",
+        "explanation": "Compone implementaciones de repositorio, servicio y error propios en módulo DI; Program sólo llama la extensión y la resolución compartida se reutiliza. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Extensión de composición IServiceCollection con patrón Add<Modulo> exigido por la arquitectura y llamada de alto nivel Program.cs. El objeto BusquedaRadicados identifica la capacidad; no es un helper genérico ni se cambia la convención del contenedor."
+        }
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.ValidacionSolicitudSugerenciasRadicadosAttribute.ctor()",
+        "sourceHash": "bd8c5d87c1f44fa458f6b8a742bc9d0bdabf79fdd41150dcffee1be1d51bff49",
+        "status": "passed",
+        "explanation": "Constructor de ValidacionSolicitudSugerenciasRadicadosAttribute: Filtro local de binding anterior al filtro automático de ApiController.. Sólo asigna dependencias; el atributo de binding fija además Order=-3000. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto."
+      },
+      {
+        "id": "DocuArchi.Api:Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs:DocuArchi.Api.Infrastructure.Filters.ValidacionSolicitudSugerenciasRadicadosAttribute.OnActionExecuting`0(:ActionExecutingContext)",
+        "sourceHash": "592f3f7ccabf3fda1f05df605f84f88bdb013bca55b214984eafa3d6736d747d",
+        "status": "passed",
+        "explanation": "Interviene antes del ModelStateInvalidFilter sólo en la acción anotada y mapea claves conocidas a errores v1 sin publicar JsonException ni cambiar otras APIs. Revisión semántica del cuerpo y XML con parámetros/retorno reales, efectos y cancelación; no se aprueba sólo por regex ni se renombra histórico intacto.",
+        "nameException": {
+          "kind": "framework",
+          "reason": "Override obligatorio de Microsoft.AspNetCore.Mvc.Filters.ActionFilterAttribute.OnActionExecuting(ActionExecutingContext); cambiar el nombre impediría la interceptación local del binding."
+        }
+      }
+    ]
+  },
+  "typeNamingReview": {
+    "status": "passed",
+    "mode": "manual",
+    "manifest": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+    "reason": "Revisión manual de 16 tipos y 30 propiedades Roslyn del alcance, con propósito, justificación y hash de cada fuente; independiente de LEG v1."
+  },
+  "e2eEvidence": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json; Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
+  "generalReview": {
+    "decision": "passed_for_declared_backend_scope",
+    "coordinatorReviewedCommit": "52f544919e2ce8a0cd3b5b0b1e548f78ef07e873",
+    "inspectedCode": [
+      "DocuArchi.Api/Controllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
+      "DocuArchi.Api/Infrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
+      "DocuArchi.Api/Infrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs",
+      "MiApp.DTOs/DTOs/Radicacion/Radicados/Autocomplete/SolicitudSugerenciasRadicadosDto.cs",
+      "MiApp.Services/Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs",
+      "MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+      "MiApp.Repository/Repositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs"
+    ],
+    "observations": [
+      "Controller autenticado delega al servicio y toma alias/actor de claims; filtro de binding local y JSON estricto no cambian otras acciones ni serialización global.",
+      "Servicio reutiliza resolver 491/496, compara selección/dirección y no sustituye plantilla. No añade filtros por propietario ni políticas nuevas de relación.",
+      "Repository utiliza IDapperCrudEngine/QueryOptions, identificadores internos validados y valores parametrizados; plantilla precede límite y orden. Lecturas por lote sin N+1 de red ni transacción de escritura.",
+      "Errores usan catálogo nuevo, proyección de tipos/códigos controlados y correlación. Se inspeccionaron aserciones HTTP Production sobre causas conocidas/desconocidas/nulas, fallos secundarios y logger, datos sensibles tardíos y compatibilidad.",
+      "Las 67 pruebas focales y 225 regresiones registradas conservan hashes vigentes; no se modificaron sus fuentes ni el código productivo desde esas ejecuciones.",
+      "E2E real de entrada/salida: 30 casos y detalle de identidad. Cambio de usuario: cinco casos con actores 141/140 y oráculo por fuente, misma empresa/módulo/alias permitidos; snapshots iguales y recursos cerrados.",
+      "LEG verificado de nuevo contra miembros/hash; revisión manual de tipos diferenciada. DOC local pasó con 79 símbolos y cuatro diagramas, sin acreditar fidelidad completa ni E2E visual.",
+      "DI modular: Program sólo invoca la extensión del componente; capas conservan responsabilidades y contratos existentes."
+    ],
+    "evidence": [
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+        "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/continuidad-20261119.json",
+        "sha256": "848281e90a0da2ca0da555708965130cb2de45fbb62216a997a0f9abd01b87b8"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+        "sha256": "0cff3a8f70f8bae18edd36f677b695ca62d3ad4cafccd35ec843af53c3805f66"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-manifiesto.json",
+        "sha256": "b70c7fc6cecc71db9a60bb955d4d7bceb311bfdbcb9a696ef46676453a1e6d02"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json",
+        "sha256": "bf94a0a8d11eba5597e1a8998a45e5b76d96edf97dc4f8d1b0d45d41821dff4a"
+      },
+      {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aceptacion-e2e.json",
+        "sha256": "fd722e1f44e9dd72f976fdc4a4dcfe9ad6017869f5729a86e48e1a8307de28ed"
+      }
+    ],
+    "limits": [
+      "Coste contiene literal: plan local con escaneos/filesort, sin promesa de rendimiento a escala de producción.",
+      "Motor heredado no interrumpe necesariamente SQL en curso; token se observa entre llamadas.",
+      "Sólo MySQL se ejecutó. React visual, CI remoto, integración y entrega final se verifican en sus propias etapas."
+    ],
+    "toolingContinuation": {
+      "path": "Docs/Architecture/Core/SCRUM-495-continuidad-validacion-orquestacion/verificacion.json",
+      "sha256": "1217616bbe696d33c8d7b1a45ea9dc2b9d68c58ddc2ac87ff1c7290e9ae30f8f",
+      "review": "Se inspeccionó la lista cerrada de metadatos por ChangeName, el requisito de ancestro y el transporte del contexto al gate. 21 casos Git, 18 casos de checks inmutables/fallback y regresiones de publicación, archivo, revisión y validación aprobados. Código, contratos/docs y otros cambios siguen invalidando la evidencia; no se desactivan controles."
+    },
+    "baselineRefresh": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/actualizacion-bases-main.json",
+      "sha256": "775a258e970deddaaa4045e1ad4512464767906b5e6a24fd716737ff0f8b9028",
+      "runtime": {
+        "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json",
+        "sha256": "55b4719980a2a2ba61444b6482ebc14e3239d8d00a5014e25ea28998c7898bbc"
+      },
+      "review": "Se integraron las seis bases main sin conflictos. Archivos propios del componente idénticos; Program incorpora como contexto el perfil privado de correo con precedencia env/CLI conservada. Se renovaron 292 pruebas, DOC/LEG, reconstrucción/Swagger y 35 casos reales. El broker se desactivó solo para los hosts de prueba."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "passed",
+  "scope": "planning_only",
+  "checkedAtUtc": "2026-11-18T12:06:22.210163+00:00",
+  "decisionsCovered": 14,
+  "requirementsCovered": 14,
+  "tasks": {
+    "total": 67,
+    "completedPlanning": 3,
+    "pending": 64,
+    "complexity": {
+      "S": 23,
+      "M": 44
+    }
+  },
+  "planRepos": [
+    "MiApp.DTOs",
+    "MiApp.Models",
+    "MiApp.Repository",
+    "MiApp.Services",
+    "DocuArchi.Api",
+    "DocuArchiCore"
+  ],
+  "localLinksChecked": 17,
+  "sourceHashesCurrent": 25,
+  "siblingChangesPreserved": true,
+  "checks": [
+    "atomic_task_fields",
+    "decision_requirement_coverage",
+    "dependency_order",
+    "plan_state_consistency",
+    "runtime_reviews_pending",
+    "method_and_type_review_separated",
+    "source_hashes",
+    "sibling_heads_status",
+    "local_document_links"
+  ],
+  "productImplemented": false,
+  "runtimeTestsExecuted": false,
+  "e2eExecuted": false,
+  "command": "python .tmp/scrum495-validar-refinamiento.py",
+  "validatorSha256": "85da01a4005e08bf626d3bb4698222885bd3c5343d0da3f3b4abe9dc64562284",
+  "files": [
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/.openspec.yaml",
+      "sha256": "f70940ca05a85b9da1544519125cdb8a87ea3645963f42dc8e2c66156935c768"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/architecture-review.json",
+      "sha256": "23492fbc5d48a26203676ac6c1f19ed405581042dcfc3b97280f5281e6b8fc3b"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/design.md",
+      "sha256": "92947bcba71a37ab6ccd03cb1aea224e6da6a6f432cf85fa1a9b882521097263"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/orchestration-state.json",
+      "sha256": "15b3b814dc5444fef2dd7e30edc7dc5fe00def109cec78f29c87e94a09182003"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/proposal.md",
+      "sha256": "9923249e5c6fba2d2abf0b29a53324019324a7fd717cdc4cf083def8712ad2e0"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/refinement.md",
+      "sha256": "b2eb07a1a015adef8ad4189d2a804ed32bba552b6e41673a31b4d6a172a054ae"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/specs/jira-scrum-495/spec.md",
+      "sha256": "2b66b827506ff16b2e79343b911a668598c672c4bb5e5e1f8a80c318a52dacb6"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/sync.md",
+      "sha256": "82e73c5c61a82fa66a2a6eb08b9d094a11bc0c1d5682eef55d0398e61100e562"
+    },
+    {
+      "path": "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md",
+      "sha256": "cda49d4ad577f5ca034fb9b015fccece567591f2e645e649d70fd81a4084c00f"
+    }
+  ]
+}

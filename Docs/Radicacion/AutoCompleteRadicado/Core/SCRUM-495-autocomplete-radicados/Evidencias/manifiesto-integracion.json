@@ -1,0 +1,56 @@
+{
+    "issueKey":  "SCRUM-495",
+    "status":  "passed",
+    "recordedAtUtc":  "2026-11-20T03:58:42.8898580Z",
+    "coordinatorFunctionalSha":  "e8544d6e6584fd1022be652ad67c92f98a6826db",
+    "manifest":  {
+                     "path":  "openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/build-manifest.json",
+                     "sha256":  "e8b2ddadb8f238bdb27db22b1c925364484a9c13185723e5f5b41ee559325942"
+                 },
+    "repositories":  [
+                         {
+                             "repo":  "DocuArchi.Api",
+                             "validatedSource":  "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+                             "mergedSha":  "c51c35f1150f73f97d57d55f43302f8b52701392",
+                             "treeSha":  "f1ade50b6876f53a16fe0e872851887c736a9a51",
+                             "identicalTree":  true
+                         },
+                         {
+                             "repo":  "DocuArchiCore.Abstractions",
+                             "validatedSource":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "mergedSha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                             "treeSha":  "eb61e8faedb5043807849817a81f9eb731e5151d",
+                             "identicalTree":  true
+                         },
+                         {
+                             "repo":  "MiApp.DTOs",
+                             "validatedSource":  "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+                             "mergedSha":  "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+                             "treeSha":  "6bb20fb115c520f3b8b79927e237b196052746f2",
+                             "identicalTree":  true
+                         },
+                         {
+                             "repo":  "MiApp.Models",
+                             "validatedSource":  "989af6eef0318311a688c4c0492e81cddeccde8c",
+                             "mergedSha":  "ede0679275325b07ac94b05639323bfd1fb7166f",
+                             "treeSha":  "ffb16e5dc37ca020cf3cb51a205f260fc7d854e6",
+                             "identicalTree":  true
+                         },
+                         {
+                             "repo":  "MiApp.Repository",
+                             "validatedSource":  "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+                             "mergedSha":  "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+                             "treeSha":  "334d08db92795770061d4354d88ed327da75af25",
+                             "identicalTree":  true
+                         },
+                         {
+                             "repo":  "MiApp.Services",
+                             "validatedSource":  "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+                             "mergedSha":  "a34517ad3b5513878ddd06713b5a597e8de62465",
+                             "treeSha":  "5546ba5f7bc9552e18b34c8759f93c7dee31c843",
+                             "identicalTree":  true
+                         }
+                     ],
+    "scope":  "Exact source trees preserved in merged satellite commits; all seven commits pinned for immutable CI",
+    "remoteCoordinatorIntegrationPending":  true
+}

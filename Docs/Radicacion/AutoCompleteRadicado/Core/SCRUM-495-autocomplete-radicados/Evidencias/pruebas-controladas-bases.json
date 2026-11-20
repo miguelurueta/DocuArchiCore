@@ -1,0 +1,82 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "passed",
+  "recordedAtUtc": "2026-11-20T01:25:46.704220+00:00",
+  "coordinatorSourceHead": "685df0986f99f0f558a369e961f769df56388deb",
+  "scope": "controlled_production_http_and_legacy_regression_after_inherited_main_refresh",
+  "counts": {
+    "focal": 67,
+    "regression": 225,
+    "passed": 292,
+    "failed": 0
+  },
+  "commands": [
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug -property:SatelliteRoot=D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore/.tmp/scrum495-grafo -property:RestorePackagesWithLockFile=true -property:RestoreLockedMode=true --filter 'FullyQualifiedName~SugerenciasRadicados' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-focales.trx' --results-directory .tmp/scrum495-bases-pruebas",
+    "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --no-build --no-restore --filter 'FullyQualifiedName~ResolucionDocumentalServiceTests|FullyQualifiedName~ConsultaPreviaResolucion492Tests|FullyQualifiedName~ConsultaPreviaIdentidad492Tests|FullyQualifiedName~PlantillaRadicacionDefaultServiceTests|FullyQualifiedName~PlantillaPredeterminadaDireccionErrorHostingTests|FullyQualifiedName~ConsultaPreviaCopiaIdentidadTests|FullyQualifiedName~ConsultaPreviaAccionesIdentidadTests|FullyQualifiedName~ConsultaPreviaRadicadoServiceTests' --logger 'console;verbosity=normal' --logger 'trx;LogFileName=scrum495-bases-regresiones.trx' --results-directory .tmp/scrum495-bases-pruebas"
+  ],
+  "runs": [
+    {
+      "scope": "focales",
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "trx": {
+        "path": ".tmp/scrum495-bases-pruebas/scrum495-bases-focales.trx",
+        "sha256": "af8da8f0f466776eeebd8970139f9f2aa7395ca9c8bbe890eab4455979aac07c"
+      },
+      "output": {
+        "path": ".tmp/scrum495-bases-focales.log",
+        "sha256": "3ef79685a669fb397fe8f51d0bc2b92706076c50fc44554f937f4fa4c6ab51dd"
+      }
+    },
+    {
+      "scope": "regresiones",
+      "total": 225,
+      "passed": 225,
+      "failed": 0,
+      "trx": {
+        "path": ".tmp/scrum495-bases-pruebas/scrum495-bases-regresiones.trx",
+        "sha256": "1088e1f64f8c8949d34f576d895fbc977a55868ec485e1d0cf7737966fb3d9a2"
+      },
+      "output": {
+        "path": ".tmp/scrum495-bases-regresiones.log",
+        "sha256": "b65750ef33289400d2dc4500817942e1332df641d348786c16ed4dcf054d5f10"
+      }
+    }
+  ],
+  "satellites": [
+    {
+      "name": "MiApp.DTOs",
+      "sha": "fa4b4e6e71d9618e845b308acdb1f922c0f88a44",
+      "base": "410c232fc4b94e7b28655554e220a6aa59cdd91d"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "989af6eef0318311a688c4c0492e81cddeccde8c",
+      "base": "67bd181880fcd6bb373d590d72907d28a9a38bac"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "077fa315fa2aba2914d4433d53b6533bfd96d5cd",
+      "base": "2fddae54bc57599fb1bd140330d825df548f201f"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "ddadb42856a40dddccc96b7c83bc3a216e8d9954",
+      "base": "70004eeb1f24926c9d9d3788bbc70f9e5258df5a"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "2e2bb0848e16d6c06d67098016366e1bc0964ebf",
+      "base": "4bda047f6f59d810d1ca9d7930f66a948101721a"
+    }
+  ],
+  "documentation": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-bases-actuales.json",
+    "sha256": "2eba67a998aadfdb0703b4a8d7f4c85e0df38c2a84f9b4768db1ad685a2bbb93"
+  },
+  "scopeLimits": [
+    "HTTP Production uses real controller/service with controlled authentication/dependencies; real login/SQL acceptance is separate.",
+    "Existing historical results retain their original source units."
+  ]
+}

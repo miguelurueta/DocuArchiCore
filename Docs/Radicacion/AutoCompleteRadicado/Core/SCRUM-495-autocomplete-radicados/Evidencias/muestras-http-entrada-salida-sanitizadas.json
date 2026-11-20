@@ -1,0 +1,77 @@
+{
+  "issueKey": "SCRUM-495",
+  "scope": "actual_success_http_responses_both_directions_sanitized",
+  "privateSourceSha256": "d9bef70442b85217e2db224b41101a76c90547649cdd9f391751a9dd67b411e6",
+  "sanitizedFields": [
+    "data.items[].radicado",
+    "data.items[].label",
+    "data.items[].asunto",
+    "data.items[].remitente"
+  ],
+  "samples": {
+    "entrante": {
+      "success": true,
+      "message": "Consulta de radicados realizada.",
+      "data": {
+        "items": [
+          {
+            "idRadicado": 1049,
+            "idPlantilla": 67,
+            "radicado": "[consecutivo omitido]",
+            "label": "[consecutivo omitido]",
+            "tipo": "entrante",
+            "asunto": "[dato documental omitido]",
+            "remitente": "[dato documental omitido]",
+            "fechaRadicacion": "2026-11-12"
+          }
+        ],
+        "hasMore": false
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 1,
+        "PageSize": 10,
+        "Status": "ok",
+        "RequestId": "0HNQ5OCHABMLC:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    },
+    "saliente": {
+      "success": true,
+      "message": "Consulta de radicados realizada.",
+      "data": {
+        "items": [
+          {
+            "idRadicado": 380,
+            "idPlantilla": 69,
+            "radicado": "[consecutivo omitido]",
+            "label": "[consecutivo omitido]",
+            "tipo": "saliente",
+            "asunto": "[dato documental omitido]",
+            "remitente": "[dato documental omitido]",
+            "fechaRadicacion": "2020-10-02"
+          }
+        ],
+        "hasMore": false
+      },
+      "meta": {
+        "Total": 1,
+        "Page": 1,
+        "PageSize": 10,
+        "Status": "ok",
+        "RequestId": "0HNQ5OCHABMLP:00000001",
+        "ResponseVersion": "1.0",
+        "RetryAfterMs": null,
+        "Metadata": null
+      },
+      "errors": []
+    }
+  },
+  "source": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  }
+}

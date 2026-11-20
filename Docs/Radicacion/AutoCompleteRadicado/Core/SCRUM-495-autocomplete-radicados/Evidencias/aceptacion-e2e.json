@@ -1,0 +1,254 @@
+{
+  "issueKey": "SCRUM-495",
+  "task": "8.8",
+  "status": "completed_for_backend_and_delivered_consumer_contract_boundaries",
+  "coordinatorSha": "b7f53b80578c92faa77459a63941a93c6f0c2d1f",
+  "matrix": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/matriz-aceptacion-actualizada.json",
+    "sha256": "5c8ea5ac5c4af1f7f6e4e5ca23a57e99c7904bce0ac545f7f44ef33066ddae12"
+  },
+  "cases": [
+    {
+      "id": "BE-01",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-02",
+      "boundaryStatus": "covered_real_context_switch",
+      "explanation": "Cinco casos reales aprobados con login A/B, actores 141→140→140→141, oráculo SQL por contexto, solicitud anónima 401, snapshots iguales y host/puerto cerrados. Misma empresa/módulo/alias y documentos compartidos permitidos; sin políticas nuevas por propietario.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/contexto-real-8.5.json",
+          "sha256": "bf94a0a8d11eba5597e1a8998a45e5b76d96edf97dc4f8d1b0d45d41821dff4a"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-contextos-1795142759509-d3feb3.json",
+          "sha256": "b4ac5106d48267ced286ebd84743e88e0dee4ceeb25557ac8d25eed9d8783873"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/perfil-b-e2e-8.5.json",
+          "sha256": "0668b3d973d93082f8c095509e71f19a0f3ac405f8efd52d30fd3776fccc4815"
+        }
+      ]
+    },
+    {
+      "id": "BE-03",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-04",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-05",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-06",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-07",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-08",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-09",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Host controlado del módulo funciona sin registrar query/autocomplete/estructura de Consulta Previa; el endpoint real usa su consulta propia. No se modifica configuración real para forzar el escenario.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-10",
+      "boundaryStatus": "covered_real_both_directions",
+      "explanation": "E2E de entrada/salida y detalle real de la misma identidad aprobados tras el ajuste autorizado.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/compatibilidad-detalle-entrada-salida.json",
+          "sha256": "d679b94c2722f43f020b9b350a3e0289c48af8560086839b4d49ad3b541ce9d4"
+        }
+      ]
+    },
+    {
+      "id": "BE-14",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-15",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-16",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "BE-17",
+      "boundaryStatus": "covered_backend_boundary",
+      "explanation": "Casos controlados cubren tablas distintas/compartidas y filtro de selección. La E2E posterior al ajuste autorizado compara entrada y salida reales con el oráculo SQL de cada plantilla y confirma el rechazo de tipo cruzado. No acredita una tabla compartida real ni aislamiento entre contextos autenticados; este último sigue pendiente en BE-02.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas-bases.json",
+          "sha256": "0fdb4694d72566e10463740107575af623c05d162b6a84840d19de818f79de14"
+        },
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-bases-entrada-salida-1795142669090.json",
+          "sha256": "bb1a0bdbbb15d5c19a8d3998470471b23f9a4efbafa1f5caa75e2b2d4f2b30af"
+        }
+      ]
+    },
+    {
+      "id": "FE-03",
+      "boundaryStatus": "backend_contract_delivered_frontend_external",
+      "explanation": "Backend entrega nuevo contrato y no depende de query/autocomplete de campos; la integración y tráfico React corresponden a los prompts externos, sin modificación del repo frontend.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/muestras-http-sanitizadas.json",
+          "sha256": "9f8e03d9e6e061d27fcf292871d7da77a4aec784d8c909be4cba6247036eccfa"
+        }
+      ]
+    },
+    {
+      "id": "FE-13",
+      "boundaryStatus": "backend_contract_delivered_frontend_external",
+      "explanation": "Backend entrega nuevo contrato y no depende de query/autocomplete de campos; la integración y tráfico React corresponden a los prompts externos, sin modificación del repo frontend.",
+      "evidence": [
+        {
+          "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/muestras-http-sanitizadas.json",
+          "sha256": "9f8e03d9e6e061d27fcf292871d7da77a4aec784d8c909be4cba6247036eccfa"
+        }
+      ]
+    }
+  ],
+  "visualBrowserExecuted": false,
+  "limitation": "La integración y E2E visual React corresponden al alcance frontend externo. No aprueba revisión arquitectónica global, CI remoto, PR/merges o entrega final.",
+  "baselineRefreshEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json",
+    "sha256": "55b4719980a2a2ba61444b6482ebc14e3239d8d00a5014e25ea28998c7898bbc"
+  }
+}

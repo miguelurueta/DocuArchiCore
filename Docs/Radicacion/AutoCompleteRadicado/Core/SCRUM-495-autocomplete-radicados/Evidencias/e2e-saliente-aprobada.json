@@ -1,0 +1,116 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T22:30:52.596984+00:00",
+  "scope": "real_api_database_single_authorized_context",
+  "status": "passed",
+  "direction": "saliente",
+  "realLogin": true,
+  "cases": [
+    {
+      "label": "saliente_fragmento_0",
+      "httpStatus": 200,
+      "durationMs": 24,
+      "requestId": "0HNQ5OCHABMLP:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_1",
+      "httpStatus": 200,
+      "durationMs": 15,
+      "requestId": "0HNQ5OCHABMLQ:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_2",
+      "httpStatus": 409,
+      "durationMs": 18,
+      "requestId": "0HNQ5OCHABMLR:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "saliente_fragmento_3",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLS:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_4",
+      "httpStatus": 200,
+      "durationMs": 15,
+      "requestId": "0HNQ5OCHABMLT:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_5",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLU:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_6",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLV:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_limite_1",
+      "httpStatus": 200,
+      "durationMs": 18,
+      "requestId": "0HNQ5OCHABMM0:00000001",
+      "items": 1,
+      "hasMore": true
+    },
+    {
+      "label": "saliente_limite_20",
+      "httpStatus": 200,
+      "durationMs": 24,
+      "requestId": "0HNQ5OCHABMM1:00000001",
+      "items": 20,
+      "hasMore": true
+    },
+    {
+      "label": "saliente_repeticion_0",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM2:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_repeticion_1",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM3:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_repeticion_2",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM4:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_detalle_compatible",
+      "httpStatus": 200,
+      "durationMs": 24
+    }
+  ],
+  "source": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  },
+  "globalAcceptance": "pending_second_real_context"
+}

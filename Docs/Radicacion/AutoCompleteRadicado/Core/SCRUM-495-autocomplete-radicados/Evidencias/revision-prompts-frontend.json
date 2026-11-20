@@ -1,0 +1,84 @@
+{
+  "issueKey": "SCRUM-495",
+  "reviewedAtUtc": "2026-11-18T15:22:09.273024+00:00",
+  "reviewedBy": "Codex",
+  "kind": "frontend-prompt-contract-and-portability-review",
+  "status": "reviewed_for_contract_and_portability",
+  "automaticBackendReviewApplied": false,
+  "runtimeApproval": false,
+  "apiErrorApplicability": "Frontend consumption of existing API contract. No server API or error behavior changed. ERR requirements preserved for consumption and future integration evidence.",
+  "changes": [
+    "Validation meta.Status error",
+    "Validation TechnicalCode LONGITUD_TEXTO_INVALIDA",
+    "Explicit error-contract applicability and integration evidence",
+    "Preserved portable standalone React instructions"
+  ],
+  "prompts": [
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md",
+      "sha256": "043da87d481ae1394c12511f3f6eb5976841f43827e0e0d54d554d51de8af0d0",
+      "jsonExamplesParsed": 4,
+      "validationExampleMatchesReviewedSource": true,
+      "portableWithoutCoordinatorLinks": true,
+      "scope": "frontend_consumption_only"
+    },
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md",
+      "sha256": "b220cc010465b1fcf1690e8bee2bd69009dd5d353051d8b781c1b9fd8fd8ee99",
+      "jsonExamplesParsed": 5,
+      "validationExampleMatchesReviewedSource": true,
+      "portableWithoutCoordinatorLinks": true,
+      "scope": "frontend_consumption_only"
+    },
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md",
+      "sha256": "87a9416f30c599c86054fc5d8834fb8d85bfff0f8714880822053ad6681a30bd",
+      "jsonExamplesParsed": 4,
+      "validationExampleMatchesReviewedSource": true,
+      "portableWithoutCoordinatorLinks": true,
+      "scope": "frontend_consumption_only"
+    }
+  ],
+  "previousSources": [
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md",
+      "sha256": "0ef4e23868b97f600a16725370ec71024c70f82a40720f9c4cb7e5403f9d84e7",
+      "copy": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-01-integracion-autocomplete.md.txt"
+    },
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md",
+      "sha256": "420980b65c460c0637506cc29f2c8573dd20210511875fbc039d4e7762be11d4",
+      "copy": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-02-presentacion-y-relaciones.md.txt"
+    },
+    {
+      "prompt": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md",
+      "sha256": "d14a3eea34a511b2aeff7077445ba5d269a75464ecd210becf5b7e2fe4e25ad3",
+      "copy": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-05-concurrencia-y-accesibilidad.md.txt"
+    }
+  ],
+  "reviewedCode": [
+    {
+      "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs",
+      "sha256": "21998205d671431245dbaa51dd76a9260f01bebc483f279b0e08e9ae9bb0f119"
+    },
+    {
+      "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+      "sha256": "ac5b576c0c967b77918d130dc701ab3e52c8901592b841752cd7b7872c89769f"
+    },
+    {
+      "path": ".tmp/scrum495-grafo/MiApp.Services/Service/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs",
+      "sha256": "c59014a9da5fb7f8c7eccb40addae9b8a948ca7a8cee9820bc22d64f3a5fa4fb"
+    }
+  ],
+  "existingControlledTestEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+    "sha256": "f280c4974ee52184478edf16f63dd2ecb1a2309158439c38e9aa3160e54fdf6e",
+    "scope": "Existing 67 controlled cases; not rerun for this text correction."
+  },
+  "limitations": [
+    "No React code, build or browser tests executed.",
+    "No HTTP requests, SQL writes, CI or workflows executed.",
+    "Existing E2E real global status remains partial.",
+    "No automatic PASS reused from historical prompt versions."
+  ]
+}

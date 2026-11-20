@@ -1,0 +1,60 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T20:37:25.279050+00:00",
+  "status": "awaiting_real_acceptance_inputs",
+  "taskProgress": {
+    "completed": 58,
+    "total": 67,
+    "pendingIds": [
+      "2.3",
+      "8.3",
+      "8.4",
+      "8.5",
+      "8.8",
+      "10.2",
+      "10.3",
+      "10.4",
+      "10.5"
+    ]
+  },
+  "localDevelopmentDelivery": {
+    "state": "verified",
+    "repositories": 7,
+    "buildExitCode": 0,
+    "coordinatorSha": "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+    "evidence": "entrega-desarrollo-actualizada.json"
+  },
+  "currentLocalConfiguration": {
+    "scope": "read_only",
+    "databaseWrites": 0,
+    "evidence": "configuracion-local-actual.json"
+  },
+  "validation": {
+    "documentaryStatus": "passed",
+    "symbols": 79,
+    "markdownLinks": 100,
+    "errEvidenceHashes": 24,
+    "historicalEvidencePreserved": 38,
+    "openSpecStrict": "passed",
+    "runnerSyntax": "passed"
+  },
+  "pendingInputs": [
+    {
+      "id": "outgoing_configuration",
+      "required": "Specific authorization to change only the default flag of the unique active outgoing template 69 from 0 to 1; then run the outgoing real E2E.",
+      "plan": "Plan-Ajuste-Saliente.md",
+      "executed": false
+    },
+    {
+      "id": "second_real_context",
+      "required": "Another authorized real authentication context, using an identified local profile/configuration without sharing secrets.",
+      "executed": false
+    }
+  ],
+  "scopeNotes": [
+    "No React implementation performed.",
+    "No database configuration/document/relationship/counter writes performed.",
+    "Real acceptance remains partial; existing 18 cases were not rerun for documentary changes.",
+    "No remote publication, CI/workflow, merge, archive or Jira closure performed."
+  ]
+}

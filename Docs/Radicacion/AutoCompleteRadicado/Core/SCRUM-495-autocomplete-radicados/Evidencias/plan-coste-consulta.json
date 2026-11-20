@@ -1,0 +1,84 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "measured_incoming_only",
+  "source": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json",
+    "sha256": "f65ec95d93b57297596e1cd71af1585ebd3637574d333846a27d895d7536c50d"
+  },
+  "measurements": [
+    {
+      "idPlantilla": 67,
+      "textLength": 2,
+      "limit": 2,
+      "sqlCaptureSha256": "1eec587ec84e931428e281416fde5e6a93fe0ce0c2c2feb3f19955943acc19a8",
+      "explainRows": [
+        {
+          "id": 1,
+          "select_type": "PRIMARY",
+          "table": "r",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 883,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 4,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "eq_ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "12",
+          "ref": "const,docuarchi.r.id_Radicado",
+          "rows": 1,
+          "Extra": "Using where"
+        },
+        {
+          "id": 3,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 577,
+          "Extra": "Using where"
+        },
+        {
+          "id": 2,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "d",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 883,
+          "Extra": "Using where"
+        }
+      ],
+      "helperDurationMs": 10778,
+      "note": "Tiempo del helper incluye arranque PowerShell; las duraciones HTTP repetidas se registran aparte. No demuestra rendimiento de un volumen de producción mayor."
+    }
+  ],
+  "observedHttpDurationsMs": [
+    210,
+    53,
+    53,
+    23,
+    23,
+    20,
+    21,
+    23,
+    45,
+    22,
+    17,
+    19,
+    118
+  ],
+  "interpretation": "En el volumen local hay escaneo y filesort en la tabla documental y subconsultas dependientes. LIMIT acota respuesta, no coste total. No se añadieron índices ni se certifica escalabilidad de un volumen de producción mayor. La medida saliente queda pendiente."
+}

@@ -1,0 +1,113 @@
+from pathlib import Path
+from datetime import datetime, timezone
+from collections import Counter
+import hashlib, json, re, subprocess
+
+root = Path.cwd()
+change = root / 'openspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c'
+ev = root / 'Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias'
+
+def read(path):
+    return path.read_text(encoding='utf-8-sig')
+
+def save(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+design = read(change / 'design.md')
+spec = read(change / 'specs/jira-scrum-495/spec.md')
+tasks = read(change / 'tasks.md')
+decisions = set(re.findall(r'^### (D-\d+) ', design, re.M))
+requirements = set(re.findall(r'^### Requirement: (RQ-\d+) ', spec, re.M))
+records = []
+for line in tasks.splitlines():
+    if not line.startswith('- ['):
+        continue
+    match = re.fullmatch(r'- \[([ x])\] (\d+\.\d+) \[([SML])\] (.+)\. Área/archivos: `([^`]+)`\. Origen: (.+)\. Verificación: (.+)\.', line)
+    assert match, f'Tarea no atómica/formato incompleto: {line}'
+    state, key, complexity, action, area, origins, assertion = match.groups()
+    ds = re.findall(r'D-\d+', origins)
+    rqs = re.findall(r'RQ-\d+', origins)
+    assert ds and rqs and set(ds) <= decisions and set(rqs) <= requirements, key
+    assert not re.search(r'implementar UI|hacer backend|ajustar todo|probar cambios', action, re.I), key
+    records.append({'id':key,'complexity':complexity,'area':area,'decisions':ds,'requirements':rqs,
+                    'status':'completed_planning' if state == 'x' else 'pending'})
+assert len(set(t['id'] for t in records)) == len(records)
+assert {d for t in records for d in t['decisions']} == decisions
+assert {r for t in records for r in t['requirements']} == requirements
+assert {t['id'] for t in records if t['status']=='completed_planning'} == {'1.1','1.2','1.3'}
+
+state = json.loads(read(change / 'orchestration-state.json'))
+repos = {r['name']:r for r in state['repos']}
+order = ['MiApp.DTOs','MiApp.Models','MiApp.Repository','MiApp.Services','DocuArchi.Api','DocuArchiCore']
+for i, name in enumerate(order):
+    repo = repos[name]
+    assert repo['impactType']=='implementation_required'
+    assert set(repo['dependsOn']) <= set(order[:i])
+    assert repo['validation']['conclusion']=='pending'
+    if name!='DocuArchiCore':
+        assert repo['pr']=={'url':'n/a','number':None,'state':'planned'}
+assert repos['DocuArchiCore']['pr']['number']==785
+assert state['localDelivery']['development']=='pending' and state['localDelivery']['final']=='pending'
+assert repos['DocuArchiCore.Abstractions']['impactType']=='no_code_change'
+assert repos['DocuArchiCore.Web']['impactType']=='no_code_change'
+
+plan_rows = []
+for line in design.split('PR Plan:',1)[1].split('## Risks',1)[0].splitlines():
+    cells = [x.strip() for x in line.strip().strip('|').split('|')]
+    if len(cells)==6 and cells[0].isdigit():
+        plan_rows.append(cells)
+assert [r[1] for r in plan_rows]==order
+for row in plan_rows:
+    deps = [] if row[4]=='none' else row[4].split(', ')
+    assert set(deps)==set(repos[row[1]]['dependsOn'])
+assert plan_rows[-1][2:4]==['final_integration','full_reconstruct']
+
+review = json.loads(read(change / 'architecture-review.json'))
+assert review['status']=='pending'
+assert review['apiErrorReview']['scope']=='new_api'
+assert [r['id'] for r in review['apiErrorReview']['requirements']]==[f'ERR-{i:02d}' for i in range(1,9)]
+assert all(r['status']=='pending' for r in review['apiErrorReview']['requirements'])
+assert review['codeReadabilityReview']['members']==[]
+names = json.loads(read(ev / 'revision-nombres-tipos.json'))
+assert names['status']=='planned' and names['reviewedSymbols']==[] and not names['automaticCoverageClaimed']
+
+inspection = json.loads(read(ev / 'inspeccion-fuentes-planificacion.json'))
+for source in inspection['sources']:
+    assert sha(root / source['path'])==source['sha256'], source['path']
+for repo in inspection['repositories']:
+    path = Path(repo['root'])
+    args = ['git','-c',f'safe.directory={path.as_posix()}','-C',str(path)]
+    head = subprocess.check_output(args+['rev-parse','HEAD'],text=True).strip()
+    assert head==repo['sha'], repo['repo']
+    if repo['repo']!='DocuArchiCore':
+        status = subprocess.check_output(args+['status','--short'],text=True,encoding='utf-8').strip().splitlines()
+        assert status==repo['dirtyPaths'], repo['repo']
+
+docs = ev.parent
+links_checked = 0
+for path in docs.glob('*.md'):
+    for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', read(path)):
+        if '://' in target or target.startswith('#'):
+            continue
+        assert (path.parent / target.partition('#')[0]).exists(), f'{path.name}: {target}'
+        links_checked += 1
+
+counts = {'total':len(records),'completedPlanning':3,'pending':len(records)-3,
+          'complexity':dict(Counter(t['complexity'] for t in records))}
+save(ev / 'mapa-tareas-planificacion.json', {'issueKey':'SCRUM-495','createdAtUtc':datetime.now(timezone.utc).isoformat(),
+     'scope':'planning_only','decisions':sorted(decisions),'requirements':sorted(requirements),'tasks':records,'counts':counts})
+result = {'issueKey':'SCRUM-495','status':'passed','scope':'planning_only',
+          'checkedAtUtc':datetime.now(timezone.utc).isoformat(), 'decisionsCovered':len(decisions),
+          'requirementsCovered':len(requirements),'tasks':counts,'planRepos':order,'localLinksChecked':links_checked,
+          'sourceHashesCurrent':len(inspection['sources']), 'siblingChangesPreserved':True,
+          'checks':['atomic_task_fields','decision_requirement_coverage','dependency_order','plan_state_consistency',
+                    'runtime_reviews_pending','method_and_type_review_separated','source_hashes','sibling_heads_status','local_document_links'],
+          'productImplemented':False,'runtimeTestsExecuted':False,'e2eExecuted':False,
+          'command':'python .tmp/scrum495-validar-refinamiento.py',
+          'validatorSha256':sha(Path(__file__)),
+          'files':[{'path':p.relative_to(root).as_posix(),'sha256':sha(p)} for p in sorted(change.rglob('*')) if p.is_file()]}
+save(ev / 'validacion-planificacion.json', result)
+print(json.dumps({k:result[k] for k in ['status','scope','decisionsCovered','requirementsCovered','tasks','localLinksChecked','sourceHashesCurrent']},ensure_ascii=False))

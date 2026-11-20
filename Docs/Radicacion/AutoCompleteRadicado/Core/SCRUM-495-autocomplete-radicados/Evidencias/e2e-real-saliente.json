@@ -1,0 +1,17 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "pending_positive_case",
+  "negativeConfigurationCase": {
+    "label": "saliente_configuracion_invalida",
+    "httpStatus": 500,
+    "durationMs": 21,
+    "requestId": "0HNQ5FFQG158G:00000001",
+    "items": null,
+    "hasMore": null
+  },
+  "reason": "Plantilla 69 activa con util_default_radicado=0. Se conserva la configuración; no hay autorización recibida para modificarla.",
+  "source": {
+    "path": "Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json",
+    "sha256": "f65ec95d93b57297596e1cd71af1585ebd3637574d333846a27d895d7536c50d"
+  }
+}

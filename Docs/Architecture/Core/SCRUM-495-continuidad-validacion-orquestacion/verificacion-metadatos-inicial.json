@@ -1,0 +1,54 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-19T17:37:59.729707+00:00",
+  "status": "passed",
+  "scope": "same_change_operational_metadata_continuity",
+  "files": [
+    {
+      "path": "Tools/jira-open/opsxj.ps1",
+      "sha256": "8764dd1146192393511bbb68b10f93d238710996b71b745cfdb899198e6876cc"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-validation-evidence.ps1",
+      "sha256": "659fa48794b2def106289c2ee63e236dd493e3f5b0db5da17fe7773f10f8a5c6"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-same-change-evidence.ps1",
+      "sha256": "fe2525d7b6d9303558100d25edf79200ea8e9c098572190cce06b61ecc81fffb"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
+      "sha256": "75f070b8d944770a17bb3920271bb9f556abb55f75b8d14b9fa9361a72db8d47"
+    }
+  ],
+  "executedTests": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-same-change-evidence.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-metadatos-flujo-tests.json",
+        "sha256": "6b600102d5a4cec7042cbaa2162ec7c4109136f4bebf405b64fdca288c674197"
+      }
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-validation-evidence.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-regresion-validacion-flujo.log",
+        "sha256": "b4ff095e7fb44aa8d58ce5a006f9c4971e03887f65eab4c2c06875f11a8c4c96"
+      }
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-architecture-review-gate.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-regresion-revision-flujo.log",
+        "sha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c"
+      }
+    }
+  ],
+  "newAssertions": 21,
+  "ciJobsAdded": 0,
+  "apiOrProductionCSharpChanged": false,
+  "strictGatesRetained": true
+}

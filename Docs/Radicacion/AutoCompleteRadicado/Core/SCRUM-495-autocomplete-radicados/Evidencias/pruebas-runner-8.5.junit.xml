@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="A→B→A cambia Authorization en el mismo transporte y permite los mismos documentos entre usuarios" time="0.073618" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="detecta una respuesta anterior al cambiar a B" time="0.012008" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="detecta que el retorno a A conserva resultados de B" time="0.013576" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="dos logins del mismo contexto no completan BE-02" time="0.006998" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="detecta autenticación retenida cuando se omite el bearer" time="0.013067" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="rechaza una correlación reutilizada aunque los documentos coincidan" time="0.006998" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="exige que cada requestId se registre con su actor real, sin coincidencias por prefijo" time="0.000411" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="una diferencia de empresa no es necesaria; cambiar módulo o alias también distingue contexto" time="0.000094" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="observa únicamente las claves de contexto del JWT; no usa su renovación como cambio de usuario" time="0.000353" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="una contraseña diferente en la misma cuenta no constituye otro perfil de contexto" time="0.000196" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="el oráculo escapa comodines literales y rechaza identificadores SQL no acreditados" time="0.000231" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="los errores públicos distinguen pendiente/fallo y nunca copian mensajes sensibles" time="0.000123" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495CambioContexto.test.js"/>
+	<testcase name="el oráculo proyecta contexto civil y null, comprueba plantilla y mide limite+1" time="0.002788" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<testcase name="el oráculo detecta referencia ambigua en lugar de descartar el documento" time="0.000448" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<testcase name="una plantilla de A inexistente en B se contrasta con 404, sin añadir permisos de propietario" time="0.000849" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<testcase name="una fuente sin el mapeo acreditado queda pendiente; no fabrica contexto null" time="0.000671" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<testcase name="un snapshot cambiado impide acreditar ausencia de escrituras" time="0.000261" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<testcase name="un identificador malicioso del catálogo se rechaza antes de leer documentos" time="0.000164" classname="test" file="D:\imagenesda\GestorDocumental\DocuArchiCore\DocuArchiCore\Tools\e2e-agent\test\scrum495OraculoContexto.test.js"/>
+	<!-- tests 18 -->
+	<!-- suites 0 -->
+	<!-- pass 18 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 384.3055 -->
+</testsuites>

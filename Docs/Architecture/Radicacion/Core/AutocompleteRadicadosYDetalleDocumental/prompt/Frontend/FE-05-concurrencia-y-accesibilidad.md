@@ -2,6 +2,8 @@
 
 Fecha: 2026-11-06. Estado: instrucciones autocontenidas para implementar en React; sin SCRUM asignado ni ejecución de aceptación acreditada. Este archivo incluye los contratos y criterios necesarios para su responsabilidad y puede utilizarse individualmente.
 
+Actualización de contrato: 2026-11-18, contrastada con la implementación backend de SCRUM-495. No asigna SCRUM al trabajo React ni acredita su integración o aceptación. Los ejemplos JSON siguen siendo ilustrativos.
+
 ## ROL Y ENTORNO DE TRABAJO
 
 Actúa como arquitecto frontend y desarrollador senior React/TypeScript en el workspace React donde se ejecute este prompt. Lee sus AGENTS.md, package.json, convenciones, configuración de pruebas y documentación local. Todas las rutas de código mencionadas son relativas a ese workspace; localizar los símbolos por nombre si cambiaron de carpeta. Registrar la rama/commit y preservar trabajo ajeno.
@@ -107,14 +109,14 @@ Error de validación HTTP 400:
     "Total": 0,
     "Page": 0,
     "PageSize": 0,
-    "Status": "validation-error",
+    "Status": "error",
     "RequestId": "ejemplo-busqueda-003",
     "ResponseVersion": "1.0",
     "RetryAfterMs": null,
     "Metadata": {
       "Stage": "validacion",
       "Operation": "ValidarSolicitudAutocompleteRadicados",
-      "TechnicalCode": "TEXT_LENGTH_INVALID",
+      "TechnicalCode": "LONGITUD_TEXTO_INVALIDA",
       "TechnicalDetail": "La longitud del texto normalizado está fuera del rango admitido."
     }
   },
@@ -131,6 +133,8 @@ Error de validación HTTP 400:
 ~~~
 
 El fallo tiene success=false, data=null, errors con Type/Code/Message/UserMessage/Field y meta.RequestId. Mostrar UserMessage funcional y conservar RequestId; el diagnóstico técnico de Metadata no es el mensaje principal.
+
+En esta API, meta.Status es "error" para los fallos funcionales/técnicos y "dependency-unavailable" para HTTP 503; no usar "validation-error". La longitud inválida detectada tras normalizar texto tiene TechnicalCode="LONGITUD_TEXTO_INVALIDA". Es un diagnóstico, no el código público: decidir por HTTP y errors[].Code. Una causa técnica desconocida conserva TechnicalCode=null; no fabricarla ni convertirla en un texto de proveedor.
 
 Códigos públicos del endpoint: HTTP 400 para SOLICITUD_INVALIDA, PLANTILLA_INVALIDA, TEXTO_INVALIDO, TIPO_INVALIDO, LIMITE_INVALIDO o CONTEXTO_INVALIDO; 404 para PLANTILLA_NO_ENCONTRADA; 409 para IDENTIDAD_INCONSISTENTE; 500 para CONFIGURACION_INVALIDA o CONSULTA_FALLIDA; 503 para DEPENDENCIA_NO_DISPONIBLE. Todos llevan prefijo RADICADOS_AUTOCOMPLETE_. Un 404 no equivale a búsqueda vacía. No mostrar resultados parciales de una respuesta fallida.
 
@@ -175,9 +179,11 @@ El alta conserva radicadoRelacionados con consecutivoRelacionadohijo, idregistro
 - Revisar tests del indicador observando etiqueta asociada y estado real, sin alterar UI para satisfacer un selector incorrecto. Las pruebas excluidas por filtro no cuentan como ejecutadas.
 - Ejecutar pruebas unitarias/componentes y recorrido de navegador con contratos reales cuando esté disponible. Un snapshot DOM no acredita accesibilidad completa y los mocks no certifican servicio.
 
-## RESTRICCIONES Y TRATAMIENTO DE ERRORES
+## APLICABILIDAD / CONTRATO DE ERRORES
 
 Tipo: frontend. Cambiar únicamente React/TypeScript y documentación local de esta responsabilidad. Mantener tipos estrictos, clientes HTTP, autenticación y helpers existentes. Las APIs son fronteras de consumo: cualquier corrección servidor necesaria se comunica mediante contrato, caso reproducible y respuesta HTTP, sin editar servidor desde esta implementación.
+
+Aplicabilidad ERR-01 a ERR-08: este trabajo consume el contrato y diagnóstico existentes, sin crear ni modificar APIs servidor. Preservar el significado de message, los códigos públicos, estados HTTP, casing, null y correlación. El backend conserva las responsabilidades de causa, sanitización y logs; React no las fabrica ni las sustituye. Exigir evidencia del contrato HTTP serializado del entorno integrado, de compatibilidad del consumidor, de manejo seguro de causas conocidas/desconocidas y de correlación visible en Network bajo Production. Una revisión de prompt o pruebas con mocks no acreditan esas ejecuciones.
 
 Distinguir éxito vacío, error HTTP, success=false, respuesta incompatible y cancelación. Mostrar errors[].UserMessage funcional, conservar errors[].Code y meta.RequestId y usar un mensaje seguro de respaldo si el cuerpo falta. No decidir comportamiento por comparación de textos de message. No registrar ni mostrar excepciones crudas, SQL sensible, rutas, stack traces, tokens, passwords, connection strings o contenido documental. El diagnóstico técnico seguro sirve a soporte; no prometer salida automática en Console.
 

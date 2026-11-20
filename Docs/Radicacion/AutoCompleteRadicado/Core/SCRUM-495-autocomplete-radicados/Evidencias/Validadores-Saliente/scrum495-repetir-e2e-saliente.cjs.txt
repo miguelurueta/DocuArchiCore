@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const {once}=require('node:events');
+const root=process.cwd(),ev=path.join(root,'Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias');
+const active=path.join(ev,'e2e-real-actual.json'),original=fs.readFileSync(active);
+const final=path.join(ev,'e2e-real-entrada-salida.json');
+if(fs.existsSync(final))throw Error('NEW_RESULT_ALREADY_EXISTS');
+const checkpoint=require(path.join(root,'.tmp/scrum495-verificar-entrega.cjs'));
+const adjustment=JSON.parse(fs.readFileSync(path.join(ev,'ajuste-autorizado-plantilla-69.json'),'utf8'));
+if(adjustment.status!=='passed'||!adjustment.committed||adjustment.rowsAffected!==1||!adjustment.incomingUnchanged)throw Error('AUTHORIZED_ADJUSTMENT_REQUIRED');
+const own=path.join(root,'.tmp','scrum495-e2e-repeticion-'+Date.now());fs.mkdirSync(own,{recursive:true});
+fs.writeFileSync(path.join(own,'e2e-real-actual-anterior.json'),original);
+async function main(){
+ let child,code;
+ try{
+  child=cp.spawn(process.execPath,[path.join(root,'Tools/e2e-agent/run-scrum495-autocomplete-real.cjs'),'--live','--current-test-db'],{cwd:root,windowsHide:true,env:process.env,stdio:['ignore','pipe','pipe']});
+  const output=fs.createWriteStream(path.join(own,'runner-private.log'));
+  child.stdout.pipe(output,{end:false});child.stderr.pipe(output,{end:false});
+  [code]=await once(child,'exit');output.end();
+  if(fs.existsSync(active))fs.copyFileSync(active,final);
+ }finally{
+  if(child&&child.exitCode===null){child.kill('SIGTERM');await once(child,'exit');}
+  fs.writeFileSync(active,original);
+ }
+ const result=JSON.parse(fs.readFileSync(final,'utf8'));
+ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+ if(sha(fs.readFileSync(active))!==sha(original))throw Error('HISTORICAL_REPORT_NOT_PRESERVED');
+ console.log(JSON.stringify({status:result.status,runnerExitCode:code,phase:result.phase,realLogin:result.realLogin,cases:result.cases?.length,pending:result.pending,sqlUnchanged:!!result.sql?.afterSha256&&result.sql.afterSha256===result.sql.beforeSha256,ownedHostStopped:result.ownedHostStopped,ownedPortClosed:result.ownedPortClosed,evidence:path.relative(root,final),overallAcceptance:'pending_second_real_context'}));
+ process.exitCode=code||0;
+}
+main().catch(()=>{console.log(JSON.stringify({status:'failed',evidence:path.relative(root,final),privateLog:path.relative(root,own)}));process.exitCode=1;});

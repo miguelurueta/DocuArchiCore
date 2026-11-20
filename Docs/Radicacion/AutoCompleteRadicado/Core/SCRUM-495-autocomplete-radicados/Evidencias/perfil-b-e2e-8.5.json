@@ -1,0 +1,55 @@
+{
+  "issueKey": "SCRUM-495",
+  "status": "existing_profile_validated_by_real_login_and_autocomplete",
+  "recordedAtUtc": "2026-11-19T14:42:17.229321+00:00",
+  "profileLabel": "SCRUM495_B",
+  "managementUserId": 140,
+  "radicadorId": 25,
+  "sameCompany": true,
+  "sameModule": true,
+  "sameAlias": true,
+  "grantFlagsIdentical": false,
+  "qualification": "Cuenta activa existente con identidad de radicación y perfil registrado; login y consultas reales aprobados. No se exige igualdad de todas las capacidades de UI ni se cambian permisos.",
+  "privateConfigPath": ".tmp/scrum495-perfil-b.local.json",
+  "privateConfigIgnoredByGit": true,
+  "passwordEnvReference": "E2E_PASSWORD",
+  "passwordStoredInNewConfig": false,
+  "credentialsPublished": false,
+  "accountsCreated": 0,
+  "permissionsChanged": 0,
+  "realLoginValidated": true,
+  "runtimeEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-contextos-1795098908077-7c32aa.json",
+    "sha256": "d5d84ad237d1e10ff19fe5db83a23a8dcfb2628c496408839690e57868d42906"
+  },
+  "actorEvidence": [
+    {
+      "case": "A_inicial",
+      "managementUserId": 141,
+      "requestId": "0HNQ699AGJKB2:00000001",
+      "correlated": true
+    },
+    {
+      "case": "B_actual",
+      "managementUserId": 140,
+      "requestId": "0HNQ699AGJKB4:00000001",
+      "correlated": true
+    },
+    {
+      "case": "B_consulta_de_A",
+      "managementUserId": 140,
+      "requestId": "0HNQ699AGJKB5:00000001",
+      "correlated": true
+    },
+    {
+      "case": "A_retorno",
+      "managementUserId": 141,
+      "requestId": "0HNQ699AGJKB6:00000001",
+      "correlated": true
+    }
+  ],
+  "command": "node Tools/e2e-agent/run-scrum495-contextos-real.cjs --config-b .tmp/scrum495-perfil-b.local.json --live --current-test-db",
+  "apiStarted": true,
+  "ownedHostStopped": true,
+  "ownedPortClosed": true
+}

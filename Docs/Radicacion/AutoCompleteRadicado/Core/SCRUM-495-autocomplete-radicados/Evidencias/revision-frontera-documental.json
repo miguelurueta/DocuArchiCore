@@ -1,0 +1,19 @@
+{
+  "scope": "documentary_boundary_not_functional_acceptance",
+  "reviewedAtUtc": "2026-11-18T13:50:09.464703+00:00",
+  "sourceDigest": "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+  "symbols": 79,
+  "diagrams": 4,
+  "useCases": 4,
+  "endpoints": 1,
+  "programSha256": "4b49036263cd2adb86d7780b9b44694cd7cddde0fbbe025e407690fdcb3243b0",
+  "observedGlobalConfiguration": [
+    "El controller declara ApiController/Authorize. Se conserva el mecanismo global JWT y se leen defaulalias/usuarioid con IClaimValidationService. Actor positivo int; no política de propietario nueva. 401/403 pueden tener cuerpo vacío y OpenAPI los declara void explícito. Revisar Program.cs como contexto global, no como API reimplementada.",
+    "JSON global PropertyNamingPolicy=null conservado. DTO nuevos fijan camelCase y números Strict. El filtro local de orden -3000 anticipa binding automático sólo en esta acción. Id positivo seguro, texto trim 2..60, tipo trim/minúsculas entrante|saliente, límite omitido 10 o entero 1..20; null explícito inválido. DeclaredRequired no acredita obligatoriedad funcional: validar DTO, filtro y servicio conjuntamente."
+  ],
+  "limits": [
+    "Sólo cinco repos y fuentes/contexto declarados.",
+    "MySQL ejecutado; no acredita otros proveedores ni E2E visual.",
+    "No certifica totalidad de comportamiento ni sustituye E2E/ERR/LEG; no añade CI."
+  ]
+}

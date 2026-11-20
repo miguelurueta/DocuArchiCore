@@ -1,0 +1,216 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T12:01:43.515068+00:00",
+  "status": "planning_inspection",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "sha": "ee8ba7dffd1a3201ae8c3f5bea354f4a57694b82",
+      "branch": "scrum-495-prompt-be-05-api-nueva-de-autocomplete-c",
+      "originMain": "63d6e8f1a4153ec062edffd54efe6b4b950f8a87",
+      "dirtyPaths": [
+        "?? Docs/Architecture/Radicacion/Core/SCRUM-495-autocomplete-radicados/"
+      ],
+      "projectFile": "DocuArchiCore.csproj"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "sha": "4e6a3e74a7674f8a66d19aea96eb8d9f10195309",
+      "branch": "main",
+      "originMain": "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+      "dirtyPaths": [
+        "M DocuArchi.Api.csproj.user",
+        " M appsettings.Development.json"
+      ],
+      "projectFile": "DocuArchi.Api.csproj"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "branch": "main",
+      "originMain": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "dirtyPaths": [
+        "?? packages.lock.json"
+      ],
+      "projectFile": "DocuArchiCore.Abstractions.csproj"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "sha": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "branch": "main",
+      "originMain": "e954ae77480ea308e302566c3bd25538b05ec545",
+      "dirtyPaths": [],
+      "projectFile": "MiApp.DTOs.csproj"
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "sha": "3f7a94ae0eca86538438718f888a76b5d880128f",
+      "branch": "main",
+      "originMain": "d654f0686def2662c614d72cdbed4b17fa208bd4",
+      "dirtyPaths": [],
+      "projectFile": "MiApp.Models.csproj"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "sha": "d3b97336b0bb73a088c234f5725cd560b4ac335f",
+      "branch": "main",
+      "originMain": "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+      "dirtyPaths": [],
+      "projectFile": "MiApp.Repository.csproj"
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "sha": "2e79cd3d8f2a80d24ee5a0ac6f4c2981fb258eaa",
+      "branch": "main",
+      "originMain": "611480a0606506c9b33188ed65490e3d095a5611",
+      "dirtyPaths": [],
+      "projectFile": "MiApp.Services.csproj"
+    }
+  ],
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "90c36e8282b2ba94a30e9f28038f4301648f86737c1ed90d6b2b0ddaac707ce6",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-LEGIBILIDAD-METODOS.md",
+      "sha256": "61eb3e82e4f0469120a2e3c390021d6e931ff049f951f34c071af5210033d2ed",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-DIAGNOSTICO-ERRORES-API.md",
+      "sha256": "e15be5f533c4a439a1f001138fbd9dbc1fe1d548dfb095c1439d9607d6030514",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md",
+      "sha256": "005d89e519444a8b87fd48c9326c970aeecdd1747f9816ff905f68b0634f7a3f",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+      "sha256": "8a7d8321ccfd62d5e7170408cb9f0aaa7ed452d981332d9e8d613f4a8c528a47",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Tools/jira-open/code-readability/Program.cs",
+      "sha256": "cd6d39546d914ac9137153834881d301d0af6cde6f198aed3dad22a8c020c916",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "openspec/context/repo-catalog.json",
+      "sha256": "64a79ec4f8e4a44fbc815b6a742ca4a4318afc2cbb7812ec9ed1928056ae0d92",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "openspec/context/multi-repo-context.md",
+      "sha256": "40cfe071bd56baed2865d992087dd9cb91ebd21d3bff326470c406b8edd3737b",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Backend/BE-05-autocomplete-radicados.md",
+      "sha256": "8779817caee1a8b5371fe29cb70f68eb4f31e1bc2ebe34b39674ef1463faecd3",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/02-Contrato-Autocomplete-Radicados.md",
+      "sha256": "af07e90486c58a7f4055193b59bc44338ccdfe18271d71c806940e477ee7c8a8",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/01-Exploracion-Consolidada.md",
+      "sha256": "fb9ecd6886151f5e7547009c29c9f96dc8c0591ee6578615ba4f0722e8c3eea5",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/Exploracion/03-Guia-Integracion-Frontend.md",
+      "sha256": "74c37564657a81580a3010c7125776c9f75010aef753ef8ca750b9f96b10e1c8",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "Docs/Architecture/Radicacion/Core/SCRUM-491-resolucion-documental-compartida/Traspaso-BE02-BE05.md",
+      "sha256": "e9c6ea9c8a9f990300ac5486a4e443dc6e985199000a0f822894e47249588639",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/ResolucionDocumental/ResolucionDocumentoRadicacionService.cs",
+      "sha256": "93a7bdc36ae725297191dd5e426cc0442150a4ef7bb648b6a0d0211a7960dba5",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/ResolucionDocumental/Errors/ErroresResolucionDocumental.cs",
+      "sha256": "a58b156116fd5e32ce9b5e1f6cbf3ec31770bbc04e957728a004881a1eabd2f1",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/ResolucionDocumental/ResolucionDocumentoRadicacionRepository.cs",
+      "sha256": "a8a004fdfc318cee056d256d1a7b4145d666eb2750808c6129a8398ffc96a86f",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/PlantillaRadicado/SystemPlantillaRadicadoR.cs",
+      "sha256": "d40b0d1da5cfa404677d4ce184f8f1450e21eefba3fd49a5e07598ec262838b3",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/Radicador/ConsultaPrevia/Query/FuenteDocumentalConsultaPreviaRepository.cs",
+      "sha256": "d08e91d0ea06f469454830e9c29f7d0002edf0d78909a62e939e5dc66df9fe28",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/ResolucionDocumental/ResolucionDocumentalModels.cs",
+      "sha256": "42fda007d64e2c5366fd06998f430a66542af3c3cab1f86f89dc442f3e85e070",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../MiApp.Services/Service/Radicacion/ConsultaPrevia/Detalle/ConsultaPreviaRadicadoDetalleService.cs",
+      "sha256": "a229691615deb9008228090dcca31171a59522584b2c8b752d4ae6cebae81ae1",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../DocuArchi.Api/Program.cs",
+      "sha256": "5675b80e83f14832f98e50c2e200b06a72d4cc0285bc6d09e8f09b5fadb39cdb",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/DependencyInjection/ConsultaPreviaRadicadoServiceCollectionExtensions.cs",
+      "sha256": "72f71d299bba7f6ff9987ee597bdc2976c99749eed7603c99f4b3edf42ba4e21",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/Filters/ExpedienteAutocompleteValidationResponseAttribute.cs",
+      "sha256": "1b043e46abfcb680044df36cdd37338525de4b21c1efe820cb05db4fa47446ab",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../DocuArchi.Api/Infrastructure/Filters/PreparacionModelStateAttribute.cs",
+      "sha256": "d9162f9720e20eae750cc1cf10346ffed3150914101ba96b6ad15defea4324e3",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/Radicacion/ConsultaPrevia/ConsultaPreviaRadicadoController.cs",
+      "sha256": "ea72c3b9a3e07689153d22ba74d26d2ff92b3de289a0138abb9289439512f82b",
+      "purpose": "contexto de planificación; no fuente implementada por SCRUM-495"
+    }
+  ],
+  "observations": [
+    "LEG v1 inventaría métodos, firmas de interfaz y constructores; no verifica nombres de clases/interfaces/modelos/propiedades por separado.",
+    "ProcesarDatosAsync puede superar regex mecánica y exige revisión semántica por miembro.",
+    "Existe patrón de filtro local Order=-3000 para anticipar ModelStateInvalidFilter; no copiar mensajes/catálogo de otros dominios.",
+    "JSON global PropertyNamingPolicy=null; fijar camelCase sólo en DTO nuevos.",
+    "ResolverPlantillaOperativaRadicacionAsync exige conexión/transacción al aportar idPlantillaEsperada; la búsqueda leerá sin ese argumento y contrastará selección explícita.",
+    "Detalle existente valida máximo 60 y resolver de identidad conserva ambigüedad global; verificar compatibilidad sin ampliar ni sustituir su contrato.",
+    "Models referencia DTOs; orden compatible de publicación: DTOs, Models, Repository, Services, API, Core."
+  ],
+  "runtimeEvidence": false,
+  "databaseAccessed": false,
+  "reactModified": false
+}

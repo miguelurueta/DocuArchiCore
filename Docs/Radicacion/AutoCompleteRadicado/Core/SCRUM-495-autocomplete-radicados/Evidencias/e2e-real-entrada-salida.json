@@ -1,0 +1,415 @@
+{
+  "issueKey": "SCRUM-495",
+  "scope": "real_api_database",
+  "startedAtUtc": "2026-11-18T22:26:42.997Z",
+  "status": "passed",
+  "phase": "complete",
+  "realLogin": true,
+  "syntheticJwt": false,
+  "explicitSqlWritesExecuted": 0,
+  "documentWritesExecuted": 0,
+  "cases": [
+    {
+      "label": "entrante_fragmento_0",
+      "httpStatus": 200,
+      "durationMs": 124,
+      "requestId": "0HNQ5OCHABMLC:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_1",
+      "httpStatus": 409,
+      "durationMs": 42,
+      "requestId": "0HNQ5OCHABMLD:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "entrante_fragmento_2",
+      "httpStatus": 200,
+      "durationMs": 38,
+      "requestId": "0HNQ5OCHABMLE:00000001",
+      "items": 10,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_fragmento_3",
+      "httpStatus": 200,
+      "durationMs": 19,
+      "requestId": "0HNQ5OCHABMLF:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_4",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLG:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_5",
+      "httpStatus": 200,
+      "durationMs": 17,
+      "requestId": "0HNQ5OCHABMLH:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_fragmento_6",
+      "httpStatus": 200,
+      "durationMs": 17,
+      "requestId": "0HNQ5OCHABMLI:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_limite_1",
+      "httpStatus": 200,
+      "durationMs": 21,
+      "requestId": "0HNQ5OCHABMLJ:00000001",
+      "items": 1,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_limite_20",
+      "httpStatus": 200,
+      "durationMs": 41,
+      "requestId": "0HNQ5OCHABMLK:00000001",
+      "items": 20,
+      "hasMore": true
+    },
+    {
+      "label": "entrante_repeticion_0",
+      "httpStatus": 200,
+      "durationMs": 22,
+      "requestId": "0HNQ5OCHABMLL:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_repeticion_1",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLM:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_repeticion_2",
+      "httpStatus": 200,
+      "durationMs": 15,
+      "requestId": "0HNQ5OCHABMLN:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "entrante_detalle_compatible",
+      "httpStatus": 200,
+      "durationMs": 100
+    },
+    {
+      "label": "saliente_fragmento_0",
+      "httpStatus": 200,
+      "durationMs": 24,
+      "requestId": "0HNQ5OCHABMLP:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_1",
+      "httpStatus": 200,
+      "durationMs": 15,
+      "requestId": "0HNQ5OCHABMLQ:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_2",
+      "httpStatus": 409,
+      "durationMs": 18,
+      "requestId": "0HNQ5OCHABMLR:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "saliente_fragmento_3",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLS:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_4",
+      "httpStatus": 200,
+      "durationMs": 15,
+      "requestId": "0HNQ5OCHABMLT:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_5",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLU:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_fragmento_6",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMLV:00000001",
+      "items": 0,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_limite_1",
+      "httpStatus": 200,
+      "durationMs": 18,
+      "requestId": "0HNQ5OCHABMM0:00000001",
+      "items": 1,
+      "hasMore": true
+    },
+    {
+      "label": "saliente_limite_20",
+      "httpStatus": 200,
+      "durationMs": 24,
+      "requestId": "0HNQ5OCHABMM1:00000001",
+      "items": 20,
+      "hasMore": true
+    },
+    {
+      "label": "saliente_repeticion_0",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM2:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_repeticion_1",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM3:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_repeticion_2",
+      "httpStatus": 200,
+      "durationMs": 16,
+      "requestId": "0HNQ5OCHABMM4:00000001",
+      "items": 1,
+      "hasMore": false
+    },
+    {
+      "label": "saliente_detalle_compatible",
+      "httpStatus": 200,
+      "durationMs": 24
+    },
+    {
+      "label": "sin_autenticacion",
+      "httpStatus": 401,
+      "durationMs": 3,
+      "requestId": null,
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "id_invalido",
+      "httpStatus": 400,
+      "durationMs": 7,
+      "requestId": "0HNQ5OCHABMM7:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "tipo_cruzado",
+      "httpStatus": 400,
+      "durationMs": 9,
+      "requestId": "0HNQ5OCHABMM8:00000001",
+      "items": null,
+      "hasMore": null
+    },
+    {
+      "label": "plantilla_ausente",
+      "httpStatus": 404,
+      "durationMs": 9,
+      "requestId": "0HNQ5OCHABMM9:00000001",
+      "items": null,
+      "hasMore": null
+    }
+  ],
+  "pending": [],
+  "runtimeUnit": [
+    {
+      "name": "DocuArchiCore",
+      "sha": "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+      "digest": "be93c15082e6398c44e6d3bf09fa5e20b0d0382308e53b12090f55e94361c68d"
+    },
+    {
+      "name": "DocuArchi.Api",
+      "sha": "393927cf4625c7b3fdf14ebe5910a6f89ff706c0",
+      "digest": "27a21abaaef8798c41415e4b5fa32e22c4c045af2840ad068b00bf4c11be773f"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "digest": "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "sha": "44f0159f6723423bf70623ed9801f6e27c9d670e",
+      "digest": "135ff6f4422675e6a7f9eb5dd654b4ae6115a7debf1b3737ee53e314740da5d6"
+    },
+    {
+      "name": "MiApp.Models",
+      "sha": "0ff181c3a6360acc6619f813514fcd38803d1470",
+      "digest": "5fd8b88843fcad02dec764d7878965fd8f62b07cd6c808bfe673afb8185384c4"
+    },
+    {
+      "name": "MiApp.Repository",
+      "sha": "f269a239da51ebbe8afa57e8e7b7f983cf513884",
+      "digest": "c9518b738887dceea7a294133febd0d813d79d3c91d4f8c7ad21f1f336fe9a1d"
+    },
+    {
+      "name": "MiApp.Services",
+      "sha": "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338",
+      "digest": "16c22c3de9b97edf7b3e3aebdd194bfbd43682cc53fb823d94d1c5ca8502e273"
+    }
+  ],
+  "sql": {
+    "beforeSha256": "8aff6ddf122911be4da291783ce58724a527da79cfb0984c589cdf82fea89871",
+    "queryCount": 9,
+    "scope": "Documentos completos de tablas seleccionadas, índice, relaciones, configuración/consecutivos y auto-increments.",
+    "afterSha256": "8aff6ddf122911be4da291783ce58724a527da79cfb0984c589cdf82fea89871"
+  },
+  "cost": [
+    {
+      "idPlantilla": 67,
+      "textLength": 2,
+      "limit": 2,
+      "sqlCaptureSha256": "1eec587ec84e931428e281416fde5e6a93fe0ce0c2c2feb3f19955943acc19a8",
+      "explainRows": [
+        {
+          "id": 1,
+          "select_type": "PRIMARY",
+          "table": "r",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1033,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 4,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "eq_ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "12",
+          "ref": "const,docuarchi.r.id_Radicado",
+          "rows": 1,
+          "Extra": "Using where"
+        },
+        {
+          "id": 3,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 578,
+          "Extra": "Using where"
+        },
+        {
+          "id": 2,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "d",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1033,
+          "Extra": "Using where"
+        }
+      ],
+      "helperDurationMs": 10808,
+      "note": "Tiempo del helper incluye arranque PowerShell; las duraciones HTTP repetidas se registran aparte. No demuestra rendimiento de un volumen de producción mayor."
+    },
+    {
+      "idPlantilla": 69,
+      "textLength": 2,
+      "limit": 2,
+      "sqlCaptureSha256": "b352fc8cfcb98084412f06eb93ee1287e4e25e470ba13aadaf251e52d81175d3",
+      "explainRows": [
+        {
+          "id": 1,
+          "select_type": "PRIMARY",
+          "table": "r",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 553,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 4,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "eq_ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "12",
+          "ref": "const,docuarchi.r.id_Radicado",
+          "rows": 1,
+          "Extra": "Using where"
+        },
+        {
+          "id": 3,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 186,
+          "Extra": "Using where"
+        },
+        {
+          "id": 2,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "d",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 553,
+          "Extra": "Using where"
+        }
+      ],
+      "helperDurationMs": 10775,
+      "note": "Tiempo del helper incluye arranque PowerShell; las duraciones HTTP repetidas se registran aparte. No demuestra rendimiento de un volumen de producción mayor."
+    }
+  ],
+  "correlatedLogs": true,
+  "runnerSha256": "c200238e0a829fba92dcfb7910559e6ec3d582af081aa4eca97fce5278c75188",
+  "apiAssemblySha256": "9b340f241267ce63075350d69ebf2cf80cbd9c7ffb9d026aec17fc1d74ae668f",
+  "finishedAtUtc": "2026-11-18T22:28:13.115Z",
+  "ownedHostStopped": true,
+  "ownedPortClosed": true
+}

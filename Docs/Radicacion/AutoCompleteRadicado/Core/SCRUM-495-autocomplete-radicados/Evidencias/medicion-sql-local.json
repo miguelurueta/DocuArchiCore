@@ -1,0 +1,160 @@
+{
+  "status": "measured",
+  "writes": 0,
+  "results": [
+    {
+      "idPlantilla": 67,
+      "measurement": "direct_read_only_sql_not_successful_business_api",
+      "textLength": 2,
+      "limit": 2,
+      "elapsedMs": [
+        22.6151,
+        0.40180000000000005,
+        0.2454,
+        0.2019
+      ],
+      "rows": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "PRIMARY",
+          "table": "r",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1003,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 4,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "eq_ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "12",
+          "ref": "const,docuarchi.r.id_Radicado",
+          "rows": 1,
+          "Extra": "Using where"
+        },
+        {
+          "id": 3,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 577,
+          "Extra": "Using where"
+        },
+        {
+          "id": 2,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "d",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1003,
+          "Extra": "Using where"
+        }
+      ]
+    },
+    {
+      "idPlantilla": 69,
+      "measurement": "direct_read_only_sql_not_successful_business_api",
+      "textLength": 2,
+      "limit": 2,
+      "elapsedMs": [
+        4.5111,
+        0.46950000000000003,
+        0.3724,
+        0.3549
+      ],
+      "rows": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "PRIMARY",
+          "table": "r",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 490,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 4,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "eq_ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "12",
+          "ref": "const,docuarchi.r.id_Radicado",
+          "rows": 1,
+          "Extra": "Using where"
+        },
+        {
+          "id": 3,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "g",
+          "type": "ref",
+          "possible_keys": "System_Plantilla_Radicado_id_Plantilla",
+          "key": "System_Plantilla_Radicado_id_Plantilla",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 186,
+          "Extra": "Using where"
+        },
+        {
+          "id": 2,
+          "select_type": "DEPENDENT SUBQUERY",
+          "table": "d",
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 490,
+          "Extra": "Using where"
+        }
+      ]
+    }
+  ],
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T14:07:04.658Z",
+  "command": "node .tmp/scrum495-medir-coste.cjs",
+  "sourcePlanHashes": [
+    {
+      "idPlantilla": 67,
+      "sha256": "1eec587ec84e931428e281416fde5e6a93fe0ce0c2c2feb3f19955943acc19a8"
+    },
+    {
+      "idPlantilla": 69,
+      "sha256": "b352fc8cfcb98084412f06eb93ee1287e4e25e470ba13aadaf251e52d81175d3"
+    }
+  ],
+  "limits": [
+    "SQL capturado desde repositorio/motor probado; repetición con MySql.Data para medir ejecución/lectura sin arranque de PowerShell en el cronómetro.",
+    "Lectura directa para plan/coste: no sustituye éxito HTTP saliente ni omite la configuración requerida por la API.",
+    "Volumen local y plan con escaneo/filesort/subconsultas dependientes; no certifica escalabilidad de producción."
+  ]
+}

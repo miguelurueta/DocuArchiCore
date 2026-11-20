@@ -1,0 +1,121 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-19T12:17:51.187108+00:00",
+  "status": "local_checks_passed_acceptance_pending",
+  "coordinatorHead": "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+  "scope": "controlled_tests_and_documentary_continuity",
+  "controlledTests": {
+    "status": "passed",
+    "counters": {
+      "total": 67,
+      "executed": 67,
+      "passed": 67,
+      "failed": 0,
+      "error": 0,
+      "timeout": 0,
+      "aborted": 0,
+      "inconclusive": 0,
+      "passedButRunAborted": 0,
+      "notRunnable": 0,
+      "notExecuted": 0,
+      "disconnected": 0,
+      "warning": 0,
+      "completed": 0,
+      "inProgress": 0,
+      "pending": 0
+    },
+    "result": {
+      "path": ".tmp/scrum495-continuacion-20261119/pruebas-continuacion.trx",
+      "sha256": "c8691e8a667ddc20ba9f5b7a55bb46d3b0939478822558d07d45c060915a5b80"
+    },
+    "log": {
+      "path": ".tmp/scrum495-continuacion-20261119-tests.log",
+      "sha256": "cfaf2514bc29403b1b602b670d69c44303caf3aeae0d945e7890b71b5a5fa3d5"
+    },
+    "command": "dotnet test tests/TramiteDiasVencimiento.Tests/TramiteDiasVencimiento.Tests.csproj --configuration Debug --no-restore -property:SatelliteRoot=D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-grafo --filter \"FullyQualifiedName~SugerenciasRadicados\" --logger \"trx;LogFileName=pruebas-continuacion.trx\" --results-directory .tmp/scrum495-continuacion-20261119",
+    "sourceFilesUnchangedFromPreviousEvidence": 16,
+    "buildScope": "repo_build; no acredita full_reconstruct ni Swagger del host"
+  },
+  "leg": {
+    "status": "passed",
+    "members": 21,
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/leg-continuidad-20261119.json",
+      "sha256": "37c902f0e03bb2cb3b7a290077b562282d990be94301ee3053a23970cbb7c648"
+    },
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.tmp\\scrum495-leg-request.json -Verify"
+  },
+  "integrity": {
+    "status": "passed",
+    "markdownLinks": 115,
+    "errEvidenceHashes": 24,
+    "historicalEvidencePreserved": 38,
+    "findings": []
+  },
+  "documentation": {
+    "status": "passed",
+    "symbols": 79,
+    "sourceDigest": "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+    "fingerprint": "5abd8d278b6800cefa89282c451bdb9d594f4f95412c56584bb62a0f7ce994d2",
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-continuidad-20261119.json",
+      "sha256": "ea9c2fd12bf247f55b051a32d5d7fa7ae8342bb1639aec1d3341f0334baafef9"
+    },
+    "command": "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-continuacion-20261119-doc.json --refresh",
+    "limitation": "Correspondencia estructural del alcance, sin certificar fidelidad completa ni aislamiento real pendiente."
+  },
+  "profiles": {
+    "profileCount": 3,
+    "distinctAuthBodies": 1,
+    "distinctSubjects": 1,
+    "bodyFieldNames": [
+      "IdEmpresa",
+      "IdModulo",
+      "User",
+      "Password"
+    ],
+    "credentialsPublished": false,
+    "command": "node .tmp/scrum495-inventariar-contextos.cjs",
+    "status": "second_real_context_pending"
+  },
+  "currentConfiguration": {
+    "report": {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/configuracion-continuidad-20261119.json",
+      "sha256": "3ac44f8e04a4a643bdeb7e2457a60bad072f2a73350e027155123bfb9deeaece"
+    },
+    "command": "node .tmp/scrum495-preflight-continuacion.cjs",
+    "databaseWrites": 0
+  },
+  "previousRealRunPreserved": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  },
+  "realE2ERerun": false,
+  "regressionRerun": false,
+  "matrix": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/matriz-aceptacion-actualizada.json",
+    "sha256": "1dc50d11f408412e38f2acd6a5f41ccbfd0980f1bcbbe280372455b63348af03"
+  },
+  "openspecValidation": {
+    "status": "passed",
+    "command": "openspec.cmd validate scrum-495-prompt-be-05-api-nueva-de-autocomplete-c --strict"
+  },
+  "progress": {
+    "complete": 61,
+    "total": 67,
+    "pendingTasks": [
+      "- [ ] 8.5 [M] Verificar aislamiento de contextos autenticados. Área/archivos: `Tools/e2e-agent; Evidencias/aislamiento-contexto.json`. Origen: D-03, D-12, RQ-01, RQ-03, RQ-04, RQ-13. Verificación: Credenciales/alias autorizados diferentes no comparten datos; disponibilidad insuficiente no se marca PASS.",
+      "- [ ] 8.8 [S] Completar trazabilidad de matriz BE/FE. Área/archivos: `Plan-E2E.md; Evidencias/aceptacion-e2e.json`. Origen: D-11, D-12, RQ-13. Verificación: BE-01..10/14..17 y FE-03/13 tienen evidencia según frontera; visual React no se da por ejecutado.",
+      "- [ ] 10.2 [M] Publicar PR por dependencia con checks aplicables. Área/archivos: `sync.md; orquestación; seis repos con implementación`. Origen: D-10, D-14, RQ-12, RQ-14. Verificación: Head revisados y CI requerido satisfactorio; ventana PUBLIC autorizada se restaura PRIVATE sin eludir checks.",
+      "- [ ] 10.3 [M] Integrar y verificar entrega final. Área/archivos: `orchestration-state.json; local-delivery final`. Origen: D-10, D-14, RQ-12, RQ-14. Verificación: Merges en orden compatible y hashes/equivalencia/receipt final sobre ramas principales actuales.",
+      "- [ ] 10.4 [S] Archivar cambio con evidencia de entrega. Área/archivos: `openspec/changes/archive; Docs SCRUM-495`. Origen: D-14, RQ-13, RQ-14. Verificación: Tareas de implementación/aceptación completas y archivo remoto verificado con trazabilidad al conjunto integrado.",
+      "- [ ] 10.5 [S] Cerrar Jira y verificar estado final. Área/archivos: `Jira SCRUM-495; orchestration-state.json`. Origen: D-14, RQ-13, RQ-14. Verificación: Estado Jira finalizado y privacidad final PRIVATE verificados con referencias al archivo y evidencia vigentes."
+    ]
+  },
+  "blocker": "Falta segundo contexto real autorizado para tarea 8.5/BE-02; 8.8 y aceptación global permanecen pendientes.",
+  "remoteOperationsExecuted": false,
+  "validator": {
+    "path": ".tmp/scrum495-registrar-continuidad-20261119.py",
+    "sha256": "6cc2f97ed86e4bc9bb7a794eb4980f35810d3b3556600f2b7461aee368659b88"
+  }
+}

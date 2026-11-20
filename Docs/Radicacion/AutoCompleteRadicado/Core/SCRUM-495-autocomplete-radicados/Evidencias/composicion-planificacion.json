@@ -1,0 +1,63 @@
+{
+    "issueKey":  "SCRUM-495",
+    "status":  "passed",
+    "scope":  "planning_parser_only",
+    "strategy":  "multi_repo_compatible_sequence",
+    "finalIntegrationPr":  "DocuArchiCore #785",
+    "fullReconstructPolicy":  "final_pr_only",
+    "rows":  [
+                 {
+                     "order":  "1",
+                     "repo":  "MiApp.DTOs",
+                     "prType":  "implementation",
+                     "validationMode":  "repo_build",
+                     "dependsOn":  "none",
+                     "mergeGate":  "Contrato v1 y CI requerido satisfactorios"
+                 },
+                 {
+                     "order":  "2",
+                     "repo":  "MiApp.Models",
+                     "prType":  "implementation",
+                     "validationMode":  "repo_build",
+                     "dependsOn":  "MiApp.DTOs",
+                     "mergeGate":  "Modelos internos revisados y dependencia integrada"
+                 },
+                 {
+                     "order":  "3",
+                     "repo":  "MiApp.Repository",
+                     "prType":  "implementation",
+                     "validationMode":  "repo_build",
+                     "dependsOn":  "MiApp.DTOs, MiApp.Models",
+                     "mergeGate":  "Lectura acotada y CI requerido satisfactorios"
+                 },
+                 {
+                     "order":  "4",
+                     "repo":  "MiApp.Services",
+                     "prType":  "implementation",
+                     "validationMode":  "repo_build",
+                     "dependsOn":  "MiApp.DTOs, MiApp.Models, MiApp.Repository",
+                     "mergeGate":  "Reglas y errores HTTP revisados"
+                 },
+                 {
+                     "order":  "5",
+                     "repo":  "DocuArchi.Api",
+                     "prType":  "implementation",
+                     "validationMode":  "repo_build",
+                     "dependsOn":  "MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services",
+                     "mergeGate":  "Endpoint, binding, DI y contrato aceptados"
+                 },
+                 {
+                     "order":  "6",
+                     "repo":  "DocuArchiCore",
+                     "prType":  "final_integration",
+                     "validationMode":  "full_reconstruct",
+                     "dependsOn":  "MiApp.DTOs, MiApp.Models, MiApp.Repository, MiApp.Services, DocuArchi.Api",
+                     "mergeGate":  "Conjunto exacto reconstruido, pruebas/E2E y LEG/ERR/DOC vigentes"
+                 }
+             ],
+    "sourceParser":  "Tools/jira-open/opsxj.ps1",
+    "sourceSha256":  "01acdac74b8304616e3deeb78143cbf79950e6e5cddadc880da519450a9734ab",
+    "designSha256":  "92947bcba71a37ab6ccd03cb1aea224e6da6a6f432cf85fa1a9b882521097263",
+    "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .tmp/scrum495-validar-composicion.ps1",
+    "remoteChecksExecuted":  false
+}

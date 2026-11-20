@@ -1,0 +1,95 @@
+{
+  "issueKey": "SCRUM-495",
+  "task": "8.5",
+  "acceptanceCase": "BE-02",
+  "status": "passed",
+  "scope": "real_api_database_context_switch",
+  "coordinatorSha": "b7f53b80578c92faa77459a63941a93c6f0c2d1f",
+  "runtimeEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/scrum495-contextos-1795142759509-d3feb3.json",
+    "sha256": "b4ac5106d48267ced286ebd84743e88e0dee4ceeb25557ac8d25eed9d8783873"
+  },
+  "profile": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/perfil-b-e2e-8.5.json",
+    "sha256": "0668b3d973d93082f8c095509e71f19a0f3ac405f8efd52d30fd3776fccc4815"
+  },
+  "cases": [
+    {
+      "etiqueta": "A_inicial",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CO:00000001",
+      "durationMs": 151,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "B_actual",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CQ:00000001",
+      "durationMs": 20,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "B_consulta_de_A",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CR:00000001",
+      "durationMs": 21,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "A_retorno",
+      "httpStatus": 200,
+      "requestId": "0HNQ6M1MLK1CS:00000001",
+      "durationMs": 22,
+      "items": 1,
+      "oraculoCoincide": true
+    },
+    {
+      "etiqueta": "sin_sesion_despues_de_B",
+      "httpStatus": 401,
+      "durationMs": 4
+    }
+  ],
+  "realLogins": 2,
+  "actorSequence": [
+    141,
+    140,
+    140,
+    141
+  ],
+  "contextDifference": {
+    "usuarioDiferente": true,
+    "aliasDiferente": false,
+    "empresaDiferente": false,
+    "moduloDiferente": false
+  },
+  "sameSourceAndSharedDocumentsAllowed": true,
+  "newOwnerFilters": false,
+  "snapshots": [
+    {
+      "beforeSha256": "5af455d537f73ecd15826c83b405bf53b2e1e1e6a666d282ba500ecb997e008d",
+      "afterSha256": "5af455d537f73ecd15826c83b405bf53b2e1e1e6a666d282ba500ecb997e008d",
+      "unchanged": true,
+      "queryCount": 9,
+      "scope": "Tablas documentales activas, índice, relaciones, consecutivos, catálogo y auto-increments; login fuera de esta acreditación de escritura documental."
+    }
+  ],
+  "correlatedActorsVerified": true,
+  "ownedHostStopped": true,
+  "ownedPortClosed": true,
+  "visualBrowserExecuted": false,
+  "command": "node Tools/e2e-agent/run-scrum495-contextos-real.cjs --config-b .tmp/scrum495-perfil-b.local.json --live --current-test-db",
+  "finishedAtUtc": "2026-11-20T02:48:54.047Z",
+  "documentation": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-bases-actuales.json",
+    "sha256": "2eba67a998aadfdb0703b4a8d7f4c85e0df38c2a84f9b4768db1ad685a2bbb93",
+    "status": "passed",
+    "symbols": 79
+  },
+  "baselineRefreshEvidence": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revalidacion-bases-runtime.json",
+    "sha256": "55b4719980a2a2ba61444b6482ebc14e3239d8d00a5014e25ea28998c7898bbc"
+  }
+}

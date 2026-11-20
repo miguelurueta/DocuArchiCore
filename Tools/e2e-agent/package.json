@@ -49,7 +49,9 @@
     "e2e:scrum485:comparable": "node run-scrum485-comparable.cjs",
     "e2e:scrum485:positive": "node run-scrum485-positive.cjs",
     "e2e:scrum485:audit-date": "node run-scrum485-audit-date.cjs",
-    "e2e:scrum485:flow": "node run-scrum485-flow.cjs"
+    "e2e:scrum485:flow": "node run-scrum485-flow.cjs",
+    "e2e:scrum495:contextos": "node run-scrum495-contextos-real.cjs",
+    "test:scrum495:contextos": "node --test test/scrum495CambioContexto.test.js test/scrum495OraculoContexto.test.js test/scrum495ConfiguracionHost.test.js"
   },
   "dependencies": {
     "axios": "^1.7.9",

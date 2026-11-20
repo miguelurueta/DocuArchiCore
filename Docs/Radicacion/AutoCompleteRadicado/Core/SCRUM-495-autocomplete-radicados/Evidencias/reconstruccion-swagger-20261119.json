@@ -1,0 +1,177 @@
+{
+    "issueKey":  "SCRUM-495",
+    "recordedAtUtc":  "2026-11-19T12:59:40.7668468Z",
+    "scope":  "development_primary_workspace_full_solution_and_live_swagger",
+    "status":  "passed_with_workspace_advisories",
+    "coordinatorHead":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+    "reconstruction":  {
+                           "command":  "npm.cmd --prefix Tools/jira-open run opsxj:workspace:reconstruct -- -SkipRestore -SkipApiValidation -SyncMode none -NonInteractive -Output json",
+                           "nativeStatus":  "WARN",
+                           "workspaceMode":  "FULL",
+                           "buildStatus":  "PASS",
+                           "buildExitCode":  0,
+                           "restore":  "Skipped explicitly; existing assets used",
+                           "apiValidation":  "Executed separately with explicit IssueKey SCRUM-495",
+                           "warnings":  [
+                                            "hygiene_warning",
+                                            "guard_advisory",
+                                            "doctor_warning"
+                                        ],
+                           "errors":  [
+
+                                      ],
+                           "rawReport":  {
+                                             "path":  ".tmp/scrum495-native-reconstruct-20261119.json",
+                                             "sha256":  "d794e7436487ffb0260988e66c354a1fb3cc35a1631b31992227db3d0f53e726"
+                                         }
+                       },
+    "swagger":  {
+                    "command":  "npm.cmd --prefix Tools/jira-open run opsxj:api:run -- -IssueKey SCRUM-495 -ValidateOnly -NoBrowser -Urls http://127.0.0.1:5095 -TimeoutSeconds 120 -SkipDoctor -Output json",
+                    "nativeStatus":  "PASS",
+                    "validated":  true,
+                    "keepRunning":  false,
+                    "portClosed":  true,
+                    "preflight":  "Doctor executed by this reconstruction; reused only with unchanged delivery source digests",
+                    "warnings":  [
+
+                                 ],
+                    "rawReport":  {
+                                      "path":  ".tmp/scrum495-native-swagger-20261119.json",
+                                      "sha256":  "8b938627f89e439cd35db8de5dfc9a38c6548f74bf8e9db0f0cde8bf54deb097"
+                                  }
+                },
+    "localDelivery":  {
+                          "state":  "verified",
+                          "stage":  "development",
+                          "sourceSetUnchanged":  true,
+                          "repos":  [
+                                        {
+                                            "name":  "DocuArchiCore",
+                                            "sha":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+                                            "digest":  "be93c15082e6398c44e6d3bf09fa5e20b0d0382308e53b12090f55e94361c68d"
+                                        },
+                                        {
+                                            "name":  "DocuArchi.Api",
+                                            "sha":  "393927cf4625c7b3fdf14ebe5910a6f89ff706c0",
+                                            "digest":  "27a21abaaef8798c41415e4b5fa32e22c4c045af2840ad068b00bf4c11be773f"
+                                        },
+                                        {
+                                            "name":  "DocuArchiCore.Abstractions",
+                                            "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+                                            "digest":  "51c853d5f628d2d600ad090ad1009d34d25fc567a64e282afae8ff0b543b4132"
+                                        },
+                                        {
+                                            "name":  "MiApp.DTOs",
+                                            "sha":  "44f0159f6723423bf70623ed9801f6e27c9d670e",
+                                            "digest":  "135ff6f4422675e6a7f9eb5dd654b4ae6115a7debf1b3737ee53e314740da5d6"
+                                        },
+                                        {
+                                            "name":  "MiApp.Models",
+                                            "sha":  "0ff181c3a6360acc6619f813514fcd38803d1470",
+                                            "digest":  "5fd8b88843fcad02dec764d7878965fd8f62b07cd6c808bfe673afb8185384c4"
+                                        },
+                                        {
+                                            "name":  "MiApp.Repository",
+                                            "sha":  "f269a239da51ebbe8afa57e8e7b7f983cf513884",
+                                            "digest":  "c9518b738887dceea7a294133febd0d813d79d3c91d4f8c7ad21f1f336fe9a1d"
+                                        },
+                                        {
+                                            "name":  "MiApp.Services",
+                                            "sha":  "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338",
+                                            "digest":  "16c22c3de9b97edf7b3e3aebdd194bfbd43682cc53fb823d94d1c5ca8502e273"
+                                        }
+                                    ]
+                      },
+    "contextInventory":  {
+                             "issueKey":  "SCRUM-495",
+                             "recordedAtUtc":  "2026-11-19T12:42:13.747Z",
+                             "scope":  "configured_local_e2e_profiles_only",
+                             "credentialsPublished":  false,
+                             "loginExecuted":  false,
+                             "rows":  [
+                                          {
+                                              "file":  "config.local.json",
+                                              "profile":  "default",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          },
+                                          {
+                                              "file":  "config.local.json",
+                                              "profile":  "instrumentosManager",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          },
+                                          {
+                                              "file":  "config.local.json",
+                                              "profile":  "instrumentosOrganigrama",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          },
+                                          {
+                                              "file":  "config.scrum402.local.json",
+                                              "profile":  "default",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          },
+                                          {
+                                              "file":  "config.scrum402.local.json",
+                                              "profile":  "instrumentosManager",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          },
+                                          {
+                                              "file":  "config.scrum402.local.json",
+                                              "profile":  "instrumentosOrganigrama",
+                                              "sameContextAsBaseline":  true,
+                                              "sameSubjectAsBaseline":  true,
+                                              "contextFieldNames":  [
+                                                                        "IdEmpresa",
+                                                                        "IdModulo"
+                                                                    ],
+                                              "localLogin":  true
+                                          }
+                                      ]
+                         },
+    "limitations":  [
+                        "Local development reconstruction using existing dependency assets; not final merged-branch delivery or remote CI.",
+                        "Swagger validates host startup and document retrieval; it does not replace Production HTTP error tests.",
+                        "Second authorized real context and global E2E acceptance remain pending; no new live autocomplete E2E executed."
+                    ],
+    "gitSynchronization":  "none",
+    "remotePublicationExecuted":  false,
+    "databaseAdjustmentExecuted":  false,
+    "documentation":  {
+                          "status":  "passed",
+                          "symbols":  79,
+                          "fingerprint":  "0968f39598e9ff696bd728deb1f19437a3878b75cdf60605ac51364821f4fb98",
+                          "sourceDigest":  "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+                          "path":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-reconstruccion-20261119.json",
+                          "sha256":  "8530340911de856f1d62f23cbb4ff3cc2befca39a55ffc710432ffaf7463f4a3",
+                          "command":  "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-native-doc-20261119.json --refresh"
+                      }
+}

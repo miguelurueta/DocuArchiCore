@@ -1,0 +1,260 @@
+{
+    "issueKey":  "SCRUM-495",
+    "recordedAtUtc":  "2026-11-19T13:07:17.365144+00:00",
+    "status":  "prepared_locally_publication_blocked",
+    "coordinatorHead":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+    "normativeReferenceCommit":  "63d6e8f1a4153ec062edffd54efe6b4b950f8a87",
+    "remoteWritesExecuted":  false,
+    "tasks":  {
+                  "pendingTotal":  6,
+                  "prepublicationPending":  [
+                                                "- [ ] 8.5 [M] Verificar aislamiento de contextos autenticados. Área/archivos: `Tools/e2e-agent; Evidencias/aislamiento-contexto.json`. Origen: D-03, D-12, RQ-01, RQ-03, RQ-04, RQ-13. Verificación: Credenciales/alias autorizados diferentes no comparten datos; disponibilidad insuficiente no se marca PASS.",
+                                                "- [ ] 8.8 [S] Completar trazabilidad de matriz BE/FE. Área/archivos: `Plan-E2E.md; Evidencias/aceptacion-e2e.json`. Origen: D-11, D-12, RQ-13. Verificación: BE-01..10/14..17 y FE-03/13 tienen evidencia según frontera; visual React no se da por ejecutado."
+                                            ],
+                  "deferredPostPublication":  [
+                                                  "- [ ] 10.2 [M] Publicar PR por dependencia con checks aplicables. Área/archivos: `sync.md; orquestación; seis repos con implementación`. Origen: D-10, D-14, RQ-12, RQ-14. Verificación: Head revisados y CI requerido satisfactorio; ventana PUBLIC autorizada se restaura PRIVATE sin eludir checks. \u003c!-- opsxj:post-publish --\u003e",
+                                                  "- [ ] 10.3 [M] Integrar y verificar entrega final. Área/archivos: `orchestration-state.json; local-delivery final`. Origen: D-10, D-14, RQ-12, RQ-14. Verificación: Merges en orden compatible y hashes/equivalencia/receipt final sobre ramas principales actuales. \u003c!-- opsxj:post-publish --\u003e",
+                                                  "- [ ] 10.4 [S] Archivar cambio con evidencia de entrega. Área/archivos: `openspec/changes/archive; Docs SCRUM-495`. Origen: D-14, RQ-13, RQ-14. Verificación: Tareas de implementación/aceptación completas y archivo remoto verificado con trazabilidad al conjunto integrado. \u003c!-- opsxj:post-publish --\u003e",
+                                                  "- [ ] 10.5 [S] Cerrar Jira y verificar estado final. Área/archivos: `Jira SCRUM-495; orchestration-state.json`. Origen: D-14, RQ-13, RQ-14. Verificación: Estado Jira finalizado y privacidad final PRIVATE verificados con referencias al archivo y evidencia vigentes. \u003c!-- opsxj:post-publish --\u003e"
+                                              ],
+                  "allRemainUnchecked":  true,
+                  "reason":  "Restaurar la marca de tareas terminales de la plantilla original para evitar una condición circular; no difiere aceptación/E2E ni aprueba la revisión."
+              },
+    "repositories":  [
+                         {
+                             "order":  1,
+                             "repo":  "MiApp.DTOs",
+                             "title":  "feat(scrum-495): añadir contratos de sugerencias de radicados",
+                             "action":  "create_implementation_pr",
+                             "sourceCommit":  "44f0159f6723423bf70623ed9801f6e27c9d670e",
+                             "baseCommit":  "e954ae77480ea308e302566c3bd25538b05ec545",
+                             "dependsOn":  [
+
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/01-MiApp.DTOs.md",
+                             "draftSha256":  "f29ef280a82c303d1bf38c6071ba85250d6630baa8d060524fce469c6b172b68",
+                             "committedChanges":  [
+                                                      "A\tDTOs/Radicacion/Radicados/Autocomplete/ResultadoSugerenciasRadicadosDto.cs",
+                                                      "A\tDTOs/Radicacion/Radicados/Autocomplete/SolicitudSugerenciasRadicadosDto.cs",
+                                                      "A\tDTOs/Radicacion/Radicados/Autocomplete/SugerenciaRadicadoDto.cs"
+                                                  ],
+                             "workingTreeNote":  "Checkout de implementación limpio; HEAD coincide con el manifiesto revisado."
+                         },
+                         {
+                             "order":  2,
+                             "repo":  "MiApp.Models",
+                             "title":  "feat(scrum-495): modelar la búsqueda documental de radicados",
+                             "action":  "create_implementation_pr",
+                             "sourceCommit":  "0ff181c3a6360acc6619f813514fcd38803d1470",
+                             "baseCommit":  "d654f0686def2662c614d72cdbed4b17fa208bd4",
+                             "dependsOn":  [
+                                               "MiApp.DTOs"
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/02-MiApp.Models.md",
+                             "draftSha256":  "cc834496c429bd577945afadb324976f4e74e8572b91edac4aa81b90499e794e",
+                             "committedChanges":  [
+                                                      "A\tModels/Radicacion/Radicados/Autocomplete/CriteriosBusquedaRadicados.cs",
+                                                      "A\tModels/Radicacion/Radicados/Autocomplete/ResultadoBusquedaRadicados.cs",
+                                                      "A\tModels/Radicacion/Radicados/Autocomplete/SugerenciaDocumentalRadicado.cs"
+                                                  ],
+                             "workingTreeNote":  "Checkout de implementación limpio; HEAD coincide con el manifiesto revisado."
+                         },
+                         {
+                             "order":  3,
+                             "repo":  "MiApp.Repository",
+                             "title":  "feat(scrum-495): consultar sugerencias por plantilla y consecutivo",
+                             "action":  "create_implementation_pr",
+                             "sourceCommit":  "f269a239da51ebbe8afa57e8e7b7f983cf513884",
+                             "baseCommit":  "6a2e4341a71dab8ceccaeaaed4c4b40dac1cc230",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models"
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/03-MiApp.Repository.md",
+                             "draftSha256":  "b985bc0104b16cc402b777c1a51fc86eb4c106c03adbe2f8f42c63ef59bb47ed",
+                             "committedChanges":  [
+                                                      "A\tRepositorio/Radicador/Radicados/Autocomplete/BusquedaRadicadosRepository.cs",
+                                                      "A\tRepositorio/Radicador/Radicados/Autocomplete/IBusquedaRadicadosRepository.cs"
+                                                  ],
+                             "workingTreeNote":  "Checkout de implementación limpio; HEAD coincide con el manifiesto revisado."
+                         },
+                         {
+                             "order":  4,
+                             "repo":  "MiApp.Services",
+                             "title":  "feat(scrum-495): resolver sugerencias y errores de radicados",
+                             "action":  "create_implementation_pr",
+                             "sourceCommit":  "918a740dcca9dfb2cad5ad14de2c9b08f7d5a338",
+                             "baseCommit":  "611480a0606506c9b33188ed65490e3d095a5611",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository"
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/04-MiApp.Services.md",
+                             "draftSha256":  "29041723547f6f28739be2608cf9ca87e734f646f2db8ec8695b27ecf611f80e",
+                             "committedChanges":  [
+                                                      "A\tService/Radicacion/Radicados/Autocomplete/BusquedaRadicadosService.cs",
+                                                      "A\tService/Radicacion/Radicados/Autocomplete/Errors/CatalogoErroresSugerenciasRadicados.cs",
+                                                      "A\tService/Radicacion/Radicados/Autocomplete/Errors/ErroresSugerenciasRadicados.cs",
+                                                      "A\tService/Radicacion/Radicados/Autocomplete/IBusquedaRadicadosService.cs"
+                                                  ],
+                             "workingTreeNote":  "Checkout de implementación limpio; HEAD coincide con el manifiesto revisado."
+                         },
+                         {
+                             "order":  5,
+                             "repo":  "DocuArchi.Api",
+                             "title":  "feat(scrum-495): exponer autocomplete autenticado de radicados",
+                             "action":  "create_implementation_pr",
+                             "sourceCommit":  "393927cf4625c7b3fdf14ebe5910a6f89ff706c0",
+                             "baseCommit":  "eee6e0e1835ee16d7a363ba2b61223920b234d37",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services"
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/05-DocuArchi.Api.md",
+                             "draftSha256":  "b33224cc9624eb9c185ae72fa46a68453a408d35e44e49b0d59905dc72b0d077",
+                             "committedChanges":  [
+                                                      "A\tControllers/Radicacion/Radicados/Autocomplete/SugerenciasRadicadosController.cs",
+                                                      "A\tInfrastructure/DependencyInjection/BusquedaRadicadosServiceCollectionExtensions.cs",
+                                                      "A\tInfrastructure/Filters/ValidacionSolicitudSugerenciasRadicadosAttribute.cs",
+                                                      "M\tProgram.cs"
+                                                  ],
+                             "workingTreeNote":  "Checkout de implementación limpio; HEAD coincide con el manifiesto revisado."
+                         },
+                         {
+                             "order":  6,
+                             "repo":  "DocuArchiCore",
+                             "title":  "feat(scrum-495): integrar autocomplete documental y su evidencia",
+                             "action":  "update_existing_pr_785",
+                             "sourceCommit":  "e4936f6fa8b9a951448ab6d25cf514dd9da385eb",
+                             "baseCommit":  "63d6e8f1a4153ec062edffd54efe6b4b950f8a87",
+                             "dependsOn":  [
+                                               "MiApp.DTOs",
+                                               "MiApp.Models",
+                                               "MiApp.Repository",
+                                               "MiApp.Services",
+                                               "DocuArchi.Api"
+                                           ],
+                             "draftPath":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Preparacion-PR/06-DocuArchiCore.md",
+                             "draftSha256":  "db2fd287fe2d0737a42fba6a740a09b7e585aaa3390e62751a8e38924f7a3253",
+                             "committedChanges":  [
+                                                      "M\tDocs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-01-integracion-autocomplete.md",
+                                                      "M\tDocs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-02-presentacion-y-relaciones.md",
+                                                      "M\tDocs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Frontend/FE-05-concurrencia-y-accesibilidad.md",
+                                                      "M\tDocs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Revision/README.md",
+                                                      "M\tDocs/Architecture/Radicacion/Core/AutocompleteRadicadosYDetalleDocumental/prompt/Revision/resumen-prompt-review.json",
+                                                      "M\tDocs/OpenSpec_Contexto_Operativo.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/01-Resumen.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/02-Modelo-De-Requerimientos.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/03-Cambios-Tecnicos.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/04-Funciones.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/05-Contratos-Api.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/06-Documento-Tecnico-Frontend.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/07-Pruebas.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/08-Observabilidad.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/09-Riesgos-Y-Compatibilidad.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/10-Inventario-Tecnico.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Convencion-Nombres.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Diagramas/01-Casos-De-Uso.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Diagramas/02-Secuencia.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Diagramas/03-Estados.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Diagramas/04-Clases.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Historial-Reubicacion/validacion-documental-local-anterior.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/.openspec.yaml.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/OpenSpec_Contexto_Operativo.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/design.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/multi-repo-context.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/orchestration-state.json.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/proposal.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/specs__jira-scrum-495__spec.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/sync.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Inicio/tasks.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-01-integracion-autocomplete.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-02-presentacion-y-relaciones.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/FE-05-concurrencia-y-accesibilidad.md.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Prompts-Frontend-Anteriores/resumen-prompt-review-anterior.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Planificacion/scrum495-validar-composicion.ps1.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Planificacion/scrum495-validar-refinamiento.py.txt",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/acreditacion-datos-reales.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/aislamiento-contexto.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/avance-implementacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/commits-implementacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/compatibilidad-detalle-real.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/composicion-planificacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrante.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-saliente.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/entrega-desarrollo.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/fuentes-implementacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inspeccion-fuentes-planificacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/inventario-legibilidad.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/mapa-tareas-planificacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/matriz-aceptacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/medicion-sql-local.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/muestras-http-sanitizadas.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/no-escrituras.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/plan-coste-consulta.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/pruebas-controladas.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/reubicacion-documental.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-frontera-documental.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-legibilidad.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-nombres-tipos.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-prompts-frontend.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/revision-reubicacion-documental.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-cli-planificacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-documental-local.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-legibilidad.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/validacion-planificacion.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Plan-Ajuste-Saliente.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Plan-E2E.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/README.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Traspaso-Implementacion.md",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/diagram-contract.json",
+                                                      "A\tDocs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json",
+                                                      "A\tTools/e2e-agent/run-scrum495-autocomplete-real.cjs",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/.openspec.yaml",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/architecture-review.json",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/design.md",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/implementation-checkouts.json",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/local-documentation.json",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/orchestration-state.json",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/proposal.md",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/refinement.md",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/specs/jira-scrum-495/spec.md",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/sync.md",
+                                                      "A\topenspec/changes/scrum-495-prompt-be-05-api-nueva-de-autocomplete-c/tasks.md",
+                                                      "M\topenspec/context/multi-repo-context.md",
+                                                      "A\ttests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosComposicionTests.cs",
+                                                      "A\ttests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosHttpProductionTests.cs",
+                                                      "A\ttests/TramiteDiasVencimiento.Tests/SugerenciasRadicadosRepositoryTests.cs"
+                                                  ],
+                             "workingTreeNote":  "Incluye cambios documentales locales aún sin checkpoint; requiere guardar y revisar el conjunto final antes de actualizar el PR existente #785."
+                         }
+                     ],
+    "requiredBeforePublication":  [
+                                      "Segundo contexto real autorizado con evidencia de aislamiento 8.5/BE-02",
+                                      "Completar trazabilidad 8.8",
+                                      "Guardar checkpoint coordinador y renovar la revisión del conjunto final",
+                                      "Revisión arquitectónica global aprobada y ligada al commit vigente",
+                                      "CI y merges por dependencia; entrega final antes del cierre Jira"
+                                  ],
+    "documentaryValidation":  {
+                                  "status":  "passed",
+                                  "symbols":  79,
+                                  "fingerprint":  "5743d2ba03449700756eb32d6df4d0eb081e88910a5b1fb9dcf9ddf1aef521aa",
+                                  "sourceDigest":  "a1fa8773a648ca504697263d6cc4c98a6743fa689fca8050c0d2212c4f4dbb6d",
+                                  "path":  "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/documentacion-preparacion-publicacion-20261119.json",
+                                  "sha256":  "7bf535c86d00d897207541bbee7b1ff2aa0125a99455784247f783202de1522e",
+                                  "command":  "node Tools/documentation-tests/validate-local.mjs --config Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/documentation-local.json --repo-map .tmp/scrum495-repo-map.json --report .tmp/scrum495-preparacion-doc-20261119.json --refresh"
+                              },
+    "integrityValidation":  {
+                                "draftHashesVerified":  6,
+                                "normativeFilesUnchangedFromPinnedReference":  4,
+                                "productionCodeModified":  false,
+                                "remoteWritesExecuted":  false,
+                                "pendingTaskCount":  6,
+                                "mandatoryPrepublicationTaskCount":  2
+                            }
+}

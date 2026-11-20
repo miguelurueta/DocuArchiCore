@@ -1,0 +1,149 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T14:09:06.383245+00:00",
+  "status": "partial",
+  "cases": [
+    {
+      "id": "BE-01",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-02",
+      "status": "pending_second_real_context",
+      "evidence": [
+        "aislamiento-contexto.json"
+      ],
+      "explanation": "Tres perfiles representan una sola cuenta/empresa/módulo; se solicitó contexto autorizado diferente."
+    },
+    {
+      "id": "BE-03",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-04",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-05",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-06",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-07",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-08",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-09",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Host controlado del módulo funciona sin registrar query/autocomplete/estructura de Consulta Previa; el endpoint real usa su consulta propia. No se modifica configuración real para forzar el escenario."
+    },
+    {
+      "id": "BE-10",
+      "status": "partial_real_outgoing_pending",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Aislamiento de tablas distintas/compartidas controlado y entrada real aprobada; falta éxito saliente con configuración coherente."
+    },
+    {
+      "id": "BE-14",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-15",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-16",
+      "status": "covered_backend_boundary",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Cobertura controlada y real según frontera; no equivale a E2E visual."
+    },
+    {
+      "id": "BE-17",
+      "status": "partial_real_outgoing_pending",
+      "evidence": [
+        "pruebas-controladas.json",
+        "e2e-real-actual.json"
+      ],
+      "explanation": "Aislamiento de tablas distintas/compartidas controlado y entrada real aprobada; falta éxito saliente con configuración coherente."
+    },
+    {
+      "id": "FE-03",
+      "status": "backend_contract_delivered_frontend_external",
+      "evidence": [
+        "muestras-http-sanitizadas.json"
+      ],
+      "explanation": "Backend entrega nuevo contrato y no depende de query/autocomplete de campos; la integración y tráfico React corresponden a los prompts externos, sin modificación del repo frontend."
+    },
+    {
+      "id": "FE-13",
+      "status": "backend_contract_delivered_frontend_external",
+      "evidence": [
+        "muestras-http-sanitizadas.json"
+      ],
+      "explanation": "Backend entrega nuevo contrato y no depende de query/autocomplete de campos; la integración y tráfico React corresponden a los prompts externos, sin modificación del repo frontend."
+    }
+  ],
+  "notVisualE2E": true
+}

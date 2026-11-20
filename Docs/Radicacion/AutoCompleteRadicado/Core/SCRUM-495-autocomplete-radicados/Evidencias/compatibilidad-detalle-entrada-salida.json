@@ -1,0 +1,24 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T22:30:52.596984+00:00",
+  "status": "passed",
+  "scope": "real_autocomplete_to_existing_detail_both_directions",
+  "incoming": {
+    "label": "entrante_detalle_compatible",
+    "httpStatus": 200,
+    "durationMs": 100
+  },
+  "outgoing": {
+    "label": "saliente_detalle_compatible",
+    "httpStatus": 200,
+    "durationMs": 24
+  },
+  "assertions": [
+    "GET actual devuelve el mismo IdRadicado documental, IdPlantilla y consecutivo completo elegido por el autocomplete y oraculo SQL.",
+    "No se trunca ni amplia el contrato de detalle."
+  ],
+  "source": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  }
+}

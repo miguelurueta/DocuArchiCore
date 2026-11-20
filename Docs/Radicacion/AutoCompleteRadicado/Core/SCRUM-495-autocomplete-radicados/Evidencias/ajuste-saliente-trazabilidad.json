@@ -1,0 +1,36 @@
+{
+  "issueKey": "SCRUM-495",
+  "recordedAtUtc": "2026-11-18T22:30:52.596984+00:00",
+  "authorization": "Usuario: autorizado; contexto inmediato: ajuste exclusivo de marca de plantilla saliente 69 sin afectar entrante.",
+  "configurationAdjustment": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/ajuste-autorizado-plantilla-69.json",
+    "sha256": "4674bc66f0096908e26214b5c3e0752e444fea668b681878fa1b25c353538c0b"
+  },
+  "reviewedScripts": [
+    {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Saliente/scrum495-ajustar-saliente.ps1.txt",
+      "sha256": "c52ba181cc07c7f68885cde3fe2c4a59b4bb7b6a354416f3e82d7626a86015a1"
+    },
+    {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Saliente/scrum495-ajustar-saliente.cjs.txt",
+      "sha256": "ea3fa5c68044b4d89cccae5f24d8b9adac6ffe39accf0620594c80bb8a4cd49a"
+    },
+    {
+      "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/Validadores-Saliente/scrum495-repetir-e2e-saliente.cjs.txt",
+      "sha256": "622b0a55d06ba5f6ec77bfcbf2744c0c0789ae834fc928fb2b825db07b9a9760"
+    }
+  ],
+  "realE2E": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-entrada-salida.json",
+    "sha256": "5bef6c489a9f9deb92934c776c190b46c81dea062b2dd1bc2e2196374c4875f1"
+  },
+  "historicalReport": {
+    "path": "Docs/Radicacion/AutoCompleteRadicado/Core/SCRUM-495-autocomplete-radicados/Evidencias/e2e-real-actual.json",
+    "sha256": "43df5590631ba0d9bcec94e104560eaa5098f1f4b30f6333b94d50eb0a5a5cc3",
+    "preserved": true
+  },
+  "mutationScope": "Exactly one field in one existing configuration row; no document/relationship/counter writes.",
+  "realE2ECommand": "node Tools/e2e-agent/run-scrum495-autocomplete-real.cjs --live --current-test-db",
+  "privateCaptureDirectory": ".tmp/scrum495-real-1795040802993",
+  "globalAcceptance": "partial_second_real_context_pending"
+}

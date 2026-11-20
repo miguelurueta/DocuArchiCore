@@ -1377,7 +1377,8 @@ function Test-ValidationEvidenceCommitCurrent {
     param(
         [string]$RepoRoot,
         [string]$EvidenceCommitSha,
-        [string]$CurrentHeadSha
+        [string]$CurrentHeadSha,
+        [string]$ChangeName = ""
     )
 
     if ([string]::IsNullOrWhiteSpace($EvidenceCommitSha)) { return $false }
@@ -1390,9 +1391,20 @@ function Test-ValidationEvidenceCommitCurrent {
     $changedPaths = @($changed -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
     if ($changedPaths.Count -eq 0) { return $true }
 
+    # Publish/review reconciles these same-change records after validation.
+    # Implementation, contracts, tasks and documentation must still invalidate it.
+    $coordinatorMetadata = @()
+    if (-not [string]::IsNullOrWhiteSpace($ChangeName) -and $ChangeName -match '^[a-z0-9][a-z0-9-]*$') {
+        $coordinatorMetadata = @(
+            "openspec/changes/$ChangeName/architecture-review.json",
+            "openspec/changes/$ChangeName/orchestration-state.json",
+            "openspec/changes/$ChangeName/sync.md"
+        )
+    }
     foreach ($path in $changedPaths) {
         if ($path -ne "Tools/jira-open/.opsxj/reports/validation-evidence.json" -and
-            $path -notmatch "^openspec/changes/(archive/[^/]+/)?[^/]+/validation-evidence\.json$") {
+            $path -notmatch "^openspec/changes/(archive/[^/]+/)?[^/]+/validation-evidence\.json$" -and
+            $path -notin $coordinatorMetadata) {
             return $false
         }
     }
@@ -1539,7 +1551,7 @@ function Get-ValidationEvidenceStatus {
             }
             $changeLocation = Resolve-OpenSpecChangeLocation -RepoRoot $RepoRoot -ChangeName $ChangeName
             $evidenceIsArchived = [string]$changeLocation.lifecycle -eq "archived"
-            if (([string]$item.type) -in @("dotnet_build", "api_run") -and -not $evidenceIsArchived -and -not (Test-ValidationEvidenceCommitCurrent -RepoRoot $RepoRoot -EvidenceCommitSha $candidateCommit -CurrentHeadSha $headSha)) {
+            if (([string]$item.type) -in @("dotnet_build", "api_run") -and -not $evidenceIsArchived -and -not (Test-ValidationEvidenceCommitCurrent -RepoRoot $RepoRoot -EvidenceCommitSha $candidateCommit -CurrentHeadSha $headSha -ChangeName $ChangeName)) {
                 [void]$stale.Add(("{0} commitSha {1} does not match HEAD {2}" -f [string]$item.label, $candidateCommit, $headSha))
                 continue
             }
@@ -6721,7 +6733,8 @@ function Test-ArchitectureReviewCoordinatorMetadataCommits {
     $allowedPaths = @(
         ("openspec/changes/{0}/architecture-review.json" -f $ChangeName),
         ("openspec/changes/{0}/orchestration-state.json" -f $ChangeName),
-        ("openspec/changes/{0}/sync.md" -f $ChangeName)
+        ("openspec/changes/{0}/sync.md" -f $ChangeName),
+        ("openspec/changes/{0}/validation-evidence.json" -f $ChangeName)
     )
     $changedFiles = @($changedFilesRaw -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { ([string]$_).Replace("\", "/") })
     return ($changedFiles.Count -gt 0 -and @($changedFiles | Where-Object { $_ -notin $allowedPaths }).Count -eq 0)
@@ -7304,9 +7317,14 @@ function Get-OrchestrationCheckSummary {
         return [pscustomobject]@{ outcome = "pending"; conclusion = "pending"; nextAction = "Wait for required GitHub checks to complete." }
     }
 
+    $immutableChecks = @($items | Where-Object { [string]$_.name -match '^Detect immutable validation plan$|^Validate immutable unit(?: / Validate immutable multi-repo unit)?$|^Immutable validation gate$' })
+    $immutableGatePassed = @($items | Where-Object { [string]$_.name -eq 'Immutable validation gate' -and ([string]$_.status).ToLowerInvariant() -eq 'completed' -and ([string]$_.conclusion).ToLowerInvariant() -eq 'success' }).Count -eq 1
     $notSuccessful = @($items | Where-Object {
             $conclusion = ([string]$_.conclusion).ToLowerInvariant()
             if ($conclusion -eq "success") { return $false }
+            # The immutable gate verifies either this run's heavy validation or
+            # a compatible attestation. Its known conditional jobs may be skipped.
+            if ($conclusion -eq 'skipped' -and $immutableGatePassed -and [string]$_.name -match '^Validate immutable unit(?: / Validate immutable multi-repo unit)?$|^Validate submitted Email diagrams and semantic source references$') { return $false }
             # GitHub reports a job skipped by an `if` condition as successful
             # overall. Some APIs surface it as skipped; that is acceptable only
             # for the known non-applicable docs-only heavy validation.
@@ -7314,6 +7332,10 @@ function Get-OrchestrationCheckSummary {
         })
     if ($notSuccessful.Count -gt 0) {
         return [pscustomobject]@{ outcome = "failed"; conclusion = "failed"; nextAction = "Repair or explicitly resolve failed/skipped required GitHub checks." }
+    }
+
+    if ($immutableChecks.Count -gt 0 -and -not $immutableGatePassed) {
+        return [pscustomobject]@{ outcome = 'missing'; conclusion = 'pending'; nextAction = "Wait for required GitHub check 'Immutable validation gate' to be reported before merging." }
     }
 
     foreach ($requiredName in @($RequiredCheckNames | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })) {
@@ -7366,6 +7388,11 @@ function Get-OrchestrationPullRequestRemoteSnapshot {
                                 detailsUrl = [string]$_.details_url
                             }
                         })
+                }
+                if ($checks.Count -eq 0 -and -not [bool]$pr.merged -and [string]::IsNullOrWhiteSpace([string]$pr.merged_at)) {
+                    # Visibility changes or narrower API credentials can expose
+                    # an empty rollup. Try the authenticated CLI before blocking.
+                    throw 'OPSXJ_GITHUB_CHECKS_EMPTY'
                 }
                 return [pscustomobject]@{
                     exists = $true
