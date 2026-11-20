@@ -1,0 +1,9 @@
+# Continuidad con el CI actual de main
+
+La ejecuci?n aprobada de Models 44664427586 no pod?a reintentarse desde la orquestaci?n: el transporte REST presentaba una lista vac?a de checks. El transporte CLI autenticado s? devolv?a sus dos checks aprobados y el RunId. Ante una lista REST vac?a en un PR abierto, se consulta tambi?n CLI. Si ambos transportes carecen de checks, el flujo sigue bloqueado. Un fallo REST existente conserva autoridad y no se sustituye.
+
+El workflow actual del coordinador incluye el control `Immutable validation gate`. Se exige su resultado satisfactorio cuando aparecen sus jobs. Solo con ese control aprobado se admiten como condicionales los jobs omitidos `Validate immutable unit`, `Validate immutable unit / Validate immutable multi-repo unit` y `Validate submitted Email diagrams and semantic source references`. Un job omitido desconocido, un fallo, un resultado pendiente o la ausencia del gate bloquean el merge. El gate comprueba la validaci?n pesada o una atestaci?n compatible; no se altera ese contrato ni CI.
+
+La ejecuci?n inicial del coordinador 44664444069 eligi? un manifiesto hist?rico al faltar el propio de SCRUM-495. La compilaci?n documental detect? fuentes Email ausentes en aquel conjunto. Antes de integrar el coordinador se generar? el manifiesto de los siete repositorios con las fuentes actuales, sin atribuir ese fallo al autocomplete.
+
+Las 18 aserciones nuevas y las regresiones de metadatos, publicaci?n, archivo, revisi?n y evidencia se registran en [verificacion.json](verificacion.json). La evidencia anterior queda en [verificacion-metadatos-inicial.json](verificacion-metadatos-inicial.json). La captura PowerShell de stderr mostraba NativeCommandError por avisos Git; se verific? expl?citamente el c?digo 0 del proceso hijo. El fixture de publicaci?n se conserva sin cambios.

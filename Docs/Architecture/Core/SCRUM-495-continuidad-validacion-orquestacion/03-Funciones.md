@@ -7,3 +7,10 @@
 | Test-ArchitectureReviewCoordinatorMetadataCommits | RepoRoot, ChangeName, ReviewedCommitSha, CurrentHead | Bool; solo diferencias en review, orchestration-state, sync o validation-evidence del mismo cambio. |
 
 Son funciones PowerShell de tooling. No crean ni modifican métodos C# de producción; LEG C# y ERR API mantienen la evidencia previa del endpoint. No se cambia su contrato.
+
+| Funci?n adicional | Entrada | Resultado y responsabilidad |
+|---|---|---|
+| Get-OrchestrationPullRequestRemoteSnapshot | PrReference, Repo | Estado/checks remotos; ante REST vac?o en PR abierto intenta CLI autenticado, sin inventar resultados. |
+| Get-OrchestrationCheckSummary | Checks, ValidationMode, RequiredCheckNames | Exige gate inmutable presente y aprobado cuando aplica; admite ?nicamente sus jobs condicionales conocidos. |
+
+Ver [Continuidad CI](07-Continuidad-CI.md).

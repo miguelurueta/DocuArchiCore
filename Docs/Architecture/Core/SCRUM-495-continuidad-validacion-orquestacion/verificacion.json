@@ -1,12 +1,12 @@
 {
   "issueKey": "SCRUM-495",
-  "recordedAtUtc": "2026-11-19T17:37:59.729707+00:00",
+  "recordedAtUtc": "2026-11-20T03:14:09.233669+00:00",
   "status": "passed",
-  "scope": "same_change_operational_metadata_continuity",
+  "scope": "same_change_metadata_and_strict_remote_check_recovery",
   "files": [
     {
       "path": "Tools/jira-open/opsxj.ps1",
-      "sha256": "8764dd1146192393511bbb68b10f93d238710996b71b745cfdb899198e6876cc"
+      "sha256": "3d36fe8c3461717cc82bb2b852a05aeb8cc7a4df9b0a959531b3b3c07154ec6c"
     },
     {
       "path": "Tools/jira-open/test-opsxj-validation-evidence.ps1",
@@ -18,37 +18,77 @@
     },
     {
       "path": "Tools/jira-open/test-opsxj-orchestrated-suite.ps1",
-      "sha256": "75f070b8d944770a17bb3920271bb9f556abb55f75b8d14b9fa9361a72db8d47"
+      "sha256": "5e14aa65dda7a79344e533ce03dda4b03ac7ee6661b575c3f874bdfe25331a34"
+    },
+    {
+      "path": "Tools/jira-open/test-opsxj-immutable-check-summary.ps1",
+      "sha256": "21935169078c80c6dc97b5342884cb45d10a65c67103558941feb25e86629063"
     }
   ],
   "executedTests": [
     {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-immutable-check-summary.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-checks-inmutables.log",
+        "sha256": "d3a987adcd361d98b6efefbd052e84ddeb016eb0491a0668a61815782e933348"
+      },
+      "exitCode": 0
+    },
+    {
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-same-change-evidence.ps1",
       "status": "passed",
       "output": {
-        "path": ".tmp/scrum495-metadatos-flujo-tests.json",
-        "sha256": "6b600102d5a4cec7042cbaa2162ec7c4109136f4bebf405b64fdca288c674197"
-      }
+        "path": ".tmp/scrum495-metadatos-renovados.log",
+        "sha256": "e03763bf4b830812487b9377a87542088a6389b98d3a6885dd442cb0e2a67056"
+      },
+      "exitCode": 0
     },
     {
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-validation-evidence.ps1",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-publish-flow.ps1",
       "status": "passed",
       "output": {
-        "path": ".tmp/scrum495-regresion-validacion-flujo.log",
-        "sha256": "b4ff095e7fb44aa8d58ce5a006f9c4971e03887f65eab4c2c06875f11a8c4c96"
-      }
+        "path": ".tmp/scrum495-publicacion-renovada-final.log",
+        "sha256": "e8d6264525410a21df9ddc6b623a746f43510dbbdc57d85c849cf6e899b490b9"
+      },
+      "exitCode": 0
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-orchestrate-archive-flow.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-archivo-renovado.log",
+        "sha256": "fe64376f1f2d0a95d209fd6b81552dff959599c4ca1f7deff48a9bcef92cb89a"
+      },
+      "exitCode": 0
     },
     {
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-architecture-review-gate.ps1",
       "status": "passed",
       "output": {
-        "path": ".tmp/scrum495-regresion-revision-flujo.log",
+        "path": ".tmp/scrum495-revision-renovada.log",
         "sha256": "d1f7140ef0c4669169fbe3d6e3d258eee1ae4bfd67b9ee548377f811c77cba7c"
-      }
+      },
+      "exitCode": 0
+    },
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/jira-open/test-opsxj-validation-evidence.ps1",
+      "status": "passed",
+      "output": {
+        "path": ".tmp/scrum495-validacion-renovada.log",
+        "sha256": "b4ff095e7fb44aa8d58ce5a006f9c4971e03887f65eab4c2c06875f11a8c4c96"
+      },
+      "exitCode": 0
     }
   ],
   "newAssertions": 21,
   "ciJobsAdded": 0,
   "apiOrProductionCSharpChanged": false,
-  "strictGatesRetained": true
+  "strictGatesRetained": true,
+  "previousEvidence": {
+    "path": "Docs/Architecture/Core/SCRUM-495-continuidad-validacion-orquestacion/verificacion-metadatos-inicial.json",
+    "sha256": "0924dfbb21e0a2a8359bc6e96f51eab4816fc7b8d452c57d86a6f05c2b36a5ef"
+  },
+  "immutableCheckAssertions": 18,
+  "executionNote": "La captura PowerShell de stderr mostr? NativeCommandError por avisos git. Se comprob? el c?digo del proceso hijo expl?citamente: publicaci?n exit 0. El fixture original se conserva."
 }

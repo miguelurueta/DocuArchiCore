@@ -5,3 +5,5 @@ Al continuar la [implementación de autocomplete](../../../Radicacion/AutoComple
 La corrección conserva la evidencia a través de commits que cambian exclusivamente metadatos operativos del mismo cambio. No dispensa validación, revisión, árbol limpio, CI ni orden de dependencias. No modifica C# productivo, API, permisos ni datos.
 
 Código, comportamiento, pruebas y límites: [cambios](02-Cambios-Tecnicos.md), [funciones](03-Funciones.md), [contrato](04-Contratos.md), [pruebas](05-Pruebas.md) y [observabilidad](06-Observabilidad.md). Cada archivo y resultado revisado queda ligado por hash en [la evidencia](verificacion.json).
+
+La recuperaci?n de checks remotos y el gate actual de CI se detallan en [Continuidad CI](07-Continuidad-CI.md), con 18 aserciones adicionales y regresiones renovadas.

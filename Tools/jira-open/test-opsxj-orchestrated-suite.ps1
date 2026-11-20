@@ -30,6 +30,7 @@ $tests = @(
     "test-opsxj-architecture-review-gate.ps1",
     "test-opsxj-validation-evidence.ps1",
     "test-opsxj-same-change-evidence.ps1",
+    "test-opsxj-immutable-check-summary.ps1",
     "test-opsxj-prompt-review.ps1",
     "test-opsxj-orchestrate-archive-flow.ps1",
     "test-opsxj-local-delivery-flow.ps1",
