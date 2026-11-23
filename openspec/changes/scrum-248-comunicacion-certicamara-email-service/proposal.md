@@ -28,9 +28,9 @@ Integrar correo certificado mediante Certimail en el motor Email publicado en SC
 - Multi-repo context: openspec/context/multi-repo-context.md; diagnostico y HEAD locales en refinement.md.
 - DocuArchiCore: coordinacion, pruebas y documentacion del delta.
 - MiApp.Services: proveedor/transporte y orquestacion existentes; implementacion pendiente de contrato.
-- MiApp.Repository: reserva y evidencia; diseno pendiente de DDL real.
+- MiApp.Repository: implementacion de preparacion local atomica sobre tablas existentes; no habilita transporte ni migraciones.
 - DocuArchi.Api: extension DI existente si aplica; sin endpoints nuevos.
 - MiApp.Models: conservar modelos; cambios solo si el esquema contrastado lo exige.
 - MiApp.DTOs: consulta y compatibilidad; sin cambios de contrato previstos.
 
-La matriz automatica actual conserva satelites como traceability_only. Confirmar y persistir impacto de implementacion antes de modificar/publicar fuentes satelite. Esta fase solo modifica artefactos del coordinador: No code changes in executor repositories.
+La matriz automatica actual conserva satelites como traceability_only. Confirmar y persistir impacto de implementacion antes de modificar/publicar fuentes satelite. En esta fase se implementa unicamente la preparacion local atomica en MiApp.Repository y sus pruebas en DocuArchiCore. Servicios, API, Models y DTOs permanecen sin cambios; transporte y normalizacion contractual siguen pendientes.

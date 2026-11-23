@@ -1,286 +1,279 @@
 {
-    "schemaVersion":  "1.1",
-    "issueKey":  "SCRUM-248",
-    "changeName":  "scrum-248-comunicacion-certicamara-email-service",
-    "phase":  "planning",
-    "flowRunId":  "8348a6b9e9424f02b614f6055a5aa023",
-    "topologyTemplate":  "none",
-    "createdAtUtc":  "2026-11-20T15:08:03.5514200Z",
-    "updatedAtUtc":  "2026-11-20T15:08:03.5514200Z",
-    "repos":  [
-                  {
-                      "name":  "DocuArchi.Api",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "DocuArchiCore",
-                      "impact":  "yes",
-                      "impactType":  "implementation_required",
-                      "reason":  "orquestador openspec central",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "planned"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "todo"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Abstractions",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "DocuArchiCore.Web",
-                      "impact":  "no",
-                      "impactType":  "no_code_change",
-                      "reason":  "solo consulta (sin cambios)",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "n/a",
-                      "opsArchive":  "n/a",
-                      "status":  "n_a"
-                  },
-                  {
-                      "name":  "MiApp.DTOs",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Services",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Repository",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  },
-                  {
-                      "name":  "MiApp.Models",
-                      "impact":  "yes",
-                      "impactType":  "traceability_only",
-                      "reason":  "trazabilidad centralizada sin diff funcional",
-                      "dependsOn":  [
-
-                                    ],
-                      "branch":  "scrum-248-comunicacion-certicamara-email-service",
-                      "pr":  {
-                                 "url":  "n/a",
-                                 "number":  null,
-                                 "state":  "not_required"
-                             },
-                      "validation":  {
-                                         "mode":  "not_required",
-                                         "runId":  "",
-                                         "conclusion":  "pending",
-                                         "dependencySha":  "",
-                                         "lastCheckedAtUtc":  "",
-                                         "errorCode":  "",
-                                         "nextAction":  ""
-                                     },
-                      "merge":  {
-                                    "sha":  "",
-                                    "mergedAtUtc":  ""
-                                },
-                      "opsNew":  "pending",
-                      "opsArchive":  "pending",
-                      "status":  "tracked"
-                  }
-              ],
-    "dependencyResolution":  {
-                                 "schemaVersion":  "1.0",
-                                 "resolvedAtUtc":  "2026-11-20T15:08:03.4200416Z",
-                                 "source":  "opsxj:orchestrate:new",
-                                 "entries":  [
-
-                                             ]
-                             },
-    "localDelivery":  {
-                          "schemaVersion":  "1.0",
-                          "policy":  "required",
-                          "destination":  "catalog_primary_checkouts",
-                          "development":  "pending",
-                          "final":  "pending"
-                      },
-    "archive":  {
-                    "state":  "not_started",
-                    "worktreePath":  "",
-                    "branch":  "",
-                    "prUrl":  "",
-                    "prNumber":  "",
-                    "commitSha":  "",
-                    "archiveCommitSha":  "",
-                    "preparedAtUtc":  "",
-                    "remoteVerifiedAtUtc":  ""
-                }
+  "schemaVersion": "1.1",
+  "issueKey": "SCRUM-248",
+  "changeName": "scrum-248-comunicacion-certicamara-email-service",
+  "phase": "implementation",
+  "flowRunId": "8348a6b9e9424f02b614f6055a5aa023",
+  "topologyTemplate": "none",
+  "createdAtUtc": "2026-11-20T15:08:03.5514200Z",
+  "updatedAtUtc": "2026-11-23T20:46:38.526413+00:00",
+  "repos": [
+    {
+      "name": "DocuArchi.Api",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "DocuArchiCore",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "orquestador openspec central",
+      "dependsOn": [
+        "MiApp.Repository"
+      ],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "https://github.com/miguelurueta/DocuArchiCore/pull/793",
+        "number": 793,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "full_reconstruct",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "in_progress"
+    },
+    {
+      "name": "DocuArchiCore.Abstractions",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "DocuArchiCore.Web",
+      "impact": "no",
+      "impactType": "no_code_change",
+      "reason": "solo consulta (sin cambios)",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "n/a",
+      "opsArchive": "n/a",
+      "status": "n_a"
+    },
+    {
+      "name": "MiApp.DTOs",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Services",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    },
+    {
+      "name": "MiApp.Repository",
+      "impact": "yes",
+      "impactType": "implementation_required",
+      "reason": "Preparacion certificada local atomica sin transporte ni cambios de esquema",
+      "dependsOn": [],
+      "branch": "scrum-248-preparacion-certificada-atomica",
+      "pr": {
+        "url": "https://github.com/miguelurueta/MiApp.Repository/pull/231",
+        "number": 231,
+        "state": "draft"
+      },
+      "validation": {
+        "mode": "repo_build",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "in_progress"
+    },
+    {
+      "name": "MiApp.Models",
+      "impact": "yes",
+      "impactType": "traceability_only",
+      "reason": "trazabilidad centralizada sin diff funcional",
+      "dependsOn": [],
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "pr": {
+        "url": "n/a",
+        "number": null,
+        "state": "not_required"
+      },
+      "validation": {
+        "mode": "not_required",
+        "runId": "",
+        "conclusion": "pending",
+        "dependencySha": "",
+        "lastCheckedAtUtc": "",
+        "errorCode": "",
+        "nextAction": ""
+      },
+      "merge": {
+        "sha": "",
+        "mergedAtUtc": ""
+      },
+      "opsNew": "pending",
+      "opsArchive": "pending",
+      "status": "tracked"
+    }
+  ],
+  "dependencyResolution": {
+    "schemaVersion": "1.0",
+    "resolvedAtUtc": "2026-11-23T20:46:38.526413+00:00",
+    "source": "reviewed_draft_increment",
+    "entries": [
+      {
+        "repo": "MiApp.Repository",
+        "sha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+        "branch": "scrum-248-preparacion-certificada-atomica",
+        "selection": "approved_integration_branch",
+        "prUrl": "https://github.com/miguelurueta/MiApp.Repository/pull/231"
+      }
+    ]
+  },
+  "localDelivery": {
+    "schemaVersion": "1.0",
+    "policy": "required",
+    "destination": "catalog_primary_checkouts",
+    "development": "pending",
+    "final": "pending"
+  },
+  "archive": {
+    "state": "not_started",
+    "worktreePath": "",
+    "branch": "",
+    "prUrl": "",
+    "prNumber": "",
+    "commitSha": "",
+    "archiveCommitSha": "",
+    "preparedAtUtc": "",
+    "remoteVerifiedAtUtc": ""
+  },
+  "planningNotes": "Partial draft backup only. Repository dependency pinned to 0226c388ebbc5b7d3d80272278f0986de1cdb2ad. Contract and full integration remain pending; no merge, deployment, archive or Jira closure."
 }

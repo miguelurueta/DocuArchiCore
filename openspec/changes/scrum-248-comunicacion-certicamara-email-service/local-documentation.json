@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scopes": [
+    "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/documentation-local.json"
+  ],
+  "contextRepositories": [
+    {
+      "name": "MiApp.Models",
+      "reason": "Modelos existentes sin cambios; referencias compiladas, sin afirmar nueva evidencia juridica."
+    },
+    {
+      "name": "MiApp.Services",
+      "reason": "Worker/proveedor sin cambios; bloqueo Certimail y recuperacion existentes son contexto."
+    }
+  ]
+}

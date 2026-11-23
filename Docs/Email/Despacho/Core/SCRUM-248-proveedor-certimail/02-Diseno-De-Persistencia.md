@@ -1,6 +1,6 @@
 # SCRUM-248 — Esquema observado y diseno de persistencia
 
-Fecha: 2026-11-20. Estado: diseno concreto propuesto; sin migraciones ni codigo de persistencia implementados.
+Fecha de inspeccion: 2026-11-20. Actualizacion 2026-11-23: existe una primitiva local de preparacion atomica implementada y probada; sin migraciones ni conexion al Worker. El diseno de identidad/roles y transporte sigue condicionado al contrato. Ver 02-Cambios-Tecnicos.md y 05-Pruebas.md para evidencia y limites del incremento.
 
 ## 1. Alcance de la verificacion
 

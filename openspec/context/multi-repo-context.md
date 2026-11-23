@@ -1,3 +1,15 @@
+## SCRUM-248: preparacion local sin transporte, 2026-11-23
+
+| Repositorio | HEAD | Alcance |
+|---|---|---|
+| DocuArchiCore | c56ee432cb13fdd455fde15e8e7c69eb00c3c2a7 | coordinacion/pruebas |
+| MiApp.Repository | c67b7f15dbaaea4d948a38465c511a97ad83aa4f | implementacion repositorio |
+| MiApp.Services | a34517ad3b5513878ddd06713b5a597e8de62465 | sin cambios |
+| MiApp.Models | ede0679275325b07ac94b05639323bfd1fb7166f | sin cambios |
+| MiApp.DTOs | 7db250c3b093b08c340d863a7a2db25ac60ec5f1 | sin cambios |
+| DocuArchi.Api | c51c35f1150f73f97d57d55f43302f8b52701392 | sin cambios |
+| DocuArchiCore.Abstractions | d3208150e16bdebeeddbbb50b018fedd77f0fd65 | sin cambios |
+
 ## Workspace principal reconciliado SCRUM-248
 
 Ubicacion activa: carpeta principal DocuArchiCore y repositorios hermanos. Las instantaneas inferiores de copias aisladas son historicas.
