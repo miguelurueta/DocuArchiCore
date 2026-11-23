@@ -106,5 +106,29 @@
   "implementationCommits": {
     "DocuArchiCoreFunctionalSnapshot": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
     "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
+  },
+  "latestComprehensiveAudit": {
+    "recordedAtUtc": "2026-11-23T22:22:37.426472+00:00",
+    "status": "integration_validation_pending",
+    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md",
+    "buildErrors": 0,
+    "buildWarnings": 310,
+    "fullSuite": {
+      "total": 335,
+      "passed": 317,
+      "failed": 13,
+      "skipped": 5
+    },
+    "failureScope": "Legacy documentary scope does not compose SCRUM-248 additions; Roslyn context and historical inventories require correction.",
+    "ci": "jobs_not_started_billing_or_spending_limit",
+    "oldCommits": {
+      "localOnly": 6,
+      "activeUnpublished": 0,
+      "review": "Historical code/documentation superseded; do not cherry-pick into current code."
+    },
+    "manualToolsPendingSeparateReview": 2,
+    "scrum247LocalValidation": "blocked_missing_compiled_reference_prerequisites",
+    "ticketComplete": false,
+    "mergeApproved": false
   }
 }

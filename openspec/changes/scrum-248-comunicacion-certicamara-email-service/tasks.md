@@ -82,3 +82,7 @@ Revision del incremento: siete miembros nuevos/modificados contrastados por nomb
 ## Respaldo parcial autorizado
 
 Se publica exclusivamente el incremento local revisado en PR borrador. MiApp.Repository #231: 0226c388ebbc5b7d3d80272278f0986de1cdb2ad. DocuArchiCore #793: pruebas, documentacion y manifiesto de composicion. Las tareas de publicacion/cierre integral 8.1 y 8.2 siguen abiertas. El PR borrador #794 conserva por separado la recuperacion anterior de SCRUM-246. No se fusiona main ni se activa Certimail.
+
+## Auditoria integral posterior: no confundir focales con cierre
+
+Se auditaron siete repositorios y seis SCRUM Email. Build completo: cero errores y 310 advertencias. Suite completa: 335 casos, 317 correctos, 13 fallos documentales y cinco omitidos; el alcance focal anterior no demuestra la composicion completa. Corregir los validadores historicos que no contemplan 248 y preparar referencias compiladas reproducibles. CI de #793/#231/#794 no inicia jobs por pagos/limite de gasto. architecture-review.json vuelve a pending para la integracion completa. Las tareas de cierre siguen abiertas y el progreso permanece 21/43. Ver Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md. No se enviaron correos, no se escribio en DA ni se modifico Jira.

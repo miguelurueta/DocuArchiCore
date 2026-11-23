@@ -1,9 +1,9 @@
 {
   "skill": "backend-architecture-review",
-  "status": "passed",
-  "approved": true,
+  "status": "pending",
+  "approved": false,
   "reviewedAtUtc": "2026-11-23T20:53:57.864604+00:00",
-  "scope": "SCRUM-248: reviewed local atomic preparation increment for draft backup only. Contract, transport, full reconstruction and final ticket approval remain pending.",
+  "scope": "Previous local atomic preparation review retained as historical evidence; current complete integration review is pending after broader audit.",
   "commitSha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
   "implementationCommits": {
     "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
@@ -81,16 +81,41 @@
   "deploymentApproved": false,
   "publicationScope": "partial_draft_backup",
   "documentationReview": {
-    "status": "passed",
+    "status": "passed_for_scrum248_local_scope_only",
     "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
-    "fingerprint": "3034f89ecd0eaf4d6829a0022ca7413b461d0b9abc07947aedf96c8fe5d0687d",
+    "fingerprint": "f46a58b92d0f90140a60e23a3e8bdf4ac1f51ef90391c0ab741e4e001f8321b0",
     "symbols": 47,
     "diagrams": 5,
-    "useCases": 4
+    "useCases": 4,
+    "reason": "Complete historical document integration remains failed; this result covers only declared SCRUM-248 local scope."
   },
   "validationScope": {
     "localBuildAnd102FocusedTests": "passed",
     "fullReconstruct": "pending_final_integration",
     "externalCertimail": "blocked_contract_missing"
+  },
+  "comprehensiveAudit": {
+    "recordedAtUtc": "2026-11-23T22:22:37.426472+00:00",
+    "status": "integration_validation_pending",
+    "report": "Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md",
+    "buildErrors": 0,
+    "buildWarnings": 310,
+    "fullSuite": {
+      "total": 335,
+      "passed": 317,
+      "failed": 13,
+      "skipped": 5
+    },
+    "failureScope": "Legacy documentary scope does not compose SCRUM-248 additions; Roslyn context and historical inventories require correction.",
+    "ci": "jobs_not_started_billing_or_spending_limit",
+    "oldCommits": {
+      "localOnly": 6,
+      "activeUnpublished": 0,
+      "review": "Historical code/documentation superseded; do not cherry-pick into current code."
+    },
+    "manualToolsPendingSeparateReview": 2,
+    "scrum247LocalValidation": "blocked_missing_compiled_reference_prerequisites",
+    "ticketComplete": false,
+    "mergeApproved": false
   }
 }

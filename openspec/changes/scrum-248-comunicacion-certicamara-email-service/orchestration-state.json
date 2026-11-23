@@ -6,7 +6,7 @@
   "flowRunId": "8348a6b9e9424f02b614f6055a5aa023",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-11-20T15:08:03.5514200Z",
-  "updatedAtUtc": "2026-11-23T20:46:38.526413+00:00",
+  "updatedAtUtc": "2026-11-23T22:22:37.426472+00:00",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -57,8 +57,8 @@
         "conclusion": "pending",
         "dependencySha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "errorCode": "EMAIL_DOCUMENTATION_SCOPE_DRIFT",
+        "nextAction": "Correct legacy documentation scope, restore CI capacity, then rerun complete validation. See Docs/Email/Despacho/Core/SCRUM-248-proveedor-certimail/12-Auditoria-Integral-Email.md"
       },
       "merge": {
         "sha": "",
@@ -202,8 +202,8 @@
         "conclusion": "pending",
         "dependencySha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
         "lastCheckedAtUtc": "",
-        "errorCode": "",
-        "nextAction": ""
+        "errorCode": "CI_JOB_NOT_STARTED_BILLING",
+        "nextAction": "Restore GitHub Actions billing/spending capacity and verify checks; do not merge draft."
       },
       "merge": {
         "sha": "",
@@ -275,5 +275,5 @@
     "preparedAtUtc": "",
     "remoteVerifiedAtUtc": ""
   },
-  "planningNotes": "Partial draft backup only. Repository dependency pinned to 0226c388ebbc5b7d3d80272278f0986de1cdb2ad. Contract and full integration remain pending; no merge, deployment, archive or Jira closure."
+  "planningNotes": "Draft progress is published. Comprehensive audit found 13 documentary failures, missing historical validator prerequisites and CI jobs not started due to billing/spending limits. No merge or final approval."
 }

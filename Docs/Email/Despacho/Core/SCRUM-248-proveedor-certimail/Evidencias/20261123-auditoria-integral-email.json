@@ -1,0 +1,971 @@
+{
+  "recordedAtUtc": "2026-11-23T22:22:34.929464+00:00",
+  "scope": "Read-only audit of seven primary Git repositories, all local branch tips, six Email changes, Jira statuses/links, PRs, CI, documentation links and 561 preserved files. Local build and full Email suite executed; not a production or live delivery certification.",
+  "result": "INTEGRATION_VALIDATION_PENDING",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "branch": "scrum-248-comunicacion-certicamara-email-service",
+      "head": "d54e2fe14070d2642dfe5831ce61fa25074e9f24",
+      "remoteMain": "542ac80dba13691103186bcc7449e69fa57580cb",
+      "status": "",
+      "localOnlyCommitCount": 4,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "branch": "main",
+      "head": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "remoteMain": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "status": "",
+      "localOnlyCommitCount": 1,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "branch": "main",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "remoteMain": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "status": "",
+      "localOnlyCommitCount": 0,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "branch": "main",
+      "head": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "remoteMain": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "status": "",
+      "localOnlyCommitCount": 0,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "MiApp.Models",
+      "branch": "main",
+      "head": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "remoteMain": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "status": "",
+      "localOnlyCommitCount": 0,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "MiApp.Repository",
+      "branch": "scrum-248-preparacion-certificada-atomica",
+      "head": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+      "remoteMain": "c67b7f15dbaaea4d948a38465c511a97ad83aa4f",
+      "status": "",
+      "localOnlyCommitCount": 1,
+      "unpublishedReachableFromActiveHead": []
+    },
+    {
+      "repo": "MiApp.Services",
+      "branch": "main",
+      "head": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "remoteMain": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "status": "",
+      "localOnlyCommitCount": 0,
+      "unpublishedReachableFromActiveHead": []
+    }
+  ],
+  "historicalCommits": [
+    {
+      "repo": "DocuArchiCore",
+      "sha": "76d5d0bf40c68f37230f7053b617adbe149334ba",
+      "subject": "docs(scrum-244): actualizar flujo tecnico ASCII",
+      "localBranches": [
+        "scrum-244-api-rest-controller-email-service"
+      ],
+      "files": [
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-244-controlador-correo/Diagramas/07-Flujo-Tecnico-ASCII.txt",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "Documento ASCII antiguo de SCRUM-244 sustituido por la vista publicada que referencia firmas y responsabilidades actuales. Conservar el commit historico; no sobrescribir el esquema vigente con el anterior."
+    },
+    {
+      "repo": "DocuArchiCore",
+      "sha": "06b329b66b90508682cbb760443b1f75446759a7",
+      "subject": "docs(scrum-245): definir tabla de remitente por empresa",
+      "localBranches": [
+        "safety/pre-reconcile-20261120-162929",
+        "scrum-245-mensaje-envio-a-cola-servicio-email-serv"
+      ],
+      "files": [
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/02-Cambios-Tecnicos.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "La tabla ra_email_configuracion_empresa, el filtro de empresa activa y la persistencia de from_email ya estan documentados e implementados en main; el documento actual agrega DDL, claves y compatibilidad."
+    },
+    {
+      "repo": "DocuArchiCore",
+      "sha": "e5be5707cff95ce26f7c5739a7defcaa17ae9ac1",
+      "subject": "docs(scrum-245): registrar inventario E2E y build",
+      "localBranches": [
+        "safety/pre-reconcile-20261120-162929",
+        "scrum-245-mensaje-envio-a-cola-servicio-email-serv"
+      ],
+      "files": [
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Pruebas.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "Registro historico de inventario E2E y build, sustituido por evidencia posterior de broker, recuperacion y pruebas. Su resultado antiguo no acredita la version actual."
+    },
+    {
+      "repo": "DocuArchiCore",
+      "sha": "b4fae60f0bb5b6689c06c0b04530fa8be169ff20",
+      "subject": "feat(scrum-245): documentar infraestructura base de cola",
+      "localBranches": [
+        "safety/pre-reconcile-20261120-162929",
+        "scrum-245-mensaje-envio-a-cola-servicio-email-serv"
+      ],
+      "files": [
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/01-Resumen.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/02-Cambios-Tecnicos.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/05-Pruebas.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/06-Observabilidad.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Docs/Email/Despacho/Core/SCRUM-245-mensaje-cola/07-Metadata.md",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "Documentacion inicial de la cola, sustituida por documentos publicados mas completos. Reintroducirla restauraria afirmaciones obsoletas sobre broker pendiente y nombres de cola."
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "sha": "42441993d8b61d10247dcd931e74092076520647",
+      "subject": "fix(scrum-244): registrar dependencias de despacho y cola",
+      "localBranches": [
+        "safety/pre-reconcile-20261120-162929",
+        "scrum-242-despacho-correo"
+      ],
+      "files": [
+        {
+          "path": "Infrastructure/DependencyInjection/EmailServiceCollectionExtensions.cs",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "Los registros de bus, servicio de cola, opciones, fabrica de idempotencia y servicio de despacho estan presentes en AddEmailDispatchEngine publicado, ampliados con Azure, Worker, adjuntos y mapper."
+    },
+    {
+      "repo": "MiApp.Repository",
+      "sha": "496ea91962cbe629c120d041d9d2a4d7dce17266",
+      "subject": "SCRUM-242: persistir despacho de correo en una transaccion",
+      "localBranches": [
+        "safety/pre-reconcile-20261120-162929",
+        "scrum-242-despacho-correo"
+      ],
+      "files": [
+        {
+          "path": "Repositorio/DataAccess/DapperCrudEngine.Despacho.cs",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Repositorio/DataAccess/DapperCrudEngine.Transactions.cs",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Repositorio/Email/IRepositorioCorreo.cs",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        },
+        {
+          "path": "Repositorio/Email/RepositorioCorreo.Despacho.cs",
+          "inRemoteMain": true,
+          "sameContentRemoteMainIgnoringLineEndings": false,
+          "sameContentActiveHeadIgnoringLineEndings": false
+        }
+      ],
+      "resolution": "preserved_local_history_superseded_by_published_content",
+      "explanation": "RegistrarDespachoAtomicoAsync e InsertDispatchAtomicAsync estan publicados y delegan al camino ampliado de adjuntos; conserva transaccion de Outbox, idempotencia y estado inicial. El commit antiguo no debe reemplazar el motor actual."
+    }
+  ],
+  "build": {
+    "errors": 0,
+    "warnings": 310,
+    "logSha256": "13caf408db9c6e1701c3ce3ab56b76844ea2bcfdf0e4744e155025a91e60cc1f"
+  },
+  "tests": {
+    "total": 335,
+    "passed": 317,
+    "failed": 13,
+    "skipped": 5,
+    "failedTests": [
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticIdentitiesDistinguishNamespacesAndActualOverloads",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"overload\")",
+      "EmailRepository.Tests.Scrum246DocumentationDiagramsContractTests.WorkerDocumentationMatchesCompiledSignaturesAndMermaid",
+      "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-244-controlador-correo\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.EmailSourceInventoryAndAllRequiredDiagramsMatchSemanticCode",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.AdditionalTextSchemeHasCurrentSignaturesAndActualHttpMappings",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"owner\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"dto-validation\")",
+      "EmailRepository.Tests.Scrum244DocumentationDiagramsContractTests.Required_diagrams_match_compiled_symbols_and_mermaid_grammar(scope: \"SCRUM-245-mensaje-cola\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"missing\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"return\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"dto-required\")",
+      "EmailRepository.Tests.EmailArchitectureDocumentationDiagramsContractTests.SemanticInventoryRejectsDrift(defect: \"parameter\")"
+    ],
+    "skippedTests": [
+      "EmailRepository.Tests.EmailErrorProductionHttpTests.Production_real_mysql_failed_result_preserves_numeric_provider_cause",
+      "IdempotenciaMySqlTests.UniqueConstraintRejectsConcurrentAndInactiveKeys",
+      "Scrum245LiveDatabaseTests.VerifyPersistedSenderAndNoDuplicateOutbox",
+      "EmailRepository.Tests.Scrum244ApiE2eTests.EnviarCorreo_EndpointReal_PropagaTrazabilidad",
+      "CertifiedPreparationMySqlTests.PreparationIsAtomicAcrossProcessesAndFailures"
+    ],
+    "trxSha256": "4e888fa7db980419fe70f5eb1977bece878a3accffb3c43f21e061cae5419796",
+    "failureScope": "Documentary/reflection and Roslyn source-scope validation; not production build failure."
+  },
+  "backups": {
+    "total": 561,
+    "backupFilesVerified": 561,
+    "alreadyPublishedStillMatching": 415,
+    "decisionCounts": {
+      "recover_in_separate_scrum246_pr": 6,
+      "retain_current_published_code_after_diff_review": 21,
+      "already_published_no_duplicate": 415,
+      "preserve_historical_reference_do_not_overwrite_current": 82,
+      "preserve_local_historical_evidence": 25,
+      "operator_workflow_requires_separate_review": 2,
+      "keep_private_or_environment_specific": 5,
+      "superseded_by_canonical_scrum248_change": 5
+    }
+  },
+  "jira": {
+    "recordedAtUtc": "2026-11-23T22:19:04.361033+00:00",
+    "readOnly": true,
+    "issues": [
+      {
+        "key": "SCRUM-242",
+        "summary": "LOGICA-SERVICIO-ORQUESTADOR-EMAIL-SERVICE",
+        "status": "Finalizado",
+        "category": "done",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-242"
+      },
+      {
+        "key": "SCRUM-244",
+        "summary": "API-REST-CONTROLLER-EMAIL-SERVICE",
+        "status": "Finalizado",
+        "category": "done",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-244"
+      },
+      {
+        "key": "SCRUM-245",
+        "summary": "MENSAJE-ENVIO-A-COLA-SERVICIO-EMAIL-SERVICE",
+        "status": "Finalizado",
+        "category": "done",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-245"
+      },
+      {
+        "key": "SCRUM-246",
+        "summary": "ENVIO-CORREO-DECIDE-LLAMA-PROVEEDOR-EMAIL-SERVICE",
+        "status": "Finalizado",
+        "category": "done",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-246"
+      },
+      {
+        "key": "SCRUM-247",
+        "summary": "COMUNICACION-AZURE-EMAIL-SERVICE",
+        "status": "Finalizado",
+        "category": "done",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-247"
+      },
+      {
+        "key": "SCRUM-248",
+        "summary": "COMUNICACION-CERTICAMARA-EMAIL-SERVICE",
+        "status": "En revisión",
+        "category": "indeterminate",
+        "parent": null,
+        "links": [],
+        "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-248"
+      }
+    ]
+  },
+  "pullRequests": [
+    {
+      "repo": "DocuArchiCore",
+      "number": 715,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/715",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "329cea2646c000f500cbcfa73a4eb624fd17fb23",
+      "mergeCommit": "32bc831e8ac2a8f76fac72a664f05c57d8be0444"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 752,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/752",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "7798c51f9fc41529c65066b91284de8d2c068e7b",
+      "mergeCommit": "48a46f0eef4a6ac06455eb41ca236ca0fb62b4e8"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 755,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/755",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "43809cc00004fb1013eb235c3a52ea72f51dfe58",
+      "mergeCommit": "f99283366facd17fbc8157e3cd8e962c8797d174"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 756,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/756",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "a61c186b079e4595976fbbf46dbb0c2873885887",
+      "mergeCommit": "13aca46fa0d5fe26eacf6a37b13bd73c4677d28f"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 787,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/787",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "head": "455638092806160cd19944bf7d9b029d833d719e",
+      "mergeCommit": "8f1369b71d4cd40811e725d4e3c3cce21f5f3de4"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 793,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/793",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "head": "d54e2fe14070d2642dfe5831ce61fa25074e9f24",
+      "mergeCommit": "74e213baacc0c0b9594957ca529615a1fa7e0f5c"
+    },
+    {
+      "repo": "DocuArchiCore",
+      "number": 794,
+      "error": false,
+      "url": "https://github.com/miguelurueta/DocuArchiCore/pull/794",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "head": "b02c2bf2a391dbf12d78893b35e96b1167fd4211",
+      "mergeCommit": "1b13f5144b21f22d2414adfb4a3d8cd47f900949"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "number": 231,
+      "error": false,
+      "url": "https://github.com/miguelurueta/MiApp.Repository/pull/231",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "head": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+      "mergeCommit": "f5a029b136b82fafb35952b033ff9d13c05459a7"
+    }
+  ],
+  "ci": {
+    "recordedAtUtc": "2026-11-23T22:03:43.579175+00:00",
+    "runs": [
+      {
+        "repo": "DocuArchiCore",
+        "runId": 45264112487,
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/45264112487",
+        "jobs": [
+          {
+            "name": "Detect immutable validation plan",
+            "conclusion": "failure",
+            "steps": 0,
+            "reason": "GITHUB_BILLING_OR_SPENDING_LIMIT_JOB_NOT_STARTED",
+            "annotationCount": 1
+          },
+          {
+            "name": "CI flow summary",
+            "conclusion": "failure",
+            "steps": 0,
+            "reason": "GITHUB_BILLING_OR_SPENDING_LIMIT_JOB_NOT_STARTED",
+            "annotationCount": 1
+          },
+          {
+            "name": "Validate immutable unit",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          },
+          {
+            "name": "Validate submitted Email diagrams and semantic source references",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          },
+          {
+            "name": "Immutable validation gate",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          }
+        ]
+      },
+      {
+        "repo": "MiApp.Repository",
+        "runId": 45262452754,
+        "url": "https://github.com/miguelurueta/MiApp.Repository/actions/runs/45262452754",
+        "jobs": [
+          {
+            "name": "Detect Build-Relevant Changes",
+            "conclusion": "failure",
+            "steps": 0,
+            "reason": "GITHUB_BILLING_OR_SPENDING_LIMIT_JOB_NOT_STARTED",
+            "annotationCount": 1
+          },
+          {
+            "name": "Multi Repo Backend Build",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          }
+        ]
+      },
+      {
+        "repo": "DocuArchiCore",
+        "runId": 44805044668,
+        "url": "https://github.com/miguelurueta/DocuArchiCore/actions/runs/44805044668",
+        "jobs": [
+          {
+            "name": "Detect immutable validation plan",
+            "conclusion": "failure",
+            "steps": 0,
+            "reason": "GITHUB_BILLING_OR_SPENDING_LIMIT_JOB_NOT_STARTED",
+            "annotationCount": 1
+          },
+          {
+            "name": "CI flow summary",
+            "conclusion": "failure",
+            "steps": 0,
+            "reason": "GITHUB_BILLING_OR_SPENDING_LIMIT_JOB_NOT_STARTED",
+            "annotationCount": 1
+          },
+          {
+            "name": "Validate immutable unit",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          },
+          {
+            "name": "Validate submitted Email diagrams and semantic source references",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          },
+          {
+            "name": "Immutable validation gate",
+            "conclusion": "skipped",
+            "steps": 0,
+            "reason": "not_classified"
+          }
+        ]
+      }
+    ]
+  },
+  "manifests": [
+    {
+      "path": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "3dbfd004a0bfffce0d3d8f034fe30e69b1ba9ff9",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "e4cc4bc67790b2ffdcf56565e24dad64b10a78cf",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "1133fe1b1959005ef0b91effaad7826e95618c14",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "ce728b92662ae86ba0ea8a4d3c93ee0cb49a3aa3",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "e4966c48ac128829115641b125c008ce0600d237",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "9787244d9e9e6d733c905e1ddf544afd01c67f2b",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "b357236513cc4d8e2553fc1ebd681681582e3572",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "6a38c2d28c5d7531db2b8e466b76e1e00ed5a08a",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "4601184852f87a909e9200c278bc9207d9c4577b",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "b61d37717c16ec3c4e2d98b639de7f7e12183dbf",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "0286349a148ab8ea45d2e607e42311fdac18ccfc",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/scrum-248-comunicacion-certicamara-email-service/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": false,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": false,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-21-scrum-244-api-rest-controller-email-service/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "2caa6bd2a7183033e801e0854c0c506f11bf5d0d",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "5562b04e55d19645d8d3e8415682023a2201c6ca",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "441c0741f57bc83124a964c37c664148fa1baf24",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "9c59b042c9f1045fb0ae2f83cb76769c790ed9ec",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "04286b33f26f200c4bc24457483e17a1a141e834",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "25097a8fdcb182d774304420d61d977d3178c1e5",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "771bf7884d629f8c3e40b4934857151e2cb4c603",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "a10254fe6803cae33267521bbd661b9359fcbe0b",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "2eb60193d7578c28ddceb8c57148ca3154d9744c",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/build-manifest.json",
+      "entries": [
+        {
+          "repo": "DocuArchiCore",
+          "sha": "3ddab7a3dabb0fff64417e565059f93809589960",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchi.Api",
+          "sha": "4bda047f6f59d810d1ca9d7930f66a948101721a",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "DocuArchiCore.Abstractions",
+          "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.DTOs",
+          "sha": "832aa42183e3f6f966ce532f516fd372bf1e7ab8",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Models",
+          "sha": "673f1303713e4e5af1d7863bd018ae65d64b4110",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Repository",
+          "sha": "363fa02822a0175834afcb2ffc904e9adc51cf26",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        },
+        {
+          "repo": "MiApp.Services",
+          "sha": "70004eeb1f24926c9d9d3788bbc70f9e5258df5a",
+          "existsLocally": true,
+          "ancestorOfRemoteMain": true,
+          "reachableFromFetchedRemoteBranch": true
+        }
+      ]
+    }
+  ],
+  "taskSets": [
+    {
+      "path": "openspec/changes/scrum-242-logica-servicio-orquestador-email-servic/tasks.md",
+      "complete": 35,
+      "pending": 0
+    },
+    {
+      "path": "openspec/changes/scrum-245-mensaje-envio-a-cola-servicio-email-serv/tasks.md",
+      "complete": 54,
+      "pending": 0
+    },
+    {
+      "path": "openspec/changes/scrum-248-comunicacion-certicamara-email-service/tasks.md",
+      "complete": 21,
+      "pending": 22
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-21-scrum-244-api-rest-controller-email-service/tasks.md",
+      "complete": 44,
+      "pending": 0
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-18-scrum-246-envio-correo-decide-llama-proveedor-emai/tasks.md",
+      "complete": 63,
+      "pending": 0
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-19-scrum-247-comunicacion-azure-email-service/tasks.md",
+      "complete": 38,
+      "pending": 0
+    }
+  ],
+  "relativeLinks": {
+    "brokenBefore": [
+      {
+        "document": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/28-Reconstruccion-Remota-Final.md",
+        "line": 16,
+        "reference": "../../../../../openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/build-manifest.json"
+      },
+      {
+        "document": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/28-Reconstruccion-Remota-Final.md",
+        "line": 16,
+        "reference": "../../../../../openspec/changes/scrum-246-envio-correo-decide-llama-proveedor-emai/validation-plan.json"
+      }
+    ],
+    "correction": "Two links updated to archived SCRUM-246 manifest and validation-plan locations; validated again after writing report.",
+    "brokenAfter": 0
+  },
+  "operatorToolsPendingReview": [
+    {
+      "path": "Tools/email-attachments-ops/Prepare-EmailManual.ps1",
+      "location": "Preserved private reconciliation backup",
+      "published": false,
+      "executedByAudit": false,
+      "reason": "Environment-specific launcher/preparer; activates worker or edits launch profile. Review compatibility and scope separately, do not restore as core runtime dependency."
+    },
+    {
+      "path": "Tools/email-attachments-ops/Start-EmailManual.ps1",
+      "location": "Preserved private reconciliation backup",
+      "published": false,
+      "executedByAudit": false,
+      "reason": "Environment-specific launcher/preparer; activates worker or edits launch profile. Review compatibility and scope separately, do not restore as core runtime dependency."
+    }
+  ],
+  "protectedDiagrams": [
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/01-Casos-De-Uso.md",
+      "sha256": "4e073c7b9481ca1be7251ca6ae7a0adeeed51314085b77764ee5c79ce666a5b6"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/02-Secuencia.md",
+      "sha256": "113fd7951bae2307c872eafd7cda42a2f63cf38430d20117769fa1d61a7b8181"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/03-Estados.md",
+      "sha256": "5753da8a66e43ff8e18515bc0e2fb26ebfdc74c76445a530d23e6094422786c5"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/04-Clases.md",
+      "sha256": "5062c17afaa5408a07f7fcadd9b15b779d7b21f45ad27037b8164dc30ca80f87"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/05-Flujo-Tecnico.txt",
+      "sha256": "e1a32f63a2dbab26acc4ed3a09c4e4df6208f6beb598590518ef802835bf74fa"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/06-Secuencia-HTTP.md",
+      "sha256": "947454ecdb71238753d6500813cda2b6967a2c8b25c216681ca9f43233b2ea0d"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/07-Secuencia-Adjuntos.md",
+      "sha256": "ff6e3ecc396cb66c3fa3a07ad16450de6a8e207eed978abc71db0e7e0aa54bd1"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/08-Secuencia-Recuperacion.md",
+      "sha256": "422d96c741656469b96185af4aa48b423cbaf5060cb3fbc05f2855c9ce98ecdc"
+    },
+    {
+      "path": "Docs/Email/Despacho/Core/SCRUM-246-worker-procesamiento-asincrono/Diagramas/09-Componentes.md",
+      "sha256": "ead67077ae34f333d209f22ceb89f5877c2eb84650095c51c80ab4d750f5eccb"
+    }
+  ],
+  "writesToDA": false,
+  "emailsSent": false,
+  "jiraMutations": false,
+  "merged": false,
+  "productionSourceModified": false,
+  "documentaryReproducibility": {
+    "scrum247CurrentCheckout": "blocked_missing_local_compiled_references",
+    "reason": [
+      "DOC_PATH: .local/documentation-247/Azure.Communication.Email.dll: archivo/directorio ausente"
+    ],
+    "scrum248CurrentCheckout": "Local compiled references prepared manually; clean-checkout preparation still requires a documented recipe.",
+    "needed": "Document or automate preparation of compiled references for clean checkouts; do not commit binary or private configuration artifacts."
+  }
+}
