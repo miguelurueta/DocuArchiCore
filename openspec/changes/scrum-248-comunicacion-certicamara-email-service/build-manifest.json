@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-248-comunicacion-certicamara-email-service"
+    },
+    "snapshotKind": "functional_commit"
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "c51c35f1150f73f97d57d55f43302f8b52701392",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "7db250c3b093b08c340d863a7a2db25ac60ec5f1",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "ede0679275325b07ac94b05639323bfd1fb7166f",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad",
+      "source": {
+        "selection": "approved_integration_branch",
+        "branch": "scrum-248-preparacion-certificada-atomica"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "a34517ad3b5513878ddd06713b5a597e8de62465",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    }
+  ],
+  "validationProfiles": [
+    "backend",
+    "docs"
+  ]
+}

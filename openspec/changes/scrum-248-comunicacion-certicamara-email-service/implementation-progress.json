@@ -1,0 +1,110 @@
+{
+  "issueKey": "SCRUM-248",
+  "recordedAtUtc": "2026-11-23T20:53:57.867756+00:00",
+  "phase": "local_implementation_in_progress",
+  "applicationCodeModified": true,
+  "publishedThisIncrement": true,
+  "transportEnabled": false,
+  "sentEmails": 0,
+  "wroteToDA": false,
+  "databaseMigrationApplied": false,
+  "tasks": {
+    "complete": 21,
+    "total": 43
+  },
+  "tests": {
+    "unitAndRegression": {
+      "total": 101,
+      "passed": 101,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "mysqlIntegration": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "testResultHashes": [
+      {
+        "path": "TestResults/scrum248-persistence/scrum248-final.trx",
+        "sha256": "2d387dcc7960bffe15e47b090b0528ed4f9ef646a141c20358fea181156beb2b"
+      },
+      {
+        "path": "Private disposable MySQL results; see mysql-final.log locally",
+        "sha256": "03efd68047a951158884d81fb41bce87812b57fd63b92ede9a5670c45f3edf57"
+      }
+    ]
+  },
+  "build": {
+    "result": "passed",
+    "errors": 0,
+    "existingWarnings": 38,
+    "evidence": ".local/r/scrum248-implementation/solution-build.log"
+  },
+  "readability": {
+    "status": "passed",
+    "members": 7,
+    "reportSha256": "5ee47dd921e08f4314bf409c12a81322400cfe1caf51c46fa7afdcf604718660"
+  },
+  "documentation": {
+    "status": "passed",
+    "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
+    "fingerprint": "3034f89ecd0eaf4d6829a0022ca7413b461d0b9abc07947aedf96c8fe5d0687d",
+    "symbols": 47,
+    "diagrams": 5,
+    "useCases": 4,
+    "reportSha256": "805e385715730f460bb1efb7f2978ad42cdc963ba2ea79214aff7dcd0d62df63"
+  },
+  "sourceHashes": [
+    {
+      "path": "MiApp.Repository/Repositorio/Email/IRepositorioCorreo.cs",
+      "sha256": "e45ec7864bceb82cb402e3cf5bba54651fee7e723fc850fa2541e5fff26d52bf"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs",
+      "sha256": "8cb2bf84caca42b6e802e3f09401e05509daa079c21bb0bdfc70b71314878a0c"
+    },
+    {
+      "path": "MiApp.Repository/Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs",
+      "sha256": "a80fe7ddd95dc84728a7066bb08cea31581a193e775d832bcceea8e55e389169"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailRepository.Tests/EmailRepository.Tests.csproj",
+      "sha256": "c63c74cc9f138228a423cd6e8d700cff7b899eb40e30aa8220f8fbaca9f42377"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailRepository.Tests/CertifiedPreparationUnitTests.cs",
+      "sha256": "8d70c1ea1544268ad03e05ccabd85dd755ab0e2758797b5a436aa658983fcd97"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailRepository.Tests/CertifiedPreparationMySqlTests.cs",
+      "sha256": "21d561d4c14ebb70de04d71f9b8f24d71cd4f871710136a54ef5c5f686bec1e8"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailRepository.Tests/Run-LocalMySql.ps1",
+      "sha256": "454de4fc203c8ab1c540f2c19d2165f85af71bfdb3b369560ebc8bbed7f1fcdf"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailCertifiedPreparation.Probe/EmailCertifiedPreparation.Probe.csproj",
+      "sha256": "347065dfe6442c69753bd2f9dbc78de7b345c5df1564b8eabd7e4ae3a20bb5b0"
+    },
+    {
+      "path": "DocuArchiCore/tests/EmailCertifiedPreparation.Probe/Program.cs",
+      "sha256": "9c216b03f0df7f986056c31695585e8c58f345582359327aa08f758a6ee8e6a8"
+    }
+  ],
+  "limits": [
+    "Contrato oficial y preparador de destinatarios/roles.",
+    "Auditoria de escritores, identidad y restriccion definitiva por destinatario.",
+    "Conexion al Worker, persistencia de resultados y recuperacion de incertidumbre.",
+    "Revision de cierre sobre commits concretos y manifest de dependencia fijado antes de publicar.",
+    "Sin acuse PDF/XML ni evidencia juridica consolidada.",
+    "Sin unicidad por destinatario frente a escritores genericos."
+  ],
+  "publicationMode": "draft_backup",
+  "implementationCommits": {
+    "DocuArchiCoreFunctionalSnapshot": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+    "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
+  }
+}

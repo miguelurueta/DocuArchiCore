@@ -1,0 +1,96 @@
+{
+  "skill": "backend-architecture-review",
+  "status": "passed",
+  "approved": true,
+  "reviewedAtUtc": "2026-11-23T20:53:57.864604+00:00",
+  "scope": "SCRUM-248: reviewed local atomic preparation increment for draft backup only. Contract, transport, full reconstruction and final ticket approval remain pending.",
+  "commitSha": "2c82c6876032ba8b0ab695a7d3e50755cc543f7a",
+  "implementationCommits": {
+    "MiApp.Repository": "0226c388ebbc5b7d3d80272278f0986de1cdb2ad"
+  },
+  "apiErrorReview": {
+    "scope": "not_applicable",
+    "reason": "Sin cambios en API, DTO/JSON HTTP o manejo de errores de frontera. La capacidad es interna al repositorio y no esta conectada al Worker."
+  },
+  "codeReadabilityReview": {
+    "reviewedBy": "Codex: lectura directa de miembros y pruebas del incremento",
+    "reviewedAtUtc": "2026-11-23T15:49:29.687812+00:00",
+    "members": [
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs:MiApp.Repository.DataAccess.IDapperPreparacionCertificada.PrepararEvidenciasCertificadasAtomicoAsync`0(:QueryOptions,:IReadOnlyList<QueryOptions>,:CancellationToken)",
+        "sourceHash": "6020f10ee749873178d3856548b4d9bb123adbc65e695e9cf7122f44bcba3edf",
+        "status": "passed",
+        "explanation": "Reclama por estado e intento, comprueba reserva existente e InnoDB y confirma el lote completo o lo revierte; no envia correo. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs:MiApp.Repository.DataAccess.DapperCrudEngine.PrepararEvidenciasCertificadasAtomicoAsync`0(:QueryOptions,:IReadOnlyList<QueryOptions>,:CancellationToken)",
+        "sourceHash": "04d9301ccc3cf47664b88ee2ab5a153e899565ad4c965976de74496051752b05",
+        "status": "passed",
+        "explanation": "Reclama por estado e intento, comprueba reserva existente e InnoDB y confirma el lote completo o lo revierte; no envia correo. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs:MiApp.Repository.DataAccess.DapperCrudEngine.CrearInsercionEvidenciaPreparada`0(:QueryOptions)",
+        "sourceHash": "02d12ac949a169d292f44abb80e2302ef4ecbede3cb182f5e18df68340abed5a",
+        "status": "passed",
+        "explanation": "Genera INSERT parametrizado para evidencia y rechaza nombres de columna fuera del patron permitido. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/DataAccess/DapperCrudEngine.PreparacionCertificada.cs:MiApp.Repository.DataAccess.DapperCrudEngine.CrearFalloPreparacionCertificada`0(:int,:Exception?)",
+        "sourceHash": "0d25bb494279a8e0fbea3e988577eb0f0b247256926e1dd1cb93d8e0f95683f8",
+        "status": "passed",
+        "explanation": "Devuelve fallo controlado 409, 412 o 500 y conserva la causa interna sin exponer SQL. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Email/IRepositorioCorreo.cs:MiApp.Repository.Repositorio.Email.IRepositorioCorreo.PrepararEnvioCertificadoAtomicoAsync`0(:RaEmailOutbox,:IReadOnlyList<RaEmailEvidenciaCertificada>,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "a2425f3ff4684fd3b619e5504d4fffb2f836259402c316c75a38e39b1ece8734",
+        "status": "passed",
+        "explanation": "Prepara evidencias iniciales y reclama Outbox en una transaccion; true indica ganador y false reserva perdida. La implementacion predeterminada de interfaz rechaza la operacion. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs:MiApp.Repository.Repositorio.Email.RepositorioCorreo.PrepararEnvioCertificadoAtomicoAsync`0(:RaEmailOutbox,:IReadOnlyList<RaEmailEvidenciaCertificada>,:string,:int,:string,:CancellationToken)",
+        "sourceHash": "ec2510db43774fab15ce8c846675d2de0aeef6d295291f6649de9ff6e8720061",
+        "status": "passed",
+        "explanation": "Prepara evidencias iniciales y reclama Outbox en una transaccion; true indica ganador y false reserva perdida. La implementacion predeterminada de interfaz rechaza la operacion. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      },
+      {
+        "id": "MiApp.Repository:Repositorio/Email/RepositorioCorreo.PreparacionCertificada.cs:MiApp.Repository.Repositorio.Email.RepositorioCorreo.ValidarPreparacionCertificada`0(:RaEmailOutbox,:IReadOnlyList<RaEmailEvidenciaCertificada>,:string,:int,:string)",
+        "sourceHash": "d3b793d8b3ce66d0f91ed5c582c66a3c538a3727d44df9d3923100be94146dd4",
+        "status": "passed",
+        "explanation": "Exige coherencia con Outbox, ausencia de adjuntos y resultados remotos, clave de empresa y estado/intento enviable. Nombre en espanol y XML coherentes con entradas, retorno y efectos inspeccionados; alcance local sin transporte."
+      }
+    ]
+  },
+  "incrementReview": {
+    "result": "passed_for_local_increment",
+    "checks": [
+      "Rutas existentes y responsabilidad Repository con DapperCrudEngine + QueryOptions.",
+      "Misma conexion/transaccion y alias; reserva idempotente existente, sin mecanismo paralelo.",
+      "Capacidad aditiva sin cambio de DI ni activacion del transporte.",
+      "Cancelacion propagada y causas internas conservadas sin serializacion de SQL.",
+      "102 pruebas focales correctas; no acredita escrituras en MySQL 5.1 ni integracion externa."
+    ],
+    "remaining": [
+      "Contrato oficial y preparador de destinatarios/roles.",
+      "Auditoria de escritores, identidad y restriccion definitiva por destinatario.",
+      "Conexion al Worker, persistencia de resultados y recuperacion de incertidumbre.",
+      "Revision de cierre sobre commits concretos y manifest de dependencia fijado antes de publicar."
+    ]
+  },
+  "ticketComplete": false,
+  "mergeApproved": false,
+  "deploymentApproved": false,
+  "publicationScope": "partial_draft_backup",
+  "documentationReview": {
+    "status": "passed",
+    "sourceDigest": "203582a3165fcabc5fe7c42ea13b6ed0cc8efcf94a199824c02baf709f67e593",
+    "fingerprint": "3034f89ecd0eaf4d6829a0022ca7413b461d0b9abc07947aedf96c8fe5d0687d",
+    "symbols": 47,
+    "diagrams": 5,
+    "useCases": 4
+  },
+  "validationScope": {
+    "localBuildAnd102FocusedTests": "passed",
+    "fullReconstruct": "pending_final_integration",
+    "externalCertimail": "blocked_contract_missing"
+  }
+}
