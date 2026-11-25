@@ -1,0 +1,2609 @@
+{
+  "recordedAtUtc": "2026-11-24T15:49:24.632Z",
+  "scope": "live_permission_schema_read_only",
+  "aliases": [
+    "DA",
+    "WF"
+  ],
+  "queries": [
+    "SELECT VERSION() AS ServerVersion",
+    "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_usuario_workflow','perfilar_usuario_radicador','remit_dest_interno_perfil_produccion','usuarios_da','adm_permiso','adm_perfil_permiso','adm_usuario_perfil','adm_perfil') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_usuario_workflow','perfilar_usuario_radicador','remit_dest_interno_perfil_produccion','usuarios_da') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND (UPPER(COLUMN_NAME) LIKE 'UTIL_VER_%' OR UPPER(COLUMN_NAME) LIKE 'FIRMA_DIGITAL_DOCUMENTO%' OR UPPER(COLUMN_NAME) LIKE '%UPDATE_TIPOLOGIA%' OR UPPER(COLUMN_NAME) LIKE '%CONSULT%VERSION%' OR UPPER(COLUMN_NAME) LIKE '%VERSION%CONSULT%' OR UPPER(COLUMN_NAME) LIKE '%HISTOR%') ORDER BY TABLE_NAME,COLUMN_NAME",
+    "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_usuario_workflow','perfilar_usuario_radicador','remit_dest_interno_perfil_produccion') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX"
+  ],
+  "data": [
+    {
+      "alias": "DA",
+      "serverVersion": "5.1.37-community",
+      "tables": [
+        {
+          "TABLE_NAME": "adm_perfil",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "adm_perfil_permiso",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "adm_permiso",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "adm_usuario_perfil",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "latin1_swedish_ci"
+        }
+      ],
+      "profileColumns": [
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Usuario_Radicador_id_usuario",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Radicado",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Adicionar_Dest_Interno",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Consulta",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Eidta_Radicado",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Elimina_Radicado",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Generar_Guia",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Imprimir_Guia",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Eliminar_Guia",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Editar_Guia",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Respuesta",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Correspondencia",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Reportes",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_remision_correspondencia_interna",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "Permiso_Gestion_Correspondencia_Simple",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoHistorialCorrespodencia",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaArchiva",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaReversa",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoCorrespodenciaReasignar",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaReversa",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaReasigna",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodencia",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoControlCorrespodenciaArchiva",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInterna",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaAnombreTercero",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaAddTercero",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEDTercero",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaDelTercero",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaRadicado",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaRsdicadoTipoTramite",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaEditaDocumetoRadicado",
+          "ORDINAL_POSITION": 31,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoRadicacionInternaConsulta",
+          "ORDINAL_POSITION": 32,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "RaPermisoIprimeRadicado",
+          "ORDINAL_POSITION": 33,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "UTIL_RA_UPDATE_TIPOLOGIA",
+          "ORDINAL_POSITION": 34,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "id_perfil_produccion",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "MUL",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Manager_Produccion",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Generar_Documento",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Anular_documento",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Eliminar_documento",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Almacenar_Documento",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Radicar_enviar_documento",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "MANAGER_CONFIGURACION",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "MANAGER_GESTION",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "REGISTRA_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "EDITA_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ELIMINA_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ARCHIVA_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "APLICATRD_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "TRANSLADO_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "REGISTRA_EXPEDIENTES",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "EDITA_EXPEDIENTES",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ELIMINA_EXPEDIENTES",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ARCHIVA_EXPEDIENTES",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "APLICATRD_EXPEDIENTES",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "TRANSLADO_EXPEDIENTES",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "REGISTRA_DOCUMENTOS",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "EDITA_DOCUMENTOS",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ELIMINA_DOCUMENTOS",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ARCHIVA_DOCUMENTOS",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "APLICATRD_DOCUMENTOS",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "TRANSLADO_DOCUMENTOS",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "PRESTAMO_ARCHIVO",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CLASIFICA_DOCUMENTOS",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ASIGNA_UNIDAD_CONSERVACION_DOCUMENTOS",
+          "ORDINAL_POSITION": 31,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ASIGNA_EXPEDIENTE_DOCUMENTOS",
+          "ORDINAL_POSITION": 32,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "SELECCIONA_CLASE_DOCUMENTOS",
+          "ORDINAL_POSITION": 33,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CLASIFICA_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 34,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CLASIFICA_EXPEDIENTES",
+          "ORDINAL_POSITION": 35,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "PERFIL_USUARIO_MENSAJERIA",
+          "ORDINAL_POSITION": 36,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_ORGANICA",
+          "ORDINAL_POSITION": 37,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_ESTRUCTURA_ARCHIVO",
+          "ORDINAL_POSITION": 38,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_TRD",
+          "ORDINAL_POSITION": 39,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_TVD",
+          "ORDINAL_POSITION": 40,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_CCD",
+          "ORDINAL_POSITION": 41,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "PRODUCCION_MANAGER",
+          "ORDINAL_POSITION": 42,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "GESTION_FISICA",
+          "ORDINAL_POSITION": 43,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "GESTION_EXPEDIENTE",
+          "ORDINAL_POSITION": 44,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "GESTION_UNIDAD_CONSERVACION",
+          "ORDINAL_POSITION": 45,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CONSULTA_EXPEDIENTE",
+          "ORDINAL_POSITION": 46,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CONSULTA_CUADRO_CLASIFICACION",
+          "ORDINAL_POSITION": 47,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "CONSULTA_TABLA_RETENCION",
+          "ORDINAL_POSITION": 48,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRACION_INSTRUMENTO",
+          "ORDINAL_POSITION": 49,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_GD",
+          "ORDINAL_POSITION": 50,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "Radicar_enviar_documento_master_interno",
+          "ORDINAL_POSITION": 51,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS_PRODUCION",
+          "ORDINAL_POSITION": 52,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS_APROBACION",
+          "ORDINAL_POSITION": 53,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS_EXPEDIENTE",
+          "ORDINAL_POSITION": 54,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS_CONSULTAS",
+          "ORDINAL_POSITION": 55,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS_DOCUARCHI",
+          "ORDINAL_POSITION": 56,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MODULO_CONSULTA_MIGRA_FORMATO_ARCHIVO",
+          "ORDINAL_POSITION": 57,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MODULO_MIGRA_FORMATO_ARCHIVO",
+          "ORDINAL_POSITION": 58,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_FORMATO_ARCHIVO",
+          "ORDINAL_POSITION": 59,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_LOAD_FORMATO_ARCHIVO",
+          "ORDINAL_POSITION": 60,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 61,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIG_AUTO_VINCULA_DOC_EXPEDIENTE",
+          "ORDINAL_POSITION": 62,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_UPDATE_TIPOLOGIA",
+          "ORDINAL_POSITION": 63,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_UPDATE_INDICE_BATCH",
+          "ORDINAL_POSITION": 64,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 65,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 66,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 67,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 68,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 69,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 70,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 71,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 72,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 73,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 74,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 75,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_CON_MIGRA_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 76,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 77,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 78,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 79,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 80,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 81,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 82,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 83,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_FIR_MASTER_ELIMINA_DOCUMENTO",
+          "ORDINAL_POSITION": 84,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_FIR_MASTER_ELIMINA_REGISTRO_FIRMA",
+          "ORDINAL_POSITION": 85,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTILGCOROptionHCarchivaTramite",
+          "ORDINAL_POSITION": 86,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_ESTADO",
+          "ORDINAL_POSITION": 87,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_REINDEXAR",
+          "ORDINAL_POSITION": 88,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_GCOR_CTX_HIST_INDEX_OPERAR",
+          "ORDINAL_POSITION": 89,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRAR_PERFILES_IMPORTACION",
+          "ORDINAL_POSITION": 90,
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRAR_PROVEEDORES_IMPORTACION",
+          "ORDINAL_POSITION": 91,
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRAR_FUENTES_IMPORTACION",
+          "ORDINAL_POSITION": 92,
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "IMPORTAR_CARPETAS",
+          "ORDINAL_POSITION": 93,
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_PR_UPDATE_TIPOLOGIA",
+          "ORDINAL_POSITION": 94,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "ADMINISTRAR_CARGAS_IMPORTACION",
+          "ORDINAL_POSITION": 95,
+          "COLUMN_TYPE": "tinyint(3) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Clave_Usuario",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "idusuario",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "UNI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "pasword",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "tinyblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "consuarchi",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "almaarchi",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "importex",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "actimp",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "expordata",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "eliminar",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "impri",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "guardar",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "editarreg",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "editarimag",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "nombre",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "correo",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "cargo",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "pasw_encript",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "fecha_creacion",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "numerodias_pasw",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "30",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Relacion_Gestion",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Relacion_Gestion_Login",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "varchar(120)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "no asigando",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "EstadoUsuario",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "fecha_limite_acceso",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "usuarios_da",
+          "COLUMN_NAME": "Estado_Usuario",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ],
+      "permissionCandidates": [
+        {
+          "TABLE_NAME": "expediente_archivo",
+          "COLUMN_NAME": "fecha_ret_historico",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "PermisoHistorialCorrespodencia",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "COLUMN_NAME": "UTIL_RA_UPDATE_TIPOLOGIA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuarios_gabinetes",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_DA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "ra_de_descripcion_niveles_jerarquia",
+          "COLUMN_NAME": "HISTORIA_CUSTODIA",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "ra_de_descripcion_niveles_jerarquia",
+          "COLUMN_NAME": "HISTORIA_INSTITUCIONAL_BIOGRAFIA",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "ra_de_descripcion_unidades_exp",
+          "COLUMN_NAME": "HISTORIA_CUSTODIA",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "ra_de_descripcion_unidades_exp",
+          "COLUMN_NAME": "HISTORIA_INSTITUCIONAL_BIOGRAFIA",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "ra_integracion_fuente_historial",
+          "COLUMN_NAME": "historial_id",
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_GD",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_MIGRA_UPDATE_TIPOLOGIA",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_PR_UPDATE_TIPOLOGIA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_CON_MIGRA_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_COR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_DA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MASTER_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_MIG_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_PR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "COLUMN_NAME": "UTIL_VER_RA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "series_documentales",
+          "COLUMN_NAME": "Tiempo_Ret_Archivo_Historico",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null
+        },
+        {
+          "TABLE_NAME": "subseries_documentales",
+          "COLUMN_NAME": "TIEMPO_RET_ARCH_HISTORICO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "perfilar_usuario_radicador",
+          "INDEX_NAME": "Perifilar_Usuario_Radicador_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "Usuario_Radicador_id_usuario"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id_perfil_produccion"
+        },
+        {
+          "TABLE_NAME": "remit_dest_interno_perfil_produccion",
+          "INDEX_NAME": "Remit_Dest_Interno_Perfil_Produccion_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "remit_dest_interno_idremit_dest_interno"
+        }
+      ]
+    },
+    {
+      "alias": "WF",
+      "serverVersion": "5.1.37-community",
+      "tables": [
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "ENGINE": "MyISAM",
+          "TABLE_COLLATION": "utf8_general_ci"
+        }
+      ],
+      "profileColumns": [
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "idPermisos_Usuario_Workflow",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "COLUMN_KEY": "PRI",
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Usuario_Workflow_idU_suario",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "PRI",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Seleccion_Manual",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Seleccion_Automatico",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Actualizar_Imagen",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Datos_Externos",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Interactuar_Aplicaciones",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Interactuar_Mensajeria",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Interactuar_Alertas",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Editar_Indice_Imagen",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Cambio_Ruta",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Interactuar_Anotaciones",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Interactuar_Pendiente",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_TYPE": "int(10) unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Agregar_Firma",
+          "ORDINAL_POSITION": 14,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Agregar_Stamp",
+          "ORDINAL_POSITION": 15,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Adjuntar_Imagenes_usuario",
+          "ORDINAL_POSITION": 16,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Imprimir_Imagenes",
+          "ORDINAL_POSITION": 17,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Ejecutar_Codigo_Default",
+          "ORDINAL_POSITION": 18,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Adjuntar_Imagenes_predeterminada",
+          "ORDINAL_POSITION": 19,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Adjuntar_Sello",
+          "ORDINAL_POSITION": 20,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Cambio_Usuario",
+          "ORDINAL_POSITION": 21,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Recuperar_Tarea",
+          "ORDINAL_POSITION": 22,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Unir_Tarea",
+          "ORDINAL_POSITION": 23,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Duplicar_documento",
+          "ORDINAL_POSITION": 24,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Agregar_documento_libre",
+          "ORDINAL_POSITION": 25,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Agregar_documento_trd",
+          "ORDINAL_POSITION": 26,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "Editar_Indice_Workflow",
+          "ORDINAL_POSITION": 27,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "SELECIONA_ACTIVIDAD_AREA_WORKFLOW",
+          "ORDINAL_POSITION": 28,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "SELECIONA_ACTIVIDAD_USUARIO_WORKFLOW",
+          "ORDINAL_POSITION": 29,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "REASIGNA_TAREA",
+          "ORDINAL_POSITION": 30,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "RESPUESTA_LIBRE",
+          "ORDINAL_POSITION": 31,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "COMPARTE_USUARIO_INTERNO",
+          "ORDINAL_POSITION": 32,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "COMPARTE_CORREO_ELECTRONICO",
+          "ORDINAL_POSITION": 33,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "ESTADO_PENDIENTE_APROBACION",
+          "ORDINAL_POSITION": 34,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "LISTA_ESTADO_PENDIENTE_APROBACION",
+          "ORDINAL_POSITION": 35,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "RESPUESTA_TRAMITE",
+          "ORDINAL_POSITION": 36,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "REASIGNA_RESPUESTA_TRAMITE",
+          "ORDINAL_POSITION": 37,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "CAMBIA_FLUJO_TRABAJO",
+          "ORDINAL_POSITION": 38,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "GESTION_FLUJOS_TRABAJO",
+          "ORDINAL_POSITION": 39,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "REVERSA_RESPUESTA",
+          "ORDINAL_POSITION": 40,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_PAGINACION",
+          "ORDINAL_POSITION": 41,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "COPIA_ESTRUCTURA_PRODUCION",
+          "ORDINAL_POSITION": 42,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "RELACIONA_EXPEDIENTE",
+          "ORDINAL_POSITION": 43,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_ITER_PENDIENTE",
+          "ORDINAL_POSITION": 44,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_WF",
+          "ORDINAL_POSITION": 45,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "DEVOLVER_TAREA_WORKFLOW",
+          "ORDINAL_POSITION": 46,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "EXPORTA_GABINETE_WORKFLOW",
+          "ORDINAL_POSITION": 47,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "MASTER_ELIMINA_GABINETE_WORKFLOW",
+          "ORDINAL_POSITION": 48,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "REASIGNA_TAREA_WORKFLOW",
+          "ORDINAL_POSITION": 49,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "REASIGNA_TAREA_WORKFLOW_SII",
+          "ORDINAL_POSITION": 50,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "COPIA_DOCUMENTO_EXPEDIENTE",
+          "ORDINAL_POSITION": 51,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "WF_ACTUALIZA_INDICE_BATCH_WF",
+          "ORDINAL_POSITION": 52,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VISOR_EXPRESS",
+          "ORDINAL_POSITION": 53,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SAVE_DOCUMENT",
+          "ORDINAL_POSITION": 54,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_GESTION_REASING_USER",
+          "ORDINAL_POSITION": 55,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_ASIGNA_TAREA",
+          "ORDINAL_POSITION": 56,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "ORDINAL_POSITION": 57,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_ELIMINA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 58,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 59,
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_REGISTRO_TAREA_RUTA",
+          "ORDINAL_POSITION": 60,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_REGISTRO_TAREA_FLUJO",
+          "ORDINAL_POSITION": 61,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_GESTION_TAREA_RUE",
+          "ORDINAL_POSITION": 62,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_GESTION_TAREA_VIRTUAL",
+          "ORDINAL_POSITION": 63,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_GETION_TAREA",
+          "ORDINAL_POSITION": 64,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+          "ORDINAL_POSITION": 65,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_CONSULTA_FJUJOS_TAREA",
+          "ORDINAL_POSITION": 66,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_SII_MODULO_MIGRACION",
+          "ORDINAL_POSITION": 67,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_WF_UPDATE_TIPOLOGIA",
+          "ORDINAL_POSITION": 68,
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "COLUMN_KEY": "",
+          "EXTRA": ""
+        }
+      ],
+      "permissionCandidates": [
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "FIRMA_DIGITAL_DOCUMENTO_WF",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_ELIMINA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_REMPLAZA_VERSION_DOCUMENTO",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_VER_WF_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+          "COLUMN_TYPE": "int(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "COLUMN_NAME": "UTIL_WF_UPDATE_TIPOLOGIA",
+          "COLUMN_TYPE": "int(11)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0"
+        }
+      ],
+      "indexes": [
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "INDEX_NAME": "Permisos_Usuario_Workflow_FKIndex1",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "Usuario_Workflow_idU_suario"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "idPermisos_Usuario_Workflow"
+        },
+        {
+          "TABLE_NAME": "permisos_usuario_workflow",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "Usuario_Workflow_idU_suario"
+        }
+      ]
+    }
+  ],
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "credentialsPersisted": false
+}

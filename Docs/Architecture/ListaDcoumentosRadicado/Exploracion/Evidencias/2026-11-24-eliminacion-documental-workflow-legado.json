@@ -1,0 +1,261 @@
+{
+  "recordedAtUtc": "2026-11-24T21:39:14.906Z",
+  "scope": "static_legacy_workflow_document_deletion_policy_review",
+  "sourcePathBase": "coordinator_repository_root",
+  "sources": [
+    {
+      "path": "../../js/java_general/GredviewControl.js",
+      "sha256": "77722c366e0944967825a98a6bf196b1383b91bb0bb72e3f6313218972343050",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "if (selecion == \"wf\")",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "path": "../../js/workflow/Webworkflow.js",
+      "sha256": "5f08ae486796b750ae84a93e72ebb49fc89f08200ad10130a8ddae51032878cd",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "if (tip_event == \"elim_doc_selecion_wf\")",
+          "line": 1937
+        }
+      ]
+    },
+    {
+      "path": "../../js/java_general/row_multiple_gred.js",
+      "sha256": "ff8b203e83f1ee47f9d64b30c016a5ea7c7a0190c9470d041dd8744b91ad0466",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "function Service_elimina_documento_relacionado_workflow",
+          "line": 1885
+        }
+      ]
+    },
+    {
+      "path": "../../webservice/WebServiceDocuarchi.asmx.vb",
+      "sha256": "0ede5364ca4a30c7c4dea025e93c5e972018c3eb11fcf727a95e68b46caef9a9",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Public Function Service_elimina_documento_relacionado_workflow",
+          "line": 1070
+        },
+        {
+          "anchor": "Public Function Service_elimina_documento_enlace_workflow",
+          "line": 1004
+        }
+      ]
+    },
+    {
+      "path": "../../workflow/Class_permisos_usuarios_workflow.vb",
+      "sha256": "a5b633e19ce51c9dc666602a9a2e46347debf936b638ff377912d88ec9fdcb37",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "MASTER_ELIMINA_GABINETE_WORKFLOW",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "path": "../../workflow/InicioWorkflow.vb",
+      "sha256": "3aa68d40c731ed7adc790d9d0701ad8fa15983c186c4b1f0dc7c2c9fb22e3347",
+      "encoding": "utf16le",
+      "points": [
+        {
+          "anchor": "Session.Item(\"MASTER_ELIMINA_GABINETE_WORKFLOW\") = MatriPermisos(45)",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "path": "../../Docuarchi/ClassDaGabinete.vb",
+      "sha256": "f9e5ea60eb355e1a9dac3469df412f4b8fd2505577ab7af0085f5b9fbb365cec",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Function Eliminar_documento_relcionado_workflow",
+          "line": 3638
+        },
+        {
+          "anchor": "If id_tarea <> 0 Or id_tarea <> -1 Then",
+          "line": 3671
+        },
+        {
+          "anchor": "Function Solicita_usuario_propietario_imagen_gabinete",
+          "line": 3838
+        }
+      ]
+    },
+    {
+      "path": "../../Docuarchi/ClassEliminarDocListResult.vb",
+      "sha256": "9bc31cd16a5434a5396e13ec9106de78289c9c51eb792deabdc38db3c52883ad",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Function EliminarDocumentosGabinete",
+          "line": 6
+        },
+        {
+          "anchor": "If master_eliminacion = 0 Then",
+          "line": 50
+        },
+        {
+          "anchor": "If UCase(HttpContext.Current.Session.Item(\"DA_Login_Usuario\")) <> UCase(usuario_propietario) Then",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "path": "../../workflow/Class_DAT_ADIC_TAR.vb",
+      "sha256": "ab5eeae8ba4cdaf28949aaccd206f7abe0038380c7a0843026dd1cfd845aeb92",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Function Verifica_relacion_imagen_workflow_null",
+          "line": 482
+        }
+      ]
+    },
+    {
+      "path": "../../Gestion/ClassGaProducionDocumental.vb",
+      "sha256": "d2379c98412ff4662266a62c564c64ea1e06f0cdb318408ac3a047d46ef2751f",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Function Elimina_archivo_producion_restriccion",
+          "line": 2931
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteOwnershipRule.cs",
+      "sha256": "7bfb582eeb7d3728e749b5c72189b865cc495a064277f0cdf047de7406b48b24",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "private async Task<StorageDeleteRestrictionResult> EvaluateWorkflowAsync",
+          "line": 72
+        },
+        {
+          "anchor": "var hasMasterDelete = await _dataProvider.HasMasterDeleteByGabineteAsync",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/IStorageDeleteRestrictionDataProvider.cs",
+      "sha256": "e02ab4da333b903405dbeba0c5f9b3b0c622129937e94ccdd420422e15e10431",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "return _lookupRepository.HasMasterDeleteByGabineteAsync",
+          "line": 239
+        },
+        {
+          "anchor": "return _currentUserService.GetClaimValue(\"login\")",
+          "line": 515
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs",
+      "sha256": "afbfd014a299cd257087f59b8cc4ac46ea4ef6c81eb0e0ece03eb8d1d11683e3",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "public async Task<bool> HasMasterDeleteByGabineteAsync",
+          "line": 492
+        },
+        {
+          "anchor": "TableName = \"permisos_usuarios_gabinetes\"",
+          "line": 518
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "Add(p.MASTER_ELIMINA_GABINETE_WORKFLOW, DocuArchiPermissionsWF.MASTER_ELIMINA_GABINETE)",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsWF.cs",
+      "sha256": "0708207b0212e1707de40bef3a0785fce39e25daa8af0f34b95754de10d74d89",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "public const string MASTER_ELIMINA_GABINETE = \"wf.gabinete.master.eliminar\"",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteWorkflowStateRule.cs",
+      "sha256": "681532a12241849930d37541c62129af070c6433eca57183ad7466bb19d0f6e8",
+      "encoding": "utf8",
+      "points": [
+        {
+          "anchor": "if (!workflowState.IsPrincipalDocument)",
+          "line": 74
+        },
+        {
+          "anchor": "if (!workflowState.HasReplacementCandidate)",
+          "line": 79
+        }
+      ]
+    }
+  ],
+  "previousLiveSchemaEvidence": {
+    "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-esquema-real-permisos.json",
+    "sha256": "942afe1ae31548a464fcf68194884ced2f8d9885cd0120d874ffc60201caa87c"
+  },
+  "findings": [
+    {
+      "id": "WF-DEL-01",
+      "observed": "No independent normal Workflow document-delete flag is required by the inspected legacy related-document path. Ownership or Workflow profile master controls that authorization.",
+      "newNormalFlagRequiredByLegacy": false
+    },
+    {
+      "id": "WF-DEL-02",
+      "observed": "Session master comes from permisos_usuario_workflow.MASTER_ELIMINA_GABINETE_WORKFLOW. The modern JWT builder already maps it to wf.gabinete.master.eliminar."
+    },
+    {
+      "id": "WF-DEL-03",
+      "observed": "Without active master, the legacy executor reads cabinet.USER by document ID and compares it with server-session DA_Login_Usuario, ignoring case."
+    },
+    {
+      "id": "WF-DEL-04",
+      "observed": "The Workflow master bypasses ownership in the inspected invocation. Replacement availability, expediente and signature checks remain. Signature exception uses a separate flag."
+    },
+    {
+      "id": "WF-DEL-05",
+      "observed": "The modern Workflow ownership rule instead calls a cabinet lookup for permisos_usuarios_gabinetes.MASTER_ELIMINAR_REGISTRO. Master source and actor-to-DA identity require explicit reconciliation."
+    },
+    {
+      "id": "WF-DEL-06",
+      "observed": "Legacy task guard id_tarea<>0 Or id_tarea<>-1 is always true. Null-image relationship check does not identify the target as principal. Some checks write inventory state; do not reuse this mutation path for menu capabilities."
+    },
+    {
+      "id": "WF-DEL-07",
+      "observed": "Legacy compares cabinet.USER with DA_Login_Usuario; modern provider GetCurrentLogin returns the JWT login claim. Identity equivalence must be verified rather than assumed."
+    }
+  ],
+  "recommendation": "Preserve legacy ownership/Workflow-master authorization. Withdraw the proposal for a new normal flag solely because it is absent. Reconcile the modern master-source divergence without removing backend context, resource, integrity and audit checks.",
+  "databaseQueriesExecutedThisReview": false,
+  "databaseMutations": false,
+  "httpRequestsExecuted": false,
+  "destructiveLegacyMethodsExecuted": false,
+  "productionCodeChanged": false,
+  "acceptanceTestsExecuted": false
+}

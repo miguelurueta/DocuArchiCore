@@ -1,0 +1,70 @@
+{
+  "recordedAtUtc": "2026-11-24T23:54:39.320Z",
+  "scope": "static_legacy_radicacion_enlace_vs_current_delete_ownership_policy",
+  "sourcePathBase": "coordinator_repository_root",
+  "sources": [
+    {
+      "path": "../../js/RadicadorSimplificado/Web_form_radicacion_simpilificada.js",
+      "sha256": "81d4d24352cd8999976d255d21b5f758dec3b2f08967f1308f990300b6484323"
+    },
+    {
+      "path": "../../webservice/WebServiceDocuarchi.asmx.vb",
+      "sha256": "0ede5364ca4a30c7c4dea025e93c5e972018c3eb11fcf727a95e68b46caef9a9"
+    },
+    {
+      "path": "../../Docuarchi/ClassDaGabinete.vb",
+      "sha256": "f9e5ea60eb355e1a9dac3469df412f4b8fd2505577ab7af0085f5b9fbb365cec"
+    },
+    {
+      "path": "../../Docuarchi/ClassEliminarDocListResult.vb",
+      "sha256": "9bc31cd16a5434a5396e13ec9106de78289c9c51eb792deabdc38db3c52883ad"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/DeleteSourceModuleCatalog.cs",
+      "sha256": "5f2037ac9825f6b56b4acb65a3d710ab2904f2cccdbc4cb6c9d1f504f664cd74"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteOwnershipRule.cs",
+      "sha256": "7bfb582eeb7d3728e749b5c72189b865cc495a064277f0cdf047de7406b48b24"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Rules/DeleteRadicadoInventarioRule.cs",
+      "sha256": "19e1961dc29b7f69487edc59a6ec4887411cc93435f116a0ffac7c631d6b6dcf"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/Restriction/Policy/DeleteOverridePolicy.cs",
+      "sha256": "f8f0e0a99a72a8db43c0152065455d50dcbf361c5b6a3ac8ab4f7d6bd3b64e39"
+    },
+    {
+      "path": "../DocuArchi.Api/Controllers/GestorDocumental/EliminarDocumento/DeleteDocumentoController.cs",
+      "sha256": "715e73ba31d929c2181494f8bcb7aebb814043a517250695c7676a20f5ff19ba"
+    },
+    {
+      "path": "../MiApp.Services/Service/GestorDocumental/EliminarDocumento/EliminarDocumentoUseCase.cs",
+      "sha256": "fc2aec2ea0aed360930f6822cafa2351722fa4d502865f5677ac4da465f4df14"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RA-DEL-01",
+      "observed": "Inspected legacy Radicacion Simplificada/Enlace service passes ownership check enabled and Workflow session master. Executor compares cabinet.USER with DA_Login_Usuario when the master is not active."
+    },
+    {
+      "id": "RA-DEL-02",
+      "observed": "Current API normalizes RADICACION to PRODUCCION. EvaluateGdProduccion requires gd.doc.eliminar.registro without comparing file ownership in that rule."
+    },
+    {
+      "id": "RA-DEL-03",
+      "observed": "Other deletion rules can still deny. Inventory-radicado exception uses MASTER_ELIMINAR_REGISTRO scoped to DA user and cabinet when applicable; Workflow relationship and signatures have separate controls."
+    },
+    {
+      "id": "RA-DEL-04",
+      "observed": "General replacement master does not grant document deletion. No equivalence between legacy and current deletion ownership policy has been established."
+    }
+  ],
+  "functionalDecisionPending": true,
+  "acceptanceTestsExecuted": false,
+  "databaseMutations": false,
+  "httpRequestsExecuted": false,
+  "productionCodeChanged": false
+}

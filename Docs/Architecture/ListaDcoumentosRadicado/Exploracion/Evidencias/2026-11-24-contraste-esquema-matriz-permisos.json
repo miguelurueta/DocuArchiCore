@@ -1,0 +1,712 @@
+{
+  "recordedAtUtc": "2026-11-24T15:52:40.006Z",
+  "scope": "live_schema_vs_exploration_matrix_and_static_jwt_mapping",
+  "evidence": [
+    {
+      "path": "2026-11-24-esquema-real-permisos.json",
+      "sha256": "942afe1ae31548a464fcf68194884ced2f8d9885cd0120d874ffc60201caa87c"
+    },
+    {
+      "path": "2026-11-24-esquema-real-firma-gabinete.json",
+      "sha256": "5436f33df0505ef67ea937d57ed715d31d15dbc2dd36248bf4128b95b106b920"
+    },
+    {
+      "path": "2026-11-24-esquema-real-permisos-grupo.json",
+      "sha256": "69858acd3460829a7a60ef327c9f170033af04663faeaec842b232c3cab9e09b"
+    }
+  ],
+  "sources": [
+    {
+      "path": "../MiApp.Models/Models/GestorDocumental/usuario/RemitDestInternoPerfilProduccion.cs",
+      "sha256": "7310b70f0d715f4ce49d948db9c46753288445068d9355a472181bb5b0ff1893"
+    },
+    {
+      "path": "../MiApp.Models/Models/Workflow/Usuario/PermisosUsuarioWorkflow.cs",
+      "sha256": "5bbf952d16fbc5fb28477f9313a4ea2d08463e828b4716355677cb97415e3555"
+    },
+    {
+      "path": "../MiApp.Models/Models/Radicacion/Usuario/PerfilarUsuarioRadicador.cs",
+      "sha256": "78ad75f5c783c305fc37c2ae1ab5d50467bd8988b962321a1d64322fdcdd81d8"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/GestionDocumentalClaimsBuilder.cs",
+      "sha256": "d615d9b45307a34ef1b334461e3a59cf1359d26abf2220b68fcb91cb810f1b30"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/WorkflowClaimsBuilder.cs",
+      "sha256": "6ef55f6ad9e12d3cf8b500508cc8859cc26c770c053fd0f0377532afccc5cd80"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/RadicacionClaimsBuilder.cs",
+      "sha256": "ff0fc417c6f42ba260939b19a5c0f606064f39578196c6ca12c1f2cbcab1e2e0"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/PermissionClaimsOrchestrator.cs",
+      "sha256": "951565ad9059b8f2e1f20dabd8d9212db2cb358f53a028246fec1f2f40cd6660"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Constructoras/AdministracionClaimsProvider.cs",
+      "sha256": "982b42cf31592e0301d80b7e202caf6934b9c11d873eade8a493f6b52df5367a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Metadata/GD/GestionDocumentalPermissionMetadata.cs",
+      "sha256": "cfe2f61044b5004df22f75b1fe18ab336bfda175b8320bf99f8e8a41f2c724d9"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Metadata/WF/WorkflowPermissionMetadata.cs",
+      "sha256": "cc9e7fedd595fb2cdfc4d80ab84351cc0ede73f4949986640f754b251cf6312a"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsGD.cs",
+      "sha256": "59ccb59f15371c2d410e4b25dec18b07b6ea84fb3220a9d8b677395200229079"
+    },
+    {
+      "path": "../MiApp.Services/Service/Seguridad/Autorizacion/Permisos/DocuArchiPermissionsWF.cs",
+      "sha256": "0708207b0212e1707de40bef3a0785fce39e25daa8af0f34b95754de10d74d89"
+    },
+    {
+      "path": "../MiApp.Repository/Repositorio/GestorDocumental/EliminarDocumento/IStorageDeleteLookupRepository.cs",
+      "sha256": "afbfd014a299cd257087f59b8cc4ac46ea4ef6c81eb0e0ece03eb8d1d11683e3"
+    },
+    {
+      "path": "../../Docuarchi/Class_permisos_usuarios_gabinetes.vb",
+      "sha256": "df36ea110c248eeb16647bd57c7a94919afafffbde6e3fbce84d7865a71a01d7"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum500RealSupport.cjs",
+      "sha256": "6471e665ba096caf6ac955b6b3b53600cd1784f535cda6aeb7f290e65f186097"
+    },
+    {
+      "path": "Tools/e2e-agent/src/scrum426ReadCatalog.ps1",
+      "sha256": "8c083edc86adff00d3a43e87dacae3fc952837336bbff4838c52972515d0955c"
+    },
+    {
+      "path": "Tools/e2e-agent/src/mysqlQuery.ps1",
+      "sha256": "dafd097b001b2c96c6821e455a5b02f9cd95439edcea5d923afd366fed3f3f34"
+    }
+  ],
+  "schemaChecks": [
+    {
+      "module": "WF",
+      "action": "reemplazar-version",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "UTIL_VER_WF_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.ver.version.reemplazar",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "WF",
+      "action": "restaurar-version",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "UTIL_VER_WF_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.ver.version.restaurar",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "WF",
+      "action": "eliminar-version",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "UTIL_VER_WF_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.ver.version.eliminar",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "RA",
+      "action": "reemplazar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_RA_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "ra.ver.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "RA",
+      "action": "restaurar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_RA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "ra.ver.version.restaurar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "RA",
+      "action": "eliminar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_RA_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "ra.ver.version.eliminar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "COR",
+      "action": "reemplazar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_COR_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gcor.ver.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "COR",
+      "action": "restaurar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_COR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gcor.ver.version.restaurar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "COR",
+      "action": "eliminar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_COR_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gcor.ver.version.eliminar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "PR",
+      "action": "reemplazar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_PR_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.produccion.ver.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "PR",
+      "action": "restaurar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_PR_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.produccion.ver.version.restaurar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "PR",
+      "action": "eliminar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_PR_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.produccion.ver.version.eliminar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "DA",
+      "action": "reemplazar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_DA_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "da.ver.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "DA",
+      "action": "restaurar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_DA_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "da.ver.version.restaurar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "DA",
+      "action": "eliminar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_DA_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "da.ver.version.eliminar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "MIG",
+      "action": "reemplazar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MIG_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.mig.ver.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "MIG",
+      "action": "restaurar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MIG_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.mig.ver.version.restaurar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "MIG",
+      "action": "eliminar-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MIG_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.mig.ver.version.eliminar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "WF",
+      "action": "tipologia",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "UTIL_WF_UPDATE_TIPOLOGIA",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.documentos.cambiar-tipologia",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "RA",
+      "action": "tipologia",
+      "alias": "DA",
+      "table": "perfilar_usuario_radicador",
+      "flag": "UTIL_RA_UPDATE_TIPOLOGIA",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "ra.documentos.cambiar-tipologia",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "PR",
+      "action": "tipologia",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_PR_UPDATE_TIPOLOGIA",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.produccion.documentos.cambiar-tipologia",
+      "jwtCodeState": "existing_individual_builder_outside_wf_ra_patch"
+    },
+    {
+      "module": "MIG",
+      "action": "tipologia",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_MIGRA_UPDATE_TIPOLOGIA",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.mig.update.tipologia",
+      "jwtCodeState": "existing_individual_builder_outside_wf_ra_patch"
+    },
+    {
+      "module": "WF",
+      "action": "maestro-reemplazo",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "UTIL_VER_WF_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.ver.master.version.reemplazar",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "GENERAL",
+      "action": "maestro-reemplazo",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.ver.master.version.reemplazar",
+      "jwtCodeState": "proposed_individual_code_currently_gd_aggregate"
+    },
+    {
+      "module": "GENERAL",
+      "action": "maestro-restauracion",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MASTER_RESTAURA_VERSION_DOCUMENTO_GABINETE",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "code_policy_pending_currently_gd_aggregate"
+    },
+    {
+      "module": "GENERAL",
+      "action": "maestro-eliminacion-version",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_VER_MASTER_ELIMINA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "code_policy_pending_currently_gd_aggregate"
+    },
+    {
+      "module": "WF",
+      "action": "firma-digital",
+      "alias": "WF",
+      "table": "permisos_usuario_workflow",
+      "flag": "FIRMA_DIGITAL_DOCUMENTO_WF",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "wf.firma.digital",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "PR",
+      "action": "firma-digital",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "FIRMA_DIGITAL_DOCUMENTO_GD",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.firma.digital",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "DA",
+      "action": "firma-digital",
+      "alias": "DA",
+      "table": "permisos_usuarios_gabinetes",
+      "flag": "FIRMA_DIGITAL_DOCUMENTO_DA",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "persistent_source_discovered_cabinet_scoped_no_modern_builder_identified"
+    },
+    {
+      "module": "GD",
+      "action": "eliminar-documento",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "Eliminar_documento",
+      "columnExists": true,
+      "columnType": "int(10) unsigned",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.doc.eliminar",
+      "jwtCodeState": "existing_individual_builder"
+    },
+    {
+      "module": "GD",
+      "action": "eliminar-registro",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "ELIMINA_DOCUMENTOS",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.doc.eliminar.registro",
+      "jwtCodeState": "existing_builder_metadata_column_wrong"
+    },
+    {
+      "module": "DA-USUARIO-GABINETE",
+      "action": "eliminar-registro",
+      "alias": "DA",
+      "table": "permisos_usuarios_gabinetes",
+      "flag": "ELIMINAR_REGISTRO",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "resource_scope_resolved_by_delete_pipeline"
+    },
+    {
+      "module": "DA-USUARIO-GABINETE",
+      "action": "maestro-eliminar-registro",
+      "alias": "DA",
+      "table": "permisos_usuarios_gabinetes",
+      "flag": "MASTER_ELIMINAR_REGISTRO",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "resource_scope_resolved_by_delete_pipeline"
+    },
+    {
+      "module": "DA-GRUPO-GABINETE",
+      "action": "eliminar-registro",
+      "alias": "DA",
+      "table": "permisos_grupos_gabinetes",
+      "flag": "ELIMINAR_REGISTRO",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "resource_scope_resolved_by_delete_pipeline"
+    },
+    {
+      "module": "DA-GRUPO-GABINETE",
+      "action": "maestro-eliminar-registro",
+      "alias": "DA",
+      "table": "permisos_grupos_gabinetes",
+      "flag": "MASTER_ELIMINAR_REGISTRO",
+      "columnExists": true,
+      "columnType": "int(11)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": null,
+      "jwtCodeState": "resource_scope_resolved_by_delete_pipeline"
+    },
+    {
+      "module": "MIG",
+      "action": "reemplazo-migracion-distinto",
+      "alias": "DA",
+      "table": "remit_dest_interno_perfil_produccion",
+      "flag": "UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO",
+      "columnExists": true,
+      "columnType": "int(10)",
+      "nullable": "NO",
+      "default": "0",
+      "permissionCode": "gd.mig.version.reemplazar",
+      "jwtCodeState": "existing_distinct_flag_not_equivalent_to_util_ver_mig"
+    }
+  ],
+  "metadataDiscrepancies": [
+    {
+      "permission": "wf.ver.version.restaurar",
+      "metadataTable": "permisos_usuario_workflow",
+      "metadataColumn": "VER_RESTAURA_VERSION",
+      "metadataColumnExists": false,
+      "problem": "metadata_column_absent_real_builder_uses_other_column"
+    },
+    {
+      "permission": "wf.ver.version.eliminar",
+      "metadataTable": "permisos_usuario_workflow",
+      "metadataColumn": "VER_ELIMINA_VERSION",
+      "metadataColumnExists": false,
+      "problem": "metadata_column_absent_real_builder_uses_other_column"
+    },
+    {
+      "permission": "wf.ver.version.reemplazar",
+      "metadataTable": "permisos_usuario_workflow",
+      "metadataColumn": "VER_REMPLAZA_VERSION",
+      "metadataColumnExists": false,
+      "problem": "metadata_column_absent_real_builder_uses_other_column"
+    },
+    {
+      "permission": "wf.ver.master.version.reemplazar",
+      "metadataTable": "permisos_usuario_workflow",
+      "metadataColumn": "VER_MASTER_REMPLAZA_VERSION",
+      "metadataColumnExists": false,
+      "problem": "metadata_column_absent_real_builder_uses_other_column"
+    },
+    {
+      "permission": "gd.doc.eliminar.registro",
+      "metadataTable": "remit_dest_interno_perfil_produccion",
+      "metadataColumn": "GA_ELIMINA_DOCUMENTOS",
+      "metadataColumnExists": false,
+      "problem": "metadata_column_absent_real_builder_uses_other_column"
+    },
+    {
+      "permission": "gd.ver.version.eliminar",
+      "metadataTable": "remit_dest_interno_perfil_produccion",
+      "metadataColumn": "UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO",
+      "metadataColumnExists": true,
+      "problem": "column_exists_but_does_not_represent_all_aggregate_sources"
+    },
+    {
+      "permission": "gd.ver.version.reemplazar",
+      "metadataTable": "remit_dest_interno_perfil_produccion",
+      "metadataColumn": "UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO",
+      "metadataColumnExists": true,
+      "problem": "column_exists_but_does_not_represent_all_aggregate_sources"
+    },
+    {
+      "permission": "gd.ver.version.restaurar",
+      "metadataTable": "remit_dest_interno_perfil_produccion",
+      "metadataColumn": "UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO",
+      "metadataColumnExists": true,
+      "problem": "column_exists_but_does_not_represent_all_aggregate_sources"
+    }
+  ],
+  "pending": [
+    {
+      "action": "consultar-versiones",
+      "scope": "WF/RA/COR/PR/DA/MIG/CONSULTA",
+      "reason": "No dedicated permission field identified in complete inspected profile and cabinet tables; similar generic or correspondence history flags are not demonstrated equivalents",
+      "columnNameApproved": false
+    },
+    {
+      "action": "firma-digital",
+      "scope": "RA/COR/MIG",
+      "reason": "No dedicated module-specific source identified by signature-column scan; functional policy/equivalence remains pending"
+    },
+    {
+      "action": "tipologia",
+      "scope": "GR/DA",
+      "reason": "Existing physical permission sources do not extend current SCRUM-500 WF/RA update policy"
+    }
+  ],
+  "databaseMutations": false,
+  "businessRowsRead": false,
+  "jwtIssuedOrValidated": false,
+  "staticCodeInspectionOnly": true,
+  "sourcePathBase": "coordinator_repository_root",
+  "evidencePathBase": "this_directory",
+  "exploration": {
+    "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+    "sha256": "b18294187c85983e6aad6704320ea77f8826a4eec5a3dfa95b6cee10b6778fe1"
+  },
+  "documentationClarifications": [
+    {
+      "recordedAtUtc": "2026-11-24T17:03:21.376Z",
+      "source": "user_clarification_in_conversation",
+      "scope": "DocuArchi documentary query and deletion remain under existing separate policies; no new claims or columns for these actions in this change",
+      "previousExplorationSha256": "7578a81f6f441cfa0201311b91c13dfe4a8beffc75cbd23c20baf284d770898f",
+      "newDatabaseInspection": false
+    },
+    {
+      "recordedAtUtc": "2026-11-24T21:40:12.573Z",
+      "source": "legacy_static_code_review_requested_by_user",
+      "scope": "Withdraw automatic new normal WF-delete flag; legacy uses owner or Workflow-profile master. Record master source and login identity differences in modern rule.",
+      "previousExplorationSha256": "50a19ede4715e088007d430d0cf89658df7cfd858763b1f00de0b5a8cf41b6c6",
+      "evidence": {
+        "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-eliminacion-documental-workflow-legado.json",
+        "sha256": "9342ca166d68aab52b2039c37a3b0a1be5dc73080cd206271dfbf0486b77e89b"
+      },
+      "newDatabaseInspection": false
+    },
+    {
+      "recordedAtUtc": "2026-11-24T23:23:09.654Z",
+      "source": "user_clarification_in_conversation",
+      "scope": "Make the same general replacement master explicit in RA/DA rows and all six operational replacement cells. Existing field, proposed dedicated JWT code, no duplicated master grants or columns.",
+      "previousExplorationSha256": "99c5308243e5241005995de71671ba08df9c868f51a0da6ea4d0e9ffbea9232b",
+      "newDatabaseInspection": false
+    },
+    {
+      "recordedAtUtc": "2026-11-24T23:54:39.343Z",
+      "source": "static_review_following_user_question",
+      "scope": "Record unresolved legacy/current Radicacion file ownership deletion policy difference. Prioritize list/typology and accredited JWT grants; no silent deletion policy change.",
+      "previousExplorationSha256": "fb88e7d613cde103d84a7e40087f78bcd62d4c69c9b020c34de224a14ca6b7b0",
+      "evidence": {
+        "path": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-eliminacion-documental-radicacion-propiedad.json",
+        "sha256": "78c6e0605b2b4201221f50a6b3efaee154dee174fd1c4e3c400af004dcbb4871"
+      },
+      "newDatabaseInspection": false
+    },
+    {
+      "recordedAtUtc": "2026-11-25T00:01:37.612Z",
+      "source": "user_scope_clarification_in_conversation",
+      "scope": "Delivery now requires real list/typology integration and implementation of all other list options, backend capabilities, consumer flows, contracts and tested integration adapters. JWT-only delivery is insufficient. Later work is connection to specific execution APIs and their real integration verification.",
+      "previousExplorationSha256": "aa96eb5d69f0d8bb0d87ac97f0767552e588aa6777ba4142c5f0fa6f03ceda43",
+      "newDatabaseInspection": false,
+      "productionCodeChanged": false
+    },
+    {
+      "recordedAtUtc": "2026-11-25T00:06:36.334Z",
+      "source": "user_response_structure_clarification_in_conversation",
+      "scope": "Return complete authorized action structures in list configuration, using existing Dynamic UI descriptors and per-row backend capabilities. Keep descriptors when executor integration is pending; permissions, business restrictions and execution availability remain distinct. No API code changed.",
+      "previousExplorationSha256": "d7e761d5bafc8116b18e7d3e3b488a7bd0b9700b33ee03c5d94cdb06f0ce9739",
+      "inspectedSources": [
+        {
+          "path": "../MiApp.DTOs/DTOs/UI/MuiTable/DynamicUiTableDtos.cs",
+          "sha256": "51ed13f1672c3d837c62c5956a1417654da9a2aa4df4e4b8c14d9f24833f87d5"
+        },
+        {
+          "path": "../MiApp.Services/Service/GestorDocumental/Documentos/ListaDocumentosRadicados/ListaDocumentosRadicadoService.cs",
+          "sha256": "f48a549923732e5a4ebfad063a091857f9bd40c5993e2318b154e6f757a39d0e"
+        },
+        {
+          "path": "D:/imagenesda/React/DocuArchiCore.react/src/modules/documentalWorkbench/adapters/listaDocumentosTable.mapper.ts",
+          "sha256": "8664462f37a400539e74c28751da3216e40a20c93b1b4ffa9fee769980928796"
+        }
+      ],
+      "newDatabaseInspection": false,
+      "productionCodeChanged": false
+    }
+  ]
+}

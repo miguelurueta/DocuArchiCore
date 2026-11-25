@@ -1,0 +1,417 @@
+{
+  "recordedAtUtc": "2026-11-24T15:50:58.129Z",
+  "scope": "live_group_cabinet_permission_schema_read_only",
+  "alias": "DA",
+  "queries": [
+    "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_grupos_gabinetes','relacion_usu_grup') ORDER BY TABLE_NAME",
+    "SELECT TABLE_NAME,COLUMN_NAME,ORDINAL_POSITION,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,COLUMN_KEY,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_grupos_gabinetes','relacion_usu_grup') ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_grupos_gabinetes','relacion_usu_grup') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+    "SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME,ORDINAL_POSITION FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME) IN ('permisos_grupos_gabinetes','relacion_usu_grup') ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION"
+  ],
+  "tables": [
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "ENGINE": "InnoDB",
+      "TABLE_COLLATION": "latin1_swedish_ci"
+    }
+  ],
+  "columns": [
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "NOMBRE_GABINETE",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "varchar(128)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "CONSULTA_IMAGEN",
+      "ORDINAL_POSITION": 3,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ALMACENA_IMAGEN",
+      "ORDINAL_POSITION": 4,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "PREINDEX_IMAGEN",
+      "ORDINAL_POSITION": 5,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EXPORT_IMAGE_GABINETE",
+      "ORDINAL_POSITION": 6,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EXPORT_IMAGE_FYLESYSTEM",
+      "ORDINAL_POSITION": 7,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EXDPORT_IMAGE_CARPETA",
+      "ORDINAL_POSITION": 8,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EXPOR_IMAGE_CORREO",
+      "ORDINAL_POSITION": 9,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ELIMINAR_REGISTRO",
+      "ORDINAL_POSITION": 10,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_IMAGEN_REGISTRO",
+      "ORDINAL_POSITION": 11,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EDITAR_REGISTRO",
+      "ORDINAL_POSITION": 12,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EXPORTAR_LISTA_REGISTRO",
+      "ORDINAL_POSITION": 13,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ACTUALIZA_BATCH_REGISTRO",
+      "ORDINAL_POSITION": 14,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "EDICION_IMAGEN",
+      "ORDINAL_POSITION": 15,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "IMPRI_IMAGEN",
+      "ORDINAL_POSITION": 16,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "GUARDAR_IMAGEN",
+      "ORDINAL_POSITION": 17,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "CROP_IMAGEN",
+      "ORDINAL_POSITION": 18,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_SELLO_IMAGEN",
+      "ORDINAL_POSITION": 19,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_FIRMA_DIGTIAL_IMAGEN",
+      "ORDINAL_POSITION": 20,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_ESTAMP_CRONOLOGICO_IMAGEN",
+      "ORDINAL_POSITION": 21,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_COPIA_ANOTACION_IMAGEN",
+      "ORDINAL_POSITION": 22,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_CAPO_WF_IMAGEN",
+      "ORDINAL_POSITION": 23,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_STAMP_RADICADO_IMAGEN",
+      "ORDINAL_POSITION": 24,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_BIPMAN_IMAGE",
+      "ORDINAL_POSITION": 25,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_OCR_IMAGE",
+      "ORDINAL_POSITION": 26,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_TRANSFORM_IMAGE",
+      "ORDINAL_POSITION": 27,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "ADD_DESKIEW_IMAGE",
+      "ORDINAL_POSITION": 28,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "COLUMN_NAME": "MASTER_ELIMINAR_REGISTRO",
+      "ORDINAL_POSITION": 29,
+      "COLUMN_TYPE": "int(11)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "0",
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+      "ORDINAL_POSITION": 1,
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "PRI",
+      "EXTRA": ""
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+      "ORDINAL_POSITION": 2,
+      "COLUMN_TYPE": "int(10) unsigned",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": "",
+      "EXTRA": ""
+    }
+  ],
+  "indexes": [
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "INDEX_NAME": "PERMISOS_GRUPOS_GABINETES_FKIndex1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo"
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo"
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 2,
+      "COLUMN_NAME": "NOMBRE_GABINETE"
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "INDEX_NAME": "PRIMARY",
+      "NON_UNIQUE": 0,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario"
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "INDEX_NAME": "RELACION_USU_GRUP_FKIndex1",
+      "NON_UNIQUE": 1,
+      "SEQ_IN_INDEX": 1,
+      "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario"
+    }
+  ],
+  "constraints": [
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "CONSTRAINT_NAME": "permisos_grupos_gabinetes_ibfk_1",
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+      "REFERENCED_TABLE_NAME": "grupos_da",
+      "REFERENCED_COLUMN_NAME": "Clave_Grupo",
+      "ORDINAL_POSITION": 1
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "GRUPOS_DA_Clave_Grupo",
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null,
+      "ORDINAL_POSITION": 1
+    },
+    {
+      "TABLE_NAME": "permisos_grupos_gabinetes",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "NOMBRE_GABINETE",
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null,
+      "ORDINAL_POSITION": 2
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "CONSTRAINT_NAME": "PRIMARY",
+      "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+      "REFERENCED_TABLE_NAME": null,
+      "REFERENCED_COLUMN_NAME": null,
+      "ORDINAL_POSITION": 1
+    },
+    {
+      "TABLE_NAME": "relacion_usu_grup",
+      "CONSTRAINT_NAME": "relacion_usu_grup_ibfk_1",
+      "COLUMN_NAME": "USUARIOS_DA_Clave_Usuario",
+      "REFERENCED_TABLE_NAME": "usuarios_da",
+      "REFERENCED_COLUMN_NAME": "Clave_Usuario",
+      "ORDINAL_POSITION": 1
+    }
+  ],
+  "businessRowsRead": false,
+  "databaseMutations": false,
+  "credentialsPersisted": false
+}

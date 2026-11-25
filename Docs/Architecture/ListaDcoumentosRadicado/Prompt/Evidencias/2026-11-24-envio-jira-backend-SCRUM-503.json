@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-11-25T02:57:51.275Z",
+  "issue": {
+    "key": "SCRUM-503",
+    "url": "https://contasoftcompany.atlassian.net/browse/SCRUM-503",
+    "summary": "P-BE — Actualizar listado documental, permisos y acciones",
+    "projectKey": "SCRUM",
+    "projectName": "DocuAchiCore",
+    "sprintId": 1892,
+    "sprintName": "ACTUALIZA-TIPOLOGIA"
+  },
+  "source": {
+    "path": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+    "hash": "603bbbf793f966d0523edb294323409ce4d07b1fd5ab6662d854e7f67ac0b3d5"
+  },
+  "publication": {
+    "tool": "opsxj:jira-batch",
+    "planId": "cc801a59-bcea-47ed-9e8d-7e7f73998b55",
+    "planPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.opsxj\\jira-batch\\cc801a59-bcea-47ed-9e8d-7e7f73998b55.plan.json",
+    "planSha256": "523cadf59042ab54591344b6c6f576b1c0decee78dc36f707cfdc11929c0eace",
+    "journalPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\.opsxj\\jira-batch\\cc801a59-bcea-47ed-9e8d-7e7f73998b55.journal.json",
+    "journalSha256": "9162d0ae2cc5fd647729bb2d3343a305e95e8f6e7f8d90a8bb49617a83f09d6f",
+    "operationStatus": "confirmed",
+    "observedApplyResult": {
+      "tickets": [
+        "SCRUM-503"
+      ],
+      "verified": true
+    },
+    "verification": "Apply performed a GET of the created issue and verified complete ADF description, summary, project, issue type, assignee, labels and sprint against the frozen plan."
+  },
+  "review": {
+    "passed": true,
+    "mode": "backend",
+    "at": "2026-11-25T02:56:42.7199350Z",
+    "reportHash": "dadfc003fd69ddbd9be09ccd6dcd5c5628f12ac95a0047c239f2aeab82443372",
+    "summary": {
+      "blockers": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 1
+    }
+  },
+  "limits": [
+    "Publishing the prompt does not implement it or resolve its explicit pending functional decisions.",
+    "No frontend ticket or sprint creation/start was performed."
+  ]
+}
