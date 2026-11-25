@@ -13,7 +13,7 @@ Use this template at the start of each Jira ticket (`SCRUM-500`) to decide exact
 | Repo | Impacta? | Tipo impacto | Motivo | `opsxj:new` | PR | `opsxj:archive` | Estado |
 |---|---|---|---|---|---|---|---|
 | DocuArchi.Api | yes | implementation_required | endpoint PATCH WF/RA y composicion modular propia | done | https://github.com/miguelurueta/DocuArchi.Api/pull/268 | pending | merged |
-| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/792 | pending | blocked |
+| DocuArchiCore | yes | implementation_required | orquestador openspec central | pending | https://github.com/miguelurueta/DocuArchiCore/pull/792 | pending | ci_pending |
 | DocuArchiCore.Abstractions | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | DocuArchiCore.Web | no | no_code_change | solo consulta (sin cambios) | n/a | n/a | n/a | n_a |
 | MiApp.DTOs | yes | implementation_required | contrato nuevo de actualizacion de tipologia WF/RA | done | https://github.com/miguelurueta/MiApp.DTOs/pull/207 | pending | merged |

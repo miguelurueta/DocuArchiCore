@@ -6,7 +6,7 @@
     "flowRunId":  "6bbab9425b6247a48fda051c4b87f5cb",
     "topologyTemplate":  "none",
     "createdAtUtc":  "2026-11-20T13:59:45.7384243Z",
-    "updatedAtUtc":  "2026-11-25T05:01:20.5943663Z",
+    "updatedAtUtc":  "2026-11-25T05:24:24.4865892Z",
     "repos":  [
                   {
                       "name":  "DocuArchi.Api",
@@ -32,11 +32,11 @@
                                          "dependencySha":  "MiApp.DTOs=f5e0602a53d9e445f367068b01eaecd9bf5f07fc;MiApp.Models=273d7d179faeb53cb204b5039c226a0689387184;MiApp.Repository=b2bb143fb5db3e00280b699f4c78c3e276c40f6e;MiApp.Services=c16ce11c9b71baa517036290a580ed881501cc15",
                                          "lastCheckedAtUtc":  "2026-11-25T05:01:14.9689389Z",
                                          "errorCode":  "",
-                                         "nextAction":  "PR is ready to merge."
+                                         "nextAction":  ""
                                      },
                       "merge":  {
                                     "sha":  "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
-                                    "mergedAtUtc":  "2026-11-25T05:01:17.6381203Z"
+                                    "mergedAtUtc":  "2026-11-25T05:01:16Z"
                                 },
                       "opsNew":  "done",
                       "opsArchive":  "pending",
@@ -58,16 +58,16 @@
                       "pr":  {
                                  "url":  "https://github.com/miguelurueta/DocuArchiCore/pull/792",
                                  "number":  792,
-                                 "state":  "blocked"
+                                 "state":  "ci_pending"
                              },
                       "validation":  {
                                          "mode":  "full_reconstruct",
-                                         "runId":  "",
+                                         "runId":  "45550701613",
                                          "conclusion":  "pending",
-                                         "dependencySha":  "",
+                                         "dependencySha":  "DocuArchi.Api=c3bd0cdabfa581dc1a5876041df898ad3dd77d04;MiApp.DTOs=f5e0602a53d9e445f367068b01eaecd9bf5f07fc;MiApp.Models=273d7d179faeb53cb204b5039c226a0689387184;MiApp.Repository=b2bb143fb5db3e00280b699f4c78c3e276c40f6e;MiApp.Services=c16ce11c9b71baa517036290a580ed881501cc15",
                                          "lastCheckedAtUtc":  "",
-                                         "errorCode":  "OPSXJ_VALIDATION_RERUN_UNAVAILABLE",
-                                         "nextAction":  "Trigger the required validation manually, then retry -Resume."
+                                         "errorCode":  "",
+                                         "nextAction":  "CI was restarted for the newly merged dependency SHA."
                                      },
                       "merge":  {
                                     "sha":  "",
@@ -75,7 +75,7 @@
                                 },
                       "opsNew":  "pending",
                       "opsArchive":  "pending",
-                      "status":  "blocked"
+                      "status":  "ci_pending"
                   },
                   {
                       "name":  "DocuArchiCore.Abstractions",
