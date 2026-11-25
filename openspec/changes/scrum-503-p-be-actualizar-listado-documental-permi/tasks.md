@@ -1,16 +1,16 @@
 ## 1. Discovery
 
-- [ ] 1.1 Revisar el issue Jira SCRUM-503 y confirmar alcance.
+- [x] 1.1 Revisar Jira SCRUM-503, prompt, exploración completa y antecedentes; fijar decisiones ya confirmadas y registrar el alcance pendiente en refinement.md y evidencia 001.
 - [ ] 1.2 Confirmar repos impactados y rutas destino antes de crear Controllers/DTOs/Models/funciones.
 - [ ] 1.3 Solicitar estructura de tabla si se requiere nuevo modelo.
 
 ## 2. Validacion Arquitectonica Inicial
 
-- [ ] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
+- [x] 2.1 Leer Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md.
 - [ ] 2.2 Confirmar repos impactados y responsabilidad por repo.
 - [ ] 2.3 Confirmar rutas destino antes de crear archivos.
-- [ ] 2.4 Confirmar si el cambio es FIX, API nueva, actualizacion de API o proceso end to end.
-- [ ] 2.5 Confirmar ruta de documentacion tecnica esperada Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/.
+- [x] 2.4 Identificar actualización de APIs existentes y contrato/errores afectados, con preparación end to end backend y frontend separado; registrar aplicabilidad ERR-01..08, LEG y DOC.
+- [x] 2.5 Fijar carpeta propia Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-503-listado-documental-permisos-acciones/ enlazada a SCRUM-405 y SCRUM-500.
 
 ## 3. Especificacion
 
@@ -43,7 +43,7 @@
 - [ ] 6.2 Ejecutar tests unitarios/focales.
 - [ ] 6.3 Ejecutar contract tests si toca API/DTO/JSON.
 - [ ] 6.4 Ejecutar DI tests si toca composicion.
-- [ ] 6.5 Si el cambio es grande o end to end, ejecutar primero el inventario local npm.cmd --prefix Tools/e2e-agent/ run e2e:inventory -- --scope <modulo-o-ticket> --format json y registrar en pruebas la decision/evidencia: runner vivo, escenario declarativo, flow generico, carga/concurrencia o justificacion de no aplica. El orquestador solo genera esta tarea; no ejecuta Node, login, API ni configuracion local.
+- [x] 6.5 Ejecutar inventarios locales SCRUM-503 y lista-documentos; registrar 002/003 y decisión de reutilizar los runners de contexto/listado 392/405/407 en 07-Pruebas.md. No se ejecutaron login, API ni SQL. E2E real supervisada y aceptación runtime permanecen pendientes.
 - [ ] 6.6 Ejecutar npm.cmd --prefix Tools/jira-open run opsxj:code-readability -- -RequestPath <request.json> sobre repositorios/base del cambio; inspeccionar inventario y exclusiones, corregir nombres genericos y XML ausente/vacio/inconsistente. No confundir estructura valida con significado correcto.
 
 ## 7. Revision Arquitectonica Antes De Publish

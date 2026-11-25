@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "scope": "lista-documentos",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 85,
+    "byType": {
+      "documentation": 82,
+      "live_e2e": 3
+    },
+    "specificCoverageFound": true
+  },
+  "findings": [
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+      "title": "Documentación relacionada: 2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Exploracion/Evidencias/2026-11-24-exploracion-base-prompts-b18294187c85.md",
+      "title": "Documentación relacionada: 2026-11-24-exploracion-base-prompts-b18294187c85.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+      "title": "Documentación relacionada: PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-CORRECCION-AUTORIZACION-CONTEXTO-WORKFLOW-OPERACIONAL.md",
+      "title": "Documentación relacionada: PROMPT-CORRECCION-AUTORIZACION-CONTEXTO-WORKFLOW-OPERACIONAL.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md",
+      "title": "Documentación relacionada: PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-FULLSTACK-LISTA-DOCUMENTOS-RADICADO-OPERACIONAL.md",
+      "title": "Documentación relacionada: PROMPT-FULLSTACK-LISTA-DOCUMENTOS-RADICADO-OPERACIONAL.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-JIRA-LISTA-DOCUMENTOS-RADICADO-OPERACIONAL.md",
+      "title": "Documentación relacionada: PROMPT-JIRA-LISTA-DOCUMENTOS-RADICADO-OPERACIONAL.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Radicacion/ListaDocumentosRadicadosAnexos/PROMPT-01-BE-LISTA-DOCUMENTOS-RADICADOS-PAGINACION-SCOPE-ANEXOS.md",
+      "title": "Documentación relacionada: PROMPT-01-BE-LISTA-DOCUMENTOS-RADICADOS-PAGINACION-SCOPE-ANEXOS.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Radicacion/ListaDocumentosRadicadosAnexos/PROMPT-02-BE-API-DOCUMENTOS-ADJUNTOS-RESPUESTA-CANONICA.md",
+      "title": "Documentación relacionada: PROMPT-02-BE-API-DOCUMENTOS-ADJUNTOS-RESPUESTA-CANONICA.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Radicacion/ListaDocumentosRadicadosAnexos/PROMPT-03-BE-CONTRATO-DELETE-LISTA-DOCUMENTOS-RADICADOS.md",
+      "title": "Documentación relacionada: PROMPT-03-BE-CONTRATO-DELETE-LISTA-DOCUMENTOS-RADICADOS.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/DocumentosAdjuntosRespuestaRadicado/Core/SCRUM-317-actualizacion-api-lista-documentos-anexo/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionRespuesta/AgentContext/Core/SCRUM-430-agentcontext-contrato-transversal/Evidencias/contexto-multirepo-previo.md",
+      "title": "Documentación relacionada: contexto-multirepo-previo.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-316-lista-documentos-radicados-anexos-paginacion/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/Core/SCRUM-368-contrato-delete-lista-documentos-radicados/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-205-Implementacion-Detallada.md",
+      "title": "Documentación relacionada: SCRUM-205-Implementacion-Detallada.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-205-Metadata.md",
+      "title": "Documentación relacionada: SCRUM-205-Metadata.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-209-Arquitectura.md",
+      "title": "Documentación relacionada: SCRUM-209-Arquitectura.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-209-Implementacion-Detallada.md",
+      "title": "Documentación relacionada: SCRUM-209-Implementacion-Detallada.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-209-Integracion-Frontend.md",
+      "title": "Documentación relacionada: SCRUM-209-Integracion-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-209-Metadata.md",
+      "title": "Documentación relacionada: SCRUM-209-Metadata.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-209-Pruebas.md",
+      "title": "Documentación relacionada: SCRUM-209-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-212-Implementacion-Detallada.md",
+      "title": "Documentación relacionada: SCRUM-212-Implementacion-Detallada.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-212-Metadata.md",
+      "title": "Documentación relacionada: SCRUM-212-Metadata.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/03-Flujo-Tecnico-Detallado.md",
+      "title": "Documentación relacionada: 03-Flujo-Tecnico-Detallado.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/04-Inventario-Tecnico.md",
+      "title": "Documentación relacionada: 04-Inventario-Tecnico.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/05-Pruebas.md",
+      "title": "Documentación relacionada: 05-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/06-Seguridad.md",
+      "title": "Documentación relacionada: 06-Seguridad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/10-SQL-Y-Rollback.md",
+      "title": "Documentación relacionada: 10-SQL-Y-Rollback.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/02a-Secuencia-Radicacion.md",
+      "title": "Documentación relacionada: 02a-Secuencia-Radicacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/02b-Secuencia-Workflow.md",
+      "title": "Documentación relacionada: 02b-Secuencia-Workflow.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/METADATA.md",
+      "title": "Documentación relacionada: METADATA.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/multi-repo-context-anterior.md",
+      "title": "Documentación relacionada: multi-repo-context-anterior.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Radicacion/Tramite/Core/SCRUM-485-correccion-propietario-inicial-workflow/Evidencias/multi-repo-context-preimplementacion.md",
+      "title": "Documentación relacionada: multi-repo-context-preimplementacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum392ContextoDocumental.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum392ContextoDocumental.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum405ListaDocumentosRadicadoOperacional.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    },
+    {
+      "type": "live_e2e",
+      "source": "Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+      "title": "Runner E2E vivo: scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+      "command": "node --test Tools/e2e-agent/test/scrum407ListaDocumentosWorkflow.live.e2e.test.js",
+      "detail": "Runner específico versionado; su ejecución requiere el ambiente que el propio archivo declare."
+    }
+  ],
+  "recommendations": [
+    "Reutilizar o extender el runner E2E vivo encontrado antes de crear otro."
+  ]
+}
