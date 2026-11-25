@@ -1,71 +1,71 @@
 {
-    "schemaVersion":  1,
-    "catalogVersion":  "2026.06.07",
-    "solution":  "DocuArchiCore.sln",
-    "coordinator":  {
-                        "repo":  "DocuArchiCore",
-                        "remote":  "https://github.com/miguelurueta/DocuArchiCore.git",
-                        "sha":  "ad9ef8a733a3df3c9c149edbf3b18f877fa4db8c",
-                        "snapshotKind":  "functional_commit",
-                        "source":  {
-                                       "selection":  "approved_integration_branch",
-                                       "branch":  "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp"
-                                   }
-                    },
-    "repositories":  [
-                         {
-                             "repo":  "DocuArchi.Api",
-                             "remote":  "https://github.com/miguelurueta/DocuArchi.Api.git",
-                             "sha":  "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         },
-                         {
-                             "repo":  "DocuArchiCore.Abstractions",
-                             "remote":  "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
-                             "sha":  "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         },
-                         {
-                             "repo":  "MiApp.DTOs",
-                             "remote":  "https://github.com/miguelurueta/MiApp.DTOs.git",
-                             "sha":  "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         },
-                         {
-                             "repo":  "MiApp.Models",
-                             "remote":  "https://github.com/miguelurueta/MiApp.Models.git",
-                             "sha":  "273d7d179faeb53cb204b5039c226a0689387184",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         },
-                         {
-                             "repo":  "MiApp.Repository",
-                             "remote":  "https://github.com/miguelurueta/MiApp.Repository.git",
-                             "sha":  "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         },
-                         {
-                             "repo":  "MiApp.Services",
-                             "remote":  "https://github.com/miguelurueta/MiApp.Services.git",
-                             "sha":  "c16ce11c9b71baa517036290a580ed881501cc15",
-                             "source":  {
-                                            "selection":  "merged_base",
-                                            "branch":  "main"
-                                        }
-                         }
-                     ]
+  "schemaVersion": 1,
+  "catalogVersion": "2026.06.07",
+  "solution": "DocuArchiCore.sln",
+  "coordinator": {
+    "repo": "DocuArchiCore",
+    "remote": "https://github.com/miguelurueta/DocuArchiCore.git",
+    "sha": "631062616644f1b74f43670705fd626523e76c30",
+    "snapshotKind": "functional_commit",
+    "source": {
+      "selection": "approved_integration_branch",
+      "branch": "scrum-500-prompt-04-api-workflow-radicaci-n-y-comp"
+    }
+  },
+  "repositories": [
+    {
+      "repo": "DocuArchi.Api",
+      "remote": "https://github.com/miguelurueta/DocuArchi.Api.git",
+      "sha": "c3bd0cdabfa581dc1a5876041df898ad3dd77d04",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "remote": "https://github.com/miguelurueta/DocuArchiCore.Abstractions.git",
+      "sha": "d3208150e16bdebeeddbbb50b018fedd77f0fd65",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "remote": "https://github.com/miguelurueta/MiApp.DTOs.git",
+      "sha": "f5e0602a53d9e445f367068b01eaecd9bf5f07fc",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Models",
+      "remote": "https://github.com/miguelurueta/MiApp.Models.git",
+      "sha": "273d7d179faeb53cb204b5039c226a0689387184",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Repository",
+      "remote": "https://github.com/miguelurueta/MiApp.Repository.git",
+      "sha": "b2bb143fb5db3e00280b699f4c78c3e276c40f6e",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    },
+    {
+      "repo": "MiApp.Services",
+      "remote": "https://github.com/miguelurueta/MiApp.Services.git",
+      "sha": "c16ce11c9b71baa517036290a580ed881501cc15",
+      "source": {
+        "selection": "merged_base",
+        "branch": "main"
+      }
+    }
+  ]
 }
