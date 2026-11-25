@@ -1,0 +1,224 @@
+# P-BE — Actualizar listado documental, permisos y acciones
+
+Este es el único prompt de implementación backend de esta entrega. Sus apartados son tareas internas; no requieren ejecutar otros prompts de arquitectura o backend. Se ejecuta en el coordinador y sus repositorios backend relacionados. El frontend se trabaja por separado con [P-FE](PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md), usando el contrato final entregado aquí.
+
+## ROL ESPERADO
+
+Actúa como arquitecto senior e implementador .NET conocedor del dominio documental. Investiga el código y los contratos vigentes antes de editar. Ejecuta el alcance confirmado, sus pruebas y documentación; consulta las decisiones funcionales que sigan pendientes y continúa con el trabajo independiente. No inventes permisos, endpoints, columnas, concesiones, identidades, resultados de pruebas o compatibilidades.
+
+## OBJETIVO
+
+Actualizar integralmente la API existente que lista documentos para que conserve el contexto autorizado, valide capacidades en backend y devuelva la estructura completa de las opciones autorizadas. Garantizar compatibilidad real con cambio de tipología de SCRUM-500 y la integridad del listado de tareas/documentos. Para las demás acciones, implementar permisos, evaluación, preparación, contratos y puntos de integración; su conexión posterior no debe exigir reconstruir menús, decidir propiedad o diseñar permisos omitidos.
+
+No modificar React en esta ejecución. Entregarle una especificación suficiente y contrastada con el JSON realmente servido. No crear una API paralela de listado ni duplicar el escritor de tipología.
+
+## CONTEXTO Y FUENTES OBLIGATORIAS
+
+Coordinador: `D:/imagenesda/GestorDocumental/DocuArchiCore/DocuArchiCore`. Leer las instrucciones aplicables del checkout de ejecución. Referencias:
+
+- [Exploración completa y sus aclaraciones](../Exploracion/2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md). Leerla completa, incluidas las decisiones posteriores a las matrices originales, que deben conservarse literalmente.
+- [Catálogo consolidado en dos prompts](../Exploracion/2026-11-24-candidatos-prompts-backend-frontend-listado-documental.md).
+- [Esquema real de perfiles](../Exploracion/Evidencias/2026-11-24-esquema-real-permisos.json), [firma por gabinete](../Exploracion/Evidencias/2026-11-24-esquema-real-firma-gabinete.json), [grupos](../Exploracion/Evidencias/2026-11-24-esquema-real-permisos-grupo.json) y [contraste de metadata](../Exploracion/Evidencias/2026-11-24-contraste-esquema-matriz-permisos.json).
+- [Eliminación WF en legado](../Exploracion/Evidencias/2026-11-24-eliminacion-documental-workflow-legado.json) y [diferencia RA de propiedad](../Exploracion/Evidencias/2026-11-24-eliminacion-documental-radicacion-propiedad.json).
+- [Contrato HTTP SCRUM-500](../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/06-Contrato-HTTP.md), [integración HTTP](../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/13-Integracion-HTTP-Y-E2E.md) y [propuesta GR](../../../GestorDocumental/TipologiasDocumentales/WorkflowRadicacion/Core/SCRUM-500-actualizacion-tipologia-workflow-radicacion/26-Refinamiento-Propuesto-Gestion-Respuesta-Workflow.md).
+- Antecedentes del listado: `Docs/ListaDocumentosRadicado/Operacional/Core/SCRUM-405-lista-documentos-radicado-operacional/` y `Docs/GestorDocumental/Documentos/ListaDocumentosRadicados/SCRUM-205-Arquitectura.md`, relativos al coordinador.
+
+Las evidencias son antecedentes de una revisión, no certificación del entorno actual. Fijar los HEAD, cambios locales, ramas/worktrees y versiones realmente utilizadas. No resetear cambios ajenos ni cambiar ramas a ciegas. El controller SCRUM-500 se inspeccionó en un worktree; no asumir que existe en la rama principal o que está desplegado. Resolver esta dependencia sin alterar su cierre histórico ni atribuirle esta implementación.
+
+## ALCANCE, REPOSITORIOS Y RUTAS
+
+Inspeccionar antes de extender las siguientes fuentes relativas al directorio padre del coordinador:
+
+| Repositorio | Componentes a revisar y modificar cuando lo exija el alcance |
+|---|---|
+| `MiApp.Services` | `Service/GestorDocumental/Documentos/ListaDocumentosRadicados/`, `Service/GestorDocumental/ContextoDocumental/`, `Service/GestorDocumental/TipologiasDocumentales/Actualizacion/`, políticas de eliminación existentes y `Service/Seguridad/Autorizacion/` |
+| `MiApp.Repository` | `Repositorio/GestorDocumental/Documentos/ListaDocumentosRadicados/`, repositorios de contexto/propiedad, perfiles y permisos por gabinete |
+| `MiApp.DTOs` | DTOs existentes de listado, `DTOs/UI/MuiTable/DynamicUiTableDtos.cs` y contratos de actualización de tipología |
+| `MiApp.Models` | Modelos de perfiles y permisos ya acreditados; agregar únicamente lo necesario y compatible |
+| `DocuArchi.Api` | Controllers actuales del listado y sus acciones, DELETE existente, frontera HTTP y composición modular |
+| Coordinador | Pruebas de integración, documentación y evidencias propias del nuevo SCRUM |
+
+Resolver los nombres de archivos y firmas desde las fuentes, no desde supuestos. Para componentes nuevos respetar la estructura existente y el patrón `DocuArchi.Api/Controllers/<Dominio>/<Componente>/`, `MiApp.DTOs/DTOs/<Dominio>/<Componente>/`, `MiApp.Services/Service/<Dominio>/<Componente>/` y `MiApp.Repository/Repositorio/<Dominio>/<Componente>/`. Esos segmentos son convenciones, no carpetas literales por crear.
+
+Mantener Controller → Service/caso de uso → Repository. Controllers con `[ApiController]`, `[Authorize]` y contrato `AppResponses<T>` existente: no SQL, no acceso directo a repositorios; delegar a service. No migrar respuestas alternativas existentes solo para imponer un envoltorio. Persistencia parametrizada mediante la infraestructura vigente `DapperCrudEngine` y `QueryOptions`, respetando transacciones existentes; no introducir Entity Framework ni concatenar datos del cliente en SQL.
+
+Reutilizar DI modular. La convención para extensiones nuevas es `DocuArchi.Api/Infrastructure/DependencyInjection/<Modulo>ServiceCollectionExtensions.cs`; preferir ampliar la extensión existente. `Program.cs` conserva llamadas de alto nivel como `builder.Services.Add<Modulo>(builder.Configuration)`, con los nombres reales del módulo. No agregar allí registros dispersos. Actualizar Swagger/OpenAPI con request, response, estados HTTP y ejemplos reales de los contratos afectados.
+
+## DECISIONES PENDIENTES: CONSULTAR SIN ADIVINAR
+
+Primero comprobar si estas decisiones ya fueron respondidas en el contexto de ejecución. Si no, plantearlas juntas y no modificar su comportamiento dependiente hasta recibir definición:
+
+1. **Alcance operacional:** ¿incorporar ahora resolvers independientes de Producción, DocuArchi y Migración? El listado inspeccionado resuelve WF/RA; el alias transitorio `PRODUCCION` hacia RA no implementa Producción independiente. Separar emisión JWT por módulo de soporte operacional efectivo.
+2. **Eliminar documentos ajenos en RA:** resolver la diferencia entre API actual normalizada a Producción, recorrido legado con propietario/maestro WF o una política RA explícita. Documentar la alternativa confirmada y su compatibilidad.
+3. **Firma RA/COR/MIG:** confirmar habilitación y fuente de concesión explícita o su exclusión de esta entrega. No concederla por acceso al contexto ni por resolver mediante Workflow.
+
+Historial de versiones y maestros adicionales requieren caracterizar fuentes, semántica y códigos. Investigar una concesión equivalente; si no existe o la decisión no está aprobada, presentar la propuesta concreta y consultar antes de crear/conceder. No ocultar esta falta como una API pendiente de transporte. No reabrir las decisiones funcionales ya aprobadas abajo.
+
+Identificar el SCRUM real y base de implementación desde el contexto. No fabricar tickets ni adoptar SCRUM-405/500 como dueño de cambios nuevos. Si falta el identificador necesario para formalizar la implementación, solicitarlo; avanzar en investigación y definición que no dependan de él. No publicar, desplegar o aplicar concesiones a usuarios como efecto de este prompt sin el flujo autorizado del cambio.
+
+## RESTRICCIONES CRÍTICAS
+
+- Abrir documento no exige permiso funcional, propiedad, estado ni ausencia de firma. Conservar autenticación, resolución técnica del archivo y vínculo/caducidad del token existentes. No agregar `pdf.view` como barrera.
+- Las demás opciones requieren autorización correspondiente en backend, incluido consultar historial. Las políticas propias DocuArchi de consulta/eliminación documental se consumen; no redefinirlas mediante claims nuevos.
+- El backend obtiene actor, propietario real y contexto desde fuentes confiables. No confiar en capacidades, propietario, usuario, maestro o módulo enviados por cliente como prueba de autoridad. Un contexto solicitado debe acreditarse en servidor.
+- `SOURCE_MODULE` y `Meta.SourceModule` no dependen de `CanDelete`. Ninguna acción restringida concede las otras por arrastre.
+- Maestro general de reemplazo aplica a WF/RA/COR/PR/DA/MIG autorizados, permite archivos ajenos y no exige el permiso normal del módulo. Conserva las demás restricciones. Consulta no admite mutaciones ni con maestro.
+- No convertir `gd.ver.version.*` agregados en permisos específicos o maestros. Mantener su compatibilidad para consumidores existentes sin ampliar autoridad de los nuevos contextos.
+- Una API ejecutora desconectada no oculta la estructura de una opción autorizada. Separar autorización, elegibilidad y disponibilidad; no presentar éxito ni ejecutar un destino inventado.
+- Evaluar capacidades es lectura: no invocar PATCH, escritores VB, preparadores SQL/XML, auditorías de mutación o gestión física para pintar el menú.
+- No implementar escritores de firma, historial, restauración o versiones dentro del listado. No ampliar por inferencia el PATCH de tipología ni el catálogo de módulos soportados.
+
+## TRABAJO INTERNO DEL ÚNICO PROMPT BACKEND
+
+### 1. Fijar contrato y matriz de fuentes
+
+Definir el contrato aditivo sobre Dynamic UI existente antes de materializarlo. Usar `MenuActions`, `RowActions`, `CellActions`, `Children`, `UiActionDto` y `DynamicUiActionRequestDto`; revisar consumidores y serialización. Fijar ActionIds estables, nombres JSON definitivos, contexto canónico, confirmaciones, parámetros, resultados/errores, comportamiento de refresco y adaptadores lógicos.
+
+Separar permiso, elegibilidad de documento/versión y estado de conexión. `CanReplace` no puede ocultar una opción autorizada por falta de conexión. No aprobar nombres candidatos como `Meta.Capabilities` sin diseñarlos y contrastarlos. Distinguir configuración y solo filas de `IncludeConfig`, incluidos cambios de contexto y permisos. No requerir precargar archivos, certificados o todo el historial al listar.
+
+Para cada acción entregar contrato interno de entrada/salida, cancelación/error, identidad de versión cuando corresponda y punto de integración sustituible. Una ruta HTTP externa solo se publica si está verificada. Los contratos internos pendientes de transporte son especificaciones explícitas, no APIs declaradas existentes. Cerrar los datos e interacción necesarios ahora; no diferirlos a la conexión futura.
+
+### 2. Proteger contexto y relación documental
+
+Corregir H01: el repositorio fija `ENLASE` desde el contexto autorizado y luego `StructuredFilters` puede sobrescribir ese campo. Mantener el predicado de seguridad independiente de filtros de usuario, incluyendo los aliases/casing que realmente admita la implementación. Verificar filas y total de paginación frente al cruce entre radicados del mismo gabinete.
+
+Preservar ID canónico de almacenamiento, gabinete, radicado, tarea, ruta y origen en todas las respuestas aplicables aunque borrar esté denegado. No confundir RowId visual, inventario, registro de Producción o respuesta de correspondencia con el documento almacenado. Conservar consulta/operacional, `documentsOnly`, selección, orden y paginación.
+
+### 3. Permisos, metadata y JWT verificables
+
+Construir una matriz código → flag/concesión → tabla → identidad → lector → builder → inicio de sesión → JWT validado → política consumidora. Reutilizar:
+
+| Tabla | Fuentes acreditadas |
+|---|---|
+| `permisos_usuario_workflow` | `UTIL_WF_UPDATE_TIPOLOGIA`, `FIRMA_DIGITAL_DOCUMENTO_WF`, versiones `UTIL_VER_WF_*` y maestros WF correspondientes |
+| `perfilar_usuario_radicador` | `UTIL_RA_UPDATE_TIPOLOGIA`; versiones RA provienen del perfil GD |
+| `remit_dest_interno_perfil_produccion` | Quince flags normales de versiones RA/COR/PR/DA/MIG, maestros generales, firma GD, tipología PR/MIG y eliminación documental existente |
+| `permisos_usuarios_gabinetes` | Firma DA `FIRMA_DIGITAL_DOCUMENTO_DA` y políticas por gabinete; no convertir su ámbito en concesión universal |
+
+Conservar códigos existentes de tipología/firma/WF. Materializar los códigos granulares propuestos de la exploración desde el flag exclusivo correspondiente, sin duplicar columnas:
+
+| Ámbito | Prefijo de flags | Familia de códigos normales |
+|---|---|---|
+| WF | `UTIL_VER_WF_` | `wf.ver.version.reemplazar/restaurar/eliminar`, existentes |
+| RA | `UTIL_VER_RA_` | `ra.ver.version.reemplazar/restaurar/eliminar` |
+| COR | `UTIL_VER_COR_` | `gcor.ver.version.reemplazar/restaurar/eliminar` |
+| PR | `UTIL_VER_PR_` | `gd.produccion.ver.version.reemplazar/restaurar/eliminar` |
+| DA | `UTIL_VER_DA_` | `da.ver.version.reemplazar/restaurar/eliminar` |
+| MIG | `UTIL_VER_MIG_` | `gd.mig.ver.version.reemplazar/restaurar/eliminar` |
+
+Las barras resumen tres códigos separados, no un claim literal. Sufijos físicos: `REMPLAZA_VERSION_DOCUMENTO`, `RESTAURA_VERSION_DOCUMENTO_GABINETE`, `ELIMINA_VERSION_DOCUMENTO`. Flag normal 1 emite únicamente su código normal. Emitir `gd.ver.master.version.reemplazar` exclusivamente desde `UTIL_VER_MASTER_REMPLAZA_VERSION_DOCUMENTO` del perfil GD; mantener `wf.ver.master.version.reemplazar` separado. Conservar la distinción entre `UTIL_MIGRA_REMPLAZA_VERSION_DOCUMENTO` y `UTIL_VER_MIG_REMPLAZA_VERSION_DOCUMENTO`.
+
+Conciliar las ocho divergencias acreditadas de metadata con esquema/modelo/builder, sin extender la afirmación a todo el catálogo histórico. Ejemplo: `gd.doc.eliminar.registro` usa `ELIMINA_DOCUMENTOS`, no crear `GA_ELIMINA_DOCUMENTOS` para satisfacer metadata incorrecta. Verificar selección del perfil GD más reciente y relaciones de identidades reales.
+
+Seguir `InicioModuloGestorL`, `IncioModuloWorkflowL`, `PermissionClaimsOrchestrator` y `TokenService`. Inicio directo WF se inspeccionó sin perfil GD: modificar solo su builder no garantiza el maestro general en ese token. Resolver la concesión por servidor sin importar indiscriminadamente derechos de otros perfiles. El proveedor administrativo filtra `ADM_`; insertar códigos documentales en `adm_permiso` no resuelve la emisión actual.
+
+Verificar un claim `perm` y varios, token firmado/validado, renovación realmente disponible y obtención de token nuevo tras cambios. No asumir actualización de JWT emitidos ni inferir maestro desde un agregado antiguo. Fuentes de historial/firma pendientes no se emiten por defecto y no permiten declarar cobertura completa. Comprobar esquema del entorno antes de cualquier migración propuesta; no repetir los ALTER de tipología SCRUM-500 ni aplicar DDL/concesiones reales como parte de las pruebas.
+
+### 4. Políticas de lectura, propietario y maestros
+
+Implementar evaluación independiente por acción reutilizando políticas existentes. Resolver desde backend actor JWT, propietario del archivo, propietario de versión y propietario efectivo de tarea/radicado como identidades diferentes. Caracterizar las restricciones de cada operación, incluidas firma, expediente, versionamiento, versión activa y relaciones aplicables; no copiar indiscriminadamente la política de reemplazo a restaurar/eliminar.
+
+Reemplazo normal requiere permiso del módulo y propiedad, salvo excepción WF aplicable. Maestro WF de reemplazo solo exceptúa propiedad en WF con permiso normal. Maestro general constituye la vía alternativa sin normal del módulo, con contexto y restricciones vigentes. No concede tipología, firma, restauración o eliminación. Si el legado reutiliza el maestro WF como excepción de propiedad en restauración, caracterizar esa excepción con su permiso de restaurar; no convertirlo en concesión de la acción.
+
+Distinguir autorización del contexto/documento de elegibilidad de una versión aún no cargada o seleccionada. No revelar datos del propietario en motivos. Un fallo técnico de evaluación no equivale a permiso concedido ni a una denegación funcional conocida.
+
+Eliminación WF: caracterizar propiedad o `MASTER_ELIMINA_GABINETE_WORKFLOW` del legado frente al maestro UG y login de la regla moderna. No crear un permiso normal WF por su ausencia. RA: aplicar exclusivamente la decisión confirmada sobre la diferencia descrita. Preservar las políticas propias DocuArchi y el pipeline/DELETE existente; no sustituirlo por `/action`. Mantener restricciones de documento principal, tarea/relaciones, inventario, expediente y firma que realmente correspondan. No copiar guards VB defectuosos ni validadores históricos que escriben.
+
+### 5. Elegibilidad de tipología compatible con SCRUM-500
+
+Reutilizar `wf.documentos.cambiar-tipologia` y `ra.documentos.cambiar-tipologia`. El acceso al listado no acredita la elegibilidad de escritura: extraer/reutilizar el núcleo de política correspondiente como lectura sin ejecutar preparadores transaccionales ni una mutación ficticia. El PATCH mantiene su revalidación transaccional de contexto, propietario efectivo, selección y restricciones. No duplicar el escritor, recuperación o auditoría existentes.
+
+Contrato vigente de integración: `PATCH /api/gestor-documental/tipologias-documentales/actualizacion/workflow-radicacion/{idDocumento}`. Revalidar controller/DTO/convertidor y contrato en el checkout que vaya a ejecutarse. Solo admite `Contexto=WORKFLOW|RADICACION`; no enviar `WorkflowAccessMode`, `VersionContrato`, `SourceModule`, claims o propietarios. GET y PATCH tienen contratos distintos.
+
+- ID de ruta: almacenamiento canónico positivo. `NombreGabinete`: canónico y obligatorio.
+- WF: `IdTareaWf` positivo de 64 bits; `IdRutaWf` opcional positivo de 32 bits. Si se envía `Radicado`, debe coincidir. No enviar `Tipo` de RA.
+- RA: `Radicado` obligatorio; `Tipo` opcional `entrante|saliente`; omitir referencias WF.
+- `IdTipologiaDocumental` siempre presente: ID positivo del catálogo canónico o null explícito de retirada condicionada. Omitir, cero, -1, strings numéricos o ID de regla histórica no son equivalentes.
+- Respetar respuesta persistida PascalCase, `CambioAplicado=false` válido y clasificación null de retirada. No-op no debe producir auditoría funcional de cambio.
+
+GR no está incorporado al contrato de escritura general: el documento 26 es propuesta. No forzar `RADICACION`, ampliar estados WF ni ignorar el convertidor para superar un rechazo. PR/DA/MIG tampoco entran en ese PATCH por disponer de un claim. Conservar tarea activa y sus referencias: cambiar tipología no selecciona/reasigna tarea, cambia propietario o altera otros documentos. Recalcular capacidades sin escrituras de listado.
+
+### 6. Estructura y preparación de todas las acciones
+
+Entregar descriptores completos de abrir, tipología, firma, historial, reemplazo, restaurar/eliminar versión y eliminación documental según autorización/contexto. Firma/historial/reemplazo no dependen de que haya acciones de borrado. El maestro general por sí solo debe producir estructura de reemplazo. Permiso con restricción incumplida conserva la estructura y motivo seguro; conexión ausente conserva la opción con ejecución pendiente.
+
+Preparar y despachar hacia adaptadores con datos canónicos y contratos explícitos. Conservar las integraciones existentes verificadas; no enviar toda acción al `/action` actual, que no ejecuta las nuevas operaciones. Retirar la exposición de Agregar que responde `added` sin persistencia, sin construir una API de carga nueva fuera del alcance. No simular éxitos en producción ni usar dobles fuera de pruebas.
+
+Historial requiere permiso de lectura propio; restaurar/eliminar versiones no conceden lectura ni se conceden entre sí. El backend debe poder evaluar la versión elegida cuando sea necesaria, sin certificar elegibilidad con datos del frontend. Conservar el contrato de solo filas y refrescar configuración cuando cambien contexto o permisos.
+
+H03 es dependencia obligatoria antes de conectar ejecución real del reemplazo: la API debe revalidar destino/propiedad/permisos y auditar por separado actor, propietario original y uso efectivo del maestro, tanto PDF completo como páginas anotadas. No certificar esa corrección desde pruebas del listado. Si se incluye corregir el ejecutor, acordar alcance y evidencia propios; si no se incluye, conservar su conexión pendiente explícita. La misma regla de revalidación se exige a las futuras APIs ejecutoras; no atribuirles cumplimiento por este prompt.
+
+## APLICABILIDAD / CONTRATO DE ERRORES
+
+Tipo: API existente. Alcance: contrato y preparación de acciones del listado, sus respuestas HTTP y errores afectados. Aplicar [ERR-01 a ERR-08](../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md) durante diseño, implementación y pruebas. Si se justifica una frontera nueva, identificarla como API nueva con evidencia propia. No ordenar una migración general de APIs existentes.
+
+Antes de editar, inspeccionar consumidores, serializadores, resolución de HTTP status y puntos de pérdida de causa. Reutilizar `ErrorCatalog`, `ErrorDescriptor`, `ErrorResponseFactory` o su equivalente acreditado, sin fabricar infraestructura paralela. En AppResponses conservar `errors[].Code` estable, `errors[].UserMessage` funcional, significado de `message` y `meta.RequestId`. Publicar diagnóstico técnico disponible y sanitizado con etapa `Stage`, operación `Operation`, `TechnicalCode` y `TechnicalDetail` en el mecanismo compatible; no inventar datos desconocidos ni repetir un genérico como causa. Documentar contratos alternativos equivalentes y sus pruebas.
+
+Preservar causa y cadena entre repositorio, servicio y frontera HTTP, incluidos resultados fallidos sin excepción. Separar causa principal de fallos secundarios de compensación/rollback. Exigir sanitización antes de truncar: no exponer `ex.Message` crudo, `ex.ToString()`, SQL, secretos, rutas absolutas, stack traces o datos personales/documentales. Usar descripciones controladas cuando el proveedor no permita limpieza segura.
+
+Correlacionar respuesta y logs por requestId; registrar stage, operation, errorCode, metaStatus, durationMs y usuarioId cuando resuelto y pertinente. No registrar tokens, passwords, connection strings, contenido documental ni SQL sensible. Mantener diagnóstico público seguro disponible en Production y visible en Network sin depender de stdout, Development o páginas de excepción. Console requiere comportamiento frontend explícito y no se promete automáticamente.
+
+Inspeccionar código y ejecutar pruebas de contrato y respuesta HTTP serializada, sanitización antes de truncar, propagación de causa, compatibilidad y correlación observable en Production. Cubrir causas conocidas/desconocidas, resultado fallido sin excepción y compensación cuando exista. Verificar consumidores, `message`, Code y HTTP status existentes. Registrar `architecture-review.json.apiErrorReview` con scope/reason y exactamente ERR-01..08 cuando aplique, explicación observada, código/prueba/resultado con hashes, comando real y outcome conforme a la norma. Pendientes no permiten declarar cumplimiento. Ni build ni PASS de prompt-review sustituyen esta evidencia. Incluir estas obligaciones, rutas y commits revisados en todo traspaso a repos hermanos.
+
+## LEGIBILIDAD DE FUNCIONES C#
+
+LEG-NORMA: Aplicar [LEG-01 a LEG-08](../../Core/REGLA-LEGIBILIDAD-METODOS.md) a funciones C# de producción nuevas y modificadas.
+
+LEG-NOMBRES: Exigir nombres descriptivos en español, con verbo y objeto/finalidad del dominio, coherentes con el comportamiento real.
+
+LEG-ALCANCE: Mantener Async cuando corresponde, sin renombrado general del histórico intacto. Revisar consumidores antes de modificar firmas.
+
+LEG-XML: Documentar con XML útil encima de métodos públicos y privados, firmas de interfaces y constructores explícitos incluidos primarios. Exigir summary del propósito/comportamiento, param reales no vacíos por parámetro y returns significativo cuando aplica. Describir errores y efectos reales; no inventar excepciones ni agregar returns a constructores/void.
+
+LEG-EXCEPCIONES: Justificar por miembro excepciones de nombre impuestas por framework, dependencia o contrato compatible. Mantener XML obligatorio.
+
+LEG-EVIDENCIA: Inspeccionar código y registrar revisión semántica por miembro y hash SHA256 vigente en `architecture-review.json.codeReadabilityReview`. Un PASS textual no acredita significado ni comportamiento. Adoptar `code-readability-policy: v1` en los artefactos propios del cambio cuando corresponda al flujo local.
+
+## PRUEBAS OBLIGATORIAS Y CRITERIOS DE ACEPTACIÓN
+
+Preparar inventario local E2E: revisar `Tools/e2e-agent/` y los recorridos existentes; registrar reutilización o justificación de la alternativa antes de crear otro arnés. Ejecutar build, unit y pruebas focales/contractuales de las áreas modificadas, además de integración HTTP. Fijar comandos reales según la solución/proyectos inspeccionados; no inventar resultados ni repetir toda la batería sin motivo.
+
+| Caso | Resultado exigido |
+|---|---|
+| Filtro intenta sustituir ENLASE | No cruza radicados; filas y total permanecen en el contexto autorizado, en ambas fachadas aplicables |
+| `CanDelete=false` y tipología permitida | Origen conservado, estructura de tipología presente y elegibilidad correcta |
+| Apertura de propio/ajeno, firmado o estado bloqueado para mutación | Conserva apertura sin permiso funcional; fallos técnicos siguen su contrato |
+| Todas las autorizaciones aplicables | JSON completo de firma/historial/reemplazo/tipología y operaciones de versión; no solo flags |
+| Permiso ausente o exclusivo de otro módulo | No concede esa acción; llamada directa al ejecutor integrado revalida |
+| Maestro general sin normal, documento ajeno | Autoriza reemplazo donde exista contexto operacional acreditado; no concede otras acciones |
+| Maestro WF sin general | Solo excepción WF con permiso normal correspondiente; no se expande a otros módulos |
+| Firma/expediente/estado o contexto inválido | Mantiene las restricciones no exceptuadas y distingue bloqueo de falta de permiso |
+| Consulta con maestro | No admite mutaciones |
+| Historial solo lectura y permisos parciales de versión | Sin mutaciones por arrastre; se evalúa la versión canónica seleccionada |
+| Perfil 0/1/ausente, inicios Gestor/WF, token nuevo/renovación | Matriz JWT verificada hasta token firmado y validado, incluso uno/varios `perm`; sin claves/tokens en evidencia |
+| API específica desconectada | Descriptor y preparación presentes; ejecución pendiente y ningún éxito falso |
+| Evaluación de capacidades | Ninguna escritura SQL/archivo/auditoría funcional; motivos seguros |
+| `IncludeConfig` y cambio de contexto/permisos | Configuración y filas compatibles; ningún menú obsoleto actúa como autoridad |
+| Tipología listado/GET/PATCH reales | Asignación, retirada permitida/prohibida, no-op, firma/expediente/unicidad y errores compatibles; identidad/tarea intactas |
+| Escritura de tipología denegada o estado cambió | Sin mutaciones ni reasignación; diagnóstico compatible, sin forzar otro contexto |
+| JSON PATCH inválido | Omisión/null/positivo, propiedades ajenas, tipos/rangos, contexto y 401/403 según contrato vigente |
+
+Distinguir pruebas con API real, dobles de contrato y casos no ejecutados. Los flags de seis ámbitos no prueban resolvers operacionales inexistentes. Si alguna combinación incluida mantiene una fuente/política pendiente, informar cobertura incompleta; no marcar entrega terminada solo por denegarla.
+
+## DOCUMENTACIÓN TÉCNICA Y TRASPASO AL FRONTEND
+
+Ubicar documentación existente y actualizar documentación existente afectada mediante enlaces y notas de compatibilidad. Conservar implementación nueva, contratos, pruebas y evidencias en carpeta propia del SCRUM confirmado. Convención: `Docs/<Dominio>/<Componente>/Core/SCRUM-000-resumen-del-asunto/`; reemplazar segmentos y `SCRUM-000` por los reales, nunca crear un ticket ficticio. Mantener antecedentes SCRUM-205/405/500 separados.
+
+Entregar `01-Resumen.md`, `02-Cambios-Tecnicos.md`, `02-Modelo-De-Requerimientos.md`, `04-Funciones.md`, `05-Pruebas.md`, `05-Contratos-Api.md` y `06-Documento-Tecnico-Frontend.md`, conservando formatos ya adoptados cuando sean equivalentes. Documentar funciones, parámetros, retorno, errores y dependencias reales.
+
+Adoptar `documentation-local-policy: v1` en los artefactos propios aplicables y aplicar [DOC-01 a DOC-08](../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md): delimitar fuentes/contexto/exclusiones; validar inventario y firmas con Roslyn; relacionar endpoints/DTOs, autorización global, validadores y casos reales. Mantener `Diagramas/01-Casos-De-Uso.md`, `Diagramas/02-Secuencia.md`, `Diagramas/03-Estados.md`, `Diagramas/04-Clases.md` y diagramas adicionales necesarios con símbolos reales y llamadas de firma exacta. Crear contratos locales de documentación del cambio y ejecutar el validador local; corregir hallazgos y registrar comandos/resultados/sourceDigest. No añadir tareas a CI ni declarar fidelidad funcional completa por consistencia documental. No reutilizar PASS con hashes distintos.
+
+El paquete para frontend debe incluir:
+
+1. Documento de contrato final, JSON serializado representativo y versión/commits de API/listado y SCRUM-500 utilizados.
+2. Requests, responses y estados de cada acción: sin permiso, bloqueo, preparación, integración ausente, resultado/error y refresco; tabla de ActionIds y puertos internos.
+3. Mapeo listado → catálogo GET → PATCH de tipología: ID canónico, `IdTareaWorkflow` → `IdTareaWf`, `IdRutaWorkflow` → `IdRutaWf`, null/no-op y respuesta persistida.
+4. Matriz permisos/fuentes/maestros y campos que frontend solo presenta; declarar expresamente que no acredita propiedad ni autoridad.
+5. APIs reales verificadas frente a adaptadores pendientes; precondiciones H03 para conectar reemplazo. Datos y flujos necesarios deben estar cerrados para las combinaciones incluidas.
+6. Base URL/configuración no secreta del entorno cuando exista, procedimiento de autenticación mediante mecanismos vigentes sin adjuntar credenciales, limitaciones y evidencia.
+
+En cada traspaso a repos hermanos incluir explícitamente las rutas de [ERR](../../Core/REGLA-DIAGNOSTICO-ERRORES-API.md), [LEG](../../Core/REGLA-LEGIBILIDAD-METODOS.md), [DOC](../../Core/REGLA-VALIDACION-DOCUMENTAL-LOCAL.md) y [OPSXJ_BACKEND_RULES](../../../../openspec/context/OPSXJ_BACKEND_RULES.md), las obligaciones aplicables, commits revisados y rutas de evidencia. No asumir herencia de AGENTS del coordinador.
+
+## ENTREGABLE FINAL
+
+API implementada y probada con contrato aditivo, permisos/capacidades verificables, tipología compatible con SCRUM-500 y demás acciones preparadas. Informar archivos/repos/commits, decisiones confirmadas, comandos y resultados reales, diferencias de compatibilidad, conexiones pendientes y paquete exacto que debe recibir P-FE. No declarar completa una combinación sin fuente/política/contrato ni certificar una API ejecutora no revisada. La validación textual de este prompt no certifica la implementación.

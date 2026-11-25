@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-11-25T01:10:49.796Z",
+  "requestedTask": "Run opsxj:test-prompt-review and review current backend prompt",
+  "prompt": {
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ListaDcoumentosRadicado\\Prompt\\PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+    "sha256": "603bbbf793f966d0523edb294323409ce4d07b1fd5ab6662d854e7f67ac0b3d5",
+    "unchangedDuringValidation": true
+  },
+  "testSuite": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:test-prompt-review --",
+    "exitCode": 0,
+    "observedOutput": [
+      "PASS LEG prompt review: 40 casos locales AST, sin servicios externos.",
+      "PASS API error prompt review: 27 cases (local AST functions; no network/runtime API).",
+      "PASS API implementation evidence: 21 cases, including publication gate (local stubs).",
+      "PASS: opsxj:prompt-review validates prompts and exit codes."
+    ],
+    "scope": "Validator regression suite; it does not accept a target prompt argument."
+  },
+  "targetPromptReview": {
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+    "exitCode": 0,
+    "reportSourcePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Tools\\jira-open\\.opsxj\\reports\\prompt-review-report.json",
+    "reportSha256": "29a1e930d8d370b1d60a80ad2c809d092ee5866ba67452f9c190fa63ad8da92d",
+    "report": {
+      "status": "pass",
+      "promptPath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ListaDcoumentosRadicado\\Prompt\\PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+      "skillSource": "Docs/Architecture/Core/Skills/backend-architecture-review-skill-draft.md",
+      "reviewedAtUtc": "2026-11-25T01:10:21.3791342Z",
+      "summary": {
+        "blockers": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 1
+      },
+      "findings": [
+        {
+          "severity": "INFO",
+          "code": "MANUAL_REVIEW_RECOMMENDED",
+          "message": "Validacion automatica sin bloqueantes; revisar manualmente coherencia semantica antes de Jira.",
+          "expected": "Revision humana del prompt.",
+          "evidence": ""
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Textual instructions and local validator regressions only.",
+    "No backend implementation tests or API runtime certification.",
+    "Pending functional decisions are not resolved by this PASS.",
+    "Prompt, exploration, production code and permissions were not changed."
+  ]
+}

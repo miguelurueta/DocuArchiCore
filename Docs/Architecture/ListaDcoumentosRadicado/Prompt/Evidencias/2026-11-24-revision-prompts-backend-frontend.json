@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-11-25T00:55:38.228Z",
+  "reviewedBy": "Codex",
+  "scope": "Prompt authoring and static instruction review only",
+  "prompts": [
+    {
+      "id": "P-BE",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ListaDcoumentosRadicado\\Prompt\\PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+      "sha256": "603bbbf793f966d0523edb294323409ce4d07b1fd5ab6662d854e7f67ac0b3d5",
+      "bytes": 32064,
+      "lines": 225,
+      "resolvedLocalLinks": 19
+    },
+    {
+      "id": "P-FE",
+      "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ListaDcoumentosRadicado\\Prompt\\PROMPT-FE-INTEGRAR-LISTADO-DOCUMENTAL-TIPOLOGIA-Y-OPCIONES.md",
+      "sha256": "8a2524184a51c00c29909a43be645bb27b7b06d14b277c44161fcd75f216ddc6",
+      "bytes": 20452,
+      "lines": 162,
+      "resolvedLocalLinks": 9
+    }
+  ],
+  "source": {
+    "path": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore\\Docs\\Architecture\\ListaDcoumentosRadicado\\Exploracion\\2026-11-24-exploracion-listado-documentos-permisos-por-modulo.md",
+    "sha256": "b18294187c85983e6aad6704320ea77f8826a4eec5a3dfa95b6cee10b6778fe1",
+    "unchanged": true
+  },
+  "backendTextReview": {
+    "reportRelativePath": "2026-11-24-prompt-review-backend.json",
+    "reportSha256": "9f1c01ff110a5acc51c6f85b5ca39b9925bcdac5cb826e7383477db2af99ea12",
+    "status": "pass",
+    "summary": {
+      "blockers": 0,
+      "major": 0,
+      "minor": 0,
+      "info": 1
+    },
+    "command": "npm.cmd --prefix Tools/jira-open run opsxj:prompt-review -- Docs/Architecture/ListaDcoumentosRadicado/Prompt/PROMPT-BE-ACTUALIZAR-LISTADO-DOCUMENTAL-PERMISOS-Y-ACCIONES.md",
+    "exitCode": 0
+  },
+  "frontendReview": {
+    "method": "Manual semantic review and local link/required-section checks. Backend-oriented prompt-review was not used as a frontend implementation certificate."
+  },
+  "semanticInstructionChecks": [
+    {
+      "id": "execution_separation",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Backend prompt changes backend only; frontend prompt consumes an explicit versioned handoff."
+    },
+    {
+      "id": "scope_preserved",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Real typology integration; other operations complete to typed integration ports, with no false production success."
+    },
+    {
+      "id": "permissions_and_ownership",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Server resolves owners/context/authority; general replacement master independent from normal module permission; Consulta read-only."
+    },
+    {
+      "id": "scrum500_compatibility",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "GET/PATCH mapping, strict allowed fields, explicit null, canonical IDs, no-op and GR limitation retained."
+    },
+    {
+      "id": "unresolved_decisions",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Module resolver scope, RA deletion and signature RA/COR/MIG remain explicit questions; no default selected."
+    },
+    {
+      "id": "api_errors",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Backend instructions require ERR evidence and serialized HTTP/Production checks; frontend consumes public errors without claiming backend compliance."
+    },
+    {
+      "id": "readability_and_docs",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "C# LEG and applicable local DOC duties linked explicitly; own real SCRUM docs; no historic broad rename or new CI task."
+    },
+    {
+      "id": "frontend_completeness",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Menu adapters, typology, signature, history, file selection, version actions, guards and late responses included."
+    },
+    {
+      "id": "evidence_limits",
+      "status": "reviewed_in_prompt_text",
+      "explanation": "Textual review distinguished from real implementation tests, signed-JWT checks, executor audit and future API connections."
+    }
+  ],
+  "pendingDecisions": [
+    "Operational resolvers for PR/DA/MIG",
+    "Target RA foreign-owner deletion policy",
+    "Signature authority for RA/COR/MIG",
+    "Version-history sources/codes and additional master semantics within confirmed scope",
+    "Real SCRUM/base references and final backend JSON contract resolved at implementation time"
+  ],
+  "limits": [
+    "No production code modified or API executed.",
+    "No implementation-level ERR/LEG/DOC compliance asserted.",
+    "No DB schema migration, permission grant, deployment or publication performed.",
+    "Original exploration and matrices preserved; previous prompts not overwritten."
+  ]
+}
